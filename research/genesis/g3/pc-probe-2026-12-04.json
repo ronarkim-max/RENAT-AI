@@ -1,0 +1,14 @@
+{
+ "source": "renat-pc runner job 001-probe + 117-llama-devices on desktop-nlriiqa, 2026-12-04 23:13–23:21 KST (measured)",
+ "gpu": "NVIDIA GeForce GTX 1660 SUPER, driver 610.88, CUDA UMD 13.3, 6144 MiB, compute capability 7.5, PCIe gen3 x16 (link reported at probe time)",
+ "vram_used_by_other_apps_at_probe_mib": 3086,
+ "llama_cpp_b12977_cuda12.4": "CUDA0 detected, 5138 MiB free at that moment; warning: suboptimal without tensor cores, suggests -DCMAKE_CUDA_ARCHITECTURES=61-virtual;80-virtual -DGGML_CUDA_FORCE_MMQ=ON; CPU backend ggml-cpu-alderlake",
+ "cpu": "12th Gen Intel Core i5-12400F, 6 cores / 12 threads (AVX2, no AVX-512)",
+ "ram": "15.84 GB visible, ONE 16 GB DDR5-5600 module (single channel), 2.66 GB free at probe (other apps running)",
+ "disks": [{"name": "Samsung SSD 970 EVO Plus 1TB", "bus": "NVMe (PCIe 3.0 x4)", "volumes": "C: 81 GB free, D: 279.5 GB free"},
+           {"name": "Seagate ST2000DM008 2TB", "bus": "SATA HDD", "volumes": "E: 1804.7 GB free"}],
+ "pagefile": "D:\\pagefile.sys 38 GB",
+ "os": "Windows 11 Home 10.0.26300",
+ "python": "3.12.10; git, curl, tar, ollama present",
+ "download_rate_github": "~10 MB/s (375 MB in 37 s)"
+}

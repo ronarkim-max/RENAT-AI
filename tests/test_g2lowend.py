@@ -212,3 +212,17 @@ class TestStudio(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestStreamingTier(unittest.TestCase):
+    def test_large_models_bracketed(self):
+        for m in compute.LARGE:
+            p = compute.plan_streaming(m, ssd_gbs=2.0)
+            self.assertLessEqual(p["uniform"]["est_tok_s"], p["hot_experts"]["est_tok_s"])
+            self.assertEqual(p["uniform"]["bottleneck"], "ssd")          # 16 GB RAM: all three need SSD streaming
+            fast = compute.plan_streaming(m, ssd_gbs=6.0)["uniform"]["est_tok_s"]
+            self.assertGreater(fast, p["uniform"]["est_tok_s"])          # faster SSD ⇒ faster, monotone
+        r = compute.min_ram_for_residency("nemotron-3.5-bolt-74b-a9b-24gb")
+        self.assertEqual(r["next_standard_size_gb"], 24)
+        self.assertEqual(r["est_at_that_ram"]["bottleneck"], "ram")
+        self.assertGreaterEqual(compute.min_ram_for_residency("edge0-145b-q3k")["next_standard_size_gb"], 48)

@@ -1,0 +1,173 @@
+<#
+  RENAT PC runner — executes ONLY allowlisted, typed jobs dropped into .\jobs\*.json (written by RENAT development agent).
+  Start once:   powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\AI-Work\renat-pc\runner.ps1"
+  Stop:         close the window (or create .\STOP).
+  Never runs arbitrary shell. Downloads only from official allowlisted URLs. Servers bind to 127.0.0.1 only.
+  Every job writes .\results\<id>.json ; heartbeat in .\results\heartbeat.json ; log in .\runner.log
+#>
+$ErrorActionPreference = "Stop"
+$Root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Jobs = Join-Path $Root "jobs"; $Res = Join-Path $Root "results"; $Done = Join-Path $Root "jobs-done"
+$Tools = Join-Path $Root "tools"
+# models live on the NVMe D: drive when present (C: is nearly full); override with models-root.txt
+$Models = "D:\renat-models"; $mr = Join-Path $Root "models-root.txt"; if (Test-Path $mr) { $Models = (Get-Content $mr -Raw).Trim() }
+if (-not (Test-Path (Split-Path -Qualifier $Models))) { $Models = Join-Path $Root "models" }
+foreach ($d in @($Jobs, $Res, $Done, $Tools, $Models)) { New-Item -ItemType Directory -Force -Path $d | Out-Null }
+$Log = Join-Path $Root "runner.log"
+function Log($m) { $line = "$(Get-Date -Format o) $m"; Add-Content -Path $Log -Value $line; Write-Host $line }
+
+$AllowedUrlPrefixes = @(
+  "https://github.com/ggml-org/llama.cpp/releases/download/",
+  "https://github.com/microsoft/diskspd/releases/download/",
+  "https://github.com/Edge0-AI/Edge0/releases/download/",
+  "https://huggingface.co/Qwen/", "https://huggingface.co/nvidia/", "https://huggingface.co/google/",
+  "https://huggingface.co/ggml-org/", "https://huggingface.co/Edge0/", "https://huggingface.co/api/models/"
+)
+$AllowedJsonPrefixes = @(
+  "https://api.github.com/repos/ggml-org/llama.cpp/releases", "https://api.github.com/repos/microsoft/diskspd/releases",
+  "https://api.github.com/repos/Edge0-AI/Edge0/releases", "https://huggingface.co/api/models/", "https://huggingface.co/api/models?"
+)
+$AllowedTools = @("llama-bench.exe", "llama-server.exe", "llama-cli.exe", "diskspd.exe", "nvidia-smi.exe", "llama-gguf-split.exe")
+$SafeArg = '^[A-Za-z0-9_\-\.=:,+/\\ ]{1,400}$'
+
+function Write-Result($id, $obj) {
+  $obj | ConvertTo-Json -Depth 8 | Set-Content -Encoding UTF8 -Path (Join-Path $Res "$id.json")
+}
+function Inside-Root($p) { $full = [IO.Path]::GetFullPath((Join-Path $Root $p)); if (-not $full.StartsWith($Root)) { throw "path escapes runner root: $p" }; return $full }
+function Inside-Models($p) { $full = [IO.Path]::GetFullPath((Join-Path $Models $p)); if (-not $full.StartsWith($Models)) { throw "path escapes models root: $p" }; $dir = Split-Path -Parent $full; New-Item -ItemType Directory -Force -Path $dir | Out-Null; return $full }
+function Find-Tool($name) {
+  if ($AllowedTools -notcontains $name) { throw "tool not allowlisted: $name" }
+  if ($name -eq "nvidia-smi.exe") { return (Get-Command nvidia-smi.exe).Source }
+  $t = Get-ChildItem -Path $Tools -Recurse -Filter $name -ErrorAction SilentlyContinue | Select-Object -First 1
+  if (-not $t) { throw "tool not installed: $name" }; return $t.FullName
+}
+function Check-Args($a) { foreach ($x in $a) { if ("$x" -notmatch $SafeArg) { throw "unsafe argument: $x" }; if ("$x" -match '\.\.') { throw "path traversal: $x" } } }
+
+function Job-Probe() {
+  $gpu = $null; try { $gpu = (& nvidia-smi.exe --query-gpu=name,driver_version,memory.total,memory.used,compute_cap,pcie.link.gen.current,pcie.link.width.current --format=csv,noheader) -join ";" } catch { $gpu = "nvidia-smi failed: $_" }
+  $smiHead = ""; try { $smiHead = ((& nvidia-smi.exe) | Select-Object -First 4) -join " | " } catch {}
+  $cpu = $null; try { $c0 = Get-CimInstance Win32_Processor | Select-Object -First 1; $cpu = @{ name = $c0.Name; cores = $c0.NumberOfCores; threads = $c0.NumberOfLogicalProcessors; mhz = $c0.MaxClockSpeed } } catch { $cpu = "error: $_" }
+  $mem = @(); try { $mem = @(Get-CimInstance Win32_PhysicalMemory | ForEach-Object { @{ capacity_gb = [math]::Round($_.Capacity / 1GB, 1); speed = $_.Speed; configured = $_.ConfiguredClockSpeed } }) } catch { $mem = "error: $_" }
+  $os = Get-CimInstance Win32_OperatingSystem
+  $disks = @(); try { $disks = @(Get-PhysicalDisk | ForEach-Object { @{ name = $_.FriendlyName; media = "$($_.MediaType)"; bus = "$($_.BusType)"; size_gb = [math]::Round($_.Size / 1GB) } }) } catch { $disks = "error: $_" }
+  $vols = @(); try { $vols = @(Get-PSDrive -PSProvider FileSystem | ForEach-Object { @{ drive = $_.Name; free_gb = [math]::Round($_.Free / 1GB, 1); used_gb = [math]::Round($_.Used / 1GB, 1) } }) } catch { $vols = "error: $_" }
+  $page = @(); try { $page = @(Get-CimInstance Win32_PageFileUsage | ForEach-Object { @{ name = $_.Name; alloc_mb = $_.AllocatedBaseSize } }) } catch {}
+  $have = @{}; foreach ($c in @("python", "py", "git", "ollama", "curl.exe", "tar.exe")) { $have[$c] = [bool](Get-Command $c -ErrorAction SilentlyContinue) }
+  $pyv = ""; try { $pyv = (& python --version 2>&1) -join "" } catch {}
+  return @{ gpu = $gpu; nvidia_smi_head = $smiHead; cpu = $cpu; memory_modules = $mem; ram_total_gb = [math]::Round($os.TotalVisibleMemorySize / 1MB, 2);
+            ram_free_gb = [math]::Round($os.FreePhysicalMemory / 1MB, 2); os = "$($os.Caption) $($os.Version)"; disks = $disks; volumes = $vols; pagefile = $page;
+            commands = $have; python_version = $pyv; root = $Root }
+}
+
+function Job-Fetch($a) {
+  $url = "$($a.url)"; $ok = $false; foreach ($p in $AllowedUrlPrefixes) { if ($url.StartsWith($p)) { $ok = $true } }
+  if (-not $ok) { throw "url not allowlisted: $url" }
+  $dest = Inside-Models $a.name; if ($a.kind -eq "tool") { $dest = Inside-Root ("tools\" + $a.name) }
+  $drive = (Split-Path -Qualifier $dest).TrimEnd(":"); $free = (Get-PSDrive $drive).Free / 1GB
+  if ($a.min_free_gb -and $free -lt [double]$a.min_free_gb) { throw "not enough free space: $([math]::Round($free,1)) GB < $($a.min_free_gb) GB" }
+  $t0 = Get-Date
+  $cerr = Join-Path $Res "$($a.id).curl.txt"
+  $cp = Start-Process -FilePath "curl.exe" -ArgumentList @("-sS", "-L", "--fail", "--retry", "5", "--retry-delay", "5", "-C", "-", "-o", "`"$dest`"", "`"$url`"") -NoNewWindow -Wait -PassThru -RedirectStandardError $cerr
+  if ($cp.ExitCode -ne 0) { throw "curl exit $($cp.ExitCode): $((Get-Content $cerr -Raw -ErrorAction SilentlyContinue))" }
+  $sec = ((Get-Date) - $t0).TotalSeconds
+  $hash = (Get-FileHash -Algorithm SHA256 -Path $dest).Hash.ToLower()
+  if ($a.sha256 -and $hash -ne "$($a.sha256)".ToLower()) { throw "sha256 mismatch: $hash" }
+  return @{ path = $dest; bytes = (Get-Item $dest).Length; sha256 = $hash; seconds = [math]::Round($sec, 1); url = $url; free_gb_after = [math]::Round((Get-PSDrive $drive).Free / 1GB, 1) }
+}
+
+function Job-FetchJson($a) {
+  $url = "$($a.url)"; $ok = $false; foreach ($p in $AllowedJsonPrefixes) { if ($url.StartsWith($p)) { $ok = $true } }
+  if (-not $ok) { throw "json url not allowlisted: $url" }
+  $r = Invoke-WebRequest -UseBasicParsing -Uri $url -TimeoutSec 60 -Headers @{ "User-Agent" = "renat-pc-runner" }
+  $txt = $r.Content; if ($txt.Length -gt 400000) { $txt = $txt.Substring(0, 400000) }
+  return @{ status = $r.StatusCode; body = $txt }
+}
+
+function Job-Unzip($a) {
+  $src = Inside-Root ("tools\" + $a.archive); $dst = Inside-Root ("tools\" + $a.dest)
+  Expand-Archive -Force -Path $src -DestinationPath $dst
+  return @{ dest = $dst; files = (Get-ChildItem -Recurse $dst | Select-Object -First 80 | ForEach-Object { $_.FullName.Substring($dst.Length) }) }
+}
+
+function Resolve-ModelArgs($argsIn) {
+  $out = @(); foreach ($x in $argsIn) { $s = "$x"; if ($s.StartsWith("MODEL:")) { $s = Inside-Models $s.Substring(6) } ; if ($s.StartsWith("TOOL:")) { $s = Inside-Root ("tools\" + $s.Substring(5)) }; $out += $s }; return $out
+}
+
+function Job-Run($a) {
+  $exe = Find-Tool $a.tool; $argv = @(); if ($a.args) { $argv = @($a.args) }; Check-Args $argv; $argv = Resolve-ModelArgs $argv
+  if ($a.tool -eq "llama-server.exe") { throw "use server_start for llama-server" }
+  $timeout = 1800; if ($a.timeout_s) { $timeout = [int]$a.timeout_s }
+  $outF = Join-Path $Res "$($a.id).stdout.txt"; $errF = Join-Path $Res "$($a.id).stderr.txt"
+  $p = Start-Process -FilePath $exe -ArgumentList $argv -NoNewWindow -PassThru -RedirectStandardOutput $outF -RedirectStandardError $errF
+  if (-not $p.WaitForExit($timeout * 1000)) { $p.Kill(); throw "timeout after $timeout s" }
+  return @{ exit = $p.ExitCode; stdout_tail = (Get-Content $outF -Tail 120 -ErrorAction SilentlyContinue) -join "`n"; stderr_tail = (Get-Content $errF -Tail 60 -ErrorAction SilentlyContinue) -join "`n" }
+}
+
+$Server = $null
+function Job-ServerStart($a) {
+  if ($script:Server -and -not $script:Server.HasExited) { $script:Server.Kill(); Start-Sleep 2 }
+  $exe = Find-Tool "llama-server.exe"; $argv = @(); if ($a.args) { $argv = @($a.args) }; Check-Args $argv
+  if ($argv -contains "--host") { throw "host is fixed to 127.0.0.1" }
+  $argv = (Resolve-ModelArgs $argv) + @("--host", "127.0.0.1", "--port", "8080")
+  $log = Join-Path $Res "server.log"
+  $script:Server = Start-Process -FilePath $exe -ArgumentList $argv -NoNewWindow -PassThru -RedirectStandardOutput $log -RedirectStandardError (Join-Path $Res "server.err.log")
+  $ready = $false; for ($i = 0; $i -lt 600; $i++) { Start-Sleep 1; if ($script:Server.HasExited) { break }; try { $r = Invoke-WebRequest -UseBasicParsing -TimeoutSec 2 http://127.0.0.1:8080/health; if ($r.StatusCode -eq 200) { $ready = $true; break } } catch {} }
+  $vram = ""; try { $vram = (& nvidia-smi.exe --query-gpu=memory.used,memory.total --format=csv,noheader) -join ";" } catch {}
+  return @{ ready = $ready; exited = $script:Server.HasExited; pid = $script:Server.Id; seconds_to_ready = $i; vram = $vram; err_tail = (Get-Content (Join-Path $Res "server.err.log") -Tail 80 -ErrorAction SilentlyContinue) -join "`n" }
+}
+function Job-ServerStop() { if ($script:Server -and -not $script:Server.HasExited) { $script:Server.Kill() }; return @{ stopped = $true } }
+
+function Job-Http($a) {
+  $path = "$($a.path)"; if ($path -notmatch '^/[A-Za-z0-9_/\.\-]*$') { throw "bad path" }
+  $uri = "http://127.0.0.1:8080$path"; $t0 = Get-Date
+  if ($a.method -eq "POST") { $body = ($a.body | ConvertTo-Json -Depth 20 -Compress); $r = Invoke-WebRequest -UseBasicParsing -Method Post -Uri $uri -Body ([Text.Encoding]::UTF8.GetBytes($body)) -ContentType "application/json" -TimeoutSec 900 }
+  else { $r = Invoke-WebRequest -UseBasicParsing -Uri $uri -TimeoutSec 60 }
+  $vram = ""; try { $vram = (& nvidia-smi.exe --query-gpu=memory.used --format=csv,noheader) -join "" } catch {}
+  return @{ status = $r.StatusCode; seconds = [math]::Round(((Get-Date) - $t0).TotalSeconds, 2); body = $r.Content; vram_used = $vram }
+}
+
+function Job-Genesis($a) {
+  $repo = Inside-Root "renat-ai"; $sub = "$($a.subcommand)"
+  if (@("bench", "pc-plan", "grade") -notcontains $sub) { throw "genesis subcommand not allowlisted: $sub" }
+  $argv = @("-m", "genesis", $sub); if ($a.args) { Check-Args @($a.args); $argv += @($a.args) }
+  $outF = Join-Path $Res "$($a.id).stdout.txt"; $errF = Join-Path $Res "$($a.id).stderr.txt"
+  $p = Start-Process -FilePath "python" -ArgumentList $argv -WorkingDirectory $repo -NoNewWindow -PassThru -RedirectStandardOutput $outF -RedirectStandardError $errF
+  if (-not $p.WaitForExit(7200 * 1000)) { $p.Kill(); throw "timeout" }
+  return @{ exit = $p.ExitCode; stdout_tail = (Get-Content $outF -Tail 60) -join "`n"; stderr_tail = (Get-Content $errF -Tail 40 -ErrorAction SilentlyContinue) -join "`n" }
+}
+
+Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $Root "STOP")
+Log "runner started at $Root (pid $PID), models at $Models"
+while (-not (Test-Path (Join-Path $Root "STOP"))) {
+  @{ alive = (Get-Date -Format o); pid = $PID; server_running = [bool]($script:Server -and -not $script:Server.HasExited) } | ConvertTo-Json | Set-Content (Join-Path $Res "heartbeat.json")
+  foreach ($f in (Get-ChildItem $Jobs -Filter *.json | Sort-Object Name)) {
+    $id = $f.BaseName; $t0 = Get-Date
+    try {
+      $j = Get-Content $f.FullName -Raw | ConvertFrom-Json; $j | Add-Member -NotePropertyName id -NotePropertyValue $id -Force
+      Log "job $id type=$($j.type) start"
+      Write-Result $id @{ id = $id; status = "running"; started = (Get-Date -Format o) }
+      $t = "$($j.type)"
+      if ($t -eq "probe") { $out = Job-Probe }
+      elseif ($t -eq "fetch") { $out = Job-Fetch $j }
+      elseif ($t -eq "fetch_json") { $out = Job-FetchJson $j }
+      elseif ($t -eq "unzip") { $out = Job-Unzip $j }
+      elseif ($t -eq "run") { $out = Job-Run $j }
+      elseif ($t -eq "server_start") { $out = Job-ServerStart $j }
+      elseif ($t -eq "server_stop") { $out = Job-ServerStop }
+      elseif ($t -eq "http") { $out = Job-Http $j }
+      elseif ($t -eq "genesis") { $out = Job-Genesis $j }
+      elseif ($t -eq "self_update") { Move-Item -Force $f.FullName (Join-Path $Done $f.Name); Write-Result $id @{ id = $id; status = "ok"; result = "restarting" }; Log "self-update: restarting"; if ($script:Server -and -not $script:Server.HasExited) { $script:Server.Kill() }; Start-Process powershell -ArgumentList @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", (Join-Path $Root "runner.ps1")); exit }
+      elseif ($t -eq "ls_models") { $out = @(Get-ChildItem -Recurse $Models -File -ErrorAction SilentlyContinue | ForEach-Object { @{ path = $_.FullName.Substring($Models.Length); bytes = $_.Length } }) }
+      else { throw "unknown job type: $t" }
+      Write-Result $id @{ id = $id; status = "ok"; seconds = [math]::Round(((Get-Date) - $t0).TotalSeconds, 1); result = $out }
+      Log "job $id ok"
+    } catch {
+      Write-Result $id @{ id = $id; status = "error"; error = "$_"; seconds = [math]::Round(((Get-Date) - $t0).TotalSeconds, 1) }
+      Log "job $id error: $_"
+    }
+    Move-Item -Force $f.FullName (Join-Path $Done $f.Name)
+  }
+  Start-Sleep -Seconds 3
+}
+if ($script:Server -and -not $script:Server.HasExited) { $script:Server.Kill() }
+Log "runner stopped"

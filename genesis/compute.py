@@ -141,3 +141,54 @@ def qlora_vram_estimate(params_b: float, seq: int = 1024, rank: int = 16, hidden
     acts = layers * seq * hidden * 2 * 2 / 1e9 + seq * 151_000 * 2 * 2 / 1e9  # checkpointed acts + logits
     total = base + adapters + acts + 0.6
     return {"params_b": params_b, "seq": seq, "rank": rank, "est_vram_gb": round(total, 2), "estimate": True}
+
+
+# ====================================================================== large-model streaming tier (GPU / RAM / SSD)
+"""Three-tier residency model for MoE checkpoints larger than VRAM+RAM (Bolt 74B, Edge0 145B/120B).
+Per token, active expert bytes not resident in VRAM/RAM must be read from SSD. Two cache regimes bracket reality:
+uniform expert access (pessimistic) and skewed/hot-expert access with hit rate ≈ sqrt(resident fraction) (optimistic,
+roughly what a static expert profile + prerouter prefetch buys). Replace ssd_gbs with the PC's DiskSpd measurement."""
+
+LARGE = {
+    "nemotron-3.5-bolt-74b-a9b-24gb": {"file_gb": 22.0, "active_b": 9.0, "bpw": 2.4, "expert_frac": 0.85, "license": "OpenMDW-1.1",
+                                        "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF", "engine": "llama.cpp (official GGUF path)",
+                                        "notes": "hybrid Mamba-2/Transformer MoE; native 2-bit QAD; official llama.cpp + vLLM paths"},
+    "edge0-120b-q3k": {"file_gb": 30.0, "active_b": 10.0, "bpw": 3.4, "expert_frac": 0.9, "license": "Edge0 Community Model License 1.0 + Qwen Community License 1.0",
+                       "repo": "Edge0/Edge0-120B-q3k", "engine": "edge0-infer / edge0-strata only (CUDA 13; Turing support unverified)"},
+    "edge0-145b-q3k": {"file_gb": 43.8, "active_b": 10.12, "bpw": 3.4, "expert_frac": 0.9, "license": "Edge0 Community Model License 1.0 + Qwen Community License 1.0",
+                       "repo": "Edge0/Edge0-145B-q3k", "engine": "edge0-infer / edge0-strata only (CUDA 13; Turing support unverified)",
+                       "notes": "latent MoE 48 layers, 512 experts, top-10 + 1 shared"},
+}
+
+
+def plan_streaming(model: str, hw: str = "gtx1660s-6g", ssd_gbs: float = 2.0, ram_gb: float | None = None) -> dict:
+    h, m = HARDWARE[hw], LARGE[model]
+    vram = h["vram_gb"] - h["reserve_vram_gb"] - 0.6          # attention/KV/compute buffers for the dense part
+    ram = (ram_gb if ram_gb is not None else h["ram_gb"]) - h["reserve_ram_gb"]
+    resident = min(m["file_gb"], max(0.0, vram) + max(0.0, ram))
+    frac_res = resident / m["file_gb"]
+    active = m["active_b"] * m["bpw"] / 8                       # GB touched per token
+    act_exp = active * m["expert_frac"]
+    act_dense = active - act_exp
+    out = {"model": model, "file_gb": m["file_gb"], "resident_gb": round(resident, 1), "resident_frac": round(frac_res, 3),
+           "active_gb_per_token": round(active, 2), "ssd_gbs_assumed": ssd_gbs, "ram_gb": ram + h["reserve_ram_gb"],
+           "engine": m["engine"], "license": m["license"], "estimate": True}
+    for regime, hit in (("uniform", frac_res), ("hot_experts", min(1.0, frac_res ** 0.5))):
+        miss_gb = act_exp * (1 - hit)
+        t_gpu = act_dense / (h["vram_bandwidth_gbs"] * GPU_EFF)
+        t_ram = act_exp * hit / (h["ram_bandwidth_gbs"] * CPU_EFF)   # resident experts mostly computed on CPU
+        t_ssd = miss_gb / ssd_gbs if ssd_gbs else float("inf")
+        out[regime] = {"ssd_gb_per_token": round(miss_gb, 2), "est_tok_s": round(1 / (t_gpu + t_ram + t_ssd), 2),
+                       "bottleneck": max((("ssd", t_ssd), ("ram", t_ram), ("gpu", t_gpu)), key=lambda x: x[1])[0]}
+    return out
+
+
+def min_ram_for_residency(model: str, hw: str = "gtx1660s-6g") -> dict:
+    """Smallest system RAM (GB) so the whole checkpoint is resident (no SSD streaming), and the resulting estimate."""
+    h, m = HARDWARE[hw], LARGE[model]
+    vram = h["vram_gb"] - h["reserve_vram_gb"] - 0.6
+    need = m["file_gb"] - vram + h["reserve_ram_gb"]
+    sizes = [16, 24, 32, 48, 64, 96, 128]
+    ram = next(s for s in sizes if s >= need)
+    return {"model": model, "ram_needed_gb": round(need, 1), "next_standard_size_gb": ram,
+            "est_at_that_ram": plan_streaming(model, hw, ssd_gbs=2.0, ram_gb=ram)["uniform"]}
