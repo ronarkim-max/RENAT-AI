@@ -8,3 +8,6 @@
 4. 모델별 카드에 기반 ID, 가중치 버전/해시, 데이터 승인 버전, 학습 설정·시드, 평가, 한계, 이전 버전 및 롤백을 보존한다. 실제 파일은 외부 저장소에 두고 Git에는 불변 ID와 권리 정보만 둔다.
 
 [발전 이력](research/model-lineage.md) · [평가](EVALUATION.md)
+
+## 2026-12-04 창작 세계 경험 학습
+[Creative World Intelligence](research/development-plan/CREATIVE_WORLD_INTELLIGENCE.md)의 world revision, 상태/시드, 법칙/솔버, 예측, 개입, 실제 관측, 불확실성, 예술가 수정 diff/선호, 실패와 권리를 기존 학습 사례에 연결한다. 가상 데이터와 현장 관측을 구분하고 동일 세계/원리 가족의 평가 오염을 차단한다. 검색·도구·예측 모델과 가중치 효과를 독립 비교한다. 사용자 수정이나 생성 출력은 자동 학습하지 않고 권리·동의·검증을 유지한다.
