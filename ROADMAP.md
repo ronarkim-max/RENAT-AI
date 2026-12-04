@@ -14,3 +14,6 @@
 작업 순서: **독립 프로세스 복구** → **소리·영상 자원 경쟁 실험** → **창작 평가 세트와 비용 측정** → 첫 가중치 실험. 앞 단계의 실패는 [실패 기록](research/failures.md)에 남기고 다음 실험의 반증 조건으로 삼는다. 운영부서·자동 하달은 범위 밖이다.
 
 실행 설계는 [RENAT AI 연구개발 종합 계획 1–7단계](research/development-plan/README.md)에서 확인한다. 위 P0–P5는 실험 증거와 성숙도 판정에 사용한다.
+
+## 2026-12-04 공동 창작 세계 확장
+[Creative World Intelligence](research/development-plan/CREATIVE_WORLD_INTELLIGENCE.md)의 공동 UCE-001~005를 P1~P4에 병행 가능한 검증 트랙으로 추가한다. 기존 RI-001→RAI-R001→첫 자체 가중치 실험은 유지한다. 작은 2D/물리/공간 사례와 EGA 왕복을 먼저 검증하고 세계 예측·전문 인코더·솔버는 필요성이 입증될 때 확장한다. P5 독자 모델 목표 및 기존 승격/롤백 기준은 유지한다.
