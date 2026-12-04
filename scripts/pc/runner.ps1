@@ -35,10 +35,12 @@ function Write-Result($id, $obj) {
 }
 function Inside-Root($p) { $full = [IO.Path]::GetFullPath((Join-Path $Root $p)); if (-not $full.StartsWith($Root)) { throw "path escapes runner root: $p" }; return $full }
 function Inside-Models($p) { $full = [IO.Path]::GetFullPath((Join-Path $Models $p)); if (-not $full.StartsWith($Models)) { throw "path escapes models root: $p" }; $dir = Split-Path -Parent $full; New-Item -ItemType Directory -Force -Path $dir | Out-Null; return $full }
-function Find-Tool($name) {
+function Find-Tool($name, $dir = "llama") {
   if ($AllowedTools -notcontains $name) { throw "tool not allowlisted: $name" }
   if ($name -eq "nvidia-smi.exe") { return (Get-Command nvidia-smi.exe).Source }
-  $t = Get-ChildItem -Path $Tools -Recurse -Filter $name -ErrorAction SilentlyContinue | Select-Object -First 1
+  if ("$dir" -notmatch '^[A-Za-z0-9_\-]+$') { throw "bad tool_dir" }
+  $base = Join-Path $Tools $dir; if ($name -eq "diskspd.exe") { $base = Join-Path $Tools "diskspd" }
+  $t = Get-ChildItem -Path $base -Recurse -Filter $name -ErrorAction SilentlyContinue | Where-Object { $_.FullName -notmatch '\\(arm64|x86)\\' } | Select-Object -First 1
   if (-not $t) { throw "tool not installed: $name" }; return $t.FullName
 }
 function Check-Args($a) { foreach ($x in $a) { if ("$x" -notmatch $SafeArg) { throw "unsafe argument: $x" }; if ("$x" -match '\.\.') { throw "path traversal: $x" } } }
@@ -135,7 +137,8 @@ function Resolve-ModelArgs($argsIn) {
 }
 
 function Job-Run($a) {
-  $exe = Find-Tool $a.tool; $argv = @(); if ($a.args) { $argv = @($a.args) }; Check-Args $argv; $argv = Resolve-ModelArgs $argv
+  $td = "llama"; if ($a.tool_dir) { $td = "$($a.tool_dir)" }
+  $exe = Find-Tool $a.tool $td; $argv = @(); if ($a.args) { $argv = @($a.args) }; Check-Args $argv; $argv = Resolve-ModelArgs $argv
   if ($a.tool -eq "llama-server.exe") { throw "use server_start for llama-server" }
   $timeout = 1800; if ($a.timeout_s) { $timeout = [int]$a.timeout_s }
   $outF = Join-Path $Res "$($a.id).stdout.txt"; $errF = Join-Path $Res "$($a.id).stderr.txt"
@@ -147,7 +150,8 @@ function Job-Run($a) {
 $Server = $null
 function Job-ServerStart($a) {
   if ($script:Server -and -not $script:Server.HasExited) { $script:Server.Kill(); Start-Sleep 2 }
-  $exe = Find-Tool "llama-server.exe"; $argv = @(); if ($a.args) { $argv = @($a.args) }; Check-Args $argv
+  $td = "llama"; if ($a.tool_dir) { $td = "$($a.tool_dir)" }
+  $exe = Find-Tool "llama-server.exe" $td; $argv = @(); if ($a.args) { $argv = @($a.args) }; Check-Args $argv
   if ($argv -contains "--host") { throw "host is fixed to 127.0.0.1" }
   $argv = (Resolve-ModelArgs $argv) + @("--host", "127.0.0.1", "--port", "8080")
   $log = Join-Path $Res "server.log"
