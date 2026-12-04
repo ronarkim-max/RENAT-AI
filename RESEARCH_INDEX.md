@@ -1,5 +1,8 @@
 # 연구 인덱스
 
+> **2026-12-04 현행 개정:** RAI-FOUNDATION-2026-12-04: Nemotron 선정, 실측 미실행. 다음 행동 manifest/권리/호환성/자원 검증. [통합 전환 명세](research/development-plan/FOUNDATION_TRANSITION_2026-12-04.md).
+
+
 | ID | 문서 | 상태 | 다음 행동 |
 | --- | --- | --- | --- |
 | RI-001 | [상태 재현](research/ri-001-continuity.md) | 합성 회귀 15/15, 모델 호출 없음 | A → 별도 새 프로세스 B. 끊김·중복·마지막 정상 상태 검증 |

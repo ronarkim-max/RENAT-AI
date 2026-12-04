@@ -1,5 +1,8 @@
 # RENAT AI
 
+> **2026-12-04 현행 개정:** 차세대 주력은 Nemotron 74B. Qwen 0.1 및 실제 렌더는 renat-0.1 브랜치에 보고됐으며 Nemotron 실험은 미실행. [통합 전환 명세](research/development-plan/FOUNDATION_TRANSITION_2026-12-04.md).
+
+
 우리 가중치로 동작하는 다매체 창작 지능을 연구한다. 현재는 연구 저장소와 로컬 지식 코어의 초기 검증 단계다. 자체 모델 학습·공개·실제 작품 생성은 아직 하지 않았다.
 
 - 방향: [VISION](VISION.md), [ROADMAP](ROADMAP.md), [ARCHITECTURE](ARCHITECTURE.md)
