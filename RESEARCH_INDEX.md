@@ -8,3 +8,5 @@
 - G5: 저비용 추론·학습, 가중치 개조 및 sparse architecture 실험 미실행.
 - G6: 독립 기반 장기 목표.
 [실험](research/experiments.md) · [실패](research/failures.md) · [발견](research/findings.md) · [결정](research/decisions.md) · [계보](research/model-lineage.md). 과거 연구 계획은 커밋 06e03d8 참조; 현행 정책과 혼동 금지.
+
+- Hybrid Latent Reasoning: [연구 명세](research/development-plan/LATENT_REASONING.md) — 사용자 승인 연구 후보, 실험 미실행. G1 이후 모델 호환성 및 소형 검증을 거쳐 G5 구조 연구에 반영 가능.
