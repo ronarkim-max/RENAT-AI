@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "renat://ucr/0.1/edit",
+  "title": "UCR 0.1 edit transaction",
+  "type": "object",
+  "required": ["txn_id", "base_revision", "author", "ops"],
+  "properties": {
+    "txn_id": {"type": "string"},
+    "base_revision": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "author": {"type": "string", "pattern": "^(human(:.+)?|model:.+|agent:.+|table:.+)$"},
+    "intent_note": {"type": "string"},
+    "ops": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["op", "path"],
+            "properties": {"op": {"enum": ["set", "add", "remove"]}, "path": {"type": "string"}, "value": {}}}}
+  }
+}

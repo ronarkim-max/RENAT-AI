@@ -38,3 +38,15 @@
 | S-G1P-03 | LRT — Latent Reasoning Tuning (ICLR 2026), 코드 github.com/MobiusDai/LRT (권리 미확인, 미사용) | https://iclr.cc/virtual/2026/poster/10010844 |
 | S-G1P-04 | COCONUT (명세 등록) | https://arxiv.org/abs/2412.06769 |
 | S-G1P-05 | 관련 후보: LT-Tuning, INTACT(동결 backbone 잠재 추론), LiteReason, Soft Latent Thinking | https://arxiv.org/abs/2602.10229 ; https://arxiv.org/abs/2610.19568 ; https://arxiv.org/abs/2512.02240 ; https://arxiv.org/abs/2608.31069 |
+
+## Genesis G2-lowend 외부 자료 (2026-12-04 조회, 실측 아님)
+| ID | 자료 | 확인 근거 |
+| --- | --- | --- |
+| S-G2-01 | GTX 16 시리즈 Turing·Tensor Core 없음, 1660 7B Q4_0 41.35 tok/s | https://bestllmfor.com/guide/llm-gtx-1650-1660/ |
+| S-G2-02 | TU116 FP16 전용 코어(FP32 2배) | https://www.tomshardware.com/reviews/nvidia-geforce-gtx-1660-turing-tu116,6027.html |
+| S-G2-03 | 1660 SUPER 사양(CC 7.5, 336GB/s) | https://llmrun.dev/gpu/gtx-1660-super |
+| S-G2-04 | Qwen3.5 소형 모델(0.8–9B, Apache-2.0) 및 지수 | https://artificialanalysis.ai/articles/qwen3-5-small-models ; https://github.com/QwenLM/Qwen3.8 |
+| S-G2-05 | llama.cpp MoE 전문가 CPU 오프로딩 | https://huggingface.co/blog/Doctor-Shotgun/llamacpp-moe-offload-guide |
+| S-G2-06 | 1660 Ti 6GB에서 35B-A3B ~28 tok/s 보고 | https://pub.towardsai.net/a-gpu-poors-guide-to-local-llm-inference-in-2026-48d59cafd215 |
+| S-G2-07 | Tate collection metadata (CC0) | https://github.com/tategallery/collection (commit a51d8af) |
+| S-G2-08 | Renat Table V2 PR #3 UCE / Substrate 문서 | https://github.com/ronarkim-max/Renat-table-v2/pull/3 |

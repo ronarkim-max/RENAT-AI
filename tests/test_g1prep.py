@@ -198,9 +198,13 @@ class TestCorpus(unittest.TestCase):
                                 family=c["family"])
             st = corpus.corpus_stats(reg)
             self.assertEqual(st["train_eligible"], 0)
-            with self.assertRaises(ContractError):
-                corpus.curate_for_training(reg, "cr1", curator="agent:x", note="")
-            corpus.curate_for_training(reg, "cr1", curator="human:alice", note="good cycle")
+            pub = approval.keygen(Path(d) / "k.pem", "human:alice")
+            trust = {"human:alice": pub["public_key"]}
+            rec = next(r for r in reg.records() if r["id"] == "cr1")
+            with self.assertRaises(ContractError):  # unsigned
+                corpus.curate_for_training(reg, "cr1", approval={}, trust=trust, note="good cycle")
+            sig = approval.sign(Path(d) / "k.pem", "human:alice", approval.curation_payload(rec["hash"], "approve_train", "good cycle"))
+            corpus.curate_for_training(reg, "cr1", approval=sig, trust=trust, note="good cycle")
             self.assertEqual(corpus.corpus_stats(reg)["train_eligible"], 1)
 
     def test_blind_kit_and_ratings(self):

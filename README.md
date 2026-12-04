@@ -13,3 +13,5 @@ RENAT AI는 자체 가중치와 궁극적인 독자 기반 신경망을 갖는 �
 **Genesis G0 구현(브랜치 `genesis/g0`):** [G0 보고](research/genesis/G0.md) · [기술 조사](research/genesis/technology-scan-2026-12.md). 실행: `python3 -m unittest discover -s tests` · `python3 -m genesis g0`.
 
 **Genesis G1-prep(브랜치 `genesis/g1-prep`):** [보고](research/genesis/G1-prep.md) · [G1 런북](research/genesis/G1-runbook.md). `python3 -m genesis bench --planner reference` · `python3 -m genesis probe-sandbox`.
+
+**Genesis G2-lowend(브랜치 `genesis/g2-lowend`):** [보고](research/genesis/G2-lowend.md) · [PC 런북](research/genesis/PC-runbook.md) · [UCR 계약](research/genesis/UCR-contract.md). 바로 쓰기: `python3 -m genesis studio --open`.

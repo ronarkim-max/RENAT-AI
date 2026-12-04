@@ -77,3 +77,40 @@ def keyword_planner(brief: str) -> dict:
     if not plan["media"]:
         return NULL_PLAN
     return plan
+
+
+# ---------------------------------------------------------------- studio offline planner
+# Principle-aware media binding on top of keyword_planner (which stays frozen as the recorded baseline).
+NATIVE_MEDIUM = {("gray_scott", "image"): ("field_video", "field", "field"),
+                 ("kuramoto", "sound"): ("pulse_audio", "phases", "phases"),
+                 ("kuramoto", "space"): ("pointcloud", "phases", "phases"),
+                 ("damped_oscillator", "sound"): ("modal_audio", "excite", "energy")}
+
+
+def studio_planner(brief: str) -> dict:
+    """Offline planner for RENAT Studio: keyword principle choice + native media per principle + self-revision.
+    Built by the author with knowledge of Bench V2 briefs ⇒ its V2 score is contaminated like keyword_planner."""
+    from .analyze import revise
+    plan = keyword_planner(brief)
+    if plan is NULL_PLAN:
+        return plan
+    import copy
+    plan = copy.deepcopy(plan)
+    k = plan["laws"][0]["kind"]
+    for m in plan["media"]:
+        kind = {"granular_audio": "sound", "particle_video": "image", "light": "light", "pointcloud": "space"}.get(m["type"])
+        nat = NATIVE_MEDIUM.get((k, kind))
+        if not nat:
+            continue
+        t, port, src = nat
+        old_port = {"granular_audio": "density", "particle_video": "density", "light": "intensity", "pointcloud": "phases"}[m["type"]]
+        m["type"] = t
+        plan["routes"] = [r for r in plan["routes"] if r[1] != f"{m['id']}.{old_port}"]
+        if k == "damped_oscillator":
+            plan["laws"].append({"id": f"nm_{m['id']}", "kind": "linear_map", "mode": "artistic", "params": {"in_hi": 20.0}})
+            plan["routes"] += [[f"p0.{src}", f"nm_{m['id']}.in"], [f"nm_{m['id']}.out", f"{m['id']}.{port}"]]
+        else:
+            plan["routes"].append([f"p0.{src}", f"{m['id']}.{port}"])
+    used = {r[1].split(".")[0] for r in plan["routes"]} | {r[0].split(".")[0] for r in plan["routes"]}
+    plan["laws"] = [lw for lw in plan["laws"] if lw["id"] in used or lw["id"] == "p0"]
+    return revise(plan, steps=3, max_evals=16)["plan"]

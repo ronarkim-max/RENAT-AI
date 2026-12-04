@@ -43,3 +43,101 @@ def select_profile(env: dict) -> str:
     if env.get("gpu") and "24" in str(env["gpu"]):
         return "local-3090"
     return "dev-cpu"
+
+
+# ====================================================================== low-end planner (pc-gtx1660s)
+"""Memory/speed planner for consumer hardware. All outputs are ESTIMATES until measured with
+`llama-bench` on the target PC; the planner states its assumptions and calibration source."""
+
+HARDWARE = {
+    "gtx1660s-6g": {
+        "gpu": "NVIDIA GeForce GTX 1660 SUPER (TU116)", "compute_capability": "7.5", "vram_gb": 6.0,
+        "vram_bandwidth_gbs": 336.0, "tensor_cores": 0, "fp16": "dedicated FP16 units, 2x FP32 rate (~10 TFLOPS)",
+        "bf16": False, "int8_dp4a": True, "pcie": "3.0 x16",
+        "ram_gb": 16.0, "ram_bandwidth_gbs": 38.0,  # dual-channel DDR4-2400..3200 assumed; measure on the PC
+        "reserve_vram_gb": 0.8,  # CUDA context + compute buffers + desktop
+        "reserve_ram_gb": 4.5,   # OS + browser + RENAT studio
+        "notes": ["no Tensor Cores: FlashAttention-2 kernels (sm80+) and tensor-core GEMMs unavailable; llama.cpp "
+                  "uses MMQ/dp4a integer kernels and its non-tensor FA path",
+                  "no BF16: training must use FP16 mixed precision (loss scaling) or FP32",
+                  "6 GB VRAM: dense ≤ ~8B at 4-bit fully on GPU; MoE via --n-cpu-moe; 14B dense = split, slow"],
+    },
+}
+# llama.cpp GGUF average bits per weight (approximate, includes scales)
+BPW = {"Q8_0": 8.5, "Q6_K": 6.56, "Q5_K_M": 5.69, "Q4_K_M": 4.85, "IQ4_XS": 4.25, "Q3_K_M": 3.91,
+       "IQ3_XXS": 3.06, "Q2_K": 2.96, "IQ2_M": 2.7, "IQ2_XXS": 2.06, "native-4bit": 4.0}
+# decode efficiency vs. raw bandwidth, calibrated so a 7B Q4_0 (~4.5 bpw) on the GTX 1660 gives ~41 tok/s
+# (public llama.cpp CUDA benchmark, see research/genesis/G2-lowend.md)
+GPU_EFF, CPU_EFF = 0.48, 0.55
+
+MODELS = {
+    "qwen3.5-4b": {"params_b": 4.7, "active_b": 4.7, "kv_kib_tok": 32.0, "license": "Apache-2.0", "moe": False,
+                   "repo": "Qwen/Qwen3.5-4B", "role": "default chat+planner (fully on GPU)"},
+    "qwen3.5-9b": {"params_b": 9.7, "active_b": 9.7, "kv_kib_tok": 32.0, "license": "Apache-2.0", "moe": False,
+                   "repo": "Qwen/Qwen3.5-9B", "role": "quality mode (needs 3-bit to fit or CPU split)"},
+    "gemma-4-e4b": {"params_b": 8.0, "active_b": 4.5, "kv_kib_tok": 15.1, "license": "Apache-2.0", "moe": False,
+                    "repo": "google/gemma-4-E4B-it", "role": "multimodal (image/audio in) alternative",
+                    "note": "total parameter count incl. per-layer embeddings uncertain; size from QAT download"},
+    "nemotron-3.5-bolt-e4b": {"params_b": 8.0, "active_b": 4.5, "kv_kib_tok": 15.1, "license": "OpenMDW-1.1", "moe": False,
+                              "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB", "role": "instruction-following alternative",
+                              "fixed_quant": "native-4bit"},
+    "qwen3-14b": {"params_b": 14.8, "active_b": 14.8, "kv_kib_tok": 160.0, "license": "Apache-2.0", "moe": False,
+                  "repo": "Qwen/Qwen3-14B", "role": "14B dense research (CPU/GPU split)"},
+    "qwen3.6-35b-a3b": {"params_b": 35.0, "active_b": 3.0, "kv_kib_tok": 20.0, "license": "Apache-2.0", "moe": True,
+                        "expert_frac": 0.92, "repo": "Qwen/Qwen3.6-35B-A3B", "role": "large MoE via expert offload"},
+}
+
+
+def plan_model(model: str, quant: str, hw: str = "gtx1660s-6g", ctx: int = 8192) -> dict:
+    h, m = HARDWARE[hw], MODELS[model]
+    quant = m.get("fixed_quant", quant)
+    bpw = BPW[quant]
+    file_gb = m["params_b"] * bpw / 8 * 1.03
+    kv_gb = m["kv_kib_tok"] * 1024 * ctx / 1e9
+    vram = h["vram_gb"] - h["reserve_vram_gb"]
+    ram = h["ram_gb"] - h["reserve_ram_gb"]
+    plan = {"model": model, "quant": quant, "license": m["license"], "repo": m["repo"], "file_gb": round(file_gb, 2),
+            "kv_gb_at_ctx": round(kv_gb, 2), "ctx": ctx, "estimate": True}
+    active_gb = m["active_b"] * bpw / 8
+    if m["moe"]:
+        dense_gb = file_gb * (1 - m["expert_frac"])
+        expert_gb = file_gb * m["expert_frac"]
+        gpu_expert = max(0.0, vram - dense_gb - kv_gb)
+        cpu_expert = max(0.0, expert_gb - gpu_expert)
+        fits = cpu_expert <= ram
+        frac_cpu = cpu_expert / expert_gb if expert_gb else 0
+        act_expert = active_gb * m["expert_frac"]
+        t = (active_gb * (1 - m["expert_frac"]) + act_expert * (1 - frac_cpu)) / (h["vram_bandwidth_gbs"] * GPU_EFF) + \
+            act_expert * frac_cpu / (h["ram_bandwidth_gbs"] * CPU_EFF)
+        plan.update(fits=fits, placement=f"all layers -ngl 99, experts of ~{round(frac_cpu*100)}% layers on CPU (--n-cpu-moe)",
+                    gpu_gb=round(dense_gb + kv_gb + gpu_expert, 2), cpu_ram_gb=round(cpu_expert, 2),
+                    est_decode_tok_s=round(1 / t, 1) if fits else 0.0,
+                    flags=["-ngl", "99", "--n-cpu-moe", "<sweep>", "-fa", "on", "-ctk", "q8_0", "-ctv", "q8_0", "--no-mmap"])
+    else:
+        on_gpu = min(1.0, max(0.0, (vram - kv_gb) / file_gb))
+        cpu_gb = file_gb * (1 - on_gpu)
+        fits = cpu_gb <= ram
+        t = active_gb * on_gpu / (h["vram_bandwidth_gbs"] * GPU_EFF) + active_gb * (1 - on_gpu) / (h["ram_bandwidth_gbs"] * CPU_EFF)
+        plan.update(fits=fits, placement="fully on GPU" if on_gpu >= 0.999 else f"{round(on_gpu*100)}% layers on GPU (-ngl N), rest CPU",
+                    gpu_gb=round(file_gb * on_gpu + kv_gb, 2), cpu_ram_gb=round(cpu_gb, 2),
+                    est_decode_tok_s=round(1 / t, 1) if fits else 0.0,
+                    flags=["-ngl", "99" if on_gpu >= 0.999 else "<sweep>", "-fa", "on", "-ctk", "q8_0", "-ctv", "q8_0"])
+    return plan
+
+
+def lowend_shortlist(hw: str = "gtx1660s-6g") -> list[dict]:
+    combos = [("qwen3.5-4b", "Q4_K_M", 16384), ("qwen3.5-4b", "Q6_K", 8192), ("qwen3.5-9b", "Q4_K_M", 8192),
+              ("qwen3.5-9b", "IQ3_XXS", 8192), ("gemma-4-e4b", "Q4_K_M", 8192), ("nemotron-3.5-bolt-e4b", "native-4bit", 8192),
+              ("qwen3-14b", "Q4_K_M", 4096), ("qwen3-14b", "IQ3_XXS", 4096), ("qwen3.6-35b-a3b", "IQ2_XXS", 8192),
+              ("qwen3.6-35b-a3b", "Q3_K_M", 8192)]
+    return [plan_model(m, q, hw, c) for m, q, c in combos]
+
+
+def qlora_vram_estimate(params_b: float, seq: int = 1024, rank: int = 16, hidden: int = 2560, layers: int = 36) -> dict:
+    """Rough QLoRA (4-bit base, FP16 compute, gradient checkpointing, batch 1) VRAM estimate in GB."""
+    base = params_b * 4.5 / 8
+    lora_params = 2 * rank * hidden * 4 * layers  # q,k,v,o adapters
+    adapters = lora_params * (2 + 2 + 8) / 1e9    # fp16 weights + grads + fp32 Adam moments
+    acts = layers * seq * hidden * 2 * 2 / 1e9 + seq * 151_000 * 2 * 2 / 1e9  # checkpointed acts + logits
+    total = base + adapters + acts + 0.6
+    return {"params_b": params_b, "seq": seq, "rank": rank, "est_vram_gb": round(total, 2), "estimate": True}

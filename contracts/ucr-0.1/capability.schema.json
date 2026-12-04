@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "renat://ucr/0.1/capability",
+  "title": "Capability descriptor shared by UI / MCP / CLI",
+  "type": "object",
+  "required": ["name", "inputs", "outputs", "side_effects", "permissions", "time_domain", "verification", "rollback"],
+  "properties": {"name": {"type": "string", "pattern": "^[a-z_]+$"}, "permissions": {"type": "array", "items": {"type": "string"}}}
+}

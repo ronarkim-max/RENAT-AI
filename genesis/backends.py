@@ -106,6 +106,22 @@ class OpenAICompatBackend:
         compile_plan(plan)  # IR gate: raises ContractError on invalid programs
         return {"status": "ok", "plan": plan}
 
+    def chat(self, messages: list[dict], max_tokens: int = 800) -> str:
+        """Free-form conversation (no schema). Text is never executed; only plans pass the IR gate."""
+        if not self.loaded:
+            raise ContractError("backend not loaded")
+        data = self._post("/chat/completions", {"model": self.model, "temperature": 0.7, "max_tokens": max_tokens,
+                                                "messages": messages})
+        try:
+            return data["choices"][0]["message"]["content"]
+        except (KeyError, IndexError) as e:
+            raise ContractError(f"bad chat response: {e}") from e
+
+    def revise_plan(self, plan: dict, analysis: dict, instruction: str) -> dict:
+        msg = (f"Current plan_v2:\n{json.dumps(plan)}\n\nMeasured analysis of its execution:\n{json.dumps(analysis)[:4000]}\n\n"
+               f"Revise the plan. Instruction: {instruction or 'fix dead laws, silent or saturated media, weak causality'}")
+        return self.infer({"task": "plan_v2", "brief": msg})["plan"]
+
     def planner(self):
         return lambda brief: self.infer({"task": "plan_v2", "brief": brief})["plan"]
 

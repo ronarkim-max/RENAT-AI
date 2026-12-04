@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "renat://ucr/0.1/work",
+  "title": "UCR 0.1 work (exchange view of a Creative IR revision)",
+  "type": "object",
+  "required": ["ucr", "work", "version_lock", "world", "intent", "objects", "laws", "connections", "protected", "permissions", "rights", "modules", "extensions", "_ir", "content_sha256"],
+  "properties": {
+    "ucr": {"const": "0.1"},
+    "work": {"type": "object", "required": ["id", "revision", "lineage"],
+             "properties": {"id": {"type": "string"}, "revision": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                            "lineage": {"type": "array", "items": {"type": "object", "required": ["rev", "hash", "author"]}}}},
+    "version_lock": {"type": "object", "required": ["ir_schema", "executor"]},
+    "world": {"type": "object", "required": ["seed", "duration_s", "units", "time_bases", "coordinate_system"],
+              "properties": {"seed": {"type": "integer"}, "duration_s": {"type": "number", "exclusiveMinimum": 0},
+                             "time_bases": {"type": "array", "minItems": 3,
+                                            "items": {"type": "object", "required": ["id", "rate_hz"]}}}},
+    "objects": {"type": "array", "items": {"$ref": "#/$defs/object"}},
+    "laws": {"type": "array", "items": {"type": "object", "required": ["id", "kind", "mode", "source_domain", "params"],
+             "properties": {"mode": {"enum": ["physical", "artistic"]}}}},
+    "connections": {"type": "array", "items": {"type": "object", "required": ["from", "to", "latency_s"],
+                    "properties": {"from": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*\\.[A-Za-z_][A-Za-z0-9_]*$"},
+                                   "to": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*\\.[A-Za-z_][A-Za-z0-9_]*$"},
+                                   "latency_s": {"type": "number", "minimum": 0}}}},
+    "protected": {"type": "array", "items": {"type": "string"}},
+    "modules": {"type": "array", "items": {"type": "object",
+                "required": ["id", "source_ref", "source_sha256", "inputs", "outputs", "parameter_schema", "state_schema",
+                             "dependencies", "seed", "resource_bounds", "editability", "provenance", "test_report"]}},
+    "extensions": {"type": "object"},
+    "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  },
+  "$defs": {
+    "port": {"type": "object", "required": ["name", "type", "unit", "range", "time_base"],
+             "properties": {"time_base": {"enum": ["audio", "frame", "control"]}}},
+    "object": {"type": "object", "required": ["id", "role", "type", "params", "ports", "editability"],
+               "properties": {"role": {"enum": ["source", "law", "medium"]},
+                              "ports": {"type": "object", "required": ["in", "out"],
+                                        "properties": {"in": {"type": "array", "items": {"$ref": "#/$defs/port"}},
+                                                       "out": {"type": "array", "items": {"$ref": "#/$defs/port"}}}}}}
+  }
+}

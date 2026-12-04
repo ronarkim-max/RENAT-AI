@@ -30,3 +30,10 @@
 - 연구 코드는 strong 샌드박스에서만 실행. 평가는 샌드박스 예측 + 신선 프로세스 채점.
 - Hybrid Latent Reasoning: 소형 실험에서 기본 경로 변경 근거 없음 → 언어 경로 유지, G1 대형 재현 대기.
 - 신규 의존성: jax(CPU), cryptography. 대형 모델 다운로드·임대 비용은 승인 전 미실행.
+
+## D-G2-2026-12-04 — 저사양 우선 실사용 경로 (에이전트 제안, 사용자 검토 대기)
+- 실사용 기본: GTX 1660S에서 Qwen3.5-4B Q4_K_M(GPU 전량) + RENAT Studio. 품질 모드 9B IQ3_XXS, 대형 연구 35B-A3B IQ2_XXS + --n-cpu-moe. 모두 PC 실측 후 확정.
+- 자체 seq 트랜스포머 확장 중단(연구 체크포인트 보존). 독자 가중치는 서명 큐레이션 데이터 기반 renat-derived QLoRA부터.
+- Hybrid Latent Reasoning 연구 우선순위 하향, 언어 경로 유지.
+- 데이터 큐레이션도 서명 승인 필수, 신뢰 루트는 저장소·/tmp 밖 + 권한 + SHA-256 핀.
+- Table V2와는 UCR 0.1 제안으로 계약; Table 저장소 무수정.

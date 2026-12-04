@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "renat://ucr/0.1/execution",
+  "title": "UCR 0.1 execution record (observed vs predicted vs estimated)",
+  "type": "object",
+  "required": ["ucr", "run_id", "work_revision", "executor", "seed", "observed", "predicted", "estimated"],
+  "properties": {
+    "observed": {"type": "object", "required": ["observations", "artifacts"]},
+    "predicted": {"type": "object"},
+    "estimated": {"type": "object"}
+  }
+}

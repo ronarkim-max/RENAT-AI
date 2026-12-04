@@ -90,15 +90,22 @@ def add_revision(reg, rid: str, *, parent: str, failure: str, fix: str, before: 
                                         "by": "creative-bench-v2"}})
 
 
-def curate_for_training(reg, creation_id: str, *, curator: str, note: str) -> dict:
-    """The ONLY path from a model creation into training data: an explicit curated evidence record."""
-    if not curator.startswith("human:"):
-        raise ContractError("curation into training requires a human curator")
-    src = next((r for r in reg.records() if r["id"] == creation_id), None)
+def curate_for_training(reg, creation_id: str, *, approval: dict, trust: dict[str, str] | None = None, note: str = "") -> dict:
+    """The ONLY path from a model/agent creation into training data: a SIGNED human curation decision
+    (genesis.approval.curation_payload) bound to the exact record hash. Nonces are single-use."""
+    from . import approval as _approval
+    trust = trust if trust is not None else _approval.load_trust_root()
+    recs = reg.records()
+    src = next((r for r in recs if r["id"] == creation_id), None)
     if src is None or src["kind"] != "creation" or src["verification"]["status"] != "passed":
         raise ContractError("only verified creations can be curated")
+    used = {r.get("curation", {}).get("nonce") for r in recs if r.get("curation")}
+    curator = _approval.verify_action(approval, trust, action="curate",
+                                      binding={"record_hash": src["hash"], "decision": "approve_train",
+                                               "note_sha256": sha256_obj(note)}, used_nonces=used)
     return reg.append({"id": f"curated-{creation_id}", "kind": "evidence", "origin": "human", "task": src["task"],
                        "family": src["family"], "split": "train", "derived_from": src["hash"], "note": note,
+                       "curation": {"by": curator, "nonce": approval["payload"]["nonce"], "signature": approval["signature"]},
                        "rights": {"license": "self-generated", "consent": True, "uses": ["reference", "analysis", "train"]},
                        "verification": {"status": "passed", "by": curator}})
 

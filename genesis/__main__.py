@@ -283,6 +283,17 @@ def main(argv=None):
     sg.add_argument("--comparison", required=True, help="JSON file of the comparison report being approved")
     sg.add_argument("--out", required=True)
     sub.add_parser("probe-sandbox")
+    stp = sub.add_parser("studio", help="RENAT Studio — standalone creative runtime (127.0.0.1)")
+    stp.add_argument("--workspace", default="~/.renat/studio")
+    stp.add_argument("--port", type=int, default=7860)
+    stp.add_argument("--allow-remote", action="store_true")
+    stp.add_argument("--open", action="store_true")
+    pc = sub.add_parser("pc-plan", help="low-end hardware plan (default gtx1660s-6g)")
+    pc.add_argument("--hw", default="gtx1660s-6g")
+    pc.add_argument("--model")
+    pc.add_argument("--quant", default="Q4_K_M")
+    pc.add_argument("--ctx", type=int, default=8192)
+    pc.add_argument("--gguf", default="model.gguf")
     gr = sub.add_parser("grade", help="trusted grader for an untrusted plans file")
     gr.add_argument("--plans", required=True)
     a = ap.parse_args(argv)
@@ -300,6 +311,18 @@ def main(argv=None):
         signed = approval.sign(a.key, a.id, approval.payload(a.release, rec["checkpoint_sha256"], comp))
         Path(a.out).write_text(json.dumps(signed, indent=1))
         print(json.dumps({"written": a.out, "expires_at": signed["payload"]["expires_at"]}))
+    elif a.cmd == "studio":
+        from . import studio
+        studio.serve(a.workspace, a.port, a.allow_remote, a.open)
+    elif a.cmd == "pc-plan":
+        if a.model:
+            p = compute.plan_model(a.model, a.quant, a.hw, a.ctx)
+            flags = " ".join(x if x != "<sweep>" else ("24" if "moe" in " ".join(p["flags"]) else "28") for x in p["flags"])
+            p["llama_server"] = f"llama-server -m {a.gguf} -c {a.ctx} {flags} --host 127.0.0.1 --port 8080 --jinja"
+            p["sweep_hint"] = "replace the swept value: run llama-bench over it and keep the fastest that loads"
+            print(json.dumps(p, indent=1))
+        else:
+            print(json.dumps({"hardware": compute.HARDWARE[a.hw], "shortlist": compute.lowend_shortlist(a.hw)}, indent=1))
     elif a.cmd == "grade":
         from . import evalproc
         r = evalproc.grade_plans_file(a.plans)

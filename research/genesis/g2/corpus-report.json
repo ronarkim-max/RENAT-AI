@@ -1,0 +1,50 @@
+{
+ "tate": {
+  "rows": 69201,
+  "kept_time_based": 781
+ },
+ "cooccurrence": {
+  "single": {
+   "image": 653,
+   "light": 101,
+   "sound": 246,
+   "space": 29
+  },
+  "pairs": {
+   "image+sound": 229,
+   "image+light": 10,
+   "light+sound": 8,
+   "light+space": 5,
+   "image+space": 1
+  }
+ },
+ "seed_leak_check": {
+  "checked": 80,
+  "ngram": 4,
+  "overlap": 0
+ },
+ "engine": {
+  "n": 80,
+  "valid": 80,
+  "revised_better": 0,
+  "quality_before": 0.9815,
+  "quality_after": 0.9815
+ },
+ "corpus": {
+  "records": 875,
+  "by_kind": {
+   "source": 794,
+   "wiki": 1,
+   "creation": 80
+  },
+  "train_eligible": 781,
+  "excluded": {
+   "not_train_split": 94
+  },
+  "sources_reference_only": 9,
+  "mean_creation_score": 0.98148375
+ },
+ "chain": 875,
+ "seconds": 51.6,
+ "export": "refused: no curated examples to export (curation requires a signed human approval)"
+}
