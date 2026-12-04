@@ -21,3 +21,5 @@
 - 잠금 평가 `plan-rai-v1`, `plan-rai-probe-v1` 생성(locked_by agent, human_review pending). 기존 Creative Bench v0는 변경하지 않음.
 - 승격은 `human:` 승인자만. 자체 tiny 모델은 후보로만 등록.
 - G1 후보 압축 제안: Nemotron 3.5 Bolt 74B-A9B vs Qwen3.8-27B(Apache-2.0) + 학습 스모크용 소형 Bolt. [기술 조사](genesis/technology-scan-2026-12.md)
+## D-LATENT-REASONING-2026-12-04
+사용자는 언어를 거치지 않는 사고에 관심을 표명하고 성능 저하 및 구현 난이도를 우려했으며, 하이브리드 잠재 추론 연구 후보의 기록을 승인했다. 기존 언어 추론을 보존하고 Soft Thinking/LRT 우선 소형 실험, COCONUT/Huginn 비교, 멀티모달 잠재 표현 장기 탐색. 실제 품질·효율 검증 없이 기본 추론 변경 금지. Absolute Zero/POET는 보조 참고. [상세 연구](development-plan/LATENT_REASONING.md).

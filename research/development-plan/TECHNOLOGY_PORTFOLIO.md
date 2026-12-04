@@ -18,3 +18,6 @@
 
 연구 참조 시작점(정확한 리비전과 호환성 재확인): https://github.com/noonghunna/club-3090 ; https://github.com/alesha-pro/inference-optimization-playbook ; https://github.com/kvcache-ai/ktransformers ; https://github.com/ggml-org/llama.cpp ; https://github.com/unslothai/unsloth ; https://github.com/arcee-ai/mergekit ; https://github.com/zjunlp/EasyEdit ; https://github.com/karpathy/autoresearch ; https://github.com/Continual-Intelligence/SEAL ; https://github.com/test-time-training/discover ; https://github.com/openai/parameter-golf ; https://github.com/KellerJordan/modded-nanogpt ; https://allenai.org/olmo . Sleep 논문 제목 Language Models Need Sleep: Learning to Self-Modify and Consolidate Memories, 공식 논문 및 구현 재확인 후 실험. 기타 개인 저장소/모델 카드/커뮤니티 실측은 출처 레지스트리에 검증 결과 기록.
 검열 제거 자체는 성능/창의성 근거가 아니며 도입 목적에서 제외. 권리 불명 교사 증류/가중치·출처 불명 실행 파일 사용 금지. 신기술은 별도 상시 시스템 대신 기존 계약의 선택적 구현으로 평가. 경쟁 후보가 탈락해도 근거와 재검토 조건을 보존한다.
+
+## 신규 우선 연구 — Hybrid Latent Reasoning
+사용자 승인 2026-12-04. 기존 언어 추론을 제거하지 않고 잠재 표현의 선택적 반복 처리와 언어 추론을 결합하는 연구. Soft Thinking, LRT를 우선 소규모 비교; COCONUT 및 Huginn은 대조 연구. 공통 멀티모달 표현은 장기 후보. 전체 아키텍처 교체 또는 능력 향상은 미승인·미검증. 상세: [LATENT_REASONING](LATENT_REASONING.md). Absolute Zero/POET는 이번 신규 우선 연구에서 제외하며 기존 자율 연구 체계의 보조 참고로만 유지.
