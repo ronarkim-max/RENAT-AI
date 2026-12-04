@@ -1,36 +1,12 @@
-# Creative World Intelligence — RENAT AI와 개방형 창작 세계
+# Creative World Intelligence — Genesis 공통 세계 계약
 
-> **2026-12-04 현행 개정:** 공동 UCE 계약·예술 전반 목표 유지. Nemotron 74B를 초기 주력으로 하고 장기 독자 sparse intelligence 및 멀티모달 구조를 검증 기반으로 개발. 실제 실행과 모델 예측 구분. [통합 전환 명세](FOUNDATION_TRANSITION_2026-12-04.md).
+현행 상위 계약: [Genesis](../../GENESIS.md) · [로드맵](../../ROADMAP.md) · [기술 포트폴리오](TECHNOLOGY_PORTFOLIO.md) · [전환](MIGRATION.md). 이전 명세는 Git 커밋 06e03d8166194fd8e553b6fab619b33cc06edccb에서 보존한다. 아래 내용은 신규 실행 계약이며 실험 완료 보고가 아니다.
 
-2026-12-04 · 사용자 승인에 따른 상위 연구 설계 개정. 구현/학습/시험 완료가 아니다.
-
-## 목표 및 공유 계약
-RENAT AI는 모든 예술적 행위와 아직 존재하지 않는 창작 방법을 수용할 수 있는 지능을 지향한다. 기존 초학제적 창의성, 미학·한국어 의도 이해, 독자 가중치 계보, ICP, Intelligence Continuity, Progressive Model Independence 및 최대 재사용/선택적 내재화를 유지한다. 예술적 가능성의 범위를 제한하지 않되 실제 지원·물리적 실현·안전성을 보편적으로 보장한다는 뜻은 아니다.
-상대 프로젝트 설계: [Renat Table V2 PR #3](https://github.com/ronarkim-max/Renat-table-v2/pull/3), [Universal Creative Environment](https://github.com/ronarkim-max/Renat-table-v2/blob/design/universal-creative-environment/docs/UNIVERSAL_CREATIVE_ENVIRONMENT.md). 현재 PR은 미병합이므로 합의 계약 및 실제 구현 리비전을 작업 전 재확인한다.
-Table의 Creative State/Typed Creative IR과 RENAT의 UCR을 하나의 버전 관리되는 작품 계약으로 정렬한다. 핵심 런타임은 AI 단독, Table, 채팅 앱/CLI에서 공유한다. AI는 작품의 설계·발견·연구·학습, Table과 공통 실행기는 편집·실행·계측·상태·복구를 담당한다. 별도 포맷, 엔진, 연구 하네스 중복 금지. AI 없이도 작품을 열고 직접 창작·편집·실행할 수 있어야 한다.
-
-## 핵심 능력과 연구 가설
-| 능력 | 연구 방향 | 반증/검증 |
-|---|---|---|
-| 의도 및 미학 | 철학적 브리프를 제약·열린 선택·감각적 목표로 해석; 정적 회화와 급진 실험을 모두 지원 | 사용자 짝비교, 보호 영역/직접 편집 보존, 취향 고착 방지 |
-| 초학제 전이 | 과학·인문·사회 원리의 실제 관계/불변량을 창작 세계에 이식 | 구조 제거, 원리 계열 홀드아웃, 작동/미학 분리 |
-| 세계/인과 추론 | 객체·상태·좌표·단위·시간·힘·관절·신호의 관계를 이해하고 개입 효과를 예측 | 실제 솔버/렌더/계측과 예측 차이, 간선 절제, 보존량과 허용 오차 |
-| 공간 추론 | 도면/실측과 3D 공간, 관람 시점, 동선, 장치 배치, 조명·투사·음향 근사 | 스케일/좌표 검증, 충돌·가림·경로·실측 차이, 안전 인증 금지 |
-| 역설계·프로그램 합성 | 원하는 현상에서 규칙·연산·모듈·편집기를 생성하고 실행하며 후보 비교 | 기존 연산 조합/단순 탐색/생성 자산 기준선; 실제 실행·재현·수정 가능성 |
-| 개방형 연구 및 발명 | 공개 탐색 엔진과 자체 검증으로 새로운 창작 도구, 매체와 규칙 발견 | 고정 예산, 신규성 조사, 독립 시험, 모듈 재사용/회귀/권리 |
-
-한 모델과 기존 도구로 먼저 검증한다. 별도 world model, 시각/음향 인코더, 전문 모델은 실패 원인과 실제 개선이 입증될 때만 추가한다. 학습형 world model은 미래 상태를 예측하는 후보이며 실제 실행/실측을 대체하지 않는다. 현실 물리, 변형 물리, 독자 예술 세계의 법칙을 명확히 구별한다.
-
-## 출력 및 편집
-Artwork(작품/자산), Generator(생성 프로그램/그래프), Operator(재사용 가능 연산), Interface(실제 capability에 바인딩된 편집 도구), Discovery(가설·반증·실험·출처·한계)를 함께 제공할 수 있게 한다. 필요 없는 출력은 강제하지 않는다. UCR에는 기존 그래프/시간/상태/신호/시드에 객체·좌표계·공간 단위·물리 제약·관절·장치·보정·불확실성 및 모듈 source ref/포트/파라미터/상태/권리/시험을 연결한다. 분해할 수 없는 자산/모델/플러그인은 opaque로 표시한다. AI는 사람이 수정한 revision/diff와 보호 범위를 읽고 부분 수정 후보를 낸다. 원본·Undo·분기·승인·독립 실행은 기존 계약 유지.
-
-## 증거와 학습
-실행 경험 단위: original intent, world schema/revision, initial state/seed, chosen laws/solver/version, predicted observation, intervention, actual observation, uncertainty/error, render/artifact refs, artist edit/diff and preference, rights, failure/rollback, family split. 모델의 설명과 실제 결과를 분리한다. 같은 세계의 변형이나 동일 원리 계열을 train/holdout에 혼입하지 않는다. 인간 수정과 실제 결과 중 동의·권리·독립 검증을 통과한 데이터만 SFT/선택적 증류/DPO/RLVR 등에 투입한다. 검색/도구 효과와 자체 가중치 효과를 분리하며 전시·실물 경험은 가상 실험과 구분한다. 수치 검증과 미학을 하나로 합치지 않는다.
-
-## Table 공동 수직 시험 (기존 초기 RAI-R001/RI-001 유지)
-- UCE-001: 2D 직접 그림 및 AI 부분 수정. 그림 자체와 레이어/벡터/브러시 및 원본 보존/재열기 검증.
-- UCE-002: 가상 바람→회전체 토크/각속도→기계 링크→음향·빛. 물리 단위·제약, 예측과 실행, 간선 절제, 수동 수정, 현실/예술 법칙 구분. 전문 유체 해석은 필요시만 선택. 실물 구동 별도 승인·전문 검증.
-- UCE-003: 제공된 도면·실측 치수의 전시 배치, 관객 시점/동선·투사/음향 미리보기. 단위·충돌·가림·장치 위치, 근사와 현장 오차 기록. 건축/소방/전기 등의 적합성 인증 불가.
-- UCE-004: AI 생성 시청각 규칙을 Table에서 노드/코드/매개변수/매체 변경 후 AI로 반환, 보호 영역/상태/실제 렌더/복구 검증.
-- UCE-005: 새 연산/타입/매체 등록 및 별도 작품에 재사용. 안전, 자원, 권리, 기존 회귀 테스트 유지.
-이 시험은 일반적 창작 능력의 표본이며 전 예술 기능 완성의 증거가 아니다. 6GB 환경에는 CPU·소형 모델·작은 오프라인 장면 위주, 3090은 확장 후보이며 비용·설치·외부 전송 승인 유지. 기존 계획의 재사용 도구는 실측 후 채택한다. 출처 후보: https://rapier.rs/ ; https://openusd.org/release/intro.html ; https://faust.grame.fr/ ; https://www.w3.org/TR/SVG2/ . 솔버나 엔진의 실제 기능/라이선스는 채택 전 확인한다.
+공통 창작 세계는 Genesis의 Creative World 계층이다. Intelligence Core가 의도를 해석하고 가설/법칙/도구를 발명하며, 결정적 실행 계층이 실제 작품을 만든다. 경험과 관측은 Experience에 돌아가고 검증된 능력만 Evolution을 통해 학습한다.
+공통 UCR/Creative IR에 world state, 시간/공간/좌표/단위, object, node/port, 물리·인과·사용자 지정 법칙, 제약, seed, revision, asset rights, tool/device permission, protected edit ranges를 둔다. 예측·시뮬레이션·렌더 결과·현장 관측·미학 판단을 분리. 실제 물리의 변형은 명시적 artistic mode; 안전한 장치 구동과 물리 검증을 우회하지 않는다.
+UCE-001: 정적 2D 표현과 부분 편집/보존.
+UCE-002: 바람-기계-소리/빛의 인과적 연쇄, 에너지/단위·대조 실험.
+UCE-003: 공간 전시와 좌표·관측·설치 제약.
+UCE-004: 생성 구조와 사용자 편집의 EGA 왕복, 보호구간·리플레이.
+UCE-005: 신규 생성 연산/법칙/편집기 발명과 재사용.
+기존 renat-0.1-cwi의 UCR 0.2/런타임/RAI-R001/UCE-002/004 성과는 재현·계약 검증 후 유지. Table V1 왕복과 Table V2 통합의 증거를 구분한다. Table V2는 별도 저장소의 현행 계약을 확인하고 사용자 승인 범위 내에서 연동한다. 하나의 실행/작품 포맷을 공유하며 AI 없는 창작과 원본 편집을 지원한다. 고정 평가·반사실 및 사람 미학 판단은 각 수직 사례의 통과 조건이다.
