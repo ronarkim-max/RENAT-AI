@@ -29,3 +29,6 @@
 사용자 승인: 1–7단계의 목표·평가·독자 모델 발전 방향은 유지하고 구현 수단을 최대 재사용 및 선택적 내재화 방식으로 최적화한다. Reuse First → 호환되는 경우 Merge Before Train → Search Before Train → Validate Before Learn → Internalize Selectively → Replace Progressively → Invent Where Necessary. 이미 작동하는 자체 기능은 명확한 이점 없이 교체하지 않는다. 공개 기술을 한꺼번에 설치하지 않고 각 단계의 동일 예산 대조 및 채택/탈락 기준을 적용한다.
 각 단계 말미의 추가 결정에는 GEPA/QD, Distilabel/공개 창의성 평가, MergeKit, Unsloth/TRL/선택 증류, 공개 인코더/ComfyUI, 기존 UI·외부 창작 도구, 공개 진화 탐색 후보를 연결했다. 링크는 기술 조사 출발점이며 실제 리비전·라이선스·하드웨어 지원은 도입 전 검증해야 한다. 새 비용·데이터 외부 전송·설치/권한은 기존 승인 정책을 따른다.
 창작 방향은 **직접 생성 + 기존 도구 제어 + 독자 알고리즘/프로시저럴 창작**의 선택적 혼합이다. [5단계](05-multimodal-creation.md) 및 [6단계](06-integration.md)의 UCR/공통 실행 계약으로 통합한다. 앱은 하나의 인터페이스이며 Renat Table, 독립 실행과 동일한 핵심 지능을 사용한다. 호환 도구는 실측 후 등록한다. 이 변경은 계획/결정이며 실제 라이브러리 도입·모델 훈련·앱 통합을 입증하지 않는다.
+
+## 2026-12-04 Creative World Intelligence 개정
+[상위 공동 명세](CREATIVE_WORLD_INTELLIGENCE.md)를 1~7단계 전체에 적용했다. 세계/인과/물리/공간/시간 추론, 역설계, 프로그램 합성, Artwork/Generator/Operator/Interface/Discovery 및 실제 관측 기반 학습을 강화한다. [Table V2 PR #3](https://github.com/ronarkim-max/Renat-table-v2/pull/3)의 UCE-001~005와 공통 UCR/실행 계약을 정렬한다. 기존 첫 실험과 0.1 자체 가중치 목표, 최대 재사용 전략 및 평가·권리·복구 기준은 유지한다. PR은 미병합이며 새 기능 구현 및 시험은 미완료다.
