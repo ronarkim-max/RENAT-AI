@@ -83,6 +83,47 @@ function Job-FetchJson($a) {
   return @{ status = $r.StatusCode; body = $txt }
 }
 
+$AllowedPip = @("numpy", "cryptography", "jsonschema")
+function Job-PipInstall($a) {
+  $pk = @($a.packages); foreach ($x in $pk) { if ($AllowedPip -notcontains "$x") { throw "package not allowlisted: $x" } }
+  $outF = Join-Path $Res "$($a.id).stdout.txt"; $errF = Join-Path $Res "$($a.id).stderr.txt"
+  $p = Start-Process -FilePath "python" -ArgumentList (@("-m", "pip", "install", "--user", "--disable-pip-version-check") + $pk) -NoNewWindow -Wait -PassThru -RedirectStandardOutput $outF -RedirectStandardError $errF
+  return @{ exit = $p.ExitCode; tail = (Get-Content $outF -Tail 8) -join "`n"; err = (Get-Content $errF -Tail 8 -ErrorAction SilentlyContinue) -join "`n" }
+}
+
+$Async = @{}
+function Job-FetchAsync($a) {
+  $url = "$($a.url)"; $ok = $false; foreach ($p in $AllowedUrlPrefixes) { if ($url.StartsWith($p)) { $ok = $true } }
+  if (-not $ok) { throw "url not allowlisted: $url" }
+  $dest = Inside-Models $a.name
+  $drive = (Split-Path -Qualifier $dest).TrimEnd(":"); $free = (Get-PSDrive $drive).Free / 1GB
+  if ($a.min_free_gb -and $free -lt [double]$a.min_free_gb) { throw "not enough free space: $([math]::Round($free,1)) GB" }
+  $cerr = Join-Path $Res "$($a.id).curl.txt"
+  $cp = Start-Process -FilePath "curl.exe" -ArgumentList @("-sS", "-L", "--fail", "--retry", "5", "--retry-delay", "5", "-C", "-", "-o", "`"$dest`"", "`"$url`"") -NoNewWindow -PassThru -RedirectStandardError $cerr
+  $script:Async[$a.name] = @{ proc = $cp; dest = $dest; url = $url; started = (Get-Date) }
+  return @{ started = $true; pid = $cp.Id; dest = $dest }
+}
+function Job-FetchFinalize($a) {
+  $e = $script:Async[$a.name]; if (-not $e) { throw "no async download named $($a.name)" }
+  $dest = $e.dest; $bytes = 0; if (Test-Path $dest) { $bytes = (Get-Item $dest).Length }
+  if (-not $e.proc.HasExited) { return @{ done = $false; bytes = $bytes; seconds = [math]::Round(((Get-Date) - $e.started).TotalSeconds) } }
+  if ($e.proc.ExitCode -ne 0) { throw "curl exit $($e.proc.ExitCode)" }
+  $hash = (Get-FileHash -Algorithm SHA256 -Path $dest).Hash.ToLower()
+  if ($a.sha256 -and $hash -ne "$($a.sha256)".ToLower()) { throw "sha256 mismatch: $hash" }
+  return @{ done = $true; bytes = $bytes; sha256 = $hash; seconds = [math]::Round(((Get-Date) - $e.started).TotalSeconds); path = $dest }
+}
+
+$Studio = $null
+function Job-StudioStart($a) {
+  if ($script:Studio -and -not $script:Studio.HasExited) { return @{ already = $true; pid = $script:Studio.Id } }
+  $repo = Inside-Root "renat-ai"; $ws = Join-Path $env:USERPROFILE ".renat\studio"
+  $script:Studio = Start-Process -FilePath "python" -ArgumentList @("-m", "genesis", "studio", "--workspace", "`"$ws`"", "--port", "7860") -WorkingDirectory $repo -NoNewWindow -PassThru -RedirectStandardOutput (Join-Path $Res "studio.log") -RedirectStandardError (Join-Path $Res "studio.err.log")
+  Start-Sleep 6
+  $ok = $false; try { $r = Invoke-WebRequest -UseBasicParsing -TimeoutSec 5 http://127.0.0.1:7860/api/status; $ok = ($r.StatusCode -eq 200) } catch {}
+  return @{ ok = $ok; pid = $script:Studio.Id; exited = $script:Studio.HasExited; err = (Get-Content (Join-Path $Res "studio.err.log") -Tail 30 -ErrorAction SilentlyContinue) -join "`n"; url = "http://127.0.0.1:7860/" }
+}
+function Job-StudioStop() { if ($script:Studio -and -not $script:Studio.HasExited) { $script:Studio.Kill() }; return @{ stopped = $true } }
+
 function Job-Unzip($a) {
   $src = Inside-Root ("tools\" + $a.archive); $dst = Inside-Root ("tools\" + $a.dest)
   Expand-Archive -Force -Path $src -DestinationPath $dst
@@ -157,6 +198,11 @@ while (-not (Test-Path (Join-Path $Root "STOP"))) {
       elseif ($t -eq "http") { $out = Job-Http $j }
       elseif ($t -eq "genesis") { $out = Job-Genesis $j }
       elseif ($t -eq "self_update") { Move-Item -Force $f.FullName (Join-Path $Done $f.Name); Write-Result $id @{ id = $id; status = "ok"; result = "restarting" }; Log "self-update: restarting"; if ($script:Server -and -not $script:Server.HasExited) { $script:Server.Kill() }; Start-Process powershell -ArgumentList @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", (Join-Path $Root "runner.ps1")); exit }
+      elseif ($t -eq "pip_install") { $out = Job-PipInstall $j }
+      elseif ($t -eq "fetch_async") { $out = Job-FetchAsync $j }
+      elseif ($t -eq "fetch_finalize") { $out = Job-FetchFinalize $j }
+      elseif ($t -eq "studio_start") { $out = Job-StudioStart $j }
+      elseif ($t -eq "studio_stop") { $out = Job-StudioStop }
       elseif ($t -eq "ls_models") { $out = @(Get-ChildItem -Recurse $Models -File -ErrorAction SilentlyContinue | ForEach-Object { @{ path = $_.FullName.Substring($Models.Length); bytes = $_.Length } }) }
       else { throw "unknown job type: $t" }
       Write-Result $id @{ id = $id; status = "ok"; seconds = [math]::Round(((Get-Date) - $t0).TotalSeconds, 1); result = $out }
@@ -170,4 +216,5 @@ while (-not (Test-Path (Join-Path $Root "STOP"))) {
   Start-Sleep -Seconds 3
 }
 if ($script:Server -and -not $script:Server.HasExited) { $script:Server.Kill() }
+if ($script:Studio -and -not $script:Studio.HasExited) { $script:Studio.Kill() }
 Log "runner stopped"
