@@ -17,3 +17,7 @@
 
 ## D-LATENT-REASONING-2026-12-04
 사용자는 언어를 거치지 않는 사고에 관심을 표명하고 성능 저하 및 구현 난이도를 우려했으며, 하이브리드 잠재 추론 연구 후보의 기록을 승인했다. 기존 언어 추론을 보존하고 Soft Thinking/LRT 우선 소형 실험, COCONUT/Huginn 비교, 멀티모달 잠재 표현 장기 탐색. 실제 품질·효율 검증 없이 기본 추론 변경 금지. Absolute Zero/POET는 보조 참고. [상세 연구](development-plan/LATENT_REASONING.md).
+
+
+## D-PC-EXECUTION-2026-12-04
+G2-lowend 후 사용자 승인: 로컬 모델 무료 다운로드·필요 의존성 설치·실행·평가·권리 확인 데이터 학습 실험. 유료 자원/외부 전송/인간 서명 대행은 제외. [실행 승인 범위](genesis/PC-APPROVAL.md).
