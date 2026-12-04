@@ -1,0 +1,34 @@
+# Local tool state and secrets
+.obsidian/
+.trash/
+.env*
+*.pem
+*.key
+__pycache__/
+node_modules/
+# Weights / private or unreviewed data / generated output
+/weights/
+/checkpoints/
+/datasets/
+/data/
+/outputs/
+/renders/
+/artifacts/
+/private/
+/raw/
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.npz
+*.npy
+*.parquet
+*.arrow
+*.zip
+*.wav
+*.flac
+*.mp3
+*.mp4
+*.mov
