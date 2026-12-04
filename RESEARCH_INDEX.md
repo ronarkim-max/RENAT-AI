@@ -8,3 +8,5 @@
 | 기록 | [실험](research/experiments.md) · [실패](research/failures.md) · [발견](research/findings.md) · [결정](research/decisions.md) · [계보](research/model-lineage.md) | 누적 | 새 증거와 검증 한계를 함께 남김 |
 
 새 실험은 [템플릿](research/TEMPLATE.md)을 복사해 제목에 ID를 붙이고 인덱스에 상태와 다음 행동 한 줄을 추가한다. 같은 질문을 반복할 때는 새 근거가 있는지 먼저 본다. 보호된 원본은 복사·동기화하지 않고 출처 ID와 해시로 찾는다. [초기 자료 출처](research/source-register.md).
+
+단계별 가설·실험·하드웨어·승격 기준은 [RENAT AI 연구개발 종합 계획 1–7단계](research/development-plan/README.md)에서 확인한다.
