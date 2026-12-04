@@ -7,6 +7,10 @@
 - 이어서 하기: [RESEARCH_INDEX](RESEARCH_INDEX.md), [작업 원칙](AGENTS.md)
 - 검증: 저장소 루트에서 `node scripts/knowledge-pack.mjs --verify` 또는 `node scripts/knowledge-pack.mjs` (로컬 읽기 및 출력만).
 
+## 로컬 연구 위키
+
+Windows에서 **Open Research Wiki.cmd**를 열면 Markdown과 JSON을 읽는 HTML 위키가 기본 브라우저에서 열립니다. 터미널에서는 `node wiki/server.mjs`로 실행합니다.
+
 ## GitHub ↔ Obsidian
 
 기존 Second-Brain 볼트 안의 `AgentOS/Projects/RENAT-AI`가 이 저장소의 Git 작업 사본이다. Obsidian에서 이 폴더의 Markdown을 열면 별도 복제본이 아니라 Git이 보는 바로 그 파일을 편집한다. 다른 기기에서는 같은 비공개 저장소를 원하는 볼트 하위에 클론한다. 새 문서의 내부 연결은 두 환경에서 모두 작동하는 상대 Markdown 링크를 쓴다.
