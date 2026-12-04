@@ -10,3 +10,6 @@
 새 실험은 [템플릿](research/TEMPLATE.md)을 복사해 제목에 ID를 붙이고 인덱스에 상태와 다음 행동 한 줄을 추가한다. 같은 질문을 반복할 때는 새 근거가 있는지 먼저 본다. 보호된 원본은 복사·동기화하지 않고 출처 ID와 해시로 찾는다. [초기 자료 출처](research/source-register.md).
 
 단계별 가설·실험·하드웨어·승격 기준은 [RENAT AI 연구개발 종합 계획 1–7단계](research/development-plan/README.md)에서 확인한다.
+
+## 공동 연구 트랙 (2026-12-04)
+[Creative World Intelligence](research/development-plan/CREATIVE_WORLD_INTELLIGENCE.md) — 사용자 승인 방향 및 미실행 가설. UCE-001~005 공동 평가와 세계/공간/물리 추론, 역설계, 신규 도구 발명 및 실험 경험 학습. 상대 Table V2 PR #3의 계약 상태를 확인하고 기존 RI-001/RAI-R001을 계속 진행한다.
