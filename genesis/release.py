@@ -1,6 +1,8 @@
-"""Release registry: candidate → (pre-registered gate + human approval) → active; rollback pointer.
+"""Release registry: candidate → (pre-registered gate + signed human approval) → active; rollback.
 
-There is no code path that promotes automatically. Research/experiment code never imports this.
+Promotion needs an Ed25519 approval (genesis.approval) from a key in the trust root, bound to the
+exact checkpoint hash and comparison report. There is no code path that promotes automatically,
+and the experiment sandbox cannot reach private keys (genesis.sandbox hides $HOME).
 """
 from __future__ import annotations
 
@@ -8,6 +10,7 @@ import json
 import time
 from pathlib import Path
 
+from . import approval as _approval
 from .util import ContractError, sha256_file
 
 
@@ -47,9 +50,10 @@ class ReleaseRegistry:
         self._write(d)
         return rec
 
-    def promote(self, rid: str, *, comparison: dict, approved_by: str) -> dict:
-        if not approved_by or not approved_by.startswith("human:"):
-            raise ContractError("promotion requires explicit human approval ('human:<name>')")
+    def promote(self, rid: str, *, comparison: dict, approval: dict | None, trust: dict[str, str] | None = None) -> dict:
+        if not approval:
+            raise ContractError("promotion requires a signed human approval")
+        trust = trust if trust is not None else _approval.load_trust_root()
         d = self._read()
         rec = next((r for r in d["releases"] if r["id"] == rid), None)
         if rec is None or rec["status"] != "candidate":
@@ -60,13 +64,17 @@ class ReleaseRegistry:
             raise ContractError(f"{rid} failed rights gate")
         if sha256_file(rec["checkpoint"]) != rec["checkpoint_sha256"]:
             raise ContractError(f"{rid} checkpoint changed after registration")
+        used = {h.get("nonce") for h in d["history"] if h.get("nonce")}
+        approved_by = _approval.verify(approval, trust, release_id=rid, checkpoint_sha256=rec["checkpoint_sha256"],
+                                       comparison=comparison, used_nonces=used)
         prev = d["active"]
         rec.update(status="active", approved_by=approved_by, rollback_to=prev)
         for r in d["releases"]:
             if r["id"] == prev:
                 r["status"] = "retired"
         d["active"] = rid
-        d["history"].append({"event": "promote", "id": rid, "from": prev, "by": approved_by})
+        d["history"].append({"event": "promote", "id": rid, "from": prev, "by": approved_by,
+                             "nonce": approval["payload"]["nonce"], "signature": approval["signature"]})
         self._write(d)
         return rec
 

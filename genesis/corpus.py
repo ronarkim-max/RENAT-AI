@@ -1,0 +1,171 @@
+"""RENAT Creative Corpus — built ON the Experience registry (no second store).
+
+Record kinds used: source (artwork / paper metadata + rights), creation (own executed work with
+IR hash, artifacts, bench grade), human_eval (blind ratings), revision (failure → fix, with diff).
+Rights are per-use: reference / analysis / train / redistribute. Unknown rights ⇒ reference only.
+Model-made creations are origin=model_output and never enter training automatically; a curated,
+human-verified derivative record is required (curate_for_training).
+"""
+from __future__ import annotations
+
+import csv
+import json
+import random
+import shutil
+from pathlib import Path
+
+import numpy as np
+
+from .util import ContractError, sha256_file, sha256_obj
+
+# Seed metadata (facts only, no content acquired). Rights = agent assessment, pending human legal review.
+SEED_SOURCES = [
+    {"id": "src-lotka-1925", "title": "Elements of Physical Biology", "creator": "Alfred J. Lotka", "year": 1925,
+     "type": "book", "principle": "lotka_volterra", "rights_note": "published 1925; public domain in the US (pre-1929)",
+     "license": "public-domain-us", "uses": ["reference", "analysis"]},
+    {"id": "src-volterra-1926", "title": "Fluctuations in the abundance of a species considered mathematically", "creator": "Vito Volterra",
+     "year": 1926, "type": "paper", "venue": "Nature 118", "principle": "lotka_volterra",
+     "rights_note": "1926 publication; US public domain", "license": "public-domain-us", "uses": ["reference", "analysis"]},
+    {"id": "src-kermack-1927", "title": "A contribution to the mathematical theory of epidemics", "creator": "W. O. Kermack, A. G. McKendrick",
+     "year": 1927, "type": "paper", "venue": "Proc. R. Soc. A 115", "principle": "sir",
+     "rights_note": "1927 publication; US public domain", "license": "public-domain-us", "uses": ["reference", "analysis"]},
+    {"id": "src-betz-1920", "title": "Das Maximum der theoretisch möglichen Ausnützung des Windes durch Windmotoren", "creator": "Albert Betz",
+     "year": 1920, "type": "paper", "principle": "wind_rotor", "rights_note": "1920 publication; US public domain",
+     "license": "public-domain-us", "uses": ["reference", "analysis"]},
+    {"id": "src-turing-1952", "title": "The chemical basis of morphogenesis", "creator": "Alan M. Turing", "year": 1952, "type": "paper",
+     "venue": "Phil. Trans. R. Soc. B 237", "principle": "gray_scott", "rights_note": "in copyright; cite only",
+     "license": "unknown", "uses": ["reference"]},
+    {"id": "src-pearson-1993", "title": "Complex patterns in a simple system", "creator": "John E. Pearson", "year": 1993, "type": "paper",
+     "venue": "Science 261", "principle": "gray_scott", "rights_note": "in copyright; cite only", "license": "unknown", "uses": ["reference"]},
+    {"id": "src-kuramoto-1975", "title": "Self-entrainment of a population of coupled non-linear oscillators", "creator": "Yoshiki Kuramoto",
+     "year": 1975, "type": "paper", "principle": "kuramoto", "rights_note": "in copyright; cite only", "license": "unknown",
+     "uses": ["reference"]},
+    {"id": "art-xenakis-pithoprakta", "title": "Pithoprakta", "creator": "Iannis Xenakis", "year": 1956, "type": "music",
+     "principle": "statistical mechanics (gas kinetics) → orchestral glissandi", "rights_note": "in copyright; describe/analyse only",
+     "license": "unknown", "uses": ["reference"]},
+    {"id": "art-lucier-room", "title": "I Am Sitting in a Room", "creator": "Alvin Lucier", "year": 1969, "type": "sound work",
+     "principle": "damped_oscillator (room resonance by re-recording)", "rights_note": "in copyright", "license": "unknown",
+     "uses": ["reference"]},
+    {"id": "art-reich-pendulum", "title": "Pendulum Music", "creator": "Steve Reich", "year": 1968, "type": "process music",
+     "principle": "pendulum dynamics + acoustic feedback", "rights_note": "in copyright", "license": "unknown", "uses": ["reference"]},
+    {"id": "art-jansen-strandbeest", "title": "Strandbeest", "creator": "Theo Jansen", "year": 1990, "type": "kinetic sculpture",
+     "principle": "wind_rotor (wind-powered linkage locomotion)", "rights_note": "in copyright", "license": "unknown",
+     "uses": ["reference"]},
+    {"id": "art-eliasson-weather", "title": "The weather project", "creator": "Olafur Eliasson", "year": 2003, "type": "light installation",
+     "principle": "monochromatic light + haze (atmospheric optics)", "rights_note": "in copyright", "license": "unknown",
+     "uses": ["reference"]},
+    {"id": "art-sims-creatures", "title": "Evolved Virtual Creatures", "creator": "Karl Sims", "year": 1994, "type": "simulation art",
+     "principle": "evolutionary search + rigid-body physics", "rights_note": "in copyright", "license": "unknown", "uses": ["reference"]},
+]
+
+
+def add_source(reg, meta: dict) -> dict:
+    lic = meta.get("license", "unknown")
+    uses = meta.get("uses", ["reference"])
+    if lic == "unknown" and set(uses) - {"reference"}:
+        raise ContractError(f"{meta['id']}: unknown rights allow reference only")
+    return reg.append({"id": meta["id"], "kind": "source", "origin": "public_licensed" if lic != "unknown" else "human",
+                       "task": meta["title"], "principle": meta.get("principle", ""), "summary": json.dumps(meta, ensure_ascii=False),
+                       "family": f"source-{meta.get('principle', 'misc')}", "split": "dev",
+                       "rights": {"license": lic, "consent": lic != "unknown", "uses": uses, "note": meta.get("rights_note", ""),
+                                  "review": "pending-human-legal-review"},
+                       "verification": {"status": "unverified", "by": "agent-metadata"}})
+
+
+def add_creation(reg, cid: str, *, plan: dict, ir_hash: str, artifacts: dict, grade: dict | None, author: str,
+                 brief: str, family: str) -> dict:
+    # anything not made by a human (model or agent) is model_output: never auto-trained
+    origin = "human" if author.startswith("human") else "model_output"
+    return reg.append({"id": cid, "kind": "creation", "origin": origin, "task": brief, "family": family, "split": "dev",
+                       "plan_hash": sha256_obj(plan), "ir_hash": ir_hash, "artifacts": artifacts, "grade": grade,
+                       "author": author, "rights": {"license": "self-generated", "consent": True, "uses": ["reference", "analysis"]},
+                       "verification": {"status": "passed" if grade and grade.get("valid") else "failed", "by": "creative-bench-v2"}})
+
+
+def add_revision(reg, rid: str, *, parent: str, failure: str, fix: str, before: dict, after: dict, family: str) -> dict:
+    return reg.append({"id": rid, "kind": "revision", "origin": "simulation", "task": f"revise {parent}", "family": family,
+                       "split": "dev", "parent": parent, "failure": failure, "fix": fix, "before": before, "after": after,
+                       "rights": {"license": "self-generated", "consent": True, "uses": ["reference", "analysis"]},
+                       "verification": {"status": "passed" if after.get("score", 0) > before.get("score", 0) else "failed",
+                                        "by": "creative-bench-v2"}})
+
+
+def curate_for_training(reg, creation_id: str, *, curator: str, note: str) -> dict:
+    """The ONLY path from a model creation into training data: an explicit curated evidence record."""
+    if not curator.startswith("human:"):
+        raise ContractError("curation into training requires a human curator")
+    src = next((r for r in reg.records() if r["id"] == creation_id), None)
+    if src is None or src["kind"] != "creation" or src["verification"]["status"] != "passed":
+        raise ContractError("only verified creations can be curated")
+    return reg.append({"id": f"curated-{creation_id}", "kind": "evidence", "origin": "human", "task": src["task"],
+                       "family": src["family"], "split": "train", "derived_from": src["hash"], "note": note,
+                       "rights": {"license": "self-generated", "consent": True, "uses": ["reference", "analysis", "train"]},
+                       "verification": {"status": "passed", "by": curator}})
+
+
+# ------------------------------------------------------------------ blind human evaluation kit
+def blind_kit(items: dict[str, Path], out_dir: Path, *, seed: int = 0, criteria=("coherence", "surprise", "preference")) -> dict:
+    """items: {condition_id: media file}. Writes anonymized copies + all pairs sheet; the key goes in a
+    separate file that must NOT be given to raters. Returns the key hash for the registry."""
+    out_dir = Path(out_dir)
+    rater = out_dir / "for_raters"
+    rater.mkdir(parents=True, exist_ok=True)
+    rng = random.Random(seed)
+    ids = list(items)
+    codes = rng.sample(range(100, 999), len(ids))
+    key = {}
+    for cid, code in zip(ids, codes):
+        src = Path(items[cid])
+        name = f"{code}{src.suffix}"
+        shutil.copy(src, rater / name)
+        key[name] = {"condition": cid, "sha256": sha256_file(src)}
+    names = sorted(key)
+    pairs = [(a, b) if rng.random() < 0.5 else (b, a) for i, a in enumerate(names) for b in names[i + 1:]]
+    rng.shuffle(pairs)
+    with open(rater / "pairs.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["pair", "left", "right", *[f"{c}_winner(left/right/tie)" for c in criteria], "rater_id", "consent(yes/no)"])
+        for i, (a, b) in enumerate(pairs):
+            w.writerow([i, a, b] + [""] * (len(criteria) + 2))
+    (out_dir / "KEY_DO_NOT_SHARE.json").write_text(json.dumps(key, indent=1))
+    (rater / "INSTRUCTIONS.txt").write_text(
+        "Open each pair, judge left vs right for every criterion (left/right/tie). Do not look up file origins.\n"
+        "Write your anonymous rater id and consent (yes) to allow storing your ratings for RENAT research.\n")
+    return {"n_items": len(ids), "n_pairs": len(pairs), "key_sha256": sha256_obj(key), "criteria": list(criteria)}
+
+
+def import_ratings(reg, kit_dir: Path, ratings_csv: Path, *, criteria=("coherence", "surprise", "preference")) -> dict:
+    key = json.loads((Path(kit_dir) / "KEY_DO_NOT_SHARE.json").read_text())
+    wins: dict[str, dict[str, float]] = {c: {} for c in criteria}
+    n = 0
+    with open(ratings_csv) as f:
+        for row in csv.DictReader(f):
+            if row.get("consent(yes/no)", "").strip().lower() != "yes":
+                continue
+            L, R = key[row["left"]]["condition"], key[row["right"]]["condition"]
+            for c in criteria:
+                v = row.get(f"{c}_winner(left/right/tie)", "").strip().lower()
+                for side, cond in (("left", L), ("right", R)):
+                    wins[c].setdefault(cond, 0.0)
+                    wins[c][cond] += 1.0 if v == side else 0.5 if v == "tie" else 0.0
+            n += 1
+            reg.append({"id": f"heval-{Path(kit_dir).name}-{n}", "kind": "human_eval", "origin": "human",
+                        "task": f"{L} vs {R}", "family": f"heval-{Path(kit_dir).name}", "split": "dev", "rater": row.get("rater_id"),
+                        "judgement": {c: row.get(f"{c}_winner(left/right/tie)") for c in criteria},
+                        "rights": {"license": "user-owned", "consent": True, "uses": ["reference", "analysis"]},
+                        "verification": {"status": "passed", "by": "rater-consent"}})
+    return {"ratings": n, "win_rate": {c: {k: round(v / max(1, sum(1 for _ in key) - 1) / max(1, n), 4) for k, v in w.items()}
+                                       for c, w in wins.items()}}
+
+
+def corpus_stats(reg) -> dict:
+    recs = reg.records()
+    kinds = {}
+    for r in recs:
+        kinds[r["kind"]] = kinds.get(r["kind"], 0) + 1
+    train_ok = reg.training_manifest()
+    return {"records": len(recs), "by_kind": kinds, "train_eligible": len(train_ok["records"]),
+            "excluded": train_ok["excluded"], "sources_reference_only": sum(1 for r in recs if r["kind"] == "source"
+                                                                             and r["rights"].get("uses") == ["reference"]),
+            "mean_creation_score": float(np.mean([r["grade"]["score"] for r in recs if r["kind"] == "creation" and r.get("grade")]))
+            if any(r["kind"] == "creation" and r.get("grade") for r in recs) else None}

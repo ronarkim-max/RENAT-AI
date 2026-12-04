@@ -123,7 +123,7 @@ def g0(out: Path, steps: int) -> dict:
     rel.register_candidate(mf.model_id, ckpt, mf.to_dict(), {"locked": ev["locked"]["comparison"]}, parent=None,
                            rights_gate=True)
     try:
-        rel.promote(mf.model_id, comparison=ev["locked"]["comparison"], approved_by="")
+        rel.promote(mf.model_id, comparison=ev["locked"]["comparison"], approval=None)
         auto = "PROMOTED (bug)"
     except ContractError as e:
         auto = f"refused: {e}"
@@ -223,6 +223,38 @@ def g0(out: Path, steps: int) -> dict:
     return rep
 
 
+def cmd_bench(a) -> dict:
+    from . import bench, planners
+    cases, refs, lock = bench.load_v2()
+    if a.planner == "null":
+        pl = planners.null_planner
+    elif a.planner == "keyword":
+        pl = planners.keyword_planner
+    elif a.planner == "reference":
+        by_brief = {c["brief"]: refs[c["id"]] for c in cases}
+        pl = by_brief.__getitem__
+    elif a.planner == "seq":
+        from . import plandsl, seq
+        params, cfg, vocab, _ = seq.load_params(a.checkpoint, a.sha256)
+        sp = seq.SeqPlanner(params, cfg, vocab)
+        outs = dict(zip([c["brief"] for c in cases], sp.generate_batch([c["brief"] for c in cases])))
+        pl = lambda b: plandsl.from_tokens(outs[b])  # noqa: E731
+    elif a.planner == "openai":
+        from .backends import OpenAICompatBackend, manifest_template
+        be = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, allow_remote=a.allow_remote)
+        be.load()
+        pl = be.planner()
+    else:
+        raise SystemExit(f"unknown planner {a.planner}")
+    rows = bench.run(pl, cases)
+    rep = {"bench": lock["name"], "grader_sha256": lock["grader_sha256"], "planner": a.planner,
+           "summary": bench.summarize(rows), "rows": rows}
+    if a.out:
+        Path(a.out).write_text(json.dumps(rep, indent=1, ensure_ascii=False))
+    print(json.dumps(rep["summary"], ensure_ascii=False))
+    return rep
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="genesis")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -231,9 +263,50 @@ def main(argv=None):
     g.add_argument("--steps", type=int, default=400)
     rp = sub.add_parser("replay")
     rp.add_argument("work")
+    b = sub.add_parser("bench", help="Creative Bench V2 (execution-graded)")
+    b.add_argument("--planner", default="keyword", choices=["null", "keyword", "reference", "seq", "openai"])
+    b.add_argument("--checkpoint")
+    b.add_argument("--sha256")
+    b.add_argument("--url", default="http://127.0.0.1:8080/v1")
+    b.add_argument("--model", default="local")
+    b.add_argument("--manifest", default="qwen3.8-27b")
+    b.add_argument("--allow-remote", action="store_true")
+    b.add_argument("--out")
+    k = sub.add_parser("keygen", help="HUMAN ONLY: create an approver key on your own machine")
+    k.add_argument("--out", required=True)
+    k.add_argument("--id", required=True)
+    sg = sub.add_parser("approve", help="HUMAN ONLY: sign a promotion for a registered candidate")
+    sg.add_argument("--registry", required=True)
+    sg.add_argument("--release", required=True)
+    sg.add_argument("--key", required=True)
+    sg.add_argument("--id", required=True)
+    sg.add_argument("--comparison", required=True, help="JSON file of the comparison report being approved")
+    sg.add_argument("--out", required=True)
+    sub.add_parser("probe-sandbox")
+    gr = sub.add_parser("grade", help="trusted grader for an untrusted plans file")
+    gr.add_argument("--plans", required=True)
     a = ap.parse_args(argv)
     if a.cmd == "replay":
         cmd_replay(a.work)
+    elif a.cmd == "bench":
+        cmd_bench(a)
+    elif a.cmd == "keygen":
+        from . import approval
+        print(json.dumps(approval.keygen(a.out, a.id)))
+    elif a.cmd == "approve":
+        from . import approval
+        rec = ReleaseRegistry(a.registry).get(a.release)
+        comp = json.loads(Path(a.comparison).read_text())
+        signed = approval.sign(a.key, a.id, approval.payload(a.release, rec["checkpoint_sha256"], comp))
+        Path(a.out).write_text(json.dumps(signed, indent=1))
+        print(json.dumps({"written": a.out, "expires_at": signed["payload"]["expires_at"]}))
+    elif a.cmd == "grade":
+        from . import evalproc
+        r = evalproc.grade_plans_file(a.plans)
+        print(json.dumps({k: v for k, v in r.items() if k != "rows"}, ensure_ascii=False))
+    elif a.cmd == "probe-sandbox":
+        from . import sandbox
+        print(json.dumps(sandbox.probe()))
     else:
         rep = g0(Path(a.out), a.steps)
         print(json.dumps({"report": str(Path(a.out) / "report.json"), "seconds": rep["seconds_total"]}))

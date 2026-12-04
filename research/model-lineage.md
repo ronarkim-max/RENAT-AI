@@ -16,3 +16,6 @@
 |---|---|---|---|---|---|
 | renat-genesis-tiny-0001 | self-initialized | 없음 | content `eee65478…a84076` (oracle, self-generated) | `22782705e8ecaab26ab8d28702c87cd62db9424cf91e2293ede6c0997a542050` | 후보(사람 승인 전, active 아님). 코드 genesis/g0, seed 0, 400 step, numpy float64. 재생성: `python -m genesis g0` |
 | nemotron-bolt-74b-candidate | external | nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-* (revision/hash 미고정) | — | — | 미실행 |
+| renat-genesis-seq-0001 | self-initialized | 없음 | plandsl.training_pairs(3000, seed=1), 잠금 V2와 4-gram 중복 0 | `e751a0b971e3af33792c55437c9bead61b21338cb0df9315bda670066282b023` | 연구 체크포인트(후보 미등록). JAX CPU, d128×3층, 637,440 파라미터, 1500 step |
+| renat-genesis-latent-base (실험용) | self-initialized | 없음 | latent.dataset(6000, hops 2–4, seed 0) | 실험 내 해시 고정(base 불변 확인) | 실험 전용, 저장 안 함 |
+| ext-qwen3.8-27b / ext-nemotron-3.5-bolt-74b | external | 템플릿만(revision 미고정) | — | — | 미실행, 매니페스트 검증이 미고정을 거부 |

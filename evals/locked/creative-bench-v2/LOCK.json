@@ -1,0 +1,15 @@
+{
+ "name": "creative-bench-v2",
+ "n": 36,
+ "cases_sha256": "b4cebef5e7ab3a0b7963f6fd5cc4fd221b83d30c7d287b3f42078c076d2b0582",
+ "references_sha256": "c2b83b3c48a65a4cc80ce5357da18fa4b077d5925a2710f90a294fa1610fff50",
+ "grader_sha256": "8030a273cdbcdc4ebf10dc8f8d7c9ae2221b08996bfba9e85ac3e59c7efcf836",
+ "locked_by": "agent:claude-genesis-g1prep",
+ "human_review": "pending",
+ "prereg": {
+  "primary": "mean execution score over all cases",
+  "ceiling_flag": 0.95,
+  "comparison": "family-cluster paired bootstrap 95% CI",
+  "min_gain": 0.05
+ }
+}

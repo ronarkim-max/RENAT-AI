@@ -1,0 +1,8 @@
+# TEMPLATE — derived from the documented NeMo AutoModel recipe examples/vlm_finetune/nemotron_3_5_bolt/nemotron_3_5_bolt_e2b_peft.yaml.
+# Purpose: cheap smoke of the Bolt-family training toolchain before any 74B attempt. Not executed here.
+recipe_base: examples/vlm_finetune/nemotron_3_5_bolt/nemotron_3_5_bolt_e2b_peft.yaml
+model_path: ${BOLT_E2B_MODEL_PATH}            # local HF-format dir with safetensors, index, config, tokenizer, chat template
+nproc_per_node: 1                             # documented example uses 2; single-GPU feasibility is UNVERIFIED
+dataset_override: var/g1/export/train.jsonl
+max_steps: 50
+seed: 0

@@ -29,3 +29,12 @@
 | S-G0-07 | NeMo AutoModel Bolt E2B LoRA 레시피 | https://docs.nvidia.com/nemo/automodel/model-coverage/vision-language-models/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16.md |
 | S-G0-08 | Language Models Need Sleep (Behrouz 외) | https://arxiv.org/abs/2606.03979 |
 | S-G0-09 | Language Models Need Sleep (Lee 외, 별개 논문) | https://neurips.cc/virtual/2026/poster/154950 |
+
+## Genesis G1-prep 외부 자료 (2026-12-04 조회, 실측 아님)
+| ID | 자료 | 확인 근거 |
+| --- | --- | --- |
+| S-G1P-01 | Soft Thinking (Zhang 외, NeurIPS 2025) | https://arxiv.org/abs/2505.15778 |
+| S-G1P-02 | LLMs are Single-threaded Reasoners / Stochastic Soft Thinking (Wu 외, ICLR 2026) | https://arxiv.org/abs/2508.03440 |
+| S-G1P-03 | LRT — Latent Reasoning Tuning (ICLR 2026), 코드 github.com/MobiusDai/LRT (권리 미확인, 미사용) | https://iclr.cc/virtual/2026/poster/10010844 |
+| S-G1P-04 | COCONUT (명세 등록) | https://arxiv.org/abs/2412.06769 |
+| S-G1P-05 | 관련 후보: LT-Tuning, INTACT(동결 backbone 잠재 추론), LiteReason, Soft Latent Thinking | https://arxiv.org/abs/2602.10229 ; https://arxiv.org/abs/2610.19568 ; https://arxiv.org/abs/2512.02240 ; https://arxiv.org/abs/2608.31069 |

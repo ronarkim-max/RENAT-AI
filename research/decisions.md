@@ -23,3 +23,10 @@
 - G1 후보 압축 제안: Nemotron 3.5 Bolt 74B-A9B vs Qwen3.8-27B(Apache-2.0) + 학습 스모크용 소형 Bolt. [기술 조사](genesis/technology-scan-2026-12.md)
 ## D-LATENT-REASONING-2026-12-04
 사용자는 언어를 거치지 않는 사고에 관심을 표명하고 성능 저하 및 구현 난이도를 우려했으며, 하이브리드 잠재 추론 연구 후보의 기록을 승인했다. 기존 언어 추론을 보존하고 Soft Thinking/LRT 우선 소형 실험, COCONUT/Huginn 비교, 멀티모달 잠재 표현 장기 탐색. 실제 품질·효율 검증 없이 기본 추론 변경 금지. Absolute Zero/POET는 보조 참고. [상세 연구](development-plan/LATENT_REASONING.md).
+
+## D-G1P-2026-12-04 — G1-prep 구현 결정 (에이전트 제안, 사용자 검토 대기)
+- Creative Bench V2를 실행 기반으로 신규 잠금(V1 보존). 채점기 파일(world/laws/compile/bench) 변경 시 새 버전 이름으로만 재잠금.
+- 승격 승인은 Ed25519 서명만 유효. 실제 신뢰 루트는 저장소 밖(RENAT_TRUST_ROOT); 저장소 `trust/approvers.json`은 빈 템플릿.
+- 연구 코드는 strong 샌드박스에서만 실행. 평가는 샌드박스 예측 + 신선 프로세스 채점.
+- Hybrid Latent Reasoning: 소형 실험에서 기본 경로 변경 근거 없음 → 언어 경로 유지, G1 대형 재현 대기.
+- 신규 의존성: jax(CPU), cryptography. 대형 모델 다운로드·임대 비용은 승인 전 미실행.

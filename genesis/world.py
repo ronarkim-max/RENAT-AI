@@ -321,7 +321,7 @@ def execute(doc: dict) -> dict:
 def write_wav(path, audio: np.ndarray, sr: int) -> str:
     pcm = (np.clip(audio, -1, 1) * 32767).astype("<i2").tobytes()
     with wave.open(str(path), "wb") as w:
-        w.setnchannels(1)
+        w.setnchannels(1 if audio.ndim == 1 else audio.shape[1])
         w.setsampwidth(2)
         w.setframerate(sr)
         w.writeframes(pcm)
@@ -359,6 +359,35 @@ def contact_sheet(frames: np.ndarray, cols: int = 8, every: int = 4) -> np.ndarr
     return sheet
 
 
+def write_ply(path, pts: np.ndarray) -> str:
+    head = f"ply\nformat ascii 1.0\nelement vertex {len(pts)}\nproperty float x\nproperty float y\nproperty float z\nend_header\n"
+    body = "".join(f"{x:.5f} {y:.5f} {z:.5f}\n" for x, y, z in pts)
+    Path(path).write_text(head + body)
+    return sha256_bytes(Path(path).read_bytes())
+
+
+def render_mp4(frames: np.ndarray, audio: np.ndarray | None, fps: int, sr: int, path, scale: int = 4) -> str | None:
+    """Mux frames (+ audio) into an H.264 MP4 with ffmpeg. Returns sha256, or None if ffmpeg absent."""
+    import shutil
+    import subprocess
+    import tempfile
+    if not shutil.which("ffmpeg"):
+        return None
+    f8 = (np.clip(frames, 0, 1) * 255).astype(np.uint8)
+    T, H, W = f8.shape
+    with tempfile.TemporaryDirectory() as td:
+        cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "gray", "-s", f"{W}x{H}",
+               "-r", str(fps), "-i", "-"]
+        if audio is not None:
+            wav = Path(td) / "a.wav"
+            write_wav(wav, audio, sr)
+            cmd += ["-i", str(wav), "-c:a", "aac", "-shortest"]
+        cmd += ["-vf", f"scale={W*scale}:{H*scale}:flags=neighbor,format=yuv420p", "-c:v", "libx264",
+                "-preset", "veryfast", "-bitexact", "-map_metadata", "-1", str(path)]
+        subprocess.run(cmd, input=f8.tobytes(), check=True, timeout=300)
+    return sha256_bytes(Path(path).read_bytes())
+
+
 def render_artifacts(result: dict, doc: dict, out_dir: str | Path) -> dict:
     """Write media outputs; return {name: sha256}. Called after synthesis, never inside it."""
     out_dir = Path(out_dir)
@@ -372,7 +401,12 @@ def render_artifacts(result: dict, doc: dict, out_dir: str | Path) -> dict:
             hashes[f"{safe}.wav"] = write_wav(out_dir / f"{safe}.wav", val, sr)
         elif port == "frames":
             hashes[f"{safe}.png"] = write_png(out_dir / f"{safe}.png", contact_sheet(val))
+        elif port == "points":
+            hashes[f"{safe}.ply"] = write_ply(out_dir / f"{safe}.ply", val)
         elif port == "light":
             strip = np.tile(val[None, :: max(1, len(val) // 400)], (24, 1))
             hashes[f"{safe}.png"] = write_png(out_dir / f"{safe}.png", strip)
     return hashes
+
+
+from . import laws as _laws  # noqa: E402,F401  (registers extended principles/media)

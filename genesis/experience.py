@@ -1,5 +1,6 @@
 """Experience registry — ONE store for Second Brain (evidence), LLM Wiki (verified summary),
-Third Brain (cross-domain hypothesis), AI Dreaming (conflicts/failures/learning candidates) and runs.
+Third Brain (cross-domain hypothesis), AI Dreaming (conflicts/failures/learning candidates), runs,
+and the RENAT Creative Corpus (source works/papers, own creations, human evaluations, revisions).
 
 Append-only JSONL with a hash chain. Retrieval and training manifests are *derived* views of the
 same records, so there is no duplicated memory store.
@@ -13,7 +14,8 @@ from pathlib import Path
 
 from .util import ContractError, sha256_obj
 
-KINDS = ("evidence", "wiki", "hypothesis", "dream", "run")
+KINDS = ("evidence", "wiki", "hypothesis", "dream", "run", "source", "creation", "human_eval", "revision")
+USES = {"reference", "analysis", "train", "redistribute"}
 ORIGINS = ("human", "oracle", "simulation", "public_licensed", "model_output", "external_service", "dream")
 NEVER_TRAIN_ORIGINS = {"model_output", "external_service", "dream"}  # LEARNING.md: no auto-inclusion
 SPLITS = ("train", "dev", "holdout", "locked")
@@ -41,6 +43,10 @@ class ExperienceRegistry:
         r = rec["rights"]
         if "license" not in r or "consent" not in r:
             raise ContractError("rights needs license and consent")
+        if "uses" in r and not set(r["uses"]) <= USES:
+            raise ContractError(f"rights.uses must be subset of {sorted(USES)}")
+        if rec["kind"] == "source" and "uses" not in r:
+            raise ContractError("source records must declare rights.uses")
         if rec["verification"].get("status") not in ("passed", "failed", "unverified"):
             raise ContractError("verification.status invalid")
         existing = self.records()
@@ -113,6 +119,8 @@ def _ineligible(r: dict) -> str | None:
         return f"origin_{r['origin']}"
     if not r["rights"].get("consent") or r["rights"].get("license") not in ALLOWED_LICENSES:
         return "rights"
+    if "uses" in r["rights"] and "train" not in r["rights"]["uses"]:
+        return "rights_use_not_train"
     if r["verification"].get("status") != "passed":
         return "unverified"
     return None

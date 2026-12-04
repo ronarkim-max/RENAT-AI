@@ -1,54 +1,45 @@
 """AutoResearch-style single experiment runner (bounded, isolated, evaluator-protected).
 
-The candidate runs as a separate process in a scratch directory, with a wall-clock budget, no
-proxy variables (no network route) and the protected files hashed before and after. Results —
-including failures — become `run` records in the Experience registry. It cannot promote.
+G1-prep: the candidate runs inside genesis.sandbox (user/mount/pid/net namespaces, repository
+read-only, $HOME hidden, rlimits). The runner refuses to run if the sandbox probe is not "strong"
+unless `allow_weak=True` is passed explicitly (and that is recorded). Protected files are still
+hashed before/after as an independent tamper check. Results — including failures — become `run`
+records in the Experience registry. It cannot promote (no access to keys or release code path).
 """
 from __future__ import annotations
 
 import json
 import os
-import subprocess
-import sys
-import tempfile
 import time
 from pathlib import Path
 
+from . import sandbox
 from .util import ContractError, sha256_obj, sha256_tree
 
-_NET_VARS = ("HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy", "ALL_PROXY", "all_proxy", "NO_PROXY")
 
 
 def run_experiment(*, exp_id: str, hypothesis: str, baseline: dict, argv: list[str], budget_s: float,
-                   protected: list[Path], registry, code_hash: str, family: str = "g0-runner") -> dict:
+                   protected: list[Path], registry, code_hash: str, family: str = "g0-runner",
+                   mem_mb: int = 4096, allow_weak: bool = False, python: str | None = None) -> dict:
+    level = sandbox.probe()
+    if level["level"] != "strong" and not allow_weak:
+        raise ContractError(f"sandbox not strong ({level}); refusing to run untrusted research code")
     before = sha256_tree(protected)
-    env = {k: v for k, v in os.environ.items() if k not in _NET_VARS}
-    env["RENAT_SANDBOX"] = "1"
-    env["PYTHONHASHSEED"] = "0"
     t0 = time.perf_counter()
-    with tempfile.TemporaryDirectory(prefix=f"renat-{exp_id}-") as tmp:
-        for p in protected:  # read-only during the run
-            os.chmod(p, 0o444)
-        try:
-            proc = subprocess.run([sys.executable, *argv], cwd=tmp, env=env, capture_output=True,
-                                  text=True, timeout=budget_s)
-            status = "ok" if proc.returncode == 0 else "error"
-            stdout, stderr = proc.stdout, proc.stderr[-2000:]
-        except subprocess.TimeoutExpired:
-            status, stdout, stderr = "budget_exceeded", "", ""
-        finally:
-            for p in protected:
-                os.chmod(p, 0o644)
+    import sys as _sys
+    ro = [sandbox.REPO] + sorted({Path(p).resolve().parent for p in protected})
+    res = sandbox.run([python or _sys.executable, *argv], timeout_s=budget_s, cpu_s=int(budget_s) + 5, mem_mb=mem_mb,
+                      ro_paths=ro)
     elapsed = time.perf_counter() - t0
+    status = {"ok": "ok", "timeout": "budget_exceeded", "cpu_limit": "budget_exceeded"}.get(res["status"], res["status"])
     after = sha256_tree(protected)
-    tampered = before != after
     metrics = {}
     if status == "ok":
         try:
-            metrics = json.loads(stdout.strip().splitlines()[-1])
+            metrics = json.loads(res["stdout"].strip().splitlines()[-1])
         except (ValueError, IndexError):
             status = "bad_output"
-    if tampered:
+    if before != after:
         status = "invalid_protected_files_changed"
     decision = "reject"
     if status == "ok" and metrics.get("score", float("-inf")) > baseline.get("score", float("inf")):
@@ -57,8 +48,10 @@ def run_experiment(*, exp_id: str, hypothesis: str, baseline: dict, argv: list[s
         "id": exp_id, "kind": "run", "origin": "simulation", "task": hypothesis, "family": family, "split": "dev",
         "rights": {"license": "self-generated", "consent": True},
         "verification": {"status": "passed" if status == "ok" else "failed", "by": "experiment-runner"},
-        "action": {"argv": argv, "budget_s": budget_s, "code_hash": code_hash},
-        "observation": {"status": status, "elapsed_s": round(elapsed, 3), "metrics": metrics, "stderr_tail": stderr},
+        "action": {"argv": argv, "budget_s": budget_s, "code_hash": code_hash, "isolation": res.get("isolation"),
+                   "sandbox_probe": level},
+        "observation": {"status": status, "elapsed_s": round(elapsed, 3), "metrics": metrics,
+                        "stderr_tail": res.get("stderr", "")[-2000:]},
         "baseline": baseline, "protected_hash": before, "decision": decision,
         "failure": None if status == "ok" else status,
     }

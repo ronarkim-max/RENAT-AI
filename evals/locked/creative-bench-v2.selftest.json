@@ -1,0 +1,11 @@
+{
+ "bench": "creative-bench-v2",
+ "grader_sha256": "8030a273cdbcdc4ebf10dc8f8d7c9ae2221b08996bfba9e85ac3e59c7efcf836",
+ "scores": {
+  "F02-ecology-sound-light-v0": 0.8662,
+  "F09-contagion-sound-light-v0": 1.0,
+  "F14-ecology-feeds-pattern-v0": 0.8835
+ },
+ "locked_by": "agent:claude-genesis-g1prep",
+ "sha256": "b73d5a903ef30521f58eeed80baa9a428c7e70ceda1c435525cb29393e1174c9"
+}

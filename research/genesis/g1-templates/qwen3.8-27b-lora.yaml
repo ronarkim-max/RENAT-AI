@@ -1,0 +1,20 @@
+# TEMPLATE — not executed. Verify every key against the official NeMo AutoModel "Fine-Tune Qwen3.8-27B" page before use.
+model:
+  pretrained_model_name_or_path: Qwen/Qwen3.8-27B   # pin revision in the RENAT manifest
+  revision: "<commit-sha>"
+peft:
+  method: lora
+  rank: 16
+  alpha: 32
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+data:
+  train_jsonl: var/g1/export/train.jsonl      # from ExperienceRegistry.training_manifest(); leak_check must pass
+  dev_jsonl: var/g1/export/dev.jsonl          # never the locked creative-bench-v2 briefs
+  format: chat                                # system = genesis.backends.SYSTEM, assistant = plan_v2 JSON
+train:
+  max_steps: 500
+  global_batch_size: 16
+  lr: 1.0e-4
+  seed: 0
+  save_every: 100                             # RENAT requires save → resume → identical loss check (04-weight-training)
+output_dir: var/g1/runs/qwen3.8-27b-lora-0001

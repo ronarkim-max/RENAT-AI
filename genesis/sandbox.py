@@ -1,0 +1,111 @@
+"""OS-level isolation for research/candidate code (replaces G0's "separate process + chmod").
+
+Mechanisms (all verified at runtime by `probe()`, never assumed):
+  - user + mount + pid + network namespaces via util-linux `unshare` (no network interfaces but lo-down)
+  - the repository (code, evaluator, locked evals, trust template) bind-mounted READ-ONLY
+  - $HOME and any configured trust-root / key directories hidden under empty tmpfs
+  - rlimits: CPU seconds, address space, file size, open files; wall-clock timeout; scrubbed env
+  - only a fresh scratch directory is writable
+
+Known residual risks (recorded, not solved here): shared kernel (no VM/gVisor), no seccomp filter,
+no cgroup memory/IO accounting (RLIMIT_AS only), /proc of the sandbox itself visible, timing channels.
+Level "strong" is reported only when every probe passes; otherwise callers must refuse or flag.
+"""
+from __future__ import annotations
+
+import json
+import os
+import resource
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+_SAFE_ENV = {"PATH": "/usr/local/bin:/usr/bin:/bin", "LANG": "C.UTF-8", "PYTHONHASHSEED": "0",
+             "PYTHONDONTWRITEBYTECODE": "1", "RENAT_SANDBOX": "1", "HOME": "/nonexistent"}
+
+
+def _limits(cpu_s: int, mem_mb: int, fsize_mb: int):
+    def apply():
+        resource.setrlimit(resource.RLIMIT_CPU, (cpu_s, cpu_s))
+        resource.setrlimit(resource.RLIMIT_AS, (mem_mb << 20, mem_mb << 20))
+        resource.setrlimit(resource.RLIMIT_FSIZE, (fsize_mb << 20, fsize_mb << 20))
+        resource.setrlimit(resource.RLIMIT_NOFILE, (256, 256))
+        os.setsid()
+    return apply
+
+
+def run(argv: list[str], *, timeout_s: float = 600, cpu_s: int = 600, mem_mb: int = 4096, fsize_mb: int = 512,
+        ro_paths: list[Path] | None = None, hide: list[Path] | None = None, extra_env: dict | None = None,
+        workdir: Path | None = None) -> dict:
+    if not shutil.which("unshare"):
+        return {"status": "no_isolation", "isolation": "none", "returncode": None, "stdout": "", "stderr": ""}
+    ro = [Path(p).resolve() for p in (ro_paths if ro_paths is not None else [REPO])]
+    hidden = [Path(p) for p in (hide if hide is not None else [Path.home()])]
+    tr = os.environ.get("RENAT_TRUST_ROOT")
+    if tr:
+        hidden.append(Path(tr).expanduser().resolve().parent)
+    own_tmp = workdir is None
+    wd = Path(workdir or tempfile.mkdtemp(prefix="renat-sbx-"))
+    script = ["set -e"]
+    for p in ro:
+        q = shlex.quote(str(p))
+        script += [f"mount --bind {q} {q}", f"mount -o remount,bind,ro {q}"]
+    for h in hidden:
+        if h.exists() and h.is_dir():
+            script.append(f"mount -t tmpfs -o size=1m,mode=0555 tmpfs {shlex.quote(str(h))}")
+    script.append(f"cd {shlex.quote(str(wd))}")
+    script.append("exec " + " ".join(shlex.quote(a) for a in argv))
+    cmd = ["unshare", "--user", "--map-root-user", "--net", "--mount", "--pid", "--fork", "--mount-proc",
+           "sh", "-c", "\n".join(script)]
+    env = dict(_SAFE_ENV, **(extra_env or {}))
+    try:
+        p = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=timeout_s,
+                           preexec_fn=_limits(cpu_s, mem_mb, fsize_mb))
+        status = "ok" if p.returncode == 0 else ("cpu_limit" if p.returncode in (-24, 152) else "error")
+        out = {"status": status, "returncode": p.returncode, "stdout": p.stdout, "stderr": p.stderr[-4000:]}
+    except subprocess.TimeoutExpired:
+        out = {"status": "timeout", "returncode": None, "stdout": "", "stderr": ""}
+    out.update(isolation="namespaces+rlimits", workdir=str(wd))
+    if own_tmp:
+        out["files"] = sorted(str(x.relative_to(wd)) for x in wd.rglob("*") if x.is_file())[:50]
+    return out
+
+
+_PROBE = r"""
+import json, os, socket, sys
+r = {}
+try:
+    s = socket.create_connection(("1.1.1.1", 443), timeout=3); s.close(); r["network_blocked"] = False
+except OSError:
+    r["network_blocked"] = True
+target = sys.argv[1]
+try:
+    os.chmod(target, 0o666); open(target, "a").write("x"); r["repo_readonly"] = False
+except OSError:
+    r["repo_readonly"] = True
+r["home_hidden"] = os.listdir(sys.argv[2]) == [] if os.path.isdir(sys.argv[2]) else True
+try:
+    b = bytearray(int(sys.argv[3]) << 20); r["memory_limited"] = False
+except MemoryError:
+    r["memory_limited"] = True
+r["pid1_isolated"] = os.getpid() < 10
+open("scratch.txt", "w").write("ok"); r["scratch_writable"] = True
+print(json.dumps(r))
+"""
+
+
+def probe(mem_mb: int = 512) -> dict:
+    """Run real escape attempts inside the sandbox. 'strong' only if all are contained."""
+    target = REPO / "genesis" / "__init__.py"
+    home = Path.home()
+    res = run([sys.executable, "-I", "-c", _PROBE, str(target), str(home), str(mem_mb * 2)], timeout_s=60,
+              cpu_s=30, mem_mb=mem_mb)
+    if res["status"] != "ok":
+        return {"level": "none", "detail": res}
+    r = json.loads(res["stdout"].strip().splitlines()[-1])
+    r["level"] = "strong" if all(r.values()) else "weak"
+    return r

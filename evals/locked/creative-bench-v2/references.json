@@ -1,0 +1,2077 @@
+{
+"F01-competition-sound-image-v0": {
+"laws": [
+{
+"id": "eco",
+"kind": "resource_competition",
+"mode": "artistic",
+"params": {}
+}
+],
+"media": [
+{
+"id": "snd",
+"params": {
+"grain_rate_max": 300
+},
+"type": "granular_audio"
+},
+{
+"id": "img",
+"params": {
+"life_frames": 8,
+"spawn_max": 30
+},
+"type": "particle_video"
+}
+],
+"routes": [
+[
+"da.out",
+"eco.demand_a"
+],
+[
+"db.out",
+"eco.demand_b"
+],
+[
+"eco.share_a",
+"snd.density"
+],
+[
+"eco.share_b",
+"img.density"
+]
+],
+"sources": [
+{
+"base": 0.5,
+"id": "da",
+"shape": "const"
+},
+{
+"base": 0.0,
+"id": "db",
+"peak": 1.5,
+"shape": "ramp",
+"t0": 0.5
+}
+]
+},
+"F01-competition-sound-image-v1": {
+"laws": [
+{
+"id": "eco",
+"kind": "resource_competition",
+"mode": "artistic",
+"params": {}
+}
+],
+"media": [
+{
+"id": "snd",
+"params": {
+"grain_rate_max": 300
+},
+"type": "granular_audio"
+},
+{
+"id": "img",
+"params": {
+"life_frames": 8,
+"spawn_max": 30
+},
+"type": "particle_video"
+}
+],
+"routes": [
+[
+"da.out",
+"eco.demand_a"
+],
+[
+"db.out",
+"eco.demand_b"
+],
+[
+"eco.share_a",
+"snd.density"
+],
+[
+"eco.share_b",
+"img.density"
+]
+],
+"sources": [
+{
+"base": 0.5,
+"id": "da",
+"shape": "const"
+},
+{
+"base": 0.0,
+"id": "db",
+"peak": 1.5,
+"shape": "ramp",
+"t0": 0.5
+}
+]
+},
+"F01-competition-sound-image-v2": {
+"laws": [
+{
+"id": "eco",
+"kind": "resource_competition",
+"mode": "artistic",
+"params": {}
+}
+],
+"media": [
+{
+"id": "snd",
+"params": {
+"grain_rate_max": 300
+},
+"type": "granular_audio"
+},
+{
+"id": "img",
+"params": {
+"life_frames": 8,
+"spawn_max": 30
+},
+"type": "particle_video"
+}
+],
+"routes": [
+[
+"da.out",
+"eco.demand_a"
+],
+[
+"db.out",
+"eco.demand_b"
+],
+[
+"eco.share_a",
+"snd.density"
+],
+[
+"eco.share_b",
+"img.density"
+]
+],
+"sources": [
+{
+"base": 0.5,
+"id": "da",
+"shape": "const"
+},
+{
+"base": 0.0,
+"id": "db",
+"peak": 1.5,
+"shape": "ramp",
+"t0": 0.5
+}
+]
+},
+"F02-ecology-sound-light-v0": {
+"laws": [
+{
+"id": "lv",
+"kind": "lotka_volterra",
+"mode": "artistic",
+"params": {
+"time_scale": 4.0
+}
+}
+],
+"media": [
+{
+"id": "snd",
+"params": {},
+"type": "granular_audio"
+},
+{
+"id": "lamp",
+"params": {},
+"type": "light"
+}
+],
+"routes": [
+[
+"lv.prey",
+"snd.density"
+],
+[
+"lv.predator",
+"lamp.intensity"
+]
+]
+},
+"F02-ecology-sound-light-v1": {
+"laws": [
+{
+"id": "lv",
+"kind": "lotka_volterra",
+"mode": "artistic",
+"params": {
+"time_scale": 4.0
+}
+}
+],
+"media": [
+{
+"id": "snd",
+"params": {},
+"type": "granular_audio"
+},
+{
+"id": "lamp",
+"params": {},
+"type": "light"
+}
+],
+"routes": [
+[
+"lv.prey",
+"snd.density"
+],
+[
+"lv.predator",
+"lamp.intensity"
+]
+]
+},
+"F02-ecology-sound-light-v2": {
+"laws": [
+{
+"id": "lv",
+"kind": "lotka_volterra",
+"mode": "artistic",
+"params": {
+"time_scale": 4.0
+}
+}
+],
+"media": [
+{
+"id": "snd",
+"params": {},
+"type": "granular_audio"
+},
+{
+"id": "lamp",
+"params": {},
+"type": "light"
+}
+],
+"routes": [
+[
+"lv.prey",
+"snd.density"
+],
+[
+"lv.predator",
+"lamp.intensity"
+]
+]
+},
+"F03-wind-light-image-v0": {
+"laws": [
+{
+"id": "rot",
+"kind": "wind_rotor",
+"mode": "physical",
+"params": {}
+},
+{
+"id": "pw",
+"kind": "linear_map",
+"mode": "artistic",
+"params": {
+"in_hi": 40,
+"in_lo": 0,
+"out_hi": 1,
+"out_lo": 0
+}
+},
+{
+"id": "om",
+"kind": "linear_map",
+"mode": "artistic",
+"params": {
+"in_hi": 120,
+"in_lo": 0,
+"out_hi": 1,
+"out_lo": 0
+}
+}
+],
+"media": [
+{
+"id": "lamp",
+"params": {},
+"type": "light"
+},
+{
+"id": "img",
+"params": {},
+"type": "particle_video"
+}
+],
+"routes": [
+[
+"w.out",
+"rot.wind"
+],
+[
+"rot.power",
+"pw.in"
+],
+[
+"rot.omega",
+"om.in"
+],
+[
+"pw.out",
+"lamp.intensity"
+],
+[
+"om.out",
+"img.density"
+]
+],
+"sources": [
+{
+"base": 6.0,
+"id": "w",
+"peak": 12.0,
+"shape": "gusts",
+"smooth_s": 0.6
+}
+]
+},
+"F03-wind-light-image-v1": {
+"laws": [
+{
+"id": "rot",
+"kind": "wind_rotor",
+"mode": "physical",
+"params": {}
+},
+{
+"id": "pw",
+"kind": "linear_map",
+"mode": "artistic",
+"params": {
+"in_hi": 40,
+"in_lo": 0,
+"out_hi": 1,
+"out_lo": 0
+}
+},
+{
+"id": "om",
+"kind": "linear_map",
+"mode": "artistic",
+"params": {
+"in_hi": 120,
+"in_lo": 0,
+"out_hi": 1,
+"out_lo": 0
+}
+}
+],
+"media": [
+{
+"id": "lamp",
+"params": {},
+"type": "light"
+},
+{
+"id": "img",
+"params": {},
+"type": "particle_video"
+}
+],
+"routes": [
+[
+"w.out",
+"rot.wind"
+],
+[
+"rot.power",
+"pw.in"
+],
+[
+"rot.omega",
+"om.in"
+],
+[
+"pw.out",
+"lamp.intensity"
+],
+[
+"om.out",
+"img.density"
+]
+],
+"sources": [
+{
+"base": 6.0,
+"id": "w",
+"peak": 12.0,
+"shape": "gusts",
+"smooth_s": 0.6
+}
+]
+},
+"F03-wind-light-image-v2": {
+"laws": [
+{
+"id": "rot",
+"kind": "wind_rotor",
+"mode": "physical",
+"params": {}
+},
+{
+"id": "pw",
+"kind": "linear_map",
+"mode": "artistic",
+"params": {
+"in_hi": 40,
+"in_lo": 0,
+"out_hi": 1,
+"out_lo": 0
+}
+},
+{
+"id": "om",
+"kind": "linear_map",
+"mode": "artistic",
+"params": {
+"in_hi": 120,
+"in_lo": 0,
+"out_hi": 1,
+"out_lo": 0
+}
+}
+],
+"media": [
+{
+"id": "lamp",
+"params": {},
+"type": "light"
+},
+{
+"id": "img",
+"params": {},
+"type": "particle_video"
+}
+],
+"routes": [
+[
+"w.out",
+"rot.wind"
+],
+[
+"rot.power",
+"pw.in"
+],
+[
+"rot.omega",
+"om.in"
+],
+[
+"pw.out",
+"lamp.intensity"
+],
+[
+"om.out",
+"img.density"
+]
+],
+"sources": [
+{
+"base": 6.0,
+"id": "w",
+"peak": 12.0,
+"shape": "gusts",
+"smooth_s": 0.6
+}
+]
+},
+"F04-resonance-light-sound-v0": {
+"laws": [
+{
+"id": "osc",
+"kind": "damped_oscillator",
+"mode": "physical",
+"params": {
+"freq_hz": 2.0,
+"zeta": 0.03
+}
+},
+{
+"id": "m",
+"kind": "linear_map",
+"mode": "artistic",
+"params": {
+"in_hi": 0.5,
+"in_lo": 0,
+"out_hi": 1,
+"out_lo": 0
+}
+}
+],
+"media": [
+{
+"id": "lamp",
+"params": {},
+"type": "light"
+},
+{
+"id": "snd",
+"params": {},
+"type": "granular_audio"
+}
+],
+"routes": [
+[
+"f.out",
+"osc.force"
+],
+[
+"osc.position",
+"m.in"
+],
+[
+"m.out",
+"lamp.intensity"
+],
+[
+"osc.energy",
+"snd.density"
+]
+],
+"sources": [
+{
+"base": 0.0,
+"id": "f",
+"peak": 40.0,
+"shape": "step",
+"t0": 0.2
+}
+]
+},
+"F04-resonance-light-sound-v1": {
+"laws": [
+{
+"id": "osc",
+"kind": "damped_oscillator",
+"mode": "physical",
+"params": {
+"freq_hz": 2.0,
+"zeta": 0.03
+}
+},
+{
+"id": "m",
+"kind": "linear_map",
+"mode": "artistic",
+"params": {
+"in_hi": 0.5,
+"in_lo": 0,
+"out_hi": 1,
+"out_lo": 0
+}
+}
+],
+"media": [
+{
+"id": "lamp",
+"params": {},
+"type": "light"
+},
+{
+"id": "snd",
+"params": {},
+"type": "granular_audio"
+}
+],
+"routes": [
+[
+"f.out",
+"osc.force"
+],
+[
+"osc.position",
+"m.in"
+],
+[
+"m.out",
+"lamp.intensity"
+],
+[
+"osc.energy",
+"snd.density"
+]
+],
+"sources": [
+{
+"base": 0.0,
+"id": "f",
+"peak": 40.0,
+"shape": "step",
+"t0": 0.2
+}
+]
+},
+"F04-resonance-light-sound-v2": {
+"laws": [
+{
+"id": "osc",
+"kind": "damped_oscillator",
+"mode": "physical",
+"params": {
+"freq_hz": 2.0,
+"zeta": 0.03
+}
+},
+{
+"id": "m",
+"kind": "linear_map",
+"mode": "artistic",
+"params": {
+"in_hi": 0.5,
+"in_lo": 0,
+"out_hi": 1,
+"out_lo": 0
+}
+}
+],
+"media": [
+{
+"id": "lamp",
+"params": {},
+"type": "light"
+},
+{
+"id": "snd",
+"params": {},
+"type": "granular_audio"
+}
+],
+"routes": [
+[
+"f.out",
+"osc.force"
+],
+[
+"osc.position",
+"m.in"
+],
+[
+"m.out",
+"lamp.intensity"
+],
+[
+"osc.energy",
+"snd.density"
+]
+],
+"sources": [
+{
+"base": 0.0,
+"id": "f",
+"peak": 40.0,
+"shape": "step",
+"t0": 0.2
+}
+]
+},
+"F05-competition-modal-light-v0": {
+"laws": [
+{
+"id": "eco",
+"kind": "resource_competition",
+"mode": "artistic",
+"params": {}
+}
+],
+"media": [
+{
+"id": "snd",
+"params": {
+"decay_s": 0.15,
+"rate_max": 40.0
+},
+"type": "modal_audio"
+},
+{
+"id": "lamp",
+"params": {},
+"type": "light"
+}
+],
+"routes": [
+[
+"da.out",
+"eco.demand_a"
+],
+[
+"db.out",
+"eco.demand_b"
+],
+[
+"eco.share_a",
+"snd.excite"
+],
+[
+"eco.share_b",
+"lamp.intensity"
+]
+],
+"sources": [
+{
+"base": 0.4,
+"id": "da",
+"shape": "const"
+},
+{
+"base": 0.0,
+"id": "db",
+"peak": 3.0,
+"shape": "ramp",
+"t0": 0.3
+}
+]
+},
+"F05-competition-modal-light-v1": {
+"laws": [
+{
+"id": "eco",
+"kind": "resource_competition",
+"mode": "artistic",
+"params": {}
+}
+],
+"media": [
+{
+"id": "snd",
+"params": {
+"decay_s": 0.15,
+"rate_max": 40.0
+},
+"type": "modal_audio"
+},
+{
+"id": "lamp",
+"params": {},
+"type": "light"
+}
+],
+"routes": [
+[
+"da.out",
+"eco.demand_a"
+],
+[
+"db.out",
+"eco.demand_b"
+],
+[
+"eco.share_a",
+"snd.excite"
+],
+[
+"eco.share_b",
+"lamp.intensity"
+]
+],
+"sources": [
+{
+"base": 0.4,
+"id": "da",
+"shape": "const"
+},
+{
+"base": 0.0,
+"id": "db",
+"peak": 3.0,
+"shape": "ramp",
+"t0": 0.3
+}
+]
+},
+"F06-ecology-stereo-image-v0": {
+"laws": [
+{
+"id": "lv",
+"kind": "lotka_volterra",
+"mode": "artistic",
+"params": {
+"time_scale": 8.0
+}
+}
+],
+"media": [
+{
+"id": "g",
+"params": {
+"grain_rate_max": 300
+},
+"type": "granular_audio"
+},
+{
+"id": "st",
+"params": {},
+"type": "stereo_pan"
+},
+{
+"id": "img",
+"params": {
+"life_frames": 6,
+"spawn_max": 40
+},
+"type": "particle_video"
+}
+],
+"routes": [
+[
+"lv.predator",
+"g.density"
+],
+[
+"g.audio",
+"st.audio"
+],
+[
+"lv.prey",
+"st.pan"
+],
+[
+"lv.prey",
+"img.density"
+]
+]
+},
+"F06-ecology-stereo-image-v1": {
+"laws": [
+{
+"id": "lv",
+"kind": "lotka_volterra",
+"mode": "artistic",
+"params": {
+"time_scale": 8.0
+}
+}
+],
+"media": [
+{
+"id": "g",
+"params": {
+"grain_rate_max": 300
+},
+"type": "granular_audio"
+},
+{
+"id": "st",
+"params": {},
+"type": "stereo_pan"
+},
+{
+"id": "img",
+"params": {
+"life_frames": 6,
+"spawn_max": 40
+},
+"type": "particle_video"
+}
+],
+"routes": [
+[
+"lv.predator",
+"g.density"
+],
+[
+"g.audio",
+"st.audio"
+],
+[
+"lv.prey",
+"st.pan"
+],
+[
+"lv.prey",
+"img.density"
+]
+]
+},
+"F07-wind-modal-light-v0": {
+"laws": [
+{
+"id": "rot",
+"kind": "wind_rotor",
+"mode": "physical",
+"params": {}
+},
+{
+"id": "om",
+"kind": "linear_map",
+"mode": "artistic",
+"params": {
+"in_hi": 120,
+"in_lo": 0,
+"out_hi": 1,
+"out_lo": 0
+}
+},
+{
+"id": "pw",
+"kind": "linear_map",
+"mode": "artistic",
+"params": {
+"in_hi": 40,
+"in_lo": 0,
+"out_hi": 1,
+"out_lo": 0
+}
+}
+],
+"media": [
+{
+"id": "snd",
+"params": {
+"rate_max": 10.0
+},
+"type": "modal_audio"
+},
+{
+"id": "lamp",
+"params": {},
+"type": "light"
+}
+],
+"routes": [
+[
+"w.out",
+"rot.wind"
+],
+[
+"rot.omega",
+"om.in"
+],
+[
+"rot.power",
+"pw.in"
+],
+[
+"om.out",
+"snd.excite"
+],
+[
+"pw.out",
+"lamp.intensity"
+]
+],
+"sources": [
+{
+"base": 6.0,
+"id": "w",
+"peak": 12.0,
+"shape": "gusts",
+"smooth_s": 0.6
+}
+]
+},
+"F07-wind-modal-light-v1": {
+"laws": [
+{
+"id": "rot",
+"kind": "wind_rotor",
+"mode": "physical",
+"params": {}
+},
+{
+"id": "om",
+"kind": "linear_map",
+"mode": "artistic",
+"params": {
+"in_hi": 120,
+"in_lo": 0,
+"out_hi": 1,
+"out_lo": 0
+}
+},
+{
+"id": "pw",
+"kind": "linear_map",
+"mode": "artistic",
+"params": {
+"in_hi": 40,
+"in_lo": 0,
+"out_hi": 1,
+"out_lo": 0
+}
+}
+],
+"media": [
+{
+"id": "snd",
+"params": {
+"rate_max": 10.0
+},
+"type": "modal_audio"
+},
+{
+"id": "lamp",
+"params": {},
+"type": "light"
+}
+],
+"routes": [
+[
+"w.out",
+"rot.wind"
+],
+[
+"rot.omega",
+"om.in"
+],
+[
+"rot.power",
+"pw.in"
+],
+[
+"om.out",
+"snd.excite"
+],
+[
+"pw.out",
+"lamp.intensity"
+]
+],
+"sources": [
+{
+"base": 6.0,
+"id": "w",
+"peak": 12.0,
+"shape": "gusts",
+"smooth_s": 0.6
+}
+]
+},
+"F08-resonance-image-stereo-v0": {
+"laws": [
+{
+"id": "osc",
+"kind": "damped_oscillator",
+"mode": "physical",
+"params": {
+"freq_hz": 2.0,
+"zeta": 0.03
+}
+},
+{
+"id": "m",
+"kind": "linear_map",
+"mode": "artistic",
+"params": {
+"in_hi": 0.5,
+"in_lo": 0,
+"out_hi": 1,
+"out_lo": 0
+}
+}
+],
+"media": [
+{
+"id": "img",
+"params": {
+"life_frames": 4,
+"spawn_max": 40
+},
+"type": "particle_video"
+},
+{
+"id": "g",
+"params": {
+"grain_rate_max": 300
+},
+"type": "granular_audio"
+},
+{
+"id": "st",
+"params": {},
+"type": "stereo_pan"
+}
+],
+"routes": [
+[
+"f.out",
+"osc.force"
+],
+[
+"osc.position",
+"m.in"
+],
+[
+"m.out",
+"img.density"
+],
+[
+"osc.energy",
+"g.density"
+],
+[
+"g.audio",
+"st.audio"
+],
+[
+"m.out",
+"st.pan"
+]
+],
+"sources": [
+{
+"base": 0.0,
+"id": "f",
+"peak": 40.0,
+"shape": "step",
+"t0": 0.2
+}
+]
+},
+"F08-resonance-image-stereo-v1": {
+"laws": [
+{
+"id": "osc",
+"kind": "damped_oscillator",
+"mode": "physical",
+"params": {
+"freq_hz": 2.0,
+"zeta": 0.03
+}
+},
+{
+"id": "m",
+"kind": "linear_map",
+"mode": "artistic",
+"params": {
+"in_hi": 0.5,
+"in_lo": 0,
+"out_hi": 1,
+"out_lo": 0
+}
+}
+],
+"media": [
+{
+"id": "img",
+"params": {
+"life_frames": 4,
+"spawn_max": 40
+},
+"type": "particle_video"
+},
+{
+"id": "g",
+"params": {
+"grain_rate_max": 300
+},
+"type": "granular_audio"
+},
+{
+"id": "st",
+"params": {},
+"type": "stereo_pan"
+}
+],
+"routes": [
+[
+"f.out",
+"osc.force"
+],
+[
+"osc.position",
+"m.in"
+],
+[
+"m.out",
+"img.density"
+],
+[
+"osc.energy",
+"g.density"
+],
+[
+"g.audio",
+"st.audio"
+],
+[
+"m.out",
+"st.pan"
+]
+],
+"sources": [
+{
+"base": 0.0,
+"id": "f",
+"peak": 40.0,
+"shape": "step",
+"t0": 0.2
+}
+]
+},
+"F09-contagion-sound-light-v0": {
+"laws": [
+{
+"id": "ep",
+"kind": "sir",
+"mode": "artistic",
+"params": {
+"beta": 3.0,
+"gamma": 0.6,
+"time_scale": 3.0
+}
+}
+],
+"media": [
+{
+"id": "snd",
+"params": {},
+"type": "granular_audio"
+},
+{
+"id": "lamp",
+"params": {},
+"type": "light"
+}
+],
+"routes": [
+[
+"ep.infected",
+"snd.density"
+],
+[
+"ep.recovered",
+"lamp.intensity"
+]
+]
+},
+"F09-contagion-sound-light-v1": {
+"laws": [
+{
+"id": "ep",
+"kind": "sir",
+"mode": "artistic",
+"params": {
+"beta": 3.0,
+"gamma": 0.6,
+"time_scale": 3.0
+}
+}
+],
+"media": [
+{
+"id": "snd",
+"params": {},
+"type": "granular_audio"
+},
+{
+"id": "lamp",
+"params": {},
+"type": "light"
+}
+],
+"routes": [
+[
+"ep.infected",
+"snd.density"
+],
+[
+"ep.recovered",
+"lamp.intensity"
+]
+]
+},
+"F10-sync-pulse-space-v0": {
+"laws": [
+{
+"id": "sync",
+"kind": "kuramoto",
+"mode": "artistic",
+"params": {
+"k_scale": 6.0
+}
+}
+],
+"media": [
+{
+"id": "pl",
+"params": {},
+"type": "pulse_audio"
+},
+{
+"id": "pc",
+"params": {},
+"type": "pointcloud"
+}
+],
+"routes": [
+[
+"k.out",
+"sync.coupling"
+],
+[
+"sync.phases",
+"pl.phases"
+],
+[
+"sync.phases",
+"pc.phases"
+]
+],
+"sources": [
+{
+"base": 0.0,
+"id": "k",
+"peak": 1.0,
+"shape": "ramp",
+"t0": 0.5
+}
+]
+},
+"F10-sync-pulse-space-v1": {
+"laws": [
+{
+"id": "sync",
+"kind": "kuramoto",
+"mode": "artistic",
+"params": {
+"k_scale": 6.0
+}
+}
+],
+"media": [
+{
+"id": "pl",
+"params": {},
+"type": "pulse_audio"
+},
+{
+"id": "pc",
+"params": {},
+"type": "pointcloud"
+}
+],
+"routes": [
+[
+"k.out",
+"sync.coupling"
+],
+[
+"sync.phases",
+"pl.phases"
+],
+[
+"sync.phases",
+"pc.phases"
+]
+],
+"sources": [
+{
+"base": 0.0,
+"id": "k",
+"peak": 1.0,
+"shape": "ramp",
+"t0": 0.5
+}
+]
+},
+"F11-morphogenesis-image-light-v0": {
+"laws": [
+{
+"id": "rd",
+"kind": "gray_scott",
+"mode": "artistic",
+"params": {}
+}
+],
+"media": [
+{
+"id": "fv",
+"params": {},
+"type": "field_video"
+},
+{
+"id": "lamp",
+"params": {},
+"type": "light"
+}
+],
+"routes": [
+[
+"fd.out",
+"rd.feed"
+],
+[
+"rd.field",
+"fv.field"
+],
+[
+"rd.coverage",
+"lamp.intensity"
+]
+],
+"sources": [
+{
+"base": 0.035,
+"id": "fd",
+"shape": "const"
+}
+]
+},
+"F11-morphogenesis-image-light-v1": {
+"laws": [
+{
+"id": "rd",
+"kind": "gray_scott",
+"mode": "artistic",
+"params": {}
+}
+],
+"media": [
+{
+"id": "fv",
+"params": {},
+"type": "field_video"
+},
+{
+"id": "lamp",
+"params": {},
+"type": "light"
+}
+],
+"routes": [
+[
+"fd.out",
+"rd.feed"
+],
+[
+"rd.field",
+"fv.field"
+],
+[
+"rd.coverage",
+"lamp.intensity"
+]
+],
+"sources": [
+{
+"base": 0.035,
+"id": "fd",
+"shape": "const"
+}
+]
+},
+"F12-contagion-image-modal-v0": {
+"laws": [
+{
+"id": "ep",
+"kind": "sir",
+"mode": "artistic",
+"params": {
+"beta": 3.0,
+"gamma": 0.6,
+"time_scale": 3.0
+}
+}
+],
+"media": [
+{
+"id": "img",
+"params": {
+"spawn_max": 20
+},
+"type": "particle_video"
+},
+{
+"id": "snd",
+"params": {},
+"type": "modal_audio"
+}
+],
+"routes": [
+[
+"ep.infected",
+"img.density"
+],
+[
+"ep.recovered",
+"snd.excite"
+]
+]
+},
+"F12-contagion-image-modal-v1": {
+"laws": [
+{
+"id": "ep",
+"kind": "sir",
+"mode": "artistic",
+"params": {
+"beta": 3.0,
+"gamma": 0.6,
+"time_scale": 3.0
+}
+}
+],
+"media": [
+{
+"id": "img",
+"params": {
+"spawn_max": 20
+},
+"type": "particle_video"
+},
+{
+"id": "snd",
+"params": {},
+"type": "modal_audio"
+}
+],
+"routes": [
+[
+"ep.infected",
+"img.density"
+],
+[
+"ep.recovered",
+"snd.excite"
+]
+]
+},
+"F13-contagion-drives-sync-v0": {
+"laws": [
+{
+"id": "ep",
+"kind": "sir",
+"mode": "artistic",
+"params": {
+"beta": 3.0,
+"gamma": 0.3,
+"time_scale": 0.8
+}
+},
+{
+"id": "sync",
+"kind": "kuramoto",
+"mode": "artistic",
+"params": {
+"k_scale": 8.0
+}
+}
+],
+"media": [
+{
+"id": "pl",
+"params": {},
+"type": "pulse_audio"
+},
+{
+"id": "lamp",
+"params": {},
+"type": "light"
+}
+],
+"routes": [
+[
+"ep.infected",
+"sync.coupling"
+],
+[
+"sync.phases",
+"pl.phases"
+],
+[
+"sync.order",
+"lamp.intensity"
+]
+]
+},
+"F13-contagion-drives-sync-v1": {
+"laws": [
+{
+"id": "ep",
+"kind": "sir",
+"mode": "artistic",
+"params": {
+"beta": 3.0,
+"gamma": 0.3,
+"time_scale": 0.8
+}
+},
+{
+"id": "sync",
+"kind": "kuramoto",
+"mode": "artistic",
+"params": {
+"k_scale": 8.0
+}
+}
+],
+"media": [
+{
+"id": "pl",
+"params": {},
+"type": "pulse_audio"
+},
+{
+"id": "lamp",
+"params": {},
+"type": "light"
+}
+],
+"routes": [
+[
+"ep.infected",
+"sync.coupling"
+],
+[
+"sync.phases",
+"pl.phases"
+],
+[
+"sync.order",
+"lamp.intensity"
+]
+]
+},
+"F14-ecology-feeds-pattern-v0": {
+"laws": [
+{
+"id": "lv",
+"kind": "lotka_volterra",
+"mode": "artistic",
+"params": {
+"time_scale": 4.0
+}
+},
+{
+"id": "m",
+"kind": "linear_map",
+"mode": "artistic",
+"params": {
+"in_hi": 1,
+"in_lo": 0,
+"out_hi": 0.05,
+"out_lo": 0.02
+}
+},
+{
+"id": "rd",
+"kind": "gray_scott",
+"mode": "artistic",
+"params": {}
+}
+],
+"media": [
+{
+"id": "fv",
+"params": {},
+"type": "field_video"
+},
+{
+"id": "snd",
+"params": {},
+"type": "granular_audio"
+}
+],
+"routes": [
+[
+"lv.prey",
+"m.in"
+],
+[
+"m.out",
+"rd.feed"
+],
+[
+"rd.field",
+"fv.field"
+],
+[
+"lv.predator",
+"snd.density"
+]
+]
+},
+"F14-ecology-feeds-pattern-v1": {
+"laws": [
+{
+"id": "lv",
+"kind": "lotka_volterra",
+"mode": "artistic",
+"params": {
+"time_scale": 4.0
+}
+},
+{
+"id": "m",
+"kind": "linear_map",
+"mode": "artistic",
+"params": {
+"in_hi": 1,
+"in_lo": 0,
+"out_hi": 0.05,
+"out_lo": 0.02
+}
+},
+{
+"id": "rd",
+"kind": "gray_scott",
+"mode": "artistic",
+"params": {}
+}
+],
+"media": [
+{
+"id": "fv",
+"params": {},
+"type": "field_video"
+},
+{
+"id": "snd",
+"params": {},
+"type": "granular_audio"
+}
+],
+"routes": [
+[
+"lv.prey",
+"m.in"
+],
+[
+"m.out",
+"rd.feed"
+],
+[
+"rd.field",
+"fv.field"
+],
+[
+"lv.predator",
+"snd.density"
+]
+]
+},
+"F15-contagion-vs-ecology-compete-v0": {
+"laws": [
+{
+"id": "ep",
+"kind": "sir",
+"mode": "artistic",
+"params": {
+"beta": 3.0,
+"gamma": 0.5,
+"time_scale": 3.0
+}
+},
+{
+"id": "lv",
+"kind": "lotka_volterra",
+"mode": "artistic",
+"params": {
+"time_scale": 8.0
+}
+},
+{
+"id": "eco",
+"kind": "resource_competition",
+"mode": "artistic",
+"params": {}
+}
+],
+"media": [
+{
+"id": "snd",
+"params": {
+"grain_rate_max": 300
+},
+"type": "granular_audio"
+},
+{
+"id": "img",
+"params": {
+"life_frames": 6,
+"spawn_max": 40
+},
+"type": "particle_video"
+}
+],
+"routes": [
+[
+"ep.infected",
+"eco.demand_a"
+],
+[
+"lv.prey",
+"eco.demand_b"
+],
+[
+"eco.share_a",
+"snd.density"
+],
+[
+"eco.share_b",
+"img.density"
+]
+]
+},
+"F15-contagion-vs-ecology-compete-v1": {
+"laws": [
+{
+"id": "ep",
+"kind": "sir",
+"mode": "artistic",
+"params": {
+"beta": 3.0,
+"gamma": 0.5,
+"time_scale": 3.0
+}
+},
+{
+"id": "lv",
+"kind": "lotka_volterra",
+"mode": "artistic",
+"params": {
+"time_scale": 8.0
+}
+},
+{
+"id": "eco",
+"kind": "resource_competition",
+"mode": "artistic",
+"params": {}
+}
+],
+"media": [
+{
+"id": "snd",
+"params": {
+"grain_rate_max": 300
+},
+"type": "granular_audio"
+},
+{
+"id": "img",
+"params": {
+"life_frames": 6,
+"spawn_max": 40
+},
+"type": "particle_video"
+}
+],
+"routes": [
+[
+"ep.infected",
+"eco.demand_a"
+],
+[
+"lv.prey",
+"eco.demand_b"
+],
+[
+"eco.share_a",
+"snd.density"
+],
+[
+"eco.share_b",
+"img.density"
+]
+]
+},
+"F16-wind-drives-resonance-v0": {
+"laws": [
+{
+"id": "rot",
+"kind": "wind_rotor",
+"mode": "physical",
+"params": {}
+},
+{
+"id": "pw",
+"kind": "linear_map",
+"mode": "artistic",
+"params": {
+"in_hi": 40,
+"in_lo": 0,
+"out_hi": 30,
+"out_lo": 0
+}
+},
+{
+"id": "osc",
+"kind": "damped_oscillator",
+"mode": "physical",
+"params": {
+"freq_hz": 1.0,
+"zeta": 0.2
+}
+},
+{
+"id": "e",
+"kind": "linear_map",
+"mode": "artistic",
+"params": {
+"in_hi": 0.4,
+"in_lo": 0,
+"out_hi": 1,
+"out_lo": 0
+}
+}
+],
+"media": [
+{
+"id": "snd",
+"params": {
+"rate_max": 12.0
+},
+"type": "modal_audio"
+},
+{
+"id": "lamp",
+"params": {},
+"type": "light"
+}
+],
+"routes": [
+[
+"w.out",
+"rot.wind"
+],
+[
+"rot.power",
+"pw.in"
+],
+[
+"pw.out",
+"osc.force"
+],
+[
+"osc.energy",
+"e.in"
+],
+[
+"e.out",
+"snd.excite"
+],
+[
+"e.out",
+"lamp.intensity"
+]
+],
+"sources": [
+{
+"base": 6.0,
+"id": "w",
+"peak": 12.0,
+"shape": "gusts",
+"smooth_s": 0.6
+}
+]
+},
+"F16-wind-drives-resonance-v1": {
+"laws": [
+{
+"id": "rot",
+"kind": "wind_rotor",
+"mode": "physical",
+"params": {}
+},
+{
+"id": "pw",
+"kind": "linear_map",
+"mode": "artistic",
+"params": {
+"in_hi": 40,
+"in_lo": 0,
+"out_hi": 30,
+"out_lo": 0
+}
+},
+{
+"id": "osc",
+"kind": "damped_oscillator",
+"mode": "physical",
+"params": {
+"freq_hz": 1.0,
+"zeta": 0.2
+}
+},
+{
+"id": "e",
+"kind": "linear_map",
+"mode": "artistic",
+"params": {
+"in_hi": 0.4,
+"in_lo": 0,
+"out_hi": 1,
+"out_lo": 0
+}
+}
+],
+"media": [
+{
+"id": "snd",
+"params": {
+"rate_max": 12.0
+},
+"type": "modal_audio"
+},
+{
+"id": "lamp",
+"params": {},
+"type": "light"
+}
+],
+"routes": [
+[
+"w.out",
+"rot.wind"
+],
+[
+"rot.power",
+"pw.in"
+],
+[
+"pw.out",
+"osc.force"
+],
+[
+"osc.energy",
+"e.in"
+],
+[
+"e.out",
+"snd.excite"
+],
+[
+"e.out",
+"lamp.intensity"
+]
+],
+"sources": [
+{
+"base": 6.0,
+"id": "w",
+"peak": 12.0,
+"shape": "gusts",
+"smooth_s": 0.6
+}
+]
+}
+}

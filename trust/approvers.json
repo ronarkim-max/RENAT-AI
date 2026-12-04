@@ -1,0 +1,4 @@
+{
+ "_note": "Template. Real trust root must live outside agent-writable storage (RENAT_TRUST_ROOT). Add {approver_id, public_key} from `python -m genesis keygen` run by a human.",
+ "approvers": []
+}

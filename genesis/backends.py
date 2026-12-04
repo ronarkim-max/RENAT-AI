@@ -1,0 +1,140 @@
+"""External-model adapters for G1 (Nemotron 3.5 Bolt, Qwen3.8-27B, …) behind the ONE ModelBackend contract.
+
+OpenAICompatBackend talks to any OpenAI-compatible chat endpoint — llama.cpp `llama-server` and
+vLLM `vllm serve` both expose /v1/chat/completions with JSON-schema constrained output — so model
+choice never changes Creative World, evaluation or experience code. Output must still pass
+compile_plan (IR gate) before execution; latent/reasoning text is never treated as verified.
+
+Only the HTTP client is implemented and tested here (against a local stub). No real model has been
+run through it in this environment (no GPU). See research/genesis/G1-runbook.md.
+"""
+from __future__ import annotations
+
+import json
+import time
+import urllib.error
+import urllib.request
+
+from .compile import compile_plan
+from .laws import LAW_SPECS, MEDIA_SPECS, SOURCE_SHAPES
+from .model import ModelManifest
+from .util import ContractError
+
+SYSTEM = (
+    "You are the planner of RENAT AI's Creative World. Return ONLY a JSON plan_v2 program. "
+    "Use real mechanisms: each law kind implements a scientific principle; route law outputs to media inputs. "
+    "Law kinds and ports: " + json.dumps({k: {"in": v["in"], "out": v["out"], "params": list(v["params"])} for k, v in LAW_SPECS.items()}) +
+    " Media types and input ports: " + json.dumps({k: v["in"] for k, v in MEDIA_SPECS.items()}) +
+    f" Source shapes: {list(SOURCE_SHAPES)}. Routes are [\"id.port\", \"id.port\"]. Signals into media should be 0..1 "
+    "(use linear_map laws for scaling). mode is 'physical' when the law must respect physical limits."
+)
+
+PLAN_JSON_SCHEMA = {
+    "type": "object", "additionalProperties": False,
+    "properties": {
+        "sources": {"type": "array", "maxItems": 6, "items": {"type": "object", "required": ["id", "shape"],
+                    "properties": {"id": {"type": "string"}, "shape": {"enum": list(SOURCE_SHAPES)},
+                                   "base": {"type": "number"}, "peak": {"type": "number"}, "t0": {"type": "number"},
+                                   "hz": {"type": "number"}, "smooth_s": {"type": "number"}}}},
+        "laws": {"type": "array", "maxItems": 8, "items": {"type": "object", "required": ["id", "kind"],
+                 "properties": {"id": {"type": "string"}, "kind": {"enum": sorted(LAW_SPECS)},
+                                "mode": {"enum": ["physical", "artistic"]}, "params": {"type": "object"}}}},
+        "media": {"type": "array", "minItems": 1, "maxItems": 6, "items": {"type": "object", "required": ["id", "type"],
+                  "properties": {"id": {"type": "string"}, "type": {"enum": sorted(MEDIA_SPECS)}, "params": {"type": "object"}}}},
+        "routes": {"type": "array", "maxItems": 24, "items": {"type": "array", "minItems": 2, "maxItems": 2,
+                                                               "items": {"type": "string"}}},
+    },
+    "required": ["laws", "media", "routes"],
+}
+
+
+class OpenAICompatBackend:
+    """runtime='llama.cpp' or 'vllm'. base_url like http://127.0.0.1:8080/v1 (loopback only by default)."""
+
+    def __init__(self, manifest: ModelManifest, base_url: str, model: str, *, runtime: str = "llama.cpp",
+                 timeout_s: float = 300, allow_remote: bool = False, temperature: float = 0.0, max_tokens: int = 1200):
+        manifest.validate()
+        if not allow_remote and not (base_url.startswith("http://127.0.0.1") or base_url.startswith("http://localhost")):
+            raise ContractError("non-loopback endpoint needs allow_remote=True (external transfer approval)")
+        self.manifest, self.base_url, self.model, self.runtime = manifest, base_url.rstrip("/"), model, runtime
+        self.timeout_s, self.temperature, self.max_tokens = timeout_s, temperature, max_tokens
+        self.loaded, self.calls, self.latency_ms, self.usage = False, 0, [], {"prompt": 0, "completion": 0}
+        self._cancel = False
+
+    # ModelBackend contract --------------------------------------------------
+    def capabilities(self):
+        return {"tasks": ["plan_v2"], "modalities": self.manifest.modality, "trainable": False, "runtime": self.runtime}
+
+    def load(self):
+        self._get("/models")
+        self.loaded = True
+
+    def unload(self):
+        self.loaded = False
+
+    def cancel(self):
+        self._cancel = True
+
+    def health(self):
+        lat = sorted(self.latency_ms)
+        return {"loaded": self.loaded, "calls": self.calls, "p95_ms": lat[int(0.95 * (len(lat) - 1))] if lat else None,
+                "usage": self.usage}
+
+    def infer(self, request: dict) -> dict:
+        if not self.loaded:
+            raise ContractError("backend not loaded")
+        if self._cancel:
+            self._cancel = False
+            return {"status": "cancelled"}
+        if request.get("task") != "plan_v2":
+            raise ContractError("unsupported task")
+        body = {"model": self.model, "temperature": self.temperature, "max_tokens": self.max_tokens,
+                "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": request["brief"]}],
+                "response_format": {"type": "json_schema", "json_schema": {"name": "plan_v2", "schema": PLAN_JSON_SCHEMA,
+                                                                           "strict": True}}}
+        t0 = time.perf_counter()
+        data = self._post("/chat/completions", body)
+        self.latency_ms.append((time.perf_counter() - t0) * 1000)
+        self.calls += 1
+        u = data.get("usage") or {}
+        self.usage["prompt"] += int(u.get("prompt_tokens", 0))
+        self.usage["completion"] += int(u.get("completion_tokens", 0))
+        try:
+            plan = json.loads(data["choices"][0]["message"]["content"])
+        except (KeyError, IndexError, ValueError) as e:
+            raise ContractError(f"model output is not JSON: {e}") from e
+        compile_plan(plan)  # IR gate: raises ContractError on invalid programs
+        return {"status": "ok", "plan": plan}
+
+    def planner(self):
+        return lambda brief: self.infer({"task": "plan_v2", "brief": brief})["plan"]
+
+    # transport ----------------------------------------------------------------
+    def _post(self, path, body):
+        req = urllib.request.Request(self.base_url + path, data=json.dumps(body).encode(), method="POST",
+                                     headers={"Content-Type": "application/json"})
+        return self._send(req)
+
+    def _get(self, path):
+        return self._send(urllib.request.Request(self.base_url + path))
+
+    def _send(self, req):
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout_s) as r:
+                return json.loads(r.read().decode())
+        except (urllib.error.URLError, TimeoutError) as e:
+            raise ContractError(f"backend unreachable: {e}") from e
+
+
+def manifest_template(which: str) -> ModelManifest:
+    """Pinned-field templates; weights hash/revision MUST be filled from the actual download before use."""
+    if which == "nemotron-bolt-74b":
+        return ModelManifest("ext-nemotron-3.5-bolt-74b-a9b", "external", "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB@<revision>",
+                             "hybrid Mamba-Transformer MoE 74B/A9B", "model-bundled", "OpenMDW-1.1", None, "llama.cpp",
+                             "native 2-bit 24GB build", ["text", "image", "video"], {"vram_gb": 24, "ram_gb": 64},
+                             notes="revision + per-file sha256 must be pinned at download; license file captured")
+    if which == "qwen3.8-27b":
+        return ModelManifest("ext-qwen3.8-27b", "external", "Qwen/Qwen3.8-27B@<revision>", "dense VL 27B", "model-bundled",
+                             "Apache-2.0", None, "llama.cpp", "Q4_K_M GGUF", ["text", "image"], {"vram_gb": 20, "ram_gb": 32},
+                             notes="use the official Qwen org repo only; third-party GGUF must be hash-matched or self-converted")
+    raise ContractError(f"unknown template {which}")

@@ -16,3 +16,14 @@
 | G0-EDIT | 보호 구간/undo/redo/4 revision → 별도 프로세스 replay | work·출력 해시 동일 | Table V2 미연동 |
 | G0-TINY-0001 | 자체 초기화 MLP, oracle 2160 사례, 400 step CPU 0.64s | 잠금 1440: 1.000 vs 규칙 0.556; probe 0.611 vs 0.333; 스모크·재개 비트 동일 | 천장 효과, 약한 대조군, 창의성 증거 아님 |
 | H-G0-01 | 격리 러너, hidden 128 vs 64 | 1.0 vs 1.0 → 기각 | dev 천장으로 판별력 없음 |
+
+## Genesis G1-prep (브랜치 genesis/g1-prep, 상세 [G1-prep](genesis/G1-prep.md))
+| ID | 입력·실행 | 확인한 결과 | 한계/다음 |
+| --- | --- | --- | --- |
+| G1P-BENCH-V2 | 실행 기반 36사례 4 tier, 잠금 | null 0.298 / seq 0.327 / keyword(오염) 0.780 / reference 0.945, 포화 tier 없음 | 인간 미학 미평가 |
+| G1P-SEQ-0001 | 자체 트랜스포머 637k, 3000쌍, 1500 step CPU 712s | 같은 분포 유효 100%·일치 57%, V2에서 null과 차이 없음(+0.031 [−0.129, 0.188]) | 표현·원리 전이 실패 |
+| G1P-LAT-01 | 동결 CoT 모델: CoT/Soft/Gumbel/LRT/대조군 | CoT 0.986, 즉답 0.129, Soft=Gumbel=CoT(확신 상태 붕괴), LRT 0.111(우연) | 장난감 규모, 대형 재현 필요 |
+| G1P-LAT-02 | 불확실 체크포인트 600 step | CoT 0.403 > Soft 0.334 > Gumbel 0.31 | Soft 학습 없는 적용은 손해 |
+| G1P-ISO | 네임스페이스 샌드박스 probe | 네트워크·저장소 쓰기·HOME·메모리·PID 모두 차단 | 같은 커널, seccomp 없음 |
+| G1P-INDEP | 샌드박스 예측 → 신선 프로세스 채점 | self-test 통과, 이중 채점 동일, 0.3272 일치 | — |
+| G1P-WORKS | 작품 9점 MP4/WAV/PLY 렌더 + corpus 28레코드 | 해시 체인 검증, 학습 적격 0(설계 의도) | 블라인드 평가 미실행 |
