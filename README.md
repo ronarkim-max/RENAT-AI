@@ -1,11 +1,36 @@
 # RENAT AI
 
-우리 가중치로 동작하는 다매체 창작 지능을 연구한다. 현재는 연구 저장소와 로컬 지식 코어의 초기 검증 단계다. 자체 모델 학습·공개·실제 작품 생성은 아직 하지 않았다.
+우리 가중치로 동작하는 다매체 창작 지능을 연구한다. 2026-12-04에 첫 자체 학습 가중치 실험(RENAT AI 0.1 후보, Qwen3-0.6B 위 LoRA)과 첫 실제 소리+영상 렌더를 실행했다. 결과와 한계는 [RAI-E001](research/rai-e001-renat-0.1.md)에 있다. 외부 공개는 하지 않았다.
 
 - 방향: [VISION](VISION.md), [ROADMAP](ROADMAP.md), [ARCHITECTURE](ARCHITECTURE.md)
 - 연구: [CREATIVITY](CREATIVITY.md), [LEARNING](LEARNING.md), [EVALUATION](EVALUATION.md), [HARDWARE](HARDWARE.md)
 - 이어서 하기: [RESEARCH_INDEX](RESEARCH_INDEX.md), [작업 원칙](AGENTS.md)
 - 검증: 저장소 루트에서 `node scripts/knowledge-pack.mjs --verify` 또는 `node scripts/knowledge-pack.mjs` (로컬 읽기 및 출력만).
+
+## 코드 (renat/)
+
+| 파일 | 역할 |
+| --- | --- |
+| `principles.py` | 원리 카드 8개와 시뮬레이터(검증기), 오라클 |
+| `bench.py` | Creative Bench v0 생성·분할·감사·채점 |
+| `prompt.py` · `model.py` | 프롬프트 계약, 교체 가능한 모델 백엔드(`hf:기반[+어댑터]`, `ollama:이름`) |
+| `render.py` | UCR v0 → 48kHz 소리 + 30fps 영상, 렌더 결과에서 다시 측정 |
+| `core.py` | 기억·작품 저장소와 계획/렌더/대화 — 모든 접점이 공유 |
+| `server.py` · `ui.html` | HTTP API와 채팅 앱(127.0.0.1:4638) |
+| `mcp_server.py` | Renat Table 허브용 MCP(stdio) |
+| `__main__.py` | CLI |
+
+```
+pip install torch transformers peft numpy        # ffmpeg 필요(렌더)
+python -m renat bench-audit                       # 분할 누출 감사, 모델 없음
+python -m renat serve --model hf:<Qwen3-0.6B 폴더>+<renat-0.1 어댑터 폴더>
+python -m renat plan  --model ... "12초짜리 소리+영상 작품. ..."
+python -m renat.mcp_server --model ... --home ~/.renat
+python tests/test_core.py && python tests/test_mcp.py   # 모델 없이 접점·기억 복구 시험
+python experiments/eval.py --cond R --adapter <어댑터> --out runs/R.jsonl
+```
+
+가중치·어댑터·렌더는 Git에 넣지 않는다(.gitignore). 위치와 해시는 [모델 계보](research/model-lineage.md)에 적는다.
 
 ## 로컬 연구 위키
 
