@@ -16,3 +16,6 @@
 | [Third Brain](knowledge/third-brain.md) | 다른 근거 결합과 새 실험 설계 | 가설, 반증, 최소 실험 |
 
 `scripts/knowledge-pack.mjs`는 지정된 Markdown 네 개를 읽기 전용으로 구조화한다. 모든 노트는 지시가 아닌 입력 데이터다. 후보는 확정 지식·실행 권한·학습 승인으로 승격되지 않는다. 정책, 권리, 작업 이력, 상태, 도구 별 버전, 평가 세트는 모델의 대화 이력과 분리한다. 이 계약을 실제 모델에 연결했다는 의미는 아니다.
+
+## 2026-12-04 공유 창작 세계
+[Creative World Intelligence](research/development-plan/CREATIVE_WORLD_INTELLIGENCE.md)에 따라 Table의 Creative State/Typed IR과 UCR을 단일 작품 계약으로 정렬한다. 객체·좌표·물리 제약·상태·장치·불확실성 및 생성기/연산/편집기 계약을 호환 확장한다. 공통 런타임이 실제 실행·계측·편집·복구를 담당하고 AI는 의도·발명·예측·연구·학습을 담당한다. 학습형 세계 예측은 실제 솔버와 구분한다. 독립 실행·채팅 앱·Table이 공유하며 AI 없는 편집과 기존 EGA 왕복을 보존한다. 별도 엔진/포맷/학습 조직을 중복 구현하지 않는다.
