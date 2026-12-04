@@ -1,0 +1,20 @@
+# 기술 포트폴리오 — 많은 능력, 적은 시스템
+
+도입은 기능별 한 개의 기본 경로로 제한하되 후보 연구는 넓게 유지. 공식 자료·리비전·권리·실측을 검증하기 전 아래 기술을 설치/완료했다고 보고하지 않는다. 기존 조사에서 제시된 세부 성능 수치는 자체 재현되지 않았으므로 이 문서에서 보장하지 않는다.
+
+| 능력 | 통합 위치 | 기본 경로 | 경쟁/확장 후보 | 채택 게이트 |
+|---|---|---|---|---|
+| 모델 지능 | Core | Nemotron Bolt 74B 첫 후보 | 적법한 Qwen 27/35B, Flash-Next, Edge0, GPT-OSS, Super VL | G1 창작/도구/일반화/학습/권리 |
+| 창작 탐색 | Core/World | 구조 후보 + 실제 검증기 | MAP-Elites, TTT-Discover, DSPy/GEPA | 같은 예산에서 실행 품질/다양성 개선 |
+| 멀티모달 | World | UCR+기존 렌더/솔버, 기본 VLM | 오디오·공간 인코더, 직접 생성 헤드 | 관측 오류/창작 품질 병목 확인 |
+| 기억 | Experience | 기존 네 지식 역할+manifest | 학습형 기억/Engram | 검색 대조 및 회귀 |
+| 지속 학습 | Evolution | SFT/LoRA+replay | Sleep, SEAL, DPO, RLVR, CPT | 가중치 내재화 효과/권리/일반화 |
+| 연구 자동화 | Evolution | 고정 예산 실험 러너 | AutoResearch, 진화 탐색 | 동일 예산 재현 개선, 평가기 보호 |
+| 가중치 공학 | Evolution | 호환 어댑터/병합 | MergeKit, task vectors, EasyEdit, DUME, Upcycling | 호환성 및 회귀, 구조 이점 |
+| 저비용 학습 | Compute | 공식 NeMo/PEFT 학습 경로 | QLoRA, Unsloth, KT-FT, GaLore, APOLLO | 정확한 architecture/GPU 호환 및 메모리·시간 실측 |
+| 로컬 추론 | Compute | 공식 모델 런타임/llama.cpp | Strata, NInfer, QEngine, DS4, TierStream, MoE cache | 정확한 모델·정밀도·품질·자원 비교 |
+| 압缩 | Compute | 공식 quant 및 MTP 지원 확인 | Bonsai/ternary/BitNet, Star Elastic, Latent MoE | 품질 비열등 및 실제 이점 |
+| 독자 기반 | Core/Evolution | 작은 자체 아키텍처 실험 | OLMo, nanoGPT speedrun, Parameter Golf, DiLoCo | G6 적법 데이터/컴퓨트/품질 |
+
+연구 참조 시작점(정확한 리비전과 호환성 재확인): https://github.com/noonghunna/club-3090 ; https://github.com/alesha-pro/inference-optimization-playbook ; https://github.com/kvcache-ai/ktransformers ; https://github.com/ggml-org/llama.cpp ; https://github.com/unslothai/unsloth ; https://github.com/arcee-ai/mergekit ; https://github.com/zjunlp/EasyEdit ; https://github.com/karpathy/autoresearch ; https://github.com/Continual-Intelligence/SEAL ; https://github.com/test-time-training/discover ; https://github.com/openai/parameter-golf ; https://github.com/KellerJordan/modded-nanogpt ; https://allenai.org/olmo . Sleep 논문 제목 Language Models Need Sleep: Learning to Self-Modify and Consolidate Memories, 공식 논문 및 구현 재확인 후 실험. 기타 개인 저장소/모델 카드/커뮤니티 실측은 출처 레지스트리에 검증 결과 기록.
+검열 제거 자체는 성능/창의성 근거가 아니며 도입 목적에서 제외. 권리 불명 교사 증류/가중치·출처 불명 실행 파일 사용 금지. 신기술은 별도 상시 시스템 대신 기존 계약의 선택적 구현으로 평가. 경쟁 후보가 탈락해도 근거와 재검토 조건을 보존한다.
