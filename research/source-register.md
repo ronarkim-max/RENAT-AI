@@ -16,3 +16,16 @@
 | S10 | 2026-12-04 사용자 창작 방향과 연구 설계 | 기존 'AI 만들기 방법' 대화에서 창업자 지시와 후속 설계를 확인해 비전·원리 전이·UCR·평가 초안·RAI-R001에 반영 |
 
 원본 내용 변경 시 해시를 알리지 않고 교체하지 않는다. 별도 버전/권리 확인 후 새 행을 추가한다. 저장소의 통합 문서는 원본 사본이 아니라 근거를 참조한 현행 정리본이다.
+
+## Genesis G0 외부 자료 (2026-12-04 조회, 실측 아님)
+| ID | 자료 | 확인 근거 |
+| --- | --- | --- |
+| S-G0-01 | NVIDIA Nemotron 3.5 Bolt 74B-A9B 24GB 기술 페이지 | https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Bolt-24GB/ |
+| S-G0-02 | Nemotron 3.5 라이선스 OpenMDW-1.1 | https://www.nvidia.com/en-us/ai-data-science/foundation-models/nemotron/llm-info/ ; https://github.com/OpenMDW/openmdw |
+| S-G0-03 | OpenMDW-1.1 OSI 심사 논의 | https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2026-August/006214.html |
+| S-G0-04 | Qwen3.8-27B Apache-2.0 공개 보도 | https://www.eweek.com/news/alibaba-qwen3-8-27b-license-apac-china/ |
+| S-G0-05 | Bolt llama.cpp/GGUF 실행 가이드 | https://unsloth.ai/docs/models/nemotron-3.5-bolt |
+| S-G0-06 | Bolt 3090 llama.cpp 커뮤니티 보고 | https://forums.developer.nvidia.com/t/nemotron-3-5-bolt-24gb-gguf-go-code-generation-reliability-with-llama-cpp-and-aider/386682 |
+| S-G0-07 | NeMo AutoModel Bolt E2B LoRA 레시피 | https://docs.nvidia.com/nemo/automodel/model-coverage/vision-language-models/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16.md |
+| S-G0-08 | Language Models Need Sleep (Behrouz 외) | https://arxiv.org/abs/2606.03979 |
+| S-G0-09 | Language Models Need Sleep (Lee 외, 별개 논문) | https://neurips.cc/virtual/2026/poster/154950 |

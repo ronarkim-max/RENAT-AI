@@ -1,0 +1,13 @@
+{
+ "name": "plan-rai-probe-v1",
+ "cases_sha256": "fd88b7ef4f80eace2c86f65bfb61743f5c23f331150850821a6e776384049d15",
+ "n": 36,
+ "evaluator_sha256": "726a1704b8920c99a3fb92620c5bef35d9d12f0e79f705a6925ead23735aa61a",
+ "prereg": {
+  "min_law_acc_gain": 0.1,
+  "smooth_mae_margin": 0.05,
+  "note": "registered before first training run (G0); bootstrap over cases, families listed separately"
+ },
+ "locked_by": "agent:claude-genesis-g0",
+ "human_review": "pending"
+}

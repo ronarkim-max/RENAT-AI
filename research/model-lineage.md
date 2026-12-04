@@ -10,3 +10,9 @@
 
 ## Genesis 계보 정책
 기존 계보는 역사 기록으로 보존. Nemotron 74B는 G1 첫 후보이며 아직 실제 선정/훈련/승격되지 않았다. renat-0.1 및 renat-0.1-cwi 브랜치의 실제 결과와 권리 미결은 별도 검토·재현한다. 새 Release에는 모델 부모/가중치·데이터·권리/코드/평가/rollback을 명시. [학습 계약](../LEARNING.md).
+
+## Genesis 계보 기록
+| 모델 ID | 계보 | 부모/외부 가중치 | 데이터 manifest | 체크포인트 SHA-256 | 상태 |
+|---|---|---|---|---|---|
+| renat-genesis-tiny-0001 | self-initialized | 없음 | content `eee65478…a84076` (oracle, self-generated) | `22782705e8ecaab26ab8d28702c87cd62db9424cf91e2293ede6c0997a542050` | 후보(사람 승인 전, active 아님). 코드 genesis/g0, seed 0, 400 step, numpy float64. 재생성: `python -m genesis g0` |
+| nemotron-bolt-74b-candidate | external | nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-* (revision/hash 미고정) | — | — | 미실행 |

@@ -1,0 +1,36 @@
+{"family": "probe-synonym", "intent": "소리와 영상이 쟁탈하며 급격하게 반응한다", "split": "holdout", "target": {"law_kind": "resource_competition", "smoothing_s": 0.0}}
+{"family": "probe-synonym", "intent": "소리와 영상이 in rivalry 급격하게 반응한다", "split": "holdout", "target": {"law_kind": "resource_competition", "smoothing_s": 0.0}}
+{"family": "probe-synonym", "intent": "음향과 입자가 쟁탈하며 급격하게 반응한다", "split": "holdout", "target": {"law_kind": "resource_competition", "smoothing_s": 0.0}}
+{"family": "probe-synonym", "intent": "음향과 입자가 in rivalry 급격하게 반응한다", "split": "holdout", "target": {"law_kind": "resource_competition", "smoothing_s": 0.0}}
+{"family": "probe-synonym", "intent": "소리와 영상이 쟁탈하며 부드럽게 반응한다", "split": "holdout", "target": {"law_kind": "resource_competition", "smoothing_s": 0.3}}
+{"family": "probe-synonym", "intent": "소리와 영상이 in rivalry 부드럽게 반응한다", "split": "holdout", "target": {"law_kind": "resource_competition", "smoothing_s": 0.3}}
+{"family": "probe-synonym", "intent": "음향과 입자가 쟁탈하며 부드럽게 반응한다", "split": "holdout", "target": {"law_kind": "resource_competition", "smoothing_s": 0.3}}
+{"family": "probe-synonym", "intent": "음향과 입자가 in rivalry 부드럽게 반응한다", "split": "holdout", "target": {"law_kind": "resource_competition", "smoothing_s": 0.3}}
+{"family": "probe-synonym", "intent": "소리와 영상이 쟁탈하며 보통 속도로 반응한다", "split": "holdout", "target": {"law_kind": "resource_competition", "smoothing_s": 0.15}}
+{"family": "probe-synonym", "intent": "소리와 영상이 in rivalry 보통 속도로 반응한다", "split": "holdout", "target": {"law_kind": "resource_competition", "smoothing_s": 0.15}}
+{"family": "probe-synonym", "intent": "음향과 입자가 쟁탈하며 보통 속도로 반응한다", "split": "holdout", "target": {"law_kind": "resource_competition", "smoothing_s": 0.15}}
+{"family": "probe-synonym", "intent": "음향과 입자가 in rivalry 보통 속도로 반응한다", "split": "holdout", "target": {"law_kind": "resource_competition", "smoothing_s": 0.15}}
+{"family": "probe-synonym", "intent": "소리와 영상이 분리되어 급격하게 반응한다", "split": "holdout", "target": {"law_kind": "fixed_budget", "smoothing_s": 0.0}}
+{"family": "probe-synonym", "intent": "소리와 영상이 decoupled 급격하게 반응한다", "split": "holdout", "target": {"law_kind": "fixed_budget", "smoothing_s": 0.0}}
+{"family": "probe-synonym", "intent": "음향과 입자가 분리되어 급격하게 반응한다", "split": "holdout", "target": {"law_kind": "fixed_budget", "smoothing_s": 0.0}}
+{"family": "probe-synonym", "intent": "음향과 입자가 decoupled 급격하게 반응한다", "split": "holdout", "target": {"law_kind": "fixed_budget", "smoothing_s": 0.0}}
+{"family": "probe-synonym", "intent": "소리와 영상이 분리되어 부드럽게 반응한다", "split": "holdout", "target": {"law_kind": "fixed_budget", "smoothing_s": 0.3}}
+{"family": "probe-synonym", "intent": "소리와 영상이 decoupled 부드럽게 반응한다", "split": "holdout", "target": {"law_kind": "fixed_budget", "smoothing_s": 0.3}}
+{"family": "probe-synonym", "intent": "음향과 입자가 분리되어 부드럽게 반응한다", "split": "holdout", "target": {"law_kind": "fixed_budget", "smoothing_s": 0.3}}
+{"family": "probe-synonym", "intent": "음향과 입자가 decoupled 부드럽게 반응한다", "split": "holdout", "target": {"law_kind": "fixed_budget", "smoothing_s": 0.3}}
+{"family": "probe-synonym", "intent": "소리와 영상이 분리되어 보통 속도로 반응한다", "split": "holdout", "target": {"law_kind": "fixed_budget", "smoothing_s": 0.15}}
+{"family": "probe-synonym", "intent": "소리와 영상이 decoupled 보통 속도로 반응한다", "split": "holdout", "target": {"law_kind": "fixed_budget", "smoothing_s": 0.15}}
+{"family": "probe-synonym", "intent": "음향과 입자가 분리되어 보통 속도로 반응한다", "split": "holdout", "target": {"law_kind": "fixed_budget", "smoothing_s": 0.15}}
+{"family": "probe-synonym", "intent": "음향과 입자가 decoupled 보통 속도로 반응한다", "split": "holdout", "target": {"law_kind": "fixed_budget", "smoothing_s": 0.15}}
+{"family": "probe-synonym", "intent": "소리와 영상이 잔잔하게 급격하게 반응한다", "split": "holdout", "target": {"law_kind": "constant_playback", "smoothing_s": 0.0}}
+{"family": "probe-synonym", "intent": "소리와 영상이 as background 급격하게 반응한다", "split": "holdout", "target": {"law_kind": "constant_playback", "smoothing_s": 0.0}}
+{"family": "probe-synonym", "intent": "음향과 입자가 잔잔하게 급격하게 반응한다", "split": "holdout", "target": {"law_kind": "constant_playback", "smoothing_s": 0.0}}
+{"family": "probe-synonym", "intent": "음향과 입자가 as background 급격하게 반응한다", "split": "holdout", "target": {"law_kind": "constant_playback", "smoothing_s": 0.0}}
+{"family": "probe-synonym", "intent": "소리와 영상이 잔잔하게 부드럽게 반응한다", "split": "holdout", "target": {"law_kind": "constant_playback", "smoothing_s": 0.3}}
+{"family": "probe-synonym", "intent": "소리와 영상이 as background 부드럽게 반응한다", "split": "holdout", "target": {"law_kind": "constant_playback", "smoothing_s": 0.3}}
+{"family": "probe-synonym", "intent": "음향과 입자가 잔잔하게 부드럽게 반응한다", "split": "holdout", "target": {"law_kind": "constant_playback", "smoothing_s": 0.3}}
+{"family": "probe-synonym", "intent": "음향과 입자가 as background 부드럽게 반응한다", "split": "holdout", "target": {"law_kind": "constant_playback", "smoothing_s": 0.3}}
+{"family": "probe-synonym", "intent": "소리와 영상이 잔잔하게 보통 속도로 반응한다", "split": "holdout", "target": {"law_kind": "constant_playback", "smoothing_s": 0.15}}
+{"family": "probe-synonym", "intent": "소리와 영상이 as background 보통 속도로 반응한다", "split": "holdout", "target": {"law_kind": "constant_playback", "smoothing_s": 0.15}}
+{"family": "probe-synonym", "intent": "음향과 입자가 잔잔하게 보통 속도로 반응한다", "split": "holdout", "target": {"law_kind": "constant_playback", "smoothing_s": 0.15}}
+{"family": "probe-synonym", "intent": "음향과 입자가 as background 보통 속도로 반응한다", "split": "holdout", "target": {"law_kind": "constant_playback", "smoothing_s": 0.15}}

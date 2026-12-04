@@ -1,0 +1,243 @@
+"""CLI: `python -m genesis g0 [--out DIR]` runs the full G0 vertical; `replay WORK.json` re-executes."""
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+from . import __version__, compute, evaluate, experiment, oracle, tasks, train as T, world
+from .experience import ExperienceRegistry
+from .ir import Work
+from .model import PLAN_LAWS, ModelManifest, RuleBackend, TinyPlannerBackend
+from .nn import ARCH, TinyNet
+from .release import ReleaseRegistry
+from .util import ContractError, sha256_bytes, sha256_file, sha256_obj
+
+ROOT = Path(__file__).resolve().parent.parent
+PREREG = {"min_law_acc_gain": 0.10, "smooth_mae_margin": 0.05,
+          "note": "registered before first training run (G0); bootstrap over cases, families listed separately"}
+
+
+def output_hashes(res: dict) -> dict:
+    return {k: sha256_bytes(np.ascontiguousarray(v).tobytes()) for k, v in sorted(res["outputs"].items())}
+
+
+def cmd_replay(path: str) -> None:
+    w = Work.load(path)  # verifies whole chain
+    res = world.execute(w.doc)
+    print(json.dumps({"work_hash": w.hash, "outputs": output_hashes(res)}))
+
+
+def inventory() -> dict:
+    man = json.loads((ROOT / "knowledge/manifest.json").read_text(encoding="utf-8"))
+    checks = {p: sha256_file(ROOT / p) == h for p, h in man.items()}
+    head = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    branch = subprocess.run(["git", "-C", str(ROOT), "branch", "--show-current"], capture_output=True, text=True).stdout.strip()
+    return {"git_head": head, "branch": branch, "knowledge_manifest_ok": checks,
+            "fixtures": {p.name: sha256_file(p) for p in sorted((ROOT / "research/fixtures").glob("*")) if p.is_file()}}
+
+
+def g0(out: Path, steps: int) -> dict:
+    t_start = time.time()
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+    rep: dict = {"genesis": __version__, "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    env = compute.measure()
+    rep["compute"] = {"measured": env, "profile": compute.select_profile(env)}
+    rep["inventory"] = inventory()
+
+    # ---- Experience: one registry, derived training manifest
+    reg = ExperienceRegistry(out / "experience.jsonl")
+    for split in ("train", "dev"):
+        for i, c in enumerate(oracle.cases(split)):
+            reg.append({"id": f"oracle-{split}-{i}", "kind": "evidence", "origin": "oracle", "task": c["intent"],
+                        "principle": c["target"]["law_kind"], "family": c["family"], "split": split,
+                        "target": c["target"], "rights": {"license": "self-generated", "consent": True},
+                        "verification": {"status": "passed", "by": "oracle-construction"}})
+    reg.append({"id": "dream-0", "kind": "dream", "origin": "dream", "task": "경쟁 법칙에 피드백 루프를 추가하면?",
+                "family": "dream", "split": "train", "rights": {"license": "self-generated", "consent": True},
+                "verification": {"status": "unverified"}})
+    reg.append({"id": "modelout-0", "kind": "evidence", "origin": "model_output", "task": "model generated brief",
+                "family": "tpl-T1", "split": "train", "rights": {"license": "self-generated", "consent": True},
+                "verification": {"status": "passed", "by": "none"}})
+    manifest = reg.training_manifest()
+    included = set(manifest["records"])
+    recs = reg.records()
+    train_cases = [{"intent": r["task"], "target": r["target"], "family": r["family"]} for r in recs
+                   if r["hash"] in included]
+    dev_cases = [{"intent": r["task"], "target": r["target"], "family": r["family"]} for r in recs
+                 if r["split"] == "dev" and r["kind"] == "evidence"]
+    rep["experience"] = {"records": reg.verify(), "train_included": len(train_cases), "excluded": manifest["excluded"],
+                         "manifest_hash": manifest["manifest_hash"],
+                         "content_hash": manifest["content_hash"], "leak_audit": reg.leak_audit()}
+
+    # ---- Locked evaluation (write-once)
+    for name, split in (("plan-rai-v1", "locked"), ("plan-rai-probe-v1", "probe")):
+        if not (evaluate.EVAL_ROOT / name / "LOCK.json").exists():
+            evaluate.lock_eval(name, oracle.cases(split), PREREG, locked_by="agent:claude-genesis-g0")
+    locked, lock = evaluate.load_locked("plan-rai-v1")
+    probe, _ = evaluate.load_locked("plan-rai-probe-v1")
+    rep["locked_eval"] = {"name": lock["name"], "n": lock["n"], "cases_sha256": lock["cases_sha256"],
+                          "evaluator_sha256": lock["evaluator_sha256"], "human_review": lock["human_review"]}
+
+    # ---- Training path: smoke, then the run
+    rep["train_smoke"] = T.smoke(train_cases, out / "smoke")
+    X, y, r = T.arrays(train_cases)
+    net = TinyNet(len(PLAN_LAWS), 1, seed=0)
+    t0 = time.perf_counter()
+    log = T.train(net, X, y, r, steps, seed=0, log_every=50)
+    train_s = time.perf_counter() - t0
+    ckpt = out / "genesis-tiny-0001.npz"
+    meta = {"data_content_hash": manifest["content_hash"], "data_hash": T.data_hash(train_cases), "steps": steps}
+    w_hash = net.save(ckpt, meta)
+    mf = ModelManifest("renat-genesis-tiny-0001", "self-initialized", None, ARCH, "hashed-char-ngram-1024",
+                       "self-generated (RENAT)", w_hash, "numpy " + np.__version__, "float64", ["text"],
+                       {"ram_mb": round(sum(v.nbytes for v in net.p.values()) * 3 / 1e6, 2), "gpu": None},
+                       data_manifest=manifest["content_hash"],
+                       notes="G0 pipeline-proof model on self-generated oracle task; not a creativity claim")
+    mf.validate()
+    rep["training"] = {"steps": steps, "seconds": round(train_s, 2), "first": log[0], "last": log[-1],
+                       "checkpoint_sha256": w_hash, "param_sha256": net.param_hash(), "manifest": mf.to_dict()}
+
+    # ---- Evaluation: same cases, same task, rule baseline vs trained
+    rule, tiny = RuleBackend(), TinyPlannerBackend(TinyNet.load(ckpt, expect_sha256=w_hash), mf)
+    rule.load()
+    tiny.load()
+    ev = {}
+    for nm, cs in (("dev", dev_cases), ("locked", locked), ("probe", probe)):
+        sr, st = evaluate.score(rule, cs), evaluate.score(tiny, cs)
+        ev[nm] = {"rule": evaluate.public(sr), "tiny": evaluate.public(st),
+                  "comparison": evaluate.compare(st, sr, lock["prereg"])}
+    ev["latency"] = {"rule": rule.health(), "tiny": tiny.health()}
+    rep["evaluation"] = ev
+
+    # ---- Release: candidate only. Promotion needs human approval (never automatic).
+    rel = ReleaseRegistry(out / "releases.json")
+    rel.register_candidate(mf.model_id, ckpt, mf.to_dict(), {"locked": ev["locked"]["comparison"]}, parent=None,
+                           rights_gate=True)
+    try:
+        rel.promote(mf.model_id, comparison=ev["locked"]["comparison"], approved_by="")
+        auto = "PROMOTED (bug)"
+    except ContractError as e:
+        auto = f"refused: {e}"
+    rep["release"] = {"candidate": mf.model_id, "active": rel.active, "auto_promotion_attempt": auto}
+
+    # ---- Creative World: RAI-R001 A/B/C
+    rai = {}
+    for c in "ABC":
+        for s in tasks.SCENARIOS:
+            doc = tasks.build_rai(c, s)
+            res = world.execute(doc)
+            rai[f"{c}/{s}"] = tasks.rai_metrics(res, s)
+            if s == "video_ramp":
+                rai[f"{c}/{s}"]["artifacts"] = world.render_artifacts(res, doc, out / "media" / f"rai-{c}")
+    A, B, C = rai["A/video_ramp"], rai["B/video_ramp"], rai["C/video_ramp"]
+    rep["rai_r001"] = {"runs": rai, "criteria": {
+        "sum_never_exceeds_budget": all(v["max_share_sum"] <= 1 + 1e-9 for k, v in rai.items() if not k.startswith("C")),
+        "A_cross_effect_audio_drops": A["audio_grains_per_s_last_q"] < A["audio_grains_per_s_first_q"] * 0.75,
+        "B_no_cross_effect": abs(B["share_a_delta"]) < 1e-9,
+        "C_ignores_demand": abs(C["video_spawn_last_q"] - C["video_spawn_first_q"]) < 2.0,
+        "step_latency_matches_tau_ln10": bool(abs(rai["A/video_step"]["response_latency_s"] - 0.1 * np.log(10)) < 0.02),
+        "blind_aesthetic_eval": "NOT RUN — requires human raters"}}
+
+    # ---- Intelligence Core → World: planner output drives the IR
+    intent = "I want sound and image that fight over scarcity and change abruptly"
+    plan = tiny.infer({"task": "plan_rai", "intent": intent})["plan"]
+    inv = {v: k for k, v in tasks.CONDITIONS.items()}
+    doc = tasks.build_rai(inv[plan["law_kind"]], "video_step", smoothing_s=plan["smoothing_s"], intent=intent)
+    res = world.execute(doc)
+    rep["planned_work"] = {"intent": intent, "plan": plan, "rule_plan": rule.infer({"task": "plan_rai", "intent": intent})["plan"],
+                           "metrics": tasks.rai_metrics(res, "video_step")}
+
+    # ---- UCE-002 physical chain + counterfactual
+    phys = world.execute(tasks.build_uce002())
+    try:
+        world.execute(tasks.build_uce002(cp=0.9))
+        betz = "accepted (bug)"
+    except ContractError as e:
+        betz = f"refused: {e}"
+    art = world.execute(tasks.build_uce002(cp=0.9, mode="artistic"))
+    still = world.execute(tasks.build_uce002(seed=3, cp=0.35))
+    world.render_artifacts(phys, tasks.build_uce002(), out / "media" / "uce002")
+    pm = tasks.uce002_metrics(phys)
+    rep["uce_002"] = {"physical": pm, "physical_cp_0.9": betz, "artistic_cp_0.9": tasks.uce002_metrics(art),
+                      "deterministic_rerun": output_hashes(phys) == output_hashes(still),
+                      "energy_within_betz": pm["efficiency"] <= 16 / 27}
+
+    # ---- Edit round trip (UCE-004 mini): protection, undo/redo, chain, separate-process replay
+    wk = Work.create(tasks.build_rai("A", "video_step"))
+    wk.edit([{"op": "add", "path": "protected.-", "value": "nodes.audio.params.freq"}], "human")
+    edits = {}
+    try:
+        wk.edit([{"op": "set", "path": "nodes.audio.params.freq", "value": 880}], "model:renat-genesis-tiny-0001")
+        edits["model_edit_protected"] = "accepted (bug)"
+    except ContractError as e:
+        edits["model_edit_protected"] = f"refused: {e}"
+    try:
+        wk.edit([{"op": "remove", "path": "protected.0"}], "model:renat-genesis-tiny-0001")
+        edits["model_unprotect"] = "accepted (bug)"
+    except ContractError as e:
+        edits["model_unprotect"] = f"refused: {e}"
+    wk.edit([{"op": "set", "path": "laws.alloc.params.smoothing_s", "value": 0.3}], "model:renat-genesis-tiny-0001")
+    h_model = wk.hash
+    wk.edit([{"op": "set", "path": "nodes.audio.params.freq", "value": 220}], "human")
+    edits["diff_last"] = wk.diff(2, 3)
+    wk.undo()
+    edits["undo_ok"] = wk.hash == h_model
+    wk.redo()
+    wk_path = out / "work-edit-roundtrip.json"
+    wk.save(wk_path)
+    in_proc = output_hashes(world.execute(wk.doc))
+    proc = subprocess.run([sys.executable, "-m", "genesis", "replay", str(wk_path)], cwd=ROOT,
+                          capture_output=True, text=True, timeout=300)
+    other = json.loads(proc.stdout.strip().splitlines()[-1])
+    edits["revisions"] = len(wk.revisions)
+    edits["separate_process_replay_equal"] = other["outputs"] == in_proc and other["work_hash"] == wk.hash
+    rep["edit_roundtrip"] = edits
+
+    # ---- Bounded research experiment (evaluator protected, cannot promote)
+    trp, dvp = out / "exp_train.jsonl", out / "exp_dev.jsonl"
+    trp.write_text("".join(json.dumps(c, ensure_ascii=False) + "\n" for c in train_cases), encoding="utf-8")
+    dvp.write_text("".join(json.dumps(c, ensure_ascii=False) + "\n" for c in dev_cases), encoding="utf-8")
+    cand = ROOT / "genesis/candidates/hidden_width.py"
+    protected = [evaluate.EVAL_ROOT / n / f for n in ("plan-rai-v1", "plan-rai-probe-v1")
+                 for f in ("cases.jsonl", "LOCK.json")] + evaluate.EVALUATOR_FILES
+    base_run = json.loads(subprocess.run([sys.executable, str(cand), str(trp), str(dvp), "64", "150"],
+                                         env={"RENAT_SANDBOX": "1", "PATH": "/usr/bin:/bin"}, capture_output=True,
+                                         text=True, timeout=600).stdout.strip().splitlines()[-1])
+    exp = experiment.run_experiment(exp_id="H-G0-01", hypothesis="hidden 128 > 64 on dev law_acc at 150 steps",
+                                    baseline=base_run, argv=[str(cand), str(trp), str(dvp), "128", "150"],
+                                    budget_s=600, protected=protected, registry=reg,
+                                    code_hash=experiment.code_hash_of([cand]))
+    rep["experiment"] = {k: exp[k] for k in ("id", "task", "baseline", "observation", "decision", "failure")}
+    rep["experience"]["records_final"] = reg.verify()
+    rep["seconds_total"] = round(time.time() - t_start, 1)
+    (out / "report.json").write_text(json.dumps(rep, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
+    return rep
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="genesis")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    g = sub.add_parser("g0")
+    g.add_argument("--out", default=str(ROOT / "var" / "g0"))
+    g.add_argument("--steps", type=int, default=400)
+    rp = sub.add_parser("replay")
+    rp.add_argument("work")
+    a = ap.parse_args(argv)
+    if a.cmd == "replay":
+        cmd_replay(a.work)
+    else:
+        rep = g0(Path(a.out), a.steps)
+        print(json.dumps({"report": str(Path(a.out) / "report.json"), "seconds": rep["seconds_total"]}))
+
+
+if __name__ == "__main__":
+    main()

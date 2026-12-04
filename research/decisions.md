@@ -14,3 +14,10 @@
 
 ## D-GENESIS-CLEAN-START-2026-12-04
 **2026-12-04 Clean Start 결정:** Genesis는 기존 구현 브랜치를 이어서 개발하는 프로젝트가 아니다. main의 현행 명세에서 새 genesis 작업 브랜치와 신규 소스/테스트를 설계한다. 기존 renat-0.1 및 renat-0.1-cwi 브랜치를 merge/cherry-pick하거나 기존 코드 구조를 기본값으로 삼지 않는다. 과거 연구·실측·실패·권리 기록은 보존하며 참조 자료로만 활용한다. 검증된 알고리즘·테스트 사례·공통 Table 계약 및 외부 오픈소스는 새 구조에 적합하고 권리가 확인될 때 독립적으로 재사용할 수 있다. 과거 소스의 선택적 이식은 신규 구현 대비 명확한 이점과 호환성을 입증한 경우에만 별도 기록한다. 강제 삭제·초기화·역사 재작성 금지. 이 결정은 충돌하는 이전 재사용/통합 지시보다 우선한다.
+
+## D-G0-2026-12-04 — Genesis G0 구현 결정 (에이전트 제안, 사용자 검토 대기)
+- 신규 단일 패키지 `genesis/`(Python + numpy만). 이전 브랜치 코드 미참조·미이식.
+- Creative IR `renat.genesis.ir/0.1`: law에 `mode`(physical|artistic)와 `source_domain` 필수 — 물리 예측과 의도적 법칙 변형을 계약으로 구분.
+- 잠금 평가 `plan-rai-v1`, `plan-rai-probe-v1` 생성(locked_by agent, human_review pending). 기존 Creative Bench v0는 변경하지 않음.
+- 승격은 `human:` 승인자만. 자체 tiny 모델은 후보로만 등록.
+- G1 후보 압축 제안: Nemotron 3.5 Bolt 74B-A9B vs Qwen3.8-27B(Apache-2.0) + 학습 스모크용 소형 Bolt. [기술 조사](genesis/technology-scan-2026-12.md)

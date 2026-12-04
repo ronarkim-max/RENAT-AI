@@ -32,3 +32,6 @@ node_modules/
 *.mp3
 *.mp4
 *.mov
+
+# Genesis runtime outputs (weights, media, registries) stay outside Git
+var/
