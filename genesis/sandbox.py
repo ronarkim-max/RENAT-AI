@@ -15,13 +15,17 @@ from __future__ import annotations
 
 import json
 import os
-import resource
 import shlex
 import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+try:  # POSIX only; on Windows the sandbox reports isolation 'none' and callers refuse untrusted code
+    import resource
+except ImportError:  # pragma: no cover
+    resource = None
 
 REPO = Path(__file__).resolve().parent.parent
 _SAFE_ENV = {"PATH": "/usr/local/bin:/usr/bin:/bin", "LANG": "C.UTF-8", "PYTHONHASHSEED": "0",
@@ -41,7 +45,7 @@ def _limits(cpu_s: int, mem_mb: int, fsize_mb: int):
 def run(argv: list[str], *, timeout_s: float = 600, cpu_s: int = 600, mem_mb: int = 4096, fsize_mb: int = 512,
         ro_paths: list[Path] | None = None, hide: list[Path] | None = None, extra_env: dict | None = None,
         workdir: Path | None = None) -> dict:
-    if not shutil.which("unshare"):
+    if resource is None or not shutil.which("unshare"):
         return {"status": "no_isolation", "isolation": "none", "returncode": None, "stdout": "", "stderr": ""}
     ro = [Path(p).resolve() for p in (ro_paths if ro_paths is not None else [REPO])]
     hidden = [Path(p) for p in (hide if hide is not None else [Path.home()])]
