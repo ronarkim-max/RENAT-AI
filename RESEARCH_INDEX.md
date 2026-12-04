@@ -6,6 +6,8 @@
 | RI-002 | [지식 연결](research/ri-002-knowledge.md) | 이전 로컬 v0 검증 및 네 층 정리 | 모델이 붙기 전 출처 변화·권한·거부 회귀 유지 |
 | RAI-R001 | [매체 간 자원 경쟁](research/rai-r001-resource-dynamics.md) | 실제 렌더·기계 측정 완료(A만 결합 확인) | 사람 블라인드 평가(클립 3개 준비됨) |
 | RAI-E001 | [RENAT AI 0.1 가중치 비교](research/rai-e001-renat-0.1.md) | 내부 연구 후보 등록(B1 대비 의도 +44%p, 전이 +38%p) | 다변수 원리·표현 다양화한 0.2, 새 시드 반복, 검색 대조 완료 |
+| UCR 0.2 | [공통 작품 계약](research/contracts/ucr-0.2.md) · [전수 검토](research/audit-2026-12-04.md) | 구현·시험, Table V1 검증기 통과 | Table 실시간 엔진과 프레임 비교 |
+| UCE | [공동 수직 시험](research/uce-joint-verticals.md) | UCE-002·004 기계 검증, 001·003·005 미착수 | Table 앱에서 사람 편집 왕복 |
 | BENCH | [Creative Bench v0 데이터 카드](research/datasets/creative-bench-v0.md) · [0.1 모델 카드](research/model-cards/renat-0.1.md) · [Dreaming 후보](research/dreams/2026-12-04-dream-001.md) | v0 | 사람 원문 브리프로 교체(D-005) |
 | 기록 | [실험](research/experiments.md) · [실패](research/failures.md) · [발견](research/findings.md) · [결정](research/decisions.md) · [계보](research/model-lineage.md) | 누적 | 새 증거와 검증 한계를 함께 남김 |
 

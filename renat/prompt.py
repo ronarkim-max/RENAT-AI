@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 
-from .principles import CARDS
+from .principles import ALL_CARDS as CARDS
 
 PROMPT_VERSION = "p0.1"
 

@@ -23,3 +23,6 @@
   | ComfyUI, Qwen3-Omni | GPU 필요 | 보류 | PC GPU / 3090 |
 
   이 표는 조사와 판정이지 도입 실측이 아니다. 실제로 쓴 것은 PEFT·transformers·llama.cpp 변환기·MCP Python SDK(시험 클라이언트)·openai SDK(시험 클라이언트)뿐이다.
+- D-009 · 2026-12-04 · **공통 작품 계약 = Table V1 `Project.composition` + `renat` 확장(UCR 0.2).** 근거: Table V2는 설계 문서뿐(PR #3 미병합)이고 실제 Typed IR은 V1에만 있다. V1 검증기를 RENAT 시험에서 직접 실행해 호환을 확인한다. 대안: RENAT 독자 그래프(기존 UCR v0 초안) → 두 번째 형식이 되어 기각. V2가 별도 IR을 구현하면 그때 마이그레이션 감사 후 재검토. [계약](contracts/ucr-0.2.md)
+- D-010 · 2026-12-04 · **실행기는 하나의 계약, 두 구현(일시).** RENAT 참조 실행기(오프라인, 결정적)와 Table V1 실시간 엔진이 같은 문서를 따로 실행한다. 같은 작품의 프레임 비교 결과로 정본을 정한다. 그 전까지 RENAT 쪽에 실시간 엔진이나 별도 물리 엔진을 만들지 않는다(UCE-002는 1자유도 ODE로 충분했음. Rapier는 다관절 결합이 필요할 때).
+- D-011 · 2026-12-04 · **역할·인과 구조 분석은 Table V1 `principle-map`을 재사용**한다. RENAT는 그 결과를 입력으로 받아 의도·역설계·수정 제안을 맡는다(UCE 7절 책임 경계). 대안: RENAT 쪽 분석기 신설 → 중복이라 기각.

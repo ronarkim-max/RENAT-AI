@@ -13,7 +13,7 @@ import json
 import math
 import random
 
-from .principles import CARDS, oracle_params, simulate
+from .principles import ALL_CARDS, CARDS, oracle_params, simulate
 
 SCHEMA_VERSION = "renat-bench-v0.1"
 HELD_OUT_PRINCIPLE = "hysteresis"
@@ -45,6 +45,12 @@ FEEL = {
     ("decay", "matches"): (["{h}초마다 반으로 줄어들듯 사라지게", "{h}초 지날 때마다 절반씩 옅어지는"], ["{h}초에 한 번씩 반토막 나며 희미해지는"]),
     ("diffusion", "fills"): (["가운데서 스며 나와 끝날 때쯤 화면 전체로 퍼지게", "잉크가 물에 번지듯 결국 끝까지 다 퍼지는"], ["향이 방 안 구석구석까지 배어드는"]),
     ("diffusion", "stays_center"): (["스며들긴 하는데 가운데에서만 맴돌게", "퍼지지 않고 중심에 고여 있는 느낌"], ["한 방울이 거의 번지지 않고 그 자리에 머무는"]),
+    # v0.2 training-only (two-variable cards)
+    ("beats", "matches"): (["두 음이 맞부딪혀 1초에 {b}번씩 일렁이게", "1초에 {b}번 정도로 울렁이는 맥놀이처럼"], []),
+    ("harvest", "sustain"): (["꾸준히 덜어 내도 다시 차오르는 느낌", "조금씩만 가져가서 오래 버티게"], []),
+    ("harvest", "collapse"): (["너무 많이 퍼 가서 결국 바닥나는", "덜어 내는 쪽이 이겨서 끝내 말라 버리게"], []),
+    ("resonance", "resonant"): (["밀어 주는 박자가 딱 맞아 점점 크게 울리는", "그네를 제때 밀듯 갈수록 크게 흔들리게"], []),
+    ("resonance", "detuned"): (["엇박으로 밀어서 거의 흔들리지 않는", "아무리 밀어도 박자가 안 맞아 잔잔하게"], []),
     ("hysteresis", "memory"): ([], ["한번 켜지면 쉽게 안 꺼지고 지나온 길을 기억하는", "올라갈 때와 내려올 때가 다르게 반응하는"]),
     ("hysteresis", "no_memory"): ([], ["과거와 상관없이 지금 값만 바로 따라가는", "올라가든 내려가든 똑같이 즉시 반응하는"]),
 }
@@ -63,6 +69,7 @@ COND_TEXT = {
     "lotka_volterra": "(조건: 사멸률 g={g}, 전환율 d={d})",
     "sir": "(조건: 회복률 gamma={gamma})",
     "damped": "(조건: 고유진동 f={f}Hz)",
+    "resonance": "(조건: 고유진동 f0={f0}Hz)",
 }
 
 
@@ -109,13 +116,17 @@ def sample_cond(pid, rng):
         return {"f": rng.choice([0.5, 1.0, 2.0])}
     if pid == "decay":
         return {"target_half_life": float(rng.choice([1.5, 2, 2.5, 3, 4]))}
+    if pid == "beats":
+        return {"target_beat": float(rng.choice([0.5, 1, 2, 3, 4]))}
+    if pid == "resonance":
+        return {"f0": rng.choice([0.5, 1.0, 2.0])}
     return {}
 
 
 def build_family(fid: str, pid: str, seed: int, locked_phrasing: bool):
     rng = random.Random(seed)
     D = float(rng.choice([10, 12, 15]))
-    regimes = CARDS[pid]["regimes"]
+    regimes = ALL_CARDS[pid]["regimes"]
     regime = rng.choice(regimes)
     cond = sample_cond(pid, rng)
     avoid = rng.choice([[], ["strobe"], ["pitch"], ["hue"], ["strobe", "pitch"]])
@@ -131,7 +142,8 @@ def build_family(fid: str, pid: str, seed: int, locked_phrasing: bool):
         if len(regimes) > 1:
             return [r for r in regimes if r != regime][0], cond
         c2 = dict(cond)
-        c2["target_half_life"] = cond["target_half_life"] + 1.5
+        key = "target_half_life" if "target_half_life" in cond else "target_beat"
+        c2[key] = cond[key] + 1.5
         return regime, c2
 
     r2, c2 = other_regime()
@@ -154,6 +166,8 @@ def render_case(cid, fid, variant, s, rng, locked):
     feel = pool[s["style"] % len(pool)]
     if "{h}" in feel:
         feel = feel.format(h=f"{s['cond']['target_half_life']:g}")
+    if "{b}" in feel:
+        feel = feel.format(b=f"{s['cond']['target_beat']:g}")
     said_lead = s.get("said_lead", s["lead"])
     parts = [f"{s['D']:g}초짜리 소리+영상 작품. {feel}."]
     if pid in COND_TEXT:
@@ -179,7 +193,7 @@ def render_case(cid, fid, variant, s, rng, locked):
         "range": rng_range,
     }
     # candidate cards: correct + 2 distractors, order shuffled per case
-    others = [p for p in CARDS if p != pid]
+    others = [p for p in (CARDS if pid in CARDS else ALL_CARDS) if p != pid]
     cards = rng.sample(others, 2) + [pid]
     rng.shuffle(cards)
     return {
@@ -210,6 +224,23 @@ def build_splits(n_train=96, n_dev=12, n_locked_other=18, n_locked_heldout=6, se
         fid = f"l{100 + i:03d}-{HELD_OUT_PRINCIPLE}"
         out["locked"] += build_family(fid, HELD_OUT_PRINCIPLE, seed * 1000 + k, True)
         k += 1
+    return out
+
+
+def build_train_v02(n_new_per_principle=14, n_replay=168, seed=2026):
+    """0.2 training set: two-variable cards (train only) + replay of v0 train.
+    v0 dev/locked are untouched and remain the comparison sets."""
+    from .principles import EXTRA_CARDS
+    out = []
+    k = 0
+    for pid in EXTRA_CARDS:
+        for i in range(n_new_per_principle):
+            out += build_family(f"u{k:03d}-{pid}", pid, seed * 7919 + k, False)
+            k += 1
+    v0 = build_splits()["train"]
+    rng = random.Random(seed + 2)
+    out += rng.sample(v0, n_replay)
+    rng.shuffle(out)
     return out
 
 
@@ -286,7 +317,7 @@ def score(case, pred):
         s["range"] = 0
     # principle transfer: simulate the predicted parameters under the case's conditions
     pid = pred.get("principle")
-    if pid in CARDS and isinstance(pred.get("params"), dict):
+    if pid in ALL_CARDS and isinstance(pred.get("params"), dict):
         try:
             obs, _, _ = simulate(pid, pred["params"], case["cond"], case["duration"])
             s["observed_regime"] = obs

@@ -19,3 +19,7 @@
 
 ## 2026-12-04 공유 창작 세계
 [Creative World Intelligence](research/development-plan/CREATIVE_WORLD_INTELLIGENCE.md)에 따라 Table의 Creative State/Typed IR과 UCR을 단일 작품 계약으로 정렬한다. 객체·좌표·물리 제약·상태·장치·불확실성 및 생성기/연산/편집기 계약을 호환 확장한다. 공통 런타임이 실제 실행·계측·편집·복구를 담당하고 AI는 의도·발명·예측·연구·학습을 담당한다. 학습형 세계 예측은 실제 솔버와 구분한다. 독립 실행·채팅 앱·Table이 공유하며 AI 없는 편집과 기존 EGA 왕복을 보존한다. 별도 엔진/포맷/학습 조직을 중복 구현하지 않는다.
+
+
+## 2026-12-04 구현 상태
+공통 작품 표현은 [UCR 0.2](research/contracts/ucr-0.2.md)로 구현했다. 그래프 핵심은 Renat Table V1의 `Project.composition`이고 RENAT 확장(시계·세계·의도·모듈·권리·이력)만 더했다. 위 'UCR 초안' 표는 이 계약으로 대체한다. 참조 실행기는 `renat/runtime.py`.

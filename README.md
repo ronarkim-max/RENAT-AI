@@ -14,7 +14,9 @@
 | `principles.py` | 원리 카드 8개와 시뮬레이터(검증기), 오라클 |
 | `bench.py` | Creative Bench v0 생성·분할·감사·채점 |
 | `prompt.py` · `model.py` | 프롬프트 계약, 교체 가능한 모델 백엔드(`hf:기반[+어댑터]`, `ollama:이름`) |
-| `render.py` | UCR v0 → 48kHz 소리 + 30fps 영상, 렌더 결과에서 다시 측정 |
+| `ucr.py` | **공통 작품 계약 UCR 0.2** = Renat Table V1 composition + RENAT 확장, 검증·리비전·보호 구간·Table 왕복 ([계약](research/contracts/ucr-0.2.md)) |
+| `runtime.py` | UCR 참조 실행기(결정적, 프레임 단위 + 물리 부분 단계), 원리·배분·바람/회전체/기어/크랭크·조명 연산 |
+| `render.py` | 실행기 신호 → 48kHz 소리 + 30fps 영상 + 가상 조명, 렌더 결과에서 다시 측정 |
 | `core.py` | 기억·작품 저장소와 계획/렌더/대화 — 모든 접점이 공유 |
 | `server.py` · `ui.html` | HTTP API와 채팅 앱(127.0.0.1:4638) |
 | `mcp_server.py` | Renat Table 허브용 MCP(stdio) |
@@ -26,7 +28,7 @@ python -m renat bench-audit                       # 분할 누출 감사, 모델
 python -m renat serve --model hf:<Qwen3-0.6B 폴더>+<renat-0.1 어댑터 폴더>
 python -m renat plan  --model ... "12초짜리 소리+영상 작품. ..."
 python -m renat.mcp_server --model ... --home ~/.renat
-python tests/test_core.py && python tests/test_mcp.py   # 모델 없이 접점·기억 복구 시험
+python tests/test_core.py && python tests/test_mcp.py && python tests/test_ucr.py   # 모델 없이 접점·기억 복구·계약 시험(Table V1 검증기 포함)
 python experiments/eval.py --cond R --adapter <어댑터> --out runs/R.jsonl
 ```
 

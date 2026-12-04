@@ -12,3 +12,7 @@
 | EXPORT-0 | 병합 → llama.cpp 변환 q8_0 | GGUF 639MB 생성, PC로 옮긴 뒤 SHA-256 일치 | Ollama 실행은 미검증 |
 
 원본 식별자는 [출처 목록](source-register.md) 참조. 다음 결과는 날짜, 커밋, 버전, 명령, 입력/출력 지문, 실측과 누락을 남긴다.
+| UCR-0 | `tests/test_ucr.py` | 13/13, Table V1 `parseProject`(main·ui-r5) 수용 | Table 앱 화면 시험 아님 |
+| UCE-002-A | `experiments/uce002_wind_machine.py` | 에너지 오차 8.5e-5, 해석해 대비 3.8e-4, 절제 시 효과 0, Table 왕복 편집 반영 | 준정상 공력·1자유도 |
+| UCE-004-A | `experiments/uce004_ega_roundtrip.py` | Table 문서 편집 5종 왕복, 보호 구간 위반 편집 거부, 별도 프로세스 신호 동일 | JSON 수준 편집, 모델 제안 없음 |
+| RAI-R001-B | 같은 실험을 UCR 실행기로 재실행 | 결론 동일(C 동일, A·B \|Δr\| ≤ 0.05) | 측정 영역 변경 |

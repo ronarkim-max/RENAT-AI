@@ -11,8 +11,10 @@ KEYS = ["valid", "principle", "regime", "lead", "sign", "media", "avoid", "range
 
 
 def load(p):
+    import os
     rs = [json.loads(l) for l in open(p, encoding="utf-8")]
-    return rs[0]["cond"], {r["case_id"]: r for r in rs}
+    name = os.path.basename(p).split("-locked")[0].split(".jsonl")[0]  # file name tells runs apart (R vs R2)
+    return name, {r["case_id"]: r for r in rs}
 
 
 def fam_means(recs, key, filt=lambda r: True):

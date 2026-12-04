@@ -14,7 +14,7 @@ import time
 import torch
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from renat.bench import audit, build_splits, digest  # noqa: E402
+from renat.bench import audit, build_splits, build_train_v02, digest  # noqa: E402
 from renat.prompt import PROMPT_VERSION, messages, target_text  # noqa: E402
 
 TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
@@ -39,6 +39,8 @@ def main():
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--save-every", type=int, default=4)
     ap.add_argument("--budget-s", type=float, default=1e9)
+    ap.add_argument("--data", default="v0", choices=["v0", "v02"])
+    ap.add_argument("--init-adapter", help="continue from a previous RENAT adapter (lineage parent)")
     a = ap.parse_args()
 
     from peft import LoraConfig, PeftModel, get_peft_model
@@ -48,7 +50,7 @@ def main():
     os.makedirs(a.run, exist_ok=True)
     state_p = os.path.join(a.run, "state.pt")
     sp = build_splits()
-    train = sp["train"]
+    train = sp["train"] if a.data == "v0" else build_train_v02()
     rng = random.Random(a.seed)
     order = list(range(len(train)))
     rng.shuffle(order)
@@ -63,6 +65,9 @@ def main():
     resume = os.path.exists(state_p)
     if resume:
         model = PeftModel.from_pretrained(model, os.path.join(a.run, "adapter"), is_trainable=True)
+    elif a.init_adapter:
+        torch.manual_seed(a.seed)
+        model = PeftModel.from_pretrained(model, a.init_adapter, is_trainable=True)
     else:
         torch.manual_seed(a.seed)
         model = get_peft_model(model, LoraConfig(r=a.rank, lora_alpha=2 * a.rank, lora_dropout=0.05,
@@ -86,6 +91,8 @@ def main():
         man = {
             "run_id": os.path.basename(a.run.rstrip("/")),
             "model_parent": "Qwen/Qwen3-0.6B@167b8104f88905a951069f5f95f9776908da5f68",
+            "adapter_parent": (a.init_adapter and sha_file(os.path.join(a.init_adapter, "adapter_model.safetensors"))),
+            "data": a.data,
             "parent_license": "Apache-2.0",
             "weights_hash": sha_file(os.path.join(a.base, "model.safetensors")),
             "tokenizer_hash": sha_file(os.path.join(a.base, "tokenizer.json")),

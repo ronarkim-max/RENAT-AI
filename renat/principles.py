@@ -218,6 +218,70 @@ CARDS = {
 }
 
 
+# ------------------------------------------------- v0.2 training-only cards
+# Added after RAI-E001 (Dreaming candidate: every v0 training card had one
+# variable). Kept out of CARDS so that v0 splits and distractors stay frozen.
+
+def sim_beats(p, cond, T=10.0):
+    f1, f2 = float(p["f1"]), float(p["f2"])
+    target = float(cond["target_beat"])
+    beat = abs(f1 - f2)
+    err = abs(beat - target) / target
+    t = np.linspace(0, T, int(T * FPS))
+    env = np.abs(np.cos(np.pi * beat * t))
+    return ("matches" if err <= 0.1 else "off"), {"beat_hz": beat, "rel_err": err}, np.stack([env, 1 - env], 1)
+
+
+def sim_harvest(p, cond, T=10.0):
+    r, h = float(p["r"]), float(p["h"])
+    x, dt, xs = 0.5, 1.0 / FPS / 10, []
+    for k in range(int(T * FPS * 10) * 3):
+        x = max(x + dt * (r * x * (1 - x) - h), 0.0)
+        if k % 30 == 0:
+            xs.append(x)
+    xs = np.array(xs)
+    ratio = h / (r / 4) if r > 0 else 9.0
+    end = float(xs[-FPS:].mean())
+    regime = "collapse" if end < 0.01 else ("sustain" if end > 0.2 else "between")
+    return regime, {"h_over_msy": ratio, "stock_end": end}, np.stack([xs, 1 - xs], 1)
+
+
+def sim_resonance(p, cond, T=10.0):
+    fd, zeta, f0 = float(p["fd"]), float(p["zeta"]), float(cond["f0"])
+    rho = fd / f0
+    A = 1.0 / math.sqrt((1 - rho * rho) ** 2 + (2 * zeta * rho) ** 2 + 1e-12)
+    t = np.linspace(0, T, int(T * FPS))
+    grow = np.clip(A * (1 - np.exp(-zeta * 2 * np.pi * f0 * t)) / max(A, 1), 0, 1)
+    regime = "resonant" if A >= 5 else ("detuned" if A <= 1.5 else "between")
+    return regime, {"amplitude_ratio": A, "rho": rho}, np.stack([grow, 1 - grow], 1)
+
+
+EXTRA_CARDS = {
+    "beats": dict(
+        domain="음향학 · 맥놀이",
+        text_ko="두 음 f1, f2(Hz)가 겹치면 1초에 |f1 − f2|번 일렁인다. 브리프의 '1초에 N번'이 목표 맥놀이 수. 오차 10% 이내여야 함(matches). 두 변수를 모두 정한다.",
+        params={"f1": (50.0, 2000.0), "f2": (50.0, 2000.0)},
+        regimes=("matches",),
+        sim=sim_beats,
+    ),
+    "harvest": dict(
+        domain="수산경제학 · 수확이 있는 로지스틱 성장(최대 지속 생산량)",
+        text_ko="자원 x' = r·x(1−x) − h. 최대 지속 생산량 MSY = r/4. h ≤ 0.6·r/4면 계속 거둬도 유지(sustain), h ≥ 1.4·r/4면 결국 바닥남(collapse). r과 h를 모두 정한다.",
+        params={"r": (0.1, 5.0), "h": (0.0, 3.0)},
+        regimes=("sustain", "collapse"),
+        sim=sim_harvest,
+    ),
+    "resonance": dict(
+        domain="역학 · 강제 진동과 공명",
+        text_ko="고유진동수 f0(조건)에 구동 fd, 감쇠비 zeta. 진폭비 A = 1/sqrt((1−ρ²)² + (2·zeta·ρ)²), ρ = fd/f0. fd ≈ f0이고 zeta ≤ 0.1이면 A ≥ 5로 크게 울림(resonant), ρ ≥ 2면 A ≤ 1.5로 거의 안 흔들림(detuned). fd와 zeta를 모두 정한다.",
+        params={"fd": (0.05, 20.0), "zeta": (0.0, 2.0)},
+        regimes=("resonant", "detuned"),
+        sim=sim_resonance,
+    ),
+}
+ALL_CARDS = {**CARDS, **EXTRA_CARDS}
+
+
 def oracle_params(pid: str, regime: str, cond: dict, T: float) -> dict:
     """Canonical parameter choice that satisfies the regime (the SFT target)."""
     if pid == "allocation":
@@ -239,11 +303,17 @@ def oracle_params(pid: str, regime: str, cond: dict, T: float) -> dict:
         return {"D": round(w * w / (2 * T), 4)}
     if pid == "hysteresis":
         return {"up": 0.8, "down": 0.2} if regime == "memory" else {"up": 0.51, "down": 0.49}
+    if pid == "beats":
+        return {"f1": 220.0, "f2": 220.0 + float(cond["target_beat"])}
+    if pid == "harvest":
+        return {"r": 1.0, "h": 0.1} if regime == "sustain" else {"r": 1.0, "h": 0.4}
+    if pid == "resonance":
+        return {"fd": float(cond["f0"]), "zeta": 0.05} if regime == "resonant" else {"fd": round(2.5 * cond["f0"], 3), "zeta": 0.3}
     raise KeyError(pid)
 
 
 def simulate(pid: str, params: dict, cond: dict, T: float):
-    card = CARDS[pid]
+    card = ALL_CARDS[pid]
     for k, (lo, hi) in card["params"].items():
         v = float(params[k])
         if not (lo <= v <= hi) or math.isnan(v):
