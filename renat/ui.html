@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RENAT AI</title>
+<style>
+:root { color-scheme: dark; --bg:#141518; --panel:#1b1c20; --line:#33353a; --text:#ececee; --muted:#9a9ca3; --accent:#5b8cff; --ok:#5fd39a; --bad:#ff7a7a;
+  font-family: system-ui, "Malgun Gothic", sans-serif; color: var(--text); background: var(--bg); }
+* { box-sizing: border-box; }
+body { margin:0; display:grid; grid-template-columns: 240px 1fr; height:100vh; }
+aside { background:var(--panel); border-right:1px solid var(--line); padding:14px; overflow:auto; }
+aside h1 { font-size:15px; margin:0 0 4px; letter-spacing:.02em; }
+#ident { color:var(--muted); font-size:12px; margin-bottom:14px; line-height:1.4; }
+aside button { width:100%; text-align:left; background:none; border:1px solid transparent; color:var(--text); padding:7px 8px; border-radius:6px; cursor:pointer; font:inherit; font-size:13px; }
+aside button:hover, aside button.on { border-color:var(--line); background:#22242a; }
+main { display:grid; grid-template-rows: 1fr auto; min-height:0; }
+#log { overflow:auto; padding:24px clamp(16px, 6vw, 80px); }
+.msg { max-width:780px; margin:0 auto 18px; line-height:1.6; white-space:pre-wrap; }
+.msg.user { color:#c9d6ff; }
+.msg .who { font-size:11px; color:var(--muted); display:block; margin-bottom:2px; }
+.plan { border:1px solid var(--line); border-radius:8px; padding:12px; background:var(--panel); white-space:normal; }
+.plan table { border-collapse:collapse; font-size:13px; }
+.plan td { padding:2px 10px 2px 0; vertical-align:top; }
+.plan td:first-child { color:var(--muted); }
+.ok { color:var(--ok); } .bad { color:var(--bad); }
+.plan button { margin-top:8px; background:var(--accent); color:#fff; border:0; border-radius:6px; padding:6px 12px; cursor:pointer; font:inherit; font-size:13px; }
+video { width:100%; max-width:480px; margin-top:8px; border-radius:6px; }
+form { border-top:1px solid var(--line); padding:12px clamp(16px, 6vw, 80px); display:flex; gap:8px; }
+textarea { flex:1; resize:none; height:64px; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:10px; font:inherit; }
+form button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:0 18px; font:inherit; cursor:pointer; }
+.hint { color:var(--muted); font-size:12px; max-width:780px; margin:0 auto; }
+@media (max-width:700px) { body { grid-template-columns:1fr; } aside { display:none; } }
+</style>
+</head>
+<body>
+<aside>
+  <h1>RENAT AI</h1>
+  <div id="ident">연결 확인 중…</div>
+  <button id="new">+ 새 대화</button>
+  <div id="convs"></div>
+</aside>
+<main>
+  <div id="log"><p class="hint">“10초짜리 소리+영상 작품. …”처럼 쓰면 원리 카드로 작품 계획을 세우고 시뮬레이션으로 검증합니다. 그 밖의 말은 일반 대화로 답합니다.</p></div>
+  <form id="f"><textarea id="t" placeholder="브리프나 질문을 입력하세요 (Ctrl+Enter 전송)"></textarea><button>보내기</button></form>
+</main>
+<script>
+let conv = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+async function api(path, body) {
+  const r = await fetch(path, body ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : {});
+  return r.json();
+}
+function add(role, html) {
+  const d = document.createElement('div'); d.className = 'msg ' + role;
+  d.innerHTML = `<span class="who">${role === 'user' ? '나' : 'RENAT'}</span>` + html;
+  $('#log').appendChild(d); d.scrollIntoView({block:'end'}); return d;
+}
+function planHTML(w) {
+  if (!w.plan) return `<div class="plan"><b class="bad">계획을 해석하지 못했습니다.</b><pre>${esc(w.raw)}</pre></div>`;
+  const p = w.plan, v = w.verdict;
+  const verdict = v.regime_holds === undefined ? '<span class="bad">검증 불가</span>' :
+    v.regime_holds ? `<span class="ok">시뮬레이션 일치 (${esc(v.observed_regime)})</span>` : `<span class="bad">불일치: 요청 ${esc(v.requested_regime)} / 관찰 ${esc(v.observed_regime)}</span>`;
+  const rows = [['원리', p.principle], ['상태', p.regime], ['변수', JSON.stringify(p.params)], ['이끄는 매체', p.lead], ['방향', p.sign],
+    ['소리', p.sound], ['영상', p.video], ['금지', (p.avoid||[]).join(', ') || '없음'], ['구간', JSON.stringify(p.range)], ['검증', verdict]];
+  return `<div class="plan"><table>${rows.map(([k,x]) => `<tr><td>${k}</td><td>${k==='검증'?x:esc(x)}</td></tr>`).join('')}</table>
+    <button data-w="${w.work_id}">렌더하기</button><div class="media"></div></div>`;
+}
+async function send(text) {
+  add('user', esc(text));
+  const pending = add('assistant', '<span class="hint">생각 중…</span>');
+  const r = await api('/v1/chat', {conversation: conv, text});
+  if (r.error) { pending.innerHTML = `<span class="bad">${esc(r.error)}</span>`; return; }
+  conv = r.conversation; loadConvs();
+  pending.innerHTML = '<span class="who">RENAT</span>' + (r.kind === 'plan' ? planHTML(r.work) : esc(r.content));
+}
+$('#log').addEventListener('click', async e => {
+  const id = e.target.dataset && e.target.dataset.w; if (!id) return;
+  e.target.disabled = true; e.target.textContent = '렌더 중…';
+  const rep = await api('/v1/render', {work_id: id});
+  const box = e.target.nextElementSibling;
+  if (rep.error) { box.innerHTML = `<span class="bad">${esc(rep.error)}</span>`; return; }
+  const m = rep.metrics;
+  box.innerHTML = `<video controls src="/works/${id}/${rep.artifact_refs.mp4.split(/[\\/]/).pop()}"></video>
+    <div class="hint">측정: 매체 간 상관 ${m.corr_lead_follow_lag1.toFixed(2)} (기대 ${m.expected_sign}), 클리핑 ${m.clipped_samples}, 초당 최대 점멸 ${m.max_flashes_per_s}${rep.warnings.length ? ' · ' + esc(rep.warnings.join('; ')) : ''}</div>`;
+  e.target.textContent = '다시 렌더'; e.target.disabled = false;
+});
+async function loadConvs() {
+  const cs = await api('/v1/conversations');
+  $('#convs').innerHTML = cs.map(c => `<button class="${c===conv?'on':''}" data-c="${c}">${c}</button>`).join('');
+}
+$('#convs').addEventListener('click', async e => {
+  const c = e.target.dataset.c; if (!c) return; conv = c; $('#log').innerHTML = '';
+  for (const h of await api('/v1/conversations/' + c)) add(h.role, esc(h.content));
+  loadConvs();
+});
+$('#new').onclick = () => { conv = null; $('#log').innerHTML = ''; loadConvs(); };
+$('#f').onsubmit = e => { e.preventDefault(); const t = $('#t').value.trim(); if (t) { $('#t').value = ''; send(t); } };
+$('#t').addEventListener('keydown', e => { if (e.key === 'Enter' && e.ctrlKey) $('#f').requestSubmit(); });
+api('/v1/identity').then(i => {
+  $('#ident').innerHTML = i.backend ? `${esc(i.base || i.model)}${i.adapter ? ' + RENAT 어댑터' : ''}<br>${i.renat_weights ? 'RENAT 학습 가중치 사용' : '외부 기반 모델만 사용'}` : '모델 없음';
+});
+loadConvs();
+</script>
+</body>
+</html>
