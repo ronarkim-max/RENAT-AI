@@ -1,5 +1,8 @@
 # 2단계 · 연구 데이터와 RENAT Creative Bench
 
+> **2026-12-04 현행 개정:** 기존 잠금 평가 및 사전등록 기준 유지. 0.1 데이터 권리 미결을 해결하기 전 재학습 금지. 권리 확인 데이터로 다음 manifest 구축. [통합 전환 명세](FOUNDATION_TRANSITION_2026-12-04.md).
+
+
 [종합 계획](README.md) · [현행 평가](../../EVALUATION.md) · [학습 원칙](../../LEARNING.md) · [3단계 기반 모델](03-foundation-models.md)
 
 ## 목표와 연구 질문

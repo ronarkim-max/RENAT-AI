@@ -1,5 +1,8 @@
 # 1단계 · 창의적 지능과 초학제 구조전이
 
+> **2026-12-04 현행 개정:** Nemotron과 기존 Qwen 비교에서 모델 자체 원리 전이와 도구 효과를 분리. 미지 원리 일반화 우선. [통합 전환 명세](FOUNDATION_TRANSITION_2026-12-04.md).
+
+
 [종합 계획](README.md) · [창의성 연구](../../CREATIVITY.md) · [RAI-R001](../rai-r001-resource-dynamics.md) · [2단계 데이터·평가](02-dataset-evaluation.md)
 
 ## 목표와 연구 질문

@@ -1,5 +1,8 @@
 # 7단계 · 자율 연구, 발명과 검증된 지속학습
 
+> **2026-12-04 현행 개정:** 기존 연구·기록·승격 체계에서 전환 진행. Dreaming 후보 자동 학습 금지. 비용·권리·하드웨어·학습 호환성 미확인 상태 구분. [통합 전환 명세](FOUNDATION_TRANSITION_2026-12-04.md).
+
+
 [종합 계획](README.md) · [AI Dreaming](../../knowledge/ai-dreaming.md) · [Third Brain](../../knowledge/third-brain.md) · [RI-002](../ri-002-knowledge.md) · [4단계 모델 계보](04-weight-training.md) · [6단계 복구](06-integration.md)
 
 ## 목표와 범위

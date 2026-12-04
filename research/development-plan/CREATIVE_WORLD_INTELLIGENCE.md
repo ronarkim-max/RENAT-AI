@@ -1,4 +1,7 @@
 # Creative World Intelligence — RENAT AI와 개방형 창작 세계
+
+> **2026-12-04 현행 개정:** 공동 UCE 계약·예술 전반 목표 유지. Nemotron 74B를 초기 주력으로 하고 장기 독자 sparse intelligence 및 멀티모달 구조를 검증 기반으로 개발. 실제 실행과 모델 예측 구분. [통합 전환 명세](FOUNDATION_TRANSITION_2026-12-04.md).
+
 2026-12-04 · 사용자 승인에 따른 상위 연구 설계 개정. 구현/학습/시험 완료가 아니다.
 
 ## 목표 및 공유 계약

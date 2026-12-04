@@ -1,5 +1,8 @@
 # 3단계 · 오픈웨이트 기반 모델 비교와 선정
 
+> **2026-12-04 현행 개정:** 차세대 주력 모델은 Nemotron 3.5 Bolt 74B-A9B. 기존 소형 후보·예산·실험은 저비용 검증용이다. 공식 BF16과 GGUF 구분, 리비전·권리·추론/학습 호환성 고정 및 실측. [통합 전환 명세](FOUNDATION_TRANSITION_2026-12-04.md).
+
+
 [종합 계획](README.md) · [하드웨어](../../HARDWARE.md) · [2단계 벤치](02-dataset-evaluation.md) · [4단계 가중치](04-weight-training.md)
 
 ## 목표와 비교 범위

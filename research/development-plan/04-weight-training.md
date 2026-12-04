@@ -1,5 +1,8 @@
 # 4단계 · RENAT AI 0.1 가중치 실험과 모델 계보
 
+> **2026-12-04 현행 개정:** 소형 0.1 실험은 보존. 다음 가중치 실험은 Nemotron BF16+NeMo 공식 LoRA 및 20-step 스모크. KT-FT/QLoRA는 호환성 확인 후 채택. 소형 실험의 자원 예산을 74B에 적용하지 않는다. [통합 전환 명세](FOUNDATION_TRANSITION_2026-12-04.md).
+
+
 [종합 계획](README.md) · [학습 원칙](../../LEARNING.md) · [모델 계보](../model-lineage.md) · [3단계 선정](03-foundation-models.md) · [5단계 다매체](05-multimodal-creation.md)
 
 ## 목표와 증명 수준

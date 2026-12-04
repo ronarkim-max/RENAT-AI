@@ -1,5 +1,8 @@
 # 6단계 · Renat Table 통합과 독립 실행
 
+> **2026-12-04 현행 개정:** 기존 0.1 코어와 앱/API/CLI/MCP를 재사용하고 모델 설정만 교체 가능하게 확장. Table V2 공유 계약 보존, GGUF/BF16 경로와 자원·롤백 분리. [통합 전환 명세](FOUNDATION_TRANSITION_2026-12-04.md).
+
+
 [종합 계획](README.md) · [현행 아키텍처](../../ARCHITECTURE.md) · [RI-001](../ri-001-continuity.md) · [RI-002](../ri-002-knowledge.md) · [7단계 자율 연구](07-autonomous-research.md)
 
 ## 목표와 경계

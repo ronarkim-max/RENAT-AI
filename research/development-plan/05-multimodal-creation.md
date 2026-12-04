@@ -1,5 +1,8 @@
 # 5단계 · 다매체 인식·창작과 공통 작품 표현
 
+> **2026-12-04 현행 개정:** Nemotron의 시각 입력은 런타임별 검증. 음악·3D·빛·센서·물리는 공통 표현과 렌더/솔버 우선, 필요시 독자 인코더/생성 헤드 연구. 기존 UCR 유지. [통합 전환 명세](FOUNDATION_TRANSITION_2026-12-04.md).
+
+
 [종합 계획](README.md) · [아키텍처](../../ARCHITECTURE.md) · [RAI-R001](../rai-r001-resource-dynamics.md) · [6단계 실행 계약](06-integration.md)
 
 ## 목표와 첫 작품
