@@ -1,0 +1,1 @@
+{"type": "fetch", "kind": "tool", "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-win-vulkan-x64.zip", "name": "llama-b12977-vulkan.zip", "min_free_gb": 5}

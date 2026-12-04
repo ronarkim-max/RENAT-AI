@@ -1,0 +1,1 @@
+﻿{"type": "http", "method": "POST", "path": "/v1/chat/completions", "body": {"model": "local", "max_tokens": 400, "temperature": 0.7, "messages": [{"role": "user", "content": "비 오는 밤 도시를 주제로 30초짜리 짧은 영상의 장면 3개를 구상해줘. 각 장면마다 색감과 소리를 한 줄씩."}]}}

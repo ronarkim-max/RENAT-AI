@@ -1,0 +1,1 @@
+{"type": "run", "tool": "diskspd.exe", "tool_dir": "diskspd", "args": ["-c4G", "-d20", "-b256K", "-r", "-o16", "-t4", "-w0", "-Sh", "-L", "MODEL:diskspd-test.dat"], "timeout_s": 300}
