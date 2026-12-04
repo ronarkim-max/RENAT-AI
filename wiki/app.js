@@ -229,7 +229,7 @@ function drawGraph() {
       ctx.beginPath();
       ctx.moveTo(x1, a.y);
       ctx.bezierCurveTo(middle, a.y, middle, b.y, x2, b.y);
-      ctx.strokeStyle = active ? '#81d4a0' : '#38564b';
+      ctx.strokeStyle = active ? '#5b8cff' : '#454952';
       ctx.lineWidth = active ? 1.7 : 0.85;
       ctx.stroke();
     }
@@ -304,12 +304,12 @@ function drawWaveform() {
   const y = (sample) => height - 26 - (sample - low) / (high - low) * (height - 49);
   ctx.font = '11px monospace';
   for (const sample of new Set([high, 0, low])) {
-    ctx.strokeStyle = '#38564b';
+    ctx.strokeStyle = '#454952';
     ctx.beginPath();
     ctx.moveTo(margin, y(sample));
     ctx.lineTo(width - margin, y(sample));
     ctx.stroke();
-    ctx.fillStyle = '#b1c9ba';
+    ctx.fillStyle = '#9a9ca3';
     ctx.fillText(String(sample), 8, y(sample) + 4);
   }
   ctx.beginPath();
@@ -317,10 +317,10 @@ function drawWaveform() {
     if (i === 0) ctx.moveTo(x(i), y(sample));
     else ctx.lineTo(x(i), y(sample));
   }
-  ctx.strokeStyle = '#a4ecb8';
+  ctx.strokeStyle = '#5b8cff';
   ctx.lineWidth = 2;
   ctx.stroke();
-  ctx.fillStyle = '#a4ecb8';
+  ctx.fillStyle = '#5b8cff';
   for (const [i, sample] of signal.entries()) {
     ctx.beginPath();
     ctx.arc(x(i), y(sample), 3, 0, 2 * Math.PI);
