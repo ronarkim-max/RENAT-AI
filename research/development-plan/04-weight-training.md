@@ -57,3 +57,6 @@
 - [Unsloth](https://github.com/unslothai/unsloth), [Hugging Face TRL](https://github.com/huggingface/trl), [PEFT](https://github.com/huggingface/peft)의 해당 버전·모델·GPU 지원을 확인하여 가장 간단한 훈련 경로를 택한다. 1660 SUPER에서는 작은 스모크 테스트와 실제 메모리 측정부터 하고 3090에서도 모델 지원 여부를 재확인한다. 자체 CUDA 최적화는 병목이 입증될 때만 개발한다.
 - 1단계에서 효과가 검증된 사고 전략과 2단계 검증 사례를 SFT/QLoRA의 우선 입력으로 사용한다. 프롬프트·검색·도구를 통제한 동일 기반 대조에서 가중치 효과를 분리한다. 기준선을 넘는 체크포인트만 승격한다.
 - [TRL Distillation Trainer](https://huggingface.co/docs/trl/main/en/distillation_trainer)의 on-policy distillation은 학생 실제 롤아웃의 실패가 남고 교사의 권리·신호·연산 예산이 확보될 때만 비교한다. SFT/오프라인 증류와 같은 총 연산/호출 예산에서 평가한다. DPO/RLVR/CPT는 기존 문서의 진입 기준을 유지한다. 모든 증류는 명시적으로 허용되는 데이터와 모델을 사용한다.
+
+## 2026-12-04 창작 세계 역량 내재화
+[공통 연구 명세](CREATIVE_WORLD_INTELLIGENCE.md)의 검증된 원리 전이·역설계·실제 실행/오류 수정·세계 예측 오차·사람의 구조 편집 사례를 학습 후보에 추가한다. 첫 소형 SFT/QLoRA 기준선 및 0.1 승격 기준을 유지한다. 추론/도구/시뮬레이터의 성과를 모델 가중치 개선으로 혼동하지 않는다. 실제 실행으로 평가 가능한 제약만 RLVR 후보로 쓰며 예술적 선호와 별도로 평가한다.
