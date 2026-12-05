@@ -30,7 +30,7 @@ from .util import ContractError, sha256_file, sha256_obj
 
 REPO = Path(__file__).resolve().parent.parent
 ENVS = REPO / "var" / "synth" / "envs"
-HARNESS_VERSION = "synth-v2"  # v0: invalid annotation in prompt; v1: crashed on non-list self-test expectations; see lce001 records
+HARNESS_VERSION = "synth-v3"  # v0 invalid annotation in prompt; v1 crash on non-list expect; v2 failure text lacked observed value
 
 CONTRACT_BRIEF = """You write ONE Python module for the RENAT Module Protocol (LCE-01). Hard rules:
 - Python 3 + numpy, plus ONLY the library named in the task (if any). No network, no files, no subprocess, no threads.
