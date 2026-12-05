@@ -1,0 +1,24 @@
+# RENAT AI — Capability Synthesis & Learning
+2026-12-05 · D-LCE-2026-12-05 · 사용자 승인 방향, 구현/학습/실측 미완료.
+공동 정본: [Table V2 LCE-01](https://github.com/ronarkim-max/Renat-table-v2/blob/119b0c7dfa74e8b96115ecaef43b3b07966cfb5b/docs/LIVE_CREATIVE_EXTENSIBILITY.md) (Table 커밋 119b0c7, 고정 참조). Table의 공통 ABI/Typed IR/UCR, module schema, UI/transaction/verification을 단일 계약으로 사용한다. 계약 업데이트는 두 저장소에서 버전/호환 fixture와 함께 조율한다. 이 문서는 AI 특화 책임만 정의하고 공통 계약을 복제하지 않는다.
+
+## 기존 Genesis 4계층에 흡수
+- Intelligence Core: 단일 적응형 Capability Synthesis Loop. 의도 대화, 기존 능력/학술·기술 탐색, 선택, 코드/명세 합성, 실행 관측 기반 수정, 미학적 공동 창작. 별도 상시 에이전트 조직·라우터·하네스 금지. 외부 교사/모델은 필요한 경우에만 선택적 지원, 권리·비용·외부 전송 승인과 모델 독립화 적용.
+- Creative World: 동일 Creative IR/UCR, Table Module Protocol, typed capability, project/revision, state/time/units. Table에서는 편집·실행 상태의 정본을 Table이 유지하며 standalone은 동일 계약 및 fixture로 로컬 실행한다. 기존 Code Mode/CLI/API/MCP는 같은 도구/트랜잭션 표면. 새 UI 엔진/데이터 버스/스케줄러 중복 금지.
+- Experience & Evolution: 동일 Experience/Second Brain/Third Brain/LLM Wiki/Dreaming으로 성공·실패·실행 로그/테스트·사용자 편집/권리·비용/모델 출처 기록. 도구 재사용→공통 패턴 추상화→권리/품질 검증 데이터→별도 격리 가중치 학습. 실제 가중치 향상은 retrieval-only 대조 및 미지 분야 holdout으로 검증.
+- Adaptive Compute: 가장 작은 충분한 추론/실행 경로, 문서·API 검색/캐싱, 구조 제약, 제한된 실행-수정, 변경분 검증. 결정론적 연산·설치·빌드·검증은 실행 도구에 위임. 비동기 AI와 실시간 DSP 분리. 소형 로컬/주력 후보/선택적 클라우드 도움의 능력을 분리 측정. 기존 Clean Start·기반 모델 결정·Progressive Model Independence 유지.
+
+## 실행 루프와 사용자 경험
+대화로 창작 의도/열린 선택/권한/시간 예산 확인 → 기존 registry/기억 검색 → A 재조합 / B 직접 수식·코드·DSP / C 외부 기술 흡수 / D 신규 연구 중 AI 선택 → 문서/실제 API 조사(서명만으로 의미 추정 금지) → 격리 작업 공간, 승인된 설치 및 lock → adapter+module manifest+검증 코드 → 실행 및 실제 출력 비교 → preview/creative-ready → Table typed transaction stage/commit → 사용자 직접 편집 및 추가 요청 → trace/경험 기록.
+예시: 사용자가 뇌 신경 동역학으로 작품을 만들고 싶다고 하면 Brian 2 등 비교, 승인 후 설치와 모델/입출력/파라미터/노드/자동 UI 생성, 실제 전압/발화 출력 검증 및 그래프 적용. 이후 EEG 입력 요청 시 기존 모듈을 보존하며 증분 수정한다. 실제 감정 발생의 과학적 재현으로 과장하지 않고 신호의 의미/단위/모델 가정을 기록한다. 특정 예제용 하드코딩 금지. 과학적/계산적 한계와 지연 원인을 정직하게 표시.
+AI에게 주어지는 최소 도구 능력: inspect/search/docs, bounded sandbox install/build/exec/test, inspect actual schema/API, propose module/graph diff, stage/commit/rollback, observe/render/measure, record experience. 도구명/스키마는 실제 기존 ABI 감사 후 정한다. 모든 변경은 같은 revision/권한/예산/취소 계약. 모듈은 AI 없어도 실행·편집·저장/재현 가능.
+
+## 연구에서 원리만 선별 (전부 설치하지 않음)
+ToolMaker/ToolRosella: 저장소→실행 도구 및 오류 기반 수정. Repo2Run/Graph2Env: 환경 구축/복구. FuncNodes/magicgui: 타입·함수 introspection→공통 명세/UI. ChopChop/llguidance: 생성 단계 문법/타입 제약, 잘못된 선택 감소. Incant Audio/Faust: DSP 프로그램 합성과 JIT 후보. FMI: 시간/상태 계약 참고. ToolArena/Hypothesis/EvolveTool-Bench: 독립 실행·property·회귀 평가. DreamCoder: 반복 프로그램에서 추상화 및 라이브러리 학습. 실제 도입은 원문·라이선스/버전·가용성·실측 이점 확인 후. 외부 에이전트 프레임워크는 기본 의존 금지. 후보 목록은 구현 완료나 설치 권한이 아니다.
+기술 연구 소스 후보: https://github.com/KatherLab/ToolMaker ; https://github.com/KatherLab/ToolArena ; https://github.com/bytedance/Repo2Run ; https://github.com/guidance-ai/llguidance ; https://pyapp-kit.github.io/magicgui/ ; https://faust.grame.fr/ ; https://github.com/HypothesisWorks/hypothesis ; https://arxiv.org/abs/2006.08381 . 각 후보의 실제 최신 버전/권리는 검증 전 미확정.
+
+## 공동 구현 순서
+기존 Genesis G0~G6를 유지한다. G0/G2에서 Table L0~L2(공통 계약/기본 노드화/실제 AI 자동 통합) 우선 수직 검증; G1 자원 확보와 병행. G2에서 L3~L4(멀티레이트, 직접 편집, 오류/rollback, unseen domain)와 standalone/Table 재현. G3/G4에서 L5(재사용/추상화와 가중치 학습 평가), G5는 측정된 추론·통합 병목에 한해 최적화. G6 독자 초기화 목표 보존. 구현은 현재 Genesis 현행 계약 및 clean-start 방식 준수; 기존 branches/증거 삭제 금지. 모델 크기/가용성은 G1 결정으로 유지한다.
+
+## 평가 — LCE-001 공동 시험
+미리 작성하지 않은 외부 모듈/학문 분야로 natural language→실제 작동 모듈→직접 편집→후속 변경→AI 없이 재현. cold/warm/reuse와 preview/creative-ready 분리. 일반 호환 라이브러리 5–10분, 복잡 초기 통합 60분 이내, 재사용 10초 이내, 단순 변경 1분 이내는 목표이며 실측 전 보장 아님. 모델 능력과 공통 runtime/템플릿 효과를 대조군으로 분리, 시간·토큰/비용·성공률·p50/p90/p95·정확성/안전·원본 보호·실시간 성능·권리·rollback. 실패/중단/미측정 포함. holdout 고정 및 독립 평가, 데이터 가족 누출 방지. 테스트를 쉽게 바꿔 통과하거나 미검증 결과를 완료로 표시 금지. 과학적 타당성과 미학은 별도 검토.

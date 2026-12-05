@@ -4,3 +4,6 @@
 신규 개발 평가 제안: 초학제 창의성 25%, 다매체 20%, 실제 실행 20%, 과학·기술 15%, 예술 판단 10%, 일반 지능 유지 10%. 단일 종합 점수 외 가족별 결과·신뢰구간·인간 짝비교·미측정 기록. 권리/안전/물리 제약/도구 계약/재현/보호 편집/롤백은 hard gates. 숨겨진 홀드아웃과 독립 평가 코드 보호, 동일 원리/프로젝트 가족 누출 금지.
 
 모델 후보 비교는 같은 작업·도구·정보·토큰/시간 예산 및 공식 템플릿. base, retrieval, search, trained, quantized 조건을 구분. 비용/VRAM/RAM/TTFT/prefill/decode/p95/전력/실패율 및 실제 결과 품질을 함께 보고. 작은 개발 평가 → 최상 2개 잠금 평가 → 사용자 미학 평가 → 승격. 정량적 기술 최적화는 동일 모델/정밀도 또는 품질 비열등과 실제 자원 개선을 요구한다.
+
+## LCE-001 공동 능력 합성 시험
+[공통 시험 계약](https://github.com/ronarkim-max/Renat-table-v2/blob/119b0c7dfa74e8b96115ecaef43b3b07966cfb5b/docs/LIVE_CREATIVE_EXTENSIBILITY.md), [RENAT AI 확장 능력](CAPABILITY_SYNTHESIS.md). 기존 잠금 평가를 변경하지 않고 새로운 가족별 holdout을 사전등록. 자연어→신규 실제 모듈→직접 편집/후속 포트 수정→AI 없는 replay까지 측정; cold/warm, preview/creative-ready, 실패/중단 포함. 성공률·wall time p50/p90/p95·토큰·비용·모듈 재사용·정확성·실시간 xrun·독립 검증·원본 보호·rollback. 동일 모델/다른 하네스, 동일 하네스/다른 모델 비교. 일반 5–10분/복잡 초기 60분 목표이며 실제 성공률/시점 미검증.

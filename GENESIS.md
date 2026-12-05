@@ -23,3 +23,6 @@ Nemotron 3.5 Bolt 74B-A9B는 **첫 주력 후보**, 선정 확정은 게이트 G
 
 ## 개편 완료와 실제 개발 구분
 본 개편은 문서 및 개발 계약. 모델/기술 도입·훈련·장비 구입·Table 수정은 아직 미실행. 외부 논문/README 수치를 RENAT 실측으로 쓰지 않는다. 모든 후보는 TECHNOLOGY_PORTFOLIO의 게이트를 따른다.
+
+## 2026-12-05 현행 공동 창작 확장 계약
+사용자 승인: [Capability Synthesis](CAPABILITY_SYNTHESIS.md) 및 [Table V2 LCE-01](https://github.com/ronarkim-max/Renat-table-v2/blob/119b0c7dfa74e8b96115ecaef43b3b07966cfb5b/docs/LIVE_CREATIVE_EXTENSIBILITY.md). 기존 4계층에 단일 적응형 합성 루프와 능력 학습을 흡수한다. RENAT AI가 연구/판단/발명/코드 생성/실험/학습의 주체, Table이 실행·편집·검증·거래 정본. 미리 없는 기능을 창작 도중 생성하고 사람과 같은 그래프에서 편집. 외부 프레임워크 의존 최소화, 외부 연산 라이브러리는 필요시 사용. 모듈 Protocol은 기존 ABI/IR/UCR 확장; 별도 플랫폼 금지. 통합 속도·품질·AI 독립성 공동 LCE-001 검증. Clean Start 및 가중치 계보·G1 모델 결정은 유지.

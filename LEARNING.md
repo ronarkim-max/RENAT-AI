@@ -10,3 +10,6 @@
 
 ## 가중치 발전 단계
 L0 외부 모델 기준선 → L1 RENAT 학습 어댑터 → L2 검증된 병합/추가 사전학습/전체 또는 부분 가중치 갱신 → L3 architecture surgery/upcycling 및 선택적 expert·encoder 확장 → L4 자체 초기화 아키텍처의 적법한 증류/사전학습 → L5 독립 기반 계보. Qwen 어댑터를 Nemotron에 그대로 적용 금지; task vectors는 텐서·토크나이저·기반 호환 검증 후. DUME/merging은 작은 비교 실험; GaLore/APOLLO/DiLoCo는 실제 학습 병목과 자원 확보 때만. 모델 외부 기억과 모델 내부 파라미터 학습을 구분한다.
+
+## Capability Learning (2026-12-05)
+[RENAT AI 확장 능력](CAPABILITY_SYNTHESIS.md): 기존 Experience와 Dreaming에서 통합 과정/실패/사용자 편집/검증 결과·권리를 기록한다. DreamCoder식 공통 코드와 adapter 추상화를 후보화하고 independent held-out 작업에서 속도·품질 이점을 검증. 단순 모듈·검색·스킬 재사용과 가중치 내재화를 분리한다. 가중치 후보는 권리·품질·누출 방지 및 기존 잠금 평가/승격 경로를 공유. 새 기억 시스템이나 자동 배포 없음.
