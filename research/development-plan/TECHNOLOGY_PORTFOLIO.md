@@ -21,3 +21,6 @@
 
 ## 신규 우선 연구 — Hybrid Latent Reasoning
 사용자 승인 2026-12-04. 기존 언어 추론을 제거하지 않고 잠재 표현의 선택적 반복 처리와 언어 추론을 결합하는 연구. Soft Thinking, LRT를 우선 소규모 비교; COCONUT 및 Huginn은 대조 연구. 공통 멀티모달 표현은 장기 후보. 전체 아키텍처 교체 또는 능력 향상은 미승인·미검증. 상세: [LATENT_REASONING](LATENT_REASONING.md). Absolute Zero/POET는 이번 신규 우선 연구에서 제외하며 기존 자율 연구 체계의 보조 참고로만 유지.
+
+## 2026-12-05 LCE 원리 선별 후보
+[Capability Synthesis](../../CAPABILITY_SYNTHESIS.md)의 ToolMaker/ToolRosella, Repo2Run/Graph2Env, FuncNodes/magicgui, ChopChop/llguidance, Incant Audio/Faust, FMI, ToolArena/Hypothesis/EvolveTool-Bench, DreamCoder는 원리 연구 후보. 외부 에이전트 프레임워크 다중 설치 금지, 기존 공통 계약/실행기/기억에 흡수. 원문·권리·버전·실제 비교 이점 검증 전 도입/성능 확정 금지. LCE-001로 효과 검증.

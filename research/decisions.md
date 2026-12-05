@@ -40,3 +40,9 @@
 
 ## D-PC-EXECUTION-2026-12-04
 G2-lowend 후 사용자 승인: 로컬 모델 무료 다운로드·필요 의존성 설치·실행·평가·권리 확인 데이터 학습 실험. 유료 자원/외부 전송/인간 서명 대행은 제외. [실행 승인 범위](genesis/PC-APPROVAL.md).
+
+## D-LCE-2026-12-05 — 사용자 승인
+RENAT AI와 Renat Table V2를 Live Creative Extensibility 방향으로 통합 설계. 단일 AI 중심 판단·연구·코드 합성·학습, Table 공통 실행·직접 편집·자동 UI, 기존 ABI/IR/UCR 재사용, 외부 원리 선택적 흡수. 일반 통합 5–10분 및 복잡 초기 60분 목표(미실측), 미지 분야 독립 평가. [AI 상세](../CAPABILITY_SYNTHESIS.md) · [공통 계약](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/LIVE_CREATIVE_EXTENSIBILITY.md). 기존 Clean Start·모델 후보·독립 가중치·권리·예산 경계 및 역사 보존. 실제 설치/코드 변경/훈련 완료가 아님.
+
+## D-V2-NATIVE-2026-12-05 — 사용자 확정
+[Table 결정 V2-NATIVE-01](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/DECISIONS.md#v2-native-01--2026-12-05--사용자-확정)과 [공통 LCE-01](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/LIVE_CREATIVE_EXTENSIBILITY.md)을 적용한다. RENAT AI는 개방형 진화·역설계·능력 합성, Table은 독자 실행·직접 편집·관측과 가역 적용을 맡는다. 인공생명·뇌 시뮬레이션은 사례 연구로 보존한다. UCE/ICP의 기록을 참조하고 독립 검증 및 외부 도입 승인 조건을 충족해야 한다. Clean Start 및 모델 계보는 기존 기준을 따른다.

@@ -14,3 +14,9 @@
 | Release | parent checkpoint, artifact hashes, benchmark/rights gate, activation and rollback pointer |
 
 하나의 공통 코어로 Table과 독립 UI/CLI/API/MCP를 제공. UCR 0.2의 V1 왕복은 V2 Creative IR 호환성을 확인하기 전 동일시하지 않는다. 실행기는 DSP/그래픽/물리/실제 장치 어댑터와 분리; 모델 출력은 검증된 스키마 및 권한을 통과해야 한다. 생성/편집은 원본 보존, undo/redo 및 결정적 리플레이. 오디오 실시간 콜백에는 모델 추론·파일 I/O·학습을 넣지 않는다. 추론/학습·렌더가 동시에 자원을 독점하지 않도록 프로파일별 제한을 둔다. 전문 인코더/헤드나 latent MoE는 병목 증거와 호환 실험 후 확장. 새 서비스·중복 메모리 저장소·다중 에이전트 조직 금지.
+
+## 2026-12-05 공동 확장
+[RENAT AI 확장 능력](CAPABILITY_SYNTHESIS.md) · [Table LCE-01](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/LIVE_CREATIVE_EXTENSIBILITY.md). 기존 계약에 Module ID/version/hash, typed port/parameter/lifecycle/state, dependency lock, permissions/budget, source/provenance/tests/evidence를 추가하되 중복 IR/registry 금지. Capability Synthesis Loop는 Intelligence Core와 Creative World의 기능, Capability Learning은 Experience & Evolution에 포함. Table은 실제 상태/실행/transaction/UI 소유, AI는 같은 명령을 통해 편집. standalone은 공통 규격/fixture 재사용. 외부 Worker, 캐시, 증분 검사, 구조 제약은 필요한 만큼. 별도 실행 플랫폼/다중 하네스 없음.
+
+## V2-NATIVE-01 책임 경계
+개방형 진화와 역설계는 RENAT AI의 연구·합성 책임이다. Table은 독자 실행·직접 편집과 검증 근거를 제공한다. 분야별 연구의 예시를 기본 제품 기능으로 요구하지 않는다. [AI 역할](CAPABILITY_SYNTHESIS.md) · [UCE 현행 설계](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/UNIVERSAL_CREATIVE_ENVIRONMENT.md).

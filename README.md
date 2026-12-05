@@ -15,3 +15,6 @@ RENAT AI는 자체 가중치와 궁극적인 독자 기반 신경망을 갖는 �
 **Genesis G1-prep(브랜치 `genesis/g1-prep`):** [보고](research/genesis/G1-prep.md) · [G1 런북](research/genesis/G1-runbook.md). `python3 -m genesis bench --planner reference` · `python3 -m genesis probe-sandbox`.
 
 **Genesis G2-lowend(브랜치 `genesis/g2-lowend`):** [보고](research/genesis/G2-lowend.md) · [PC 런북](research/genesis/PC-runbook.md) · [UCR 계약](research/genesis/UCR-contract.md). 바로 쓰기: `python3 -m genesis studio --open`.
+
+## 2026-12-05 — RENAT AI × Renat Table V2
+[RENAT AI 확장 능력](CAPABILITY_SYNTHESIS.md) · [공동 LCE 계약](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/LIVE_CREATIVE_EXTENSIBILITY.md). [V2의 독자 실행과 책임 구분](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/UNIVERSAL_CREATIVE_ENVIRONMENT.md)에 따라 RENAT AI가 개방형 진화·역설계와 능력 합성을 담당하고 Table이 실행·편집한다. 기존 Genesis 네 계층과 G0~G6에 편입. 문서 반영은 구현/학습 완료 아님. Obsidian은 기존 Git 작업 사본을 동기화하며 별도 복제본/동기화 서비스 추가 금지.

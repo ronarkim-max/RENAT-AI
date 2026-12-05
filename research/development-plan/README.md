@@ -16,3 +16,6 @@
 | [06 통합](06-integration.md) | 단일 코어·작품 계약·런타임 | G0/G2 |
 | [07 자율 연구](07-autonomous-research.md) | Evolution/Compute 제한된 연구 | G4/G5 |
 [Creative World Intelligence](CREATIVE_WORLD_INTELLIGENCE.md)는 공통 창작 세계의 상세 계약이다. G0를 먼저 확인하며 G1 자원 확보 전에도 G2 계약·소형 검증을 병행한다. 기존 Qwen 0.1/CWI 결과는 보존하되 새 소스와 테스트로 구현을 시작한다. 이전 브랜치 병합은 하지 않는다.
+
+## 2026-12-05 공동 확장 계약
+[Capability Synthesis](../../CAPABILITY_SYNTHESIS.md)는 01/02/05/06/07의 공통 선행 계약이다. 별도 개발 트랙/플랫폼을 추가하지 않고 G0/G2의 동적 모듈·직접 편집·미지 분야 검증 및 G3/G4 경험 학습에 편입한다. G1과 Clean Start는 유지한다.

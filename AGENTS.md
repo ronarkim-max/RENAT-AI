@@ -4,3 +4,9 @@
 
 이전 계획 실행을 중단하고 먼저 GENESIS.md, ROADMAP.md, MIGRATION.md(research/development-plan), 관련 현행 문서만 읽는다. 기존 결과/실패/미커밋 변경과 체크포인트를 보존. 강제 reset/push, 무단 삭제/비용/다운로드/외부 전송 금지. 최신 main에서 새 genesis 작업 브랜치를 생성하고 신규 구현한다. 이전 브랜치를 병합하지 말고 연구 결과만 참조한다.
 ICP: 능력 최대화와 중복/상시 복잡성 최소화; 재사용 우선. Intelligence Continuity: 출처/권리/해시/평가/rollback. Progressive Model Independence: 외부 가중치와 독자 가중치 구분, 점진적으로 구조/학습 통제. 모든 예술의 창작 및 공통 UCR/IR, 직접 편집 유지. Table 저장소를 무단 변경하지 않는다. 모델/기술 설치는 실측과 적법성 확인 후. 가설/계획/실측 구분. 평가기와 잠금 데이터 수정/학습 금지. 연구 에이전트는 격리된 실험 권한만, 운영 모델 스스로 권한 변경/배포 금지. 사용자의 기존 승인 경계를 준수. 자원 부족 시 실제 가능한 검증 수행 후 차단 원인과 재현 명령 기록. 회사 운영/조직 시스템 범위 밖.
+
+## 2026-12-05 LCE-01
+[RENAT AI 확장 능력](CAPABILITY_SYNTHESIS.md) 및 연결된 Table V2 공통 계약을 읽는다. 단일 AI 합성 루프, 기존 Creative IR/UCR/Code Mode/Experience 재사용. 외부 도구는 선택적 실행 자원. 새 상시 에이전트/중복 저장소·하네스 금지. 미지 라이브러리 실제 통합과 직접 편집 LCE-001, 독립 검증 및 시간/비용/권리 기록. 문서 공동 변경은 사용자 승인됨; 이후 코드/설치/외부 전송/비용/권한은 기존 승인 범위 준수. private 자료를 public Table 저장소에 복제 금지.
+
+## V2-NATIVE-01 책임 경계
+개방형 진화와 역설계는 RENAT AI의 연구·합성 책임이다. Table은 독자 실행·직접 편집과 검증 근거를 제공한다. 분야별 연구의 예시를 기본 제품 기능으로 요구하지 않는다. [AI 역할](CAPABILITY_SYNTHESIS.md) · [UCE 현행 설계](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/UNIVERSAL_CREATIVE_ENVIRONMENT.md).
