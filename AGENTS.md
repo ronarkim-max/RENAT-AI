@@ -7,3 +7,6 @@ ICP: 능력 최대화와 중복/상시 복잡성 최소화; 재사용 우선. In
 
 ## 2026-12-05 LCE-01
 [RENAT AI 확장 능력](CAPABILITY_SYNTHESIS.md) 및 연결된 Table V2 공통 계약을 읽는다. 단일 AI 합성 루프, 기존 Creative IR/UCR/Code Mode/Experience 재사용. 외부 도구는 선택적 실행 자원. 새 상시 에이전트/중복 저장소·하네스 금지. 미지 라이브러리 실제 통합과 직접 편집 LCE-001, 독립 검증 및 시간/비용/권리 기록. 문서 공동 변경은 사용자 승인됨; 이후 코드/설치/외부 전송/비용/권한은 기존 승인 범위 준수. private 자료를 public Table 저장소에 복제 금지.
+
+## V2-NATIVE-01 책임 경계
+개방형 진화와 역설계는 RENAT AI의 연구·합성 책임이다. Table은 독자 실행·직접 편집과 검증 근거를 제공한다. 분야별 연구의 예시를 기본 제품 기능으로 요구하지 않는다. [AI 역할](CAPABILITY_SYNTHESIS.md) · [UCE 현행 설계](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/UNIVERSAL_CREATIVE_ENVIRONMENT.md).

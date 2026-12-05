@@ -12,3 +12,5 @@ Compute: 모델별 한 개 추론 기본 엔진, 한 개 학습 기본 경로. �
 
 ## 2026-12-05 공동 실행 계약
 [Capability Synthesis](../../CAPABILITY_SYNTHESIS.md)가 참조하는 Table V2 LCE-01을 공통 정본으로 사용한다. 기존 UCR/IR/ABI를 확장하고 모듈별 source/lock/port/parameter/lifecycle/tests/provenance를 고정. Table은 작품 상태 정본, standalone은 동일 규격·fixture. 자동 UI 및 증분 적용, isolated worker, 안전 경계 교체, 직접 편집/rollback 검증. 중복 런타임/하네스 금지.
+
+두 제품의 별도 개발 트랙은 공통 버전과 시험 자료로 초기부터 통합한다. 독자 실행과 적응형 UI의 공통 기준은 [Capability Synthesis](../../CAPABILITY_SYNTHESIS.md)를 따른다.

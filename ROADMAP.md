@@ -17,4 +17,6 @@
 G0~G2는 자원 가능한 범위에서 병행. G1 대형 실험의 장비가 없다고 전체 개발을 멈추지 않는다. G3 이후 후보 학습은 권리 및 비용 통과 후. G5의 효율 개선은 G1 이후 병목 발견 시 선행 가능. 장기 G6의 대형 사전학습 일정/비용은 미확정.
 
 ## 2026-12-05 — LCE 공동 선행 우선순위
-G0/G2: [RENAT AI 확장 능력](CAPABILITY_SYNTHESIS.md)의 L0~L2, 공통 계약 및 미지 Python 라이브러리 자동 통합·포트/UI·직접 편집을 우선 수직 검증. G1 모델 선택과 병행. G2: L3~L4 실제 멀티레이트 및 unseen 분야, Table/standalone 동일 계약과 AI 없는 replay. G3/G4: L5 경험→추상화→권리 확인 가중치 학습, retrieval-only 대조. G5: 측정된 통합 지연/추론 병목 최적화. 기존 G6 독립 기반 목표 유지. 일반 5–10분/복잡 초기 60분 목표는 미실측. 세부 시험 [LCE-001](https://github.com/ronarkim-max/Renat-table-v2/blob/119b0c7dfa74e8b96115ecaef43b3b07966cfb5b/docs/LIVE_CREATIVE_EXTENSIBILITY.md).
+G0/G2: [RENAT AI 확장 능력](CAPABILITY_SYNTHESIS.md)의 L0~L2, 공통 계약 및 미지 Python 라이브러리 자동 통합·포트/UI·직접 편집을 우선 수직 검증. G1 모델 선택과 병행. G2: L3~L4 실제 멀티레이트 및 unseen 분야, Table/standalone 동일 계약과 AI 없는 replay. G3/G4: L5 경험→추상화→권리 확인 가중치 학습, retrieval-only 대조. G5: 측정된 통합 지연/추론 병목 최적화. 기존 G6 독립 기반 목표 유지. 일반 5–10분/복잡 초기 60분 목표는 미실측. 세부 시험 [LCE-001](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/LIVE_CREATIVE_EXTENSIBILITY.md).
+
+Table과 구현 진척을 따로 관리하되 G0부터 같은 LCE 버전과 호환 시험 자료를 사용한다. G2에서 전문 앱 미설치·AI 단절 조건 및 직접 편집·재열기·rollback을 확인한다.
