@@ -6,4 +6,6 @@
 모델 후보 비교는 같은 작업·도구·정보·토큰/시간 예산 및 공식 템플릿. base, retrieval, search, trained, quantized 조건을 구분. 비용/VRAM/RAM/TTFT/prefill/decode/p95/전력/실패율 및 실제 결과 품질을 함께 보고. 작은 개발 평가 → 최상 2개 잠금 평가 → 사용자 미학 평가 → 승격. 정량적 기술 최적화는 동일 모델/정밀도 또는 품질 비열등과 실제 자원 개선을 요구한다.
 
 ## LCE-001 공동 능력 합성 시험
-[공통 시험 계약](https://github.com/ronarkim-max/Renat-table-v2/blob/119b0c7dfa74e8b96115ecaef43b3b07966cfb5b/docs/LIVE_CREATIVE_EXTENSIBILITY.md), [RENAT AI 확장 능력](CAPABILITY_SYNTHESIS.md). 기존 잠금 평가를 변경하지 않고 새로운 가족별 holdout을 사전등록. 자연어→신규 실제 모듈→직접 편집/후속 포트 수정→AI 없는 replay까지 측정; cold/warm, preview/creative-ready, 실패/중단 포함. 성공률·wall time p50/p90/p95·토큰·비용·모듈 재사용·정확성·실시간 xrun·독립 검증·원본 보호·rollback. 동일 모델/다른 하네스, 동일 하네스/다른 모델 비교. 일반 5–10분/복잡 초기 60분 목표이며 실제 성공률/시점 미검증.
+[공통 시험 계약](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/LIVE_CREATIVE_EXTENSIBILITY.md), [RENAT AI 확장 능력](CAPABILITY_SYNTHESIS.md). 기존 잠금 평가를 변경하지 않고 새로운 가족별 holdout을 사전등록. 자연어→신규 실제 모듈→직접 편집/후속 포트 수정→AI 없는 replay까지 측정; cold/warm, preview/creative-ready, 실패/중단 포함. 성공률·wall time p50/p90/p95·토큰·비용·모듈 재사용·정확성·실시간 xrun·독립 검증·원본 보호·rollback. 동일 모델/다른 하네스, 동일 하네스/다른 모델 비교. 일반 5–10분/복잡 초기 60분 목표이며 실제 성공률/시점 미검증.
+
+독자 실행 조건은 외부 전문 앱 미설치와 AI 단절을 구분해 재현하며, Table·standalone은 같은 버전의 계약과 지원 모듈 시험 자료를 비교한다.

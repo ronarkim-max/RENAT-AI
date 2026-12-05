@@ -1,6 +1,6 @@
 # RENAT AI — Capability Synthesis & Learning
 2026-12-05 · D-LCE-2026-12-05 · 사용자 승인 방향, 구현/학습/실측 미완료.
-공동 정본: [Table V2 LCE-01](https://github.com/ronarkim-max/Renat-table-v2/blob/119b0c7dfa74e8b96115ecaef43b3b07966cfb5b/docs/LIVE_CREATIVE_EXTENSIBILITY.md) (Table 커밋 119b0c7, 고정 참조). Table의 공통 ABI/Typed IR/UCR, module schema, UI/transaction/verification을 단일 계약으로 사용한다. 계약 업데이트는 두 저장소에서 버전/호환 fixture와 함께 조율한다. 이 문서는 AI 특화 책임만 정의하고 공통 계약을 복제하지 않는다.
+공동 정본: [Table V2 LCE-01](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/LIVE_CREATIVE_EXTENSIBILITY.md) (Table 커밋 4bba523, 고정 참조). Table의 공통 ABI/Typed IR/UCR, module schema, UI/transaction/verification을 단일 계약으로 사용한다. 계약 업데이트는 두 저장소에서 버전/호환 fixture와 함께 조율한다. 이 문서는 AI 특화 책임만 정의하고 공통 계약을 복제하지 않는다.
 
 ## 기존 Genesis 4계층에 흡수
 - Intelligence Core: 단일 적응형 Capability Synthesis Loop. 의도 대화, 기존 능력/학술·기술 탐색, 선택, 코드/명세 합성, 실행 관측 기반 수정, 미학적 공동 창작. 별도 상시 에이전트 조직·라우터·하네스 금지. 외부 교사/모델은 필요한 경우에만 선택적 지원, 권리·비용·외부 전송 승인과 모델 독립화 적용.
@@ -10,7 +10,7 @@
 
 ## 실행 루프와 사용자 경험
 대화로 창작 의도/열린 선택/권한/시간 예산 확인 → 기존 registry/기억 검색 → A 재조합 / B 직접 수식·코드·DSP / C 외부 기술 흡수 / D 신규 연구 중 AI 선택 → 문서/실제 API 조사(서명만으로 의미 추정 금지) → 격리 작업 공간, 승인된 설치 및 lock → adapter+module manifest+검증 코드 → 실행 및 실제 출력 비교 → preview/creative-ready → Table typed transaction stage/commit → 사용자 직접 편집 및 추가 요청 → trace/경험 기록.
-예시: 사용자가 뇌 신경 동역학으로 작품을 만들고 싶다고 하면 Brian 2 등 비교, 승인 후 설치와 모델/입출력/파라미터/노드/자동 UI 생성, 실제 전압/발화 출력 검증 및 그래프 적용. 이후 EEG 입력 요청 시 기존 모듈을 보존하며 증분 수정한다. 실제 감정 발생의 과학적 재현으로 과장하지 않고 신호의 의미/단위/모델 가정을 기록한다. 특정 예제용 하드코딩 금지. 과학적/계산적 한계와 지연 원인을 정직하게 표시.
+예시: 곡선과 메시 연산을 조합해 절차적 형상을 만들고, 반지름·감김 수를 Table의 파라미터 및 노브에 바인딩한다. 실제 출력과 재열기를 확인한 뒤 사용자 요청에 따라 전문 리토폴로지 라이브러리를 별도 모듈로 검증한다. 신경 동역학·EEG는 선택적 작품 연구 사례이며 필수 제품 기능에서 제외한다. 임의의 작품 요구를 고정 예제로 처리하지 않는다.
 AI에게 주어지는 최소 도구 능력: inspect/search/docs, bounded sandbox install/build/exec/test, inspect actual schema/API, propose module/graph diff, stage/commit/rollback, observe/render/measure, record experience. 도구명/스키마는 실제 기존 ABI 감사 후 정한다. 모든 변경은 같은 revision/권한/예산/취소 계약. 모듈은 AI 없어도 실행·편집·저장/재현 가능.
 
 ## 연구에서 원리만 선별 (전부 설치하지 않음)
@@ -22,3 +22,6 @@ ToolMaker/ToolRosella: 저장소→실행 도구 및 오류 기반 수정. Repo2
 
 ## 평가 — LCE-001 공동 시험
 미리 작성하지 않은 외부 모듈/학문 분야로 natural language→실제 작동 모듈→직접 편집→후속 변경→AI 없이 재현. cold/warm/reuse와 preview/creative-ready 분리. 일반 호환 라이브러리 5–10분, 복잡 초기 통합 60분 이내, 재사용 10초 이내, 단순 변경 1분 이내는 목표이며 실측 전 보장 아님. 모델 능력과 공통 runtime/템플릿 효과를 대조군으로 분리, 시간·토큰/비용·성공률·p50/p90/p95·정확성/안전·원본 보호·실시간 성능·권리·rollback. 실패/중단/미측정 포함. holdout 고정 및 독립 평가, 데이터 가족 누출 방지. 테스트를 쉽게 바꿔 통과하거나 미검증 결과를 완료로 표시 금지. 과학적 타당성과 미학은 별도 검토.
+
+## V2-NATIVE-01 · 역할과 독자 실행
+RENAT AI는 개방형 진화의 탐색·변이·후보 설계와 역설계를 포함해 연구·합성·학습을 담당한다. Table의 공통 런타임은 분기·관측·결정론적 실행·검증·가역 편집을 맡는다. 기초 포트 연산을 조합하거나, 유체·광선 추적·리토폴로지처럼 전문 알고리즘이 필요하면 검증된 라이브러리를 선택해 같은 계약으로 통합한다. 주요 경로는 Blender·TouchDesigner·Max·Pd·Ableton 설치나 원격 앱 상태에 의존하지 않는다. 두 개발 트랙은 독립적으로 진척하되 초기부터 같은 계약 버전·호환 시험 자료를 공유한다. AI는 파라미터·패널 명세를 제안하고 Table의 내부 카탈로그와 명령 검증을 이용한다. A2UI·Diffusion UI·Gestalt는 검증 조건부다. [UCE 설계](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/UNIVERSAL_CREATIVE_ENVIRONMENT.md) · [UI 조건](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/GENERATIVE_UI.md).
