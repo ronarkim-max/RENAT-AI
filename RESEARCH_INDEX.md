@@ -10,3 +10,5 @@
 [실험](research/experiments.md) · [실패](research/failures.md) · [발견](research/findings.md) · [결정](research/decisions.md) · [계보](research/model-lineage.md). 과거 연구 계획은 커밋 06e03d8 참조; 현행 정책과 혼동 금지.
 
 - Hybrid Latent Reasoning: [연구 명세](research/development-plan/LATENT_REASONING.md) — 사용자 승인 연구 후보, 실험 미실행. G1 이후 모델 호환성 및 소형 검증을 거쳐 G5 구조 연구에 반영 가능.
+
+- LCE-001 · 2026-12-05: [Capability Synthesis & Learning](CAPABILITY_SYNTHESIS.md), Table V2 공동 모듈 계약 및 미지 분야 통합 벤치마크. 사용자 승인 방향; 구현·실측 미완료. G0/G2 선행, G3/G4 학습 연계.
