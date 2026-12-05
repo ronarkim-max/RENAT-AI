@@ -21,7 +21,7 @@ from urllib.parse import parse_qs, urlparse
 import numpy as np
 
 from . import analyze as A
-from . import compute, corpus, planners, ucr, world
+from . import compute, corpus, modules, planners, ucr, world  # modules: registers the LCE `module` IR node (standalone replay of shared-contract modules; no Table editor here)
 from .compile import compile_plan, media_kinds
 from .experience import ExperienceRegistry
 from .ir import Work
