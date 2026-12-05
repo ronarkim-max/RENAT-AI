@@ -52,12 +52,15 @@ class OpenAICompatBackend:
     """runtime='llama.cpp' or 'vllm'. base_url like http://127.0.0.1:8080/v1 (loopback only by default)."""
 
     def __init__(self, manifest: ModelManifest, base_url: str, model: str, *, runtime: str = "llama.cpp",
-                 timeout_s: float = 300, allow_remote: bool = False, temperature: float = 0.0, max_tokens: int = 1200):
+                 timeout_s: float = 300, allow_remote: bool = False, temperature: float = 0.0, max_tokens: int = 1200,
+                 chat_template_kwargs: dict | None = None):
         manifest.validate()
         if not allow_remote and not (base_url.startswith("http://127.0.0.1") or base_url.startswith("http://localhost")):
             raise ContractError("non-loopback endpoint needs allow_remote=True (external transfer approval)")
         self.manifest, self.base_url, self.model, self.runtime = manifest, base_url.rstrip("/"), model, runtime
         self.timeout_s, self.temperature, self.max_tokens = timeout_s, temperature, max_tokens
+        # e.g. {"enable_thinking": False}: Qwen3.5 / Nemotron 3.5 reasoning switch (model-card control, not a prompt trick)
+        self.chat_template_kwargs = dict(chat_template_kwargs or {})
         self.loaded, self.calls, self.latency_ms, self.usage = False, 0, [], {"prompt": 0, "completion": 0}
         self._cancel = False
 
@@ -133,6 +136,8 @@ class OpenAICompatBackend:
 
     # transport ----------------------------------------------------------------
     def _post(self, path, body):
+        if self.chat_template_kwargs and path.endswith("/chat/completions"):
+            body = dict(body, chat_template_kwargs=self.chat_template_kwargs)
         req = urllib.request.Request(self.base_url + path, data=json.dumps(body).encode(), method="POST",
                                      headers={"Content-Type": "application/json"})
         return self._send(req)

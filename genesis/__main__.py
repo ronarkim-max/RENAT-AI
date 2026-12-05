@@ -241,7 +241,8 @@ def cmd_bench(a) -> dict:
         pl = lambda b: plandsl.from_tokens(outs[b])  # noqa: E731
     elif a.planner == "openai":
         from .backends import OpenAICompatBackend, manifest_template
-        be = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, allow_remote=a.allow_remote)
+        be = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, allow_remote=a.allow_remote,
+                                 chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
         be.load()
         pl = be.planner()
     else:
@@ -270,6 +271,7 @@ def main(argv=None):
     b.add_argument("--sha256")
     b.add_argument("--url", default="http://127.0.0.1:8080/v1")
     b.add_argument("--model", default="local")
+    b.add_argument("--no-think", action="store_true", help="send chat_template_kwargs.enable_thinking=false")
     b.add_argument("--manifest", default="qwen3.8-27b")
     b.add_argument("--allow-remote", action="store_true")
     b.add_argument("--out")

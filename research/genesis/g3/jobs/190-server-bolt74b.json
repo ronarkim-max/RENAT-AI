@@ -1,0 +1,1 @@
+﻿{"type": "server_start", "args": ["-m", "MODEL:bolt74b/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.gguf", "-ngl", "99", "-ncmoe", "99", "-fa", "on", "-c", "8192", "-t", "6", "--jinja", "--reasoning-budget", "0", "--alias", "local"]}
