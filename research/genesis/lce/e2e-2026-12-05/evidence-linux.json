@@ -17,9 +17,9 @@
    "step": "proposal v1 validated by Table",
    "status": "validated",
    "error": null,
-   "wall_ms": 792,
-   "validate_ms": 738,
-   "isolation": "linux-ns(user,net,pid)+rlimits",
+   "wall_ms": 1179,
+   "validate_ms": 1118,
+   "isolation": "linux-ns(user,net,pid,mount)+ro-root+rlimits",
    "cases": {
     "bounded": true,
     "strong_coupling_syncs": true,
@@ -32,11 +32,11 @@
    "ok": true,
    "node": "swarm",
    "revision": 2,
-   "apply_and_render_ms": 254,
+   "apply_and_render_ms": 291,
    "status": "ok",
-   "isolation": "linux-ns(user,net,pid)+rlimits",
+   "isolation": "linux-ns(user,net,pid,mount)+ro-root+rlimits",
    "order_last": 0.8766166751534958,
-   "render_ms": 78.2
+   "render_ms": 123.1
   },
   {
    "step": "human edits coupling",
@@ -50,13 +50,15 @@
   {
    "step": "AI co-edit under protection",
    "denied": "protected",
-   "allowed": true
+   "allowed": true,
+   "agent_claiming_human": 403,
+   "agent_apply": 403
   },
   {
    "step": "follow-up v2 replaces module in place",
    "status": "validated",
    "ok": true,
-   "wall_ms": 1152,
+   "wall_ms": 1393,
    "kept_params": {
     "coupling": 4,
     "sharpness": 12,

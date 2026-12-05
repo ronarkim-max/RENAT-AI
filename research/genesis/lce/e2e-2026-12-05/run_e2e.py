@@ -19,6 +19,9 @@ import subprocess
 import sys
 import tempfile
 import time
+import re
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -40,21 +43,52 @@ def free_port() -> int:
     return p
 
 
-def start(work: Path, create: bool) -> tuple[subprocess.Popen, Table]:
+class Human:
+    """The person's side, as the workspace UI does it: a session from the host's one-time launch link.
+    In this script it stands in for the requesting user (the script launched the host itself).
+    RENAT AI code never has this: genesis.table_link only holds the agent token."""
+
+    def __init__(self, launch: str):
+        import http.cookiejar
+        self.base = launch.split("/?k=")[0]
+        self.jar = http.cookiejar.CookieJar()
+        self.op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.jar))
+        self.op.open(launch, timeout=10).read()
+
+    def post(self, path: str, body: dict) -> dict:
+        req = urllib.request.Request(self.base + path, data=json.dumps(body).encode(), method="POST",
+                                     headers={"content-type": "application/json", "x-renat-human": "1"})
+        try:
+            with self.op.open(req, timeout=600) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            return json.loads(e.read() or b"{}") | {"http_status": e.code}
+
+    def head(self) -> dict:
+        with self.op.open(self.base + "/api/work", timeout=30) as r:
+            return json.loads(r.read())["head"]
+
+    def command(self, ops: list, label: str) -> dict:
+        import uuid
+        h = self.head()
+        return self.post("/api/commit", {"commandId": f"h-{uuid.uuid4().hex[:10]}", "expectedRevision": h["revision"], "expectedHash": h["hash"],
+                                         "origin": "human", "label": label, "ops": ops})
+
+    def apply(self, pid: str) -> dict:
+        h = self.head()
+        return self.post(f"/api/proposals/{pid}/apply", {"expected": {"revision": h["revision"], "hash": h["hash"]}})
+
+
+def start(work: Path, create: bool) -> tuple[subprocess.Popen, Table, Human]:
     port = free_port()
     args = ["node", str(TABLE / "src/host/server.ts"), str(work), "--port", str(port)] + (["--create", "fireflies", "--title", "Fireflies"] if create else [])
     proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-    for _ in range(100):
-        if (work / ".table-session.json").exists():
-            try:
-                t = Table.from_work(work)
-                t.work()
-                return proc, t
-            except Exception:
-                pass
-        time.sleep(0.1)
-    proc.kill()
-    raise RuntimeError(proc.stderr.read())
+    line = proc.stdout.readline()  # "Renat Table V2 — open <launch link> (work: ...)"
+    m = re.search(r"(http://127\.0\.0\.1:\d+/\?k=[\w-]+)", line)
+    if not m:
+        proc.kill()
+        raise RuntimeError(line + proc.stderr.read())
+    return proc, Table.from_work(work), Human(m.group(1))
 
 
 def digest(render: dict, node: str) -> str:
@@ -66,15 +100,15 @@ def main(out: str | None) -> dict:
     ev: dict = {"idea": IDEA, "follow_up": FOLLOW_UP, "origin": ORIGIN, "steps": [], "table": str(TABLE)}
     step = lambda name, **kw: ev["steps"].append({"step": name, **kw}) or print(name, json.dumps(kw, ensure_ascii=False)[:300])
     work = Path(tempfile.mkdtemp(prefix="renat-e2e-")) / "work"
-    proc, t = start(work, create=True)
+    proc, t, human = start(work, create=True)
     try:
         # the human starts from something of their own: a slow pulse they will use as a drive
         w = t.work()
         osc = next(m for m in w["palette"] if m["id"] == "renat.prim.oscillator")
-        r = t.command([{"op": "pinModule", "pin": {"id": osc["id"], "version": osc["version"], "hash": osc["hash"], "runtime": "native"}},
-                       {"op": "addNode", "node": {"id": "pulse", "module": osc["hash"], "label": "Pulse", "params": {"freq": 0.2, "amp": 0.0, "shape": "sine"},
-                                                  "seed": 0, "protected": [], "state": None, "at": {"x": 40, "y": 40}}}],
-                      "pulse source", origin="human")
+        r = human.command([{"op": "pinModule", "pin": {"id": osc["id"], "version": osc["version"], "hash": osc["hash"], "runtime": "native"}},
+                           {"op": "addNode", "node": {"id": "pulse", "module": osc["hash"], "label": "Pulse", "params": {"freq": 0.2, "amp": 0.0, "shape": "sine"},
+                                                      "seed": 0, "protected": [], "state": None, "at": {"x": 40, "y": 40}}}],
+                          "pulse source")
         step("human builds a pulse node", ok=r.get("ok"), revision=r.get("head", {}).get("revision"))
 
         # RENAT AI side: search existing capabilities before synthesising (path A before B)
@@ -95,7 +129,7 @@ def main(out: str | None) -> dict:
         assert p["status"] == "validated", p
 
         t1 = time.perf_counter()
-        a = t.apply(p["id"], approved_by="human(e2e script on behalf of the requesting user)")
+        a = human.apply(p["id"])
         rr = t.render()
         sw = rr["nodes"]["swarm"]
         step("applied to the current work", ok=a.get("ok"), node=a.get("node"), revision=a.get("head", {}).get("revision"),
@@ -103,16 +137,18 @@ def main(out: str | None) -> dict:
              order_last=sw["outputs"]["order"]["last"], render_ms=rr["ms"])
 
         # human direct edit through the same API the workspace uses
-        r = t.command([{"op": "setParam", "node": "swarm", "param": "coupling", "value": 0.0}], "Togetherness = 0", origin="human")
+        r = human.command([{"op": "setParam", "node": "swarm", "param": "coupling", "value": 0.0}], "Togetherness = 0")
         incoh = t.render()["nodes"]["swarm"]["outputs"]["order"]["last"]
-        r2 = t.command([{"op": "setParam", "node": "swarm", "param": "coupling", "value": 4.0}], "Togetherness = 4", origin="human")
+        r2 = human.command([{"op": "setParam", "node": "swarm", "param": "coupling", "value": 4.0}], "Togetherness = 4")
         coh = t.render()["nodes"]["swarm"]["outputs"]["order"]["last"]
         step("human edits coupling", ok=[r.get("ok"), r2.get("ok")], order_last_k0=incoh, order_last_k4=coh)
         # human protects coupling; AI suggestion on it is refused, on another param accepted
-        t.command([{"op": "setProtected", "node": "swarm", "params": ["coupling"]}], "protect coupling", origin="human")
+        human.command([{"op": "setProtected", "node": "swarm", "params": ["coupling"]}], "protect coupling")
+        spoof = t._req("/api/commit", {"commandId": "spoof-1", "expectedRevision": 0, "expectedHash": "x", "origin": "human", "label": "x", "ops": []})
         denied = t.command([{"op": "setParam", "node": "swarm", "param": "coupling", "value": 1.0}], "AI tweak", origin="ai:renat-genesis")
         allowed = t.command([{"op": "setParam", "node": "swarm", "param": "sharpness", "value": 12}], "sharper flashes (AI suggestion)", origin="ai:renat-genesis")
-        step("AI co-edit under protection", denied=denied.get("code"), allowed=allowed.get("ok"))
+        step("AI co-edit under protection", denied=denied.get("code"), allowed=allowed.get("ok"), agent_claiming_human=spoof.get("http_status"),
+             agent_apply=t._req(f"/api/proposals/{p['id']}/apply", {"expected": {}}).get("http_status"))
 
         # follow-up request → incremental module change (new version replaces the node, keeps params/edges)
         t2 = time.perf_counter()
@@ -121,7 +157,7 @@ def main(out: str | None) -> dict:
                            {"kind": "slider", "id": "k", "label": "Togetherness", "bind": {"node": "$new", "param": "coupling"}},
                            {"kind": "slider", "id": "s", "label": "Flash sharpness", "bind": {"node": "$new", "param": "sharpness"}},
                            {"kind": "slider", "id": "t", "label": "Lit threshold", "bind": {"node": "$new", "param": "threshold"}}]}})
-        a2 = t.apply(p2["id"], approved_by="human(e2e script on behalf of the requesting user)")
+        a2 = human.apply(p2["id"])
         rr2 = t.render()
         w2 = t.work()
         n = w2["content"]["nodes"]["swarm"]
@@ -136,13 +172,13 @@ def main(out: str | None) -> dict:
         proc.wait(5)
 
     # AI disconnected; nothing staged; reopen the saved work in a new host process
-    proc, t = start(work, create=False)
+    proc, t, human = start(work, create=False)
     try:
         w3 = t.work()
         rr3 = t.render()
         step("reopen without AI: same head and identical outputs", head_equal=w3["head"] == head_before,
              outputs_identical=digest(rr3, "swarm") == before_close, modules_in_work=len(list((work / "modules").iterdir())))
-        undo = t._req("/api/undo", {"origin": "human"})
+        undo = human.post("/api/undo", {})
         rr4 = t.render()
         step("undo the follow-up after reopen restores v1", ok=undo.get("ok"), outputs=sorted(rr4["nodes"]["swarm"]["outputs"]),
              module=t.work()["content"]["nodes"]["swarm"]["module"][:12])

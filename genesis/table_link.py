@@ -3,6 +3,7 @@
 RENAT AI reads a running Table (work, render observations) and submits capability proposals: a sealed
 module (source + manifest + fixture tests) plus what it suggests doing with it. Table validates the
 module in its own isolated runtime, shows it to the human and applies it only on an explicit decision.
+The agent token in <work>/.table-session.json cannot apply proposals or act as a human (Table enforces it).
 This module never writes a work directly and holds no editor, scheduler or UI logic (Table owns those).
 
     python -m genesis table inspect --work DIR
@@ -36,9 +37,7 @@ class Table:
 
     def _req(self, path: str, body: dict | None = None, timeout: float = 120) -> dict:
         data = None if body is None else json.dumps(body).encode()
-        headers = {"content-type": "application/json"}
-        if body is not None:
-            headers["x-renat-token"] = self.token
+        headers = {"content-type": "application/json", "x-renat-token": self.token}
         req = urllib.request.Request(self.url + path, data=data, headers=headers, method="GET" if body is None else "POST")
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -56,8 +55,11 @@ class Table:
         return self._req("/api/proposals")
 
     def command(self, ops: list, label: str, origin: str = "ai:renat-genesis", command_id: str | None = None) -> dict:
-        """An ordinary typed command (e.g. a parameter suggestion). Table checks revision, protection, ranges."""
+        """An ordinary typed command (e.g. a parameter suggestion). Table checks revision, protection, ranges.
+        The agent token can only act as `ai:`/`tool:` — Table refuses an agent that claims to be human."""
         import uuid
+        if not origin.startswith(("ai:", "tool:")):
+            raise ContractError("RENAT AI commands carry an ai:/tool: origin")
         head = self.work()["head"]
         return self._req("/api/commit", {"commandId": command_id or f"genesis-{uuid.uuid4().hex[:12]}", "expectedRevision": head["revision"],
                                          "expectedHash": head["hash"], "origin": origin, "label": label, "ops": ops})
@@ -76,14 +78,6 @@ class Table:
         if rationale:
             body["rationale"] = rationale
         return self._req("/api/proposals", body, timeout=600)
-
-    def apply(self, proposal_id: str, approved_by: str) -> dict:
-        """Only for a decision a person actually made (CLI flag / UI). RENAT AI never self-approves."""
-        if not approved_by or approved_by.startswith("ai:"):
-            raise ContractError("applying a capability needs a human decision")
-        head = self.work()["head"]
-        return self._req(f"/api/proposals/{proposal_id}/apply",
-                         {"by": approved_by, "expected": {"revision": head["revision"], "hash": head["hash"]}})
 
 
 def cli(argv: list[str]) -> int:

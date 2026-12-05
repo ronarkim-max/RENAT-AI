@@ -16,12 +16,11 @@ class TableLinkPolicy(unittest.TestCase):
         with self.assertRaises(ContractError):
             Table("http://example.com:4870", "t")
 
-    def test_ai_cannot_self_approve(self):
+    def test_agent_cannot_claim_human(self):
         t = Table("http://127.0.0.1:1", "t")
+        self.assertFalse(hasattr(t, "apply"), "applying a capability is not an agent operation")
         with self.assertRaises(ContractError):
-            t.apply("p-x", approved_by="ai:renat-genesis")
-        with self.assertRaises(ContractError):
-            t.apply("p-x", approved_by="")
+            t.command([], "x", origin="human")
 
     def test_e2e_modules_are_sealed(self):
         from genesis import modules
