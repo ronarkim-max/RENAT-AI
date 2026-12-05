@@ -256,6 +256,11 @@ def cmd_bench(a) -> dict:
 
 
 def main(argv=None):
+    import sys as _sys
+    _argv = list(_sys.argv[1:] if argv is None else argv)
+    if _argv[:1] == ["table"]:  # Renat Table V2 link (LCE-01): inspect / propose
+        from .table_link import cli as _table_cli
+        return _table_cli(_argv[1:])
     ap = argparse.ArgumentParser(prog="genesis")
     sub = ap.add_subparsers(dest="cmd", required=True)
     g = sub.add_parser("g0")

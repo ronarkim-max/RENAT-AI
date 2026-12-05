@@ -1,25 +1,31 @@
 {
  "canonical_repo": "ronarkim-max/Renat-table-v2",
  "path": "contracts/lce-01",
- "commit": "2dfc4f7ba7c2431dc9f18ada9d3e8149d3155746",
- "branch": "contracts/lce-01-draft1 (PR #5, not merged)",
- "lce": "01-draft.1",
+ "commit": "ce8a4d6 (branch claude/v2-core-vertical-01; push pending owner action)",
+ "branch": "claude/v2-core-vertical-01",
+ "lce": "01-draft.2",
+ "changes_from_01-draft.1": [
+  "RFC 8785 JCS canonical encoding for module.hash and digests (cross-language)",
+  "modhost.py --serve persistent session mode (same op semantics)",
+  "lce_conformance.py plan/score: foreign runtimes are scored by the shared scorer",
+  "fixtures resealed for lce=01-draft.2"
+ ],
  "files": {
-  "README.md": "2da1a17bab96d9d8fa90d075bc25b6962bf1f2f532aa60e46dbb1f0ae68a51e5",
+  "README.md": "2a24ff4be05b71b91102e81ea37b74530740e1d6fee9706742844b75debcec8c",
   "fixtures/damped_spring/fixture.json": "013a3e8ded748abac379362f54a46a9144c6e7bb54649c445238adf99f17330b",
-  "fixtures/damped_spring/module.json": "055d2a5b334f7b1cc77bb92d88d155e77e950da7d6013af29a1f7664559a6331",
+  "fixtures/damped_spring/module.json": "5195e4ccde3b78aa495a1535d9d23db9a5ab49b63c28a704610de575e9057dd0",
   "fixtures/damped_spring/module.py": "4c567d43b73c4e274b6011623fb823630e0cfd66f7cd250feb374717b3a6da6a",
   "fixtures/helix_mesh/fixture.json": "9af8b3d06898cd3f3cf9f21cf9445c28fcdfc322368838b764a6663ed324e8b1",
-  "fixtures/helix_mesh/module.json": "1de0ff2a3e040eb263b15a1fb80204222f9aff6cb4a04c167a3a80310c0d77f2",
+  "fixtures/helix_mesh/module.json": "71ae9aa9f0d3d0a0781bff6463e4d3012c083b1c40d8db08886723fcf647da20",
   "fixtures/helix_mesh/module.py": "5bec1c111cf1378dd72585f18f28ecb0c1c59d0928c5f8c5c72471630265cbe5",
   "fixtures/network_denied/fixture.json": "56746e5e89299896c3fe8e207ff7cf140902e010361a52d1b3589b05eaebaddf",
-  "fixtures/network_denied/module.json": "679526444a5969cb5fdb856bd2eb158f3b5f8411a8a41c786d453defd5e3fe18",
+  "fixtures/network_denied/module.json": "f8cfd6f5765bd7de717c4b194136039d7d4ddba36cd6133c04a96e927e4a76b4",
   "fixtures/network_denied/module.py": "8b8859b7d7e73bdaf677f915ffcd84469b607cc82601742dd2eba2b5b9458ae6",
   "fixtures/undeclared_output/fixture.json": "dded6d887906532af27931ce255d919b97587a898eee50f18c933c4b301e2434",
-  "fixtures/undeclared_output/module.json": "da4fd01218abd12583b36367442fabe581ae0d9aba547a8276569a1cbc034126",
+  "fixtures/undeclared_output/module.json": "45fb2ae54765a6b11296a9046f1090288251f3028b3d2e1787e7980c20584b77",
   "fixtures/undeclared_output/module.py": "85aa7375f6489796c724d0c6dd8688604eb95e36e77b1c6fd4d11c6d49c29688",
-  "module.schema.json": "c286aa91764be8894487b5d577bbf77f51330a5c3b7679b9f521932f13951966",
-  "tools/lce_conformance.py": "5000470e3f1970bd7c46a8a403b099391b9f6034e575765b7fce16410a0946a5",
-  "tools/modhost.py": "bfc6fd0388e40f74365ab1aa4398c52cd1db50650e8e6464c1b96922bb3a0aab"
+  "module.schema.json": "a3c540e24f0cca12c5632337ca5e295f0768d4f70d414f76e33dcfe43c5dea8f",
+  "tools/lce_conformance.py": "4a2001ea6eee6ded3770d4d451dfa229cdcd4b4c2a7fa0c95f8e5ca1d21b9806",
+  "tools/modhost.py": "fd503d1fb1fd77d6854291e7545e9bed6d322c4425dcbfecc223727cb14f7349"
  }
 }
