@@ -36,3 +36,4 @@
 | G2-STUDIO | 독립 실행 환경 API 전 기능 + 헤드리스 UI | 계획→렌더→분석→수정→편집→평가→기억→UCR, JS 오류 0, 보안 검사 통과 | 실제 LLM 연결은 PC |
 | G2-CORPUS | Tate CC0 메타데이터 + 데이터 엔진 | 시간 기반 781점, 검증 창작 80(자기 품질 0.981), 매체 조합 통계 | 인간 평가·큐레이션 대기 |
 | G2-UCR | IR↔UCR 왕복, 스키마, 편집 트랜잭션 | 해시 동일, 확장 보존, stale/보호 거부 | Table 측 합의 필요 |
+| LCE-L1-AI | LCE-01 모듈 manifest 초안·참조 호스트·fixture 4종, IR `module` 노드 | 격리 conformance 4/4, 세션 106–163 ms, 노브 편집·undo·재열기 digest 동일, 변조 거부, 65 테스트 통과 | Table 측 실행 미검증(Table V2 코드 없음), Windows는 격리 없음 |

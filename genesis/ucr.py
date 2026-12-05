@@ -63,7 +63,13 @@ def _module_contract(kind: str) -> dict:
             "resource_bounds": {"time": "O(duration × control_rate)", "memory": "O(duration × control_rate)"},
             "editability": "native-editable-params; source editable in Genesis repo", "domain": spec["domain"],
             "provenance": {"lineage": "genesis self-written", "executor": world.EXECUTOR_VERSION},
-            "test_report": "tests/test_g1prep.py, tests/test_g2lowend.py"}
+            "test_report": "tests/test_g1prep.py, tests/test_g2lowend.py",
+            "lce_manifest_hash": _lce_hash(kind)}
+
+
+def _lce_hash(kind: str) -> str:
+    from .modules import law_manifest  # LCE-01 draft view of the same law; one source of truth
+    return law_manifest(kind)["module"]["hash"]
 
 
 def export(work: Work | dict, *, title: str | None = None) -> dict:

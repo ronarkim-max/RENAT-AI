@@ -294,6 +294,10 @@ def main(argv=None):
     pc.add_argument("--quant", default="Q4_K_M")
     pc.add_argument("--ctx", type=int, default=8192)
     pc.add_argument("--gguf", default="model.gguf")
+    lc = sub.add_parser("lce-check", help="LCE-01 module conformance on shared fixtures (or given module dirs)")
+    lc.add_argument("dirs", nargs="*")
+    lc.add_argument("--out")
+    lc.add_argument("--allow-unisolated", action="store_true", help="first-party modules only; report says isolation=none")
     gr = sub.add_parser("grade", help="trusted grader for an untrusted plans file")
     gr.add_argument("--plans", required=True)
     a = ap.parse_args(argv)
@@ -327,6 +331,16 @@ def main(argv=None):
         from . import evalproc
         r = evalproc.grade_plans_file(a.plans)
         print(json.dumps({k: v for k, v in r.items() if k != "rows"}, ensure_ascii=False))
+    elif a.cmd == "lce-check":
+        from . import modules
+        dirs = [Path(x) for x in a.dirs] or sorted(d for d in modules.FIXTURES.iterdir() if (d / "fixture.json").exists())
+        reps = [modules.conformance(d, allow_unisolated=a.allow_unisolated) for d in dirs]
+        summary = {"lce": modules.LCE_VERSION, "passed": all(r["passed"] for r in reps),
+                   "fixtures": {r["fixture"]: r["passed"] for r in reps}}
+        if a.out:
+            Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+            Path(a.out).write_text(json.dumps(reps, indent=1, ensure_ascii=False))
+        print(json.dumps(summary))
     elif a.cmd == "probe-sandbox":
         from . import sandbox
         print(json.dumps(sandbox.probe()))

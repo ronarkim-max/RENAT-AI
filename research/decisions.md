@@ -46,3 +46,6 @@ RENAT AI와 Renat Table V2를 Live Creative Extensibility 방향으로 통합 �
 
 ## D-V2-NATIVE-2026-12-05 — 사용자 확정
 [Table 결정 V2-NATIVE-01](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/DECISIONS.md#v2-native-01--2026-12-05--사용자-확정)과 [공통 LCE-01](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/LIVE_CREATIVE_EXTENSIBILITY.md)을 적용한다. RENAT AI는 개방형 진화·역설계·능력 합성, Table은 독자 실행·직접 편집·관측과 가역 적용을 맡는다. 인공생명·뇌 시뮬레이션은 사례 연구로 보존한다. UCE/ICP의 기록을 참조하고 독립 검증 및 외부 도입 승인 조건을 충족해야 한다. Clean Start 및 모델 계보는 기존 기준을 따른다.
+
+## D-LCE-AI-L1-2026-12-05 — 구현 판단(사용자 지시 범위)
+LCE-01 §4를 실행 가능한 초안 스키마 `01-draft.1`과 공동 fixture로 구현. 모듈은 새 IR 키 없이 `assets(kind=module)`로 참조하고, 잠금 grader 파일(world/laws/compile/bench)은 건드리지 않는다. RENAT Studio는 standalone 경로로만 유지하고 편집 UI 기능은 추가하지 않는다(Table 소유). 계약 버전 고정은 Table 측 같은 fixture 실행 후. [검토](genesis/lce/LCE-gap-2026-12-05.md)
