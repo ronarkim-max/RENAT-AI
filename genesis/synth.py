@@ -30,15 +30,31 @@ from .util import ContractError, sha256_file, sha256_obj
 
 REPO = Path(__file__).resolve().parent.parent
 ENVS = REPO / "var" / "synth" / "envs"
+HARNESS_VERSION = "synth-v1"  # v0: prompt contained an invalid annotation (dict[str, value]); see lce001 records
 
 CONTRACT_BRIEF = """You write ONE Python module for the RENAT Module Protocol (LCE-01). Hard rules:
 - Python 3 + numpy, plus ONLY the library named in the task (if any). No network, no files, no subprocess, no threads.
-- Define exactly one class. Methods: init(self, params: dict, seed: int) -> dict ; step(self, inputs: dict[str, np.ndarray], n: int, rate_hz: float) -> dict[str, value].
-  Optional: reset(self)->dict, snapshot(self)->dict(JSON-able), restore(self, state)->dict, health(self)->dict.
-- step returns ONLY the declared output port ids. Values: numpy arrays (float), or for geometry.mesh {"vertices": (N,3) array, "faces": (M,3) int array}.
-- Inputs of time_domain "control" arrive as float arrays of length n sampled at rate_hz. Static outputs ignore n.
-- Deterministic for a given seed and params. Use np.random.default_rng(seed) if randomness is needed.
-Answer with ONE JSON object and nothing else:
+- Exactly one class. The host creates it with NO arguments (do not give __init__ parameters; you may omit __init__),
+  then calls init(params, seed) once, then step(...) one or more times. Skeleton (valid Python, copy its shape):
+
+    import numpy as np
+
+    class MyModule:
+        def init(self, params, seed):
+            self.p = dict(params)
+            self.rng = np.random.default_rng(seed)
+            return {}
+
+        def step(self, inputs, n, rate_hz):
+            x = inputs.get("x", np.zeros(n))      # control-rate inputs: float arrays of length n
+            return {"y": np.asarray(x, dtype=float)}  # only declared output port ids
+
+  Optional methods: reset(self), snapshot(self) -> JSON-able dict, restore(self, state), health(self); each returns a dict.
+- Output values: numpy arrays of floats; for geometry.mesh {"vertices": (N,3) array, "faces": (M,3) int array}.
+- Static outputs (time_domain "static") ignore n and inputs. Control outputs have length n at rate_hz.
+- Deterministic for a given seed and params.
+"""
+CONTRACT_BRIEF += """Answer with ONE JSON object and nothing else:
 {"class_name": str, "module_id_suffix": "lowercase_snake", "title": str, "capabilities": [str],
  "ports": [{"id": str, "direction": "in"|"out", "type": "signal"|"event"|"tensor"|"geometry.mesh"|"geometry.points"|"geometry.curve"|"field"|"table",
             "unit": str, "time_domain": "static"|"control"|"audio"|"frame"|"event", "optional": bool}],
@@ -289,6 +305,7 @@ def synthesize(request: str, backend, *, library: str | None = None, max_attempt
         if not problems:
             status = "preview"
             break
+        problems = list(dict.fromkeys(problems))  # identical errors once
         errors.append({"attempt": attempt, "problems": problems[:8]})
         messages += [{"role": "assistant", "content": text[:12000]},
                      {"role": "user", "content": "Verification failed with these concrete errors:\n- " + "\n- ".join(p[:400] for p in problems[:8])

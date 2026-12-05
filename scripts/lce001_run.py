@@ -139,7 +139,7 @@ def main():
             hidden = [dict(zip(("ok", "detail"), hidden_check(r.module_dir, py, h)), check=h["check"]) for h in task["hidden"]]
         verified = bool(hidden) and all(h["ok"] for h in hidden)
         row = {"task": task["id"], "family": task["family"], "library": task["library"], "model": a.label,
-               "tasks_sha256": sha256_file(a.tasks), "status": r.status, "independently_verified": verified,
+               "tasks_sha256": sha256_file(a.tasks), "harness": synth.HARNESS_VERSION, "status": r.status, "independently_verified": verified,
                "hidden": hidden, "attempts": r.attempts, "timings_ms": r.timings_ms, "tokens": r.tokens, "errors": r.errors,
                "module_dir": r.module_dir, "module_hash": modules.load(r.module_dir)["module"]["hash"] if r.module_dir and r.status != "failed" else None,
                "lock": r.lock, "wall_s": round(time.time() - t0, 1)}

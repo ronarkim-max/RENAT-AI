@@ -250,6 +250,7 @@ def cmd_bench(a) -> dict:
     rep = {"bench": lock["name"], "grader_sha256": lock["grader_sha256"], "planner": a.planner,
            "summary": bench.summarize(rows), "rows": rows}
     if a.out:
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(json.dumps(rep, indent=1, ensure_ascii=False))
     print(json.dumps(rep["summary"], ensure_ascii=False))
     return rep

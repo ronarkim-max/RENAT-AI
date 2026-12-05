@@ -1,0 +1,1 @@
+﻿{"type": "run", "tool": "llama-bench.exe", "args": ["-m", "MODEL:bolt74b/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.gguf", "-ngl", "99", "-ncmoe", "44,40,36", "-fa", "on", "-lm", "mmap", "-ctk", "q8_0", "-p", "64", "-n", "16", "-r", "1", "-t", "6", "-o", "json"], "timeout_s": 7200}
