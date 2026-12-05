@@ -100,11 +100,31 @@ def node_for(man: dict, asset_id: str, params: dict | None = None) -> dict:
 
 
 # ---------------------------------------------------------------- isolation policy
+_PY = {"exe": None}  # interpreter override for a task env (set via use_python); None = this interpreter
+
+
+class use_python:
+    """Context manager: run module hosts with a task env's interpreter (e.g. one with an extra library)."""
+    def __init__(self, exe: str | None):
+        self.exe, self.prev = exe, None
+
+    def __enter__(self):
+        self.prev, _PY["exe"] = _PY["exe"], self.exe
+        return self
+
+    def __exit__(self, *exc):
+        _PY["exe"] = self.prev
+
+
 def _executor(allow_unisolated: bool):
     def execute(argv, wd, module_dir, man):
         from . import sandbox
+        ro = [REPO, Path(module_dir)]
+        if _PY["exe"]:
+            argv = [_PY["exe"]] + argv[1:]
+            ro.append(Path(_PY["exe"]).parent.parent)
         r = sandbox.run(argv, timeout_s=man["resources"]["wall_s"], cpu_s=max(1, int(man["resources"]["cpu_s"])),
-                        mem_mb=max(man["resources"]["mem_mb"], 256), ro_paths=[REPO, Path(module_dir)], workdir=wd)
+                        mem_mb=max(man["resources"]["mem_mb"], 256), ro_paths=ro, workdir=wd)
         if r["status"] != "no_isolation":
             return {"status": r["status"], "stderr": r.get("stderr", ""), "isolation": r.get("isolation", "none")}
         if not (allow_unisolated and man["rights"]["trust"] == "first-party"):
