@@ -30,7 +30,7 @@ from .util import ContractError, sha256_file, sha256_obj
 
 REPO = Path(__file__).resolve().parent.parent
 ENVS = REPO / "var" / "synth" / "envs"
-HARNESS_VERSION = "synth-v1"  # v0: prompt contained an invalid annotation (dict[str, value]); see lce001 records
+HARNESS_VERSION = "synth-v2"  # v0: invalid annotation in prompt; v1: crashed on non-list self-test expectations; see lce001 records
 
 CONTRACT_BRIEF = """You write ONE Python module for the RENAT Module Protocol (LCE-01). Hard rules:
 - Python 3 + numpy, plus ONLY the library named in the task (if any). No network, no files, no subprocess, no threads.
@@ -168,6 +168,22 @@ def _extract_json(text: str) -> dict:
         raise ContractError(f"model answer is not one JSON object: {e}") from e
 
 
+_CHECKS = {"finite", "shape", "approx", "final_approx", "bounds", "mesh_counts", "mesh_indices_valid"}
+
+
+def _normalize_expect(expect) -> dict:
+    """Accept {port: check} or {port: [checks]}; anything else is a clear, repairable error."""
+    if not isinstance(expect, dict):
+        raise ContractError("self_tests[].expect must be an object {port_id: [checks]}")
+    out = {}
+    for port, chk in expect.items():
+        lst = [chk] if isinstance(chk, dict) else chk
+        if not isinstance(lst, list) or not all(isinstance(c, dict) and c.get("check") in _CHECKS for c in lst):
+            raise ContractError(f"self_tests expect for port {port!r} must be a list of objects with 'check' in {sorted(_CHECKS)}")
+        out[port] = lst
+    return out
+
+
 def _assemble(spec: dict, out_dir: Path, lock: list, model_label: str) -> Path:
     for k in ("class_name", "module_id_suffix", "ports", "parameters", "lifecycle", "module_py"):
         if k not in spec:
@@ -214,7 +230,7 @@ def _assemble(spec: dict, out_dir: Path, lock: list, model_label: str) -> Path:
     cases = []
     for i, t in enumerate(spec.get("self_tests", [])[:6]):
         cases.append({"id": str(t.get("id", f"self_{i}")), "params": t.get("params", {}), "inputs": t.get("inputs", {}),
-                      "n": int(t.get("n", 1)), "rate_hz": float(t.get("rate_hz", 0) or 0), "expect": t.get("expect", {})})
+                      "n": int(t.get("n", 1)), "rate_hz": float(t.get("rate_hz", 0) or 0), "expect": _normalize_expect(t.get("expect", {}))})
     if not cases:
         cases = [{"id": "smoke", "params": {}, "n": 16, "rate_hz": 200.0, "expect": {}}]
     (d / "fixture.json").write_text(json.dumps({"id": f"self.{suffix}", "cases": cases}, indent=1), encoding="utf-8")
