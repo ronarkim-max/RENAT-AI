@@ -21,10 +21,20 @@ import time
 import numpy as np
 
 
+ARRAY_FILE_MIN = 4096
+_ARRAY_DIR = None
+_COUNTER = [0]
+
+
 def _to_jsonable(v):
     if isinstance(v, np.ndarray):
-        if not np.all(np.isfinite(v)):
+        if v.dtype.kind in "fc" and not np.all(np.isfinite(v)):
             raise ValueError("non-finite values in output")
+        if _ARRAY_DIR and v.size >= ARRAY_FILE_MIN:  # handle transfer for large outputs
+            _COUNTER[0] += 1
+            name = f"out_{_COUNTER[0]}.npy"
+            np.save(f"{_ARRAY_DIR}/{name}", v, allow_pickle=False)
+            return {"$npy": name}
         return v.tolist()
     if isinstance(v, (np.floating, float)):
         if not math.isfinite(float(v)):
@@ -48,7 +58,18 @@ def _load(module_dir: str, entrypoint: str):
     return getattr(mod, cls_name)()
 
 
+def _arr(v):
+    if isinstance(v, dict) and set(v) == {"$npy"}:
+        name = v["$npy"]
+        if "/" in name or "\\" in name or ".." in name:
+            raise ValueError("bad array handle")
+        return np.load(f"{_ARRAY_DIR}/{name}", allow_pickle=False)
+    return np.asarray(v, dtype=float)
+
+
 def run_session(session: dict) -> dict:
+    global _ARRAY_DIR
+    _ARRAY_DIR = session.get("array_dir")
     out = {"results": [], "load_ms": None}
     t0 = time.perf_counter()
     try:
@@ -76,7 +97,7 @@ def run_session(session: dict) -> dict:
                 extra = set(inputs) - declared_in
                 if extra:
                     raise ValueError(f"undeclared input ports {sorted(extra)}")
-                arrays = {k: np.asarray(v, dtype=float) for k, v in inputs.items()}
+                arrays = {k: _arr(v) for k, v in inputs.items()}
                 val = fn(arrays, int(op.get("n", 1)), float(op.get("rate_hz", 0) or 0))
                 if not isinstance(val, dict):
                     raise TypeError("step must return {port: value}")

@@ -3,14 +3,14 @@
  "module": {
   "id": "fixture.network_denied",
   "version": "0.1.0",
-  "hash": "41cf81f0d438c3ddee3cba617c8a1f03b0f4143352998790d21c82ff9de3bc3a",
+  "hash": "0e9db2c848de891a588c8986bf14b2fd6ddceae7ccdb616a0ea7352636d33da3",
   "title": "Isolation: network must be unreachable"
  },
  "source": {
   "files": [
    {
     "path": "module.py",
-    "sha256": "ecd2c67be47dca6a5973d428087eb22f6f7755c460db5a32b2c981b9a6fc37e3"
+    "sha256": "8b8859b7d7e73bdaf677f915ffcd84469b607cc82601742dd2eba2b5b9458ae6"
    }
   ],
   "entrypoint": "module:NetProbe",
@@ -33,8 +33,8 @@
   ]
  },
  "rights": {
-  "license": "same as RENAT AI repository",
-  "author": "RENAT Genesis (Claude)",
+  "license": "LicenseRef-owner-pending (copyright ronarkim-max; no open license granted yet)",
+  "author": "RENAT AI Genesis",
   "provenance": "written for LCE-01 joint fixtures",
   "trust": "first-party"
  },

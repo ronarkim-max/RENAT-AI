@@ -1,18 +1,36 @@
-# LCE-01 공동 모듈 계약 — RENAT AI 측 초안 `01-draft.1`
+# LCE-01 Module Protocol — executable draft `01-draft.1`
 
-정본은 [Renat-table-v2 docs/LIVE_CREATIVE_EXTENSIBILITY.md @4bba523](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/LIVE_CREATIVE_EXTENSIBILITY.md). 이 디렉터리는 그 §4를 실행 가능한 스키마와 시험 자료로 옮긴 **제안**이다. 버전은 Table 측 실행으로 같은 fixture가 통과한 뒤 함께 고정한다.
+Shared by **Renat Table V2** and **RENAT AI**. The prose contract is `docs/LIVE_CREATIVE_EXTENSIBILITY.md` (Table V2, §4); this directory is its executable form. Neither project keeps a separate spec: both use these exact files, and a copy in either repository must match the file hashes in `UPSTREAM.json`.
 
-- `module.schema.json` — manifest JSON Schema.
-- `fixtures/<name>/` — `module.json`(봉인됨), `module.py`, `fixture.json`(cases, 기대값, atol).
-- 참조 호스트: `genesis/modhost.py` (stdlib+numpy, `python -I modhost.py session.json result.json`).
+Status: **draft, not pinned.** The version is fixed only after the same fixtures pass in Table V2's runtime and in the RENAT AI standalone host, with matching digests. Until then, nothing here means "Table compatible".
 
-## Table에서 같은 시험을 돌리는 법
-1. `module.json`을 스키마로 검증하고 `module.hash == sha256(canonical(manifest − module.hash − evidence))`, 각 source 파일 sha256을 확인한다. canonical = `json.dumps(sort_keys=True, ensure_ascii=False, separators=(",",":"))`.
-2. `fixture.json`의 case마다 ops(없으면 `init(params, seed)` → `step(inputs, n, rate_hz)`)를 Table 런타임에서 실행한다.
-3. 출력에 `expect`의 property check를 적용하고, 포트별 digest(1e-9 양자화 SHA-256)를 보고서에 남긴다.
-4. RENAT AI 측 보고서: `python -m genesis lce-check --out report.json` → 두 보고서의 통과 여부와 digest를 대조한다.
+## Contents
+| Path | Purpose |
+|---|---|
+| `module.schema.json` | Manifest schema (module id/version/hash, source files, dependency lock, rights, permissions, resources, typed ports, parameters, lifecycle, tests, evidence) |
+| `tools/lce_conformance.py` | Hash rule, manifest validation, sealed-file verification, parameter contract, batch session protocol, checks, digests, CLI. Depends on Python ≥3.10, numpy and jsonschema |
+| `tools/modhost.py` | Reference batch host (stdlib + numpy). One session per process |
+| `fixtures/*/` | Synthetic first-party fixtures: `module.json` (sealed), `module.py`, `fixture.json` |
 
-## 합의 대기 항목
-ID 대소문자, `static` time_domain, geometry.mesh 배열 형식, `restore.from_op`, digest 규칙, 무격리 플랫폼 정책. 상세: [research/genesis/lce/LCE-gap-2026-12-05.md](../../research/genesis/lce/LCE-gap-2026-12-05.md).
+Fixtures: `helix_mesh` is static geometry with knob-like parameters. `damped_spring` is a stateful step with snapshot, restore and reset. `undeclared_output` and `network_denied` are negative and isolation cases.
 
-fixture 코드는 RENAT AI 저장소의 first-party 자료다. 공개 Table 저장소로 옮길 때는 사용자 승인을 받는다(비공개 연구 자료는 포함하지 않음).
+## Rules (draft)
+- `module.hash = sha256(canonical(manifest without module.hash and evidence))`, where canonical = `json.dumps(sort_keys=True, ensure_ascii=False, separators=(",",":"), allow_nan=False)`. Every source file is pinned by sha256. Any change requires re-sealing.
+- Port and parameter IDs are stable and case-sensitive: `^[A-Za-z][A-Za-z0-9_]*$`. *Direction: adopt.*
+- `time_domain` includes `static` for outputs without a time axis. *Direction: adopt.*
+- **Pending joint verification:**
+  - geometry payload: `geometry.mesh = {vertices:[[x,y,z]], faces:[[i,j,k]]}`, units and coordinates declared on the port
+  - state restore: `restore.from_op` within a session
+  - serialization: `.npy` handles for arrays of 4096 elements or more
+  - numeric comparison: 1e-9 quantized digest plus per-fixture `atol`
+- Isolation is the runner's job. The reference CLI runs unisolated and reports `isolation: none`. `network_denied` must fail in that mode and pass only under real OS isolation. Its probe sends no packets: it attempts a UDP route lookup to 192.0.2.1.
+
+## Run
+```bash
+python tools/lce_conformance.py                 # all fixtures, reference host, unisolated
+python tools/lce_conformance.py fixtures/damped_spring --out report.json
+```
+A Table runtime should replace the reference executor with its own runtime and isolation, run the same `fixture.json` cases, and publish the report. The two reports are compared by `passed`, per-case `fails` and `digest`.
+
+## Rights
+The fixtures and tools are synthetic code written for this contract: they contain no model weights, training data, private research or evaluation sets. Copyright belongs to the repository owner, and **no open-source license has been granted yet** (`LicenseRef-owner-pending`). The owner decides the license before any reuse outside these two projects.

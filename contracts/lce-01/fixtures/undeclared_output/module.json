@@ -3,14 +3,14 @@
  "module": {
   "id": "fixture.undeclared_output",
   "version": "0.1.0",
-  "hash": "cb515c9fecd7abff83003fdc79f9fc6f49881ed98b860e7c2cf9282e18336c30",
+  "hash": "f3d9a1538eae720d17d3b78dec41ebeb30e8bd9d21546ea1459177b77e41c394",
   "title": "Negative: undeclared output"
  },
  "source": {
   "files": [
    {
     "path": "module.py",
-    "sha256": "36d781b0e5f021d592022d6b216f45e59e0d3a06a438334a077959a83a9b7962"
+    "sha256": "85aa7375f6489796c724d0c6dd8688604eb95e36e77b1c6fd4d11c6d49c29688"
    }
   ],
   "entrypoint": "module:Leaky",
@@ -33,8 +33,8 @@
   ]
  },
  "rights": {
-  "license": "same as RENAT AI repository",
-  "author": "RENAT Genesis (Claude)",
+  "license": "LicenseRef-owner-pending (copyright ronarkim-max; no open license granted yet)",
+  "author": "RENAT AI Genesis",
   "provenance": "written for LCE-01 joint fixtures",
   "trust": "first-party"
  },

@@ -149,3 +149,13 @@ class TestIRIntegration(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSharedContractCopy(unittest.TestCase):
+    def test_matches_upstream_pin(self):
+        import hashlib
+        root = modules.CONTRACT
+        up = json.loads((root / "UPSTREAM.json").read_text())
+        local = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+                 for p in sorted(root.rglob("*")) if p.is_file() and "__pycache__" not in p.parts and p.name != "UPSTREAM.json"}
+        self.assertEqual(local, up["files"], "contracts/lce-01 diverged from the pinned Table V2 copy; sync both repos")

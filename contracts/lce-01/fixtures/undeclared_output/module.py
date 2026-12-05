@@ -7,4 +7,4 @@ class Leaky:
         return {}
 
     def step(self, inputs, n, rate_hz):
-        return {"out": np.zeros(n), "secret_extra": np.ones(n)}
+        return {"out": np.zeros(n), "extra_port": np.ones(n)}
