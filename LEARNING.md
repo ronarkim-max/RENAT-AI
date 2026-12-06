@@ -13,3 +13,6 @@ L0 외부 모델 기준선 → L1 RENAT 학습 어댑터 → L2 검증된 병합
 
 ## Capability Learning (2026-12-05)
 [RENAT AI 확장 능력](CAPABILITY_SYNTHESIS.md): 기존 Experience와 Dreaming에서 통합 과정/실패/사용자 편집/검증 결과·권리를 기록한다. DreamCoder식 공통 코드와 adapter 추상화를 후보화하고 independent held-out 작업에서 속도·품질 이점을 검증. 단순 모듈·검색·스킬 재사용과 가중치 내재화를 분리한다. 가중치 후보는 권리·품질·누출 방지 및 기존 잠금 평가/승격 경로를 공유. 새 기억 시스템이나 자동 배포 없음.
+
+## ACS-01 경험과 숙련도
+[AI 책임](ADAPTIVE_CREATIVE_INTELLIGENCE.md). 사용자 채택 축/매핑/제약/도구를 안정 ID/version으로 보존. 개인 registry 승격 사용자 선택, 범용 후보 독립 검증. 권리·동의 기반 경험과 실측으로 Dreaming이 조작 패턴·원리·실패를 일반화; 사용자 취향과 조작 편의를 분리하고 기존 작품 자동 변경 금지. 검색/도구 재사용과 가중치 학습 구분, retrieval-only 대조/holdout/회귀 후 승격. 기록 거부 가능; 미공개 작품 자동 학습 금지.
