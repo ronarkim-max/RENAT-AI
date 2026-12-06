@@ -3,3 +3,6 @@
 
 ## 창작 중 기능 발명
 사용자가 어떤 새로운 아이디어를 제시하더라도 사전 내장 기능에 갇히지 않고 연구→기술 선택→코드/모듈/도구 발명→실제 실행→공동 편집을 수행할 수 있는 지능이 목표. Table은 동일 모듈 계약을 사용하는 창작 실행 환경. 기술의 물리/계산 한계를 숨기지 않는다. [RENAT AI 확장 능력](CAPABILITY_SYNTHESIS.md).
+
+## ACS-01 — 인간의 창작 능력 증진
+[공통 명세](https://github.com/ronarkim-max/Renat-table-v2/blob/2af64a750b9b4bbfdf1038527f0f33d4795fa105/docs/ADAPTIVE_CREATIVE_SPACE.md) · [AI 책임](ADAPTIVE_CREATIVE_INTELLIGENCE.md). 무한 기능 합성이나 결과 대리 생성뿐 아니라 사람이 직접 탐색할 수 있는 창작 공간을 설계한다. 발견 가능한 실제 조작, 안정적 숙련도, 낯선 원리, 선택적 제약과 직접 편집 보존. 전문 작품 품질 AQB와 인간 창작 증진 ACS를 별도 검증.
