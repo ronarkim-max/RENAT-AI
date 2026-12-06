@@ -20,3 +20,6 @@ G0~G2는 자원 가능한 범위에서 병행. G1 대형 실험의 장비가 없
 G0/G2: [RENAT AI 확장 능력](CAPABILITY_SYNTHESIS.md)의 L0~L2, 공통 계약 및 미지 Python 라이브러리 자동 통합·포트/UI·직접 편집을 우선 수직 검증. G1 모델 선택과 병행. G2: L3~L4 실제 멀티레이트 및 unseen 분야, Table/standalone 동일 계약과 AI 없는 replay. G3/G4: L5 경험→추상화→권리 확인 가중치 학습, retrieval-only 대조. G5: 측정된 통합 지연/추론 병목 최적화. 기존 G6 독립 기반 목표 유지. 일반 5–10분/복잡 초기 60분 목표는 미실측. 세부 시험 [LCE-001](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/LIVE_CREATIVE_EXTENSIBILITY.md).
 
 Table과 구현 진척을 따로 관리하되 G0부터 같은 LCE 버전과 호환 시험 자료를 사용한다. G2에서 전문 앱 미설치·AI 단절 조건 및 직접 편집·재열기·rollback을 확인한다.
+
+## ACS-01 공동 구현 게이트
+[AI 상세](ADAPTIVE_CREATIVE_INTELLIGENCE.md). G0/G2: 공통 S0~S2 schema/기존 모듈 sweep/축/제약/실측/직접 편집; G2: LCE 연계, S3 pin/reuse/AI 단절. G2/G4: S4 ACS-001 인간 평가 및 AQB-001 전문 품질. G3/G4 이후 S5 경험 일반화·권리 검증·가중치 후보. G1 모델 선택, G6 독립 기반 목표 유지; 고급 알고리즘은 비교 실험 후.
