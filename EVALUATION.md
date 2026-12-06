@@ -9,3 +9,6 @@
 [공통 시험 계약](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/LIVE_CREATIVE_EXTENSIBILITY.md), [RENAT AI 확장 능력](CAPABILITY_SYNTHESIS.md). 기존 잠금 평가를 변경하지 않고 새로운 가족별 holdout을 사전등록. 자연어→신규 실제 모듈→직접 편집/후속 포트 수정→AI 없는 replay까지 측정; cold/warm, preview/creative-ready, 실패/중단 포함. 성공률·wall time p50/p90/p95·토큰·비용·모듈 재사용·정확성·실시간 xrun·독립 검증·원본 보호·rollback. 동일 모델/다른 하네스, 동일 하네스/다른 모델 비교. 일반 5–10분/복잡 초기 60분 목표이며 실제 성공률/시점 미검증.
 
 독자 실행 조건은 외부 전문 앱 미설치와 AI 단절을 구분해 재현하며, Table·standalone은 같은 버전의 계약과 지원 모듈 시험 자료를 비교한다.
+
+## AQB-001 — 전문 작품 품질 공동 평가 (2026-12-06 사용자 승인)
+[공통 정본: Artistic Quality Benchmark](https://github.com/ronarkim-max/Renat-table-v2/blob/82f4a6775fbc239889bcd2e770d8d29842cc9fa5/docs/ARTISTIC_QUALITY_BENCHMARK.md). 기존 잠금 평가를 보존하고 전문 작품 출력 품질을 별도 출시 게이트로 추가한다. Table 인간 단독, 인간+AI, AI 단독/standalone, 기존 전문 도구를 구분하며 기술적 상한·작품 미학·독창성·편집성·비용을 평가한다. 전문가 블라인드 짝비교, 분야별 비열등성 사전등록, 기술적 hard gates, 홀드아웃 및 실패 포함. 외부 앱 없이 재현되는 경로와 선택적 외부 앱 지원을 분리한다. 현재 명세만 추가; 실측·통과·수치 기준 확정 없음. Q5의 독창성은 Q3/Q4의 전문가 품질을 대체하지 않는다.
