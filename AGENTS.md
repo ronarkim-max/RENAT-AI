@@ -10,3 +10,6 @@ ICP: 능력 최대화와 중복/상시 복잡성 최소화; 재사용 우선. In
 
 ## V2-NATIVE-01 책임 경계
 개방형 진화와 역설계는 RENAT AI의 연구·합성 책임이다. Table은 독자 실행·직접 편집과 검증 근거를 제공한다. 분야별 연구의 예시를 기본 제품 기능으로 요구하지 않는다. [AI 역할](CAPABILITY_SYNTHESIS.md) · [UCE 현행 설계](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/UNIVERSAL_CREATIVE_ENVIRONMENT.md).
+
+## ACS-01 통합 지침
+[AI 책임](ADAPTIVE_CREATIVE_INTELLIGENCE.md) 및 공통 ACS-01/AQB-001을 따른다. 고정 미적 파라미터 강제, 자동 작품 변경, 사용자 pin 의미 변경, 별도 에이전트/기억/실행기 금지. 실제 관측/예측 구분, 원시 직접 편집·AI 단절·숙련도 보존, 권리/예산/검증 유지. ACS 효과와 전문 품질은 독립 인간 평가 없이는 주장 금지.
