@@ -25,3 +25,6 @@ ToolMaker/ToolRosella: 저장소→실행 도구 및 오류 기반 수정. Repo2
 
 ## V2-NATIVE-01 · 역할과 독자 실행
 RENAT AI는 개방형 진화의 탐색·변이·후보 설계와 역설계를 포함해 연구·합성·학습을 담당한다. Table의 공통 런타임은 분기·관측·결정론적 실행·검증·가역 편집을 맡는다. 기초 포트 연산을 조합하거나, 유체·광선 추적·리토폴로지처럼 전문 알고리즘이 필요하면 검증된 라이브러리를 선택해 같은 계약으로 통합한다. 주요 경로는 Blender·TouchDesigner·Max·Pd·Ableton 설치나 원격 앱 상태에 의존하지 않는다. 두 개발 트랙은 독립적으로 진척하되 초기부터 같은 계약 버전·호환 시험 자료를 공유한다. AI는 파라미터·패널 명세를 제안하고 Table의 내부 카탈로그와 명령 검증을 이용한다. A2UI·Diffusion UI·Gestalt는 검증 조건부다. [UCE 설계](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/UNIVERSAL_CREATIVE_ENVIRONMENT.md) · [UI 조건](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/GENERATIVE_UI.md).
+
+## ACS-01 탐색과 합성의 연결
+[AI 상세](ADAPTIVE_CREATIVE_INTELLIGENCE.md). 기존 능력·조작 축·제약의 탐색으로 해결 가능한지 먼저 판단하고 공간 확장에 필요한 때만 LCE A/B/C/D 경로를 사용. 새 모듈은 실제 출력과 조작 근거를 가진 후보로 제안하고 사용자 선택·직접 수정·고정·AI 없는 replay를 검증. 별도 loop/harness 없이 기존 Genesis 4계층을 재사용.
