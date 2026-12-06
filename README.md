@@ -1,5 +1,11 @@
 # RENAT AI — Genesis (전면 개편 2026-12-04)
 
+## 최종 외부 검토 반영 (2026-12-06)
+[공동 P0~P5](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ROADMAP.md) · [Table 계약](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ARCHITECTURE.md) · [Genesis](GENESIS.md) · [하드웨어/특화 프론티어급 가설](HARDWARE.md) · [학습](LEARNING.md) · [평가](EVALUATION.md). 기존 목표/연구 보존, VEP와 ICP 및 독자 가중치의 점진적 발전. 6GB 초기 환경에서 검증하고 별도 AI PC 및 장기 업그레이드 계획, 모델 선정/구매 미확정. 구현 완료 아님.
+
+---
+
+
 **2026-12-04 Clean Start 결정:** Genesis는 기존 구현 브랜치를 이어서 개발하는 프로젝트가 아니다. main의 현행 명세에서 새 genesis 작업 브랜치와 신규 소스/테스트를 설계한다. 기존 renat-0.1 및 renat-0.1-cwi 브랜치를 merge/cherry-pick하거나 기존 코드 구조를 기본값으로 삼지 않는다. 과거 연구·실측·실패·권리 기록은 보존하며 참조 자료로만 활용한다. 검증된 알고리즘·테스트 사례·공통 Table 계약 및 외부 오픈소스는 새 구조에 적합하고 권리가 확인될 때 독립적으로 재사용할 수 있다. 과거 소스의 선택적 이식은 신규 구현 대비 명확한 이점과 호환성을 입증한 경우에만 별도 기록한다. 강제 삭제·초기화·역사 재작성 금지. 이 결정은 충돌하는 이전 재사용/통합 지시보다 우선한다.
 
 

@@ -1,4 +1,11 @@
 # Adaptive Creative Intelligence — ACS-01
+
+## 현행 ACS의 창작 사고 확장
+2026-12-06 최종 외부 검토 반영. 기존 Genesis, Clean Start, 독립화 목표, 권리·승인·잠금 평가 및 역사 기록 유지. 아래 현행 정책은 이전 일정/시간 목표/고정 장비 해석과 충돌할 경우 우선한다. 문서 반영이지 구현/학습/실측 완료가 아니다.
+[공동 ACS 최신 정본](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ADAPTIVE_CREATIVE_SPACE.md), [Override](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ARCHITECTURE.md). Continuous/Critical/Structural/Anomaly 탐색, 경계·임계·불연속 샘플, 반대 규칙·이질 도메인 교차, 안전한 의도적 파괴·반전·제약 해체. AI 축은 힌트; 사용자 정의 축·수식·매크로·raw·전문 파라미터 동등. 인과적 이해는 실제 개입·반사실·대조 snapshot, 추정/관측 구분. 탐색→발견→이해→변형→편집 가능한 창작 문법(노드/수식/레시피/규칙) 축적→재투입. 숙련도/pin/version 안정, 내부 메타 복잡성 노출 최소화. DDSP/미분 가능 역설계는 선택적 연구 후보, 전체 엔진에 강제하지 않음. P2 실전 적용 및 R3 통제감/다양성/품질 비교. 자동 축 불이익 시 수동 탐색 우선.
+
+---
+
 2026-12-06 · 공동 정본 [Table ACS-01](https://github.com/ronarkim-max/Renat-table-v2/blob/2af64a750b9b4bbfdf1038527f0f33d4795fa105/docs/ADAPTIVE_CREATIVE_SPACE.md). AI 특화 책임이며 별도 창작 에이전트/모델/기억/런타임을 만들지 않는다. 기존 Genesis 4계층 및 LCE-01을 확장. 구현/효과 미검증.
 
 ## Intelligence Core: 발견과 창작 문법 합성

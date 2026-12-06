@@ -1,5 +1,12 @@
 # 개발 에이전트 지침 — Genesis
 
+## 현행 최종 검토 적용 지침
+2026-12-06 최종 외부 검토 반영. 기존 Genesis, Clean Start, 독립화 목표, 권리·승인·잠금 평가 및 역사 기록 유지. 아래 현행 정책은 이전 일정/시간 목표/고정 장비 해석과 충돌할 경우 우선한다. 문서 반영이지 구현/학습/실측 완료가 아니다.
+[공동 결정](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/DECISIONS.md), [P0~P5](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ROADMAP.md), GENESIS/HARDWARE/LEARNING/EVALUATION/CAPABILITY_SYNTHESIS 우선 확인. P1 AI 없는 A 기본 루프 이전에 본격 LCE/ACS를 강제하지 않는다. A/B 우선·C/D 승인/상한, pin 충돌 대기 및 정본 보존. 고비용 장기 연구 유보, 저비용 독립 연구 허용; 모델 단독/시스템 성능과 실제 측정 분리. 기존 승인 범위를 확대 해석하거나 실측/설치/학습 미실행을 완료로 기록 금지. 양쪽 contract version/fixture 검증 및 실제 결과 기반 승격.
+
+---
+
+
 **2026-12-04 Clean Start 결정:** Genesis는 기존 구현 브랜치를 이어서 개발하는 프로젝트가 아니다. main의 현행 명세에서 새 genesis 작업 브랜치와 신규 소스/테스트를 설계한다. 기존 renat-0.1 및 renat-0.1-cwi 브랜치를 merge/cherry-pick하거나 기존 코드 구조를 기본값으로 삼지 않는다. 과거 연구·실측·실패·권리 기록은 보존하며 참조 자료로만 활용한다. 검증된 알고리즘·테스트 사례·공통 Table 계약 및 외부 오픈소스는 새 구조에 적합하고 권리가 확인될 때 독립적으로 재사용할 수 있다. 과거 소스의 선택적 이식은 신규 구현 대비 명확한 이점과 호환성을 입증한 경우에만 별도 기록한다. 강제 삭제·초기화·역사 재작성 금지. 이 결정은 충돌하는 이전 재사용/통합 지시보다 우선한다.
 
 이전 계획 실행을 중단하고 먼저 GENESIS.md, ROADMAP.md, MIGRATION.md(research/development-plan), 관련 현행 문서만 읽는다. 기존 결과/실패/미커밋 변경과 체크포인트를 보존. 강제 reset/push, 무단 삭제/비용/다운로드/외부 전송 금지. 최신 main에서 새 genesis 작업 브랜치를 생성하고 신규 구현한다. 이전 브랜치를 병합하지 말고 연구 결과만 참조한다.

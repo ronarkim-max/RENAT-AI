@@ -1,5 +1,12 @@
 # 아키텍처
 
+## 현행 Table 공통 구조와 책임
+2026-12-06 최종 외부 검토 반영. 기존 Genesis, Clean Start, 독립화 목표, 권리·승인·잠금 평가 및 역사 기록 유지. 아래 현행 정책은 이전 일정/시간 목표/고정 장비 해석과 충돌할 경우 우선한다. 문서 반영이지 구현/학습/실측 완료가 아니다.
+[Table 3-Primitive Core](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ARCHITECTURE.md)와 [공통 LCE](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/LIVE_CREATIVE_EXTENSIBILITY.md). World Graph & Revision, Typed Capability ABI, Execution Islands가 정본·행동·실행 경계. AI 기존 Genesis 4계층 유지, 별도 정본·runtime/하네스/기억 추가 금지. UCR/IR/Module Protocol은 공통 버전/fixture/호환성·migration. 실제 버퍼는 binary/handles. 구조적/실행 재현성/결과 보존 구분, AI 제안은 검증 diff만. 보호 대상 불명/충돌 시 원본·핀/출력 보존·명시 대기. 고급 연산은 실시간과 분리. P0~P5 및 모델 연구 독립 진행.
+
+---
+
+
 **2026-12-04 Clean Start 결정:** Genesis는 기존 구현 브랜치를 이어서 개발하는 프로젝트가 아니다. main의 현행 명세에서 새 genesis 작업 브랜치와 신규 소스/테스트를 설계한다. 기존 renat-0.1 및 renat-0.1-cwi 브랜치를 merge/cherry-pick하거나 기존 코드 구조를 기본값으로 삼지 않는다. 과거 연구·실측·실패·권리 기록은 보존하며 참조 자료로만 활용한다. 검증된 알고리즘·테스트 사례·공통 Table 계약 및 외부 오픈소스는 새 구조에 적합하고 권리가 확인될 때 독립적으로 재사용할 수 있다. 과거 소스의 선택적 이식은 신규 구현 대비 명확한 이점과 호환성을 입증한 경우에만 별도 기록한다. 강제 삭제·초기화·역사 재작성 금지. 이 결정은 충돌하는 이전 재사용/통합 지시보다 우선한다.
 
 [Genesis](GENESIS.md) 4계층을 단일 프로세스 중심의 모듈 구조로 구현한다. 새 모듈 경계를 설계하고 구현한다. 과거 renat/core.py, model.py, ucr.py, runtime.py, render.py 및 접점은 연구 참조이며 필수 코드 기반이 아니다.

@@ -1,5 +1,13 @@
 # RENAT Genesis — 통합 창작 지능 설계 헌장
 
+## 현행 공동 개발 원칙과 4계층 (2026-12-06)
+2026-12-06 최종 외부 검토 반영. 기존 Genesis, Clean Start, 독립화 목표, 권리·승인·잠금 평가 및 역사 기록 유지. 아래 현행 정책은 이전 일정/시간 목표/고정 장비 해석과 충돌할 경우 우선한다. 문서 반영이지 구현/학습/실측 완료가 아니다.
+[Table 공동 결정](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/DECISIONS.md), [3-Primitive Core](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ARCHITECTURE.md), [P0~P5](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ROADMAP.md). ICP와 VEP(Vertical Excellence Principle)를 결합: 개방형 전 매체 및 전문 품질 목표 유지, 실제 작품 A/B의 전문 깊이와 인간 창작 주권·직접 편집·AI 없는 실행을 검증한 후 확대. Table의 World Graph & Revision, Typed Capability ABI, Execution Islands를 공통 계약으로 사용한다. UCR/IR/Module Protocol의 별도 정본·중복 runtime 금지. RENAT AI는 기존 4계층에 연구/추론/합성/검증 분석/학습을 통합, Table은 정본 상태/실행/편집 책임. Standalone은 동일 규격과 fixture로 검증.
+초기 Model-Light/System-Heavy는 개발 전략일 뿐 최종 정체성이 아니다. 시스템 증강 지능과 모델 자체 지능을 각각 향상시키고, 적은 계산 자원으로 특정 창작/초학제 추론/합성/인과 과제에서 프론티어 모델에 필적하거나 능가한다는 가설을 독립 검증한다. 현재 6GB/RAM16GB, 향후 별도 24GB급 이상 AI PC와 2028년경 업그레이드 계획. 구매·모델 선정은 별도 검증/승인. 제품과 AI 연구는 병행하며 어느 한쪽 실패가 다른 쪽을 차단하지 않는다.
+
+---
+
+
 **2026-12-04 Clean Start 결정:** Genesis는 기존 구현 브랜치를 이어서 개발하는 프로젝트가 아니다. main의 현행 명세에서 새 genesis 작업 브랜치와 신규 소스/테스트를 설계한다. 기존 renat-0.1 및 renat-0.1-cwi 브랜치를 merge/cherry-pick하거나 기존 코드 구조를 기본값으로 삼지 않는다. 과거 연구·실측·실패·권리 기록은 보존하며 참조 자료로만 활용한다. 검증된 알고리즘·테스트 사례·공통 Table 계약 및 외부 오픈소스는 새 구조에 적합하고 권리가 확인될 때 독립적으로 재사용할 수 있다. 과거 소스의 선택적 이식은 신규 구현 대비 명확한 이점과 호환성을 입증한 경우에만 별도 기록한다. 강제 삭제·초기화·역사 재작성 금지. 이 결정은 충돌하는 이전 재사용/통합 지시보다 우선한다.
 
 
