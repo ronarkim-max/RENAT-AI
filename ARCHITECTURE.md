@@ -20,3 +20,6 @@
 
 ## V2-NATIVE-01 책임 경계
 개방형 진화와 역설계는 RENAT AI의 연구·합성 책임이다. Table은 독자 실행·직접 편집과 검증 근거를 제공한다. 분야별 연구의 예시를 기본 제품 기능으로 요구하지 않는다. [AI 역할](CAPABILITY_SYNTHESIS.md) · [UCE 현행 설계](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/UNIVERSAL_CREATIVE_ENVIRONMENT.md).
+
+## ACS-01의 Genesis 흡수
+[AI 특화 계약](ADAPTIVE_CREATIVE_INTELLIGENCE.md). Intelligence Core는 의도/열린 선택과 후보 탐색, Creative World는 실제 인과·축/제약 mapping·실측, Experience & Evolution은 pin/reuse 및 검증된 일반화, Adaptive Compute는 예산 내 sweep/cache/preview. 공통 IR/ABI/UCR/Experiment Record 및 LCE 사용, 별도 에이전트·모델·기억·실행기 금지. Table은 상태와 실행의 권위를 유지하고 standalone은 동일 계약.
