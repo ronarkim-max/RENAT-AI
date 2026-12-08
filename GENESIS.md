@@ -1,5 +1,8 @@
 # RENAT Genesis — 통합 창작 지능 설계 헌장
 
+## FC-01 — 동시대 프론티어 지속 추격 (2026-12-08)
+[Frontier Continuity & Selective Superiority](FRONTIER_CONTINUITY.md)를 기존 Intelligence Continuity/VEP/Progressive Model Independence의 운영 전략으로 적용한다. 목표는 특정 창작 과제의 동시대 프론티어 우위 확보·회복·확대이며 상시 우위 보장이 아니다. 최신 적법한 모델의 검증된 능력, 자체 경험, 신기술을 지속 선별·학습한다. 기존 RENAT 체크포인트 발전과 선택적 기반 갱신을 비교; L1~L3 파생 모델의 운영 독립성을 실용 경로로 유지하고 L4~L5 장기 연구는 별도. 기존 4계층·P0~P5·권리·검증 체계 유지.
+
 ## 현행 공동 개발 원칙과 4계층 (2026-12-06)
 2026-12-06 최종 외부 검토 반영. 기존 Genesis, Clean Start, 독립화 목표, 권리·승인·잠금 평가 및 역사 기록 유지. 아래 현행 정책은 이전 일정/시간 목표/고정 장비 해석과 충돌할 경우 우선한다. 문서 반영이지 구현/학습/실측 완료가 아니다.
 [Table 공동 결정](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/DECISIONS.md), [3-Primitive Core](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ARCHITECTURE.md), [P0~P5](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ROADMAP.md). ICP와 VEP(Vertical Excellence Principle)를 결합: 개방형 전 매체 및 전문 품질 목표 유지, 실제 작품 A/B의 전문 깊이와 인간 창작 주권·직접 편집·AI 없는 실행을 검증한 후 확대. Table의 World Graph & Revision, Typed Capability ABI, Execution Islands를 공통 계약으로 사용한다. UCR/IR/Module Protocol의 별도 정본·중복 runtime 금지. RENAT AI는 기존 4계층에 연구/추론/합성/검증 분석/학습을 통합, Table은 정본 상태/실행/편집 책임. Standalone은 동일 규격과 fixture로 검증.
