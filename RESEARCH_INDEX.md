@@ -1,4 +1,7 @@
 # 연구 인덱스
+
+- FC-01 / FC-001 (2026-12-08): [Frontier Continuity & Selective Superiority](FRONTIER_CONTINUITY.md) — 동시대 참조군, 지속적 능력 전이, 선택적 rebase, 추격 지연/비용/우위 평가. 사용자 요청 전략 명세; 구현 및 FC-001-a~d 미실행.
+
 현행: [Genesis](GENESIS.md), [기술 포트폴리오](research/development-plan/TECHNOLOGY_PORTFOLIO.md), [전환](research/development-plan/MIGRATION.md).
 - RI-001/002: 복구 및 지식 코어 기록 유지.
 - RAI-R001 및 RAI-E001: 기존 브랜치 실험과 실패를 보존하고 재현 여부 확인.
