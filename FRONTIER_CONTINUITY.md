@@ -1,4 +1,8 @@
 # FC-01 — Frontier Continuity & Selective Superiority
+
+## FC-02 실행 프로토콜 (2026-12-08)
+[실전 연구·운영 명세](research/development-plan/FRONTIER_EXECUTION.md): 기존 FC-01의 실행 단계, 자원 상한 제안, 비교군·데이터 분리·반증·3주기 지속 가능성 기준. 기존 잠금 평가·P0~P5·권리/비용 승인 유지. 실제 실험 미실행.
+
 2026-12-08 사용자 요청 반영. 현행 전략 명세. 구현, 추론·학습 실측 또는 우위 달성의 증거가 아니다. [GENESIS](GENESIS.md), [LEARNING](LEARNING.md), [EVALUATION](EVALUATION.md), [ROADMAP](ROADMAP.md), [HARDWARE](HARDWARE.md)의 기존 권리·예산·잠금 평가·P0~P5 우선순위와 통합한다. 새 runtime, 기억 DB, 에이전트 조직, 상시 학습 서비스는 만들지 않는다.
 
 ## 1. 움직이는 목표와 성공의 정의
