@@ -1,5 +1,7 @@
 # 연구 인덱스
 
+- FC-02 (2026-12-08): [Frontier Execution](research/development-plan/FRONTIER_EXECUTION.md) — 실제 비교군, 검증 데이터, 6GB/24GB 실험 상한, H1~H5 반증 및 3주기 지속 가능성 연구. 실측 미실행.
+
 - FC-01 / FC-001 (2026-12-08): [Frontier Continuity & Selective Superiority](FRONTIER_CONTINUITY.md) — 동시대 참조군, 지속적 능력 전이, 선택적 rebase, 추격 지연/비용/우위 평가. 사용자 요청 전략 명세; 구현 및 FC-001-a~d 미실행.
 
 현행: [Genesis](GENESIS.md), [기술 포트폴리오](research/development-plan/TECHNOLOGY_PORTFOLIO.md), [전환](research/development-plan/MIGRATION.md).
