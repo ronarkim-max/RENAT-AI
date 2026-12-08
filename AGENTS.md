@@ -1,5 +1,8 @@
 # 개발 에이전트 지침 — Genesis
 
+## FC-01 지속 추격 지침 (2026-12-08)
+[FRONTIER_CONTINUITY.md](FRONTIER_CONTINUITY.md)를 관련 연구 전 확인. 최신 참조군과 RENAT의 과제별 격차를 측정해 실제 이득이 있는 적법한 교사/기술만 선별. A(기존 모델 발전)와 B(선택적 기반 갱신)는 비용·회귀·권리·계보 검증으로 결정. 새 모델 소식마다 학습하거나 별도 상시 서비스/에이전트/기억을 생성하지 않는다. 현재 기준 우위·모델 단독 우위는 독립 실측 없이 주장 금지. 기존 체크포인트와 평가 잠금·예산·승인 유지.
+
 ## 현행 최종 검토 적용 지침
 2026-12-06 최종 외부 검토 반영. 기존 Genesis, Clean Start, 독립화 목표, 권리·승인·잠금 평가 및 역사 기록 유지. 아래 현행 정책은 이전 일정/시간 목표/고정 장비 해석과 충돌할 경우 우선한다. 문서 반영이지 구현/학습/실측 완료가 아니다.
 [공동 결정](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/DECISIONS.md), [P0~P5](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ROADMAP.md), GENESIS/HARDWARE/LEARNING/EVALUATION/CAPABILITY_SYNTHESIS 우선 확인. P1 AI 없는 A 기본 루프 이전에 본격 LCE/ACS를 강제하지 않는다. A/B 우선·C/D 승인/상한, pin 충돌 대기 및 정본 보존. 고비용 장기 연구 유보, 저비용 독립 연구 허용; 모델 단독/시스템 성능과 실제 측정 분리. 기존 승인 범위를 확대 해석하거나 실측/설치/학습 미실행을 완료로 기록 금지. 양쪽 contract version/fixture 검증 및 실제 결과 기반 승격.
