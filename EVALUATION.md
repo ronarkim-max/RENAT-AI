@@ -1,5 +1,8 @@
 # 평가와 승격
 
+## FC-001 — 동시대 상대 우위 및 추격 효율 (2026-12-08)
+[FC-01 평가 계약](FRONTIER_CONTINUITY.md#4-상대-성능과-추격-효율-평가-fc-001). 실제 접근 가능한 복수 최신 강한 참조 모델을 비교하며 버전/날짜/동일 조건을 기록. 과제 가족별 상대 격차·기존 모델 대비 개선·전이율·회귀·GPU시간/비용·발견→승격 지연·미회복 기간을 기록. 모델 단독/동일 하네스/제품 전체 및 동일 예산 비교를 분리하고 미실측/우위 소멸은 명시. 기존 잠금 기준과 독립 평가·AQB/ACS hard gates 유지; FC-001 신규 시험은 실행 전 사전등록, 현재 미실행.
+
 ## 현행 비교와 반증 실험 운영
 2026-12-06 최종 외부 검토 반영. 기존 Genesis, Clean Start, 독립화 목표, 권리·승인·잠금 평가 및 역사 기록 유지. 아래 현행 정책은 이전 일정/시간 목표/고정 장비 해석과 충돌할 경우 우선한다. 문서 반영이지 구현/학습/실측 완료가 아니다.
 [공동 P0~P5 및 R1~R3](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ROADMAP.md), [AQB](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ARTISTIC_QUALITY_BENCHMARK.md), [ACS](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ADAPTIVE_CREATIVE_SPACE.md). E1/F1/R1 상태·pin·Undo·AI 단절·복구, E2 LCE-001, E3/F3/R3 인간 ACS/AQB 파일럿, E4/F2/R2 하드웨어/모델 실측을 기존 검증기/fixture에 흡수. 기존 평가 점수와 잠금 기준 변경 금지. 실패/중단/미측정 포함. 모든 변경은 핵심 계약/보안/복구, 관련 변경만 특화 벤치마크, 출시에는 지원 범위 실제 작품/AQB.
