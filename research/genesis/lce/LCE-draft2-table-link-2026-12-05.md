@@ -23,6 +23,6 @@ Table 독립 검토에서 제안 검증 단계의 파일시스템 접근 등 결
 
 ## 인수인계 상태 (2026-12-09)
 - 이 브랜치(8782362까지)는 Table `claude/v2-core-vertical-01` f730760 시점의 계약 사본을 고정한다. Table 쪽 계약은 이후 `claude/v2-runtime-02`에서 RFC 8785 공식 벡터·엄격 파싱(중복 키·lone surrogate 거부)·Apache-2.0(`contracts/lce-01`만)이 추가됐다. 이 사본은 아직 그 상태로 갱신되지 않았다.
-- `genesis/lce-01`(c3c91c2)은 `01-draft.1`에 실패 메시지 관측값을 추가하고 LCE-001 holdout 부분 실측을 기록했다. draft.2와 미합류 — 다음 작업 1순위(두 저장소 같은 계약 해시·같은 fixture digest).
+- `genesis/lce-01`(c3c91c2, 실측 원본 보존 7ecfbeb)은 `01-draft.1`에 실패 메시지 관측값을 추가하고 LCE-001 holdout 부분 실측을 기록했다. draft.2와 미합류 — 다음 작업 1순위(두 저장소 같은 계약 해시·같은 fixture digest).
 - Windows에서 AI 생성 코드를 격리 실행하는 경로는 Table에 WSL2 sandbox로 구현·실기 검증됨(16/16 차단). RENAT AI는 별도 격리를 만들지 말고 이 경로를 재사용하는 것을 검토한다.
 - 현재 상태·다음 작업: Table `claude/v2-handoff-2026-12-09`의 `HANDOFF.md`.
