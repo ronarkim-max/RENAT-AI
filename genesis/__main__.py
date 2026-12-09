@@ -249,9 +249,24 @@ def cmd_bench(a) -> dict:
     else:
         raise SystemExit(f"unknown planner {a.planner}")
     t_bench = time.perf_counter()
-    rows = bench.run(pl, cases)
+    grader_exceptions = []
+
+    def run_guarded(planner, cs):
+        """bench.run per case, but a grader exception on one case (locked-grader robustness gap, e.g.
+        'object too deep' in envelopes) is recorded as an invalid 0-score row instead of aborting the run."""
+        out = []
+        for c in cs:
+            try:
+                out += bench.run(planner, [c])
+            except Exception as e:  # noqa: BLE001
+                row = dict(bench.grade(c, None), error=f"grader: {type(e).__name__}: {e}"[:300])
+                grader_exceptions.append(c["id"])
+                out.append(row)
+        return out
+    rows = run_guarded(pl, cases)
     rep = {"bench": lock["name"], "grader_sha256": lock["grader_sha256"], "planner": a.planner,
-           "summary": bench.summarize(rows), "rows": rows, "wall_s": round(time.perf_counter() - t_bench, 1)}
+           "summary": bench.summarize(rows), "rows": rows, "wall_s": round(time.perf_counter() - t_bench, 1),
+           "grader_exceptions": grader_exceptions}
     if a.planner == "openai":
         rep["conditions"] = {"model": a.model, "thinking": not a.no_think, "schema": not a.no_schema,
                              "rules": a.rules, "repair": a.repair, "max_tokens": a.max_tokens}

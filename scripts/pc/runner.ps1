@@ -143,8 +143,8 @@ function Job-Run($a) {
   $timeout = 1800; if ($a.timeout_s) { $timeout = [int]$a.timeout_s }
   $outF = Join-Path $Res "$($a.id).stdout.txt"; $errF = Join-Path $Res "$($a.id).stderr.txt"
   $p = Start-Process -FilePath $exe -ArgumentList $argv -NoNewWindow -PassThru -RedirectStandardOutput $outF -RedirectStandardError $errF
-  if (-not $p.WaitForExit($timeout * 1000)) { $p.Kill(); throw "timeout after $timeout s" }
-  return @{ exit = $p.ExitCode; stdout_tail = (Get-Content $outF -Tail 120 -ErrorAction SilentlyContinue) -join "`n"; stderr_tail = (Get-Content $errF -Tail 60 -ErrorAction SilentlyContinue) -join "`n" }
+  $code = Wait-Proc $p $timeout
+  return @{ exit = $code; stdout_tail = (Get-Content $outF -Tail 120 -ErrorAction SilentlyContinue) -join "`n"; stderr_tail = (Get-Content $errF -Tail 60 -ErrorAction SilentlyContinue) -join "`n" }
 }
 
 $Server = $null
@@ -171,14 +171,27 @@ function Job-Http($a) {
   return @{ status = $r.StatusCode; seconds = [math]::Round(((Get-Date) - $t0).TotalSeconds, 2); body = $r.Content; vram_used = $vram }
 }
 
+function Wait-Proc($p, $timeoutS) {
+  # Cache the handle right away (PowerShell 5.1 otherwise loses ExitCode) and poll HasExited instead of
+  # trusting WaitForExit(ms), which was observed returning at once with ExitCode=$null after long jobs.
+  $null = $p.Handle
+  $sw = [Diagnostics.Stopwatch]::StartNew()
+  while (-not $p.HasExited) {
+    if ($sw.Elapsed.TotalSeconds -gt $timeoutS) { try { $p.Kill() } catch {}; throw "timeout after $timeoutS s" }
+    Start-Sleep -Milliseconds 500
+  }
+  $p.WaitForExit()
+  return $p.ExitCode
+}
+
 function Job-Genesis($a) {
   $repo = Inside-Root "renat-ai"; $sub = "$($a.subcommand)"
   if (@("bench", "pc-plan", "grade") -notcontains $sub) { throw "genesis subcommand not allowlisted: $sub" }
   $argv = @("-m", "genesis", $sub); if ($a.args) { Check-Args @($a.args); $argv += @($a.args) }
   $outF = Join-Path $Res "$($a.id).stdout.txt"; $errF = Join-Path $Res "$($a.id).stderr.txt"
   $p = Start-Process -FilePath "python" -ArgumentList $argv -WorkingDirectory $repo -NoNewWindow -PassThru -RedirectStandardOutput $outF -RedirectStandardError $errF
-  if (-not $p.WaitForExit(7200 * 1000)) { $p.Kill(); throw "timeout" }
-  return @{ exit = $p.ExitCode; stdout_tail = (Get-Content $outF -Tail 60) -join "`n"; stderr_tail = (Get-Content $errF -Tail 40 -ErrorAction SilentlyContinue) -join "`n" }
+  $code = Wait-Proc $p 7200
+  return @{ exit = $code; stdout_tail = (Get-Content $outF -Tail 60) -join "`n"; stderr_tail = (Get-Content $errF -Tail 40 -ErrorAction SilentlyContinue) -join "`n" }
 }
 
 Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $Root "STOP")
