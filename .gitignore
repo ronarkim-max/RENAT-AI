@@ -35,3 +35,5 @@ node_modules/
 
 # Genesis runtime outputs (weights, media, registries) stay outside Git
 var/
+__pycache__/
+*.pyc
