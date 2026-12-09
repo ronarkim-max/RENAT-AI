@@ -93,6 +93,32 @@ function Job-PipInstall($a) {
   return @{ exit = $p.ExitCode; tail = (Get-Content $outF -Tail 8) -join "`n"; err = (Get-Content $errF -Tail 8 -ErrorAction SilentlyContinue) -join "`n" }
 }
 
+# FC-02 T1: isolated training venv from a fixed requirements file shipped in renat-ai (no arbitrary packages)
+function Job-TrainEnv($a) {
+  $venv = Inside-Root "tools\train-venv"; $req = Join-Path (Inside-Root "renat-ai") "scripts\pc\requirements-train.txt"
+  $outF = Join-Path $Res "$($a.id).stdout.txt"; $errF = Join-Path $Res "$($a.id).stderr.txt"
+  if (-not (Test-Path (Join-Path $venv "Scripts\python.exe"))) {
+    $p = Start-Process -FilePath "python" -ArgumentList @("-m", "venv", "`"$venv`"") -NoNewWindow -Wait -PassThru -RedirectStandardOutput $outF -RedirectStandardError $errF
+    if ($p.ExitCode -ne 0) { throw "venv failed" } }
+  $py = Join-Path $venv "Scripts\python.exe"
+  $p = Start-Process -FilePath $py -ArgumentList @("-m", "pip", "install", "--disable-pip-version-check", "-r", "`"$req`"") -NoNewWindow -PassThru -RedirectStandardOutput $outF -RedirectStandardError $errF
+  $code = Wait-Proc $p 5400
+  $freeze = (& $py -m pip freeze) -join "`n"
+  return @{ exit = $code; tail = (Get-Content $outF -Tail 10) -join "`n"; err = (Get-Content $errF -Tail 10 -ErrorAction SilentlyContinue) -join "`n"; freeze = $freeze }
+}
+$AllowedPyScripts = @("scripts/pc/qlora_train.py", "scripts/pc/train_env_check.py", "third_party/llama.cpp-b12977/convert_lora_to_gguf.py")
+function Job-PyScript($a) {
+  $rel = "$($a.script)"; if ($AllowedPyScripts -notcontains $rel) { throw "script not allowlisted: $rel" }
+  $repo = Inside-Root "renat-ai"; $py = Join-Path (Inside-Root "tools\train-venv") "Scripts\python.exe"
+  $argv = @(); if ($a.args) { $argv = @($a.args) }; Check-Args $argv; $argv = Resolve-ModelArgs $argv
+  $argv = @($argv | ForEach-Object { if ("$_" -match ' ') { "`"$_`"" } else { "$_" } })
+  $timeout = 3600; if ($a.timeout_s) { $timeout = [math]::Min(21600, [int]$a.timeout_s) }
+  $outF = Join-Path $Res "$($a.id).stdout.txt"; $errF = Join-Path $Res "$($a.id).stderr.txt"
+  $p = Start-Process -FilePath $py -ArgumentList (@("`"$(Join-Path $repo $rel)`"") + $argv) -WorkingDirectory $repo -NoNewWindow -PassThru -RedirectStandardOutput $outF -RedirectStandardError $errF
+  $code = Wait-Proc $p $timeout
+  return @{ exit = $code; stdout_tail = (Get-Content $outF -Tail 60 -ErrorAction SilentlyContinue) -join "`n"; stderr_tail = (Get-Content $errF -Tail 40 -ErrorAction SilentlyContinue) -join "`n" }
+}
+
 $Async = @{}
 function Job-FetchAsync($a) {
   $url = "$($a.url)"; $ok = $false; foreach ($p in $AllowedUrlPrefixes) { if ($url.StartsWith($p)) { $ok = $true } }
@@ -186,7 +212,7 @@ function Wait-Proc($p, $timeoutS) {
 
 function Job-Genesis($a) {
   $repo = Inside-Root "renat-ai"; $sub = "$($a.subcommand)"
-  if (@("bench", "pc-plan", "grade") -notcontains $sub) { throw "genesis subcommand not allowlisted: $sub" }
+  if (@("bench", "pc-plan", "grade", "rft-sample", "rft-select") -notcontains $sub) { throw "genesis subcommand not allowlisted: $sub" }
   $argv = @("-m", "genesis", $sub); if ($a.args) { Check-Args @($a.args); $argv += @($a.args) }
   $outF = Join-Path $Res "$($a.id).stdout.txt"; $errF = Join-Path $Res "$($a.id).stderr.txt"
   $p = Start-Process -FilePath "python" -ArgumentList $argv -WorkingDirectory $repo -NoNewWindow -PassThru -RedirectStandardOutput $outF -RedirectStandardError $errF
@@ -216,6 +242,8 @@ while (-not (Test-Path (Join-Path $Root "STOP"))) {
       elseif ($t -eq "genesis") { $out = Job-Genesis $j }
       elseif ($t -eq "self_update") { Move-Item -Force $f.FullName (Join-Path $Done $f.Name); Write-Result $id @{ id = $id; status = "ok"; result = "restarting" }; Log "self-update: restarting"; if ($script:Server -and -not $script:Server.HasExited) { $script:Server.Kill() }; Start-Process powershell -ArgumentList @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", (Join-Path $Root "runner.ps1")); exit }
       elseif ($t -eq "pip_install") { $out = Job-PipInstall $j }
+      elseif ($t -eq "train_env") { $out = Job-TrainEnv $j }
+      elseif ($t -eq "pyscript") { $out = Job-PyScript $j }
       elseif ($t -eq "fetch_async") { $out = Job-FetchAsync $j }
       elseif ($t -eq "fetch_finalize") { $out = Job-FetchFinalize $j }
       elseif ($t -eq "studio_start") { $out = Job-StudioStart $j }

@@ -306,6 +306,22 @@ def main(argv=None):
     b.add_argument("--manifest", default="qwen3.8-27b")
     b.add_argument("--allow-remote", action="store_true")
     b.add_argument("--out")
+    r = sub.add_parser("rft-sample", help="FC-02 T1: student samples on dev families, graded by the execution oracle")
+    r.add_argument("--url", default="http://127.0.0.1:8080/v1")
+    r.add_argument("--model", default="local")
+    r.add_argument("--k", type=int, default=8)
+    r.add_argument("--temperature", type=float, default=0.8)
+    r.add_argument("--rules", action="store_true")
+    r.add_argument("--no-think", action="store_true")
+    r.add_argument("--max-tokens", type=int, default=1200)
+    r.add_argument("--only", default="", help="comma-separated family prefixes")
+    r.add_argument("--manifest", default="qwen3.8-27b")
+    r.add_argument("--out", required=True)
+    rs = sub.add_parser("rft-select", help="FC-02 T1: best verified sample per dev case -> chat SFT rows")
+    rs.add_argument("--samples", required=True, nargs="+")
+    rs.add_argument("--threshold", type=float, default=0.6)
+    rs.add_argument("--rules", action="store_true", help="system prompt with generic plan rules (condition D)")
+    rs.add_argument("--out", required=True)
     k = sub.add_parser("keygen", help="HUMAN ONLY: create an approver key on your own machine")
     k.add_argument("--out", required=True)
     k.add_argument("--id", required=True)
@@ -375,6 +391,32 @@ def main(argv=None):
             Path(a.out).parent.mkdir(parents=True, exist_ok=True)
             Path(a.out).write_text(json.dumps(reps, indent=1, ensure_ascii=False))
         print(json.dumps(summary))
+    elif a.cmd == "rft-sample":
+        from . import rft
+        from .backends import OpenAICompatBackend, manifest_template
+        cases = rft.dev_cases()
+        if a.only:
+            cases = [c for c in cases if any(c["family"].startswith(x) for x in a.only.split(","))]
+        print(json.dumps(rft.check_disjoint(cases)))
+        be = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, temperature=a.temperature, max_tokens=a.max_tokens,
+                                 chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
+        be.load()
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        rows = rft.sample(be, cases, a.k, rules=a.rules, out_path=Path(a.out))
+        print(json.dumps({"samples": len(rows), "valid": sum(r["grade"]["valid"] for r in rows),
+                          "mean_score": round(sum(r["grade"]["score"] or 0 for r in rows) / max(1, len(rows)), 4), "usage": be.usage}))
+    elif a.cmd == "rft-select":
+        from . import rft
+        from .backends import SYSTEM, OpenAICompatBackend
+        rows = [json.loads(x) for f in a.samples for x in Path(f).read_text("utf-8").splitlines() if x.strip()]
+        sel = rft.select(rows, threshold=a.threshold, system=SYSTEM + (OpenAICompatBackend.PLAN_RULES if a.rules else ""))
+        from .plandsl import leak_check
+        from . import bench
+        locked, _, _ = bench.load_v2()
+        leak_check([r["messages"][1]["content"] + " " + r["messages"][2]["content"] for r in sel], [c["brief"] for c in locked])
+        Path(a.out).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in sel), "utf-8")
+        from .util import sha256_file
+        print(json.dumps({"rows": len(sel), "families": len({r["provenance"]["family"] for r in sel}), "sha256": sha256_file(a.out)}))
     elif a.cmd == "probe-sandbox":
         from . import sandbox
         print(json.dumps(sandbox.probe()))
