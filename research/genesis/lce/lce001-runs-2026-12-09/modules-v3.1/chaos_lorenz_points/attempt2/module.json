@@ -1,0 +1,186 @@
+{
+ "lce": "01-draft.2",
+ "module": {
+  "id": "synth.lorenz_rt4",
+  "version": "0.1.0",
+  "hash": "b3dd986728ff7fc462ea61f94338ca5c0bdb956669abbc9a78695f88497e1007",
+  "title": "Lorenz Attractor Trajectory Generator"
+ },
+ "source": {
+  "files": [
+   {
+    "path": "module.py",
+    "sha256": "fd9e154430209631f31c88bde69d282a22266de98a499dd9c9718ab453c44e6a"
+   }
+  ],
+  "entrypoint": "module:LorenzTrajectory",
+  "runtime": "python3",
+  "abi": "renat-module-py/0"
+ },
+ "capabilities": [
+  "numerical_integration",
+  "chaos_simulation",
+  "geometry_output"
+ ],
+ "project_revision": null,
+ "dependencies": {
+  "lock": [
+   {
+    "name": "numpy",
+    "version": "2.5.3",
+    "platform": "any",
+    "sha256": null,
+    "license": "BSD-3-Clause"
+   }
+  ]
+ },
+ "rights": {
+  "license": "LicenseRef-owner-pending",
+  "author": "RENAT AI synthesis (qwen3.5-4b-q4km(ggml-org@8d43d97)/llama.cpp-b12977/cpu-2t/np1-c8192/no-think)",
+  "provenance": "generated from a natural-language request; library code not copied",
+  "trust": "ai-generated"
+ },
+ "permissions": {
+  "network": false,
+  "filesystem": "none",
+  "subprocess": false,
+  "devices": []
+ },
+ "resources": {
+  "cpu_s": 60,
+  "mem_mb": 2048,
+  "wall_s": 120
+ },
+ "side_effects": [],
+ "ports": [
+  {
+   "id": "points",
+   "direction": "out",
+   "type": "geometry.points",
+   "unit": "units",
+   "time_domain": "static",
+   "rate_hz": null,
+   "timestamp": "none",
+   "latency_s": 0,
+   "buffering": "whole"
+  }
+ ],
+ "parameters": [
+  {
+   "id": "sigma",
+   "type": "number",
+   "default": 10.0,
+   "update": "live",
+   "modulatable": true,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "unit": "dimensionless"
+  },
+  {
+   "id": "rho",
+   "type": "number",
+   "default": 28.0,
+   "update": "live",
+   "modulatable": true,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "unit": "dimensionless"
+  },
+  {
+   "id": "beta",
+   "type": "number",
+   "default": 2.6666666666666665,
+   "update": "live",
+   "modulatable": true,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "unit": "dimensionless"
+  },
+  {
+   "id": "dt",
+   "type": "number",
+   "default": 0.01,
+   "update": "live",
+   "modulatable": true,
+   "range": [
+    0.0,
+    1.0
+   ],
+   "unit": "seconds"
+  },
+  {
+   "id": "steps",
+   "type": "integer",
+   "default": 5000,
+   "update": "live",
+   "modulatable": true,
+   "range": [
+    1,
+    100000
+   ],
+   "unit": "count"
+  },
+  {
+   "id": "x0",
+   "type": "number",
+   "default": 1.0,
+   "update": "live",
+   "modulatable": true,
+   "range": [
+    -10.0,
+    10.0
+   ],
+   "unit": "units"
+  },
+  {
+   "id": "y0",
+   "type": "number",
+   "default": 1.0,
+   "update": "live",
+   "modulatable": true,
+   "range": [
+    -10.0,
+    10.0
+   ],
+   "unit": "units"
+  },
+  {
+   "id": "z0",
+   "type": "number",
+   "default": 1.0,
+   "update": "live",
+   "modulatable": true,
+   "range": [
+    -10.0,
+    10.0
+   ],
+   "unit": "units"
+  }
+ ],
+ "lifecycle": {
+  "supports": [
+   "init",
+   "step"
+  ],
+  "modes": [
+   "offline",
+   "batch"
+  ],
+  "deterministic": true,
+  "seed": "init seed",
+  "state_migration": "reset"
+ },
+ "tests": [
+  {
+   "id": "fixture.json",
+   "kind": "self-test (model-written, not independent)"
+  }
+ ],
+ "evidence": []
+}

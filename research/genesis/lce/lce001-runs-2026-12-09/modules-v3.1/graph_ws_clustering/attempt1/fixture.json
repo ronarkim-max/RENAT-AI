@@ -1,0 +1,45 @@
+{
+ "id": "self.watts_strogatz_clustering",
+ "cases": [
+  {
+   "id": "test_basic_clustering",
+   "params": {
+    "nodes": 10,
+    "neighbors": 2,
+    "rewire": 0.0
+   },
+   "inputs": {},
+   "n": 1,
+   "rate_hz": 1.0,
+   "expect": {
+    "clustering": [
+     {
+      "check": "approx",
+      "value": 1.0,
+      "atol": 1e-06
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_random_clustering",
+   "params": {
+    "nodes": 100,
+    "neighbors": 6,
+    "rewire": 0.5
+   },
+   "inputs": {},
+   "n": 1,
+   "rate_hz": 1.0,
+   "expect": {
+    "clustering": [
+     {
+      "check": "finite",
+      "value": null,
+      "atol": null
+     }
+    ]
+   }
+  }
+ ]
+}

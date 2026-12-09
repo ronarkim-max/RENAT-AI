@@ -1,0 +1,80 @@
+{
+ "id": "self.lorenz_rt4",
+ "cases": [
+  {
+   "id": "test_lorenz_rt4",
+   "params": {
+    "sigma": 10.0,
+    "rho": 28.0,
+    "beta": 2.6666666666666665,
+    "dt": 0.01,
+    "steps": 5000,
+    "x0": 1.0,
+    "y0": 1.0,
+    "z0": 1.0
+   },
+   "inputs": {},
+   "n": 0,
+   "rate_hz": 0.0,
+   "expect": {
+    "points": [
+     {
+      "check": "shape",
+      "shape": [
+       5000,
+       3
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_lorenz_rt4_bounds",
+   "params": {
+    "sigma": 10.0,
+    "rho": 28.0,
+    "beta": 2.6666666666666665,
+    "dt": 0.01,
+    "steps": 5000,
+    "x0": 1.0,
+    "y0": 1.0,
+    "z0": 1.0
+   },
+   "inputs": {},
+   "n": 0,
+   "rate_hz": 0.0,
+   "expect": {
+    "points": [
+     {
+      "check": "bounds",
+      "min": -10.0,
+      "max": 10.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_lorenz_rt4_finite",
+   "params": {
+    "sigma": 10.0,
+    "rho": 28.0,
+    "beta": 2.6666666666666665,
+    "dt": 0.01,
+    "steps": 5000,
+    "x0": 1.0,
+    "y0": 1.0,
+    "z0": 1.0
+   },
+   "inputs": {},
+   "n": 0,
+   "rate_hz": 0.0,
+   "expect": {
+    "points": [
+     {
+      "check": "finite"
+     }
+    ]
+   }
+  }
+ ]
+}

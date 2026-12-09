@@ -1,0 +1,148 @@
+[
+ {
+  "file": "bv2-bolt74b-B-nothink.json",
+  "conditions": null,
+  "score": 0.1706,
+  "valid_rate": 0.25,
+  "score_given_valid": 0.683,
+  "components": {
+   "structure": 0.2361,
+   "media": 0.25,
+   "causal": 0.1554,
+   "property": 0.1278
+  },
+  "invalid_classes": {
+   "unconnected_law_input(KeyError)": 11,
+   "bad_or_duplicate_id": 15,
+   "unknown_route_endpoint": 1
+  },
+  "repairs_used": null,
+  "wall_s": null,
+  "tokens": null
+ },
+ {
+  "file": "bv2-qwen4b-A-thinking.json",
+  "conditions": null,
+  "score": 0.067,
+  "valid_rate": 0.111,
+  "score_given_valid": 0.603,
+  "components": {
+   "structure": 0.1111,
+   "media": 0.0972,
+   "causal": 0.069,
+   "property": 0.0375
+  },
+  "invalid_classes": {
+   "unknown_route_endpoint": 16,
+   "unconnected_law_input(KeyError)": 8,
+   "bad_or_duplicate_id": 5,
+   "other:planner: ContractError: media pattern_vi": 1,
+   "other:planner: ContractError: media light_1 in": 1,
+   "other:planner: ContractError: law wind_source:": 1
+  },
+  "repairs_used": null,
+  "wall_s": null,
+  "tokens": null
+ },
+ {
+  "file": "bv2-qwen4b-B.json",
+  "conditions": {
+   "model": "local",
+   "thinking": false,
+   "schema": true,
+   "rules": false,
+   "repair": 0
+  },
+  "score": 0.0179,
+  "valid_rate": 0.028,
+  "score_given_valid": 0.643,
+  "components": {
+   "structure": 0.0278,
+   "media": 0.0278,
+   "causal": 0.0254,
+   "property": 0.0048
+  },
+  "invalid_classes": {
+   "unknown_route_endpoint": 19,
+   "bad_or_duplicate_id": 1,
+   "unconnected_law_input(KeyError)": 5,
+   "other:planner: ContractError: media light_disp": 1,
+   "other:planner: ContractError: law wind_rotor: ": 1,
+   "other:planner: ContractError: media speaker_le": 1,
+   "other:ValueError: object too deep for desired ": 1,
+   "other:ContractError: gray_scott diverged": 3,
+   "other:planner: ContractError: media prey_growt": 1,
+   "other:planner: ContractError: law wind_source:": 2
+  },
+  "repairs_used": null,
+  "wall_s": 351.5,
+  "tokens": {
+   "prompt": 22686,
+   "completion": 17474
+  }
+ },
+ {
+  "file": "bv2-qwen4b-D.json",
+  "conditions": {
+   "model": "local",
+   "thinking": false,
+   "schema": true,
+   "rules": true,
+   "repair": 0
+  },
+  "score": 0.1335,
+  "valid_rate": 0.222,
+  "score_given_valid": 0.601,
+  "components": {
+   "structure": 0.1944,
+   "media": 0.2222,
+   "causal": 0.1151,
+   "property": 0.0912
+  },
+  "invalid_classes": {
+   "unknown_route_endpoint": 18,
+   "bad_or_duplicate_id": 1,
+   "other:planner: ContractError: media sound_dens": 1,
+   "other:planner: ContractError: media wind_visua": 1,
+   "unconnected_law_input(KeyError)": 5,
+   "other:planner: ContractError: law wind_source:": 2
+  },
+  "repairs_used": null,
+  "wall_s": 342.2,
+  "tokens": {
+   "prompt": 23910,
+   "completion": 18379
+  }
+ },
+ {
+  "file": "bv2-qwen4b-E.json",
+  "conditions": {
+   "model": "local",
+   "thinking": false,
+   "schema": true,
+   "rules": false,
+   "repair": 2
+  },
+  "score": 0.0427,
+  "valid_rate": 0.083,
+  "score_given_valid": 0.513,
+  "components": {
+   "structure": 0.0833,
+   "media": 0.0694,
+   "causal": 0.0463,
+   "property": 0.0149
+  },
+  "invalid_classes": {
+   "unknown_route_endpoint": 14,
+   "other:planner: ContractError: after 2 repairs:": 7,
+   "unconnected_law_input(KeyError)": 11,
+   "other:planner: IndexError: tuple index out of ": 1
+  },
+  "repairs_used": 67,
+  "wall_s": 1028.2,
+  "tokens": {
+   "prompt": 116229,
+   "completion": 49789
+  }
+ }
+]
