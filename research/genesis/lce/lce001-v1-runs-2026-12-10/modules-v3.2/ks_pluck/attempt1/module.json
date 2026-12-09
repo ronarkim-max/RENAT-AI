@@ -1,0 +1,115 @@
+{
+ "lce": "01-draft.2",
+ "module": {
+  "id": "synth.karplus_strong",
+  "version": "0.1.0",
+  "hash": "fd86a87f68b254d111a436b4e9312378196bf976cae87ae1b2d412200bde8b6e",
+  "title": "Karplus-Strong Plucked String"
+ },
+ "source": {
+  "files": [
+   {
+    "path": "module.py",
+    "sha256": "83d536913899391c7f7e36178886c65bcacc9b4a3899da749cdef4191a290b53"
+   }
+  ],
+  "entrypoint": "module:KarplusStrong",
+  "runtime": "python3",
+  "abi": "renat-module-py/0"
+ },
+ "capabilities": [
+  "audio",
+  "delay_line",
+  "filtering",
+  "deterministic"
+ ],
+ "project_revision": null,
+ "dependencies": {
+  "lock": [
+   {
+    "name": "numpy",
+    "version": "2.5.3",
+    "platform": "any",
+    "sha256": null,
+    "license": "BSD-3-Clause"
+   }
+  ]
+ },
+ "rights": {
+  "license": "LicenseRef-owner-pending",
+  "author": "RENAT AI synthesis (qwen3.5-4b-q4km(ggml-org@8d43d97)/llama.cpp-b12977/cpu-2t/np1-c8192-cram0/no-think)",
+  "provenance": "generated from a natural-language request; library code not copied",
+  "trust": "ai-generated"
+ },
+ "permissions": {
+  "network": false,
+  "filesystem": "none",
+  "subprocess": false,
+  "devices": []
+ },
+ "resources": {
+  "cpu_s": 60,
+  "mem_mb": 2048,
+  "wall_s": 120
+ },
+ "side_effects": [],
+ "ports": [
+  {
+   "id": "y",
+   "direction": "out",
+   "type": "signal",
+   "unit": "Hz",
+   "time_domain": "control",
+   "rate_hz": null,
+   "timestamp": "sample-index",
+   "latency_s": 0,
+   "buffering": "block"
+  }
+ ],
+ "parameters": [
+  {
+   "id": "freq_hz",
+   "type": "number",
+   "default": 220,
+   "update": "rebuild",
+   "modulatable": false,
+   "range": [
+    0,
+    20000
+   ],
+   "unit": "Hz"
+  },
+  {
+   "id": "decay",
+   "type": "number",
+   "default": 0.996,
+   "update": "rebuild",
+   "modulatable": false,
+   "range": [
+    0,
+    1
+   ],
+   "unit": "dimensionless"
+  }
+ ],
+ "lifecycle": {
+  "supports": [
+   "init",
+   "step"
+  ],
+  "modes": [
+   "offline",
+   "batch"
+  ],
+  "deterministic": true,
+  "seed": "init seed",
+  "state_migration": "reset"
+ },
+ "tests": [
+  {
+   "id": "fixture.json",
+   "kind": "self-test (model-written, not independent)"
+  }
+ ],
+ "evidence": []
+}

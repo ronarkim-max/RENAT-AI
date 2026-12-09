@@ -1,0 +1,78 @@
+{
+ "id": "self.eca",
+ "cases": [
+  {
+   "id": "test_0",
+   "params": {
+    "rule": 30,
+    "width": 201,
+    "steps": 100
+   },
+   "inputs": {},
+   "n": 0,
+   "rate_hz": 0.0,
+   "expect": {
+    "center": [
+     {
+      "check": "shape",
+      "shape": [
+       100
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_1",
+   "params": {
+    "rule": 30,
+    "width": 201,
+    "steps": 10
+   },
+   "inputs": {},
+   "n": 0,
+   "rate_hz": 0.0,
+   "expect": {
+    "center": [
+     {
+      "check": "approx",
+      "value": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "atol": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_2",
+   "params": {
+    "rule": 30,
+    "width": 201,
+    "steps": 5
+   },
+   "inputs": {},
+   "n": 0,
+   "rate_hz": 0.0,
+   "expect": {
+    "center": [
+     {
+      "check": "shape",
+      "shape": [
+       5
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

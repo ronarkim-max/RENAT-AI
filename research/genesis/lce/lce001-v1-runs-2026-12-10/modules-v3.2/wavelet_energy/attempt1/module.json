@@ -1,0 +1,137 @@
+{
+ "lce": "01-draft.2",
+ "module": {
+  "id": "synth.wem",
+  "version": "0.1.0",
+  "hash": "6c8e930a566a104e50f9b5db38cf5b831884379f5e0ccd072d2d16a5dec32b04",
+  "title": "Multilevel Wavelet Decomposition Energy Accumulator"
+ },
+ "source": {
+  "files": [
+   {
+    "path": "module.py",
+    "sha256": "b80ba79e66eb1dce5688690feb7aad50ffb66ea6352f58db6bd06c04a9cc5395"
+   }
+  ],
+  "entrypoint": "module:WaveletEnergyModule",
+  "runtime": "python3",
+  "abi": "renat-module-py/0"
+ },
+ "capabilities": [
+  "discrete wavelet transform",
+  "energy accumulation",
+  "periodization mode"
+ ],
+ "project_revision": null,
+ "dependencies": {
+  "lock": [
+   {
+    "name": "numpy",
+    "version": "2.5.3",
+    "platform": "any",
+    "sha256": null,
+    "license": "BSD-3-Clause"
+   },
+   {
+    "name": "numpy",
+    "version": "2.5.5",
+    "platform": "manylinux_2_27_x86_64.manylinux_2_28_x86_64",
+    "sha256": "824025655df929268bfe6b47ed91a00d14209a6f760847cf150be446829e1ce4",
+    "license": "see wheel metadata (unverified)"
+   },
+   {
+    "name": "pywavelets",
+    "version": "1.10.0",
+    "platform": "manylinux_2_27_x86_64.manylinux_2_28_x86_64",
+    "sha256": "d27de9fd9d76d2dcd2debd12f8ac236697cec82345dbada5a0646821cae8ea85",
+    "license": "see wheel metadata (unverified)"
+   }
+  ]
+ },
+ "rights": {
+  "license": "LicenseRef-owner-pending",
+  "author": "RENAT AI synthesis (qwen3.5-4b-q4km(ggml-org@8d43d97)/llama.cpp-b12977/cpu-2t/np1-c8192-cram0/no-think)",
+  "provenance": "generated from a natural-language request; library code not copied",
+  "trust": "ai-generated"
+ },
+ "permissions": {
+  "network": false,
+  "filesystem": "none",
+  "subprocess": false,
+  "devices": []
+ },
+ "resources": {
+  "cpu_s": 60,
+  "mem_mb": 2048,
+  "wall_s": 120
+ },
+ "side_effects": [],
+ "ports": [
+  {
+   "id": "x",
+   "direction": "in",
+   "type": "signal",
+   "unit": "V",
+   "time_domain": "control",
+   "rate_hz": null,
+   "timestamp": "sample-index",
+   "latency_s": 0,
+   "buffering": "block"
+  },
+  {
+   "id": "energy",
+   "direction": "out",
+   "type": "signal",
+   "unit": "J",
+   "time_domain": "static",
+   "rate_hz": null,
+   "timestamp": "none",
+   "latency_s": 0,
+   "buffering": "whole"
+  }
+ ],
+ "parameters": [
+  {
+   "id": "wavelet",
+   "type": "enum",
+   "default": "haar",
+   "update": "live",
+   "modulatable": true,
+   "choices": [
+    "haar",
+    "db4"
+   ]
+  },
+  {
+   "id": "level",
+   "type": "integer",
+   "default": 3,
+   "update": "live",
+   "modulatable": true,
+   "range": [
+    0,
+    10
+   ]
+  }
+ ],
+ "lifecycle": {
+  "supports": [
+   "init",
+   "step"
+  ],
+  "modes": [
+   "offline",
+   "batch"
+  ],
+  "deterministic": true,
+  "seed": "init seed",
+  "state_migration": "reset"
+ },
+ "tests": [
+  {
+   "id": "fixture.json",
+   "kind": "self-test (model-written, not independent)"
+  }
+ ],
+ "evidence": []
+}

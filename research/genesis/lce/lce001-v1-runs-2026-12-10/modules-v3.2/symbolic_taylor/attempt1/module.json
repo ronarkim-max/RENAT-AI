@@ -1,0 +1,126 @@
+{
+ "lce": "01-draft.2",
+ "module": {
+  "id": "synth.taylor_exp_sin",
+  "version": "0.1.0",
+  "hash": "486963c440147b55072c01db808e30270d4bad4842ad7627a85449e73b665e58",
+  "title": "Taylor Series of exp(sin(t))"
+ },
+ "source": {
+  "files": [
+   {
+    "path": "module.py",
+    "sha256": "73eddd9993417ad53b7e9e66bcf6560cf1ca875ad33ea35fe57b183f45a062b8"
+   }
+  ],
+  "entrypoint": "module:TaylorExpSin",
+  "runtime": "python3",
+  "abi": "renat-module-py/0"
+ },
+ "capabilities": [
+  "symbolic_series",
+  "numerical_evaluation",
+  "control_rate_output"
+ ],
+ "project_revision": null,
+ "dependencies": {
+  "lock": [
+   {
+    "name": "numpy",
+    "version": "2.5.3",
+    "platform": "any",
+    "sha256": null,
+    "license": "BSD-3-Clause"
+   },
+   {
+    "name": "mpmath",
+    "version": "1.3.0",
+    "platform": "any",
+    "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+    "license": "see wheel metadata (unverified)"
+   },
+   {
+    "name": "sympy",
+    "version": "1.14.0",
+    "platform": "any",
+    "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+    "license": "see wheel metadata (unverified)"
+   }
+  ]
+ },
+ "rights": {
+  "license": "LicenseRef-owner-pending",
+  "author": "RENAT AI synthesis (qwen3.5-4b-q4km(ggml-org@8d43d97)/llama.cpp-b12977/cpu-2t/np1-c8192-cram0/no-think)",
+  "provenance": "generated from a natural-language request; library code not copied",
+  "trust": "ai-generated"
+ },
+ "permissions": {
+  "network": false,
+  "filesystem": "none",
+  "subprocess": false,
+  "devices": []
+ },
+ "resources": {
+  "cpu_s": 60,
+  "mem_mb": 2048,
+  "wall_s": 120
+ },
+ "side_effects": [],
+ "ports": [
+  {
+   "id": "x",
+   "direction": "in",
+   "type": "signal",
+   "unit": "seconds",
+   "time_domain": "control",
+   "rate_hz": null,
+   "timestamp": "sample-index",
+   "latency_s": 0,
+   "buffering": "block"
+  },
+  {
+   "id": "y",
+   "direction": "out",
+   "type": "signal",
+   "unit": "dimensionless",
+   "time_domain": "control",
+   "rate_hz": null,
+   "timestamp": "sample-index",
+   "latency_s": 0,
+   "buffering": "block"
+  }
+ ],
+ "parameters": [
+  {
+   "id": "order",
+   "type": "integer",
+   "default": 5,
+   "update": "live",
+   "modulatable": true,
+   "range": [
+    0,
+    20
+   ]
+  }
+ ],
+ "lifecycle": {
+  "supports": [
+   "init",
+   "step"
+  ],
+  "modes": [
+   "offline",
+   "batch"
+  ],
+  "deterministic": true,
+  "seed": "init seed",
+  "state_migration": "reset"
+ },
+ "tests": [
+  {
+   "id": "fixture.json",
+   "kind": "self-test (model-written, not independent)"
+  }
+ ],
+ "evidence": []
+}

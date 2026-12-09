@@ -1,0 +1,139 @@
+{
+ "lce": "01-draft.2",
+ "module": {
+  "id": "synth.karplus_strong",
+  "version": "0.1.0",
+  "hash": "613b73ec71bbaf0d59e476ed58642ad05fc50a62564b6af6cd98125040b7c23b",
+  "title": "Karplus-Strong Plucked String"
+ },
+ "source": {
+  "files": [
+   {
+    "path": "module.py",
+    "sha256": "88fe9fa2fdadb7fa10948ffee7995020f9dc9686656058d29bcab05c4c59b9a7"
+   }
+  ],
+  "entrypoint": "module:KarplusStrong",
+  "runtime": "python3",
+  "abi": "renat-module-py/0"
+ },
+ "capabilities": [
+  "audio",
+  "delay_line",
+  "filtering",
+  "deterministic"
+ ],
+ "project_revision": null,
+ "dependencies": {
+  "lock": [
+   {
+    "name": "numpy",
+    "version": "2.5.3",
+    "platform": "any",
+    "sha256": null,
+    "license": "BSD-3-Clause"
+   }
+  ]
+ },
+ "rights": {
+  "license": "LicenseRef-owner-pending",
+  "author": "RENAT AI synthesis (qwen3.5-4b-q4km(ggml-org@8d43d97)/llama.cpp-b12977/cpu-2t/np1-c8192-cram0/no-think)",
+  "provenance": "generated from a natural-language request; library code not copied",
+  "trust": "ai-generated"
+ },
+ "permissions": {
+  "network": false,
+  "filesystem": "none",
+  "subprocess": false,
+  "devices": []
+ },
+ "resources": {
+  "cpu_s": 60,
+  "mem_mb": 2048,
+  "wall_s": 120
+ },
+ "side_effects": [],
+ "ports": [
+  {
+   "id": "x",
+   "direction": "in",
+   "type": "signal",
+   "unit": "dimensionless",
+   "time_domain": "control",
+   "rate_hz": null,
+   "timestamp": "sample-index",
+   "latency_s": 0,
+   "buffering": "block",
+   "optional": true
+  },
+  {
+   "id": "y",
+   "direction": "out",
+   "type": "signal",
+   "unit": "dimensionless",
+   "time_domain": "control",
+   "rate_hz": null,
+   "timestamp": "sample-index",
+   "latency_s": 0,
+   "buffering": "block"
+  }
+ ],
+ "parameters": [
+  {
+   "id": "freq_hz",
+   "type": "number",
+   "default": 220,
+   "update": "rebuild",
+   "modulatable": false,
+   "range": [
+    0,
+    20000
+   ],
+   "unit": "Hz"
+  },
+  {
+   "id": "decay",
+   "type": "number",
+   "default": 0.996,
+   "update": "rebuild",
+   "modulatable": false,
+   "range": [
+    0,
+    1
+   ],
+   "unit": "dimensionless"
+  },
+  {
+   "id": "rate_hz",
+   "type": "number",
+   "default": 44100,
+   "update": "rebuild",
+   "modulatable": false,
+   "range": [
+    100,
+    192000
+   ],
+   "unit": "Hz"
+  }
+ ],
+ "lifecycle": {
+  "supports": [
+   "init",
+   "step"
+  ],
+  "modes": [
+   "offline",
+   "batch"
+  ],
+  "deterministic": true,
+  "seed": "init seed",
+  "state_migration": "reset"
+ },
+ "tests": [
+  {
+   "id": "fixture.json",
+   "kind": "self-test (model-written, not independent)"
+  }
+ ],
+ "evidence": []
+}

@@ -1,0 +1,47 @@
+{
+ "id": "self.karplus_strong",
+ "cases": [
+  {
+   "id": "test_init",
+   "params": {
+    "freq_hz": 440,
+    "decay": 0.99
+   },
+   "inputs": {
+    "y": []
+   },
+   "n": 44100,
+   "rate_hz": 44100.0,
+   "expect": {
+    "y": [
+     {
+      "check": "shape",
+      "shape": [
+       44100
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_decay",
+   "params": {
+    "freq_hz": 220,
+    "decay": 0.95
+   },
+   "inputs": {
+    "y": []
+   },
+   "n": 1000,
+   "rate_hz": 44100.0,
+   "expect": {
+    "y": [
+     {
+      "check": "finite",
+      "finite": true
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "lce": "01-draft.2",
+ "module": {
+  "id": "synth.eca",
+  "version": "0.1.0",
+  "hash": "4fd34888553c054d6d7d43b4ca6fb3dcc23ccc7db008fb0a22bc2d6a8932abb1",
+  "title": "Elementary Cellular Automaton"
+ },
+ "source": {
+  "files": [
+   {
+    "path": "module.py",
+    "sha256": "ece0cb87d7081ff366ea9943006807c4fec80322adb085452f11d7e7dd68f752"
+   }
+  ],
+  "entrypoint": "module:ECA",
+  "runtime": "python3",
+  "abi": "renat-module-py/0"
+ },
+ "capabilities": [
+  "Elementary Cellular Automaton",
+  "Wolfram Rule Simulation",
+  "Static Output"
+ ],
+ "project_revision": null,
+ "dependencies": {
+  "lock": [
+   {
+    "name": "numpy",
+    "version": "2.5.3",
+    "platform": "any",
+    "sha256": null,
+    "license": "BSD-3-Clause"
+   }
+  ]
+ },
+ "rights": {
+  "license": "LicenseRef-owner-pending",
+  "author": "RENAT AI synthesis (qwen3.5-4b-q4km(ggml-org@8d43d97)/llama.cpp-b12977/cpu-2t/np1-c8192-cram0/no-think)",
+  "provenance": "generated from a natural-language request; library code not copied",
+  "trust": "ai-generated"
+ },
+ "permissions": {
+  "network": false,
+  "filesystem": "none",
+  "subprocess": false,
+  "devices": []
+ },
+ "resources": {
+  "cpu_s": 60,
+  "mem_mb": 2048,
+  "wall_s": 120
+ },
+ "side_effects": [],
+ "ports": [
+  {
+   "id": "center",
+   "direction": "out",
+   "type": "signal",
+   "unit": "integer",
+   "time_domain": "static",
+   "rate_hz": null,
+   "timestamp": "none",
+   "latency_s": 0,
+   "buffering": "whole"
+  }
+ ],
+ "parameters": [
+  {
+   "id": "rule",
+   "type": "integer",
+   "default": 30,
+   "update": "live",
+   "modulatable": true,
+   "range": [
+    0,
+    255
+   ]
+  },
+  {
+   "id": "width",
+   "type": "integer",
+   "default": 201,
+   "update": "live",
+   "modulatable": true,
+   "range": [
+    1,
+    10000
+   ]
+  },
+  {
+   "id": "steps",
+   "type": "integer",
+   "default": 100,
+   "update": "live",
+   "modulatable": true,
+   "range": [
+    0,
+    10000
+   ]
+  }
+ ],
+ "lifecycle": {
+  "supports": [
+   "init",
+   "step"
+  ],
+  "modes": [
+   "offline",
+   "batch"
+  ],
+  "deterministic": true,
+  "seed": "init seed",
+  "state_migration": "reset"
+ },
+ "tests": [
+  {
+   "id": "fixture.json",
+   "kind": "self-test (model-written, not independent)"
+  }
+ ],
+ "evidence": []
+}

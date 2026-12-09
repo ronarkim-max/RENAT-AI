@@ -1,0 +1,173 @@
+{
+ "id": "self.taylor_exp_sin",
+ "cases": [
+  {
+   "id": "test_order_0",
+   "params": {
+    "order": 0
+   },
+   "inputs": {
+    "x": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "n": 3,
+   "rate_hz": 100.0,
+   "expect": {
+    "y": [
+     {
+      "check": "approx",
+      "value": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "atol": 1e-06
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_order_1",
+   "params": {
+    "order": 1
+   },
+   "inputs": {
+    "x": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "n": 3,
+   "rate_hz": 100.0,
+   "expect": {
+    "y": [
+     {
+      "check": "approx",
+      "value": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "atol": 1e-06
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_order_2",
+   "params": {
+    "order": 2
+   },
+   "inputs": {
+    "x": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "n": 3,
+   "rate_hz": 100.0,
+   "expect": {
+    "y": [
+     {
+      "check": "approx",
+      "value": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "atol": 1e-06
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_order_3",
+   "params": {
+    "order": 3
+   },
+   "inputs": {
+    "x": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "n": 3,
+   "rate_hz": 100.0,
+   "expect": {
+    "y": [
+     {
+      "check": "approx",
+      "value": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "atol": 1e-06
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_order_5",
+   "params": {
+    "order": 5
+   },
+   "inputs": {
+    "x": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "n": 3,
+   "rate_hz": 100.0,
+   "expect": {
+    "y": [
+     {
+      "check": "approx",
+      "value": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "atol": 1e-06
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_order_5_t1",
+   "params": {
+    "order": 5
+   },
+   "inputs": {
+    "x": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "n": 3,
+   "rate_hz": 100.0,
+   "expect": {
+    "y": [
+     {
+      "check": "approx",
+      "value": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "atol": 1e-06
+     }
+    ]
+   }
+  }
+ ]
+}

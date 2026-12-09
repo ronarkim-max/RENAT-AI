@@ -1,0 +1,71 @@
+{
+ "id": "self.wem",
+ "cases": [
+  {
+   "id": "test_haar_level3",
+   "params": {
+    "wavelet": "haar",
+    "level": 3
+   },
+   "inputs": {
+    "x": [
+     1.0,
+     2.0,
+     3.0,
+     4.0,
+     5.0,
+     6.0,
+     7.0,
+     8.0
+    ]
+   },
+   "n": 8,
+   "rate_hz": 1.0,
+   "expect": {
+    "energy": [
+     {
+      "check": "shape",
+      "shape": [
+       4
+      ]
+     },
+     {
+      "check": "finite",
+      "finite": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_db4_level1",
+   "params": {
+    "wavelet": "db4",
+    "level": 1
+   },
+   "inputs": {
+    "x": [
+     1.0,
+     2.0,
+     3.0,
+     4.0
+    ]
+   },
+   "n": 4,
+   "rate_hz": 1.0,
+   "expect": {
+    "energy": [
+     {
+      "check": "shape",
+      "shape": [
+       2
+      ]
+     },
+     {
+      "check": "finite",
+      "finite": true
+     }
+    ]
+   }
+  }
+ ]
+}

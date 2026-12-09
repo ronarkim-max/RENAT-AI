@@ -1,0 +1,5 @@
+{"task": "wavelet_energy", "status": "creative-ready", "independently_verified": true, "attempts": 1, "wall_s": 230.8}
+{"task": "symbolic_taylor", "status": "failed", "independently_verified": false, "attempts": 3, "wall_s": 1766.0}
+{"task": "ks_pluck", "status": "failed", "independently_verified": false, "attempts": 3, "wall_s": 698.9}
+{"task": "rule30_center", "status": "creative-ready", "independently_verified": false, "attempts": 3, "wall_s": 735.6}
+{"task": "grid_dijkstra", "status": "failed", "independently_verified": false, "attempts": 3, "wall_s": 1330.1}

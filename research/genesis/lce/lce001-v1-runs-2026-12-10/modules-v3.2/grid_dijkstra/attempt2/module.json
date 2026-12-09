@@ -1,0 +1,113 @@
+{
+ "lce": "01-draft.2",
+ "module": {
+  "id": "synth.dijkstra_grid",
+  "version": "0.1.0",
+  "hash": "a7887745a6f523a1b3213a6fd5ca56daf35673975d55f4c773845ea572978f9f",
+  "title": "Dijkstra Shortest Path on Weighted Grid"
+ },
+ "source": {
+  "files": [
+   {
+    "path": "module.py",
+    "sha256": "77628d4f2cd561163ad965b09782d04e3df76cd91e3c6b402edce1079f74e5f3"
+   }
+  ],
+  "entrypoint": "module:DijkstraGrid",
+  "runtime": "python3",
+  "abi": "renat-module-py/0"
+ },
+ "capabilities": [
+  "shortest_path",
+  "grid_graph",
+  "dijkstra_algorithm",
+  "weighted_edges"
+ ],
+ "project_revision": null,
+ "dependencies": {
+  "lock": [
+   {
+    "name": "numpy",
+    "version": "2.5.3",
+    "platform": "any",
+    "sha256": null,
+    "license": "BSD-3-Clause"
+   }
+  ]
+ },
+ "rights": {
+  "license": "LicenseRef-owner-pending",
+  "author": "RENAT AI synthesis (qwen3.5-4b-q4km(ggml-org@8d43d97)/llama.cpp-b12977/cpu-2t/np1-c8192-cram0/no-think)",
+  "provenance": "generated from a natural-language request; library code not copied",
+  "trust": "ai-generated"
+ },
+ "permissions": {
+  "network": false,
+  "filesystem": "none",
+  "subprocess": false,
+  "devices": []
+ },
+ "resources": {
+  "cpu_s": 60,
+  "mem_mb": 2048,
+  "wall_s": 120
+ },
+ "side_effects": [],
+ "ports": [
+  {
+   "id": "dist",
+   "direction": "out",
+   "type": "signal",
+   "unit": "distance",
+   "time_domain": "static",
+   "rate_hz": null,
+   "timestamp": "none",
+   "latency_s": 0,
+   "buffering": "whole"
+  }
+ ],
+ "parameters": [
+  {
+   "id": "rows",
+   "type": "integer",
+   "default": 20,
+   "update": "rebuild",
+   "modulatable": false,
+   "range": [
+    1,
+    100
+   ]
+  },
+  {
+   "id": "cols",
+   "type": "integer",
+   "default": 30,
+   "update": "rebuild",
+   "modulatable": false,
+   "range": [
+    1,
+    100
+   ]
+  }
+ ],
+ "lifecycle": {
+  "supports": [
+   "init",
+   "step"
+  ],
+  "modes": [
+   "offline",
+   "batch"
+  ],
+  "deterministic": true,
+  "seed": "init seed",
+  "state_migration": "reset"
+ },
+ "tests": [
+  {
+   "id": "fixture.json",
+   "kind": "self-test (model-written, not independent)"
+  }
+ ],
+ "evidence": []
+}
