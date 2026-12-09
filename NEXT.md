@@ -13,5 +13,12 @@
 ## 참조
 [로드맵](ROADMAP.md), [FC-02 실행](research/development-plan/FRONTIER_EXECUTION.md), [TC-01 창의성 연구](research/development-plan/TRANSFORMATIONAL_CREATIVITY.md). 작업과 관련된 부분만 읽는다. 알고리즘 선택, 세부 설계, 실험 순서는 현장 증거에 따라 결정한다.
 
+## 조사된 기술 후보 — 설계의 출발점, 의무 목록 아님
+- 창의성: Transformational Search(표현 규칙 변경), Novelty Search(새 행동 탐색), Quality-Diversity/MAP-Elites(다양한 우수 후보), open-ended learning, 미학적 선호 학습.
+- 교사 초월·지속 학습: 다중 교사 증류, SFT/QLoRA, replay, on-policy/self-distillation, RLVR/GRPO(검증 가능한 보상에 한함), selective rebase, test-time scaling, 자체 발견의 학습.
+- 표현·실험: 프로그램/그래프 합성, DreamCoder, DDSP/미분 가능 DSP·물리 역설계, TTT-Discover/GEPA, Soft Thinking/COCONUT/Huginn 등 잠재 추론.
+- 로컬 효율: 양자화/ternary, 희소·MoE 연산, CPU/GPU 분산 적재, llama.cpp 및 학습 메모리 최적화.
+전체 후보와 원리/출처 출발점은 [기술 포트폴리오](research/development-plan/TECHNOLOGY_PORTFOLIO.md), [FC-02](research/development-plan/FRONTIER_EXECUTION.md), [TC-01](research/development-plan/TRANSFORMATIONAL_CREATIVITY.md), [잠재 추론](research/development-plan/LATENT_REASONING.md) 참조. 해당 기술의 실제 원문·권리·호환성·이점을 직접 확인하고, 더 나은 방법이 있으면 대체한다. 조사 후보는 검증된 RENAT 성과가 아니다.
+
 ## 상태
 TC-01은 연구 계획만 반영된 상태다. 본 문서 정리에서 코드 실행·훈련·장비 검증은 하지 않았다. 기존 브랜치 진행을 확인하기 전 새 구현/완료를 가정하지 않는다. 새로운 유료 자원 승인 없음.
