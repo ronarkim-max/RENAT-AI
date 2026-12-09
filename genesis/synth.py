@@ -30,7 +30,7 @@ from .util import ContractError, sha256_file, sha256_obj
 
 REPO = Path(__file__).resolve().parent.parent
 ENVS = REPO / "var" / "synth" / "envs"
-HARNESS_VERSION = "synth-v3.2"  # v0 invalid annotation; v1 crash on non-list expect; v2 no observed value; v3.1 observed values added by the harness; v3.2 enum parameters (choices) supported
+HARNESS_VERSION = "synth-v4"  # v0 invalid annotation; v1 crash on non-list expect; v2 no observed value; v3.1 observed values added by the harness; v3.2 enum parameters (choices) supported; v4 placeholder port ids in the skeleton + declared-port hint on undeclared outputs
 
 CONTRACT_BRIEF = """You write ONE Python module for the RENAT Module Protocol (LCE-01). Hard rules:
 - Python 3 + numpy, plus ONLY the library named in the task (if any). No network, no files, no subprocess, no threads.
@@ -46,8 +46,11 @@ CONTRACT_BRIEF = """You write ONE Python module for the RENAT Module Protocol (L
             return {}
 
         def step(self, inputs, n, rate_hz):
-            x = inputs.get("x", np.zeros(n))      # control-rate inputs: float arrays of length n
-            return {"y": np.asarray(x, dtype=float)}  # only declared output port ids
+            u = inputs.get("IN_PORT", np.zeros(n))     # control-rate inputs: float arrays of length n
+            return {"OUT_PORT": np.asarray(u, dtype=float)}  # keys = declared output port ids
+
+  IN_PORT / OUT_PORT are placeholders: replace them with the exact port ids the TASK names, and declare every
+  port you read or return in "ports". Never return a port id that is not declared.
 
   Optional methods: reset(self), snapshot(self) -> JSON-able dict, restore(self, state), health(self); each returns a dict.
 - Output values: numpy arrays of floats; for geometry.mesh {"vertices": (N,3) array, "faces": (M,3) int array}.
@@ -332,7 +335,7 @@ def synthesize(request: str, backend, *, library: str | None = None, max_attempt
     if library:
         user += f"\nLIBRARY: {library} (installed). Real API introspection (untrusted documentation text):\n{json.dumps(api)[:9000]}\n"
     messages = [{"role": "system", "content": CONTRACT_BRIEF}, {"role": "user", "content": user}]
-    status, d = "failed", None
+    status, d, spec = "failed", None, None
     for attempt in range(1, max_attempts + 1):
         if time.perf_counter() - t_start > wall_budget_s:
             status = "budget_exceeded"
@@ -345,6 +348,7 @@ def synthesize(request: str, backend, *, library: str | None = None, max_attempt
         tokens["prompt"] += u1.get("prompt", 0) - u0.get("prompt", 0)
         tokens["completion"] += u1.get("completion", 0) - u0.get("completion", 0)
         t0 = time.perf_counter()
+        spec = None
         try:
             spec = _extract_json(text)
             d = _assemble(spec, out_root / f"attempt{attempt}", lock, model_label)
@@ -357,6 +361,9 @@ def synthesize(request: str, backend, *, library: str | None = None, max_attempt
             status = "preview"
             break
         problems = list(dict.fromkeys(problems))  # identical errors once
+        if any("undeclared output ports" in q for q in problems) and isinstance(spec, dict):
+            outs = [p.get("id") for p in spec.get("ports", []) if isinstance(p, dict) and p.get("direction") == "out"]
+            problems.append(f"declared output port ids are {outs}: step() must return exactly these keys (rename the returned keys to match)")
         errors.append({"attempt": attempt, "problems": problems[:8]})
         messages += [{"role": "assistant", "content": text[:12000]},
                      {"role": "user", "content": "Verification failed with these concrete errors:\n- " + "\n- ".join(p[:400] for p in problems[:8])

@@ -82,3 +82,11 @@ class TestObservedFeedback(unittest.TestCase):
         r = synth.synthesize("x", be, max_attempts=1, out_root=Path(tempfile.mkdtemp()))
         msgs = r.errors[0]["problems"]
         self.assertTrue(any(m.startswith("observed y = [") and "last=1" in m for m in msgs), msgs)
+
+
+class TestV4PortHint(unittest.TestCase):
+    def test_skeleton_has_no_concrete_xy_ports(self):
+        from genesis import synth
+        self.assertNotIn('inputs.get("x"', synth.CONTRACT_BRIEF)
+        self.assertNotIn('{"y":', synth.CONTRACT_BRIEF)
+        self.assertEqual(synth.HARNESS_VERSION, "synth-v4")
