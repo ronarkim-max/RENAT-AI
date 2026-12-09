@@ -9,5 +9,8 @@
 | BV2-LOCAL-01 (12-05) | 잠금 Creative Bench V2(grader 8030a273), openai planner, PC | Bolt no-think 0.1706(유효 25%), Qwen4B thinking 0.067(유효 11%), null 0.298 | 조건 불일치로 모델 비교 아님. A~F 조건 분리 미실행 |
 | LCE-001-AI-v0 (12-05) | holdout v0(44adced), synth v0~v3, Qwen4B CPU | 첫 과제 실패(하네스 결함 3개 수정), v3 둘째 과제 중 OOM 종료. 통과 0 | 나머지 과제·Bolt 미측정. [원본](https://github.com/ronarkim-max/RENAT-AI/tree/genesis/lce-01/research/genesis/lce/lce001-runs-2026-12-05) |
 | LCE-E2E-01 (12-05) | `claude/lce-01-draft2` table_link ↔ Table core-vertical-01 | 제안·격리 검증·사람 승인·편집·재열기·Undo 통과 | 모듈 소스는 외부 개발 모델 작성 — RENAT 합성 능력 아님 |
+| BV2-COND-01 (12-09) | 잠금 Bench V2, Qwen4B PC GPU, 조건 A/B/D/E/DE/AD/schema-off | B 0.018 → D(일반 규칙 2문장) 0.134, schema-off 0, 수리 저효율, thinking은 토큰 예산으로 판정 불가 | 전 조건 null 0.298 미만. [기록](https://github.com/ronarkim-max/RENAT-AI/tree/genesis/integration-01/research/genesis/g3/bench-v2-conditions-2026-12-09) |
+| LCE-001-AI-v0-b (12-09) | holdout v0(개발 세트), synth-v3.1, Qwen4B CPU | **RENAT 합성 독립 통과 1/5**(shapely), lorenz는 숨김 검사에서 오류 검출 | 재현성 낮음(재실행 실패). [기록](https://github.com/ronarkim-max/RENAT-AI/tree/genesis/integration-01/research/genesis/lce/lce001-runs-2026-12-09) |
+| LCE-COMPAT-01 (12-09) | genesis/integration-01 ↔ Table d38264b, Linux | 계약 바이트 동일, conformance·digest 일치, E2E 통과 | Windows/WSL2 미검증 |
 
 원본 식별자는 [출처 목록](source-register.md) 참조. 다음 결과는 날짜, 커밋, 버전, 명령, 입력/출력 지문, 실측과 누락을 남긴다.

@@ -4,13 +4,14 @@
 
 증거 표기: **실측**(실행해 관찰) · **시험**(자동 시험 통과) · **보고**(다른 에이전트 문서에만 있음, 이번에 재확인 안 함) · **미측정/미구현**.
 
-## 1. 한 줄 상태
-Genesis 코드·평가·PC 실행 경로는 동작한다. Bolt 74B는 이 PC(GTX 1660 SUPER 6 GB, RAM 16 GB)에서 **실측 6–9.5 tok/s**로 돈다. 그러나 **RENAT AI 자체 합성(L2) 통과 과제는 0건**이고, 두 로컬 모델 모두 Creative Bench V2에서 **null 기준선(0.298)보다 낮다**. AI 쪽 브랜치가 두 갈래로 나뉘어 있어 통합이 첫 작업이다.
+## 1. 한 줄 상태 (2026-12-09 23:40 갱신)
+**현재 작업 브랜치는 `genesis/integration-01`**이다. 두 AI 갈래를 통합했고, 공통 계약은 Table 최신본과 바이트 동일, RENAT AI↔Table 종단 시험 통과(Linux)다. Bolt 74B는 이 PC에서 실측 6–9.5 tok/s다. **RENAT 합성 L2 독립 통과 1건/5과제**(개발 세트 v0, Qwen 4B, 재현성 낮음). Creative Bench V2는 모든 조건에서 null 기준선(0.298) 미만이다. 최선은 Qwen4B + 일반 규칙 2문장으로 0.134다.
 
 ## 2. 브랜치 (RENAT-AI, private)
 | 브랜치 | SHA | 내용 | 상태 |
 |---|---|---|---|
 | `main` | 223359e | 설계 문서만(코드 없음). 이 인수인계 브랜치의 기준 | 사용자 승인 없이 병합 금지 |
+| **`genesis/integration-01`** | **최신(아래 §10)** | lce-01 + lce-01-draft2 통합. 계약 = Table d38264b 바이트 동일 사본(33파일, Apache-2.0 범위 한정). ro-root 샌드박스, synth-v3.1, Bench V2 조건 스위치 | 시험 76 + Table E2E 통과(Linux) |
 | `genesis/lce-01` | **7ecfbeb** | Genesis 전체 코드 + LCE `01-draft.1` + **L2 합성 루프(synth-v3)** + 사전등록 holdout + G3/LCE-001 원본 증거 | 시험 70/70, `lce-check` 4/4 (실측 12-09) |
 | `claude/lce-01-draft2` | 8782362 | 다른 Claude 세션. 765988b에서 분기. LCE `01-draft.2`(JCS) 동기화, `genesis/table_link.py`, Table 종단 실행(E2E) 증거 | 시험 70/70(1 skip: Table 체크아웃 필요), `lce-check` 4/4 (실측 12-09). **L2 커밋(44adced 이후) 없음** |
 | `genesis/g0`·`g1-prep`·`g2-lowend`·`g3-pc` | 30f1484·d456b90·984887d·3072647 | 단계별 이력 | 보존용, 이후 커밋은 lce-01에 포함 |
@@ -93,3 +94,57 @@ Genesis 코드·평가·PC 실행 경로는 동작한다. Bolt 74B는 이 PC(GTX
 
 ## 9. 상세 문서
 설계: [GENESIS](GENESIS.md) · [ROADMAP](ROADMAP.md)(P0~P5, G0~G6) · [LCE](CAPABILITY_SYNTHESIS.md) · [ACS](ADAPTIVE_CREATIVE_INTELLIGENCE.md) · [HARDWARE](HARDWARE.md) · [FC-02](research/development-plan/FRONTIER_EXECUTION.md). 기록: [실험](research/experiments.md) · [실패](research/failures.md) · [발견](research/findings.md) · [결정](research/decisions.md). Table: [IMPLEMENTATION_STATUS (runtime-02)](https://github.com/ronarkim-max/Renat-table-v2/blob/claude/v2-runtime-02/docs/IMPLEMENTATION_STATUS.md), [LCE 계약](https://github.com/ronarkim-max/Renat-table-v2/blob/main/docs/LIVE_CREATIVE_EXTENSIBILITY.md).
+
+## 10. 2026-12-09 저녁 진행 (genesis/integration-01)
+커밋: c8a1895 통합 → cac9556 샌드박스 → 21a08c1·(max-tokens) 벤치 조건 → eb17e17 조건 분석 → 8e81180 L2 결과. 상세 기록은 다음 세 곳이다.
+- [통합·계약·샌드박스](https://github.com/ronarkim-max/RENAT-AI/tree/genesis/integration-01/research/genesis/lce/integration-2026-12-09)
+- [Bench V2 조건 분리](https://github.com/ronarkim-max/RENAT-AI/tree/genesis/integration-01/research/genesis/g3/bench-v2-conditions-2026-12-09)
+- [LCE-001 v3.1](https://github.com/ronarkim-max/RENAT-AI/tree/genesis/integration-01/research/genesis/lce/lce001-runs-2026-12-09)
+
+**완료(실측):**
+- **§6-1 통합 완료.**
+  - 계약 사본은 Table `claude/v2-handoff-2026-12-09` d38264b와 바이트 동일하다(새 clone에서 확인).
+  - `.gitattributes`에 `contracts/lce-01/** -text`를 두어 CRLF 벡터를 보존한다.
+  - draft.1의 관측값 피드백은 공유 계약에 넣지 않고 `synth.py`(v3.1)로 옮겼다.
+  - Table conformance-cli 통과, digest 일치. Genesis 샌드박스와 참조 호스트 digest는 비교 가능 4건 일치. `test_table_link` E2E 통과.
+- **보안 결함 수정.** 기존 샌드박스에서 AI 생성 모듈이 저장소 전체(숨김 검사·참조 해법·잠금 평가)를 읽을 수 있었고, `/usr` 쓰기와 `/tmp` 실행도 됐다(적대적 시험으로 확인). Table과 같은 방식인 tmpfs 루트 + chroot + `env -i`로 바꿨고, 모듈 세션은 모듈·공유 호스트·task env만 본다. 탈출 시험 7종을 차단한다.
+- **Bench V2 조건 분리**(Qwen4B, PC GPU, 잠금 grader 불변):
+
+  | 조건 | 점수 | 유효 계획률 |
+  |---|---|---|
+  | B (thinking 끔) | 0.018 | 2.8% |
+  | **D (+ 일반 규칙 2문장)** | **0.134** | **22%** |
+  | E (+ 수리 2회, 비용 3배) | 0.043 | — |
+  | D+E | 0.107 | — |
+  | schema 끔 | **0** | — |
+  | A+D (thinking 켬) | 0.021 | 절단 27건 |
+
+  기존 실행도 모두 json_schema 제약이었다. 무효 계획은 JSON 형식 오류가 아니라 IR 의미 오류(포트·id·연결)이고, 12-05 보고의 "형식 오류"는 이 뜻으로 정정한다. thinking 효과는 max_tokens 1200 때문에 판정할 수 없다.
+- **LCE-001 v0 (개발 세트), Qwen4B synth-v3.1 전 5과제**:
+  - geom_buffer_area(shapely)가 **RENAT 합성 첫 독립 통과**다(숨김 검사 2/2, 재검증 2/2). 단 같은 과제 재실행은 실패했고, `vertices` 출력은 틀렸다(숨김 검사가 보지 않는 출력).
+  - lorenz는 creative-ready였지만 숨김 검사에서 방정식 오류가 잡혔다. 나머지 3과제는 실패했다.
+  - 과제당 12–17분, 거의 전부 모델 생성 시간이다(CPU 약 3.8 tok/s).
+- **컨테이너 OOM 원인 확인**: llama.cpp b12977 기본 `--cache-ram 8192`. `--cache-ram 0`이면 RSS 3.7–4.1 GB로 안정. PC 서버 작업(320, 330)에도 반영했다.
+- **Edge0 조사**(패키지 README·릴리스 노트):
+  - 145B/120B CUDA 빌드는 아키텍처 `75;86;89;120`이므로 GTX 1660 SUPER를 지원한다. 드라이버도 CUDA 13 지원으로 충족한다(610.88, CUDA 13.3).
+  - Toolkit 13이 필요한 이유는 `cublas64_13.dll` 하나뿐이다. PyPI `nvidia-cublas` 13.11.0.59에 win_amd64 wheel(382 MB)이 있어 **관리자 설치 없이 DLL을 확보할 가능성**이 있다. 미검증이다.
+  - Windows에서 SSD expert 스트리밍은 macOS만 명시돼 있고, v0.2.0 노트에는 145B/120B에 GPU 16 GiB·RAM 20 GiB 이상이 적혀 있다. 6 GB VRAM으로는 실행 불가 가능성이 높다(미실측).
+  - Edge0 35B는 CUDA 없이 CPU·Vulkan으로 실행된다.
+
+**실패·주의:**
+- PC 실행기가 장시간 실행 뒤 genesis 작업을 출력 없이 즉시 끝내는 상태가 됐다(304·305·306·307·310). 실행기 재시작으로 해소됐고, 원인은 미확인이다.
+- 개발 에이전트가 L2 실행 1의 통과 모듈 작업 폴더를 실수로 지웠다. 레지스트리 사본으로 복구했고 해시 일치를 확인했다.
+- 하네스 v4 후보: 프롬프트 skeleton의 예시 포트명(`x`, `y`)이 모델 출력에 새어 들어간다.
+
+**진행 중 (PC 대기열):**
+- 321: Bolt 74B 조건 D(no-think + rules)
+- 331·332: Qwen4B thinking ±rules, max_tokens 4096
+
+결과는 PC `renat-ai\var\pc\bv2-*.json`에 생기며, 회수해서 `bench-v2-conditions-2026-12-09/`에 추가한다.
+
+**다음 우선순위 (갱신):**
+1. 321·331·332를 회수하고, 같은 하네스(D)로 Bolt 대 Qwen을 비교한다.
+2. Bench V2: 포트·id를 스키마 enum으로 강제하는 제약 디코딩을 별도 조건으로 측정한다(모델 지능과 분리해 보고).
+3. holdout v1 사전등록(새 과제, 참조 해법은 저장소 밖). 그 뒤 Qwen·Bolt 같은 조건 L2를 실행한다. Bolt L2는 PC GPU가 필요하므로 WSL2 + 새 ro-root 샌드박스를 사용자 PC에서 실측한다(Table WSL2 방식 재사용, 새 권한 불필요 여부 확인).
+4. Edge0: `nvidia-cublas` wheel로 cuBLAS DLL만 프로젝트 폴더에 두고 `edge0-infer info`부터 시험한다. 관리자 설치 없음. 모델 다운로드(수십 GB)는 VRAM 요구를 확인한 뒤에만 한다.
+5. 하네스 v4: 예시 포트명 누출 제거, 약한 self-test 보강(관측 기반 특성 검사). holdout v1에서 v3.1과 비교한다.
