@@ -14,3 +14,4 @@
 | LCE-COMPAT-01 (12-09) | genesis/integration-01 ↔ Table d38264b, Linux | 계약 바이트 동일, conformance·digest 일치, E2E 통과 | Windows/WSL2 미검증 |
 
 원본 식별자는 [출처 목록](source-register.md) 참조. 다음 결과는 날짜, 커밋, 버전, 명령, 입력/출력 지문, 실측과 누락을 남긴다.
+| LCE-001-AI-v1 (12-10) | holdout v1(사전등록 d486e68, 참조 해법은 저장소 밖), synth-v3.2, Qwen4B CPU | 독립 통과 1/5(wavelet_energy, 첫 시도). rule30은 creative-ready였지만 숨김 0/2 | v1은 기준선으로 소진. 하네스 v4는 v0에서만 비교하고, 다음 독립 판정은 v2 |
