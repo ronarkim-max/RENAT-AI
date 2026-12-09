@@ -1,0 +1,59 @@
+{
+ "id": "self.watts_strogatz_graph_module",
+ "cases": [
+  {
+   "id": "test_complete_graph_limit",
+   "params": {
+    "nodes": 10,
+    "neighbors": 9,
+    "rewire": 0.0
+   },
+   "inputs": {},
+   "n": 1,
+   "rate_hz": 1.0,
+   "expect": {
+    "clustering": {
+     "check": "approx",
+     "value": 1.0,
+     "atol": 1e-06
+    }
+   }
+  },
+  {
+   "id": "test_zero_nodes",
+   "params": {
+    "nodes": 1,
+    "neighbors": 0,
+    "rewire": 0.0
+   },
+   "inputs": {},
+   "n": 1,
+   "rate_hz": 1.0,
+   "expect": {
+    "clustering": {
+     "check": "finite",
+     "value": 0.0
+    }
+   }
+  },
+  {
+   "id": "test_determinism",
+   "params": {
+    "nodes": 20,
+    "neighbors": 4,
+    "rewire": 0.5
+   },
+   "inputs": {},
+   "n": 1,
+   "rate_hz": 1.0,
+   "expect": {
+    "clustering": {
+     "check": "shape",
+     "shape": [
+      1
+     ]
+    }
+   }
+  }
+ ]
+}

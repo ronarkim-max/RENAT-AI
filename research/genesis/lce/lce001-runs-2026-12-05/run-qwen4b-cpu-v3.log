@@ -1,0 +1,45 @@
+{"task": "graph_ws_clustering", "status": "failed", "independently_verified": false, "attempts": 3, "wall_s": 668.4}
+Traceback (most recent call last):
+  File "/home/claude/renat-ai/scripts/lce001_run.py", line 157, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/renat-ai/scripts/lce001_run.py", line 133, in main
+    r = synth.synthesize(task["request"], be, library=task["library"], max_attempts=spec["budget"]["max_attempts"],
+                         wall_budget_s=spec["budget"]["wall_s_per_task"], out_root=out.parent / "modules" / task["id"],
+                         max_tokens=a.max_tokens, model_label=a.label)
+  File "/home/claude/renat-ai/genesis/synth.py", line 307, in synthesize
+    text = backend.chat(messages, max_tokens=max_tokens, temperature=temperature)
+  File "/home/claude/renat-ai/genesis/backends.py", line 117, in chat
+    data = self._post("/chat/completions", {"model": self.model, "temperature": temperature, "max_tokens": max_tokens,
+                                            "messages": messages})
+  File "/home/claude/renat-ai/genesis/backends.py", line 143, in _post
+    return self._send(req)
+           ~~~~~~~~~~^^^^^
+  File "/home/claude/renat-ai/genesis/backends.py", line 150, in _send
+    with urllib.request.urlopen(req, timeout=self.timeout_s) as r:
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/urllib/request.py", line 189, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/urllib/request.py", line 489, in open
+    response = self._open(req, data)
+  File "/usr/local/lib/python3.13/urllib/request.py", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/usr/local/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/usr/local/lib/python3.13/urllib/request.py", line 1360, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/urllib/request.py", line 1335, in do_open
+    r = h.getresponse()
+  File "/usr/local/lib/python3.13/http/client.py", line 1478, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/client.py", line 312, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response

@@ -1,0 +1,13 @@
+﻿{
+    "status":  "ok",
+    "seconds":  567.2,
+    "id":  "120-fetch-bolt74b",
+    "result":  {
+                   "sha256":  "91d63363e782c8a3d5f4be42816eba8e0d42dd2530bd07a7d0d2dc440599af75",
+                   "bytes":  22018326528,
+                   "path":  "D:\\renat-models\\bolt74b\\NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.gguf",
+                   "free_gb_after":  259,
+                   "url":  "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF/resolve/e0fecb69cb3e5e4c5e8a056fa2aec98c78e91246/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.gguf",
+                   "seconds":  543.8
+               }
+}

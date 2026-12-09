@@ -1,0 +1,139 @@
+{
+ "lce": "01-draft.1",
+ "module": {
+  "id": "synth.lowpass_filter",
+  "version": "0.1.0",
+  "hash": "5fb03c1ce2ce5098dbb31ea360a5d6f37c8d83ee46b04841ceea8d9048f326b3",
+  "title": "Streaming Low-Pass Filter"
+ },
+ "source": {
+  "files": [
+   {
+    "path": "module.py",
+    "sha256": "b309a3a1f878a14830a8a073d3f0a01c0ce2d942cc1ef0f7a82a5124e2bc2546"
+   }
+  ],
+  "entrypoint": "module:LowPassFilter",
+  "runtime": "python3",
+  "abi": "renat-module-py/0"
+ },
+ "capabilities": [
+  "signal_processing",
+  "filtering",
+  "stateful_processing"
+ ],
+ "project_revision": null,
+ "dependencies": {
+  "lock": [
+   {
+    "name": "numpy",
+    "version": "2.5.3",
+    "platform": "any",
+    "sha256": null,
+    "license": "BSD-3-Clause"
+   },
+   {
+    "name": "numpy",
+    "version": "2.4.6",
+    "platform": "manylinux_2_27_x86_64.manylinux_2_28_x86_64",
+    "sha256": "a7830bab239b79cda9c08c2da014761cafb48da6150e1da17ac06283f43b6089",
+    "license": "see wheel metadata (unverified)"
+   },
+   {
+    "name": "scipy",
+    "version": "1.15.3",
+    "platform": "manylinux_2_17_x86_64.manylinux2014_x86_64",
+    "sha256": "c9deabd6d547aee2c9a81dee6cc96c6d7e9a9b1953f74850c179f91fdc729cb7",
+    "license": "see wheel metadata (unverified)"
+   }
+  ]
+ },
+ "rights": {
+  "license": "LicenseRef-owner-pending",
+  "author": "RENAT AI synthesis (qwen3.5-4b-q4km(ggml-org@8d43d97)/llama.cpp-b12977/cpu-2t/no-think)",
+  "provenance": "generated from a natural-language request; library code not copied",
+  "trust": "ai-generated"
+ },
+ "permissions": {
+  "network": false,
+  "filesystem": "none",
+  "subprocess": false,
+  "devices": []
+ },
+ "resources": {
+  "cpu_s": 60,
+  "mem_mb": 2048,
+  "wall_s": 120
+ },
+ "side_effects": [],
+ "ports": [
+  {
+   "id": "x",
+   "direction": "in",
+   "type": "signal",
+   "unit": "volts",
+   "time_domain": "control",
+   "rate_hz": null,
+   "timestamp": "sample-index",
+   "latency_s": 0,
+   "buffering": "block"
+  },
+  {
+   "id": "y",
+   "direction": "out",
+   "type": "signal",
+   "unit": "volts",
+   "time_domain": "control",
+   "rate_hz": null,
+   "timestamp": "sample-index",
+   "latency_s": 0,
+   "buffering": "block"
+  }
+ ],
+ "parameters": [
+  {
+   "id": "cutoff_hz",
+   "type": "number",
+   "default": 5.0,
+   "update": "live",
+   "modulatable": true,
+   "range": [
+    0.0,
+    1000.0
+   ],
+   "unit": "hertz"
+  },
+  {
+   "id": "order",
+   "type": "integer",
+   "default": 4,
+   "update": "live",
+   "modulatable": true,
+   "range": [
+    1,
+    10
+   ],
+   "unit": "dimensionless"
+  }
+ ],
+ "lifecycle": {
+  "supports": [
+   "init",
+   "step"
+  ],
+  "modes": [
+   "offline",
+   "batch"
+  ],
+  "deterministic": true,
+  "seed": "init seed",
+  "state_migration": "reset"
+ },
+ "tests": [
+  {
+   "id": "fixture.json",
+   "kind": "self-test (model-written, not independent)"
+  }
+ ],
+ "evidence": []
+}

@@ -1,0 +1,13 @@
+﻿{
+    "status":  "ok",
+    "seconds":  344.7,
+    "id":  "140-fetch-qwen4b-q4km",
+    "result":  {
+                   "sha256":  "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+                   "bytes":  3032091584,
+                   "path":  "D:\\renat-models\\qwen4b\\Qwen3.5-4B-Q4_K_M.gguf",
+                   "free_gb_after":  256.2,
+                   "url":  "https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/resolve/8d43d974efc48399cb58957ad49c8b26bf5a109c/Qwen3.5-4B-Q4_K_M.gguf",
+                   "seconds":  341.4
+               }
+}

@@ -1,0 +1,124 @@
+
+Command Line: C:\Users\User\AI-Work\renat-pc\tools\diskspd\amd64\diskspd.exe -c4G -d20 -b256K -r -o16 -t4 -w0 -Sh -L D:\renat-models\diskspd-test.dat
+
+Input parameters:
+
+  timespan:   1
+  -------------
+    duration: 20s
+    warm up time: 5s
+    cool down time: 0s
+    measuring latency
+    random seed: 0
+    affinity assignment: cpu order, fill groups, P-cores first
+    buffer separation: thread optimized (16MiB)
+    path: 'D:\renat-models\diskspd-test.dat'
+      think time: 0ms
+      burst size: 0
+      software cache disabled
+      hardware write cache disabled, writethrough on
+      performing read test
+      block size: 256KiB
+      using random I/O (alignment: 256KiB)
+      number of outstanding I/O operations per thread: 16
+      threads per file: 4
+      using I/O Completion Ports
+      IO priority: normal
+
+System information:
+
+  computer name:        DESKTOP-NLRIIQA
+  processor name:       12th Gen Intel(R) Core(TM) i5-12400F
+  start time:           2026/12/05 12:44:57 UTC
+  active power scheme:  최고의 성능 (e0787763-2eab-4c13-8bed-618915cd5f9e)
+  page size:            4KiB
+
+  cpu count:            12
+  core count:           6
+  group count:          1
+  node count:           1
+  socket count:         1
+  heterogeneous cores:  n
+
+  cache information:
+
+    Cache |   Size   | Line  | Assoc  | CPU
+    -------------------------------------------------------
+    L1d   |    48KiB |   64B | 12-way | 0-11 (per core)
+    L1i   |    32KiB |   64B |  8-way | 0-11 (per core)
+    L2    |  1.25MiB |   64B | 10-way | 0-11 (per core)
+    L3    |    18MiB |   64B | 12-way | 0-11
+
+Results for timespan 1:
+*******************************************************************************
+
+actual test time:	20.00s
+thread count:		4
+
+effective affinity (cpu): 0-3
+
+Core | CPU |  Usage |  User  | Kernel |  Idle
+-----------------------------------------------
+    0|    0|  47.66%|   9.06%|  38.59%|  52.34%
+    0|    1|  39.14%|   8.20%|  30.94%|  60.86%
+    1|    2|  49.53%|  10.08%|  39.45%|  50.47%
+    1|    3|  31.88%|   8.59%|  23.28%|  68.12%
+    2|    4|  32.11%|   7.11%|  25.00%|  67.89%
+    2|    5|  19.84%|   5.31%|  14.53%|  80.16%
+    3|    6|  16.28%|   3.29%|  12.99%|  83.72%
+    3|    7|   9.62%|   2.27%|   7.36%|  90.38%
+    4|    8|   5.16%|   0.63%|   4.54%|  94.84%
+    4|    9|   2.65%|   0.62%|   2.03%|  97.35%
+    5|   10|   1.49%|   0.39%|   1.09%|  98.51%
+    5|   11|   0.94%|   0.31%|   0.63%|  99.06%
+-----------------------------------------------
+       avg.|  21.36%|   4.66%|  16.70%|  78.64%
+
+Total IO
+thread |       bytes     |     I/Os     |    MiB/s   |  I/O per s |  AvgLat  | LatStdDev |  file
+-----------------------------------------------------------------------------------------------------
+     0 |     15441592320 |        58905 |     736.31 |    2945.24 |    5.411 |     1.267 | D:\renat-models\diskspd-test.dat (4GiB)
+     1 |     15379202048 |        58667 |     733.34 |    2933.34 |    5.437 |     1.357 | D:\renat-models\diskspd-test.dat (4GiB)
+     2 |     15257567232 |        58203 |     727.54 |    2910.14 |    5.484 |     1.485 | D:\renat-models\diskspd-test.dat (4GiB)
+     3 |     15433465856 |        58874 |     735.92 |    2943.69 |    5.423 |     1.308 | D:\renat-models\diskspd-test.dat (4GiB)
+-----------------------------------------------------------------------------------------------------
+total:       61511827456 |       234649 |    2933.11 |   11732.42 |    5.439 |     1.357
+
+Read IO
+thread |       bytes     |     I/Os     |    MiB/s   |  I/O per s |  AvgLat  | LatStdDev |  file
+-----------------------------------------------------------------------------------------------------
+     0 |     15441592320 |        58905 |     736.31 |    2945.24 |    5.411 |     1.267 | D:\renat-models\diskspd-test.dat (4GiB)
+     1 |     15379202048 |        58667 |     733.34 |    2933.34 |    5.437 |     1.357 | D:\renat-models\diskspd-test.dat (4GiB)
+     2 |     15257567232 |        58203 |     727.54 |    2910.14 |    5.484 |     1.485 | D:\renat-models\diskspd-test.dat (4GiB)
+     3 |     15433465856 |        58874 |     735.92 |    2943.69 |    5.423 |     1.308 | D:\renat-models\diskspd-test.dat (4GiB)
+-----------------------------------------------------------------------------------------------------
+total:       61511827456 |       234649 |    2933.11 |   11732.42 |    5.439 |     1.357
+
+Write IO
+thread |       bytes     |     I/Os     |    MiB/s   |  I/O per s |  AvgLat  | LatStdDev |  file
+-----------------------------------------------------------------------------------------------------
+     0 |               0 |            0 |       0.00 |       0.00 |    0.000 |       N/A | D:\renat-models\diskspd-test.dat (4GiB)
+     1 |               0 |            0 |       0.00 |       0.00 |    0.000 |       N/A | D:\renat-models\diskspd-test.dat (4GiB)
+     2 |               0 |            0 |       0.00 |       0.00 |    0.000 |       N/A | D:\renat-models\diskspd-test.dat (4GiB)
+     3 |               0 |            0 |       0.00 |       0.00 |    0.000 |       N/A | D:\renat-models\diskspd-test.dat (4GiB)
+-----------------------------------------------------------------------------------------------------
+total:                 0 |            0 |       0.00 |       0.00 |    0.000 |       N/A
+
+Total latency distribution:
+  %-ile |  Read (ms) | Write (ms) | Total (ms)
+----------------------------------------------
+    min |      1.217 |        N/A |      1.217
+   25th |      5.081 |        N/A |      5.081
+   50th |      5.201 |        N/A |      5.201
+   75th |      5.347 |        N/A |      5.347
+   90th |      6.264 |        N/A |      6.264
+   95th |      7.624 |        N/A |      7.624
+   99th |      9.692 |        N/A |      9.692
+3-nines |     21.039 |        N/A |     21.039
+4-nines |     39.487 |        N/A |     39.487
+5-nines |     46.086 |        N/A |     46.086
+6-nines |     46.188 |        N/A |     46.188
+7-nines |     46.188 |        N/A |     46.188
+8-nines |     46.188 |        N/A |     46.188
+9-nines |     46.188 |        N/A |     46.188
+    max |     46.188 |        N/A |     46.188

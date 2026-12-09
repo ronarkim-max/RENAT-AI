@@ -1,0 +1,118 @@
+
+Command Line: C:\Users\User\AI-Work\renat-pc\tools\diskspd\amd64\diskspd.exe -c4G -d20 -b1M -o8 -t2 -w0 -Sh -L D:\renat-models\diskspd-test.dat
+
+Input parameters:
+
+  timespan:   1
+  -------------
+    duration: 20s
+    warm up time: 5s
+    cool down time: 0s
+    measuring latency
+    random seed: 0
+    affinity assignment: cpu order, fill groups, P-cores first
+    buffer separation: thread optimized (16MiB)
+    path: 'D:\renat-models\diskspd-test.dat'
+      think time: 0ms
+      burst size: 0
+      software cache disabled
+      hardware write cache disabled, writethrough on
+      performing read test
+      block size: 1MiB
+      using sequential I/O (stride: 1MiB)
+      number of outstanding I/O operations per thread: 8
+      threads per file: 2
+      using I/O Completion Ports
+      IO priority: normal
+
+System information:
+
+  computer name:        DESKTOP-NLRIIQA
+  processor name:       12th Gen Intel(R) Core(TM) i5-12400F
+  start time:           2026/12/05 12:44:29 UTC
+  active power scheme:  최고의 성능 (e0787763-2eab-4c13-8bed-618915cd5f9e)
+  page size:            4KiB
+
+  cpu count:            12
+  core count:           6
+  group count:          1
+  node count:           1
+  socket count:         1
+  heterogeneous cores:  n
+
+  cache information:
+
+    Cache |   Size   | Line  | Assoc  | CPU
+    -------------------------------------------------------
+    L1d   |    48KiB |   64B | 12-way | 0-11 (per core)
+    L1i   |    32KiB |   64B |  8-way | 0-11 (per core)
+    L2    |  1.25MiB |   64B | 10-way | 0-11 (per core)
+    L3    |    18MiB |   64B | 12-way | 0-11
+
+Results for timespan 1:
+*******************************************************************************
+
+actual test time:	20.00s
+thread count:		2
+
+effective affinity (cpu): 0-1
+
+Core | CPU |  Usage |  User  | Kernel |  Idle
+-----------------------------------------------
+    0|    0|  34.45%|   8.44%|  26.02%|  65.55%
+    0|    1|  28.12%|   8.91%|  19.22%|  71.88%
+    1|    2|  31.48%|   9.77%|  21.72%|  68.52%
+    1|    3|  24.53%|   7.34%|  17.19%|  75.47%
+    2|    4|  18.89%|   5.00%|  13.90%|  81.11%
+    2|    5|  12.31%|   3.27%|   9.04%|  87.69%
+    3|    6|  10.06%|   2.57%|   7.49%|  89.94%
+    3|    7|   5.85%|   1.56%|   4.29%|  94.15%
+    4|    8|   2.97%|   0.47%|   2.50%|  97.03%
+    4|    9|   1.79%|   0.31%|   1.48%|  98.21%
+    5|   10|   1.09%|   0.39%|   0.70%|  98.91%
+    5|   11|   0.94%|   0.16%|   0.78%|  99.06%
+-----------------------------------------------
+       avg.|  14.38%|   4.02%|  10.36%|  85.62%
+
+Total IO
+thread |       bytes     |     I/Os     |    MiB/s   |  I/O per s |  AvgLat  | LatStdDev |  file
+-----------------------------------------------------------------------------------------------------
+     0 |     35622223872 |        33972 |    1698.56 |    1698.56 |    4.694 |     0.739 | D:\renat-models\diskspd-test.dat (4GiB)
+     1 |     35139878912 |        33512 |    1675.56 |    1675.56 |    4.760 |     1.042 | D:\renat-models\diskspd-test.dat (4GiB)
+-----------------------------------------------------------------------------------------------------
+total:       70762102784 |        67484 |    3374.13 |    3374.13 |    4.727 |     0.903
+
+Read IO
+thread |       bytes     |     I/Os     |    MiB/s   |  I/O per s |  AvgLat  | LatStdDev |  file
+-----------------------------------------------------------------------------------------------------
+     0 |     35622223872 |        33972 |    1698.56 |    1698.56 |    4.694 |     0.739 | D:\renat-models\diskspd-test.dat (4GiB)
+     1 |     35139878912 |        33512 |    1675.56 |    1675.56 |    4.760 |     1.042 | D:\renat-models\diskspd-test.dat (4GiB)
+-----------------------------------------------------------------------------------------------------
+total:       70762102784 |        67484 |    3374.13 |    3374.13 |    4.727 |     0.903
+
+Write IO
+thread |       bytes     |     I/Os     |    MiB/s   |  I/O per s |  AvgLat  | LatStdDev |  file
+-----------------------------------------------------------------------------------------------------
+     0 |               0 |            0 |       0.00 |       0.00 |    0.000 |       N/A | D:\renat-models\diskspd-test.dat (4GiB)
+     1 |               0 |            0 |       0.00 |       0.00 |    0.000 |       N/A | D:\renat-models\diskspd-test.dat (4GiB)
+-----------------------------------------------------------------------------------------------------
+total:                 0 |            0 |       0.00 |       0.00 |    0.000 |       N/A
+
+Total latency distribution:
+  %-ile |  Read (ms) | Write (ms) | Total (ms)
+----------------------------------------------
+    min |      0.515 |        N/A |      0.515
+   25th |      4.677 |        N/A |      4.677
+   50th |      4.691 |        N/A |      4.691
+   75th |      4.722 |        N/A |      4.722
+   90th |      4.964 |        N/A |      4.964
+   95th |      5.541 |        N/A |      5.541
+   99th |      6.880 |        N/A |      6.880
+3-nines |     18.573 |        N/A |     18.573
+4-nines |     28.691 |        N/A |     28.691
+5-nines |     31.029 |        N/A |     31.029
+6-nines |     31.029 |        N/A |     31.029
+7-nines |     31.029 |        N/A |     31.029
+8-nines |     31.029 |        N/A |     31.029
+9-nines |     31.029 |        N/A |     31.029
+    max |     31.029 |        N/A |     31.029

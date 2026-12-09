@@ -1,0 +1,166 @@
+2026-12-04T23:13:34.3115127+09:00 runner started at C:\Users\User\AI-Work\renat-pc (pid 2700)
+2026-12-04T23:13:34.5050882+09:00 job 001-probe type=probe start
+2026-12-04T23:13:39.4575413+09:00 job 001-probe ok
+2026-12-04T23:13:39.4725403+09:00 job 002-llama-releases type=fetch_json start
+2026-12-04T23:13:41.3539650+09:00 job 002-llama-releases ok
+2026-12-04T23:13:41.3659631+09:00 job 003-diskspd-release type=fetch_json start
+2026-12-04T23:13:41.6514147+09:00 job 003-diskspd-release ok
+2026-12-04T23:13:41.6634138+09:00 job 004-bolt-files type=fetch_json start
+2026-12-04T23:13:41.9214372+09:00 job 004-bolt-files ok
+2026-12-04T23:13:41.9324386+09:00 job 005-edge0-145b-files type=fetch_json start
+2026-12-04T23:13:42.1790130+09:00 job 005-edge0-145b-files ok
+2026-12-04T23:13:42.1934044+09:00 job 006-qwen4b-files type=fetch_json start
+2026-12-04T23:13:42.4252174+09:00 job 006-qwen4b-files error: {"error":"Invalid username or password."}
+2026-12-04T23:13:42.4357276+09:00 job 007-qwen9b-files type=fetch_json start
+2026-12-04T23:13:42.6377783+09:00 job 007-qwen9b-files error: {"error":"Invalid username or password."}
+2026-12-04T23:13:42.6507927+09:00 job 008-edge0-releases type=fetch_json start
+2026-12-04T23:13:43.0818605+09:00 job 008-edge0-releases ok
+2026-12-04T23:14:46.1529706+09:00 runner stopped
+2026-12-04T23:18:26.6393346+09:00 runner started at C:\Users\User\AI-Work\renat-pc (pid 69336), models at D:\renat-models
+2026-12-04T23:18:26.7403558+09:00 job 010-fetch-llama type=fetch start
+2026-12-04T23:18:26.9874295+09:00 job 010-fetch-llama error:   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-04T23:18:27.0024298+09:00 job 011-fetch-cudart type=fetch start
+2026-12-04T23:18:27.0839403+09:00 job 011-fetch-cudart error:   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-04T23:18:27.0969408+09:00 job 012-unzip-llama type=unzip start
+2026-12-04T23:18:27.4124802+09:00 job 012-unzip-llama error: 'C:\Users\User\AI-Work\renat-pc\tools\llama-b12977-cuda12.4.zip' 경로가 없거나 유효한 파일 시스템 경로가 아닙니다.
+2026-12-04T23:18:27.4449890+09:00 job 013-unzip-cudart type=unzip start
+2026-12-04T23:18:27.4859961+09:00 job 013-unzip-cudart error: 'C:\Users\User\AI-Work\renat-pc\tools\cudart-cuda12.4.zip' 경로가 없거나 유효한 파일 시스템 경로가 아닙니다.
+2026-12-04T23:18:27.5174959+09:00 job 014-fetch-diskspd type=fetch start
+2026-12-04T23:18:27.6110040+09:00 job 014-fetch-diskspd error:   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-04T23:18:27.6490066+09:00 job 015-unzip-diskspd type=unzip start
+2026-12-04T23:18:27.7120196+09:00 job 015-unzip-diskspd error: 'C:\Users\User\AI-Work\renat-pc\tools\diskspd.zip' 경로가 없거나 유효한 파일 시스템 경로가 아닙니다.
+2026-12-04T23:18:27.7390182+09:00 job 016-llama-version type=run start
+2026-12-04T23:18:27.7770734+09:00 job 016-llama-version error: tool not installed: llama-cli.exe
+2026-12-04T23:18:27.8140736+09:00 job 017-llama-devices type=run start
+2026-12-04T23:18:27.8550889+09:00 job 017-llama-devices error: tool not installed: llama-bench.exe
+2026-12-04T23:18:27.8930894+09:00 job 018-search-ggml-org type=fetch_json start
+2026-12-04T23:18:28.2531812+09:00 job 018-search-ggml-org ok
+2026-12-04T23:18:28.2921804+09:00 job 019-search-nvidia-bolt type=fetch_json start
+2026-12-04T23:18:28.6032961+09:00 job 019-search-nvidia-bolt ok
+2026-12-04T23:18:28.6478048+09:00 job 020-fetch-bolt74b type=fetch start
+2026-12-04T23:18:28.8409329+09:00 job 020-fetch-bolt74b error:   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-04T23:18:28.8809446+09:00 job 021-fetch-bolt74b-license type=fetch start
+2026-12-04T23:18:29.0084630+09:00 job 021-fetch-bolt74b-license error:   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-04T23:19:47.1387711+09:00 job 030-self-update type=self_update start
+2026-12-04T23:19:47.1702741+09:00 self-update: restarting
+2026-12-04T23:19:47.9903844+09:00 runner started at C:\Users\User\AI-Work\renat-pc (pid 59872), models at D:\renat-models
+2026-12-04T23:19:48.0618825+09:00 job 110-fetch-llama type=fetch start
+2026-12-04T23:20:25.8501770+09:00 job 110-fetch-llama ok
+2026-12-04T23:20:25.8656753+09:00 job 111-fetch-cudart type=fetch start
+2026-12-04T23:21:05.4407613+09:00 job 111-fetch-cudart ok
+2026-12-04T23:21:05.4462614+09:00 job 112-unzip-llama type=unzip start
+2026-12-04T23:21:13.4922063+09:00 job 112-unzip-llama ok
+2026-12-04T23:21:13.4992158+09:00 job 113-unzip-cudart type=unzip start
+2026-12-04T23:21:19.1301564+09:00 job 113-unzip-cudart ok
+2026-12-04T23:21:19.1356590+09:00 job 114-fetch-diskspd type=fetch start
+2026-12-04T23:21:20.2068403+09:00 job 114-fetch-diskspd ok
+2026-12-04T23:21:20.2128412+09:00 job 115-unzip-diskspd type=unzip start
+2026-12-04T23:21:20.3158685+09:00 job 115-unzip-diskspd ok
+2026-12-04T23:21:20.3233816+09:00 job 116-llama-version type=run start
+2026-12-04T23:21:20.5075484+09:00 job 116-llama-version ok
+2026-12-04T23:21:20.5125476+09:00 job 117-llama-devices type=run start
+2026-12-04T23:21:21.7443336+09:00 job 117-llama-devices ok
+2026-12-04T23:21:21.7523355+09:00 job 120-fetch-bolt74b type=fetch start
+2026-12-05T21:28:06.8138283+09:00 runner started at C:\Users\User\AI-Work\renat-pc (pid 66076), models at D:\renat-models
+2026-12-05T21:28:06.9540040+09:00 job 120-fetch-bolt74b type=fetch start
+2026-12-05T21:37:34.1499531+09:00 job 120-fetch-bolt74b ok
+2026-12-05T21:37:34.1699667+09:00 job 121-fetch-bolt74b-license type=fetch start
+2026-12-05T21:37:35.2419695+09:00 job 121-fetch-bolt74b-license error: curl exit -1073741502: 
+2026-12-05T21:37:35.2553898+09:00 job 122-files-qwen4b type=fetch_json start
+2026-12-05T21:37:35.5651582+09:00 job 122-files-qwen4b error: 콘솔 출력 버퍼 정보를 가져오는 동안 Win32 내부 오류 "파이프의 다른 끝에 프로세스가 없습니다" 0xE9이(가) 발생했습니다. Microsoft 고객 지원 서비스에 문의하십시오.
+2026-12-05T21:37:35.5756650+09:00 job 123-files-qwen35b type=fetch_json start
+2026-12-05T21:37:35.7962724+09:00 job 123-files-qwen35b error: 콘솔 출력 버퍼 정보를 가져오는 동안 Win32 내부 오류 "파이프의 다른 끝에 프로세스가 없습니다" 0xE9이(가) 발생했습니다. Microsoft 고객 지원 서비스에 문의하십시오.
+2026-12-05T21:37:35.8097924+09:00 job 124-files-boltE4B type=fetch_json start
+2026-12-05T21:37:36.0532860+09:00 job 124-files-boltE4B error: 콘솔 출력 버퍼 정보를 가져오는 동안 Win32 내부 오류 "파이프의 다른 끝에 프로세스가 없습니다" 0xE9이(가) 발생했습니다. Microsoft 고객 지원 서비스에 문의하십시오.
+2026-12-05T21:37:36.0658036+09:00 job 125-files-bolt-lilicorr type=fetch_json start
+2026-12-05T21:37:36.2973462+09:00 job 125-files-bolt-lilicorr error: 콘솔 출력 버퍼 정보를 가져오는 동안 Win32 내부 오류 "파이프의 다른 끝에 프로세스가 없습니다" 0xE9이(가) 발생했습니다. Microsoft 고객 지원 서비스에 문의하십시오.
+2026-12-05T21:37:36.3098549+09:00 job 126-files-edge0-120b type=fetch_json start
+2026-12-05T21:37:36.5236170+09:00 job 126-files-edge0-120b error: 콘솔 출력 버퍼 정보를 가져오는 동안 Win32 내부 오류 "파이프의 다른 끝에 프로세스가 없습니다" 0xE9이(가) 발생했습니다. Microsoft 고객 지원 서비스에 문의하십시오.
+2026-12-05T21:37:36.5381320+09:00 job 130-self-update type=self_update start
+2026-12-05T21:37:36.5531717+09:00 self-update: restarting
+2026-12-05T21:37:37.6194056+09:00 runner started at C:\Users\User\AI-Work\renat-pc (pid 58284), models at D:\renat-models
+2026-12-05T21:37:37.7085355+09:00 job 131-pip type=pip_install start
+2026-12-05T21:37:53.7783037+09:00 job 131-pip ok
+2026-12-05T21:37:53.7943273+09:00 job 132-ls-models type=ls_models start
+2026-12-05T21:37:53.8353678+09:00 job 132-ls-models ok
+2026-12-05T21:37:53.8473793+09:00 job 133-fetch-llama-vulkan type=fetch start
+2026-12-05T21:37:58.1824332+09:00 job 133-fetch-llama-vulkan ok
+2026-12-05T21:37:58.1959413+09:00 job 134-unzip-llama-vulkan type=unzip start
+2026-12-05T21:37:59.8688861+09:00 job 134-unzip-llama-vulkan ok
+2026-12-05T21:37:59.8809086+09:00 job 135-fetch-edge0-win type=fetch start
+2026-12-05T21:38:31.2925691+09:00 job 135-fetch-edge0-win ok
+2026-12-05T21:38:31.3045772+09:00 job 136-unzip-edge0 type=unzip start
+2026-12-05T21:38:43.3407173+09:00 job 136-unzip-edge0 ok
+2026-12-05T21:38:43.3572972+09:00 job 140-fetch-qwen4b-q4km type=fetch start
+2026-12-05T21:44:28.0714880+09:00 job 140-fetch-qwen4b-q4km ok
+2026-12-05T21:44:28.0850142+09:00 job 141-fetch-qwen4b-readme type=fetch start
+2026-12-05T21:44:29.1488098+09:00 job 141-fetch-qwen4b-readme ok
+2026-12-05T21:44:29.1613292+09:00 job 142-diskspd-seqread type=run start
+2026-12-05T21:44:57.7805530+09:00 job 142-diskspd-seqread ok
+2026-12-05T21:44:57.7945659+09:00 job 143-diskspd-randread type=run start
+2026-12-05T21:45:29.4742553+09:00 job 143-diskspd-randread ok
+2026-12-05T21:45:29.4867730+09:00 job 144-bench-qwen4b type=run start
+2026-12-05T21:48:09.9285591+09:00 job 144-bench-qwen4b ok
+2026-12-05T21:48:09.9685921+09:00 job 145-bench-bolt74b-cpumoe type=run start
+2026-12-05T21:48:10.3194757+09:00 job 145-bench-bolt74b-cpumoe ok
+2026-12-05T21:48:10.3344944+09:00 job 146-bench-bolt74b-ncmoe type=run start
+2026-12-05T21:48:10.5501981+09:00 job 146-bench-bolt74b-ncmoe ok
+2026-12-05T21:48:10.5632070+09:00 job 150-server-qwen4b type=server_start start
+2026-12-05T21:48:15.8963855+09:00 job 150-server-qwen4b ok
+2026-12-05T21:48:15.9264324+09:00 job 151-chat-ko type=http start
+2026-12-05T21:48:51.9252804+09:00 job 151-chat-ko ok
+2026-12-05T21:48:51.9382951+09:00 job 152-bench-v2-qwen4b type=genesis start
+2026-12-05T22:00:40.4813597+09:00 job 152-bench-v2-qwen4b ok
+2026-12-05T22:00:40.5214080+09:00 job 153-ls-models type=ls_models start
+2026-12-05T22:00:40.5559418+09:00 job 153-ls-models ok
+2026-12-05T22:00:43.5758870+09:00 job 140b-fetch-bolt74b-license type=fetch start
+2026-12-05T22:00:44.7186560+09:00 job 140b-fetch-bolt74b-license ok
+2026-12-05T22:00:44.7266666+09:00 job 140b-files-boltE4B type=fetch_json start
+2026-12-05T22:00:45.0633485+09:00 job 140b-files-boltE4B ok
+2026-12-05T22:00:45.0693573+09:00 job 140b-files-bolt-lilicorr type=fetch_json start
+2026-12-05T22:00:45.3190752+09:00 job 140b-files-bolt-lilicorr ok
+2026-12-05T22:00:45.3266000+09:00 job 140b-files-edge0-120b type=fetch_json start
+2026-12-05T22:00:45.5768460+09:00 job 140b-files-edge0-120b ok
+2026-12-05T22:00:45.5858537+09:00 job 140b-files-qwen35b type=fetch_json start
+2026-12-05T22:00:45.8148258+09:00 job 140b-files-qwen35b ok
+2026-12-05T22:00:45.8283496+09:00 job 140b-files-qwen4b type=fetch_json start
+2026-12-05T22:00:46.0535602+09:00 job 140b-files-qwen4b ok
+2026-12-05T22:11:40.8572141+09:00 job 160-server-stop type=server_stop start
+2026-12-05T22:11:40.8767814+09:00 job 160-server-stop ok
+2026-12-05T22:11:40.8932947+09:00 job 161-bench-bolt74b-cpumoe type=run start
+2026-12-05T22:14:10.0370729+09:00 job 161-bench-bolt74b-cpumoe ok
+2026-12-05T22:14:10.0621006+09:00 job 162-bench-bolt74b-ncmoe type=run start
+2026-12-05T22:14:16.1012216+09:00 job 162-bench-bolt74b-ncmoe ok
+2026-12-05T22:14:16.1212487+09:00 job 170-server-qwen4b-nothink type=server_start start
+2026-12-05T22:14:20.3060800+09:00 job 170-server-qwen4b-nothink ok
+2026-12-05T22:14:23.3362565+09:00 job 171-chat-ko type=http start
+2026-12-05T22:14:27.5089989+09:00 job 171-chat-ko ok
+2026-12-05T22:14:27.5160103+09:00 job 172-bench-v2-qwen4b type=genesis start
+2026-12-05T22:20:22.4809334+09:00 job 172-bench-v2-qwen4b ok
+2026-12-05T22:23:07.6905906+09:00 job 180-server-stop type=server_stop start
+2026-12-05T22:23:07.7045981+09:00 job 180-server-stop ok
+2026-12-05T22:23:07.7181132+09:00 job 181-bench-bolt74b-allcpu-long type=run start
+2026-12-05T22:24:45.5808003+09:00 job 181-bench-bolt74b-allcpu-long ok
+2026-12-05T22:24:45.6133330+09:00 job 182-bench-bolt74b-ncmoe88 type=run start
+2026-12-05T22:25:33.5063047+09:00 job 182-bench-bolt74b-ncmoe88 ok
+2026-12-05T22:25:33.5483414+09:00 job 183-bench-bolt74b-ncmoe80 type=run start
+2026-12-05T22:26:40.8909324+09:00 job 183-bench-bolt74b-ncmoe80 ok
+2026-12-05T22:26:40.9369817+09:00 job 184-bench-bolt74b-ncmoe72 type=run start
+2026-12-05T22:27:53.1318289+09:00 job 184-bench-bolt74b-ncmoe72 ok
+2026-12-05T22:27:53.1713748+09:00 job 185-bench-bolt74b-ncmoe64 type=run start
+2026-12-05T22:29:09.6609906+09:00 job 185-bench-bolt74b-ncmoe64 ok
+2026-12-05T22:29:09.7085035+09:00 job 189-server-qwen4b-nothink type=server_start start
+2026-12-05T22:29:14.4707142+09:00 job 189-server-qwen4b-nothink ok
+2026-12-05T22:36:23.9640522+09:00 job 190-server-bolt74b type=server_start start
+2026-12-05T22:37:00.0814783+09:00 job 190-server-bolt74b ok
+2026-12-05T22:37:00.1039768+09:00 job 191-chat-ko-bolt type=http start
+2026-12-05T22:38:03.7939810+09:00 job 191-chat-ko-bolt ok
+2026-12-05T22:38:03.8370104+09:00 job 192-bench-v2-bolt74b type=genesis start
+2026-12-05T22:40:48.8281459+09:00 job 192-bench-v2-bolt74b ok
+2026-12-05T22:40:59.0482208+09:00 runner started at C:\Users\User\AI-Work\renat-pc (pid 644), models at D:\renat-models
+2026-12-05T22:40:59.2365251+09:00 job 200-server-bolt74b type=server_start start
+2026-12-05T22:41:10.6022149+09:00 job 200-server-bolt74b ok
+2026-12-05T22:41:10.6257372+09:00 job 201-chat-ko-bolt-nothink type=http start
+2026-12-05T22:42:15.6294148+09:00 job 201-chat-ko-bolt-nothink ok
+2026-12-05T22:42:15.6894771+09:00 job 202-bench-v2-bolt74b-nothink type=genesis start
+2026-12-05T23:39:14.3677311+09:00 job 202-bench-v2-bolt74b-nothink ok

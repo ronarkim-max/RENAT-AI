@@ -1,0 +1,11 @@
+﻿{
+    "status":  "ok",
+    "seconds":  4.2,
+    "id":  "171-chat-ko",
+    "result":  {
+                   "body":  "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"**1. 장면: 우산 아래에서 멈추는 자동차 신호등**\\n*   **색감:** 붉은 신호등과 회색 아스팔트 사이로 반짝이는 비 내린 창문\\n*   **소리:** 빗소리와 함께 멀리서 들리는 차량 고장음과 정지 신호음\\n\\n**2. 장면: 네온 불빛이 물웅덩이에 비친 거울 속 거리**\\n*   **색감:** 푸른 네온 사인이 물결치는 비에 뒤덮인 거울 같은 거리\\n*   **소리:** 발걸음 소리만 들리는 고요함 속에 빗방울이 떨어지는 툭툭한 소리\\n\\n**3. 장면: 빗물에 젖은 손으로 켜지는 스마트폰 화면**\\n*   **색감:** 차가운 파란 화면 빛이 젖은 피부와 어두운 밤을 비추다\\n*   **소리:** 문자 입력 키보드 소리와 함께 빗소리 하나, 두 개가 멈추는 소리\"}}],\"created\":1796476467,\"model\":\"local\",\"system_fingerprint\":\"b12977-1579b0254\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":225,\"prompt_tokens\":45,\"total_tokens\":270,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-F0CFSCpN4HDLkpY7DAEbc28wF3YHPm7I\",\"timings\":{\"cache_n\":0,\"prompt_n\":45,\"prompt_ms\":580.896,\"prompt_per_token_ms\":12.9088,\"prompt_per_second\":77.46653445711453,\"predicted_n\":225,\"predicted_ms\":3502.362,\"predicted_per_token_ms\":15.635544642857143,\"predicted_per_second\":63.95683827085835}}",
+                   "status":  200,
+                   "seconds":  4.16,
+                   "vram_used":  "4933 MiB"
+               }
+}

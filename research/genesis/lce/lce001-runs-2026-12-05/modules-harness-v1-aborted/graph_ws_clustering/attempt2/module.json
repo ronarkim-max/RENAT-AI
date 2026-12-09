@@ -1,0 +1,134 @@
+{
+ "lce": "01-draft.1",
+ "module": {
+  "id": "synth.watts_strogatz_graph_module",
+  "version": "0.1.0",
+  "hash": "041b0a4d4846561bf060dbfa56044c1323b10411c79cdc66435005aa9cde1574",
+  "title": "Watts-Strogatz Small-World Graph Clustering"
+ },
+ "source": {
+  "files": [
+   {
+    "path": "module.py",
+    "sha256": "21bb814765586aa9a9b0364b0906a576bab8d6c1b8d1c25bb8fc6a4a04848a6e"
+   }
+  ],
+  "entrypoint": "module:WattsStrogatzGraphModule",
+  "runtime": "python3",
+  "abi": "renat-module-py/0"
+ },
+ "capabilities": [
+  "networkx.watts_strogatz_graph",
+  "networkx.average_clustering",
+  "deterministic_seed",
+  "static_output"
+ ],
+ "project_revision": null,
+ "dependencies": {
+  "lock": [
+   {
+    "name": "numpy",
+    "version": "2.5.3",
+    "platform": "any",
+    "sha256": null,
+    "license": "BSD-3-Clause"
+   },
+   {
+    "name": "networkx",
+    "version": "3.4.2",
+    "platform": "any",
+    "sha256": "df5d4365b724cf81b8c6a7312509d0c22386097011ad1abe274afd5e9d3bbc5f",
+    "license": "see wheel metadata (unverified)"
+   }
+  ]
+ },
+ "rights": {
+  "license": "LicenseRef-owner-pending",
+  "author": "RENAT AI synthesis (qwen3.5-4b-q4km(ggml-org@8d43d97)/llama.cpp-b12977/cpu-2t/no-think)",
+  "provenance": "generated from a natural-language request; library code not copied",
+  "trust": "ai-generated"
+ },
+ "permissions": {
+  "network": false,
+  "filesystem": "none",
+  "subprocess": false,
+  "devices": []
+ },
+ "resources": {
+  "cpu_s": 60,
+  "mem_mb": 2048,
+  "wall_s": 120
+ },
+ "side_effects": [],
+ "ports": [
+  {
+   "id": "clustering",
+   "direction": "out",
+   "type": "signal",
+   "unit": "dimensionless",
+   "time_domain": "static",
+   "rate_hz": null,
+   "timestamp": "none",
+   "latency_s": 0,
+   "buffering": "whole"
+  }
+ ],
+ "parameters": [
+  {
+   "id": "nodes",
+   "type": "integer",
+   "default": 100,
+   "update": "live",
+   "modulatable": true,
+   "range": [
+    1,
+    1000
+   ],
+   "unit": "count"
+  },
+  {
+   "id": "neighbors",
+   "type": "integer",
+   "default": 6,
+   "update": "live",
+   "modulatable": true,
+   "range": [
+    1,
+    100
+   ],
+   "unit": "count"
+  },
+  {
+   "id": "rewire",
+   "type": "number",
+   "default": 0.1,
+   "update": "live",
+   "modulatable": true,
+   "range": [
+    0.0,
+    1.0
+   ],
+   "unit": "probability"
+  }
+ ],
+ "lifecycle": {
+  "supports": [
+   "init",
+   "step"
+  ],
+  "modes": [
+   "offline",
+   "batch"
+  ],
+  "deterministic": true,
+  "seed": "init seed",
+  "state_migration": "reset"
+ },
+ "tests": [
+  {
+   "id": "fixture.json",
+   "kind": "self-test (model-written, not independent)"
+  }
+ ],
+ "evidence": []
+}

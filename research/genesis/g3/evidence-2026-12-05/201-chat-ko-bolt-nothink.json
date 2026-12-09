@@ -1,0 +1,11 @@
+﻿{
+    "status":  "ok",
+    "seconds":  65,
+    "id":  "201-chat-ko-bolt-nothink",
+    "result":  {
+                   "body":  "{\"choices\":[{\"finish_reason\":\"stop\",\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"비 오는 밤 도시를 주제로 한 30초짜리 영상 시퀀스 구상입니다.\\n\\n**장면 1 (0~10초):**\\n*   **영상:** 빗방울이 쏟아지는 네온 사인 아래를 걷는 사람의 뒷모습을 따라가며, 거리의 반사된 불빛이 흔들리는 광경.\\n*   **색감:** 짙은 파란색과 보라색 톤에 네온 핑크, 노란색의 강렬한 대비.\\n*   **소리:** 빗소리와 멀리서 들려오는 경적 소리, 간헐적인 시티팝.\\n\\n**장면 2 (10~20초):**\\n*   **영상:** 창문 틈새에서 본 실내의 따뜻한 불빛과 밖의 차가운 비가 대조를 이루는 정적적인 풍경.\\n*   **색감:** 차가운 회색과 푸른색에 실내의 은은한 황금빛.\\n*   **소리:** 빗소리가 커지고, 실내에서 흘러나오는 재즈 음악이나 타자 타이핑 소리.\\n\\n**장면 3 (20~30초):**\\n*   **영상:** 지하철 계단을 내려가는 발걸음과 플랫폼에 도착한 전철의 불빛이 비에 반사되는 최종 클로즈업.\\n*   **색감:** 네온 블루와 메탈릭 그레이, 깊이 있는 암녑.\\n*   **소리:** 전철이 진입하는 저음 소음과 빗소리가 절정으로 향해 사라짐.\"}}],\"created\":1796478135,\"model\":\"local\",\"system_fingerprint\":\"b12977-1579b0254\",\"object\":\"chat.completion\",\"usage\":{\"completion_tokens\":349,\"prompt_tokens\":53,\"total_tokens\":402,\"prompt_tokens_details\":{\"cached_tokens\":0}},\"id\":\"chatcmpl-k8cK9j23nzEXE4NmQr2ldJctQg6d7JBk\",\"timings\":{\"cache_n\":0,\"prompt_n\":53,\"prompt_ms\":22363.985,\"prompt_per_token_ms\":421.9619811320755,\"prompt_per_second\":2.369881754079159,\"predicted_n\":349,\"predicted_ms\":42333.936,\"predicted_per_token_ms\":121.64924137931035,\"predicted_per_second\":8.220355414152845}}",
+                   "status":  200,
+                   "seconds":  64.98,
+                   "vram_used":  "5837 MiB"
+               }
+}

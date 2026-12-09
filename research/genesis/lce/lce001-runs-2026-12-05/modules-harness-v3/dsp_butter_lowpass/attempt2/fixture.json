@@ -1,0 +1,79 @@
+{
+ "id": "self.lowpass_filter",
+ "cases": [
+  {
+   "id": "test_zero_input",
+   "params": {
+    "cutoff_hz": 5.0,
+    "order": 4
+   },
+   "inputs": {
+    "x": [
+     0.0
+    ]
+   },
+   "n": 1,
+   "rate_hz": 1000.0,
+   "expect": {
+    "y": [
+     {
+      "check": "approx",
+      "value": 0.0,
+      "atol": 1e-06
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_constant_input",
+   "params": {
+    "cutoff_hz": 5.0,
+    "order": 4
+   },
+   "inputs": {
+    "x": [
+     1.0
+    ]
+   },
+   "n": 1,
+   "rate_hz": 1000.0,
+   "expect": {
+    "y": [
+     {
+      "check": "approx",
+      "value": 1.0,
+      "atol": 1e-06
+     }
+    ]
+   }
+  },
+  {
+   "id": "test_step_response",
+   "params": {
+    "cutoff_hz": 5.0,
+    "order": 4
+   },
+   "inputs": {
+    "x": [
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "n": 5,
+   "rate_hz": 1000.0,
+   "expect": {
+    "y": [
+     {
+      "check": "shape",
+      "shape": [
+       5
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

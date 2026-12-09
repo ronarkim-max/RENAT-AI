@@ -1,0 +1,72 @@
+﻿{
+    "status":  "ok",
+    "seconds":  5,
+    "id":  "001-probe",
+    "result":  {
+                   "memory_modules":  [
+                                          {
+                                              "speed":  5600,
+                                              "capacity_gb":  16,
+                                              "configured":  5600
+                                          }
+                                      ],
+                   "volumes":  [
+                                   {
+                                       "used_gb":  383.4,
+                                       "drive":  "C",
+                                       "free_gb":  81
+                                   },
+                                   {
+                                       "used_gb":  185.9,
+                                       "drive":  "D",
+                                       "free_gb":  279.5
+                                   },
+                                   {
+                                       "used_gb":  58.3,
+                                       "drive":  "E",
+                                       "free_gb":  1804.7
+                                   }
+                               ],
+                   "nvidia_smi_head":  "Fri Dec  4 23:13:34 2026        | +-----------------------------------------------------------------------------------------+ | | NVIDIA-SMI 610.88                 KMD Version: 610.88        CUDA UMD Version: 13.3     | | +-----------------------------------------+------------------------+----------------------+",
+                   "disks":  [
+                                 {
+                                     "media":  "HDD",
+                                     "name":  "ST2000DM008-2UB102",
+                                     "size_gb":  1863,
+                                     "bus":  "SATA"
+                                 },
+                                 {
+                                     "media":  "SSD",
+                                     "name":  "Samsung SSD 970 EVO Plus 1TB",
+                                     "size_gb":  932,
+                                     "bus":  "NVMe"
+                                 }
+                             ],
+                   "python_version":  "Python 3.12.10",
+                   "pagefile":  [
+                                    {
+                                        "name":  "D:\\pagefile.sys",
+                                        "alloc_mb":  38912
+                                    }
+                                ],
+                   "cpu":  {
+                               "threads":  12,
+                               "name":  "12th Gen Intel(R) Core(TM) i5-12400F",
+                               "cores":  6,
+                               "mhz":  2500
+                           },
+                   "commands":  {
+                                    "ollama":  true,
+                                    "py":  true,
+                                    "curl.exe":  true,
+                                    "python":  true,
+                                    "git":  true,
+                                    "tar.exe":  true
+                                },
+                   "ram_free_gb":  2.66,
+                   "ram_total_gb":  15.84,
+                   "gpu":  "NVIDIA GeForce GTX 1660 SUPER, 610.88, 6144 MiB, 3086 MiB, 7.5, 3, 16",
+                   "root":  "C:\\Users\\User\\AI-Work\\renat-pc",
+                   "os":  "Microsoft Windows 11 Home 10.0.26300"
+               }
+}
