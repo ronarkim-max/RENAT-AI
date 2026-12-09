@@ -165,3 +165,17 @@
 - 342(Bolt 74B 조건 D 재실행, 00:03 시작)의 PC llama-server 로그가 00:29 이후 갱신되지 않는다. 마지막 줄은 prompt processing 0.99다.
   - 01:02 기준 33분째 멈춤이고, 원인은 미확인이다.
   - 실행기 timeout 7200 s가 02:03에 bench 프로세스를 끝낸다. 뒤의 350·351·352는 그 다음 실행된다.
+
+### 11-b. 12-10 아침: 지능 중심 전환과 Rust 시작 (사용자 07:19 지시)
+- **FC-02 T1 파이프라인 구현** (1d8880a, genesis/integration-01):
+  - `genesis rft-sample`: 잠금 Bench V2와 원리×매체 조합이 겹치지 않는 개발 가족 20개(40 브리프, 4-gram 누출 0)에서 학생이 k개 계획을 만들고, 실행 오라클(`bench.grade`를 개발 사례에 적용)이 채점한다. 성공과 실패를 모두 경험으로 저장한다.
+  - `genesis rft-select`: 과제별 최고 검증 표본을 SFT 행으로 만든다.
+  - `scripts/pc/qlora_train.py`: assistant 토큰만 손실로 쓴다. 프롬프트는 추론 때와 같은 chat template(enable_thinking=False)으로 만든다.
+  - LoRA→GGUF 변환에는 llama.cpp b12977 스크립트(MIT)를 쓴다.
+  - 오라클로 쓸 수 있는지는 개발 모델이 손으로 짠 계획 2개(1.0점)로만 확인했다. 이 계획들은 학습 데이터가 아니다.
+- **Rust 이관 1단계** (5c9dae7): `rust/renat-core`에 Genesis 정규 JSON(Python 호환), RFC 8785 JCS, sha256_obj, rft-select, 누출 검사와 `renat` CLI를 넣었다.
+  - 동등성 시험 통과: RFC 8785 벡터 6/6, 무작위 객체 400개, 실제 경험 해시, rft-select·누출 검사 결과가 Python과 동일.
+  - 학습(torch)과 잠금 채점기(Python)는 인터페이스 뒤에 둔다.
+- **synth-v4 기각** (4c9ebcf): 자리표시자 `OUT_PORT`도 그대로 복사됐다. 완료한 3과제 모두 실패했고, 2과제는 컨테이너 재시작으로 소실됐다.
+- **Bench V2 thinking 4096**: 0.062로, 예산을 늘려도 개선되지 않았다(19/36 절단).
+- **차단: PC 실행기 기능 확장(학습 환경·학습 스크립트·rft 명령·작업 중 절전 방지)은 사용자 승인 대기.** 자동 self-update 시도가 안전 검사에서 거부됐고, PC의 runner.ps1은 기존 버전으로 복원했다.
