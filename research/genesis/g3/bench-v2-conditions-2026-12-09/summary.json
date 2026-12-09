@@ -45,6 +45,36 @@
   "tokens": null
  },
  {
+  "file": "bv2-qwen4b-AD.json",
+  "conditions": {
+   "model": "local",
+   "thinking": true,
+   "schema": true,
+   "rules": true,
+   "repair": 0
+  },
+  "score": 0.021,
+  "valid_rate": 0.028,
+  "score_given_valid": 0.757,
+  "components": {
+   "structure": 0.0278,
+   "media": 0.0278,
+   "causal": 0.0278,
+   "property": 0.0109
+  },
+  "invalid_classes": {
+   "json_syntax": 27,
+   "unknown_route_endpoint": 7,
+   "other:ContractError: gray_scott diverged": 1
+  },
+  "repairs_used": null,
+  "wall_s": 674.7,
+  "tokens": {
+   "prompt": 23838,
+   "completion": 41759
+  }
+ },
+ {
   "file": "bv2-qwen4b-B.json",
   "conditions": {
    "model": "local",
@@ -115,6 +145,36 @@
   }
  },
  {
+  "file": "bv2-qwen4b-DE.json",
+  "conditions": {
+   "model": "local",
+   "thinking": false,
+   "schema": true,
+   "rules": true,
+   "repair": 2
+  },
+  "score": 0.1074,
+  "valid_rate": 0.222,
+  "score_given_valid": 0.483,
+  "components": {
+   "structure": 0.1944,
+   "media": 0.1944,
+   "causal": 0.0811,
+   "property": 0.0619
+  },
+  "invalid_classes": {
+   "unknown_route_endpoint": 20,
+   "unconnected_law_input(KeyError)": 3,
+   "other:planner: ContractError: after 2 repairs:": 5
+  },
+  "repairs_used": 61,
+  "wall_s": 953.7,
+  "tokens": {
+   "prompt": 114870,
+   "completion": 49995
+  }
+ },
+ {
   "file": "bv2-qwen4b-E.json",
   "conditions": {
    "model": "local",
@@ -143,6 +203,35 @@
   "tokens": {
    "prompt": 116229,
    "completion": 49789
+  }
+ },
+ {
+  "file": "bv2-qwen4b-noschema.json",
+  "conditions": {
+   "model": "local",
+   "thinking": false,
+   "schema": false,
+   "rules": false,
+   "repair": 0
+  },
+  "score": 0.0,
+  "valid_rate": 0.0,
+  "score_given_valid": null,
+  "components": {
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0
+  },
+  "invalid_classes": {
+   "other:planner: ContractError: plan keys must b": 31,
+   "json_syntax": 5
+  },
+  "repairs_used": null,
+  "wall_s": 378.0,
+  "tokens": {
+   "prompt": 22686,
+   "completion": 23346
   }
  }
 ]

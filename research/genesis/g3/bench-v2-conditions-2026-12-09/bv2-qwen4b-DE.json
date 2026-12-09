@@ -1,0 +1,757 @@
+{
+ "bench": "creative-bench-v2",
+ "grader_sha256": "8030a273cdbcdc4ebf10dc8f8d7c9ae2221b08996bfba9e85ac3e59c7efcf836",
+ "planner": "openai",
+ "summary": {
+  "n": 36,
+  "score": 0.1074,
+  "by_tier": {
+   "T1": 0.1124,
+   "T2": 0.0,
+   "T3": 0.2353,
+   "T4": 0.0795
+  },
+  "components": {
+   "structure": 0.1944,
+   "media": 0.1944,
+   "causal": 0.0811,
+   "property": 0.0619
+  },
+  "valid_rate": 0.2222,
+  "saturated_tiers": [],
+  "by_family": {
+   "F01-competition-sound-image": 0.0,
+   "F02-ecology-sound-light": 0.27443333333333336,
+   "F03-wind-light-image": 0.0,
+   "F04-resonance-light-sound": 0.17500000000000002,
+   "F05-competition-modal-light": 0.0,
+   "F06-ecology-stereo-image": 0.0,
+   "F07-wind-modal-light": 0.0,
+   "F08-resonance-image-stereo": 0.0,
+   "F09-contagion-sound-light": 0.43955,
+   "F10-sync-pulse-space": 0.1125,
+   "F11-morphogenesis-image-light": 0.0,
+   "F12-contagion-image-modal": 0.3893,
+   "F13-contagion-drives-sync": 0.0,
+   "F14-ecology-feeds-pattern": 0.0,
+   "F15-contagion-vs-ecology-compete": 0.31784999999999997,
+   "F16-wind-drives-resonance": 0.0
+  }
+ },
+ "rows": [
+  {
+   "id": "F01-competition-sound-image-v0",
+   "tier": "T1",
+   "family": "F01-competition-sound-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ContractError: route source 'budget_allocator.in.demand_a' unknown",
+   "score": 0.0
+  },
+  {
+   "id": "F01-competition-sound-image-v1",
+   "tier": "T1",
+   "family": "F01-competition-sound-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ContractError: route source 'budget_splitter.out_a' unknown",
+   "score": 0.0
+  },
+  {
+   "id": "F01-competition-sound-image-v2",
+   "tier": "T1",
+   "family": "F01-competition-sound-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: KeyError: 'in'",
+   "score": 0.0
+  },
+  {
+   "id": "F02-ecology-sound-light-v0",
+   "tier": "T1",
+   "family": "F02-ecology-sound-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ContractError: route target 'predator_sound_law.in' driven twice",
+   "score": 0.0
+  },
+  {
+   "id": "F02-ecology-sound-light-v1",
+   "tier": "T1",
+   "family": "F02-ecology-sound-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ContractError: media sound_density_field inputs not connected: ['density']",
+   "score": 0.0
+  },
+  {
+   "id": "F02-ecology-sound-light-v2",
+   "tier": "T1",
+   "family": "F02-ecology-sound-light",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 0.8934965029518095,
+   "property": 0.6380155168922987,
+   "error": null,
+   "score": 0.8233
+  },
+  {
+   "id": "F03-wind-light-image-v0",
+   "tier": "T1",
+   "family": "F03-wind-light-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ContractError: route source 'wind_source.wind' unknown",
+   "score": 0.0
+  },
+  {
+   "id": "F03-wind-light-image-v1",
+   "tier": "T1",
+   "family": "F03-wind-light-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ContractError: route source 'wind_source.out.field' unknown",
+   "score": 0.0
+  },
+  {
+   "id": "F03-wind-light-image-v2",
+   "tier": "T1",
+   "family": "F03-wind-light-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ContractError: route source 'wind_rotor.omega' unknown",
+   "score": 0.0
+  },
+  {
+   "id": "F04-resonance-light-sound-v0",
+   "tier": "T1",
+   "family": "F04-resonance-light-sound",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": null,
+   "score": 0.3
+  },
+  {
+   "id": "F04-resonance-light-sound-v1",
+   "tier": "T1",
+   "family": "F04-resonance-light-sound",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ContractError: route source 'impulse_source' unknown",
+   "score": 0.0
+  },
+  {
+   "id": "F04-resonance-light-sound-v2",
+   "tier": "T1",
+   "family": "F04-resonance-light-sound",
+   "valid": true,
+   "structure": 1.0,
+   "media": 0.5,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": null,
+   "score": 0.225
+  },
+  {
+   "id": "F05-competition-modal-light-v0",
+   "tier": "T2",
+   "family": "F05-competition-modal-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ContractError: route source 'light_demand.out' unknown",
+   "score": 0.0
+  },
+  {
+   "id": "F05-competition-modal-light-v1",
+   "tier": "T2",
+   "family": "F05-competition-modal-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ContractError: route target 'tone_generator.level' unknown",
+   "score": 0.0
+  },
+  {
+   "id": "F06-ecology-stereo-image-v0",
+   "tier": "T2",
+   "family": "F06-ecology-stereo-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ContractError: route source 'predator_source.out' unknown",
+   "score": 0.0
+  },
+  {
+   "id": "F06-ecology-stereo-image-v1",
+   "tier": "T2",
+   "family": "F06-ecology-stereo-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ContractError: route target 'tone_audio.freq' driven twice",
+   "score": 0.0
+  },
+  {
+   "id": "F07-wind-modal-light-v0",
+   "tier": "T2",
+   "family": "F07-wind-modal-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ContractError: route source 'wind_rotor.wind' unknown",
+   "score": 0.0
+  },
+  {
+   "id": "F07-wind-modal-light-v1",
+   "tier": "T2",
+   "family": "F07-wind-modal-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: KeyError: 'wind'",
+   "score": 0.0
+  },
+  {
+   "id": "F08-resonance-image-stereo-v0",
+   "tier": "T2",
+   "family": "F08-resonance-image-stereo",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ContractError: law wind_source: bad param wind",
+   "score": 0.0
+  },
+  {
+   "id": "F08-resonance-image-stereo-v1",
+   "tier": "T2",
+   "family": "F08-resonance-image-stereo",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ContractError: route target 'particle_generator.feed' driven twice",
+   "score": 0.0
+  },
+  {
+   "id": "F09-contagion-sound-light-v0",
+   "tier": "T3",
+   "family": "F09-contagion-sound-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ContractError: route target 'sound_source' unknown",
+   "score": 0.0
+  },
+  {
+   "id": "F09-contagion-sound-light-v1",
+   "tier": "T3",
+   "family": "F09-contagion-sound-light",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 0.819363189915015,
+   "property": 0.8333333333333333,
+   "error": null,
+   "score": 0.8791
+  },
+  {
+   "id": "F10-sync-pulse-space-v0",
+   "tier": "T3",
+   "family": "F10-sync-pulse-space",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ValueError: object too deep for desired array",
+   "score": 0.0
+  },
+  {
+   "id": "F10-sync-pulse-space-v1",
+   "tier": "T3",
+   "family": "F10-sync-pulse-space",
+   "valid": true,
+   "structure": 1.0,
+   "media": 0.5,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": null,
+   "score": 0.225
+  },
+  {
+   "id": "F11-morphogenesis-image-light-v0",
+   "tier": "T3",
+   "family": "F11-morphogenesis-image-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ContractError: route source 'gray_scott_system.out' unknown",
+   "score": 0.0
+  },
+  {
+   "id": "F11-morphogenesis-image-light-v1",
+   "tier": "T3",
+   "family": "F11-morphogenesis-image-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ContractError: route source 'gray_scott_reactor.out.field' unknown",
+   "score": 0.0
+  },
+  {
+   "id": "F12-contagion-image-modal-v0",
+   "tier": "T3",
+   "family": "F12-contagion-image-modal",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ContractError: route target 'memory_field.field' driven twice",
+   "score": 0.0
+  },
+  {
+   "id": "F12-contagion-image-modal-v1",
+   "tier": "T3",
+   "family": "F12-contagion-image-modal",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 0.7063780774570126,
+   "property": 0.6666666666666666,
+   "error": null,
+   "score": 0.7786
+  },
+  {
+   "id": "F13-contagion-drives-sync-v0",
+   "tier": "T4",
+   "family": "F13-contagion-drives-sync",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ContractError: route source 'crowd_heat.field' unknown",
+   "score": 0.0
+  },
+  {
+   "id": "F13-contagion-drives-sync-v1",
+   "tier": "T4",
+   "family": "F13-contagion-drives-sync",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ContractError: route target 'light_intensity.share_a' unknown",
+   "score": 0.0
+  },
+  {
+   "id": "F14-ecology-feeds-pattern-v0",
+   "tier": "T4",
+   "family": "F14-ecology-feeds-pattern",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ContractError: route target 'food_feed.in' driven twice",
+   "score": 0.0
+  },
+  {
+   "id": "F14-ecology-feeds-pattern-v1",
+   "tier": "T4",
+   "family": "F14-ecology-feeds-pattern",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ValueError: object too deep for desired array",
+   "score": 0.0
+  },
+  {
+   "id": "F15-contagion-vs-ecology-compete-v0",
+   "tier": "T4",
+   "family": "F15-contagion-vs-ecology-compete",
+   "valid": true,
+   "structure": 0.5,
+   "media": 1.0,
+   "causal": 0.5,
+   "property": 0.0,
+   "error": null,
+   "score": 0.375
+  },
+  {
+   "id": "F15-contagion-vs-ecology-compete-v1",
+   "tier": "T4",
+   "family": "F15-contagion-vs-ecology-compete",
+   "valid": true,
+   "structure": 0.5,
+   "media": 1.0,
+   "causal": 0.0,
+   "property": 0.08915583391820402,
+   "error": null,
+   "score": 0.2607
+  },
+  {
+   "id": "F16-wind-drives-resonance-v0",
+   "tier": "T4",
+   "family": "F16-wind-drives-resonance",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: ContractError: law wind_source: bad param wind",
+   "score": 0.0
+  },
+  {
+   "id": "F16-wind-drives-resonance-v1",
+   "tier": "T4",
+   "family": "F16-wind-drives-resonance",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: after 2 repairs: KeyError: 'wind'",
+   "score": 0.0
+  }
+ ],
+ "wall_s": 953.7,
+ "conditions": {
+  "model": "local",
+  "thinking": false,
+  "schema": true,
+  "rules": true,
+  "repair": 2
+ },
+ "backend": {
+  "usage": {
+   "prompt": 114870,
+   "completion": 49995
+  },
+  "calls": 97,
+  "repair_log": [
+   {
+    "attempts": 3,
+    "errors": [
+     "ContractError: route source 'demand_sensor.out.share_a' unknown",
+     "ContractError: route source 'budget_allocator.in.demand_a' unknown",
+     "ContractError: route source 'budget_allocator.in.demand_a' unknown"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "ContractError: route source 'budget_splitter.out_a' unknown",
+     "ContractError: route source 'budget_splitter.out_a' unknown",
+     "ContractError: route source 'budget_splitter.out_a' unknown"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "ContractError: route target 'grain_to_grain.in' unknown",
+     "KeyError: 'in'",
+     "KeyError: 'in'"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "ContractError: route target 'predator_sound_law.in' driven twice",
+     "ContractError: route target 'predator_sound_law.in' driven twice",
+     "ContractError: route target 'predator_sound_law.in' driven twice"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "ContractError: media sound_density_field inputs not connected: ['density']",
+     "ContractError: media sound_density_field inputs not connected: ['density']",
+     "ContractError: media sound_density_field inputs not connected: ['density']"
+    ]
+   },
+   {
+    "attempts": 1,
+    "errors": []
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "ContractError: route source 'wind_source.wind' unknown",
+     "ContractError: route source 'wind_rotor.wind' unknown",
+     "ContractError: route source 'wind_source.wind' unknown"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "ContractError: route source 'wind_source.out.field' unknown",
+     "ContractError: route source 'wind_source.out.field' unknown",
+     "ContractError: route source 'wind_source.out.field' unknown"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "ContractError: route source 'wind_rotor.power' unknown",
+     "ContractError: route source 'wind_rotor.power' unknown",
+     "ContractError: route source 'wind_rotor.omega' unknown"
+    ]
+   },
+   {
+    "attempts": 2,
+    "errors": [
+     "ContractError: route target 'linear_map.in' driven twice"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "ContractError: route source 'impulse_force' unknown",
+     "ContractError: route source 'impulse_generator' unknown",
+     "ContractError: route source 'impulse_source' unknown"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "KeyError: 'in'",
+     "KeyError: 'in'"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "ContractError: route source 'budget_splitter.out.share_a' unknown",
+     "ContractError: route source 'budget_splitter.out.share_a' unknown",
+     "ContractError: route source 'light_demand.out' unknown"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "ContractError: route target 'tone_generator.level' unknown",
+     "ContractError: route target 'tone_generator.level' unknown",
+     "ContractError: route target 'tone_generator.level' unknown"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "ContractError: route source 'predator_source.out' unknown",
+     "ContractError: route source 'predator_source.out' unknown",
+     "ContractError: route source 'predator_source.out' unknown"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "ContractError: route target 'predator_system.prey' unknown",
+     "ContractError: route target 'tone_audio.freq' driven twice",
+     "ContractError: route target 'tone_audio.freq' driven twice"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "KeyError: 'wind'",
+     "ContractError: route source 'wind_source.wind' unknown",
+     "ContractError: route source 'wind_rotor.wind' unknown"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "KeyError: 'wind'",
+     "KeyError: 'wind'",
+     "KeyError: 'wind'"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "ContractError: law wind_source: bad param wind",
+     "ContractError: law wind_source: bad param wind",
+     "ContractError: law wind_source: bad param wind"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "ContractError: route target 'particle_generator.feed' driven twice",
+     "ContractError: route target 'particle_generator.feed' driven twice",
+     "ContractError: route target 'particle_generator.feed' driven twice"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "ContractError: route target 'sound_generator' unknown",
+     "ContractError: route target 'sound_source' unknown",
+     "ContractError: route target 'sound_source' unknown"
+    ]
+   },
+   {
+    "attempts": 1,
+    "errors": []
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "ValueError: object too deep for desired array",
+     "ValueError: object too deep for desired array",
+     "ValueError: object too deep for desired array"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "KeyError: 'in'",
+     "KeyError: 'in'"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "ContractError: route source 'gray_scott_feed.in' unknown",
+     "ContractError: route source 'gray_scott_system.out' unknown",
+     "ContractError: route source 'gray_scott_system.out' unknown"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "ContractError: route source 'gray_scott_reactor.out.field' unknown",
+     "ContractError: route source 'gray_scott_reactor.out.field' unknown",
+     "ContractError: route source 'gray_scott_reactor.out.field' unknown"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "ContractError: route source 'particle_flow.in' unknown",
+     "ContractError: route target 'memory_field.field' driven twice",
+     "ContractError: route target 'memory_field.field' driven twice"
+    ]
+   },
+   {
+    "attempts": 1,
+    "errors": []
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "ContractError: route source 'heat_source.feed' unknown",
+     "ContractError: route source 'crowd_heat.field' unknown",
+     "ContractError: route source 'crowd_heat.field' unknown"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "ContractError: route target 'light_emitter.level' unknown",
+     "ContractError: route target 'light_intensity.level' unknown",
+     "ContractError: route target 'light_intensity.share_a' unknown"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "ContractError: route target 'food_feed.in' driven twice",
+     "ContractError: bad or duplicate id 'predator_sound_gen'",
+     "ContractError: route target 'food_feed.in' driven twice"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "ContractError: media prey_pattern inputs not connected: ['field']",
+     "ValueError: object too deep for desired array",
+     "ValueError: object too deep for desired array"
+    ]
+   },
+   {
+    "attempts": 1,
+    "errors": []
+   },
+   {
+    "attempts": 1,
+    "errors": []
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "ContractError: law wind_source: bad param wind",
+     "ContractError: law wind_source: bad param wind",
+     "ContractError: law wind_source: bad param wind"
+    ]
+   },
+   {
+    "attempts": 3,
+    "errors": [
+     "KeyError: 'wind'",
+     "KeyError: 'wind'",
+     "KeyError: 'wind'"
+    ]
+   }
+  ],
+  "latency_ms_p50": 9451.231099897996
+ }
+}
