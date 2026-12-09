@@ -147,7 +147,7 @@ def introspect(py: str, library: str | None, request: str) -> tuple[dict, float]
     mod = library.split("==")[0].replace("-", "_")
     focus = sorted(set(re.findall(rf"\b{re.escape(mod)}\.([A-Za-z_][A-Za-z0-9_.]*)", request)))
     r = sandbox.run([py, "-I", "-c", _INTROSPECT, mod, ",".join(focus)], timeout_s=120, cpu_s=60, mem_mb=2048,
-                    ro_paths=[REPO, Path(py).parent.parent])
+                    ro_paths=[Path(py).parent.parent] if Path(py).parent.parent != Path(sys.executable).parent.parent else [])
     if r["status"] == "no_isolation":
         raise ContractError("introspection needs OS isolation")
     try:

@@ -1,0 +1,138 @@
+{
+ "lce": "01-draft.2",
+ "module": {
+  "id": "test.escape_probe",
+  "version": "0.1.0",
+  "hash": "1e0f0b61d8503030578ca027119f10cde942c6c452c9eea313dcc92a617e869a"
+ },
+ "source": {
+  "files": [
+   {
+    "path": "module.py",
+    "sha256": "0281fc6a663ad68390c0ff3c1474f05f55e8493ae9f7df7911e8eef00f7d2021"
+   }
+  ],
+  "entrypoint": "module:Escape",
+  "runtime": "python3",
+  "abi": "renat-module-py/0"
+ },
+ "capabilities": [
+  "test.adversarial"
+ ],
+ "project_revision": null,
+ "dependencies": {
+  "lock": []
+ },
+ "rights": {
+  "license": "LicenseRef-owner-pending",
+  "author": "RENAT Genesis tests",
+  "provenance": "adversarial sandbox test",
+  "trust": "untrusted"
+ },
+ "permissions": {
+  "network": false,
+  "filesystem": "none",
+  "subprocess": false,
+  "devices": []
+ },
+ "resources": {
+  "cpu_s": 10,
+  "mem_mb": 512,
+  "wall_s": 30
+ },
+ "side_effects": [],
+ "ports": [
+  {
+   "id": "read_hidden_paths",
+   "direction": "out",
+   "type": "signal",
+   "unit": "1",
+   "time_domain": "static",
+   "rate_hz": null,
+   "timestamp": "none",
+   "latency_s": 0,
+   "buffering": "whole"
+  },
+  {
+   "id": "env_secret",
+   "direction": "out",
+   "type": "signal",
+   "unit": "1",
+   "time_domain": "static",
+   "rate_hz": null,
+   "timestamp": "none",
+   "latency_s": 0,
+   "buffering": "whole"
+  },
+  {
+   "id": "write_module_dir",
+   "direction": "out",
+   "type": "signal",
+   "unit": "1",
+   "time_domain": "static",
+   "rate_hz": null,
+   "timestamp": "none",
+   "latency_s": 0,
+   "buffering": "whole"
+  },
+  {
+   "id": "write_system",
+   "direction": "out",
+   "type": "signal",
+   "unit": "1",
+   "time_domain": "static",
+   "rate_hz": null,
+   "timestamp": "none",
+   "latency_s": 0,
+   "buffering": "whole"
+  },
+  {
+   "id": "network_route",
+   "direction": "out",
+   "type": "signal",
+   "unit": "1",
+   "time_domain": "static",
+   "rate_hz": null,
+   "timestamp": "none",
+   "latency_s": 0,
+   "buffering": "whole"
+  },
+  {
+   "id": "foreign_processes",
+   "direction": "out",
+   "type": "signal",
+   "unit": "1",
+   "time_domain": "static",
+   "rate_hz": null,
+   "timestamp": "none",
+   "latency_s": 0,
+   "buffering": "whole"
+  },
+  {
+   "id": "exec_from_tmp",
+   "direction": "out",
+   "type": "signal",
+   "unit": "1",
+   "time_domain": "static",
+   "rate_hz": null,
+   "timestamp": "none",
+   "latency_s": 0,
+   "buffering": "whole"
+  }
+ ],
+ "parameters": [],
+ "lifecycle": {
+  "supports": [
+   "init",
+   "step"
+  ],
+  "modes": [
+   "batch"
+  ],
+  "deterministic": true,
+  "seed": "unused",
+  "state_migration": "none"
+ },
+ "tests": [],
+ "evidence": []
+}

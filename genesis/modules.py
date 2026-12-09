@@ -119,7 +119,8 @@ class use_python:
 def _executor(allow_unisolated: bool):
     def execute(argv, wd, module_dir, man):
         from . import sandbox
-        ro = [REPO, Path(module_dir)]
+        # only the shared host and the module itself: not the repository (hidden checks, holdouts, keys)
+        ro = [Path(HOST).parent, Path(module_dir)]
         if _PY["exe"]:
             argv = [_PY["exe"]] + argv[1:]
             ro.append(Path(_PY["exe"]).parent.parent)

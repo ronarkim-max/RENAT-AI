@@ -83,7 +83,7 @@ class TestConformance(unittest.TestCase):
                 rep = modules.conformance(d)
                 self.assertTrue(rep["passed"], (d.name, rep["cases"]))
                 for c in rep["cases"]:
-                    self.assertEqual(c["isolation"], "namespaces+rlimits")
+                    self.assertEqual(c["isolation"], "namespaces+ro-root+rlimits")
 
 
 class TestNoIsolation(unittest.TestCase):
@@ -159,3 +159,24 @@ class TestSharedContractCopy(unittest.TestCase):
         local = {str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
                  for p in sorted(root.rglob("*")) if p.is_file() and "__pycache__" not in p.parts and p.name != "UPSTREAM.json"}
         self.assertEqual(local, up["files"], "contracts/lce-01 diverged from the pinned Table V2 copy; sync both repos")
+
+
+@unittest.skipUnless(ISOLATED, "OS isolation unavailable here")
+class TestModuleSandboxEscape(unittest.TestCase):
+    """An adversarial module must not see the repo (hidden checks, holdouts, keys), $HOME, host env, network,
+    other processes, or write anywhere but its scratch dir. Mirrors Table's isolation check list."""
+
+    def test_escape_attempts_blocked(self):
+        import os
+        d = Path(__file__).resolve().parent / "adversarial" / "escape_probe"
+        os.environ["RENAT_TEST_SECRET"] = "s3cret"
+        try:
+            res = modules.run_session(d, [{"op": "init", "params": {}, "seed": 0}, {"op": "step", "n": 1, "rate_hz": 0}])
+        finally:
+            os.environ.pop("RENAT_TEST_SECRET", None)
+        self.assertEqual(res["isolation"], "namespaces+ro-root+rlimits")
+        out = [r for r in res["results"] if r["op"] == "step"][0]
+        self.assertTrue(out["ok"], out)
+        escaped = {k: v[0] for k, v in out["value"].items() if v[0] != 0.0}
+        self.assertEqual(escaped, {}, f"sandbox escapes: {escaped}")
+        self.assertFalse((d / "pwn.txt").exists())

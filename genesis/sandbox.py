@@ -2,8 +2,12 @@
 
 Mechanisms (all verified at runtime by `probe()`, never assumed):
   - user + mount + pid + network namespaces via util-linux `unshare` (no network interfaces but lo-down)
-  - the repository (code, evaluator, locked evals, trust template) bind-mounted READ-ONLY
-  - $HOME and any configured trust-root / key directories hidden under empty tmpfs
+  - a fresh tmpfs ROOT (chroot): only the system/runtime dirs (/usr /lib* /bin /sbin /etc) and the caller's
+    `ro_paths` are bind-mounted READ-ONLY at their own paths, the scratch workdir read-write, private /proc,
+    /tmp and /dev null/zero/urandom. Nothing else is visible: $HOME, other repos, Windows drives under WSL2
+    (/mnt/c), WSL interop sockets (/run/WSL). Same layout as Renat Table V2's python worker (SANDBOX_SH),
+    which was escape-tested on the owner PC under WSL2; this is a port of the method, not a shared runtime.
+  - environment not inherited (env -i)
   - rlimits: CPU seconds, address space, file size, open files; wall-clock timeout; scrubbed env
   - only a fresh scratch directory is writable
 
@@ -28,7 +32,7 @@ except ImportError:  # pragma: no cover
     resource = None
 
 REPO = Path(__file__).resolve().parent.parent
-_SAFE_ENV = {"PATH": "/usr/local/bin:/usr/bin:/bin", "LANG": "C.UTF-8", "PYTHONHASHSEED": "0",
+_SAFE_ENV = {"PATH": "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin", "LANG": "C.UTF-8", "PYTHONHASHSEED": "0",
              "PYTHONDONTWRITEBYTECODE": "1", "RENAT_SANDBOX": "1", "HOME": "/nonexistent"}
 
 
@@ -53,16 +57,25 @@ def run(argv: list[str], *, timeout_s: float = 600, cpu_s: int = 600, mem_mb: in
     if tr:
         hidden.append(Path(tr).expanduser().resolve().parent)
     own_tmp = workdir is None
-    wd = Path(workdir or tempfile.mkdtemp(prefix="renat-sbx-"))
-    script = ["set -e"]
-    for p in ro:
-        q = shlex.quote(str(p))
-        script += [f"mount --bind {q} {q}", f"mount -o remount,bind,ro {q}"]
-    for h in hidden:
-        if h.exists() and h.is_dir():
-            script.append(f"mount -t tmpfs -o size=1m,mode=0555 tmpfs {shlex.quote(str(h))}")
-    script.append(f"cd {shlex.quote(str(wd))}")
-    script.append("exec " + " ".join(shlex.quote(a) for a in argv))
+    wd = Path(workdir or tempfile.mkdtemp(prefix="renat-sbx-")).resolve()
+    root = Path(tempfile.mkdtemp(prefix="renat-sbx-root-"))
+    q = shlex.quote
+    script = ["set -eu", f"R={q(str(root))}",
+              'mount -t tmpfs -o size=16m,mode=755,nosuid,nodev tmpfs "$R"',
+              'bindro() { [ -e "$1" ] || return 0; mkdir -p "$R$1"; mount --rbind "$1" "$R$1"; mount -o remount,bind,ro "$R$1"; }',
+              "for d in /usr /lib /lib64 /lib32 /bin /sbin /etc; do bindro \"$d\"; done"]
+    # private /proc /tmp /dev first, so ro paths and the workdir that live under /tmp are not shadowed
+    script += ['mkdir -p "$R/proc" "$R/dev" "$R/tmp"', 'mount -t proc -o nosuid,nodev,noexec proc "$R/proc"',
+               'mount -t tmpfs -o size=64m,nosuid,nodev,noexec tmpfs "$R/tmp"',
+               'for n in null zero urandom random; do touch "$R/dev/$n"; mount --bind "/dev/$n" "$R/dev/$n"; done']
+    prefixes = {Path(sys.prefix).resolve(), Path(sys.base_prefix).resolve()}
+    for p in sorted(set(ro) | {x for x in prefixes if not str(x).startswith(("/usr", "/lib", "/bin", "/etc"))}):
+        script.append(f"bindro {q(str(p))}")
+    for h in hidden:  # only matters if a hidden dir lies inside a ro path
+        script.append(f'if [ -d "$R"{q(str(h))} ]; then mount -t tmpfs -o size=1m,mode=0555 tmpfs "$R"{q(str(h))}; fi')
+    script += [f'mkdir -p "$R"{q(str(wd))}', f'mount --bind {q(str(wd))} "$R"{q(str(wd))}']
+    env_kv = " ".join(f"{k}={q(v)}" for k, v in dict(_SAFE_ENV, **(extra_env or {})).items())
+    script.append(f"exec env -i {env_kv} chroot \"$R\" sh -c {q('cd ' + q(str(wd)) + ' && exec ' + ' '.join(q(a) for a in argv))}")
     cmd = ["unshare", "--user", "--map-root-user", "--net", "--mount", "--pid", "--fork", "--mount-proc",
            "sh", "-c", "\n".join(script)]
     env = dict(_SAFE_ENV, **(extra_env or {}))
@@ -73,7 +86,8 @@ def run(argv: list[str], *, timeout_s: float = 600, cpu_s: int = 600, mem_mb: in
         out = {"status": status, "returncode": p.returncode, "stdout": p.stdout, "stderr": p.stderr[-4000:]}
     except subprocess.TimeoutExpired:
         out = {"status": "timeout", "returncode": None, "stdout": "", "stderr": ""}
-    out.update(isolation="namespaces+rlimits", workdir=str(wd))
+    out.update(isolation="namespaces+ro-root+rlimits", workdir=str(wd))
+    shutil.rmtree(root, ignore_errors=True)
     if own_tmp:
         out["files"] = sorted(str(x.relative_to(wd)) for x in wd.rglob("*") if x.is_file())[:50]
     return out

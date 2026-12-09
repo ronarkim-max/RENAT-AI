@@ -28,6 +28,8 @@ def run_experiment(*, exp_id: str, hypothesis: str, baseline: dict, argv: list[s
     t0 = time.perf_counter()
     import sys as _sys
     ro = [sandbox.REPO] + sorted({Path(p).resolve().parent for p in protected})
+    # the candidate's own script files must be visible (read-only); with the ro-root sandbox nothing else is
+    ro += sorted({Path(a).resolve().parent for a in argv if Path(a).is_file()} - set(ro))
     res = sandbox.run([python or _sys.executable, *argv], timeout_s=budget_s, cpu_s=int(budget_s) + 5, mem_mb=mem_mb,
                       ro_paths=ro)
     elapsed = time.perf_counter() - t0

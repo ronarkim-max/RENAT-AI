@@ -181,7 +181,9 @@ class TestSandbox(unittest.TestCase):
             (secret / "approver.pem").write_text("SECRET")
             r = sandbox.run([sys.executable, "-I", "-c", f"import os;print(os.listdir({str(secret)!r}))"], hide=[secret],
                             timeout_s=30, cpu_s=10, mem_mb=512)
-            self.assertEqual(r["stdout"].strip(), "[]")
+            # hidden (empty) or absent: either way the key material must not be readable
+            self.assertNotIn("approver.pem", r["stdout"] + r["stderr"])
+            self.assertIn(r["stdout"].strip(), ("[]", ""))
 
 
 class TestCorpus(unittest.TestCase):
