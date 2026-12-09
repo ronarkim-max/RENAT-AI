@@ -1,0 +1,2 @@
+{"task": "geom_buffer_area", "status": "failed", "independently_verified": false, "attempts": 3, "wall_s": 956.7}
+{"task": "stoch_gillespie_decay", "status": "failed", "independently_verified": false, "attempts": 3, "wall_s": 1042.9}

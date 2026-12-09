@@ -1,0 +1,127 @@
+{
+ "lce": "01-draft.2",
+ "module": {
+  "id": "synth.gillespie_decay",
+  "version": "0.1.0",
+  "hash": "fbadda6488d60781e9c3b19836818bd22981a0dfb06efcceb5a17052bbb7793f",
+  "title": "Gillespie Stochastic Decay Simulation"
+ },
+ "source": {
+  "files": [
+   {
+    "path": "module.py",
+    "sha256": "282fd66b68a4483c59de22cb639e48dbb23ea5ff908b4c0bdf06ea7b9b7829d7"
+   }
+  ],
+  "entrypoint": "module:GillespieDecay",
+  "runtime": "python3",
+  "abi": "renat-module-py/0"
+ },
+ "capabilities": [
+  "stochastic_simulation",
+  "chemical_kinetics",
+  "Gillespie_algorithm",
+  "decay_reaction"
+ ],
+ "project_revision": null,
+ "dependencies": {
+  "lock": [
+   {
+    "name": "numpy",
+    "version": "2.5.3",
+    "platform": "any",
+    "sha256": null,
+    "license": "BSD-3-Clause"
+   }
+  ]
+ },
+ "rights": {
+  "license": "LicenseRef-owner-pending",
+  "author": "RENAT AI synthesis (qwen3.5-4b-q4km(ggml-org@8d43d97)/llama.cpp-b12977/cpu-2t/np1-c8192-cram0/no-think)",
+  "provenance": "generated from a natural-language request; library code not copied",
+  "trust": "ai-generated"
+ },
+ "permissions": {
+  "network": false,
+  "filesystem": "none",
+  "subprocess": false,
+  "devices": []
+ },
+ "resources": {
+  "cpu_s": 60,
+  "mem_mb": 2048,
+  "wall_s": 120
+ },
+ "side_effects": [],
+ "ports": [
+  {
+   "id": "count",
+   "direction": "out",
+   "type": "signal",
+   "unit": "molecules",
+   "time_domain": "control",
+   "rate_hz": null,
+   "timestamp": "sample-index",
+   "latency_s": 0,
+   "buffering": "block"
+  }
+ ],
+ "parameters": [
+  {
+   "id": "k",
+   "type": "number",
+   "default": 1.0,
+   "update": "live",
+   "modulatable": true,
+   "range": [
+    0.0,
+    1000000.0
+   ],
+   "unit": "s^-1"
+  },
+  {
+   "id": "a0",
+   "type": "integer",
+   "default": 1000,
+   "update": "live",
+   "modulatable": true,
+   "range": [
+    0,
+    1000000000.0
+   ],
+   "unit": "molecules"
+  },
+  {
+   "id": "seed",
+   "type": "integer",
+   "default": 42,
+   "update": "live",
+   "modulatable": true,
+   "range": [
+    0,
+    2147483647
+   ],
+   "unit": "none"
+  }
+ ],
+ "lifecycle": {
+  "supports": [
+   "init",
+   "step"
+  ],
+  "modes": [
+   "offline",
+   "batch"
+  ],
+  "deterministic": true,
+  "seed": "init seed",
+  "state_migration": "reset"
+ },
+ "tests": [
+  {
+   "id": "fixture.json",
+   "kind": "self-test (model-written, not independent)"
+  }
+ ],
+ "evidence": []
+}

@@ -1,0 +1,163 @@
+{
+ "lce": "01-draft.2",
+ "module": {
+  "id": "synth.buffer_area",
+  "version": "0.1.0",
+  "hash": "b6464ed162d4bc10069c76114437e4661e0bf9ba364da209539e07661487ac40",
+  "title": "Buffer Area Calculator"
+ },
+ "source": {
+  "files": [
+   {
+    "path": "module.py",
+    "sha256": "c30512def9fef9eaad53f7af728f819ad26f313d9e272b3f6525ef43eb6bab32"
+   }
+  ],
+  "entrypoint": "module:BufferAreaModule",
+  "runtime": "python3",
+  "abi": "renat-module-py/0"
+ },
+ "capabilities": [
+  "geometry",
+  "shapely",
+  "area_calculation"
+ ],
+ "project_revision": null,
+ "dependencies": {
+  "lock": [
+   {
+    "name": "numpy",
+    "version": "2.5.3",
+    "platform": "any",
+    "sha256": null,
+    "license": "BSD-3-Clause"
+   },
+   {
+    "name": "numpy",
+    "version": "2.5.5",
+    "platform": "manylinux_2_27_x86_64.manylinux_2_28_x86_64",
+    "sha256": "824025655df929268bfe6b47ed91a00d14209a6f760847cf150be446829e1ce4",
+    "license": "see wheel metadata (unverified)"
+   },
+   {
+    "name": "shapely",
+    "version": "2.1.1",
+    "platform": "manylinux_2_17_x86_64.manylinux2014_x86_64",
+    "sha256": "e5ce6a5cc52c974b291237a96c08c5592e50f066871704fb5b12be2639d9026a",
+    "license": "see wheel metadata (unverified)"
+   }
+  ]
+ },
+ "rights": {
+  "license": "LicenseRef-owner-pending",
+  "author": "RENAT AI synthesis (qwen3.5-4b-q4km(ggml-org@8d43d97)/llama.cpp-b12977/cpu-2t/np1-c8192-cram0/no-think)",
+  "provenance": "generated from a natural-language request; library code not copied",
+  "trust": "ai-generated"
+ },
+ "permissions": {
+  "network": false,
+  "filesystem": "none",
+  "subprocess": false,
+  "devices": []
+ },
+ "resources": {
+  "cpu_s": 60,
+  "mem_mb": 2048,
+  "wall_s": 120
+ },
+ "side_effects": [],
+ "ports": [
+  {
+   "id": "x",
+   "direction": "in",
+   "type": "signal",
+   "unit": "float",
+   "time_domain": "control",
+   "rate_hz": null,
+   "timestamp": "sample-index",
+   "latency_s": 0,
+   "buffering": "block",
+   "optional": true
+  },
+  {
+   "id": "area",
+   "direction": "out",
+   "type": "signal",
+   "unit": "area",
+   "time_domain": "static",
+   "rate_hz": null,
+   "timestamp": "none",
+   "latency_s": 0,
+   "buffering": "whole"
+  },
+  {
+   "id": "vertices",
+   "direction": "out",
+   "type": "signal",
+   "unit": "count",
+   "time_domain": "static",
+   "rate_hz": null,
+   "timestamp": "none",
+   "latency_s": 0,
+   "buffering": "whole"
+  }
+ ],
+ "parameters": [
+  {
+   "id": "side",
+   "type": "number",
+   "default": 1.0,
+   "update": "live",
+   "modulatable": true,
+   "range": [
+    0.0,
+    100.0
+   ],
+   "unit": "length"
+  },
+  {
+   "id": "radius",
+   "type": "number",
+   "default": 0.25,
+   "update": "live",
+   "modulatable": true,
+   "range": [
+    0.0,
+    10.0
+   ],
+   "unit": "length"
+  },
+  {
+   "id": "resolution",
+   "type": "integer",
+   "default": 64,
+   "update": "live",
+   "modulatable": true,
+   "range": [
+    1,
+    256
+   ],
+   "unit": "segments"
+  }
+ ],
+ "lifecycle": {
+  "supports": [
+   "init",
+   "step"
+  ],
+  "modes": [
+   "offline",
+   "batch"
+  ],
+  "deterministic": true,
+  "seed": "init seed",
+  "state_migration": "reset"
+ },
+ "tests": [
+  {
+   "id": "fixture.json",
+   "kind": "self-test (model-written, not independent)"
+  }
+ ],
+ "evidence": []
+}
