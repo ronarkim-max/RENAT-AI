@@ -148,3 +148,20 @@
 3. holdout v1 사전등록(새 과제, 참조 해법은 저장소 밖). 그 뒤 Qwen·Bolt 같은 조건 L2를 실행한다. Bolt L2는 PC GPU가 필요하므로 WSL2 + 새 ro-root 샌드박스를 사용자 PC에서 실측한다(Table WSL2 방식 재사용, 새 권한 불필요 여부 확인).
 4. Edge0: `nvidia-cublas` wheel로 cuBLAS DLL만 프로젝트 폴더에 두고 `edge0-infer info`부터 시험한다. 관리자 설치 없음. 모델 다운로드(수십 GB)는 VRAM 요구를 확인한 뒤에만 한다.
 5. 하네스 v4: 예시 포트명 누출 제거, 약한 self-test 보강(관측 기반 특성 검사). holdout v1에서 v3.1과 비교한다.
+
+## 11. 2026-12-10 새벽 진행 (genesis/integration-01)
+**완료(실측):**
+- **holdout v1(독립 세트) 사전등록 후 첫 실행**(d486e68 등록 → 6e4ad7b 결과). Qwen3.5-4B CPU, synth-v3.2, 조건은 v0와 같다.
+  - 독립 통과 **1/5**: wavelet_energy(PyWavelets), 첫 시도, 3.8분, 숨김 3/3.
+  - rule30_center는 creative-ready였지만 숨김 0/2로 오답이다. 자체 시험 통과는 정답성을 보장하지 않는다(v0의 lorenz와 같은 양상).
+  - 나머지 3건(sympy Taylor, KS pluck, grid Dijkstra)은 실패했다.
+  - 기록: [lce001-v1-runs-2026-12-10](https://github.com/ronarkim-max/RENAT-AI/tree/genesis/integration-01/research/genesis/lce/lce001-v1-runs-2026-12-10)
+- **판단:** v1은 v3.2 기준선으로 한 번 썼다. 하네스를 고친 뒤 v1로 다시 재면 holdout을 개발에 쓰는 셈이다. 그래서 하네스 개선은 v0(개발 세트)에서만 비교하고, 다음 독립 판정에는 새 v2 세트를 사전등록해서 쓴다.
+- **synth-v4**(78a562f): skeleton의 예시 포트명을 `IN_PORT`/`OUT_PORT` 자리표시자와 명시 규칙으로 바꿨다. 미선언 출력 오류 뒤에는 선언된 출력 포트 목록을 피드백에 붙인다. `x`/`y` 누출이 v0·v1에서 4회 관찰돼서 한 수정이다. 시험 77/77 통과. v0 개발 세트 실행 중이다.
+- **PC 실행기**: Wait-Proc 폴링 패치(340 self-update)로 재시작했다.
+- **Bench grader 예외 가드**: 잠금 bench.py `envelopes()`/`_smooth`가 "object too deep"로 죽어 Bolt D 44분이 손실됐다. `__main__`의 `run_guarded`가 사례별 예외를 무효 0점 행으로 기록한다. grader 파일은 바꾸지 않았다. V2.1 grader 수정 후보로 기록한다.
+
+**실패·주의:**
+- 342(Bolt 74B 조건 D 재실행, 00:03 시작)의 PC llama-server 로그가 00:29 이후 갱신되지 않는다. 마지막 줄은 prompt processing 0.99다.
+  - 01:02 기준 33분째 멈춤이고, 원인은 미확인이다.
+  - 실행기 timeout 7200 s가 02:03에 bench 프로세스를 끝낸다. 뒤의 350·351·352는 그 다음 실행된다.
