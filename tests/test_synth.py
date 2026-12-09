@@ -71,3 +71,14 @@ class TestEnv(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(ISOLATED, "OS isolation unavailable here")
+class TestObservedFeedback(unittest.TestCase):
+    def test_wrong_self_test_gets_observed_value(self):
+        wrong = json.loads(json.dumps(GOOD))
+        wrong["self_tests"][0]["expect"]["y"] = [{"check": "final_approx", "value": 5.0, "atol": 1e-3}]
+        be = Scripted([wrong])
+        r = synth.synthesize("x", be, max_attempts=1, out_root=Path(tempfile.mkdtemp()))
+        msgs = r.errors[0]["problems"]
+        self.assertTrue(any(m.startswith("observed y = [") and "last=1" in m for m in msgs), msgs)

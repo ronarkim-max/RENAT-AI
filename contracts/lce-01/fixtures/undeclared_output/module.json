@@ -1,9 +1,9 @@
 {
- "lce": "01-draft.1",
+ "lce": "01-draft.2",
  "module": {
   "id": "fixture.undeclared_output",
   "version": "0.1.0",
-  "hash": "f3d9a1538eae720d17d3b78dec41ebeb30e8bd9d21546ea1459177b77e41c394",
+  "hash": "8dddbf0bd50535483b58cc61a3239f6e1db6bfdb7f6b1ed3737d4dfc694d03af",
   "title": "Negative: undeclared output"
  },
  "source": {
@@ -33,7 +33,7 @@
   ]
  },
  "rights": {
-  "license": "LicenseRef-owner-pending (copyright ronarkim-max; no open license granted yet)",
+  "license": "Apache-2.0",
   "author": "RENAT AI Genesis",
   "provenance": "written for LCE-01 joint fixtures",
   "trust": "first-party"

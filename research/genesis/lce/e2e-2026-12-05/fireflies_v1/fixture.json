@@ -1,0 +1,126 @@
+{
+ "id": "ai.kuramoto_swarm",
+ "description": "order parameter bounded; strong coupling synchronises, zero coupling does not; snapshot/restore resume equals uninterrupted run",
+ "cases": [
+  {
+   "id": "bounded",
+   "params": {},
+   "seed": 3,
+   "n": 600,
+   "rate_hz": 60,
+   "expect": {
+    "order": [
+     {
+      "check": "bounds",
+      "min": 0,
+      "max": 1.0000001
+     }
+    ],
+    "flash": [
+     {
+      "check": "bounds",
+      "min": 0,
+      "max": 1.0000001
+     },
+     {
+      "check": "finite"
+     }
+    ]
+   }
+  },
+  {
+   "id": "strong_coupling_syncs",
+   "params": {
+    "coupling": 4.0
+   },
+   "seed": 3,
+   "n": 900,
+   "rate_hz": 60,
+   "expect": {
+    "order": [
+     {
+      "check": "final_approx",
+      "value": 1.0,
+      "atol": 0.05
+     }
+    ]
+   }
+  },
+  {
+   "id": "no_coupling_stays_incoherent",
+   "params": {
+    "coupling": 0.0
+   },
+   "seed": 3,
+   "n": 900,
+   "rate_hz": 60,
+   "expect": {
+    "order": [
+     {
+      "check": "bounds",
+      "min": 0,
+      "max": 0.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "resume",
+   "ops": [
+    {
+     "op": "init",
+     "params": {
+      "count": 64,
+      "base_hz": 0.8,
+      "spread_hz": 0.08,
+      "coupling": 1.5,
+      "sharpness": 6
+     },
+     "seed": 3
+    },
+    {
+     "op": "step",
+     "inputs": {},
+     "n": 300,
+     "rate_hz": 60
+    },
+    {
+     "op": "reset"
+    },
+    {
+     "op": "step",
+     "inputs": {},
+     "n": 170,
+     "rate_hz": 60
+    },
+    {
+     "op": "snapshot"
+    },
+    {
+     "op": "reset"
+    },
+    {
+     "op": "restore",
+     "from_op": 4
+    },
+    {
+     "op": "step",
+     "inputs": {},
+     "n": 130,
+     "rate_hz": 60
+    }
+   ],
+   "expect": {
+    "@resume_equals_uninterrupted": {
+     "a": 0,
+     "b": [
+      1,
+      2
+     ],
+     "port": "flash",
+     "atol": 1e-12
+    }
+   }
+  }
+ ]
+}

@@ -3,3 +3,5 @@
 *.mjs text eol=lf
 *.cjs text eol=lf
 *.json text eol=lf
+# Shared LCE contract: byte-identical copy of Renat-table-v2/contracts/lce-01 (hash-pinned in UPSTREAM.json)
+contracts/lce-01/** -text

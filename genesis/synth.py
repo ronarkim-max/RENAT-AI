@@ -30,7 +30,7 @@ from .util import ContractError, sha256_file, sha256_obj
 
 REPO = Path(__file__).resolve().parent.parent
 ENVS = REPO / "var" / "synth" / "envs"
-HARNESS_VERSION = "synth-v3"  # v0 invalid annotation in prompt; v1 crash on non-list expect; v2 failure text lacked observed value
+HARNESS_VERSION = "synth-v3.1"  # v0 invalid annotation; v1 crash on non-list expect; v2 no observed value; v3.1 = v3 feedback, observed values now added by the harness (LCE 01-draft.2 tools carry none)
 
 CONTRACT_BRIEF = """You write ONE Python module for the RENAT Module Protocol (LCE-01). Hard rules:
 - Python 3 + numpy, plus ONLY the library named in the task (if any). No network, no files, no subprocess, no threads.
@@ -238,9 +238,42 @@ def _assemble(spec: dict, out_dir: Path, lock: list, model_label: str) -> Path:
     return d
 
 
+def _summary(value) -> str:
+    """Short observed-value summary so the model can tell a wrong self-test from wrong code."""
+    import numpy as np
+    if isinstance(value, dict):
+        return "{" + ", ".join(f"{k}: {_summary(v)}" for k, v in list(value.items())[:4]) + "}"
+    try:
+        arr = np.asarray(value, dtype=float).ravel()
+    except (TypeError, ValueError):
+        return repr(value)[:80]
+    if not arr.size:
+        return "[]"
+    head = ", ".join(f"{x:.6g}" for x in arr[:4])
+    return f"[{head}{', ...' if arr.size > 4 else ''}] (n={arr.size}, last={arr[-1]:.6g})"
+
+
 def _self_test(d: Path, py: str) -> dict:
+    """Shared-contract conformance; for value-check failures, re-run the case and append observed outputs."""
     with modules.use_python(py):
-        return modules.conformance(d)
+        rep = modules.conformance(d)
+        fx = json.loads((d / "fixture.json").read_text())
+        cases = {c["id"]: c for c in fx["cases"]}
+        for c in rep["cases"]:
+            if c["ok"] or c["id"] not in cases or "ops" in cases[c["id"]] or cases[c["id"]].get("expect_error"):
+                continue
+            case = cases[c["id"]]
+            try:
+                man = modules.load(d)
+                res = modules.run_session(d, modules.step_ops(man, case.get("params", {}), case.get("seed", 0),
+                                                              case.get("inputs", {}), case.get("n", 1), case.get("rate_hz", 0)))
+                steps = [r["value"] for r in res.get("results", []) if r["op"] == "step" and r.get("ok")]
+                if steps:
+                    c["fails"] = c["fails"] + [f"observed {port} = {_summary(steps[-1][port])}"
+                                               for port in case.get("expect", {}) if port in steps[-1]]
+            except (ContractError, KeyError, TypeError, ValueError):
+                pass
+    return rep
 
 
 def _ir_roundtrip(d: Path, py: str) -> dict:

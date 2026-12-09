@@ -1,0 +1,84 @@
+[
+ {
+  "fixture": "lce01.damped_spring",
+  "case": "steady_state",
+  "genesis_sandbox": {
+   "position": "d8fdf87b1a43330abe6441afddecf4aa1e8a6b5dab1e7f49dae7929f92a4129c",
+   "velocity": "0ee2f375b1adbb385fc0c3418ccf31b37f30627f92ee5cb6c400c450f7daab33"
+  },
+  "reference_host": {
+   "position": "d8fdf87b1a43330abe6441afddecf4aa1e8a6b5dab1e7f49dae7929f92a4129c",
+   "velocity": "0ee2f375b1adbb385fc0c3418ccf31b37f30627f92ee5cb6c400c450f7daab33"
+  },
+  "equal": true
+ },
+ {
+  "fixture": "lce01.damped_spring",
+  "case": "resume_after_snapshot",
+  "genesis_sandbox": {
+   "position": "cff82b360db19ce4198dddb3e2a6a106438827acfeeadaade37c31f2979df61e",
+   "velocity": "4c4f4d4d00093bd4248ee858aedfbb9b7f01da92061343082dce3b6fb5ddb187"
+  },
+  "reference_host": {
+   "position": "cff82b360db19ce4198dddb3e2a6a106438827acfeeadaade37c31f2979df61e",
+   "velocity": "4c4f4d4d00093bd4248ee858aedfbb9b7f01da92061343082dce3b6fb5ddb187"
+  },
+  "equal": true
+ },
+ {
+  "fixture": "lce01.damped_spring",
+  "case": "wrong_block_length",
+  "genesis_sandbox": null,
+  "reference_host": null,
+  "equal": true
+ },
+ {
+  "fixture": "lce01.helix_mesh",
+  "case": "defaults",
+  "genesis_sandbox": {
+   "mesh": "26b4967ef1c9b4333d04c51eadaed5bac328dcff053b697ce95a214baddef6ab",
+   "length": "cc9a78d806afe8cda79d9c33143003854e92e4463f4c595ce657705a7404f083"
+  },
+  "reference_host": {
+   "mesh": "26b4967ef1c9b4333d04c51eadaed5bac328dcff053b697ce95a214baddef6ab",
+   "length": "cc9a78d806afe8cda79d9c33143003854e92e4463f4c595ce657705a7404f083"
+  },
+  "equal": true
+ },
+ {
+  "fixture": "lce01.helix_mesh",
+  "case": "knob_radius_turns",
+  "genesis_sandbox": {
+   "mesh": "d3382cf158de8a267fe442490975b4a1f523cab67bb901b4f7eda897410e3572",
+   "length": "602af79dc9b7f7ab851e3a76a5d7bddfbda25f6e9a30d47af758e90b0914ac84"
+  },
+  "reference_host": {
+   "mesh": "d3382cf158de8a267fe442490975b4a1f523cab67bb901b4f7eda897410e3572",
+   "length": "602af79dc9b7f7ab851e3a76a5d7bddfbda25f6e9a30d47af758e90b0914ac84"
+  },
+  "equal": true
+ },
+ {
+  "fixture": "lce01.helix_mesh",
+  "case": "undeclared_lifecycle_rejected",
+  "genesis_sandbox": null,
+  "reference_host": null,
+  "equal": true
+ },
+ {
+  "fixture": "lce01.network_denied",
+  "case": "no_network",
+  "genesis_sandbox": {
+   "reached": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97"
+  },
+  "reference_host": null,
+  "equal": false
+ },
+ {
+  "fixture": "lce01.undeclared_output",
+  "case": "rejected",
+  "genesis_sandbox": null,
+  "reference_host": null,
+  "equal": true
+ }
+]

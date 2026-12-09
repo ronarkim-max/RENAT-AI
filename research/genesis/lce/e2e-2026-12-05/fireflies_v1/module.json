@@ -1,0 +1,184 @@
+{
+ "lce": "01-draft.2",
+ "module": {
+  "id": "ai.kuramoto_swarm",
+  "version": "0.1.0",
+  "hash": "7c9509abbd5f75e3712265b48c42fae107b1429a53a328761f35a6f70da9eb38",
+  "title": "Firefly swarm (Kuramoto)"
+ },
+ "source": {
+  "files": [
+   {
+    "path": "module.py",
+    "sha256": "a92e1cb97736979d2473cbfc089a0c60d3b13651ccb93fbe27c374a7ddff49d6"
+   }
+  ],
+  "entrypoint": "module:Swarm",
+  "runtime": "python3",
+  "abi": "renat-module-py/0"
+ },
+ "capabilities": [
+  "dynamics.coupled-oscillators",
+  "signal.generate",
+  "pattern.synchronisation"
+ ],
+ "project_revision": null,
+ "dependencies": {
+  "lock": [
+   {
+    "name": "numpy",
+    "version": ">=1.26",
+    "platform": "any",
+    "sha256": null,
+    "license": "BSD-3-Clause"
+   }
+  ]
+ },
+ "rights": {
+  "license": "LicenseRef-owner-pending",
+  "author": "development planner (external model) for RENAT AI",
+  "provenance": "Kuramoto (1975) model, implemented from the textbook equation; no third-party code",
+  "trust": "ai-generated"
+ },
+ "permissions": {
+  "network": false,
+  "filesystem": "none",
+  "subprocess": false,
+  "devices": []
+ },
+ "resources": {
+  "cpu_s": 20,
+  "mem_mb": 512,
+  "wall_s": 20
+ },
+ "side_effects": [],
+ "ports": [
+  {
+   "id": "drive",
+   "direction": "in",
+   "type": "signal",
+   "unit": "Hz",
+   "time_domain": "control",
+   "rate_hz": null,
+   "timestamp": "sample-index",
+   "latency_s": 0,
+   "buffering": "block",
+   "optional": true
+  },
+  {
+   "id": "flash",
+   "direction": "out",
+   "type": "signal",
+   "unit": "1",
+   "time_domain": "control",
+   "rate_hz": null,
+   "timestamp": "sample-index",
+   "latency_s": 0,
+   "buffering": "block"
+  },
+  {
+   "id": "order",
+   "direction": "out",
+   "type": "signal",
+   "unit": "1",
+   "time_domain": "control",
+   "rate_hz": null,
+   "timestamp": "sample-index",
+   "latency_s": 0,
+   "buffering": "block",
+   "range": [
+    0,
+    1
+   ]
+  }
+ ],
+ "parameters": [
+  {
+   "id": "count",
+   "type": "integer",
+   "default": 64,
+   "range": [
+    2,
+    2000
+   ],
+   "update": "rebuild",
+   "modulatable": false
+  },
+  {
+   "id": "base_hz",
+   "type": "number",
+   "default": 0.8,
+   "range": [
+    0,
+    50
+   ],
+   "unit": "Hz",
+   "update": "rebuild",
+   "modulatable": false
+  },
+  {
+   "id": "spread_hz",
+   "type": "number",
+   "default": 0.08,
+   "range": [
+    0,
+    10
+   ],
+   "unit": "Hz",
+   "update": "rebuild",
+   "modulatable": false
+  },
+  {
+   "id": "coupling",
+   "type": "number",
+   "default": 1.5,
+   "range": [
+    0,
+    50
+   ],
+   "unit": "rad/s",
+   "update": "live",
+   "modulatable": true,
+   "smoothing_s": 0
+  },
+  {
+   "id": "sharpness",
+   "type": "number",
+   "default": 6,
+   "range": [
+    1,
+    64
+   ],
+   "update": "live",
+   "modulatable": true,
+   "smoothing_s": 0
+  }
+ ],
+ "lifecycle": {
+  "supports": [
+   "init",
+   "step",
+   "reset",
+   "snapshot",
+   "restore",
+   "health"
+  ],
+  "modes": [
+   "offline",
+   "batch"
+  ],
+  "deterministic": true,
+  "seed": "node seed draws natural frequencies and initial phases",
+  "state_migration": "reset",
+  "state_schema": {
+   "theta": "rad[count]"
+  }
+ },
+ "tests": [
+  {
+   "id": "fixture.json",
+   "kind": "conformance"
+  }
+ ],
+ "evidence": []
+}

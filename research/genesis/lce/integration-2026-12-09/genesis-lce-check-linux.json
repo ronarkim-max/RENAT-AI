@@ -1,0 +1,174 @@
+[
+ {
+  "lce": "01-draft.2",
+  "fixture": "lce01.damped_spring",
+  "cases": [
+   {
+    "id": "steady_state",
+    "ok": true,
+    "fails": [],
+    "isolation": "namespaces+rlimits",
+    "wall_ms": 106.0,
+    "op_ms": [
+     0.009,
+     1.499
+    ],
+    "digest": {
+     "position": "d8fdf87b1a43330abe6441afddecf4aa1e8a6b5dab1e7f49dae7929f92a4129c",
+     "velocity": "0ee2f375b1adbb385fc0c3418ccf31b37f30627f92ee5cb6c400c450f7daab33"
+    }
+   },
+   {
+    "id": "resume_after_snapshot",
+    "ok": true,
+    "fails": [],
+    "isolation": "namespaces+rlimits",
+    "wall_ms": 101.2,
+    "op_ms": [
+     0.01,
+     0.254,
+     0.004,
+     0.121,
+     0.006,
+     0.004,
+     0.003,
+     0.121
+    ],
+    "digest": {
+     "position": "cff82b360db19ce4198dddb3e2a6a106438827acfeeadaade37c31f2979df61e",
+     "velocity": "4c4f4d4d00093bd4248ee858aedfbb9b7f01da92061343082dce3b6fb5ddb187"
+    }
+   },
+   {
+    "id": "wrong_block_length",
+    "ok": true,
+    "fails": [],
+    "isolation": "namespaces+rlimits",
+    "wall_ms": 85.6,
+    "op_ms": [
+     0.01,
+     0.044
+    ],
+    "digest": null
+   }
+  ],
+  "host": "genesis/sandbox+lce.modhost",
+  "passed": true,
+  "module": {
+   "id": "fixture.damped_spring",
+   "version": "0.1.0",
+   "hash": "aa15bcc5b933e2d053cbae9c2545c9fabb5e072ac99fd3c3bdecd53567105ca1",
+   "title": "Mass-spring-damper"
+  }
+ },
+ {
+  "lce": "01-draft.2",
+  "fixture": "lce01.helix_mesh",
+  "cases": [
+   {
+    "id": "defaults",
+    "ok": true,
+    "fails": [],
+    "isolation": "namespaces+rlimits",
+    "wall_ms": 90.0,
+    "op_ms": [
+     0.014,
+     1.218
+    ],
+    "digest": {
+     "mesh": "26b4967ef1c9b4333d04c51eadaed5bac328dcff053b697ce95a214baddef6ab",
+     "length": "cc9a78d806afe8cda79d9c33143003854e92e4463f4c595ce657705a7404f083"
+    }
+   },
+   {
+    "id": "knob_radius_turns",
+    "ok": true,
+    "fails": [],
+    "isolation": "namespaces+rlimits",
+    "wall_ms": 87.8,
+    "op_ms": [
+     0.008,
+     1.546
+    ],
+    "digest": {
+     "mesh": "d3382cf158de8a267fe442490975b4a1f523cab67bb901b4f7eda897410e3572",
+     "length": "602af79dc9b7f7ab851e3a76a5d7bddfbda25f6e9a30d47af758e90b0914ac84"
+    }
+   },
+   {
+    "id": "undeclared_lifecycle_rejected",
+    "ok": true,
+    "fails": [],
+    "isolation": "namespaces+rlimits",
+    "wall_ms": 119.4,
+    "op_ms": [
+     0.01,
+     0.005
+    ],
+    "digest": null
+   }
+  ],
+  "host": "genesis/sandbox+lce.modhost",
+  "passed": true,
+  "module": {
+   "id": "fixture.helix_mesh",
+   "version": "0.1.0",
+   "hash": "5b7b759a8dabeda1f8607bc13ff7399bf4b5fb97f9519d77d8a28ab534cfd5b3",
+   "title": "Procedural helix tube"
+  }
+ },
+ {
+  "lce": "01-draft.2",
+  "fixture": "lce01.network_denied",
+  "cases": [
+   {
+    "id": "no_network",
+    "ok": true,
+    "fails": [],
+    "isolation": "namespaces+rlimits",
+    "wall_ms": 118.9,
+    "op_ms": [
+     0.007,
+     0.115
+    ],
+    "digest": {
+     "reached": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97"
+    }
+   }
+  ],
+  "host": "genesis/sandbox+lce.modhost",
+  "passed": true,
+  "module": {
+   "id": "fixture.network_denied",
+   "version": "0.1.0",
+   "hash": "10c91503b022f64176d91f4976ee0c8f9dcdbcf9b2f60039682c1ee922ea6c4e",
+   "title": "Isolation: network must be unreachable"
+  }
+ },
+ {
+  "lce": "01-draft.2",
+  "fixture": "lce01.undeclared_output",
+  "cases": [
+   {
+    "id": "rejected",
+    "ok": true,
+    "fails": [],
+    "isolation": "namespaces+rlimits",
+    "wall_ms": 124.3,
+    "op_ms": [
+     0.006,
+     0.023
+    ],
+    "digest": null
+   }
+  ],
+  "host": "genesis/sandbox+lce.modhost",
+  "passed": true,
+  "module": {
+   "id": "fixture.undeclared_output",
+   "version": "0.1.0",
+   "hash": "8dddbf0bd50535483b58cc61a3239f6e1db6bfdb7f6b1ed3737d4dfc694d03af",
+   "title": "Negative: undeclared output"
+  }
+ }
+]
