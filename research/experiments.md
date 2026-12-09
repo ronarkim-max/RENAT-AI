@@ -5,5 +5,9 @@
 | RI-001-A | 내부 합성 fixture, 디스크 저장 후 같은 프로세스 읽기 | 15개 통과, 기존 결과 S08 | 중단·별도 프로세스 시험 아님 |
 | RI-001-B | 동일 fixture, Windows Node, 메모리 재실행 | 15개 통과, 모델 호출 0 | 실제 모델·호스트 미사용 |
 | RI-002-A | 기존 지정 노트 네 개, Windows Node | 자체 시험 11개 통과, 두 읽기 결과 동일 | 고정 노트 읽기만, 모델 미사용 |
+| G3-PC-01 (12-04~05) | 사용자 PC 실행기, llama.cpp CUDA b12977, Bolt 74B-A9B IQ2_XXS·Qwen3.5-4B Q4_K_M | 해시 공식 일치. Qwen4B tg 65 tok/s. Bolt 전 expert CPU tg128 9.5±0.6, 서버 decode 중앙 6.25. NVMe 순차 3,374 MiB/s | TTFT·피크 RAM·페이지 폴트 미측정. [원본](https://github.com/ronarkim-max/RENAT-AI/tree/genesis/lce-01/research/genesis/g3/evidence-2026-12-05) |
+| BV2-LOCAL-01 (12-05) | 잠금 Creative Bench V2(grader 8030a273), openai planner, PC | Bolt no-think 0.1706(유효 25%), Qwen4B thinking 0.067(유효 11%), null 0.298 | 조건 불일치로 모델 비교 아님. A~F 조건 분리 미실행 |
+| LCE-001-AI-v0 (12-05) | holdout v0(44adced), synth v0~v3, Qwen4B CPU | 첫 과제 실패(하네스 결함 3개 수정), v3 둘째 과제 중 OOM 종료. 통과 0 | 나머지 과제·Bolt 미측정. [원본](https://github.com/ronarkim-max/RENAT-AI/tree/genesis/lce-01/research/genesis/lce/lce001-runs-2026-12-05) |
+| LCE-E2E-01 (12-05) | `claude/lce-01-draft2` table_link ↔ Table core-vertical-01 | 제안·격리 검증·사람 승인·편집·재열기·Undo 통과 | 모듈 소스는 외부 개발 모델 작성 — RENAT 합성 능력 아님 |
 
 원본 식별자는 [출처 목록](source-register.md) 참조. 다음 결과는 날짜, 커밋, 버전, 명령, 입력/출력 지문, 실측과 누락을 남긴다.

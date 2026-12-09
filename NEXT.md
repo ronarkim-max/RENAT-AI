@@ -21,4 +21,6 @@
 전체 후보와 원리/출처 출발점은 [기술 포트폴리오](research/development-plan/TECHNOLOGY_PORTFOLIO.md), [FC-02](research/development-plan/FRONTIER_EXECUTION.md), [TC-01](research/development-plan/TRANSFORMATIONAL_CREATIVITY.md), [잠재 추론](research/development-plan/LATENT_REASONING.md) 참조. 해당 기술의 실제 원문·권리·호환성·이점을 직접 확인하고, 더 나은 방법이 있으면 대체한다. 조사 후보는 검증된 RENAT 성과가 아니다.
 
 ## 상태
+**인수인계(2026-12-09):** 현재 브랜치·실측·미완료·다음 작업 순서는 [HANDOFF.md](HANDOFF.md)를 먼저 본다. 요약: Genesis 코드는 `genesis/lce-01`(7ecfbeb)과 `claude/lce-01-draft2`(8782362) 두 갈래이며 통합이 첫 작업이다. L2 합성 통과 0건, Bolt 74B PC 실측 6–9.5 tok/s, 두 로컬 모델 Bench V2 모두 null 기준선 미만.
+
 TC-01은 연구 계획만 반영된 상태다. 본 문서 정리에서 코드 실행·훈련·장비 검증은 하지 않았다. 기존 브랜치 진행을 확인하기 전 새 구현/완료를 가정하지 않는다. 새로운 유료 자원 승인 없음.

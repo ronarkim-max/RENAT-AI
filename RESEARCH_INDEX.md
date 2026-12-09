@@ -1,5 +1,7 @@
 # 연구 인덱스
 
+- **실행 상태 (2026-12-09, [HANDOFF](HANDOFF.md))** — 아래 "미실행" 표기 중 일부는 `genesis/*` 브랜치에서 실행되었다(증거는 브랜치에 있음): G1 후보 실측(Bolt 74B·Qwen3.5-4B 해시·속도·Bench V2, [G3-pc 상태](https://github.com/ronarkim-max/RENAT-AI/blob/genesis/lce-01/research/genesis/g3/G3-pc-status-2026-12-05.md)), LCE-001 AI holdout v0 사전등록과 Qwen4B 부분 실행(통과 0, [기록](https://github.com/ronarkim-max/RENAT-AI/blob/genesis/lce-01/research/genesis/lce/LCE-gap-2026-12-05.md)), Table 연동 E2E(외부 개발 모델이 작성한 모듈, [기록](https://github.com/ronarkim-max/RENAT-AI/blob/claude/lce-01-draft2/research/genesis/lce/LCE-draft2-table-link-2026-12-05.md)). 학습(G3 가중치)·G4~G6은 여전히 미실행.
+
 - TC-01 / TC-001 (2026-12-09): [Transformational Creative Intelligence](research/development-plan/TRANSFORMATIONAL_CREATIVITY.md) — 생성 규칙 발명·평균 회귀 방지·독자 발견 학습·작품 창의성 비교. 사용자 승인 방향, 연구 미실행.
 
 - FC-02 (2026-12-08): [Frontier Execution](research/development-plan/FRONTIER_EXECUTION.md) — 실제 비교군, 검증 데이터, 6GB/24GB 실험 상한, H1~H5 반증 및 3주기 지속 가능성 연구. 실측 미실행.

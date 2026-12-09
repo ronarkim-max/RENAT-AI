@@ -3,7 +3,7 @@
 독립적인 로컬 창작 지능. 모든 예술 매체의 전문 품질, 새로운 표현 원리 발명, 동시대 프론티어 대비 특화 우위를 연구한다. 외부 발전을 내재화하고 자체 경험으로 교사를 넘어서는 가설을 검증한다.
 
 ## 시작
-- 개발 에이전트: [AGENTS.md](AGENTS.md) → [NEXT.md](NEXT.md).
+- 개발 에이전트: [HANDOFF.md](HANDOFF.md)(현재 상태 요약) → [AGENTS.md](AGENTS.md) → [NEXT.md](NEXT.md).
 - 전체 방향: [VISION](VISION.md) / [GENESIS 설계 헌장](GENESIS.md) / [ROADMAP 우선순위](ROADMAP.md).
 - 문서는 계획·계약과 실제 결과를 구분한다. 완료 여부는 실제 코드·실험·평가 근거로 확인한다.
 

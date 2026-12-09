@@ -1,0 +1,95 @@
+# HANDOFF — RENAT AI Genesis (2026-12-09)
+
+새 에이전트는 이 문서 → [AGENTS.md](AGENTS.md) → [NEXT.md](NEXT.md) 순서로 읽고, 작업과 관련된 상세 문서만 찾아 읽는다. GitHub가 단일 정보 원본이다. 여기 적힌 SHA·수치는 2026-12-09에 직접 확인한 것이며, 시작 전에 `git ls-remote`로 최신 상태를 다시 확인한다.
+
+증거 표기: **실측**(실행해 관찰) · **시험**(자동 시험 통과) · **보고**(다른 에이전트 문서에만 있음, 이번에 재확인 안 함) · **미측정/미구현**.
+
+## 1. 한 줄 상태
+Genesis 코드·평가·PC 실행 경로는 동작한다. Bolt 74B는 이 PC(GTX 1660 SUPER 6 GB, RAM 16 GB)에서 **실측 6–9.5 tok/s**로 돈다. 그러나 **RENAT AI 자체 합성(L2) 통과 과제는 0건**이고, 두 로컬 모델 모두 Creative Bench V2에서 **null 기준선(0.298)보다 낮다**. AI 쪽 브랜치가 두 갈래로 나뉘어 있어 통합이 첫 작업이다.
+
+## 2. 브랜치 (RENAT-AI, private)
+| 브랜치 | SHA | 내용 | 상태 |
+|---|---|---|---|
+| `main` | 223359e | 설계 문서만(코드 없음). 이 인수인계 브랜치의 기준 | 사용자 승인 없이 병합 금지 |
+| `genesis/lce-01` | **7ecfbeb** | Genesis 전체 코드 + LCE `01-draft.1` + **L2 합성 루프(synth-v3)** + 사전등록 holdout + G3/LCE-001 원본 증거 | 시험 70/70, `lce-check` 4/4 (실측 12-09) |
+| `claude/lce-01-draft2` | 8782362 | 다른 Claude 세션. 765988b에서 분기. LCE `01-draft.2`(JCS) 동기화, `genesis/table_link.py`, Table 종단 실행(E2E) 증거 | 시험 70/70(1 skip: Table 체크아웃 필요), `lce-check` 4/4 (실측 12-09). **L2 커밋(44adced 이후) 없음** |
+| `genesis/g0`·`g1-prep`·`g2-lowend`·`g3-pc` | 30f1484·d456b90·984887d·3072647 | 단계별 이력 | 보존용, 이후 커밋은 lce-01에 포함 |
+| `codex/ai-native-v2-design` | a2f1170 | PR #1로 main 병합됨 | 종료 |
+| `renat-0.1`·`renat-0.1-cwi` | — | 폐기된 구현 | 병합 금지(Clean Start) |
+
+두 갈래 시험 병합 결과(로컬, 푸시 안 함): 충돌은 `contracts/lce-01/UPSTREAM.json` 하나. 단, 공통 계약은 Table 사본과 해시가 같아야 하므로 자동 병합 결과를 그대로 쓰면 안 된다(§6-1).
+
+## 3. Table V2 (`ronarkim-max/Renat-table-v2`, public)
+| 브랜치 | SHA | 의미 |
+|---|---|---|
+| `main` | 2b54b8e | 설계 문서(P0~P5, ACS, AQB, LCE) |
+| `claude/v2-runtime-02` | 6b8719e | 최신 Table 런타임(WebGPU 등). `contracts/lce-01` = 01-draft.2 + Apache-2.0 `LICENSE`/`NOTICE` + RFC 8785 벡터 |
+| `claude/v2-core-vertical-01` | f730760 | 첫 런타임. RENAT AI `claude/lce-01-draft2`의 계약 사본과 **파일 해시 완전 일치**(실측 12-09) |
+| `contracts/lce-01-draft1` | ee76fc7 | Table PR #5(draft, open). 01-draft.1 — **draft.2로 대체됨** |
+
+계약 사본 비교(실측 12-09, UPSTREAM.json 제외 파일 해시):
+- AI `claude/lce-01-draft2` = Table `v2-core-vertical-01`. Table `v2-runtime-02`는 그보다 앞선다(LICENSE·NOTICE·JCS 벡터·`test_jcs.py`, fixture rights=Apache-2.0로 재봉인).
+- **AI `genesis/lce-01`의 실패 메시지 관측값 개선(8d2a483, `_summary`)은 draft.2 계열 어디에도 없다.** synth-v3의 수리 피드백이 이 기능에 의존한다.
+- Table 쪽 런타임 실행·격리·digest 일치는 Table `docs/IMPLEMENTATION_STATUS.md`(runtime-02)의 **보고**다. Table 실행은 Linux 컨테이너 기준이며 사용자 PC(Windows) 실행은 그 문서에서도 미실행으로 적혀 있다. WSL2 격리 검증은 **보고**만 있고 이번에 재확인하지 않았다.
+
+## 4. 완료하고 검증한 것 (증거 위치는 `genesis/lce-01`)
+- **Genesis 4계층 코드**(G0~G2): IR·실행기·법칙·잠금 평가(Creative Bench V2 grader 8030a273)·경험 레지스트리·Ed25519 승인·namespace 샌드박스·Studio·UCR 0.1. 시험.
+- **LCE Module Protocol RENAT AI 측**: manifest 봉인·검증·격리 세션·IR `module` 노드(잠금 grader 파일 밖 `genesis/modnode.py`)·공유 conformance 도구. 시험. 오버헤드 실측: 세션 약 105 ms 중 numpy import 약 60 ms, 스키마 캐시 17→0.8 ms, 20만 샘플 546→189 ms(.npy handle). [기록](https://github.com/ronarkim-max/RENAT-AI/blob/genesis/lce-01/research/genesis/lce/LCE-gap-2026-12-05.md)
+- **L2 합성 루프 `genesis/synth.py` (synth-v3)**: 라이브러리 wheel sha256 lock → 샌드박스 API introspection → 모델 JSON → 봉인·격리 self-test → 오류 기반 수리(최대 3회) → IR 삽입·노브·undo 재생 검사 → 경험 기록. AI 생성 코드는 OS 격리 없이는 실행 거부(시험).
+- **LCE-001 AI holdout v0** 사전등록(44adced, 5과제: networkx·scipy.signal·shapely·Lorenz RK4·Gillespie) + 숨김 검사기. 개발자 작성 참조 해법 5개가 전 검사 통과(채점기 검증용, **RENAT 성과 아님**, `research/genesis/lce/holdout-grader-validation/`).
+- **PC 실측** ([G3 상태](https://github.com/ronarkim-max/RENAT-AI/blob/genesis/lce-01/research/genesis/g3/G3-pc-status-2026-12-05.md), 원본 `research/genesis/g3/evidence-2026-12-05/`):
+  - 모델 해시 공식 일치: Bolt 74B-A9B IQ2_XXS 24GB GGUF `91d63363…af75`, Qwen3.5-4B Q4_K_M `217002fa…9c14`.
+  - NVMe: 순차 3,374 MiB/s, 무작위 256K 2,933 MiB/s(캐시 우회).
+  - Qwen4B GPU: pp512 269 tok/s, tg128 65 tok/s.
+  - Bolt 74B llama-bench: 전 expert CPU(`-ncmoe 99`) tg128 9.5±0.6, pp256 13.1. `-ncmoe 88/80/72/64` → 9.7/6.3/5.6/5.0, `-ncmoe 44` CUDA OOM.
+  - Bolt 서버: 한국어 대화 8.2 tok/s. Bench V2 실행 중 요청 37건 decode 중앙 6.25 tok/s(p10 4.9, p90 8.3), prefill 중앙 3.1 tok/s.
+  - Bolt thinking은 `--reasoning-budget 0`으로 꺼지지 않는다. 모델 카드대로 `chat_template_kwargs.enable_thinking=false`가 필요하고 backends·`bench --no-think`에 반영했다.
+- **Creative Bench V2 (잠금 grader, PC, openai planner)**:
+  - Bolt no-think: **0.1706**, 유효 25%, 유효 계획만의 평균 0.68, 57분 동안 36/36 실행.
+  - Qwen4B thinking 켜짐: **0.067**, 유효 11%.
+  - 무효 원인: 잠금 컴파일러가 미연결 law 입력을 KeyError로 처리하는 알려진 결함(Bolt 11건), 잘못된·중복 id, 경로 오류.
+  - thinking 조건이 달라 **모델 비교가 아니다.**
+
+## 5. 미완료·실패·남은 문제
+- **L2 통과 0건.**
+  - Qwen4B(컨테이너 CPU 4.3 tok/s)로 첫 과제만 측정, 실패 3/3.
+  - 하네스 결함 3개(v0 프롬프트의 잘못된 주석, v1 self-test 형식, v2 실패 메시지 관측값 없음)를 수정해 v3까지 갔다. 과제 비특이적 수정이며 숨김 검사는 그대로다.
+  - v3 실행은 둘째 과제 도중 컨테이너 llama-server가 메모리 cgroup OOM으로 종료되었다(4슬롯×16k ctx, RSS 6.2 GB). 나머지 4과제와 Bolt는 미측정.
+  - 원본은 `research/genesis/lce/lce001-runs-2026-12-05/`.
+- **holdout v0는 이제 개발/진단용**이다. 참조 해법과 숨김 검사가 같은 저장소에 있으므로, 독립 판정에는 새 holdout v1을 사전등록해야 한다.
+- **Qwen4B Bench V2 조건 분리(A thinking / B no-think / C 문법 제약 / D 개선 하네스 / E 실행 피드백 / F 규칙 기준선) 미실행.**
+- **Bolt 메커니즘 미측정**: RSS, 페이지 폴트, expert 접근 패턴, 장시간 유지, 컨텍스트별 KV, TTFT, 피크 RAM. 9.5 tok/s는 llama-bench 합성 토큰 기준이라 낙관적일 수 있다(실사용 decode 6.25).
+- **PC에서 AI 생성 코드 실행 경로 없음**: Windows에 OS 격리가 없다. Cowork VM은 호출 종료 시 백그라운드 프로세스가 종료되어 장시간 루프에 쓸 수 없다(실측). Table이 보고한 WSL2 격리 재사용 여부는 미확인.
+- **Edge0**: Windows zip 0.3.1을 받아 풀었다. GPU 실행은 CUDA Toolkit 13이 필요하다는 기존 조사뿐이고 실행은 미측정이다. 관리자 설치 전 필요성 검증부터 해야 한다.
+- Vulkan 빌드는 받아 두었지만 실행 미측정. Turing 최적 빌드 플래그(`-DCMAKE_CUDA_ARCHITECTURES="61-virtual;80-virtual" -DGGML_CUDA_FORCE_MMQ=ON`)도 미시험.
+- 잠금 컴파일러의 미연결 입력 KeyError → V2.1 후보. 잠금 평가 수정은 별도 승인·재잠금 절차가 필요하다.
+- 실패한 접근(기록 유지): 작은 자체 transformer(seq) Bench V2 0.327, 확장 중단. 자기수정 이득 미미. keyword/studio_planner 점수 0.78/0.81은 평가 내용을 알고 쓴 규칙이라 오염된 값.
+
+## 6. 다음 작업 (순서·완료 기준)
+1. **AI 브랜치 통합**: `genesis/lce-01`에서 새 브랜치를 만들고 `claude/lce-01-draft2`를 병합한다. `contracts/lce-01`은 Table `claude/v2-runtime-02` 사본으로 맞추고 UPSTREAM.json을 그 SHA로 고정한다. `_summary` 관측값 개선은 Table 계약 쪽 PR로 제안해 양쪽 동일 파일로 반영한다.
+   - 완료 기준: 전체 시험과 `python -m genesis lce-check` 통과, `TestSharedContractCopy` 통과, synth 시험 통과.
+2. **격리된 추론·실행 환경**: Table의 WSL2 격리 스크립트를 확인하고, WSL2 안에서 `python -m genesis probe-sandbox`와 탈출 시험을 돌린다. GPU 서버는 Windows llama.cpp 그대로 두고 WSL2에서 접속 가능한지 확인한다.
+   - 완료 기준: strong 격리 실측, 무격리 시 AI 생성 코드 거부 유지. 새 관리자 권한이나 보안 설정 변경이 필요하면 사용자 승인으로 분리한다.
+3. **L2 재개**: OOM을 막기 위해 `-np 1`과 작은 ctx로 서버를 띄운다. synth-v3를 고정하고 holdout v0 남은 4과제를 Qwen4B와 Bolt 74B로 같은 조건에서 측정한다. 그 뒤 holdout v1을 사전등록한다.
+   - 완료 기준: 5과제×2모델 결과 jsonl(시간·토큰·실패) 기록. 성공은 RENAT 합성(모델 생성)으로만 집계한다.
+4. **Bench V2 조건 분리 A~F**(잠금 grader 불변): 형식 오류율, 유효 계획률, 유효 계획 품질, 실행 성공률을 따로 보고한다.
+5. **Bolt 메커니즘 실측**과 AI·음향/영상 동시 실행 측정(Table 개발자와 같은 조건).
+6. 검증된 성공·실패 궤적이 쌓인 뒤에만 SFT/QLoRA 증류를 검토한다(권리 확인 필수). LoRA 파일 생성 자체를 성과로 보고하지 않는다.
+
+## 7. 실행 환경
+- **클라우드 컨테이너는 휘발성**이다. llama.cpp CPU 빌드, Qwen 모델 사본, task env(`var/synth/envs`)는 세션 종료 시 사라질 수 있고 Git에 없다.
+- **사용자 PC**:
+  - 작업 실행기 `C:\Users\User\AI-Work\renat-pc\runner.ps1`(v3, 허용 목록 JSON 작업 큐, `jobs/`→`results/`) + `start-runner.bat`. 원본은 `genesis/lce-01:scripts/pc/runner.ps1`.
+  - 도구 `tools\llama`(CUDA b12977), `tools\llama-vulkan`, `tools\diskspd`, Edge0 0.3.1.
+  - 모델 `D:\renat-models\{bolt74b,qwen4b}`. PC 내 `renat-ai\` 사본은 091f0fb 기준(`--no-think` 포함).
+  - 실행기 마지막 heartbeat는 2026-12-06 01:14다. 현재 실행 여부와 llama-server 상주 여부는 **미확인**.
+- 데스크톱 조작은 agent-desktop을 먼저 쓴다(사용자 지시). 사용자의 다른 터미널(yt-dlp 등)은 건드리지 않는다.
+- 승인 범위는 [PC-APPROVAL](research/genesis/PC-APPROVAL.md)에 있다. 무료 다운로드·설치·로컬 실행은 승인되어 있다. 관리자 설치, 유료 자원, 새 라이선스, 보안 정책 변경, main 병합은 제외다.
+
+## 8. 사용자 결정이 필요한 것
+- Edge0용 CUDA Toolkit 13 관리자 설치(필요성 검증 후).
+- 라이선스 정렬: Table `contracts/lce-01`의 Apache-2.0(Table runtime-02에 적용, **보고**)을 RENAT AI 사본에도 같은 범위로 적용할지. 이 범위 밖의 RENAT AI 코드·연구·데이터·가중치에는 오픈 라이선스를 부여하지 않는다.
+- AI 브랜치·Table PR #5(대체됨) 정리, main 병합 여부.
+
+## 9. 상세 문서
+설계: [GENESIS](GENESIS.md) · [ROADMAP](ROADMAP.md)(P0~P5, G0~G6) · [LCE](CAPABILITY_SYNTHESIS.md) · [ACS](ADAPTIVE_CREATIVE_INTELLIGENCE.md) · [HARDWARE](HARDWARE.md) · [FC-02](research/development-plan/FRONTIER_EXECUTION.md). 기록: [실험](research/experiments.md) · [실패](research/failures.md) · [발견](research/findings.md) · [결정](research/decisions.md). Table: [IMPLEMENTATION_STATUS (runtime-02)](https://github.com/ronarkim-max/Renat-table-v2/blob/claude/v2-runtime-02/docs/IMPLEMENTATION_STATUS.md), [LCE 계약](https://github.com/ronarkim-max/Renat-table-v2/blob/main/docs/LIVE_CREATIVE_EXTENSIBILITY.md).

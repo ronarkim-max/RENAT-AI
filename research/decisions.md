@@ -37,3 +37,6 @@ RENAT AI와 Renat Table V2를 Live Creative Extensibility 방향으로 통합 �
 
 ## D-TC-DOCS-2026-12-09 — 사용자 승인
 TC-01의 변혁적 창의성·독자 발견 학습·프론티어 작품 우위 검증을 기존 Genesis/FC/AQB에 통합한다. 연구 후보·상세 실행 명세는 필요한 때 읽고, AGENTS는 안정적인 원칙, NEXT는 변경 가능한 작업 브리프, README는 탐색 지도에 집중한다. 목표·완료 기준·승인/검증 조건은 엄격히 유지하되 기술 선택을 위임한다. 경로/역사/잠금 평가/기존 권리/승인 범위는 보존한다. [TC-01](development-plan/TRANSFORMATIONAL_CREATIVITY.md). 문서 정리 이전 정본 커밋 e08a5e50da8b3478fd81c37d962355165356e6c8; 기존 AGENTS 전문도 이 커밋에서 확인 가능. 코드·학습·실험 완료 또는 추가 비용 승인 아님.
+
+## D-HANDOFF-2026-12-09 — 인수인계 정리 (사용자 지시)
+GPT(Paseo) 총괄·Claude Code 개발 체제 전환을 위해 [HANDOFF.md](../HANDOFF.md)를 추가했다. 코드는 main에 병합하지 않고 브랜치에 둔다(`genesis/lce-01` 7ecfbeb, `claude/lce-01-draft2` 8782362). 다음 개발은 두 브랜치 통합과 Table `v2-runtime-02` 계약 사본 정렬부터 한다. holdout v0는 참조 해법이 저장소에 있으므로 개발/진단용으로 강등하고, 독립 판정은 새 holdout v1로 한다.
