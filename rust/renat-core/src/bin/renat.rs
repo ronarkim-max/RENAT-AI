@@ -1,0 +1,67 @@
+//! `renat` CLI — Rust side of the Python→Rust migration. Subcommands read JSON on stdin or from files.
+//!   renat canon genesis|jcs        < obj.json
+//!   renat hash-obj                 < obj.json
+//!   renat rft-select --threshold T --system-file F SAMPLES.jsonl...   (JSONL to stdout)
+//!   renat leak-check --locked FILE [--n 4]   < texts (one per line); exit 1 on overlap
+use renat_core::{canon, rft, sha256_obj};
+use serde_json::Value;
+use std::io::{self, Read};
+use std::{env, fs, process};
+
+fn stdin_json() -> Value {
+    let mut s = String::new();
+    io::stdin().read_to_string(&mut s).unwrap();
+    serde_json::from_str(&s).unwrap_or_else(|e| die(&format!("bad json: {e}")))
+}
+
+fn die(m: &str) -> ! {
+    eprintln!("renat: {m}");
+    process::exit(2)
+}
+
+fn opt(args: &[String], k: &str) -> Option<String> {
+    args.iter().position(|a| a == k).map(|i| args.get(i + 1).cloned().unwrap_or_else(|| die(k)))
+}
+
+fn main() {
+    let args: Vec<String> = env::args().skip(1).collect();
+    match args.first().map(String::as_str) {
+        Some("canon") => {
+            let v = stdin_json();
+            let r = match args.get(1).map(String::as_str) {
+                Some("genesis") => canon::genesis(&v),
+                Some("jcs") => canon::jcs(&v),
+                _ => die("canon genesis|jcs"),
+            };
+            print!("{}", r.unwrap_or_else(|e| die(&format!("{e:?}"))));
+        }
+        Some("hash-obj") => println!("{}", sha256_obj(&stdin_json()).unwrap_or_else(|e| die(&format!("{e:?}")))),
+        Some("rft-select") => {
+            let th: f64 = opt(&args, "--threshold").unwrap_or("0.6".into()).parse().unwrap();
+            let sys = fs::read_to_string(opt(&args, "--system-file").unwrap_or_else(|| die("--system-file"))).unwrap();
+            let mut rows = Vec::new();
+            let mut skip = false;
+            for a in &args[1..] {
+                if skip { skip = false; continue; }
+                if a.starts_with("--") { skip = true; continue; }
+                for l in fs::read_to_string(a).unwrap().lines().filter(|l| !l.trim().is_empty()) {
+                    rows.push(serde_json::from_str::<Value>(l).unwrap());
+                }
+            }
+            for r in rft::select(&rows, th, &sys).unwrap_or_else(|e| die(&format!("{e:?}"))) {
+                println!("{}", canon::py_compact(&r).unwrap());
+            }
+        }
+        Some("leak-check") => {
+            let n: usize = opt(&args, "--n").unwrap_or("4".into()).parse().unwrap();
+            let locked: Vec<String> = serde_json::from_str(&fs::read_to_string(opt(&args, "--locked").unwrap_or_else(|| die("--locked"))).unwrap()).unwrap();
+            let mut s = String::new();
+            io::stdin().read_to_string(&mut s).unwrap();
+            let texts: Vec<String> = s.lines().map(String::from).collect();
+            let hits = rft::leak_hits(&texts, &locked, n);
+            println!("{}", serde_json::json!({"checked": texts.len(), "ngram": n, "overlap": hits.len(), "hits": hits}));
+            if !hits.is_empty() { process::exit(1) }
+        }
+        _ => die("usage: renat canon|hash-obj|rft-select|leak-check"),
+    }
+}
