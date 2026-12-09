@@ -244,12 +244,18 @@ def cmd_bench(a) -> dict:
         be = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, allow_remote=a.allow_remote,
                                  chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
         be.load()
-        pl = be.planner()
+        pl = be.planner(rules=a.rules, repair=a.repair, schema=not a.no_schema)
     else:
         raise SystemExit(f"unknown planner {a.planner}")
+    t_bench = time.perf_counter()
     rows = bench.run(pl, cases)
     rep = {"bench": lock["name"], "grader_sha256": lock["grader_sha256"], "planner": a.planner,
-           "summary": bench.summarize(rows), "rows": rows}
+           "summary": bench.summarize(rows), "rows": rows, "wall_s": round(time.perf_counter() - t_bench, 1)}
+    if a.planner == "openai":
+        rep["conditions"] = {"model": a.model, "thinking": not a.no_think, "schema": not a.no_schema,
+                             "rules": a.rules, "repair": a.repair}
+        rep["backend"] = {"usage": be.usage, "calls": be.calls, "repair_log": be.repair_log,
+                          "latency_ms_p50": sorted(be.latency_ms)[len(be.latency_ms) // 2] if be.latency_ms else None}
     if a.out:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(json.dumps(rep, indent=1, ensure_ascii=False))
@@ -277,6 +283,9 @@ def main(argv=None):
     b.add_argument("--url", default="http://127.0.0.1:8080/v1")
     b.add_argument("--model", default="local")
     b.add_argument("--no-think", action="store_true", help="send chat_template_kwargs.enable_thinking=false")
+    b.add_argument("--rules", action="store_true", help="openai planner: append generic plan rules (condition D)")
+    b.add_argument("--repair", type=int, default=0, help="openai planner: repairs from IR gate + dry run (condition E)")
+    b.add_argument("--no-schema", action="store_true", help="openai planner: no constrained decoding (condition C off)")
     b.add_argument("--manifest", default="qwen3.8-27b")
     b.add_argument("--allow-remote", action="store_true")
     b.add_argument("--out")

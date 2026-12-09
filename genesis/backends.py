@@ -61,6 +61,7 @@ class OpenAICompatBackend:
         self.timeout_s, self.temperature, self.max_tokens = timeout_s, temperature, max_tokens
         # e.g. {"enable_thinking": False}: Qwen3.5 / Nemotron 3.5 reasoning switch (model-card control, not a prompt trick)
         self.chat_template_kwargs = dict(chat_template_kwargs or {})
+        self.repair_log: list = []
         self.loaded, self.calls, self.latency_ms, self.usage = False, 0, [], {"prompt": 0, "completion": 0}
         self._cancel = False
 
@@ -83,7 +84,14 @@ class OpenAICompatBackend:
         return {"loaded": self.loaded, "calls": self.calls, "p95_ms": lat[int(0.95 * (len(lat) - 1))] if lat else None,
                 "usage": self.usage}
 
-    def infer(self, request: dict) -> dict:
+    # Bench V2 condition switches (system conditions, reported separately from the model-alone condition):
+    #   rules  — two generic plan rules appended to the system prompt (unique ids, every law input routed)
+    #   repair — up to N repairs from the IR gate + a 0.5 s dry execution, fed back as concrete errors
+    #   schema — json_schema constrained decoding (default on; off = free JSON text)
+    PLAN_RULES = (" Rules: every id must be unique across sources, laws and media and be a Python identifier;"
+                  " every input port of every law must be the target of exactly one route.")
+
+    def infer(self, request: dict, *, rules: bool = False, schema: bool = True, messages: list | None = None) -> dict:
         if not self.loaded:
             raise ContractError("backend not loaded")
         if self._cancel:
@@ -91,10 +99,12 @@ class OpenAICompatBackend:
             return {"status": "cancelled"}
         if request.get("task") != "plan_v2":
             raise ContractError("unsupported task")
-        body = {"model": self.model, "temperature": self.temperature, "max_tokens": self.max_tokens,
-                "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": request["brief"]}],
-                "response_format": {"type": "json_schema", "json_schema": {"name": "plan_v2", "schema": PLAN_JSON_SCHEMA,
-                                                                           "strict": True}}}
+        msgs = messages or [{"role": "system", "content": SYSTEM + (self.PLAN_RULES if rules else "")},
+                            {"role": "user", "content": request["brief"]}]
+        body = {"model": self.model, "temperature": self.temperature, "max_tokens": self.max_tokens, "messages": msgs}
+        if schema:
+            body["response_format"] = {"type": "json_schema", "json_schema": {"name": "plan_v2", "schema": PLAN_JSON_SCHEMA,
+                                                                              "strict": True}}
         t0 = time.perf_counter()
         data = self._post("/chat/completions", body)
         self.latency_ms.append((time.perf_counter() - t0) * 1000)
@@ -103,9 +113,13 @@ class OpenAICompatBackend:
         self.usage["prompt"] += int(u.get("prompt_tokens", 0))
         self.usage["completion"] += int(u.get("completion_tokens", 0))
         try:
-            plan = json.loads(data["choices"][0]["message"]["content"])
+            text = data["choices"][0]["message"]["content"]
+            if not schema:  # free text: take the outermost JSON object
+                text = text[text.find("{"): text.rfind("}") + 1]
+            plan = json.loads(text)
         except (KeyError, IndexError, ValueError) as e:
             raise ContractError(f"model output is not JSON: {e}") from e
+        self._last_text = data["choices"][0]["message"].get("content", "")
         compile_plan(plan)  # IR gate: raises ContractError on invalid programs
         return {"status": "ok", "plan": plan}
 
@@ -131,8 +145,28 @@ class OpenAICompatBackend:
                f"Revise the plan. Instruction: {instruction or 'fix dead laws, silent or saturated media, weak causality'}")
         return self.infer({"task": "plan_v2", "brief": msg})["plan"]
 
-    def planner(self):
-        return lambda brief: self.infer({"task": "plan_v2", "brief": brief})["plan"]
+    def planner(self, *, rules: bool = False, repair: int = 0, schema: bool = True):
+        if not repair:
+            return lambda brief: self.infer({"task": "plan_v2", "brief": brief}, rules=rules, schema=schema)["plan"]
+
+        def plan_with_repair(brief: str) -> dict:
+            from . import world
+            msgs = [{"role": "system", "content": SYSTEM + (self.PLAN_RULES if rules else "")}, {"role": "user", "content": brief}]
+            self.repair_log.append({"attempts": 0, "errors": []})
+            for attempt in range(repair + 1):
+                self.repair_log[-1]["attempts"] = attempt + 1
+                try:
+                    plan = self.infer({"task": "plan_v2", "brief": brief}, schema=schema, messages=msgs)["plan"]
+                    world.execute(compile_plan(plan, duration_s=0.5))  # dry run: catches runtime wiring errors
+                    return plan
+                except (ContractError, KeyError, ValueError, TypeError) as e:
+                    err = f"{type(e).__name__}: {e}"
+                    self.repair_log[-1]["errors"].append(err[:300])
+                    if attempt == repair:
+                        raise ContractError(f"after {repair} repairs: {err}") from e
+                    msgs = msgs + [{"role": "assistant", "content": getattr(self, "_last_text", "")[:6000]},
+                                   {"role": "user", "content": f"That plan failed: {err[:500]}. Return a corrected complete plan_v2 JSON."}]
+        return plan_with_repair
 
     # transport ----------------------------------------------------------------
     def _post(self, path, body):
