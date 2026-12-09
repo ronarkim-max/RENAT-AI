@@ -1,5 +1,8 @@
 # FC-01 — Frontier Continuity & Selective Superiority
 
+## TC-01 — 창의적 우위의 별도 검증
+[TC-01](research/development-plan/TRANSFORMATIONAL_CREATIVITY.md)은 FC-02 H4를 실제 예술 작품의 변혁적 창의성·품질·다양성으로 확장한다. 기술 능력과 창의성 격차를 분리 추적하며 동일 도구/예산의 참조군과 비교한다. 프론티어의 미학적 열위를 전제하지 않는다.
+
 ## FC-02 실행 프로토콜 (2026-12-08)
 [실전 연구·운영 명세](research/development-plan/FRONTIER_EXECUTION.md): 기존 FC-01의 실행 단계, 자원 상한 제안, 비교군·데이터 분리·반증·3주기 지속 가능성 기준. 기존 잠금 평가·P0~P5·권리/비용 승인 유지. 실제 실험 미실행.
 

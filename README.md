@@ -1,20 +1,22 @@
-# RENAT AI — Genesis (전면 개편 2026-12-04)
+# RENAT AI — Genesis
 
-## 최종 외부 검토 반영 (2026-12-06)
-[공동 P0~P5](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ROADMAP.md) · [Table 계약](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ARCHITECTURE.md) · [Genesis](GENESIS.md) · [하드웨어/특화 프론티어급 가설](HARDWARE.md) · [학습](LEARNING.md) · [평가](EVALUATION.md). 기존 목표/연구 보존, VEP와 ICP 및 독자 가중치의 점진적 발전. 6GB 초기 환경에서 검증하고 별도 AI PC 및 장기 업그레이드 계획, 모델 선정/구매 미확정. 구현 완료 아님.
+독립적인 로컬 창작 지능. 모든 예술 매체의 전문 품질, 새로운 표현 원리 발명, 동시대 프론티어 대비 특화 우위를 연구한다. 외부 발전을 내재화하고 자체 경험으로 교사를 넘어서는 가설을 검증한다.
 
----
+## 시작
+- 개발 에이전트: [AGENTS.md](AGENTS.md) → [NEXT.md](NEXT.md).
+- 전체 방향: [VISION](VISION.md) / [GENESIS 설계 헌장](GENESIS.md) / [ROADMAP 우선순위](ROADMAP.md).
+- 문서는 계획·계약과 실제 결과를 구분한다. 완료 여부는 실제 코드·실험·평가 근거로 확인한다.
 
+## 필요할 때 찾아보는 상세 문서
+| 영역 | 정본 |
+|---|---|
+| 창작과 독창성 | [CREATIVITY](CREATIVITY.md), [TC-01 변혁적 창의성](research/development-plan/TRANSFORMATIONAL_CREATIVITY.md), [ACS](ADAPTIVE_CREATIVE_INTELLIGENCE.md) |
+| 프론티어 추격·자체 학습 | [FC-01](FRONTIER_CONTINUITY.md), [FC-02 실행](research/development-plan/FRONTIER_EXECUTION.md), [LEARNING](LEARNING.md) |
+| 아키텍처·실행 | [ARCHITECTURE](ARCHITECTURE.md), [LCE](CAPABILITY_SYNTHESIS.md), [HARDWARE](HARDWARE.md) |
+| 검증 | [EVALUATION](EVALUATION.md), [상세 개발 명세](research/development-plan/README.md), [RESEARCH_INDEX](RESEARCH_INDEX.md) |
+| 연구 기록 | [결정](research/decisions.md), [실험](research/experiments.md), [실패](research/failures.md), [발견](research/findings.md), [계보](research/model-lineage.md), [출처](research/source-register.md) |
 
-**2026-12-04 Clean Start 결정:** Genesis는 기존 구현 브랜치를 이어서 개발하는 프로젝트가 아니다. main의 현행 명세에서 새 genesis 작업 브랜치와 신규 소스/테스트를 설계한다. 기존 renat-0.1 및 renat-0.1-cwi 브랜치를 merge/cherry-pick하거나 기존 코드 구조를 기본값으로 삼지 않는다. 과거 연구·실측·실패·권리 기록은 보존하며 참조 자료로만 활용한다. 검증된 알고리즘·테스트 사례·공통 Table 계약 및 외부 오픈소스는 새 구조에 적합하고 권리가 확인될 때 독립적으로 재사용할 수 있다. 과거 소스의 선택적 이식은 신규 구현 대비 명확한 이점과 호환성을 입증한 경우에만 별도 기록한다. 강제 삭제·초기화·역사 재작성 금지. 이 결정은 충돌하는 이전 재사용/통합 지시보다 우선한다.
+## 협업과 보존
+[공동 Table 로드맵](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ROADMAP.md) 및 [공통 계약](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ARCHITECTURE.md). RENAT AI는 연구·발명·학습, Table은 정본 실행·편집·검증을 담당한다. 기존 [Clean Start 결정](research/decisions.md#d-genesis-clean-start-2026-12-04)과 Git 이력을 유지한다. 폐기된 0.1/CWI 구현은 역사 자료이며 Genesis 구현은 실제 브랜치 상태로 판단한다.
 
-
-RENAT AI는 자체 가중치와 궁극적인 독자 기반 신경망을 갖는 범매체 창작 지능이다. 이전 개발 계획은 중단하고 신규 구현으로 시작한다. 이전 코드·연구·실패·작품은 별도 브랜치와 Git 이력에 보존하되 신규 구현의 필수 의존성이 아니다.
-
-**현행 원본:** [GENESIS.md](GENESIS.md) — [ARCHITECTURE](ARCHITECTURE.md) · [ROADMAP](ROADMAP.md) · [LEARNING](LEARNING.md) · [EVALUATION](EVALUATION.md) · [HARDWARE](HARDWARE.md) · [CREATIVITY](CREATIVITY.md) · [VISION](VISION.md) · [RESEARCH_INDEX](RESEARCH_INDEX.md) · [AGENTS](AGENTS.md).
-[기술 선별 및 실험](research/development-plan/TECHNOLOGY_PORTFOLIO.md) · [전환 실행 계약](research/development-plan/MIGRATION.md).
-
-이전 main 계획은 커밋 06e03d8166194fd8e553b6fab619b33cc06edccb에 보존. 실제 구현 후보는 renat-0.1-cwi@d1b7b3e67784e07db49822edd1d40238589e3fcb 및 renat-0.1@270d5e8b945b813672a54fab88e53b93196fb9be. 병합/실행 검증은 아직 아님. 로컬 Obsidian은 AgentOS/Projects/RENAT-AI의 Git 작업 사본을 그대로 사용; 자동 동기화는 가정하지 않는다. 기존 wiki/server.mjs와 scripts/knowledge-pack.mjs 유지. 비공개 자산·대형 가중치는 Git 밖에 보존한다.
-
-## 2026-12-05 — RENAT AI × Renat Table V2
-[RENAT AI 확장 능력](CAPABILITY_SYNTHESIS.md) · [공동 LCE 계약](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/LIVE_CREATIVE_EXTENSIBILITY.md). [V2의 독자 실행과 책임 구분](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/UNIVERSAL_CREATIVE_ENVIRONMENT.md)에 따라 RENAT AI가 개방형 진화·역설계와 능력 합성을 담당하고 Table이 실행·편집한다. 기존 Genesis 네 계층과 G0~G6에 편입. 문서 반영은 구현/학습 완료 아님. Obsidian은 기존 Git 작업 사본을 동기화하며 별도 복제본/동기화 서비스 추가 금지.
+Obsidian은 AgentOS/Projects/RENAT-AI의 동일 Git 작업 사본을 사용한다. 별도 동기화 서비스 추가 금지. wiki와 knowledge-pack은 유지하며 대형 가중치/비공개 자산은 Git 밖에 보존한다. 2026-12-09 이전 전체 문서: [보존 커밋](https://github.com/ronarkim-max/RENAT-AI/tree/e08a5e50da8b3478fd81c37d962355165356e6c8).

@@ -1,10 +1,13 @@
 # 평가와 승격
 
+## TC-001 — 독창성 및 교사 초월 검증
+[연구 명세](research/development-plan/TRANSFORMATIONAL_CREATIVITY.md). 독창성·의외성·개념적 깊이·전문 품질·생성 규칙 발명을 개별 평가하고 획일화/모방을 진단한다. 기존 AQB/ACS, 기술 hard gate와 블라인드 인간 평가 유지. 단일 미적 점수나 특징 거리는 최종 판단을 대신하지 않는다.
+
 ## FC-001 — 동시대 상대 우위 및 추격 효율 (2026-12-08)
 [FC-01 평가 계약](FRONTIER_CONTINUITY.md#4-상대-성능과-추격-효율-평가-fc-001). 실제 접근 가능한 복수 최신 강한 참조 모델을 비교하며 버전/날짜/동일 조건을 기록. 과제 가족별 상대 격차·기존 모델 대비 개선·전이율·회귀·GPU시간/비용·발견→승격 지연·미회복 기간을 기록. 모델 단독/동일 하네스/제품 전체 및 동일 예산 비교를 분리하고 미실측/우위 소멸은 명시. 기존 잠금 기준과 독립 평가·AQB/ACS hard gates 유지; FC-001 신규 시험은 실행 전 사전등록, 현재 미실행.
 
 ## 현행 비교와 반증 실험 운영
-2026-12-06 최종 외부 검토 반영. 기존 Genesis, Clean Start, 독립화 목표, 권리·승인·잠금 평가 및 역사 기록 유지. 아래 현행 정책은 이전 일정/시간 목표/고정 장비 해석과 충돌할 경우 우선한다. 문서 반영이지 구현/학습/실측 완료가 아니다.
+[2026-12-06 공동 결정](research/decisions.md) 적용. 현행 정책 우선; 문서 명세이며 실측 완료가 아니다.
 [공동 P0~P5 및 R1~R3](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ROADMAP.md), [AQB](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ARTISTIC_QUALITY_BENCHMARK.md), [ACS](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ADAPTIVE_CREATIVE_SPACE.md). E1/F1/R1 상태·pin·Undo·AI 단절·복구, E2 LCE-001, E3/F3/R3 인간 ACS/AQB 파일럿, E4/F2/R2 하드웨어/모델 실측을 기존 검증기/fixture에 흡수. 기존 평가 점수와 잠금 기준 변경 금지. 실패/중단/미측정 포함. 모든 변경은 핵심 계약/보안/복구, 관련 변경만 특화 벤치마크, 출시에는 지원 범위 실제 작품/AQB.
 특화 프론티어급 가설은 과제 가족별(초학제 전이·발명·창작·코딩·실행·인과·Table 제어) 독립 홀드아웃, 같은 도구/정보/시간·토큰 또는 계산 예산, 모델 버전·권리·비용 공개 조건의 비교로만 판단. 프론티어 참조 모델 vs 기본 로컬 vs 규칙 vs 로컬+하네스 vs 학습 모델 vs 학습+하네스; 검색/검증/재시도 없이 모델 단독과 증강 성능 분리. 양자화·오프로딩 실험은 작은 고정밀 모델 대비 큰 저정밀 모델의 실제 성공률·품질·VRAM/RAM/TTFT/p95/전력/비용·실시간 영향 비교. 학습 효과는 동일 하네스/예산에서 비교하고 SFT+피드백 조합은 개별 ablation으로 분리. 미지 가족 일반화, 기존 능력 비열등, 안전/편집 hard gates; 우위 미입증이면 주장 금지. 학습/연구 agent가 독립 평가기·holdout/승격 기준 수정 불가.
 

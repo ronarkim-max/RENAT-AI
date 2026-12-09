@@ -34,3 +34,6 @@ RENAT AI와 Renat Table V2를 Live Creative Extensibility 방향으로 통합 �
 
 ## D-V2-NATIVE-2026-12-05 — 사용자 확정
 [Table 결정 V2-NATIVE-01](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/DECISIONS.md#v2-native-01--2026-12-05--사용자-확정)과 [공통 LCE-01](https://github.com/ronarkim-max/Renat-table-v2/blob/4bba523b807dcbb823bcf137ba8d7946b3c9f786/docs/LIVE_CREATIVE_EXTENSIBILITY.md)을 적용한다. RENAT AI는 개방형 진화·역설계·능력 합성, Table은 독자 실행·직접 편집·관측과 가역 적용을 맡는다. 인공생명·뇌 시뮬레이션은 사례 연구로 보존한다. UCE/ICP의 기록을 참조하고 독립 검증 및 외부 도입 승인 조건을 충족해야 한다. Clean Start 및 모델 계보는 기존 기준을 따른다.
+
+## D-TC-DOCS-2026-12-09 — 사용자 승인
+TC-01의 변혁적 창의성·독자 발견 학습·프론티어 작품 우위 검증을 기존 Genesis/FC/AQB에 통합한다. 연구 후보·상세 실행 명세는 필요한 때 읽고, AGENTS는 안정적인 원칙, NEXT는 변경 가능한 작업 브리프, README는 탐색 지도에 집중한다. 목표·완료 기준·승인/검증 조건은 엄격히 유지하되 기술 선택을 위임한다. 경로/역사/잠금 평가/기존 권리/승인 범위는 보존한다. [TC-01](development-plan/TRANSFORMATIONAL_CREATIVITY.md). 문서 정리 이전 정본 커밋 e08a5e50da8b3478fd81c37d962355165356e6c8; 기존 AGENTS 전문도 이 커밋에서 확인 가능. 코드·학습·실험 완료 또는 추가 비용 승인 아님.

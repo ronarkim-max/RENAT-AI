@@ -1,7 +1,10 @@
 # 창작 지능
 
+## TC-01 — 창작 법칙의 발명과 획일화 방지
+[상세 연구](research/development-plan/TRANSFORMATIONAL_CREATIVITY.md). 결합·탐색·변혁적 창의성을 함께 다루되 규칙 자체 변경의 효과를 별도 검증한다. 의도·미학·품질을 유지하면서 의미 있는 독창성을 높이는지, 단일 취향/교사 모방으로 수렴하지 않는지 실제 작품에서 시험한다.
+
 ## 현행 창작 탐색과 전문 품질
-2026-12-06 최종 외부 검토 반영. 기존 Genesis, Clean Start, 독립화 목표, 권리·승인·잠금 평가 및 역사 기록 유지. 아래 현행 정책은 이전 일정/시간 목표/고정 장비 해석과 충돌할 경우 우선한다. 문서 반영이지 구현/학습/실측 완료가 아니다.
+[2026-12-06 공동 결정](research/decisions.md) 적용. 현행 정책 우선; 문서 명세이며 실측 완료가 아니다.
 [ACS](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ADAPTIVE_CREATIVE_SPACE.md), [AQB](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ARTISTIC_QUALITY_BENCHMARK.md) 및 [P0~P5](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ROADMAP.md). 네 탐색 유형·반대 규칙/이질 도메인 교차·인과 실험·창작 문법의 외재화를 기존 원리 전이와 개방형 진화에 흡수. 국소 변화량이나 특징 거리가 예술 가치를 결정하지 않으며 사용자가 원시 구조/수동 축 편집 가능. DDSP 및 미분 가능 DSP/물리 역설계 후보는 측정된 효용에 따라 선택. 전문 품질과 인간 증강, AI 자체 지능을 별도 검증.
 
 ---

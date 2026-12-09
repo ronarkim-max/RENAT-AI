@@ -1,7 +1,9 @@
 # Genesis 통합 개발 계획
 
-**2026-12-04 Clean Start 결정:** Genesis는 기존 구현 브랜치를 이어서 개발하는 프로젝트가 아니다. main의 현행 명세에서 새 genesis 작업 브랜치와 신규 소스/테스트를 설계한다. 기존 renat-0.1 및 renat-0.1-cwi 브랜치를 merge/cherry-pick하거나 기존 코드 구조를 기본값으로 삼지 않는다. 과거 연구·실측·실패·권리 기록은 보존하며 참조 자료로만 활용한다. 검증된 알고리즘·테스트 사례·공통 Table 계약 및 외부 오픈소스는 새 구조에 적합하고 권리가 확인될 때 독립적으로 재사용할 수 있다. 과거 소스의 선택적 이식은 신규 구현 대비 명확한 이점과 호환성을 입증한 경우에만 별도 기록한다. 강제 삭제·초기화·역사 재작성 금지. 이 결정은 충돌하는 이전 재사용/통합 지시보다 우선한다.
+## 연구 탐색
+일상 작업은 [NEXT](../../NEXT.md)에서 시작하며 아래 문서는 필요할 때만 참조한다. [FC-02](FRONTIER_EXECUTION.md)는 지속 추격, [TC-01](TRANSFORMATIONAL_CREATIVITY.md)은 변혁적 창의성의 실험 명세다. 후보 알고리즘이나 역사적 목표를 필수 구현 목록으로 사용하지 않는다.
 
+[Clean Start 결정](../decisions.md#d-genesis-clean-start-2026-12-04) 적용. 기존 Genesis 구현을 보존하며, 폐기된 0.1/CWI 코드의 무검증 병합 금지.
 
 현행 상위 계약: [Genesis](../../GENESIS.md) · [로드맵](../../ROADMAP.md) · [기술 포트폴리오](TECHNOLOGY_PORTFOLIO.md) · [전환](MIGRATION.md). 이전 명세는 Git 커밋 06e03d8166194fd8e553b6fab619b33cc06edccb에서 보존한다. 아래 내용은 신규 실행 계약이며 실험 완료 보고가 아니다.
 

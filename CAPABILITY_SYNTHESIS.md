@@ -1,7 +1,7 @@
 # RENAT AI — Capability Synthesis & Learning
 
 ## 현행 공동 실행 계약 및 합성 경로
-2026-12-06 최종 외부 검토 반영. 기존 Genesis, Clean Start, 독립화 목표, 권리·승인·잠금 평가 및 역사 기록 유지. 아래 현행 정책은 이전 일정/시간 목표/고정 장비 해석과 충돌할 경우 우선한다. 문서 반영이지 구현/학습/실측 완료가 아니다.
+[2026-12-06 공동 결정](research/decisions.md) 적용. 현행 정책 우선; 문서 명세이며 실측 완료가 아니다.
 [최신 LCE-01 정본](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/LIVE_CREATIVE_EXTENSIBILITY.md), [3-core/Override](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ARCHITECTURE.md), [P0~P5](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ROADMAP.md). A 재조합/B 제한 코드·수식·셰이더·DSP 우선; 결정론적 schema/컴파일러 검사→격리 실행·관측→모델 국소 수정→재검증. C 외부 의존성/D 신규 연구는 A/B 부적합 근거, 기존 명시 승인 범위 및 자원·공급망·권리·재시도 상한 확인. 초기 최대 2회 자동 수정/총 3회 시도는 검증할 정책 후보, 별도 승인으로 확대 가능. 초과/실패시 중단·격리/rollback·정본/출력 보존·대체안, 미검증 코드 실시간 투입 금지. 기존 시간 목표는 역사적 연구 가설, SLA/완료 보장 아님. 경로별 cold/warm/성숙도/실패 실측.
 AI는 pin 보호 해제/무단 재바인딩 불가. 불명/충돌 시 기존 유효 revision과 보호 수정/출력 보존 및 명시적 충돌 대기 후보. P0 안전/공통 계약, P1 AI 없는 A 기본 루프, P2 실제 창작 요구 기반 본격 합성. L0~L5는 성숙도, 현행 일정은 P 기준. 공통 계약 pin/fixture 양쪽 검증 필요; 현재 문서 참조 갱신은 구현 프로토콜 승격 아님.
 
