@@ -119,6 +119,11 @@ function Job-PyScript($a) {
   return @{ exit = $code; stdout_tail = (Get-Content $outF -Tail 60 -ErrorAction SilentlyContinue) -join "`n"; stderr_tail = (Get-Content $errF -Tail 40 -ErrorAction SilentlyContinue) -join "`n" }
 }
 
+# Keep the PC awake while a job runs (two overnight stalls looked like sleep: server log stopped mid-generation and the
+# 2 h job timeout never fired). ES_CONTINUOUS|ES_SYSTEM_REQUIRED only; the display may still turn off.
+Add-Type -Namespace RenatPower -Name Native -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint esFlags);' -ErrorAction SilentlyContinue
+function Set-Awake($on) { try { if ($on) { [void][RenatPower.Native]::SetThreadExecutionState([uint32]"0x80000001") } else { [void][RenatPower.Native]::SetThreadExecutionState([uint32]"0x80000000") } } catch {} }
+
 $Async = @{}
 function Job-FetchAsync($a) {
   $url = "$($a.url)"; $ok = $false; foreach ($p in $AllowedUrlPrefixes) { if ($url.StartsWith($p)) { $ok = $true } }
@@ -228,7 +233,7 @@ while (-not (Test-Path (Join-Path $Root "STOP"))) {
     $id = $f.BaseName; $t0 = Get-Date
     try {
       $j = Get-Content $f.FullName -Raw | ConvertFrom-Json; $j | Add-Member -NotePropertyName id -NotePropertyValue $id -Force
-      Log "job $id type=$($j.type) start"
+      Log "job $id type=$($j.type) start"; Set-Awake $true
       Write-Result $id @{ id = $id; status = "running"; started = (Get-Date -Format o) }
       $t = "$($j.type)"
       if ($t -eq "probe") { $out = Job-Probe }
@@ -258,6 +263,7 @@ while (-not (Test-Path (Join-Path $Root "STOP"))) {
     }
     Move-Item -Force $f.FullName (Join-Path $Done $f.Name)
   }
+  if (-not (Get-ChildItem $Jobs -Filter *.json)) { Set-Awake $false }
   Start-Sleep -Seconds 3
 }
 if ($script:Server -and -not $script:Server.HasExited) { $script:Server.Kill() }
