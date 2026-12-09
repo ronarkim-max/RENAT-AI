@@ -73,7 +73,7 @@ def hidden_check(d, py, h) -> tuple[bool, str]:
             b = np.asarray(_run(d, py, h["params"], inputs, n, rate, seed=7)[0][h["port"]])
             c = np.asarray(_run(d, py, h["params"], inputs, n, rate, seed=8)[0][h["port"]])
             return bool(np.array_equal(a, b) and not np.array_equal(a, c)), "same seed equal, other seed differs"
-        y = np.asarray(_run(d, py, h["params"], inputs, n, rate)[0][h["port"]], dtype=float)
+        y = np.asarray(_run(d, py, h["params"], inputs, n, rate, seed=int(h.get("seed", 0)))[0][h["port"]], dtype=float)
     except (ContractError, KeyError, ValueError, IndexError) as e:
         return False, f"{type(e).__name__}: {str(e)[:200]}"
     c = h["check"]
@@ -102,6 +102,43 @@ def hidden_check(d, py, h) -> tuple[bool, str]:
     if c == "index_within":
         v = y[h["index"]]
         return h["min"] <= v <= h["max"], f"{v}"
+    if c == "sum_approx":
+        return bool(abs(float(np.sum(y)) - h["value"]) <= h["atol"]), f"{float(np.sum(y))}"
+    if c == "argmax_equals":
+        return int(np.argmax(y)) == h["index"], f"argmax {int(np.argmax(y))}"
+    if c == "index_approx":
+        v = float(y.ravel()[h["index"]])
+        return bool(abs(v - h["value"]) <= h["atol"]), f"{v}"
+    if c == "sequence_equals":
+        ok = y.ravel().shape[0] == len(h["value"]) and np.array_equal(np.round(y.ravel()), np.asarray(h["value"], dtype=float))
+        return bool(ok), f"{np.round(y.ravel())[:20].tolist()}"
+    if c == "autocorr_period":
+        z = y[len(y) // 4:] - np.mean(y[len(y) // 4:])
+        ac = np.correlate(z, z, "full")[len(z) - 1:]
+        lo = max(2, h["period"] // 2)
+        p = lo + int(np.argmax(ac[lo: 2 * h["period"]]))
+        return abs(p - h["period"]) <= h["tol"], f"period {p}"
+    if c == "decays":
+        q = len(y) // 8
+        a, b = float(np.max(np.abs(y[:q]))), float(np.max(np.abs(y[-q:])))
+        return bool(a > 0 and b / a < h["ratio_below"]), f"tail/head {b / a if a else float('nan'):.3f}"
+    if c == "grid_dijkstra_reference":
+        import heapq
+        R, C, sd = h["params"]["rows"], h["params"]["cols"], int(h.get("seed", 0))
+        cost = lambda r, c2: 1 + ((r * 7 + c2 * 3 + sd) % 5)  # noqa: E731
+        dist = {(0, 0): 0}
+        pq = [(0, 0, 0)]
+        while pq:
+            dd, r, c2 = heapq.heappop(pq)
+            if dd > dist.get((r, c2), 1e18):
+                continue
+            for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nr, nc = r + dr, c2 + dc
+                if 0 <= nr < R and 0 <= nc < C and dd + cost(nr, nc) < dist.get((nr, nc), 1e18):
+                    dist[(nr, nc)] = dd + cost(nr, nc)
+                    heapq.heappush(pq, (dist[(nr, nc)], nr, nc))
+        ref = dist[(R - 1, C - 1)]
+        return bool(abs(float(y.ravel()[0]) - ref) < 1e-9), f"{float(y.ravel()[0])} vs {ref}"
     return False, f"unknown check {c}"
 
 

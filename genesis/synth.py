@@ -30,7 +30,7 @@ from .util import ContractError, sha256_file, sha256_obj
 
 REPO = Path(__file__).resolve().parent.parent
 ENVS = REPO / "var" / "synth" / "envs"
-HARNESS_VERSION = "synth-v3.1"  # v0 invalid annotation; v1 crash on non-list expect; v2 no observed value; v3.1 = v3 feedback, observed values now added by the harness (LCE 01-draft.2 tools carry none)
+HARNESS_VERSION = "synth-v3.2"  # v0 invalid annotation; v1 crash on non-list expect; v2 no observed value; v3.1 observed values added by the harness; v3.2 enum parameters (choices) supported
 
 CONTRACT_BRIEF = """You write ONE Python module for the RENAT Module Protocol (LCE-01). Hard rules:
 - Python 3 + numpy, plus ONLY the library named in the task (if any). No network, no files, no subprocess, no threads.
@@ -58,7 +58,7 @@ CONTRACT_BRIEF += """Answer with ONE JSON object and nothing else:
 {"class_name": str, "module_id_suffix": "lowercase_snake", "title": str, "capabilities": [str],
  "ports": [{"id": str, "direction": "in"|"out", "type": "signal"|"event"|"tensor"|"geometry.mesh"|"geometry.points"|"geometry.curve"|"field"|"table",
             "unit": str, "time_domain": "static"|"control"|"audio"|"frame"|"event", "optional": bool}],
- "parameters": [{"id": str, "type": "number"|"integer"|"boolean", "default": value, "range": [lo, hi], "unit": str, "update": "live"|"rebuild"}],
+ "parameters": [{"id": str, "type": "number"|"integer"|"boolean"|"enum", "default": value, "range": [lo, hi], "choices": [..] (enum only), "unit": str, "update": "live"|"rebuild"}],
  "lifecycle": ["init", "step", ...],
  "self_tests": [{"id": str, "params": {}, "inputs": {"port": [numbers]}, "n": int, "rate_hz": number,
                  "expect": {"port": [{"check": "finite"|"shape"|"approx"|"final_approx"|"bounds", ...}]}}],
@@ -207,6 +207,8 @@ def _assemble(spec: dict, out_dir: Path, lock: list, model_label: str) -> Path:
              "modulatable": p.get("update") == "live"}
         if p.get("range") and p["type"] in ("number", "integer"):
             q["range"] = p["range"]
+        if p["type"] == "enum":
+            q["choices"] = list(p.get("choices") or [p["default"]])
         if p.get("unit"):
             q["unit"] = p["unit"]
         params.append(q)

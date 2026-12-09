@@ -1,0 +1,32 @@
+{
+ "id": "lce001-ai-holdout-v1",
+ "registered": "2026-12-09",
+ "rule": "Independent-judgement set. Written before any model run on it. Requests name the interface; hidden checks are applied by scripts/lce001_run.py and never shown to the model. Reference solutions used to validate the grader are NOT stored in this repository (sha256 of the validation script recorded in the registration commit message). Libraries/algorithms differ from v0 and are not used elsewhere in RENAT AI code. Model pretraining exposure remains a recorded confound.",
+ "budget": {"max_attempts": 3, "wall_s_per_task": 2400},
+ "tasks": [
+  {"id": "wavelet_energy", "family": "signal-analysis", "library": "PyWavelets==1.10.0",
+   "request": "Create a module that performs a multilevel discrete wavelet decomposition of its control-rate input port 'x' with pywt.wavedec using the wavelet named by an enum parameter 'wavelet' (choices 'haar', 'db4'; default 'haar'), integer parameter 'level' (default 3) and mode 'periodization', and outputs on a static signal output port 'energy' an array of length level+1 holding the sum of squared coefficients of each coefficient array in wavedec's order (approximation first).",
+   "hidden": [{"params": {"wavelet": "haar", "level": 3}, "n": 512, "rate_hz": 512, "input": {"x": "sine:8.0"}, "port": "energy", "check": "sum_approx", "value": 256.0, "atol": 1e-6},
+              {"params": {"wavelet": "db4", "level": 2}, "n": 512, "rate_hz": 512, "input": {"x": "sine:8.0"}, "port": "energy", "check": "shape", "shape": [3]},
+              {"params": {"wavelet": "haar", "level": 3}, "n": 512, "rate_hz": 512, "input": {"x": "sine:8.0"}, "port": "energy", "check": "argmax_equals", "index": 0}]},
+  {"id": "symbolic_taylor", "family": "computer-algebra", "library": "sympy==1.14.0",
+   "request": "Create a module that uses sympy to build the Taylor polynomial of exp(sin(t)) about t=0 up to (and including) the term of integer parameter 'order' (default 5), and on a control-rate output port 'y' evaluates that polynomial at the sample times t = i / rate_hz for i in 0..n-1 (n and rate_hz from the step call).",
+   "hidden": [{"params": {"order": 5}, "n": 11, "rate_hz": 10, "port": "y", "check": "first_approx", "value": 1.0, "atol": 1e-12},
+              {"params": {"order": 5}, "n": 11, "rate_hz": 10, "port": "y", "check": "index_approx", "index": 10, "value": 2.308333333333333, "atol": 1e-9},
+              {"params": {"order": 2}, "n": 11, "rate_hz": 10, "port": "y", "check": "index_approx", "index": 10, "value": 2.5, "atol": 1e-9}]},
+  {"id": "ks_pluck", "family": "physical-audio-synthesis", "library": null,
+   "request": "Create a Karplus-Strong plucked-string module: number parameter 'freq_hz' (default 220), number parameter 'decay' in [0,1] (default 0.996), using the init seed for the initial noise burst (uniform in [-1,1]) in a delay line of length round(rate_hz / freq_hz), with the standard two-point averaging filter multiplied by 'decay'. Output the audio on a control-rate output port 'y' of length n at rate_hz, continuing the same string across step calls.",
+   "hidden": [{"params": {"freq_hz": 200.0, "decay": 0.996}, "n": 8000, "rate_hz": 8000, "port": "y", "check": "autocorr_period", "period": 40, "tol": 1},
+              {"params": {"freq_hz": 200.0, "decay": 0.99}, "n": 8000, "rate_hz": 8000, "port": "y", "check": "decays", "ratio_below": 0.2},
+              {"params": {"freq_hz": 200.0, "decay": 0.996}, "n": 8000, "rate_hz": 8000, "port": "y", "check": "split_equals_whole", "split": 3000, "atol": 1e-12},
+              {"params": {"freq_hz": 200.0, "decay": 0.996}, "n": 8000, "rate_hz": 8000, "port": "y", "check": "seed_deterministic"}]},
+  {"id": "rule30_center", "family": "cellular-automata", "library": null,
+   "request": "Create a module that runs the elementary cellular automaton with integer parameter 'rule' (Wolfram code, default 30) on a row of integer parameter 'width' cells (default 201) with fixed zero boundaries, starting from a single 1 in the middle cell, for integer parameter 'steps' generations (default 100), and outputs on a static signal output port 'center' the center cell's value for generations 0..steps-1 (generation 0 is the initial row).",
+   "hidden": [{"params": {"rule": 30, "width": 201, "steps": 16}, "n": 1, "rate_hz": 0, "port": "center", "check": "sequence_equals", "value": [1,1,0,1,1,1,0,0,1,1,0,0,0,1,0,1]},
+              {"params": {"rule": 90, "width": 201, "steps": 8}, "n": 1, "rate_hz": 0, "port": "center", "check": "sequence_equals", "value": [1,0,0,0,0,0,0,0]}]},
+  {"id": "grid_dijkstra", "family": "graph-algorithms", "library": null,
+   "request": "Create a module that computes single-source shortest path distances with Dijkstra's algorithm on a 4-connected grid of integer parameters 'rows' (default 20) and 'cols' (default 30), where moving into cell (r, c) costs 1 + ((r*7 + c*3 + seed) mod 5) using the init seed, from the top-left cell (distance 0), and outputs on a static signal output port 'dist' the distance to the bottom-right cell as an array of length 1.",
+   "hidden": [{"params": {"rows": 3, "cols": 3}, "n": 1, "rate_hz": 0, "seed": 0, "port": "dist", "check": "grid_dijkstra_reference"},
+              {"params": {"rows": 20, "cols": 30}, "n": 1, "rate_hz": 0, "seed": 4, "port": "dist", "check": "grid_dijkstra_reference"}]}
+ ]
+}
