@@ -317,6 +317,9 @@ def eval_heldout(backend, *, rules: bool, extended: bool = True) -> dict:
             g = bench.grade(c, backend.infer({"task": "plan_v2", "brief": c["brief"]}, rules=rules)["plan"])
         except Exception as e:  # noqa: BLE001
             g = {"id": c["id"], "valid": False, "score": 0.0, "error": f"{type(e).__name__}: {e}"[:200]}
-        rows.append({k: g.get(k) for k in ("id", "valid", "score", "error")})
+        rows.append({k: g.get(k) for k in ("id", "valid", "score", "structure", "media", "causal", "property", "error")})
+    v = [r for r in rows if r["valid"]]
     return {"n": len(rows), "score": round(sum(r["score"] or 0 for r in rows) / len(rows), 4),
-            "valid_rate": round(sum(bool(r["valid"]) for r in rows) / len(rows), 4), "rows": rows}
+            "valid_rate": round(len(v) / len(rows), 4),
+            # reported separately from validity (user 12-10 23:03): quality of the plans that do execute
+            "score_given_valid": round(sum(r["score"] for r in v) / len(v), 4) if v else None, "rows": rows}
