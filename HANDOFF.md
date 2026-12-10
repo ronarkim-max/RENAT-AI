@@ -185,3 +185,10 @@
 - **인프라는 검증됨**: 6 GB에서 4B QLoRA를 최고 3.9 GB로 안정적으로 돌린다. LoRA→GGUF→llama-server `--lora` 평가 경로도 확인했다.
 - **다음**: 절차적 커리큘럼 데이터(T1b), 가족 균형, 보류 세트 확대(사전등록 후).
 - 상세: [RESULTS](https://github.com/ronarkim-max/RENAT-AI/blob/genesis/integration-01/research/genesis/fc/t1-2026-12-10/RESULTS.md)
+
+### 11-d. 12-10 저녁
+- **T1b**(커리큘럼 400행)는 보류 개발 세트를 3배 끌어올렸다(유효 11 → 31%). 잠금 V2에서는 미입증, 망각은 없다. 상세: [T1b RESULTS](https://github.com/ronarkim-max/RENAT-AI/blob/genesis/integration-01/research/genesis/fc/t1b-2026-12-10/RESULTS.md)
+- **T1c** 진행 중: T1b 어댑터에서 이어서 나머지 400행으로 학습한다(PC 작업 3760–3769, 약 5시간 뒤 평가까지 자동).
+- **TC-01 QD 파일럿**: 구조 변이로 원리 조합 다양성이 2배가 됐다. 블라인드 짝비교 페이지를 만들었고(키 sha256 8f964b7f…), 사람 평가는 대기 중이다.
+- **Rust 이관 3단계**(계획 게이트) 완료.
+- **운영:** 장시간 작업 뒤에는 실행기를 재시작한다(F-020).
