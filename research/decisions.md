@@ -40,3 +40,12 @@ TC-01의 변혁적 창의성·독자 발견 학습·프론티어 작품 우위 �
 
 ## D-HANDOFF-2026-12-09 — 인수인계 정리 (사용자 지시)
 GPT(Paseo) 총괄·Claude Code 개발 체제 전환을 위해 [HANDOFF.md](../HANDOFF.md)를 추가했다. 코드는 main에 병합하지 않고 브랜치에 둔다(`genesis/lce-01` 7ecfbeb, `claude/lce-01-draft2` 8782362). 다음 개발은 두 브랜치 통합과 Table `v2-runtime-02` 계약 사본 정렬부터 한다. holdout v0는 참조 해법이 저장소에 있으므로 개발/진단용으로 강등하고, 독립 판정은 새 holdout v1로 한다.
+
+## D-T1-TRAINING-2026-12-10 — PC 학습 경로 승인과 방법 선택
+- **사용자 승인 (09:23 KST, 원문 요지):** 1(a)~(e) 전부 승인했다. 내용은 rft 명령, 학습 venv, 허용 스크립트 3개, Qwen3.5-4B 원본 체크포인트, 작업 중 절전 방지이고, 절전 방지는 작업이 끝나면 원래대로 되돌린다. nvidia-cublas도 승인했지만 Edge0은 핵심 지능 연구를 방해하지 않는 범위에서만 한다. 관리자 권한·보안 정책·유료 자원은 계속 별도 승인 대상이다. 학습 전후의 실제 지능 향상을 독립 평가로 검증하고, 오염·과적합·망각을 막는다.
+- **방법 선택 근거:**
+  - 학생이 자기 표본을 만들고 실행 오라클로 거르는 RFT/expert iteration을 쓴다. RLVR의 가장 싼 형태다.
+  - 표본은 빠른 GGUF 런타임(65 tok/s)으로 만들고, torch는 학습에만 쓴다. 6 GB에서 GRPO처럼 학습 중에 생성하는 방식은 생성이 병목이라 택하지 않았다.
+  - Qwen3.5는 transformers v5가 필요하다. Unsloth 문서는 Qwen3.5의 4-bit QLoRA를 권장하지 않고(양자화 차이), 4B bf16 LoRA에는 약 10 GB를 적는다. 1660S(6 GB, bf16 없음)에서 가능한 선택은 4B NF4 QLoRA 아니면 더 작은 모델이다. 학생을 기준선과 같은 4B로 유지하려고 4B QLoRA를 먼저 소규모로 검증하고, 불안정하면 fp32 연산 또는 2B로 내려간다.
+  - 손실은 assistant 토큰에만 걸고, logits도 그 위치만 계산한다(어휘 248k).
+- 사전등록: `research/genesis/fc/t1-2026-12-10/PREREGISTRATION.md` (genesis/integration-01, abc92f6).
