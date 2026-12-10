@@ -334,6 +334,11 @@ def main(argv=None):
     re_.add_argument("--no-think", action="store_true")
     re_.add_argument("--manifest", default="qwen3.8-27b")
     re_.add_argument("--out", required=True)
+    cu = sub.add_parser("curriculum", help="FC-02 T1b: oracle-verified procedural (brief, plan) pairs from the IR spec")
+    cu.add_argument("--n", type=int, default=500)
+    cu.add_argument("--seed", type=int, default=0)
+    cu.add_argument("--rules", action="store_true")
+    cu.add_argument("--out", required=True, help="training rows JSONL; raw samples go to <out>.samples.jsonl")
     k = sub.add_parser("keygen", help="HUMAN ONLY: create an approver key on your own machine")
     k.add_argument("--out", required=True)
     k.add_argument("--id", required=True)
@@ -435,6 +440,19 @@ def main(argv=None):
         Path(a.out).write_text(json.dumps(rep, indent=1, ensure_ascii=False), "utf-8")
         print(json.dumps({"heldout_score": rep["heldout"]["score"], "heldout_valid": rep["heldout"]["valid_rate"],
                           "general_acc": rep["general"]["accuracy"]}))
+    elif a.cmd == "curriculum":
+        from . import curriculum
+        from .backends import SYSTEM, OpenAICompatBackend
+        from .util import sha256_file
+        smp = curriculum.generate(a.n, seed=a.seed)
+        rows = curriculum.to_rows(smp, SYSTEM + (OpenAICompatBackend.PLAN_RULES if a.rules else ""))
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.out + ".samples.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in smp), "utf-8")
+        Path(a.out).write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows), "utf-8")
+        import collections
+        print(json.dumps({"rows": len(rows), "sha256": sha256_file(a.out), "families": len({x["family"] for x in smp}),
+                          "props": collections.Counter(x["prop"]["type"] for x in smp),
+                          "principles": collections.Counter(p for x in smp for p in x["principles"])}))
     elif a.cmd == "rft-select":
         from . import rft
         from .backends import SYSTEM, OpenAICompatBackend

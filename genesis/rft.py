@@ -145,6 +145,34 @@ _EXTRA = {
                                     "Combine a damped oscillator and an SIR curve: the tone vibrates, the particles surge then fade."],
 }
 
+# T1b pre-registration: more briefs for the HELD-OUT families (evaluation only, never trained on).
+_HELDOUT_EXTRA = {
+    "D03-ecology-image-leads-light": ["먹이 개체군은 화면의 입자 밀도, 포식자는 조명이 된다. 빛은 언제나 입자보다 늦게 차오른다.",
+                                      "Grazer counts set the particle density and hunters set the lamp, which always peaks after the particles.",
+                                      "입자가 먼저 불어나고 조금 뒤 빛이 따라 밝아지는 포식-피식 순환.",
+                                      "A predator-prey cycle where the image swells first and the light follows a moment later."],
+    "D07-contagion-recovery-image": ["감염의 물결은 조명으로, 누적되는 회복자는 점점 늘어나는 입자로 보여준다.",
+                                     "The infection wave lights the lamp while recovered people pile up as steadily growing particles.",
+                                     "회복된 사람 수가 영상의 입자를 계속 늘린다. 빛은 유행을 따라간다.",
+                                     "Recovered people keep adding particles to the image; the light tracks the outbreak."],
+    "D09-sync-sound-image": ["동기화되는 진동자들의 박자는 펄스 소리로, 동기화 정도는 입자 밀도로 커진다.",
+                             "Oscillators lock into a common beat: their phases pulse as sound, their coherence grows the particle density.",
+                             "박자가 맞아 갈수록 화면 입자가 늘어나고, 각 박자는 소리로 울린다.",
+                             "As the beats align, the particles multiply and every beat sounds as a pulse."],
+    "D12-resonance-sound-only": ["감쇠 진동자 하나가 소리를 주기적으로 흔들다 사그라지게 하라.",
+                                 "One damped oscillator should make the sound waver periodically and fade.",
+                                 "공명하는 진동이 소리의 세기를 일정한 주기로 오르내리게 한다.",
+                                 "A resonating vibration makes the sound swell and dip at a steady period."],
+    "D17-contagion-and-wind": ["유행 곡선은 입자로 솟았다 잦아들고, 바람 터빈의 전력은 조명을 밝힌다.",
+                               "An outbreak curve rises and fades as particles while a wind turbine's power lights the lamp.",
+                               "감염 확산과 풍력을 한 작품에: 영상은 유행처럼 올라갔다 내려오고 빛은 바람을 따른다.",
+                               "Combine contagion and wind power: the image surges and subsides, the light follows the wind."],
+    "D20-competition-and-morpho": ["소리와 조명이 한정된 몫을 나누고, 자라는 화학 무늬가 한쪽 수요를 키운다.",
+                                   "Sound and light split a fixed share while a growing chemical pattern raises one side's demand.",
+                                   "튜링 무늬가 자랄수록 소리가 몫을 더 차지하고 빛은 줄어든다.",
+                                   "As Turing spots spread, sound claims more of the budget and light gives way."],
+}
+
 # Family-level split, fixed before any training: these 6 families are never used for training rows and serve as the
 # in-distribution held-out check for over-fitting (locked Bench V2 is the independent test).
 HELDOUT_FAMILIES = ("D03-ecology-image-leads-light", "D07-contagion-recovery-image", "D09-sync-sound-image",
@@ -269,9 +297,20 @@ def eval_general(backend, items: list[dict]) -> dict:
     return {"n": len(rows), "accuracy": round(sum(r["ok"] for r in rows) / len(rows), 4), "rows": rows}
 
 
-def eval_heldout(backend, *, rules: bool) -> dict:
-    """Greedy (temperature 0) single plan per held-out dev case, graded by the execution oracle."""
+def heldout_cases(extended: bool = True) -> list[dict]:
     cases = [c for c in dev_cases() if c["family"] in HELDOUT_FAMILIES]
+    if extended:
+        by = {c["family"]: c for c in cases}
+        for fam, briefs in _HELDOUT_EXTRA.items():
+            for j, b in enumerate(briefs):
+                c = dict(by[fam], id=f"{fam}-h{j}", brief=b, seed=by[fam]["seed"] + 100 + j)
+                cases.append(c)
+    return cases
+
+
+def eval_heldout(backend, *, rules: bool, extended: bool = True) -> dict:
+    """Greedy (temperature 0) single plan per held-out dev case, graded by the execution oracle."""
+    cases = heldout_cases(extended)
     rows = []
     for c in cases:
         try:
