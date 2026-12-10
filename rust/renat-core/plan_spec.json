@@ -1,0 +1,257 @@
+{
+ "laws": {
+  "resource_competition": {
+   "in": [
+    "demand_a",
+    "demand_b"
+   ],
+   "out": [
+    "share_a",
+    "share_b"
+   ],
+   "params": [
+    "budget",
+    "smoothing_s"
+   ]
+  },
+  "fixed_budget": {
+   "in": [
+    "demand_a",
+    "demand_b"
+   ],
+   "out": [
+    "share_a",
+    "share_b"
+   ],
+   "params": [
+    "budget"
+   ]
+  },
+  "constant_playback": {
+   "in": [],
+   "out": [
+    "share_a",
+    "share_b"
+   ],
+   "params": [
+    "level"
+   ]
+  },
+  "wind_rotor": {
+   "in": [
+    "wind"
+   ],
+   "out": [
+    "omega",
+    "power",
+    "p_wind"
+   ],
+   "params": [
+    "rho",
+    "area_m2",
+    "cp",
+    "inertia",
+    "damping",
+    "eta"
+   ]
+  },
+  "linear_map": {
+   "in": [
+    "in"
+   ],
+   "out": [
+    "out"
+   ],
+   "params": [
+    "in_lo",
+    "in_hi",
+    "out_lo",
+    "out_hi"
+   ]
+  },
+  "lotka_volterra": {
+   "in": [],
+   "out": [
+    "prey",
+    "predator"
+   ],
+   "params": [
+    "alpha",
+    "beta",
+    "delta",
+    "gamma",
+    "x0",
+    "y0",
+    "time_scale"
+   ]
+  },
+  "sir": {
+   "in": [
+    "contact"
+   ],
+   "out": [
+    "infected",
+    "recovered",
+    "susceptible"
+   ],
+   "params": [
+    "beta",
+    "gamma",
+    "i0",
+    "time_scale"
+   ]
+  },
+  "kuramoto": {
+   "in": [
+    "coupling"
+   ],
+   "out": [
+    "order",
+    "phases"
+   ],
+   "params": [
+    "n",
+    "freq_mean_hz",
+    "freq_spread_hz",
+    "k_scale"
+   ]
+  },
+  "gray_scott": {
+   "in": [
+    "feed"
+   ],
+   "out": [
+    "field",
+    "coverage"
+   ],
+   "params": [
+    "size",
+    "Du",
+    "Dv",
+    "k",
+    "steps_per_frame"
+   ]
+  },
+  "damped_oscillator": {
+   "in": [
+    "force"
+   ],
+   "out": [
+    "position",
+    "energy"
+   ],
+   "params": [
+    "freq_hz",
+    "zeta"
+   ]
+  }
+ },
+ "media": {
+  "granular_audio": {
+   "in": [
+    "density"
+   ],
+   "out": [
+    "audio"
+   ],
+   "kind": "sound"
+  },
+  "tone_audio": {
+   "in": [
+    "freq"
+   ],
+   "out": [
+    "audio"
+   ],
+   "kind": "sound"
+  },
+  "modal_audio": {
+   "in": [
+    "excite"
+   ],
+   "out": [
+    "audio"
+   ],
+   "kind": "sound"
+  },
+  "pulse_audio": {
+   "in": [
+    "phases"
+   ],
+   "out": [
+    "audio"
+   ],
+   "kind": "sound"
+  },
+  "particle_video": {
+   "in": [
+    "density"
+   ],
+   "out": [
+    "frames"
+   ],
+   "kind": "image"
+  },
+  "field_video": {
+   "in": [
+    "field"
+   ],
+   "out": [
+    "frames"
+   ],
+   "kind": "image"
+  },
+  "light": {
+   "in": [
+    "intensity"
+   ],
+   "out": [
+    "light"
+   ],
+   "kind": "light"
+  },
+  "pointcloud": {
+   "in": [
+    "phases"
+   ],
+   "out": [
+    "points"
+   ],
+   "kind": "space"
+  },
+  "stereo_pan": {
+   "in": [
+    "audio",
+    "pan"
+   ],
+   "out": [
+    "audio"
+   ],
+   "kind": "sound"
+  }
+ },
+ "source_shapes": [
+  "const",
+  "zero",
+  "step",
+  "ramp",
+  "sine",
+  "gusts",
+  "sensor"
+ ],
+ "limits": {
+  "sources": 6,
+  "laws": 8,
+  "media": 6,
+  "routes": 24
+ },
+ "source_keys": [
+  "base",
+  "hz",
+  "peak",
+  "shape",
+  "smooth_s",
+  "t0",
+  "values"
+ ]
+}

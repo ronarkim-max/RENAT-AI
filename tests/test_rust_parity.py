@@ -131,3 +131,67 @@ class TestRustSandboxParity(unittest.TestCase):
         for argv, kw in cases:
             o = self._both(argv, **kw)
             self.assertEqual(o["python"], o["rust"], argv)
+
+
+def _py_gate(plan):
+    from genesis.compile import compile_plan
+    from genesis.util import ContractError
+    try:
+        compile_plan(plan)
+        return {"ok": True}
+    except ContractError as e:
+        return {"ok": False, "kind": "ContractError", "msg": str(e)}
+    except KeyError as e:
+        return {"ok": False, "kind": "KeyError", "msg": str(e)}
+
+
+def _mutants(plan, r):
+    import copy
+    out = []
+    for _ in range(4):
+        p = copy.deepcopy(plan)
+        k = r.randrange(7)
+        if k == 0 and p.get("routes"):
+            p["routes"].pop(r.randrange(len(p["routes"])))
+        elif k == 1 and p.get("laws"):
+            p["laws"].append(copy.deepcopy(p["laws"][0]))
+        elif k == 2 and p.get("routes"):
+            i = r.randrange(len(p["routes"]))
+            p["routes"][i] = [p["routes"][i][0], p["routes"][i][1].split(".")[0] + ".bogus"]
+        elif k == 3 and p.get("media"):
+            p["media"][0]["type"] = "hologram"
+        elif k == 4 and p.get("laws"):
+            p["laws"][0]["mode"] = "dreamy"
+        elif k == 5 and p.get("routes"):
+            p["routes"].append(list(p["routes"][0]))
+        elif k == 6 and p.get("sources"):
+            p["sources"][0]["shape"] = "spiral"
+        out.append(p)
+    return out
+
+
+@unittest.skipUnless(BIN.exists(), "rust binary not built")
+class TestRustPlanGateParity(unittest.TestCase):
+    def test_spec_export_current(self):
+        from genesis.laws import LAW_SPECS, MEDIA_SPECS, SOURCE_SHAPES
+        from genesis.compile import LIMITS, SOURCE_KEYS
+        d = json.loads((REPO / "rust/renat-core/plan_spec.json").read_text())
+        self.assertEqual(d["laws"], {k: {"in": v["in"], "out": v["out"], "params": list(v["params"])} for k, v in LAW_SPECS.items()})
+        self.assertEqual(d["media"], {k: {"in": v["in"], "out": v["out"], "kind": v["kind"]} for k, v in MEDIA_SPECS.items()})
+        self.assertEqual((d["source_shapes"], d["limits"], d["source_keys"]), (list(SOURCE_SHAPES), LIMITS, sorted(SOURCE_KEYS)))
+
+    def test_gate_matches_compile_plan_on_real_and_mutated_plans(self):
+        r = random.Random(11)
+        plans = []
+        for f in sorted((REPO / "research/genesis/fc/t1-2026-12-10/data").glob("samples-*.jsonl")):
+            for line in f.read_text("utf-8").splitlines():
+                p = json.loads(line).get("plan")
+                if p is not None:
+                    plans.append(p)
+                    plans += _mutants(p, r)
+        self.assertGreater(len(plans), 500)
+        code, out = run(["plan-gate"], "\n".join(json.dumps(p, ensure_ascii=False) for p in plans))
+        got = [json.loads(x) for x in out.splitlines()]
+        self.assertEqual(len(got), len(plans))
+        bad = [(g, _py_gate(p)) for g, p in zip(got, plans) if g != _py_gate(p)]
+        self.assertEqual(bad[:5], [])

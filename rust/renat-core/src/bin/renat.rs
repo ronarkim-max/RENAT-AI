@@ -64,6 +64,19 @@ fn main() {
             println!("{}", serde_json::json!({"checked": texts.len(), "ngram": n, "overlap": hits.len(), "hits": hits}));
             if !hits.is_empty() { process::exit(1) }
         }
+        Some("plan-gate") => {
+            // JSONL of plans on stdin -> one verdict per line: {"ok":true} | {"ok":false,"kind":..,"msg":..}
+            let spec = renat_core::plan::Spec::builtin();
+            let mut s = String::new();
+            io::stdin().read_to_string(&mut s).unwrap();
+            for l in s.lines().filter(|l| !l.trim().is_empty()) {
+                let v: Value = serde_json::from_str(l).unwrap_or(Value::Null);
+                match renat_core::plan::gate(&v, &spec) {
+                    Ok(()) => println!("{{\"ok\":true}}"),
+                    Err(e) => println!("{}", serde_json::json!({"ok": false, "kind": e.kind, "msg": e.msg})),
+                }
+            }
+        }
         Some("sandbox-run") => {
             let sp: renat_core::sandbox::Spec = serde_json::from_value(stdin_json()).unwrap_or_else(|e| die(&format!("bad spec: {e}")));
             println!("{}", serde_json::to_string(&renat_core::sandbox::run(&sp)).unwrap());
