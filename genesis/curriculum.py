@@ -102,6 +102,24 @@ _PROP_TXT = {
 }
 
 
+def _combo_hash(principles, media) -> str:
+    import hashlib
+    return hashlib.sha256(json.dumps([sorted(principles), sorted(set(media))]).encode()).hexdigest()
+
+
+_SEALED = None
+
+
+def sealed_combo(principles, media) -> bool:
+    """True for principle x media combinations of the sealed promotion eval (only their hashes are in the repo)."""
+    global _SEALED
+    if _SEALED is None:
+        from pathlib import Path
+        f = Path(__file__).resolve().parent.parent / "evals" / "sealed" / "P1-combos.sha256.json"
+        _SEALED = set(json.loads(f.read_text())) if f.exists() else set()
+    return _combo_hash(principles, media) in _SEALED
+
+
 def _excluded_keys() -> set:
     locked, _, _ = bench.load_v2()
     from .rft import HELDOUT_FAMILIES, dev_cases
@@ -165,7 +183,7 @@ def make_one(rng: random.Random, excluded: set, duration: float = 6.0) -> dict |
     if any(law_ids[pr] not in reached for pr in prin):
         return None
     key = (tuple(prin), tuple(sorted(set(media_kind.values()))))
-    if key in excluded:
+    if key in excluded or sealed_combo(prin, media_kind.values()):
         return None
     seed = rng.randrange(10**6)
     try:

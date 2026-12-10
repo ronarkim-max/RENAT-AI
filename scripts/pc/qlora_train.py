@@ -30,11 +30,18 @@ def check_data(path):
     if not rows:
         raise SystemExit("no examples")
     for r in rows:
-        if [m["role"] for m in r["messages"]] != ["system", "user", "assistant"]:
-            raise SystemExit("wrong chat format")
+        roles = [m["role"] for m in r["messages"]]
+        if "rejected" in r:  # preference row: prompt (system,user) + chosen/rejected assistant turns
+            if roles != ["system", "user"]:
+                raise SystemExit("wrong preference format")
+            json.loads(r["chosen"])
+            json.loads(r["rejected"])
+        else:
+            if roles != ["system", "user", "assistant"]:
+                raise SystemExit("wrong chat format")
+            json.loads(r["messages"][2]["content"])  # assistant turn must be a plan_v2 JSON
         if not (r.get("provenance") or {}).get("curator"):
             raise SystemExit("row without provenance/curator")
-        json.loads(r["messages"][2]["content"])  # assistant turn must be a plan_v2 JSON
     return rows
 
 
@@ -74,6 +81,7 @@ def main():
     ap.add_argument("--linear-attn", choices=["torch", "fla"], default="torch",
                     help="Gated DeltaNet kernels: exact torch fallback, or flash-linear-attention (triton) with num_stages capped "
                          "because Turing has 64 KB shared memory (fla bwd kernel asked for 72 KB)")
+    ap.add_argument("--orpo-lambda", type=float, default=0.2, help="ORPO odds-ratio weight for preference rows")
     ap.add_argument("--init-adapter", default=None, help="continue training this LoRA adapter (same r/targets)")
     ap.add_argument("--cpu-test", action="store_true", help="code-path test on CPU, no quantization (tiny random model)")
     ap.add_argument("--max-seqs", type=int, default=0, help="smoke test: stop after this many sequences")
@@ -138,22 +146,41 @@ def main():
             p.data = p.data.float()
     trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
 
-    def encode(r):
-        prompt = tok.apply_chat_template(r["messages"][:2], tokenize=False, add_generation_prompt=True, enable_thinking=False)
+    def enc1(msgs, answer):
+        prompt = tok.apply_chat_template(msgs[:2], tokenize=False, add_generation_prompt=True, enable_thinking=False)
         p_ids = tok(prompt, add_special_tokens=False)["input_ids"]
-        a_ids = tok(r["messages"][2]["content"] + "<|im_end|>\n", add_special_tokens=False)["input_ids"]
+        a_ids = tok(answer + "<|im_end|>\n", add_special_tokens=False)["input_ids"]
         return p_ids + a_ids, len(a_ids)
 
+    def encode(r):
+        if "rejected" in r:
+            return ("pair", enc1(r["messages"], r["chosen"]), enc1(r["messages"], r["rejected"]))
+        return ("sft", enc1(r["messages"], r["messages"][2]["content"]), None)
+
     enc_all = [encode(r) for r in rows]
-    data = [d for d in enc_all if len(d[0]) <= a.seq]
+    data = [d for d in enc_all if len(d[1][0]) <= a.seq and (d[2] is None or len(d[2][0]) <= a.seq)]
+    pref_log = []
+
+    def seq_nll(ids, n_a):
+        x = torch.tensor([ids], device=dev)
+        y = torch.tensor(ids[-n_a:], device=dev)
+        with torch.autocast(dev, dtype=torch.float16, enabled=a.compute == "fp16"):
+            out = model(input_ids=x, logits_to_keep=1, output_hidden_states=True)
+        # loss only on assistant positions, lm_head applied in checkpointed chunks: the 248k-vocab logits are never
+        # held for the whole answer (that alone was ~1 GB at fp32 with its gradient).
+        h = out.hidden_states[-1][0, -(n_a + 1):-1]
+        tot = 0.0
+        for c0 in range(0, n_a, a.chunk):
+            tot = tot + torch.utils.checkpoint.checkpoint(_chunk_ce, head, h[c0:c0 + a.chunk], y[c0:c0 + a.chunk], use_reentrant=False)
+        return tot / n_a
     head = model.get_output_embeddings()
 
     def _chunk_ce(head_, hc, yc):
         with torch.autocast(dev, dtype=torch.float16, enabled=a.compute == "fp16"):
             lg = head_(hc)
         return torch.nn.functional.cross_entropy(lg.float(), yc, reduction="sum")
-    print(json.dumps({"encoded": len(enc_all), "kept": len(data), "max_len": max(len(d[0]) for d in enc_all),
-                      "mean_assistant_tokens": round(sum(d[1] for d in enc_all) / len(enc_all), 1)}), flush=True)
+    print(json.dumps({"encoded": len(enc_all), "kept": len(data), "max_len": max(len(d[1][0]) for d in enc_all), "pairs": sum(d[0] == "pair" for d in enc_all),
+                      "mean_assistant_tokens": round(sum(d[1][1] for d in enc_all) / len(enc_all), 1)}), flush=True)
     total = math.ceil(len(data) * a.epochs)
     if a.max_seqs:
         total = min(total, a.max_seqs)
@@ -170,19 +197,17 @@ def main():
         if not order:
             order = list(range(len(data)))
             random.shuffle(order)
-        ids, n_a = data[order.pop()]
-        x = torch.tensor([ids], device=dev)
-        y = torch.tensor([ids[-n_a:]], device=dev)
-        with torch.autocast(dev, dtype=torch.float16, enabled=a.compute == "fp16"):
-            out = model(input_ids=x, logits_to_keep=1, output_hidden_states=True)
-        # loss only on assistant positions, lm_head applied in checkpointed chunks: the 248k-vocab logits are never
-        # held for the whole answer (that alone was ~1 GB at fp32 with its gradient).
-        h = out.hidden_states[-1][0, -(n_a + 1):-1]  # final-norm hidden states predicting each assistant token
-        loss = 0.0
-        for c0 in range(0, n_a, a.chunk):
-            hc, yc = h[c0:c0 + a.chunk], y[0, c0:c0 + a.chunk]
-            loss = loss + torch.utils.checkpoint.checkpoint(_chunk_ce, head, hc, yc, use_reentrant=False)
-        loss = loss / n_a / a.accum
+        kind, ch, rj = data[order.pop()]
+        nll_w = seq_nll(*ch)  # mean NLL over assistant tokens
+        if kind == "pair":
+            # ORPO (Hong et al. 2024): SFT on the chosen plan + odds-ratio term preferring it over the rejected plan
+            nll_l = seq_nll(*rj)
+            lp_w, lp_l = -nll_w, -nll_l
+            log_odds = (lp_w - torch.log1p(-torch.exp(lp_w).clamp(max=1 - 1e-6))) - (lp_l - torch.log1p(-torch.exp(lp_l).clamp(max=1 - 1e-6)))
+            loss = (nll_w - a.orpo_lambda * torch.nn.functional.logsigmoid(log_odds)) / a.accum
+            pref_log.append(float(log_odds.detach()))
+        else:
+            loss = nll_w / a.accum
         scaler.scale(loss).backward()
         run += loss.item()
         if (i + 1) % a.accum == 0 or i + 1 == total:
@@ -192,7 +217,9 @@ def main():
             scaler.update()
             opt.zero_grad(set_to_none=True)
             sched.step()
-            log.append({"step": len(log) + 1, "loss": round(run, 4), "lr": sched.get_last_lr()[0], "s": round(time.time() - t0, 1)})
+            log.append({"step": len(log) + 1, "loss": round(run, 4), "lr": sched.get_last_lr()[0], "s": round(time.time() - t0, 1),
+                        "log_odds_mean": round(sum(pref_log) / len(pref_log), 4) if pref_log else None})
+            pref_log.clear()
             print(json.dumps(log[-1]), flush=True)
             run = 0.0
             if not all(math.isfinite(e["loss"]) for e in log[-1:]):
@@ -200,7 +227,7 @@ def main():
     out = Path(a.out)
     model.save_pretrained(out)
     tok.save_pretrained(out)
-    info = {"examples": len(rows), "kept": len(data), "lora_on": lora_names, "max_len": max(len(d[0]) for d in data), "sequences": total, "optimizer_steps": len(log), "trainable_params": trainable,
+    info = {"examples": len(rows), "kept": len(data), "lora_on": lora_names, "max_len": max(len(d[1][0]) for d in data), "pairs": sum(d[0] == "pair" for d in data), "sequences": total, "optimizer_steps": len(log), "trainable_params": trainable,
             "vram_peak_mib": None if a.cpu_test else round(torch.cuda.max_memory_allocated() / 2**20), "seconds": round(time.time() - t0, 1),
             "device": "cpu" if a.cpu_test else torch.cuda.get_device_name(0), "cc": None if a.cpu_test else list(torch.cuda.get_device_capability()),
             "torch": torch.__version__, "args": vars(a), "log": log}
