@@ -206,9 +206,9 @@ function Wait-Proc($p, $timeoutS) {
   # Cache the handle right away (PowerShell 5.1 otherwise loses ExitCode) and poll HasExited instead of
   # trusting WaitForExit(ms), which was observed returning at once with ExitCode=$null after long jobs.
   $null = $p.Handle
-  $sw = [Diagnostics.Stopwatch]::StartNew()
+  $sw = [Diagnostics.Stopwatch]::StartNew(); $wall0 = Get-Date
   while (-not $p.HasExited) {
-    if ($sw.Elapsed.TotalSeconds -gt $timeoutS) { try { $p.Kill() } catch {}; throw "timeout after $timeoutS s" }
+    if ($sw.Elapsed.TotalSeconds -gt $timeoutS -or ((Get-Date) - $wall0).TotalSeconds -gt $timeoutS) { try { $p.Kill() } catch {}; throw "timeout after $timeoutS s" }
     Start-Sleep -Milliseconds 500
   }
   $p.WaitForExit()
@@ -226,6 +226,15 @@ function Job-Genesis($a) {
 }
 
 Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $Root "STOP")
+# Only one runner: stop stale runners of THIS root and the children they started (stalled jobs from before a restart).
+try {
+  $stale = @(Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -and (
+      ($_.Name -match '^powershell' -and $_.CommandLine -like "*$Root\runner.ps1*") -or
+      ($_.Name -eq 'llama-server.exe' -and $_.ExecutablePath -like "$Root\tools\*") -or
+      ($_.Name -eq 'python.exe' -and $_.CommandLine -match ' -m genesis ') -or
+      ($_.ExecutablePath -like "$Root\tools\train-venv\*") ) })
+  foreach ($x in $stale) { try { Stop-Process -Id $x.ProcessId -Force; Log "stopped stale process $($x.ProcessId) $($x.Name)" } catch {} }
+} catch { Log "stale-process check failed: $_" }
 Log "runner started at $Root (pid $PID), models at $Models"
 while (-not (Test-Path (Join-Path $Root "STOP"))) {
   @{ alive = (Get-Date -Format o); pid = $PID; server_running = [bool]($script:Server -and -not $script:Server.HasExited) } | ConvertTo-Json | Set-Content (Join-Path $Res "heartbeat.json")
