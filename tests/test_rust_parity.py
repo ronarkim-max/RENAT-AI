@@ -60,20 +60,22 @@ class TestRustParity(unittest.TestCase):
         for c in cases:
             for s in range(3):
                 ok = r.random() < 0.6
+                beta = r.choice([1.0, 2.0, r.uniform(0, 3)])  # duplicate plans exercise the distinct-plan rule
                 rows.append({"case": c["id"], "family": c["family"], "sample": s, "brief": c["brief"], "hash": f"h{c['id']}{s}",
-                             "plan": {"laws": [{"id": "l", "kind": "sir", "params": {"beta": r.uniform(0, 3), "i0": 1e-5}}], "media": [], "routes": []},
-                             "grade": {"valid": ok, "score": round(r.random(), 4) if ok else 0.0}})
+                             "plan": {"laws": [{"id": "l", "kind": "sir", "params": {"beta": beta, "i0": 1e-5}}], "media": [], "routes": []},
+                             "grade": {"valid": ok, "score": r.choice([0.5, 0.7, round(r.random(), 4)]) if ok else 0.0}})
         with tempfile.TemporaryDirectory() as d:
             sp = Path(d) / "s.jsonl"
             sp.write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows), "utf-8")
             sysf = Path(d) / "sys.txt"
             sysf.write_text("SYSTEM 규칙", "utf-8")
-            code, out = run(["rft-select", "--threshold", "0.5", "--system-file", str(sysf), str(sp)])
-            self.assertEqual(code, 0)
-            got = [json.loads(x) for x in out.splitlines()]
-            want = rft.select(rows, threshold=0.5, system="SYSTEM 규칙")
-            self.assertEqual(got, want)
-            self.assertEqual([g["messages"][2]["content"] for g in got], [w["messages"][2]["content"] for w in want])
+            for pc in (1, 2, 3):
+                code, out = run(["rft-select", "--threshold", "0.5", "--per-case", str(pc), "--system-file", str(sysf), str(sp)])
+                self.assertEqual(code, 0)
+                got = [json.loads(x) for x in out.splitlines()]
+                want = rft.select(rows, threshold=0.5, system="SYSTEM 규칙", per_case=pc)
+                self.assertEqual(got, want)
+                self.assertEqual([g["messages"][2]["content"] for g in got], [w["messages"][2]["content"] for w in want])
 
     def test_leak_check_parity(self):
         from genesis import bench

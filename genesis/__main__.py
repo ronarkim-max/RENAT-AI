@@ -322,6 +322,7 @@ def main(argv=None):
     rs = sub.add_parser("rft-select", help="FC-02 T1: best verified sample per dev case -> chat SFT rows")
     rs.add_argument("--samples", required=True, nargs="+")
     rs.add_argument("--threshold", type=float, default=0.6)
+    rs.add_argument("--per-case", type=int, default=1)
     rs.add_argument("--rules", action="store_true", help="system prompt with generic plan rules (condition D)")
     rs.add_argument("--out", required=True)
     re_ = sub.add_parser("rft-eval", help="FC-02 T1: held-out dev families (oracle) + general forgetting probe")
@@ -432,7 +433,8 @@ def main(argv=None):
         from . import rft
         from .backends import SYSTEM, OpenAICompatBackend
         rows = [json.loads(x) for f in a.samples for x in Path(f).read_text("utf-8").splitlines() if x.strip()]
-        sel = rft.select(rows, threshold=a.threshold, system=SYSTEM + (OpenAICompatBackend.PLAN_RULES if a.rules else ""))
+        sel = rft.select(rows, threshold=a.threshold, system=SYSTEM + (OpenAICompatBackend.PLAN_RULES if a.rules else ""),
+                         per_case=a.per_case)
         from .plandsl import leak_check
         from . import bench
         locked, _, _ = bench.load_v2()

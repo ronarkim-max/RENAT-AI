@@ -13,34 +13,40 @@ fn score(r: &Value) -> f64 {
     r["grade"]["score"].as_f64().unwrap_or(0.0)
 }
 
-/// Best verified sample per case with score >= threshold, ordered by case id, as chat SFT rows.
-pub fn select(rows: &[Value], threshold: f64, system: &str) -> Result<Vec<Value>, CanonError> {
-    let mut best: BTreeMap<String, &Value> = BTreeMap::new();
+/// Up to `per_case` distinct verified samples per case (highest score first; ties keep input order), score >=
+/// threshold, ordered by case id, as chat SFT rows. Held-out families are never selected. Port of `genesis.rft.select`.
+pub fn select(rows: &[Value], threshold: f64, system: &str, per_case: usize) -> Result<Vec<Value>, CanonError> {
+    let mut pool: BTreeMap<String, Vec<&Value>> = BTreeMap::new();
     for r in rows {
         if HELDOUT_FAMILIES.contains(&r["family"].as_str().unwrap_or_default()) {
             continue;
         }
         if r["grade"]["valid"].as_bool() == Some(true) && score(r) >= threshold {
-            let case = r["case"].as_str().unwrap_or_default().to_string();
-            match best.get(&case) {
-                Some(b) if score(r) <= score(b) => {}
-                _ => {
-                    best.insert(case, r);
-                }
-            }
+            pool.entry(r["case"].as_str().unwrap_or_default().to_string()).or_default().push(r);
         }
     }
     let mut out = Vec::new();
-    for (cid, r) in best {
-        // json.dumps(plan, ensure_ascii=False, separators=(",", ":")) keeps key order: serde_json preserve_order
-        let plan = py_compact(&r["plan"])?;
-        out.push(json!({
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": r["brief"]},
-                         {"role": "assistant", "content": plan}],
-            "provenance": {"source": "self-verified", "rft": RFT_VERSION, "experience": r["hash"], "case": cid,
-                           "family": r["family"], "oracle": "bench.grade(dev case)", "score": r["grade"]["score"],
-                           "curator": "execution-oracle"}
-        }));
+    for (cid, mut v) in pool {
+        v.sort_by(|a, b| score(b).partial_cmp(&score(a)).unwrap()); // stable
+        let mut seen: Vec<String> = Vec::new();
+        for r in v {
+            let key = crate::canon::genesis(&r["plan"])?;
+            if seen.contains(&key) {
+                continue;
+            }
+            seen.push(key);
+            let plan = py_compact(&r["plan"])?;
+            out.push(json!({
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": r["brief"]},
+                             {"role": "assistant", "content": plan}],
+                "provenance": {"source": "self-verified", "rft": RFT_VERSION, "experience": r["hash"], "case": cid,
+                               "family": r["family"], "oracle": "bench.grade(dev case)", "score": r["grade"]["score"],
+                               "curator": "execution-oracle"}
+            }));
+            if seen.len() == per_case {
+                break;
+            }
+        }
     }
     Ok(out)
 }

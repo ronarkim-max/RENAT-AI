@@ -39,6 +39,7 @@ fn main() {
         Some("hash-obj") => println!("{}", sha256_obj(&stdin_json()).unwrap_or_else(|e| die(&format!("{e:?}")))),
         Some("rft-select") => {
             let th: f64 = opt(&args, "--threshold").unwrap_or("0.6".into()).parse().unwrap();
+            let pc: usize = opt(&args, "--per-case").unwrap_or("1".into()).parse().unwrap();
             let sys = fs::read_to_string(opt(&args, "--system-file").unwrap_or_else(|| die("--system-file"))).unwrap();
             let mut rows = Vec::new();
             let mut skip = false;
@@ -49,7 +50,7 @@ fn main() {
                     rows.push(serde_json::from_str::<Value>(l).unwrap());
                 }
             }
-            for r in rft::select(&rows, th, &sys).unwrap_or_else(|e| die(&format!("{e:?}"))) {
+            for r in rft::select(&rows, th, &sys, pc).unwrap_or_else(|e| die(&format!("{e:?}"))) {
                 println!("{}", canon::py_compact(&r).unwrap());
             }
         }

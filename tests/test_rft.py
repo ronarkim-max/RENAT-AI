@@ -29,9 +29,11 @@ class TestRFT(unittest.TestCase):
         r = rft.check_disjoint(rft.dev_cases())
         self.assertEqual(r["overlap"], 0)
         self.assertEqual(r["dev_families"], 20)
+        held = [c for c in rft.dev_cases() if c["family"] in rft.HELDOUT_FAMILIES]
+        self.assertEqual(len(held), 12)  # held-out families keep only their two original briefs
 
     def test_sample_keeps_failures_and_select_keeps_best_verified(self):
-        cases = [c for c in rft.dev_cases() if c["family"].startswith("D01")]
+        cases = [c for c in rft.dev_cases() if c["family"].startswith("D01") and c["id"].endswith(("-v0", "-v1"))]
         with tempfile.TemporaryDirectory() as d:
             out = Path(d) / "s.jsonl"
             rows = rft.sample(_Fake(), cases, 2, rules=True, out_path=out, log=lambda *_: None)

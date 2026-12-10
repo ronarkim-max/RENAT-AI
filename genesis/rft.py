@@ -84,6 +84,67 @@ _FAM = [
 ]
 
 
+# Extra brief paraphrases for TRAIN families only (amendment A1, before any training): more prompts = more chances for
+# the student to produce verified plans. Held-out families keep exactly their two original briefs.
+_EXTRA = {
+    "D01-competition-light-image": ["조명과 입자가 같은 전력 한도를 나눠 쓰고, 입자 쪽 요구가 커질수록 빛은 줄어든다.",
+                                    "A fixed power budget is shared between a lamp and on-screen particles; particle demand grows, lamp share shrinks.",
+                                    "한정된 자원을 두 매체가 비례 배분한다: 화면 입자 수요가 오르면 빛의 몫이 깎인다.",
+                                    "Light and particles compete for one budget; when particles ask for more, the light must give way."],
+    "D02-ecology-light-image": ["포식자와 먹이의 개체 수 진동이 조명과 입자 밀도를 주기적으로 오르내리게 한다.",
+                                "Predator and prey populations oscillate; the lamp and the particle density rise and fall with them.",
+                                "생태계 순환 모델로 빛과 입자를 움직여라. 조명 밝기가 일정한 주기로 반복된다.",
+                                "Use a population cycle to drive a lamp and particles so the brightness repeats periodically."],
+    "D04-wind-sound-image": ["바람의 세기가 터빈을 돌리고, 회전 속도에 따라 음 높이와 입자 수가 같이 오른다.",
+                             "Wind spins a turbine; its rotation drives both a tone's pitch and the particle count upward together.",
+                             "돌풍 → 회전체 → 소리와 영상: 두 매체가 같은 방향으로 함께 움직인다.",
+                             "Gusty wind turns a rotor whose speed makes sound and particles move together."],
+    "D05-resonance-light-image": ["감쇠 진동자가 흔들리며 조명이 주기적으로 깜빡이고 입자도 그 에너지를 따른다.",
+                                  "A damped oscillator makes the lamp blink periodically; the particles follow its energy.",
+                                  "공명하는 진동이 빛을 반복적으로 밝혔다 어둡게 하고, 그 진동 에너지가 화면 입자가 된다.",
+                                  "Let a ringing resonance pulse the light at a steady period while its energy feeds particles."],
+    "D06-contagion-light-image": ["전염병의 감염자 수가 조명 밝기가 되어 솟았다가 가라앉고, 회복자는 입자로 쌓인다.",
+                                  "The infected count of an epidemic sets the lamp: it rises then falls; recovered people become particles.",
+                                  "감염 확산 모델: 빛은 유행의 파도처럼 올라갔다 내려오고, 영상은 회복된 사람들을 보여준다.",
+                                  "An outbreak model where light swells and fades with infections while particles show recoveries."],
+    "D08-sync-light-space": ["진동자 무리가 서로 동기화될수록 조명이 밝아지고, 각 위상은 공간의 점 구름이 된다.",
+                             "Coupled oscillators synchronize over time; synchrony brightens the lamp and phases form a point cloud.",
+                             "동기화 모델의 질서도가 점점 오르며 빛을 키우고, 개별 위상은 공간 점으로 배치된다.",
+                             "Let an order parameter of coupled phases grow into rising light, with phases as points in space."],
+    "D10-morpho-sound-image": ["반응-확산 패턴이 퍼지며 덮은 면적이 그레인 소리의 밀도를 점점 높인다.",
+                               "A Gray-Scott pattern grows over the frame; its coverage keeps raising the sound density.",
+                               "화학 무늬의 영상과 그 무늬의 넓이에 따라 짙어지는 소리를 만들어라.",
+                               "Show a growing chemical pattern and let its covered area thicken a granular sound over time."],
+    "D11-morpho-light-sound": ["반응-확산 무늬의 넓이가 커질수록 조명이 점점 밝아지고 소리도 커진다.",
+                               "As a reaction pattern covers more area, the room light steadily brightens and a sound grows.",
+                               "패턴 형성의 덮인 비율을 빛과 소리로 옮겨라. 빛은 시간이 갈수록 증가한다.",
+                               "Map the coverage of a self-organizing pattern to light and sound, with light increasing over time."],
+    "D13-wind-light-ramp": ["점점 강해지는 바람이 풍력 터빈을 돌리고 그 전력이 조명을 서서히 밝힌다.",
+                            "Steadily rising wind drives a wind rotor whose power slowly brightens the light.",
+                            "바람 세기를 경사로처럼 올려라. 회전체의 출력으로 빛이 계속 밝아진다.",
+                            "Ramp the wind upward; the rotor's power output makes the lamp brighter and brighter."],
+    "D14-wind-feeds-ecology": ["터빈 출력은 조명으로, 포식-피식 개체군 진동은 입자로 표현해 두 원리가 함께 작동하게 하라.",
+                               "Turbine power drives the light while predator-prey oscillation drives particles; both principles act.",
+                               "바람 에너지와 생태계 순환을 한 작품에: 빛은 바람이, 입자는 개체 수 순환이 움직인다.",
+                               "Combine wind energy and a population cycle: wind lights the lamp, the cycle pulses the particles."],
+    "D15-sync-and-resonance": ["동기화하는 위상들은 공간의 점으로, 감쇠 진동은 조명 깜빡임으로 나타난다.",
+                               "Synchronizing phases appear as points in space, and a damped oscillation flickers the lamp.",
+                               "두 원리를 함께: 동기화 모델은 점 구름, 공명 진동은 주기적인 빛.",
+                               "Two principles: coupled-phase sync becomes a point cloud, a resonator makes periodic light."],
+    "D16-pattern-vs-competition": ["화학 패턴의 넓이가 한쪽 수요가 되어 공유 예산을 차지하면, 조명 몫은 줄어든다.",
+                                   "A growing pattern's coverage becomes one side's demand in a shared budget, so the lamp's share drops.",
+                                   "반응-확산 무늬와 자원 경쟁을 연결해 영상이 커질수록 빛이 줄게 하라.",
+                                   "Link pattern growth to a resource competition so the image grows while the light declines."],
+    "D18-ecology-and-sync": ["개체군 순환은 소리 밀도의 주기적 변화로, 동기화하는 진동자들의 위상은 공간 점으로.",
+                             "A population cycle sets periodic sound density; phases of synchronizing oscillators become points in space.",
+                             "생태계 진동과 동기화를 함께 써서 소리는 주기적으로 출렁이고 공간은 위상 점으로 채워진다.",
+                             "Use both a predator-prey cycle and phase synchronization: periodic sound, phase points in space."],
+    "D19-resonance-and-contagion": ["공명 진동은 톤의 음 높이를 흔들고, 감염 확산 곡선은 입자로 솟았다 줄어든다.",
+                                    "A resonator wobbles a tone's pitch while an infection curve rises and falls as particles.",
+                                    "감쇠 진동과 전염 모델을 함께: 소리는 진동하고 영상은 유행처럼 올라갔다 내려온다.",
+                                    "Combine a damped oscillator and an SIR curve: the tone vibrates, the particles surge then fade."],
+}
+
 # Family-level split, fixed before any training: these 6 families are never used for training rows and serve as the
 # in-distribution held-out check for over-fitting (locked Bench V2 is the independent test).
 HELDOUT_FAMILIES = ("D03-ecology-image-leads-light", "D07-contagion-recovery-image", "D09-sync-sound-image",
@@ -93,7 +154,7 @@ HELDOUT_FAMILIES = ("D03-ecology-image-leads-light", "D07-contagion-recovery-ima
 def dev_cases() -> list[dict]:
     out = []
     for i, (fam, pr, media, props, briefs) in enumerate(_FAM):
-        for j, b in enumerate(briefs):
+        for j, b in enumerate(list(briefs) + _EXTRA.get(fam, [])):
             out.append({"id": f"{fam}-v{j}", "family": fam, "tier": "D", "brief": b, "duration_s": 6.0, "seed": 1000 + 10 * i + j,
                         "media": media, "principles": pr, "props": props})
     return out
@@ -143,18 +204,28 @@ def sample(backend, cases: list[dict], k: int, *, rules: bool, out_path: Path, l
     return rows
 
 
-def select(rows: list[dict], *, threshold: float, system: str) -> list[dict]:
-    """Best verified sample per case with score >= threshold -> chat SFT rows (system/user/assistant)."""
-    best: dict[str, dict] = {}
+def select(rows: list[dict], *, threshold: float, system: str, per_case: int = 1) -> list[dict]:
+    """Up to per_case distinct verified samples per case (highest score first, distinct plans) with score >= threshold
+    -> chat SFT rows (system/user/assistant). Held-out families are never selected."""
+    pool: dict[str, list[dict]] = {}
     for r in rows:
         if r["family"] in HELDOUT_FAMILIES:
             continue
         if r["grade"]["valid"] and (r["grade"]["score"] or 0) >= threshold:
-            if r["case"] not in best or r["grade"]["score"] > best[r["case"]]["grade"]["score"]:
-                best[r["case"]] = r
+            pool.setdefault(r["case"], []).append(r)
+    chosen = []
+    for cid in sorted(pool):
+        seen = set()
+        for r in sorted(pool[cid], key=lambda x: -x["grade"]["score"]):  # stable: ties keep file order
+            key = json.dumps(r["plan"], sort_keys=True)
+            if key in seen:
+                continue
+            seen.add(key)
+            chosen.append((cid, r))
+            if len(seen) == per_case:
+                break
     out = []
-    for cid in sorted(best):
-        r = best[cid]
+    for cid, r in chosen:
         out.append({"messages": [{"role": "system", "content": system}, {"role": "user", "content": r["brief"]},
                                  {"role": "assistant", "content": json.dumps(r["plan"], ensure_ascii=False, separators=(",", ":"))}],
                     "provenance": {"source": "self-verified", "rft": RFT_VERSION, "experience": r["hash"], "case": cid,
