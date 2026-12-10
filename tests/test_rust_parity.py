@@ -213,3 +213,49 @@ class TestRustLawSimParity(unittest.TestCase):
         for a, b in zip(py, out):
             if a is not None:
                 self.assertLess(float(np.max(np.abs(np.asarray(a) - np.asarray(b)))), 1e-9)
+
+
+@unittest.skipUnless(BIN.exists(), "rust binary not built")
+class TestLawCheckParity(unittest.TestCase):
+    def test_law_check_fuzz(self):
+        """Python check_grammar vs `renat law-check` on valid laws and random corruptions (incl. bools, floats, wrong shapes)."""
+        import copy
+        from genesis import invent, law_task
+        r = random.Random(11)
+
+        def js(e):
+            return [js(x) for x in e] if isinstance(e, (list, tuple)) else e
+
+        def corrupt(v, depth=0):
+            if isinstance(v, list) and v and r.random() < 0.7:
+                i = r.randrange(len(v))
+                v[i] = corrupt(v[i], depth + 1)
+                return v
+            if isinstance(v, dict) and v and r.random() < 0.7:
+                k = r.choice(list(v))
+                v[k] = corrupt(v[k], depth + 1)
+                return v
+            return r.choice([True, False, None, 1, 2, 2.0, 3.0, 0, -1, 1.5, 101, "var", "tanh", [], {}, ["u"], ["var", True],
+                             ["c", 100.0], ["c", -100.5], ["var", 1.0], ["sin"], rnd_value(r, 2)])
+
+        cases = []
+        for _ in range(400):
+            law = invent.random_law(r)
+            j = {"n": law["n"], "f": [js(f) for f in law["f"]], "out": js(law["out"]), "scale": law["scale"]}
+            cases.append(copy.deepcopy(j))
+            for _ in range(3):
+                c = copy.deepcopy(j)
+                for _ in range(r.randint(1, 3)):
+                    c = corrupt(c)
+                cases.append(c)
+        cases += [None, 1, [], {}, {"n": True, "f": [], "out": ["u"], "scale": 1}, {"n": 2, "f": [1, 2], "out": ["u"], "scale": True}]
+        lines = "\n".join(json.dumps(c) for c in cases)
+        code, out = run(["law-check"], lines)
+        self.assertEqual(code, 0)
+        got = [json.loads(l)["error"] for l in out.splitlines()]
+        want = [law_task.check_grammar(c) for c in cases]
+        self.assertEqual(len(got), len(want))
+        mism = [(c, a, b) for c, a, b in zip(cases, want, got) if a != b]
+        self.assertEqual(mism[:3], [])
+        self.assertGreater(sum(w is None for w in want), 300)
+        self.assertGreater(sum(w is not None for w in want), 300)

@@ -7,6 +7,7 @@ pub mod rft;
 pub mod sandbox;
 pub mod plan;
 pub mod invent;
+pub mod lawcheck;
 
 use sha2::{Digest, Sha256};
 

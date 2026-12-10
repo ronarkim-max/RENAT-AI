@@ -88,10 +88,21 @@ fn main() {
                 println!("{}", serde_json::json!({"y": renat_core::invent::simulate(&law, &u)}));
             }
         }
+        Some("law-check") => {
+            // JSONL on stdin: one candidate law per line -> {"error": null | "..."}
+            let mut s = String::new();
+            io::stdin().read_to_string(&mut s).unwrap();
+            for l in s.lines().filter(|l| !l.trim().is_empty()) {
+                match serde_json::from_str::<Value>(l) {
+                    Ok(v) => println!("{}", serde_json::json!({"error": renat_core::lawcheck::check_grammar(&v)})),
+                    Err(_) => println!("{}", serde_json::json!({"error": "unparsable"})),
+                }
+            }
+        }
         Some("sandbox-run") => {
             let sp: renat_core::sandbox::Spec = serde_json::from_value(stdin_json()).unwrap_or_else(|e| die(&format!("bad spec: {e}")));
             println!("{}", serde_json::to_string(&renat_core::sandbox::run(&sp)).unwrap());
         }
-        _ => die("usage: renat canon|hash-obj|rft-select|leak-check|sandbox-run"),
+        _ => die("usage: renat canon|hash-obj|rft-select|leak-check|plan-gate|law-sim|law-check|sandbox-run"),
     }
 }

@@ -49,33 +49,50 @@ def _tup(x):
     return tuple(_tup(i) if isinstance(i, list) else i for i in x)
 
 
+def _num(x) -> bool:
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def _int(x) -> bool:
+    return isinstance(x, int) and not isinstance(x, bool)
+
+
+def _is_bounded(fi, i: int) -> bool:
+    """f_i == ["sub", ["mul", ["c", A], ["tanh", e]], ["mul", ["c", k], ["var", i]]] (structure only; e checked by ok())."""
+    def head(e, h, n):
+        return isinstance(e, list) and len(e) == n and e[0] == h
+    return (head(fi, "sub", 3) and head(fi[1], "mul", 3) and head(fi[1][1], "c", 2) and head(fi[1][2], "tanh", 2)
+            and head(fi[2], "mul", 3) and head(fi[2][1], "c", 2) and head(fi[2][2], "var", 2)
+            and _int(fi[2][2][1]) and fi[2][2][1] == i)
+
+
 def check_grammar(law) -> str | None:
+    """Total (never raises) on any JSON value; booleans are not numbers. Mirrored by `renat law-check` (Rust)."""
     if not isinstance(law, dict) or set(law) != {"n", "f", "out", "scale"}:
         return "keys must be n, f, out, scale"
-    if law["n"] not in (2, 3) or not isinstance(law["f"], list) or len(law["f"]) != law["n"]:
+    if not _num(law["n"]) or law["n"] not in (2, 3) or not isinstance(law["f"], list) or len(law["f"]) != law["n"]:
         return "n must be 2|3 and f must have n expressions"
-    if law["scale"] not in (1, 3, 10, 30, 1.0, 3.0, 10.0, 30.0):
+    if not _num(law["scale"]) or law["scale"] not in (1, 3, 10, 30):
         return "scale must be 1|3|10|30"
+    n = int(law["n"])
 
     def ok(e, depth=0):
         if depth > 8 or not isinstance(e, list) or not e:
             return False
         t = e[0]
         if t == "var":
-            return len(e) == 2 and isinstance(e[1], int) and 0 <= e[1] < law["n"]
+            return len(e) == 2 and _int(e[1]) and 0 <= e[1] < n
         if t == "u":
             return len(e) == 1
         if t == "c":
-            return len(e) == 2 and isinstance(e[1], (int, float)) and abs(e[1]) <= 100
+            return len(e) == 2 and _num(e[1]) and abs(e[1]) <= 100
         if t in invent.OPS1:
             return len(e) == 2 and ok(e[1], depth + 1)
         if t in invent.OPS2:
             return len(e) == 3 and ok(e[1], depth + 1) and ok(e[2], depth + 1)
         return False
     for i, fi in enumerate(law["f"]):
-        bounded = (isinstance(fi, list) and len(fi) == 3 and fi[0] == "sub" and fi[1][:1] == ["mul"] and fi[1][1][:1] == ["c"]
-                   and fi[1][2][:1] == ["tanh"] and fi[2] == ["mul", fi[2][1], ["var", i]] and fi[2][1][:1] == ["c"])
-        if not bounded or not ok(fi):
+        if not _is_bounded(fi, i) or not ok(fi):
             return f"f[{i}] not in the bounded form"
     return None if ok(law["out"]) else "out is not a valid expression"
 
@@ -88,7 +105,7 @@ def verify(answer_text: str, target_desc, builtin: np.ndarray) -> dict:
     g = check_grammar(law)
     if g:
         return {"parsed": True, "grammar": False, "error": g}
-    L = {"n": law["n"], "f": [_tup(f) for f in law["f"]], "out": _tup(law["out"]), "scale": float(law["scale"])}
+    L = {"n": int(law["n"]), "f": [_tup(f) for f in law["f"]], "out": _tup(law["out"]), "scale": float(law["scale"])}
     r = invent.evaluate(L)
     if r is None:
         return {"parsed": True, "grammar": True, "oracle": False}
