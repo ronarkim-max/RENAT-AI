@@ -112,7 +112,7 @@ function Job-PyScript($a) {
   $repo = Inside-Root "renat-ai"; $py = Join-Path (Inside-Root "tools\train-venv") "Scripts\python.exe"
   $argv = @(); if ($a.args) { $argv = @($a.args) }; Check-Args $argv; $argv = Resolve-ModelArgs $argv
   $argv = @($argv | ForEach-Object { if ("$_" -match ' ') { "`"$_`"" } else { "$_" } })
-  $timeout = 3600; if ($a.timeout_s) { $timeout = [math]::Min(21600, [int]$a.timeout_s) }
+  $timeout = 3600; if ($a.timeout_s) { $timeout = [math]::Min(28800, [int]$a.timeout_s) }
   $outF = Join-Path $Res "$($a.id).stdout.txt"; $errF = Join-Path $Res "$($a.id).stderr.txt"
   $p = Start-Process -FilePath $py -ArgumentList (@("`"$(Join-Path $repo $rel)`"") + $argv) -WorkingDirectory $repo -NoNewWindow -PassThru -RedirectStandardOutput $outF -RedirectStandardError $errF
   $code = Wait-Proc $p $timeout
