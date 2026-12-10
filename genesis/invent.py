@@ -205,11 +205,33 @@ def builtin_descriptors() -> dict:
     return out
 
 
-def search(budget: int, seed: int, grid: int = 6, log=lambda *_: None) -> dict:
+def describe_text(d, lang: int = 1) -> str:
+    """Plain-language behaviour target from a descriptor vector (used as the prompt of law-invention tasks)."""
+    peak, ent, a5, a25, a100, gain, resp, lin, drift = d
+    f = "fast" if peak > 0.5 else "moderate" if peak > 0.15 else "slow"
+    irr = "irregular, almost chaotic" if ent > 0.75 else "somewhat irregular" if ent > 0.4 else "regular"
+    mem = "long memory" if a100 > 0.5 else "short memory" if a25 < 0.2 else "medium memory"
+    g = "rises with the input" if gain > 0.3 else "falls as the input rises" if gain < -0.3 else "is only loosely tied to the input level"
+    st = "settles higher after a step up" if resp > 0.3 else "settles lower after a step up" if resp < -0.3 else "barely shifts after a step"
+    tone = "a clean single rhythm under a periodic push" if lin > 0.5 else "a rich, distorted response to a periodic push"
+    dr = "drifts upward on its own" if drift > 0.3 else "drifts downward on its own" if drift < -0.3 else "has no strong drift"
+    if lang == 1:
+        return (f"Invent a control-rate law whose output moves at a {f} pace, {irr}, with {mem}; it {g}, {st}, gives {tone}, "
+                f"and {dr}.")
+    fk = {"fast": "빠르게", "moderate": "중간 속도로", "slow": "느리게"}[f]
+    irk = {"irregular, almost chaotic": "불규칙하고 거의 혼돈적으로", "somewhat irregular": "약간 불규칙하게", "regular": "규칙적으로"}[irr]
+    mk = {"long memory": "긴 기억", "short memory": "짧은 기억", "medium memory": "중간 기억"}[mem]
+    gk = {"rises with the input": "입력이 커지면 함께 오르고", "falls as the input rises": "입력이 커지면 오히려 내려가고",
+          "is only loosely tied to the input level": "입력 크기와는 느슨하게만 연결되고"}[g]
+    return f"출력이 {fk} {irk} 움직이며 {mk}을 갖는 제어 법칙을 발명하라. {gk}, 주기적인 밀어줌에는 {'깨끗한 단일 리듬' if lin > 0.5 else '풍부하게 일그러진 반응'}을 보인다."
+
+
+def search(budget: int, seed: int, grid: int = 6, log=lambda *_: None, keep_all: bool = False) -> dict:
     rng = random.Random(seed)
     ref = builtin_descriptors()
     R = np.array(list(ref.values()))
     archive: dict[tuple, dict] = {}
+    accepted: list[dict] = []
     for it in range(budget):
         law = random_law(rng) if len(archive) < 8 or rng.random() < 0.3 else mutate(rng.choice(list(archive.values()))["law"], rng)
         r = evaluate(law)
@@ -219,13 +241,15 @@ def search(budget: int, seed: int, grid: int = 6, log=lambda *_: None) -> dict:
         nov = float(np.min(np.linalg.norm(R - d, axis=1)))  # distance to the nearest built-in law
         cell = (min(grid - 1, int(d[0] * grid)), min(grid - 1, int(d[1] * grid)))  # dominant frequency x irregularity
         q = nov * min(1.0, r["steer"] * 4) / (1 + 0.02 * sum(size(f) for f in law["f"]))  # novel, steerable, simple
+        if keep_all:
+            accepted.append({"law": law, "desc": d.tolist(), "novelty": nov, "steer": r["steer"]})
         if cell not in archive or q > archive[cell]["quality"]:
             archive[cell] = {"law": law, "quality": q, "novelty": nov, "steer": r["steer"], "desc": d.tolist()}
         if (it + 1) % 200 == 0:
             log(json.dumps({"it": it + 1, "cells": len(archive)}))
     return {"seed": seed, "budget": budget, "builtin": {k: v.tolist() for k, v in ref.items()},
             "builtin_pairwise_min": float(min(np.linalg.norm(R[i] - R[j]) for i in range(len(R)) for j in range(i + 1, len(R)))),
-            "archive": {f"{c[0]},{c[1]}": v for c, v in archive.items()}}
+            "archive": {f"{c[0]},{c[1]}": v for c, v in archive.items()}, "accepted": accepted if keep_all else None}
 
 
 def lce_module_source(law: dict, name: str) -> str:
