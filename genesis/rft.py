@@ -251,7 +251,7 @@ def general_probe(seed: int = 2026, n: int = 40) -> list[dict]:
             q, ans = f"A train travels {a} km per hour for {b} hours, then {c} km more. Total distance in km?", a * b + c
         else:
             q, ans = f"{a}와 {b}의 곱에서 {c}를 빼고 2를 곱하면?", (a * b - c) * 2
-        items.append({"id": f"gp{i:02d}", "q": q + " Answer with the number only.", "answer": ans})
+        items.append({"id": f"gp{i:02d}", "q": q + " Work it out briefly, then end with a line 'Answer: <number>'.", "answer": ans})
     return items
 
 
@@ -260,9 +260,9 @@ def eval_general(backend, items: list[dict]) -> dict:
     rows = []
     for it in items:
         try:
-            txt = backend.chat([{"role": "user", "content": it["q"]}], max_tokens=64, temperature=0.0)
-            nums = re.findall(r"-?\d+", txt.replace(",", ""))
-            got = int(nums[-1]) if nums else None
+            txt = backend.chat([{"role": "user", "content": it["q"]}], max_tokens=400, temperature=0.0)
+            m = re.findall(r"Answer:\s*\**\s*(-?\d+)", txt.replace(",", ""))
+            got = int(m[-1]) if m else None
         except Exception as e:  # noqa: BLE001
             txt, got = f"error: {e}", None
         rows.append({"id": it["id"], "ok": got == it["answer"], "got": got, "answer": it["answer"], "text": txt[:200]})
