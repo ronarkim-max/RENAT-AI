@@ -179,3 +179,9 @@
 - **synth-v4 기각** (4c9ebcf): 자리표시자 `OUT_PORT`도 그대로 복사됐다. 완료한 3과제 모두 실패했고, 2과제는 컨테이너 재시작으로 소실됐다.
 - **Bench V2 thinking 4096**: 0.062로, 예산을 늘려도 개선되지 않았다(19/36 절단).
 - **차단: PC 실행기 기능 확장(학습 환경·학습 스크립트·rft 명령·작업 중 절전 방지)은 사용자 승인 대기.** 자동 self-update 시도가 안전 검사에서 거부됐고, PC의 runner.ps1은 기존 버전으로 복원했다.
+
+### 11-c. 12-10 오후: 첫 실제 가중치 학습 (FC-02 T1 1회차)
+- **결과**: 잠금 Bench V2 D 0.100 → 0.102(CI가 0을 포함해 미입증), 보류 개발 세트 0.133 → 0(악화), 망각 없음. **후보 기각.**
+- **인프라는 검증됨**: 6 GB에서 4B QLoRA를 최고 3.9 GB로 안정적으로 돌린다. LoRA→GGUF→llama-server `--lora` 평가 경로도 확인했다.
+- **다음**: 절차적 커리큘럼 데이터(T1b), 가족 균형, 보류 세트 확대(사전등록 후).
+- 상세: [RESULTS](https://github.com/ronarkim-max/RENAT-AI/blob/genesis/integration-01/research/genesis/fc/t1-2026-12-10/RESULTS.md)
