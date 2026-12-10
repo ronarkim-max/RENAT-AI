@@ -2,6 +2,7 @@
 //!   renat canon genesis|jcs        < obj.json
 //!   renat hash-obj                 < obj.json
 //!   renat rft-select --threshold T --system-file F SAMPLES.jsonl...   (JSONL to stdout)
+//!   renat sandbox-run               < spec.json   (genesis.sandbox adapter)
 //!   renat leak-check --locked FILE [--n 4]   < texts (one per line); exit 1 on overlap
 use renat_core::{canon, rft, sha256_obj};
 use serde_json::Value;
@@ -62,6 +63,10 @@ fn main() {
             println!("{}", serde_json::json!({"checked": texts.len(), "ngram": n, "overlap": hits.len(), "hits": hits}));
             if !hits.is_empty() { process::exit(1) }
         }
-        _ => die("usage: renat canon|hash-obj|rft-select|leak-check"),
+        Some("sandbox-run") => {
+            let sp: renat_core::sandbox::Spec = serde_json::from_value(stdin_json()).unwrap_or_else(|e| die(&format!("bad spec: {e}")));
+            println!("{}", serde_json::to_string(&renat_core::sandbox::run(&sp)).unwrap());
+        }
+        _ => die("usage: renat canon|hash-obj|rft-select|leak-check|sandbox-run"),
     }
 }

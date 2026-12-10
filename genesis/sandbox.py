@@ -32,6 +32,19 @@ except ImportError:  # pragma: no cover
     resource = None
 
 REPO = Path(__file__).resolve().parent.parent
+RUST_BIN = REPO / "rust" / "renat-core" / "target" / "release" / "renat"
+
+
+def impl() -> str:
+    """'rust' (rust/renat-core sandbox-run) when built, unless RENAT_SANDBOX_IMPL=python; else 'python'."""
+    want = os.environ.get("RENAT_SANDBOX_IMPL", "auto")
+    if want == "python":
+        return "python"
+    if RUST_BIN.exists():
+        return "rust"
+    if want == "rust":
+        raise RuntimeError("RENAT_SANDBOX_IMPL=rust but rust/renat-core is not built")
+    return "python"
 _SAFE_ENV = {"PATH": "/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin", "LANG": "C.UTF-8", "PYTHONHASHSEED": "0",
              "PYTHONDONTWRITEBYTECODE": "1", "RENAT_SANDBOX": "1", "HOME": "/nonexistent"}
 
@@ -59,6 +72,22 @@ def run(argv: list[str], *, timeout_s: float = 600, cpu_s: int = 600, mem_mb: in
     own_tmp = workdir is None
     wd = Path(workdir or tempfile.mkdtemp(prefix="renat-sbx-")).resolve()
     root = Path(tempfile.mkdtemp(prefix="renat-sbx-root-"))
+    prefixes = {Path(sys.prefix).resolve(), Path(sys.base_prefix).resolve()}
+    ro_all = sorted({str(p) for p in set(ro) | {x for x in prefixes if not str(x).startswith(("/usr", "/lib", "/bin", "/etc"))}})
+    if impl() == "rust":
+        spec = {"argv": [str(a) for a in argv], "ro": ro_all, "hide": [str(h) for h in hidden], "workdir": str(wd), "root": str(root),
+                "env": sorted(dict(_SAFE_ENV, **(extra_env or {})).items()), "timeout_s": timeout_s, "cpu_s": cpu_s,
+                "mem_mb": mem_mb, "fsize_mb": fsize_mb}
+        p = subprocess.run([str(RUST_BIN), "sandbox-run"], input=json.dumps(spec), capture_output=True, text=True,
+                           timeout=timeout_s + 30)
+        if p.returncode != 0:
+            raise RuntimeError(f"rust sandbox failed: {p.stderr[-500:]}")
+        out = json.loads(p.stdout)
+        out.update(workdir=str(wd), impl="rust")
+        shutil.rmtree(root, ignore_errors=True)
+        if own_tmp:
+            out["files"] = sorted(str(x.relative_to(wd)) for x in wd.rglob("*") if x.is_file())[:50]
+        return out
     q = shlex.quote
     script = ["set -eu", f"R={q(str(root))}",
               'mount -t tmpfs -o size=16m,mode=755,nosuid,nodev tmpfs "$R"',
@@ -68,9 +97,8 @@ def run(argv: list[str], *, timeout_s: float = 600, cpu_s: int = 600, mem_mb: in
     script += ['mkdir -p "$R/proc" "$R/dev" "$R/tmp"', 'mount -t proc -o nosuid,nodev,noexec proc "$R/proc"',
                'mount -t tmpfs -o size=64m,nosuid,nodev,noexec tmpfs "$R/tmp"',
                'for n in null zero urandom random; do touch "$R/dev/$n"; mount --bind "/dev/$n" "$R/dev/$n"; done']
-    prefixes = {Path(sys.prefix).resolve(), Path(sys.base_prefix).resolve()}
-    for p in sorted(set(ro) | {x for x in prefixes if not str(x).startswith(("/usr", "/lib", "/bin", "/etc"))}):
-        script.append(f"bindro {q(str(p))}")
+    for p in ro_all:
+        script.append(f"bindro {q(p)}")
     for h in hidden:  # only matters if a hidden dir lies inside a ro path
         script.append(f'if [ -d "$R"{q(str(h))} ]; then mount -t tmpfs -o size=1m,mode=0555 tmpfs "$R"{q(str(h))}; fi')
     script += [f'mkdir -p "$R"{q(str(wd))}', f'mount --bind {q(str(wd))} "$R"{q(str(wd))}']
@@ -86,7 +114,7 @@ def run(argv: list[str], *, timeout_s: float = 600, cpu_s: int = 600, mem_mb: in
         out = {"status": status, "returncode": p.returncode, "stdout": p.stdout, "stderr": p.stderr[-4000:]}
     except subprocess.TimeoutExpired:
         out = {"status": "timeout", "returncode": None, "stdout": "", "stderr": ""}
-    out.update(isolation="namespaces+ro-root+rlimits", workdir=str(wd))
+    out.update(isolation="namespaces+ro-root+rlimits", workdir=str(wd), impl="python")
     shutil.rmtree(root, ignore_errors=True)
     if own_tmp:
         out["files"] = sorted(str(x.relative_to(wd)) for x in wd.rglob("*") if x.is_file())[:50]

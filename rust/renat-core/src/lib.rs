@@ -4,6 +4,7 @@
 
 pub mod canon;
 pub mod rft;
+pub mod sandbox;
 
 use sha2::{Digest, Sha256};
 

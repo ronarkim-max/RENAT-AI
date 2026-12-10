@@ -95,3 +95,37 @@ class TestRustParity(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless(BIN.exists(), "rust binary not built")
+class TestRustSandboxParity(unittest.TestCase):
+    def _both(self, argv, **kw):
+        import os
+        import sys
+        from genesis import sandbox
+        out = {}
+        for impl in ("python", "rust"):
+            os.environ["RENAT_SANDBOX_IMPL"] = impl
+            try:
+                r = sandbox.run(argv, **kw)
+            finally:
+                os.environ.pop("RENAT_SANDBOX_IMPL", None)
+            self.assertEqual(r["impl"], impl)
+            out[impl] = {k: r[k] for k in ("status", "returncode", "stdout", "isolation")}
+        return out
+
+    def test_same_outcomes(self):
+        import sys
+        py = sys.executable
+        cases = [
+            ([py, "-I", "-c", "import os;print(sorted(os.environ))"], {}),                         # env -i + safe env
+            ([py, "-I", "-c", "import os;print(os.path.exists('/root'), os.listdir('/'))"], {}),   # root layout
+            ([py, "-I", "-c", "open('/usr/x','w')"], {}),                                          # ro /usr
+            ([py, "-I", "-c", "import sys;sys.exit(3)"], {}),                                      # exit code
+            ([py, "-I", "-c", "while True: pass"], {"cpu_s": 1, "timeout_s": 20}),                 # CPU rlimit
+            ([py, "-I", "-c", "import time;time.sleep(30)"], {"timeout_s": 2}),                    # wall timeout
+            ([py, "-I", "-c", "b=bytearray(900<<20);print('big')"], {"mem_mb": 512}),              # address space
+        ]
+        for argv, kw in cases:
+            o = self._both(argv, **kw)
+            self.assertEqual(o["python"], o["rust"], argv)
