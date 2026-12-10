@@ -334,6 +334,8 @@ def main(argv=None):
     re_.add_argument("--no-think", action="store_true")
     re_.add_argument("--manifest", default="qwen3.8-27b")
     re_.add_argument("--out", required=True)
+    re_.add_argument("--probe-v2", action="store_true", help="also run the 120-item forgetting probe v2")
+    re_.add_argument("--probe-only", action="store_true", help="skip the held-out dev cases")
     cu = sub.add_parser("curriculum", help="FC-02 T1b: oracle-verified procedural (brief, plan) pairs from the IR spec")
     cu.add_argument("--n", type=int, default=500)
     cu.add_argument("--seed", type=int, default=0)
@@ -434,12 +436,16 @@ def main(argv=None):
         be = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, temperature=0.0, max_tokens=1200,
                                  chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
         be.load()
-        rep = {"heldout": rft.eval_heldout(be, rules=a.rules), "general": rft.eval_general(be, rft.general_probe()),
+        rep = {"heldout": None if a.probe_only else rft.eval_heldout(be, rules=a.rules),
+               "general": rft.eval_general(be, rft.general_probe()),
                "heldout_families": list(rft.HELDOUT_FAMILIES), "rules": a.rules}
+        if a.probe_v2:
+            rep["general_v2"] = rft.eval_general(be, rft.general_probe_v2())
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(json.dumps(rep, indent=1, ensure_ascii=False), "utf-8")
-        print(json.dumps({"heldout_score": rep["heldout"]["score"], "heldout_valid": rep["heldout"]["valid_rate"],
-                          "general_acc": rep["general"]["accuracy"]}))
+        print(json.dumps({"heldout_score": rep["heldout"] and rep["heldout"]["score"],
+                          "heldout_valid": rep["heldout"] and rep["heldout"]["valid_rate"], "general_acc": rep["general"]["accuracy"],
+                          "general_v2_acc": rep.get("general_v2", {}).get("accuracy")}))
     elif a.cmd == "curriculum":
         from . import curriculum
         from .backends import SYSTEM, OpenAICompatBackend

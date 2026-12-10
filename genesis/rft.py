@@ -283,6 +283,41 @@ def general_probe(seed: int = 2026, n: int = 40) -> list[dict]:
     return items
 
 
+def general_probe_v2(seed: int = 4049) -> list[dict]:
+    """Forgetting probe v2 (120 items, pre-registered 12-11 before any round that uses it): 40 arithmetic word problems
+    (v1 generator, other seed), 40 list operations, 40 unit conversions. Exact integer answers, code-generated."""
+    import random
+    r = random.Random(seed)
+    items = [dict(it, id="a" + it["id"]) for it in general_probe(seed, 40)]
+    for i in range(40):
+        xs = [r.randint(1, 99) for _ in range(r.randint(5, 8))]
+        k = i % 4
+        if k == 0:
+            q, a = f"Numbers: {xs}. What is the second largest?", sorted(xs)[-2]
+        elif k == 1:
+            q, a = f"숫자 목록 {xs}에서 짝수는 몇 개인가?", sum(x % 2 == 0 for x in xs)
+        elif k == 2:
+            q, a = f"Numbers: {xs}. What is the sum of the first and last number?", xs[0] + xs[-1]
+        else:
+            q, a = f"숫자 목록 {xs}에서 가장 큰 수와 가장 작은 수의 차는?", max(xs) - min(xs)
+        items.append({"id": f"l{i:02d}", "q": q + " Work it out briefly, then end with a line 'Answer: <number>'.", "answer": a})
+    for i in range(40):
+        k = i % 4
+        v = r.randint(2, 90)
+        if k == 0:
+            q, a = f"How many minutes are in {v} hours?", v * 60
+        elif k == 1:
+            q, a = f"{v * 1000} 미터는 몇 킬로미터인가?", v
+        elif k == 2:
+            q, a = f"A recipe uses {v} grams per portion. How many grams for {r.randint(2, 9)} portions?", None
+            n = int(q.split("for ")[1].split(" ")[0])
+            a = v * n
+        else:
+            q, a = f"{v}일은 몇 시간인가?", v * 24
+        items.append({"id": f"u{i:02d}", "q": q + " Work it out briefly, then end with a line 'Answer: <number>'.", "answer": a})
+    return items
+
+
 def eval_general(backend, items: list[dict]) -> dict:
     import re
     rows = []
