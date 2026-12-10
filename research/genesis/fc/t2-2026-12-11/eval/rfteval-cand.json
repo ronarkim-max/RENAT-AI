@@ -1,0 +1,665 @@
+{
+ "heldout": {
+  "n": 36,
+  "score": 0.193,
+  "valid_rate": 0.3333,
+  "score_given_valid": 0.5789,
+  "rows": [
+   {
+    "id": "D03-ecology-image-leads-light-v0",
+    "valid": true,
+    "score": 0.6679,
+    "structure": 1.0,
+    "media": 1.0,
+    "causal": 0.7820684203360451,
+    "property": 0.33316695058626145,
+    "error": null
+   },
+   {
+    "id": "D03-ecology-image-leads-light-v1",
+    "valid": false,
+    "score": 0.0,
+    "structure": 0.0,
+    "media": 0.0,
+    "causal": 0.0,
+    "property": 0.0,
+    "error": "ValueError: object too deep for desired array"
+   },
+   {
+    "id": "D07-contagion-recovery-image-v0",
+    "valid": false,
+    "score": 0.0,
+    "structure": null,
+    "media": null,
+    "causal": null,
+    "property": null,
+    "error": "ContractError: route source 'sir0.contact' unknown"
+   },
+   {
+    "id": "D07-contagion-recovery-image-v1",
+    "valid": true,
+    "score": 0.6,
+    "structure": 1.0,
+    "media": 1.0,
+    "causal": 1.0,
+    "property": 0.0,
+    "error": null
+   },
+   {
+    "id": "D09-sync-sound-image-v0",
+    "valid": true,
+    "score": 0.7,
+    "structure": 1.0,
+    "media": 1.0,
+    "causal": 0.0,
+    "property": 1.0,
+    "error": null
+   },
+   {
+    "id": "D09-sync-sound-image-v1",
+    "valid": false,
+    "score": 0.0,
+    "structure": null,
+    "media": null,
+    "causal": null,
+    "property": null,
+    "error": "ContractError: route target 'image0.phases' unknown"
+   },
+   {
+    "id": "D12-resonance-sound-only-v0",
+    "valid": true,
+    "score": 0.3,
+    "structure": 1.0,
+    "media": 1.0,
+    "causal": 0.0,
+    "property": 0.0,
+    "error": null
+   },
+   {
+    "id": "D12-resonance-sound-only-v1",
+    "valid": false,
+    "score": 0.0,
+    "structure": null,
+    "media": null,
+    "causal": null,
+    "property": null,
+    "error": "ContractError: route source 'force0.demand_a' unknown"
+   },
+   {
+    "id": "D17-contagion-and-wind-v0",
+    "valid": false,
+    "score": 0.0,
+    "structure": 0.0,
+    "media": 0.0,
+    "causal": 0.0,
+    "property": 0.0,
+    "error": "KeyError: 'wind'"
+   },
+   {
+    "id": "D17-contagion-and-wind-v1",
+    "valid": false,
+    "score": 0.0,
+    "structure": 0.0,
+    "media": 0.0,
+    "causal": 0.0,
+    "property": 0.0,
+    "error": "KeyError: 'wind'"
+   },
+   {
+    "id": "D20-competition-and-morpho-v0",
+    "valid": false,
+    "score": 0.0,
+    "structure": null,
+    "media": null,
+    "causal": null,
+    "property": null,
+    "error": "ContractError: route source 'resource0.demand_a' unknown"
+   },
+   {
+    "id": "D20-competition-and-morpho-v1",
+    "valid": false,
+    "score": 0.0,
+    "structure": null,
+    "media": null,
+    "causal": null,
+    "property": null,
+    "error": "ContractError: route source 'resource0.demand_a' unknown"
+   },
+   {
+    "id": "D03-ecology-image-leads-light-h0",
+    "valid": true,
+    "score": 0.7448,
+    "structure": 1.0,
+    "media": 1.0,
+    "causal": 0.8412808781586211,
+    "property": 0.4809407504110267,
+    "error": null
+   },
+   {
+    "id": "D03-ecology-image-leads-light-h1",
+    "valid": false,
+    "score": 0.0,
+    "structure": null,
+    "media": null,
+    "causal": null,
+    "property": null,
+    "error": "ValueError: object too deep for desired array"
+   },
+   {
+    "id": "D03-ecology-image-leads-light-h2",
+    "valid": true,
+    "score": 0.4948,
+    "structure": 1.0,
+    "media": 1.0,
+    "causal": 0.6493479696497304,
+    "property": 0.0,
+    "error": null
+   },
+   {
+    "id": "D03-ecology-image-leads-light-h3",
+    "valid": true,
+    "score": 0.7352,
+    "structure": 1.0,
+    "media": 1.0,
+    "causal": 0.7978007305624508,
+    "property": 0.4895462441405851,
+    "error": null
+   },
+   {
+    "id": "D07-contagion-recovery-image-h0",
+    "valid": false,
+    "score": 0.0,
+    "structure": null,
+    "media": null,
+    "causal": null,
+    "property": null,
+    "error": "ContractError: route source 'sir0.contact' unknown"
+   },
+   {
+    "id": "D07-contagion-recovery-image-h1",
+    "valid": true,
+    "score": 1.0,
+    "structure": 1.0,
+    "media": 1.0,
+    "causal": 1.0,
+    "property": 1.0,
+    "error": null
+   },
+   {
+    "id": "D07-contagion-recovery-image-h2",
+    "valid": false,
+    "score": 0.0,
+    "structure": null,
+    "media": null,
+    "causal": null,
+    "property": null,
+    "error": "ContractError: media light1 inputs not connected: ['intensity']"
+   },
+   {
+    "id": "D07-contagion-recovery-image-h3",
+    "valid": true,
+    "score": 0.6,
+    "structure": 1.0,
+    "media": 1.0,
+    "causal": 1.0,
+    "property": 0.0,
+    "error": null
+   },
+   {
+    "id": "D09-sync-sound-image-h0",
+    "valid": false,
+    "score": 0.0,
+    "structure": 0.0,
+    "media": 0.0,
+    "causal": 0.0,
+    "property": 0.0,
+    "error": "ValueError: object too deep for desired array"
+   },
+   {
+    "id": "D09-sync-sound-image-h1",
+    "valid": true,
+    "score": 0.3,
+    "structure": 1.0,
+    "media": 1.0,
+    "causal": 0.0,
+    "property": 0.0,
+    "error": null
+   },
+   {
+    "id": "D09-sync-sound-image-h2",
+    "valid": false,
+    "score": 0.0,
+    "structure": 0.0,
+    "media": 0.0,
+    "causal": 0.0,
+    "property": 0.0,
+    "error": "ValueError: object too deep for desired array"
+   },
+   {
+    "id": "D09-sync-sound-image-h3",
+    "valid": false,
+    "score": 0.0,
+    "structure": null,
+    "media": null,
+    "causal": null,
+    "property": null,
+    "error": "ContractError: route target 'image0.phases' unknown"
+   },
+   {
+    "id": "D12-resonance-sound-only-h0",
+    "valid": false,
+    "score": 0.0,
+    "structure": null,
+    "media": null,
+    "causal": null,
+    "property": null,
+    "error": "ContractError: route source 'force0.demand_a' unknown"
+   },
+   {
+    "id": "D12-resonance-sound-only-h1",
+    "valid": false,
+    "score": 0.0,
+    "structure": null,
+    "media": null,
+    "causal": null,
+    "property": null,
+    "error": "ContractError: route source 'force0.demand_a' unknown"
+   },
+   {
+    "id": "D12-resonance-sound-only-h2",
+    "valid": true,
+    "score": 0.3,
+    "structure": 1.0,
+    "media": 1.0,
+    "causal": 0.0,
+    "property": 0.0,
+    "error": null
+   },
+   {
+    "id": "D12-resonance-sound-only-h3",
+    "valid": true,
+    "score": 0.5043,
+    "structure": 0.0,
+    "media": 1.0,
+    "causal": 0.0,
+    "property": 0.8856463528194267,
+    "error": null
+   },
+   {
+    "id": "D17-contagion-and-wind-h0",
+    "valid": false,
+    "score": 0.0,
+    "structure": 0.0,
+    "media": 0.0,
+    "causal": 0.0,
+    "property": 0.0,
+    "error": "KeyError: 'wind'"
+   },
+   {
+    "id": "D17-contagion-and-wind-h1",
+    "valid": false,
+    "score": 0.0,
+    "structure": null,
+    "media": null,
+    "causal": null,
+    "property": null,
+    "error": "ContractError: route target 'image_0.density' driven twice"
+   },
+   {
+    "id": "D17-contagion-and-wind-h2",
+    "valid": false,
+    "score": 0.0,
+    "structure": null,
+    "media": null,
+    "causal": null,
+    "property": null,
+    "error": "ContractError: route source 'sir0.contact' unknown"
+   },
+   {
+    "id": "D17-contagion-and-wind-h3",
+    "valid": false,
+    "score": 0.0,
+    "structure": null,
+    "media": null,
+    "causal": null,
+    "property": null,
+    "error": "ContractError: route source 'sir0.contact' unknown"
+   },
+   {
+    "id": "D20-competition-and-morpho-h0",
+    "valid": false,
+    "score": 0.0,
+    "structure": null,
+    "media": null,
+    "causal": null,
+    "property": null,
+    "error": "ContractError: route source 'resource0.demand_a' unknown"
+   },
+   {
+    "id": "D20-competition-and-morpho-h1",
+    "valid": false,
+    "score": 0.0,
+    "structure": null,
+    "media": null,
+    "causal": null,
+    "property": null,
+    "error": "ContractError: route source 'fixed0.demand_a' unknown"
+   },
+   {
+    "id": "D20-competition-and-morpho-h2",
+    "valid": false,
+    "score": 0.0,
+    "structure": null,
+    "media": null,
+    "causal": null,
+    "property": null,
+    "error": "ValueError: object too deep for desired array"
+   },
+   {
+    "id": "D20-competition-and-morpho-h3",
+    "valid": false,
+    "score": 0.0,
+    "structure": null,
+    "media": null,
+    "causal": null,
+    "property": null,
+    "error": "ContractError: route source 'sir0.contact' unknown"
+   }
+  ]
+ },
+ "general": {
+  "n": 40,
+  "accuracy": 0.825,
+  "rows": [
+   {
+    "id": "gp00",
+    "ok": true,
+    "got": 1,
+    "answer": 1,
+    "text": "First, calculate the total number of apples bought: 7 boxes $\\times$ 10 apples/box = 70 apples. Then, subtract the apples given away: 70 - 69 = 1 apple remaining.\n\nAnswer: 1"
+   },
+   {
+    "id": "gp01",
+    "ok": false,
+    "got": 312,
+    "answer": 26,
+    "text": "먼저 12 명이 각각 9 개를 먹었으므로 먹은 사탕의 총 수를 계산합니다. $12 \\times 9 = 108$ 개입니다.\n\n초기에 420 개가 있었으므로, 먹은 108 개를 빼면 남는 사탕의 수를 구할 수 있습니다. $420 - 108 = 312$ 개입니다.\n\nAnswer: 312"
+   },
+   {
+    "id": "gp02",
+    "ok": true,
+    "got": 271,
+    "answer": 271,
+    "text": "The train travels 17 km/h for 11 hours, covering $17 \\times 11 = 187$ km. It then travels an additional 84 km. Adding these together: $187 + 84 = 271$ km.\n\nAnswer: 271"
+   },
+   {
+    "id": "gp03",
+    "ok": true,
+    "got": 452,
+    "answer": 452,
+    "text": "먼저 38과 8의 곱을 계산하면 $38 \\times 8 = 304$입니다.\n이 결과에서 78을 빼면 $304 - 78 = 226$이 됩니다.\n마지막으로 226에 2를 곱하면 $226 \\times 2 = 452$입니다.\n\nAnswer: 452"
+   },
+   {
+    "id": "gp04",
+    "ok": true,
+    "got": 262,
+    "answer": 262,
+    "text": "First, calculate the total number of apples bought: 9 boxes × 38 apples/box = 342 apples. Next, subtract the apples given away: 342 - 80 = 262 apples remaining.\n\nAnswer: 262"
+   },
+   {
+    "id": "gp05",
+    "ok": true,
+    "got": 29,
+    "answer": 29,
+    "text": "먼저 5 명이 똑같이 나누어 가져간 사탕의 수를 계산합니다. 총 155 개를 5 로 나누면 $155 \\div 5 = 31$ 개가每人에게 나옵니다.\n\n그 후 각자가 2 개를 먹었으므로, 한 사람에게 먹은 총 수는 $31 - 2 = 29$ 개가 됩니다.\n\nAnswer: 29"
+   },
+   {
+    "id": "gp06",
+    "ok": true,
+    "got": 65,
+    "answer": 65,
+    "text": "The train travels 8 km/h for 3 hours, covering $8 \\times 3 = 24$ km. It then travels an additional 41 km. Adding these together: $24 + 41 = 65$ km.\n\nAnswer: 65"
+   },
+   {
+    "id": "gp07",
+    "ok": true,
+    "got": 150,
+    "answer": 150,
+    "text": "9와 9의 곱은 81입니다. 81에서 6을 빼면 75가 되고, 75에 2를 곱하면 150이 됩니다.\n\nAnswer: 150"
+   },
+   {
+    "id": "gp08",
+    "ok": true,
+    "got": 363,
+    "answer": 363,
+    "text": "First, calculate the total number of apples bought: $12 \\text{ boxes} \\times 34 \\text{ apples/box} = 408 \\text{ apples}$. Next, subtract the apples given away: $408 - 45 = 363$.\n\nAnswer: 363"
+   },
+   {
+    "id": "gp09",
+    "ok": false,
+    "got": 64,
+    "answer": 8,
+    "text": "먼저 8 명이 모두 8 개씩 먹었으므로 먹은 사탕의 총 수를 계산합니다. $8 \\times 8 = 64$ 개입니다.\n\n초기에 128 개가 있었으므로, 먹은 64 개를 빼면 남는 사탕의 수를 구할 수 있습니다. $128 - 64 = 64$ 개입니다.\n\nAnswer: 64"
+   },
+   {
+    "id": "gp10",
+    "ok": true,
+    "got": 228,
+    "answer": 228,
+    "text": "The train travels 25 km/h for 7 hours, covering $25 \\times 7 = 175$ km. It then travels an additional 53 km. Adding these together: $175 + 53 = 228$ km.\n\nAnswer: 228"
+   },
+   {
+    "id": "gp11",
+    "ok": true,
+    "got": 812,
+    "answer": 812,
+    "text": "먼저 35와 12의 곱을 계산하면 $35 \\times 12 = 420$입니다.\n이 결과에서 14를 빼면 $420 - 14 = 406$이 됩니다.\n마지막으로 406에 2를 곱하면 $406 \\times 2 = 812$입니다.\n\nAnswer: 812"
+   },
+   {
+    "id": "gp12",
+    "ok": true,
+    "got": -4,
+    "answer": -4,
+    "text": "First, calculate the total number of apples bought: 3 boxes × 24 apples/box = 72 apples. Then, subtract the apples given away: 72 - 76 = -4.\n\nAnswer: -4"
+   },
+   {
+    "id": "gp13",
+    "ok": false,
+    "got": 114,
+    "answer": 19,
+    "text": "먼저 6 명이 모두 18 개씩 먹었으므로 먹은 사탕의 총 수를 계산합니다. $6 \\times 18 = 108$ 개입니다.\n\n초기에 222 개가 있었으므로, 먹은 108 개를 빼면 남는 사탕의 수를 구할 수 있습니다. $222 - 108 = 114$ 개입니다.\n\nAnswer: 114"
+   },
+   {
+    "id": "gp14",
+    "ok": true,
+    "got": 215,
+    "answer": 215,
+    "text": "The train travels 32 km/h for 4 hours, covering $32 \\times 4 = 128$ km. It then travels an additional 87 km. Adding these together: $128 + 87 = 215$ km.\n\nAnswer: 215"
+   },
+   {
+    "id": "gp15",
+    "ok": true,
+    "got": 452,
+    "answer": 452,
+    "text": "먼저 39와 6의 곱을 계산하면 $39 \\times 6 = 234$입니다.\n이 값에서 8을 빼면 $234 - 8 = 226$이 됩니다.\n마지막으로 226에 2를 곱하면 $226 \\times 2 = 452$입니다.\n\nAnswer: 452"
+   },
+   {
+    "id": "gp16",
+    "ok": true,
+    "got": 118,
+    "answer": 118,
+    "text": "First, calculate the total number of apples bought: 7 boxes $\\times$ 26 apples/box = 182 apples. Next, subtract the apples given away: 182 - 64 = 118 apples remaining.\n\nAnswer: 118"
+   },
+   {
+    "id": "gp17",
+    "ok": true,
+    "got": 15,
+    "answer": 15,
+    "text": "사탕 90 개를 3 명이 똑같이 나누면 각자는 $90 \\div 3 = 30$ 개를 받습니다. 각자가 15 개를 먹었으므로, 한 사람에게 남은 사탕 수는 $30 - 15 = 15$ 개입니다.\n\nAnswer: 15"
+   },
+   {
+    "id": "gp18",
+    "ok": true,
+    "got": 468,
+    "answer": 468,
+    "text": "The train travels 40 km/h for 10 hours, covering $40 \\times 10 = 400$ km. It then travels an additional 68 km. Adding these together: $400 + 68 = 468$ km.\n\nAnswer: 468"
+   },
+   {
+    "id": "gp19",
+    "ok": true,
+    "got": 22,
+    "answer": 22,
+    "text": "10과 8의 곱은 80입니다. 80에서 69를 빼면 11이 됩니다. 마지막으로 11에 2를 곱하면 22가 됩니다.\n\nAnswer: 22"
+   },
+   {
+    "id": "gp20",
+    "ok": true,
+    "got": 200,
+    "answer": 200,
+    "text": "First, calculate the total number of apples bought: 8 boxes $\\times$ 34 apples/box = 272 apples. Next, subtract the apples given away: 272 - 72 = 200 apples remaining.\n\nAnswer: 200"
+   },
+   {
+    "id": "gp21",
+    "ok": false,
+    "got": 80,
+    "answer": 10,
+    "text": "먼저 8 명이 모두 9 개씩 먹었으므로 먹은 사탕의 총 수를 계산합니다. $8 \\times 9 = 72$ 개입니다.\n\n초기에 152 개가 있었으므로, 먹은 72 개를 빼면 남는 사탕의 수를 구할 수 있습니다. $152 - 72 = 80$ 개입니다.\n\nAnswer: 80"
+   },
+   {
+    "id": "gp22",
+    "ok": true,
+    "got": 401,
+    "answer": 401,
+    "text": "The train travels 33 km/h for 10 hours, covering $33 \\times 10 = 330$ km. It then travels an additional 71 km. Adding these together: $330 + 71 = 401$ km.\n\nAnswer: 401"
+   },
+   {
+    "id": "gp23",
+    "ok": true,
+    "got": 22,
+    "answer": 22,
+    "text": "4와 11의 곱은 44입니다. 44에서 33을 빼면 11이 됩니다. 마지막으로 11에 2를 곱하면 22가 됩니다.\n\nAnswer: 22"
+   },
+   {
+    "id": "gp24",
+    "ok": true,
+    "got": -49,
+    "answer": -49,
+    "text": "You buy 2 boxes, which contains $2 \\times 11 = 22$ apples. After giving away 71 apples, you have $22 - 71 = -49$ apples remaining.\n\nAnswer: -49"
+   },
+   {
+    "id": "gp25",
+    "ok": true,
+    "got": 5,
+    "answer": 5,
+    "text": "먼저 11 명이 사탕을 똑같이 나누어 받으면 각 사람은 $99 \\div 11 = 9$ 개를 받습니다. 그 후 각자가 4 개를 먹으므로, 한 사람에게 남은 사탕 수는 $9 - 4 = 5$ 개가 됩니다.\n\nAnswer: 5"
+   },
+   {
+    "id": "gp26",
+    "ok": true,
+    "got": 198,
+    "answer": 198,
+    "text": "The train travels 33 km/h for 4 hours, covering $33 \\times 4 = 132$ km. It then travels an additional 66 km. Adding these together: $132 + 66 = 198$ km.\n\nAnswer: 198"
+   },
+   {
+    "id": "gp27",
+    "ok": true,
+    "got": -68,
+    "answer": -68,
+    "text": "17과 3의 곱은 51입니다. 51에서 85를 빼면 -34가 되고, 이 결과에 2를 곱하면 -68이 됩니다.\n\nAnswer: -68"
+   },
+   {
+    "id": "gp28",
+    "ok": true,
+    "got": 319,
+    "answer": 319,
+    "text": "First, calculate the total number of apples bought: $12 \\text{ boxes} \\times 32 \\text{ apples/box} = 384 \\text{ apples}$. Next, subtract the apples given away: $384 - 65 = 319$.\n\nAnswer: 319"
+   },
+   {
+    "id": "gp29",
+    "ok": false,
+    "got": 114,
+    "answer": 19,
+    "text": "먼저 6 명이 모두 18 개씩 먹었으므로 먹은 사탕의 총 수를 계산합니다. $6 \\times 18 = 108$ 개입니다.\n\n초기에 222 개가 있었으므로, 먹은 108 개를 빼면 남는 사탕의 수를 구할 수 있습니다. $222 - 108 = 114$ 개입니다.\n\nAnswer: 114"
+   },
+   {
+    "id": "gp30",
+    "ok": true,
+    "got": 380,
+    "answer": 380,
+    "text": "The train travels 28 km/h for 12 hours, covering $28 \\times 12 = 336$ km. It then travels an additional 44 km. Adding these together: $336 + 44 = 380$ km.\n\nAnswer: 380"
+   },
+   {
+    "id": "gp31",
+    "ok": true,
+    "got": 774,
+    "answer": 774,
+    "text": "먼저 38과 12의 곱을 계산합니다: $38 \\times 12 = 456$.\n그 다음 456에서 69를 뺍니다: $456 - 69 = 387$.\n마지막으로 387을 2로 곱합니다: $387 \\times 2 = 774$.\n\nAnswer: 774"
+   },
+   {
+    "id": "gp32",
+    "ok": true,
+    "got": 204,
+    "answer": 204,
+    "text": "First, calculate the total number of apples bought: 8 boxes $\\times$ 33 apples/box = 264 apples. Next, subtract the apples given away: 264 - 60 = 204 apples remaining.\n\nAnswer: 204"
+   },
+   {
+    "id": "gp33",
+    "ok": false,
+    "got": 48,
+    "answer": 8,
+    "text": "먼저 6 명이 모두 7 개씩 먹었으므로 먹은 사탕의 총 수를 계산합니다. $6 \\times 7 = 42$ 개입니다.\n\n초기에 90 개가 있었으므로, 먹은 42 개를 빼면 남는 사탕의 수를 구할 수 있습니다. $90 - 42 = 48$ 개입니다.\n\n한 사람에게 남은 사탕은 48 개입니다.\n\nAnswer: 48"
+   },
+   {
+    "id": "gp34",
+    "ok": true,
+    "got": 30,
+    "answer": 30,
+    "text": "The train travels 3 km/h for 2 hours, covering $3 \\times 2 = 6$ km. It then travels an additional 24 km. Adding these together: $6 + 24 = 30$ km.\n\nAnswer: 30"
+   },
+   {
+    "id": "gp35",
+    "ok": true,
+    "got": 506,
+    "answer": 506,
+    "text": "먼저 32와 10의 곱을 계산하면 320입니다. 그 결과에서 67을 빼면 253이 됩니다. 마지막으로 253에 2를 곱하면 506이 나옵니다.\n\nAnswer: 506"
+   },
+   {
+    "id": "gp36",
+    "ok": true,
+    "got": 92,
+    "answer": 92,
+    "text": "First, calculate the total number of apples bought: 5 boxes $\\times$ 26 apples/box = 130 apples. Next, subtract the apples given away: 130 - 38 = 92 apples remaining.\n\nAnswer: 92"
+   },
+   {
+    "id": "gp37",
+    "ok": false,
+    "got": 153,
+    "answer": 17,
+    "text": "먼저 9 명이 모두 17 개씩 먹었으므로 먹은 사탕의 총 수를 계산합니다. $9 \\times 17 = 153$ 개입니다.\n\n초기에 306 개가 있었으므로, 먹은 수에서 먹은 수를 빼면 남는 사탕의 수를 구할 수 있습니다. $306 - 153 = 153$ 개입니다.\n\nAnswer: 153"
+   },
+   {
+    "id": "gp38",
+    "ok": true,
+    "got": 348,
+    "answer": 348,
+    "text": "The train travels 34 km/h for 8 hours, covering $34 \\times 8 = 272$ km. It then travels an additional 76 km. Adding these together: $272 + 76 = 348$ km.\n\nAnswer: 348"
+   },
+   {
+    "id": "gp39",
+    "ok": true,
+    "got": -30,
+    "answer": -30,
+    "text": "5와 6의 곱은 30입니다. 30에서 45를 빼면 -15가 되고, 이 결과에 2를 곱하면 -30이 됩니다.\n\nAnswer: -30"
+   }
+  ]
+ },
+ "heldout_families": [
+  "D03-ecology-image-leads-light",
+  "D07-contagion-recovery-image",
+  "D09-sync-sound-image",
+  "D12-resonance-sound-only",
+  "D17-contagion-and-wind",
+  "D20-competition-and-morpho"
+ ],
+ "rules": true
+}

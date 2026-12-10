@@ -209,6 +209,10 @@ function Wait-Proc($p, $timeoutS) {
   $sw = [Diagnostics.Stopwatch]::StartNew(); $wall0 = Get-Date
   while (-not $p.HasExited) {
     if ($sw.Elapsed.TotalSeconds -gt $timeoutS -or ((Get-Date) - $wall0).TotalSeconds -gt $timeoutS) { try { $p.Kill() } catch {}; throw "timeout after $timeoutS s" }
+    # Operator abort (F-022: llama-server hung mid-generation; the client then waits for the 2 h job timeout).
+    # Creating .\ABORT kills the current job's process and the model server; the queue continues.
+    $ab = Join-Path $Root "ABORT"
+    if (Test-Path $ab) { Remove-Item -Force -ErrorAction SilentlyContinue $ab; try { $p.Kill() } catch {}; if ($script:Server -and -not $script:Server.HasExited) { try { $script:Server.Kill() } catch {} }; throw "aborted by operator (ABORT file)" }
     Start-Sleep -Milliseconds 500
   }
   $p.WaitForExit()

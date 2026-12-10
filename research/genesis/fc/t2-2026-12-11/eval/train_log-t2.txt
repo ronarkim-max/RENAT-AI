@@ -1,0 +1,20 @@
+{"examples": 120}
+{"multimodal": true, "lora_on": ["down_proj", "gate_proj", "in_proj_a", "in_proj_b", "in_proj_qkv", "in_proj_z", "k_proj", "o_proj", "out_proj", "q_proj", "up_proj", "v_proj"]}
+{"encoded": 120, "kept": 120, "max_len": 1123, "pairs": 120, "mean_assistant_tokens": 289.8}
+{"vram_after_load_mib": 3203}
+{"step": 1, "loss": 0.4284, "lr": 3.111111111111111e-05, "s": 758.0, "log_odds_mean": -0.1313}
+{"step": 2, "loss": 0.3822, "lr": 4.3333333333333334e-05, "s": 1532.3, "log_odds_mean": 0.0107}
+{"step": 3, "loss": 0.4157, "lr": 4e-05, "s": 2270.1, "log_odds_mean": -0.0379}
+{"step": 4, "loss": 0.454, "lr": 3.666666666666667e-05, "s": 3043.1, "log_odds_mean": -0.0144}
+{"step": 5, "loss": 0.468, "lr": 3.333333333333334e-05, "s": 3776.2, "log_odds_mean": -0.0871}
+{"step": 6, "loss": 0.3956, "lr": 3e-05, "s": 4526.9, "log_odds_mean": 0.1063}
+{"step": 7, "loss": 0.4201, "lr": 2.6666666666666667e-05, "s": 5299.7, "log_odds_mean": -0.0646}
+{"step": 8, "loss": 0.3946, "lr": 2.3333333333333336e-05, "s": 6061.9, "log_odds_mean": -0.1296}
+{"step": 9, "loss": 0.3486, "lr": 2e-05, "s": 6783.5, "log_odds_mean": 0.1295}
+{"step": 10, "loss": 0.412, "lr": 1.666666666666667e-05, "s": 7504.3, "log_odds_mean": -0.0093}
+{"step": 11, "loss": 0.3792, "lr": 1.3333333333333337e-05, "s": 8270.0, "log_odds_mean": -0.0317}
+{"step": 12, "loss": 0.4264, "lr": 9.999999999999997e-06, "s": 8998.7, "log_odds_mean": 0.0407}
+{"step": 13, "loss": 0.3475, "lr": 6.666666666666666e-06, "s": 9777.1, "log_odds_mean": 0.0815}
+{"step": 14, "loss": 0.4121, "lr": 5e-06, "s": 10508.3, "log_odds_mean": -0.1352}
+{"step": 15, "loss": 0.4399, "lr": 5e-06, "s": 11234.3, "log_odds_mean": -0.1466}
+{"examples": 120, "kept": 120, "lora_on": ["down_proj", "gate_proj", "in_proj_a", "in_proj_b", "in_proj_qkv", "in_proj_z", "k_proj", "o_proj", "out_proj", "q_proj", "up_proj", "v_proj"], "max_len": 1123, "pairs": 120, "sequences": 120, "optimizer_steps": 15, "trainable_params": 16232448, "vram_peak_mib": 4268, "seconds": 11234.9, "device": "NVIDIA GeForce GTX 1660 SUPER", "cc": [7, 5], "torch": "2.14.1+cu130", "args": {"base": "D:\\renat-models\\qwen35-4b-hf", "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a", "data": "var/pc/t2/t2-orpo.jsonl", "out": "var/pc/t2/lora-t2", "epochs": 1.0, "seq": 2048, "rank": 8, "chunk": 128, "lr": 5e-05, "accum": 8, "seed": 0, "compute": "fp16", "linear_attn": "torch", "orpo_lambda": 0.2, "init_adapter": "var/pc/t1c/lora-t1c", "cpu_test": false, "max_seqs": 0, "dry_run": false}}
