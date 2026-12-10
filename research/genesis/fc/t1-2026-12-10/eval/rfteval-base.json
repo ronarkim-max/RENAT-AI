@@ -1,0 +1,376 @@
+{
+ "heldout": {
+  "n": 12,
+  "score": 0.1333,
+  "valid_rate": 0.25,
+  "rows": [
+   {
+    "id": "D03-ecology-image-leads-light-v0",
+    "valid": false,
+    "score": 0.0,
+    "error": "ContractError: media predator_intensity inputs not connected: ['intensity']"
+   },
+   {
+    "id": "D03-ecology-image-leads-light-v1",
+    "valid": false,
+    "score": 0.0,
+    "error": "ContractError: gray_scott diverged"
+   },
+   {
+    "id": "D07-contagion-recovery-image-v0",
+    "valid": true,
+    "score": 1.0,
+    "error": null
+   },
+   {
+    "id": "D07-contagion-recovery-image-v1",
+    "valid": false,
+    "score": 0.0,
+    "error": "ContractError: media lamp_light inputs not connected: ['intensity']"
+   },
+   {
+    "id": "D09-sync-sound-image-v0",
+    "valid": false,
+    "score": 0.0,
+    "error": "ContractError: bad or duplicate id 'metronome_pulse_media'"
+   },
+   {
+    "id": "D09-sync-sound-image-v1",
+    "valid": false,
+    "score": 0.0,
+    "error": "ContractError: route source 'tick_sound.phases' unknown"
+   },
+   {
+    "id": "D12-resonance-sound-only-v0",
+    "valid": true,
+    "score": 0.3,
+    "error": null
+   },
+   {
+    "id": "D12-resonance-sound-only-v1",
+    "valid": true,
+    "score": 0.3,
+    "error": null
+   },
+   {
+    "id": "D17-contagion-and-wind-v0",
+    "valid": false,
+    "score": 0.0,
+    "error": "ContractError: route source 'trend_wave_generator.feed' unknown"
+   },
+   {
+    "id": "D17-contagion-and-wind-v1",
+    "valid": false,
+    "score": 0.0,
+    "error": "ContractError: route source 'wind_source.feed' unknown"
+   },
+   {
+    "id": "D20-competition-and-morpho-v0",
+    "valid": false,
+    "score": 0.0,
+    "error": "ContractError: route source 'gray_scott_system.feed' unknown"
+   },
+   {
+    "id": "D20-competition-and-morpho-v1",
+    "valid": false,
+    "score": 0.0,
+    "error": "ContractError: route source 'turing_generator.out.field' unknown"
+   }
+  ]
+ },
+ "general": {
+  "n": 40,
+  "accuracy": 0.05,
+  "rows": [
+   {
+    "id": "gp00",
+    "ok": false,
+    "got": 70,
+    "answer": 1,
+    "text": "70"
+   },
+   {
+    "id": "gp01",
+    "ok": false,
+    "got": 35,
+    "answer": 26,
+    "text": "35"
+   },
+   {
+    "id": "gp02",
+    "ok": false,
+    "got": 209,
+    "answer": 271,
+    "text": "209"
+   },
+   {
+    "id": "gp03",
+    "ok": false,
+    "got": 296,
+    "answer": 452,
+    "text": "296"
+   },
+   {
+    "id": "gp04",
+    "ok": false,
+    "got": 292,
+    "answer": 262,
+    "text": "292"
+   },
+   {
+    "id": "gp05",
+    "ok": false,
+    "got": 145,
+    "answer": 29,
+    "text": "155 - 5 * 2 = 145"
+   },
+   {
+    "id": "gp06",
+    "ok": false,
+    "got": 43,
+    "answer": 65,
+    "text": "43"
+   },
+   {
+    "id": "gp07",
+    "ok": false,
+    "got": 72,
+    "answer": 150,
+    "text": "72"
+   },
+   {
+    "id": "gp08",
+    "ok": false,
+    "got": 344,
+    "answer": 363,
+    "text": "344"
+   },
+   {
+    "id": "gp09",
+    "ok": false,
+    "got": 0,
+    "answer": 8,
+    "text": "0"
+   },
+   {
+    "id": "gp10",
+    "ok": false,
+    "got": 208,
+    "answer": 228,
+    "text": "208"
+   },
+   {
+    "id": "gp11",
+    "ok": false,
+    "got": 490,
+    "answer": 812,
+    "text": "490"
+   },
+   {
+    "id": "gp12",
+    "ok": false,
+    "got": 72,
+    "answer": -4,
+    "text": "72"
+   },
+   {
+    "id": "gp13",
+    "ok": false,
+    "got": 18,
+    "answer": 19,
+    "text": "18"
+   },
+   {
+    "id": "gp14",
+    "ok": false,
+    "got": 129,
+    "answer": 215,
+    "text": "129"
+   },
+   {
+    "id": "gp15",
+    "ok": false,
+    "got": 196,
+    "answer": 452,
+    "text": "196"
+   },
+   {
+    "id": "gp16",
+    "ok": false,
+    "got": 184,
+    "answer": 118,
+    "text": "184"
+   },
+   {
+    "id": "gp17",
+    "ok": false,
+    "got": 0,
+    "answer": 15,
+    "text": "0"
+   },
+   {
+    "id": "gp18",
+    "ok": false,
+    "got": 400,
+    "answer": 468,
+    "text": "400"
+   },
+   {
+    "id": "gp19",
+    "ok": false,
+    "got": 10,
+    "answer": 22,
+    "text": "10"
+   },
+   {
+    "id": "gp20",
+    "ok": false,
+    "got": 244,
+    "answer": 200,
+    "text": "244"
+   },
+   {
+    "id": "gp21",
+    "ok": false,
+    "got": 15,
+    "answer": 10,
+    "text": "15"
+   },
+   {
+    "id": "gp22",
+    "ok": true,
+    "got": 401,
+    "answer": 401,
+    "text": "330 + 71 = 401"
+   },
+   {
+    "id": "gp23",
+    "ok": false,
+    "got": 44,
+    "answer": 22,
+    "text": "44"
+   },
+   {
+    "id": "gp24",
+    "ok": false,
+    "got": 23,
+    "answer": -49,
+    "text": "23"
+   },
+   {
+    "id": "gp25",
+    "ok": false,
+    "got": 9,
+    "answer": 5,
+    "text": "9"
+   },
+   {
+    "id": "gp26",
+    "ok": false,
+    "got": 132,
+    "answer": 198,
+    "text": "132"
+   },
+   {
+    "id": "gp27",
+    "ok": false,
+    "got": 17,
+    "answer": -68,
+    "text": "17"
+   },
+   {
+    "id": "gp28",
+    "ok": false,
+    "got": 321,
+    "answer": 319,
+    "text": "321"
+   },
+   {
+    "id": "gp29",
+    "ok": false,
+    "got": 18,
+    "answer": 19,
+    "text": "18"
+   },
+   {
+    "id": "gp30",
+    "ok": false,
+    "got": 332,
+    "answer": 380,
+    "text": "332"
+   },
+   {
+    "id": "gp31",
+    "ok": false,
+    "got": 24,
+    "answer": 774,
+    "text": "24"
+   },
+   {
+    "id": "gp32",
+    "ok": false,
+    "got": 264,
+    "answer": 204,
+    "text": "264"
+   },
+   {
+    "id": "gp33",
+    "ok": false,
+    "got": 15,
+    "answer": 8,
+    "text": "15"
+   },
+   {
+    "id": "gp34",
+    "ok": false,
+    "got": 24,
+    "answer": 30,
+    "text": "24"
+   },
+   {
+    "id": "gp35",
+    "ok": false,
+    "got": 642,
+    "answer": 506,
+    "text": "642"
+   },
+   {
+    "id": "gp36",
+    "ok": false,
+    "got": 130,
+    "answer": 92,
+    "text": "130"
+   },
+   {
+    "id": "gp37",
+    "ok": true,
+    "got": 17,
+    "answer": 17,
+    "text": "17"
+   },
+   {
+    "id": "gp38",
+    "ok": false,
+    "got": 306,
+    "answer": 348,
+    "text": "306"
+   },
+   {
+    "id": "gp39",
+    "ok": false,
+    "got": 10,
+    "answer": -30,
+    "text": "10"
+   }
+  ]
+ },
+ "heldout_families": [
+  "D03-ecology-image-leads-light",
+  "D07-contagion-recovery-image",
+  "D09-sync-sound-image",
+  "D12-resonance-sound-only",
+  "D17-contagion-and-wind",
+  "D20-competition-and-morpho"
+ ],
+ "rules": true
+}
