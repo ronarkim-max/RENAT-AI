@@ -78,7 +78,7 @@ def generate(backend, n: int, seed: int, out_path: str, max_tokens: int = 400) -
             empty += 1
             continue
         rows.append({"messages": [{"role": "user", "content": p}, {"role": "assistant", "content": txt}],
-                     "provenance": {"source": "self-distillation replay (base model greedy)", "seed": seed}})
+                     "provenance": {"source": "self-distillation replay (base model greedy)", "seed": seed, "curator": "base-model-self"}})
     with open(out_path, "w", encoding="utf-8") as f:
         for x in rows:
             f.write(json.dumps(x, ensure_ascii=False) + "\n")

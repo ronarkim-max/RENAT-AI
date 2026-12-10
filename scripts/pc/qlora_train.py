@@ -37,9 +37,13 @@ def check_data(path):
             json.loads(r["chosen"])
             json.loads(r["rejected"])
         else:
-            if roles != ["system", "user", "assistant"]:
+            if roles == ["system", "user", "assistant"]:
+                json.loads(r["messages"][2]["content"])  # skill row: assistant turn must be a plan_v2 / law JSON
+            elif roles == ["user", "assistant"]:
+                if "replay" not in (r.get("provenance") or {}).get("source", ""):
+                    raise SystemExit("system-less rows are only allowed for replay")
+            else:
                 raise SystemExit("wrong chat format")
-            json.loads(r["messages"][2]["content"])  # assistant turn must be a plan_v2 JSON
         if not (r.get("provenance") or {}).get("curator"):
             raise SystemExit("row without provenance/curator")
     return rows
@@ -147,15 +151,15 @@ def main():
     trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
 
     def enc1(msgs, answer):
-        prompt = tok.apply_chat_template(msgs[:2], tokenize=False, add_generation_prompt=True, enable_thinking=False)
+        prompt = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
         p_ids = tok(prompt, add_special_tokens=False)["input_ids"]
         a_ids = tok(answer + "<|im_end|>\n", add_special_tokens=False)["input_ids"]
         return p_ids + a_ids, len(a_ids)
 
     def encode(r):
         if "rejected" in r:
-            return ("pair", enc1(r["messages"], r["chosen"]), enc1(r["messages"], r["rejected"]))
-        return ("sft", enc1(r["messages"], r["messages"][2]["content"]), None)
+            return ("pair", enc1(r["messages"][:2], r["chosen"]), enc1(r["messages"][:2], r["rejected"]))
+        return ("sft", enc1(r["messages"][:-1], r["messages"][-1]["content"]), None)
 
     enc_all = [encode(r) for r in rows]
     data = [d for d in enc_all if len(d[1][0]) <= a.seq and (d[2] is None or len(d[2][0]) <= a.seq)]
