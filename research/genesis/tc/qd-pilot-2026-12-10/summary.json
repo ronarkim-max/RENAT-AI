@@ -1,0 +1,603 @@
+[
+ {
+  "method": "map-elites",
+  "seed": 0,
+  "budget": 1000,
+  "coverage": 51,
+  "cells": 64,
+  "qd_score": 50.883,
+  "mean_quality": 0.998,
+  "trace": [
+   {
+    "evals": 50,
+    "coverage": 13,
+    "qd_score": 12.444
+   },
+   {
+    "evals": 100,
+    "coverage": 16,
+    "qd_score": 14.748
+   },
+   {
+    "evals": 150,
+    "coverage": 23,
+    "qd_score": 22.212
+   },
+   {
+    "evals": 200,
+    "coverage": 28,
+    "qd_score": 26.718
+   },
+   {
+    "evals": 250,
+    "coverage": 31,
+    "qd_score": 28.87
+   },
+   {
+    "evals": 300,
+    "coverage": 34,
+    "qd_score": 32.601
+   },
+   {
+    "evals": 350,
+    "coverage": 36,
+    "qd_score": 34.609
+   },
+   {
+    "evals": 400,
+    "coverage": 37,
+    "qd_score": 34.735
+   },
+   {
+    "evals": 450,
+    "coverage": 38,
+    "qd_score": 35.735
+   },
+   {
+    "evals": 500,
+    "coverage": 40,
+    "qd_score": 37.985
+   },
+   {
+    "evals": 550,
+    "coverage": 41,
+    "qd_score": 39.697
+   },
+   {
+    "evals": 600,
+    "coverage": 42,
+    "qd_score": 41.11
+   },
+   {
+    "evals": 650,
+    "coverage": 44,
+    "qd_score": 43.11
+   },
+   {
+    "evals": 700,
+    "coverage": 45,
+    "qd_score": 43.839
+   },
+   {
+    "evals": 750,
+    "coverage": 46,
+    "qd_score": 44.839
+   },
+   {
+    "evals": 800,
+    "coverage": 47,
+    "qd_score": 45.839
+   },
+   {
+    "evals": 850,
+    "coverage": 49,
+    "qd_score": 48.358
+   },
+   {
+    "evals": 900,
+    "coverage": 49,
+    "qd_score": 48.358
+   },
+   {
+    "evals": 950,
+    "coverage": 50,
+    "qd_score": 49.839
+   },
+   {
+    "evals": 1000,
+    "coverage": 51,
+    "qd_score": 50.883
+   }
+  ]
+ },
+ {
+  "method": "map-elites",
+  "seed": 1,
+  "budget": 1000,
+  "coverage": 52,
+  "cells": 64,
+  "qd_score": 52.0,
+  "mean_quality": 1.0,
+  "trace": [
+   {
+    "evals": 50,
+    "coverage": 18,
+    "qd_score": 17.811
+   },
+   {
+    "evals": 100,
+    "coverage": 27,
+    "qd_score": 26.741
+   },
+   {
+    "evals": 150,
+    "coverage": 32,
+    "qd_score": 31.741
+   },
+   {
+    "evals": 200,
+    "coverage": 35,
+    "qd_score": 34.741
+   },
+   {
+    "evals": 250,
+    "coverage": 40,
+    "qd_score": 39.536
+   },
+   {
+    "evals": 300,
+    "coverage": 43,
+    "qd_score": 42.49
+   },
+   {
+    "evals": 350,
+    "coverage": 43,
+    "qd_score": 42.49
+   },
+   {
+    "evals": 400,
+    "coverage": 44,
+    "qd_score": 43.945
+   },
+   {
+    "evals": 450,
+    "coverage": 45,
+    "qd_score": 44.945
+   },
+   {
+    "evals": 500,
+    "coverage": 48,
+    "qd_score": 47.991
+   },
+   {
+    "evals": 550,
+    "coverage": 49,
+    "qd_score": 48.991
+   },
+   {
+    "evals": 600,
+    "coverage": 51,
+    "qd_score": 50.991
+   },
+   {
+    "evals": 650,
+    "coverage": 51,
+    "qd_score": 50.991
+   },
+   {
+    "evals": 700,
+    "coverage": 51,
+    "qd_score": 51.0
+   },
+   {
+    "evals": 750,
+    "coverage": 52,
+    "qd_score": 52.0
+   },
+   {
+    "evals": 800,
+    "coverage": 52,
+    "qd_score": 52.0
+   },
+   {
+    "evals": 850,
+    "coverage": 52,
+    "qd_score": 52.0
+   },
+   {
+    "evals": 900,
+    "coverage": 52,
+    "qd_score": 52.0
+   },
+   {
+    "evals": 950,
+    "coverage": 52,
+    "qd_score": 52.0
+   },
+   {
+    "evals": 1000,
+    "coverage": 52,
+    "qd_score": 52.0
+   }
+  ]
+ },
+ {
+  "method": "map-elites",
+  "seed": 2,
+  "budget": 1000,
+  "coverage": 52,
+  "cells": 64,
+  "qd_score": 51.382,
+  "mean_quality": 0.988,
+  "trace": [
+   {
+    "evals": 50,
+    "coverage": 12,
+    "qd_score": 12.0
+   },
+   {
+    "evals": 100,
+    "coverage": 20,
+    "qd_score": 19.535
+   },
+   {
+    "evals": 150,
+    "coverage": 22,
+    "qd_score": 21.535
+   },
+   {
+    "evals": 200,
+    "coverage": 26,
+    "qd_score": 25.521
+   },
+   {
+    "evals": 250,
+    "coverage": 34,
+    "qd_score": 33.217
+   },
+   {
+    "evals": 300,
+    "coverage": 37,
+    "qd_score": 36.464
+   },
+   {
+    "evals": 350,
+    "coverage": 38,
+    "qd_score": 37.467
+   },
+   {
+    "evals": 400,
+    "coverage": 40,
+    "qd_score": 39.346
+   },
+   {
+    "evals": 450,
+    "coverage": 42,
+    "qd_score": 41.346
+   },
+   {
+    "evals": 500,
+    "coverage": 42,
+    "qd_score": 41.476
+   },
+   {
+    "evals": 550,
+    "coverage": 43,
+    "qd_score": 42.491
+   },
+   {
+    "evals": 600,
+    "coverage": 46,
+    "qd_score": 45.544
+   },
+   {
+    "evals": 650,
+    "coverage": 47,
+    "qd_score": 46.458
+   },
+   {
+    "evals": 700,
+    "coverage": 49,
+    "qd_score": 48.458
+   },
+   {
+    "evals": 750,
+    "coverage": 49,
+    "qd_score": 48.544
+   },
+   {
+    "evals": 800,
+    "coverage": 49,
+    "qd_score": 48.544
+   },
+   {
+    "evals": 850,
+    "coverage": 52,
+    "qd_score": 51.382
+   },
+   {
+    "evals": 900,
+    "coverage": 52,
+    "qd_score": 51.382
+   },
+   {
+    "evals": 950,
+    "coverage": 52,
+    "qd_score": 51.382
+   },
+   {
+    "evals": 1000,
+    "coverage": 52,
+    "qd_score": 51.382
+   }
+  ]
+ },
+ {
+  "method": "random",
+  "seed": 0,
+  "budget": 1000,
+  "coverage": 35,
+  "cells": 64,
+  "qd_score": 34.779,
+  "mean_quality": 0.994,
+  "trace": [
+   {
+    "evals": 50,
+    "coverage": 13,
+    "qd_score": 12.778
+   },
+   {
+    "evals": 100,
+    "coverage": 18,
+    "qd_score": 17.779
+   },
+   {
+    "evals": 150,
+    "coverage": 23,
+    "qd_score": 22.582
+   },
+   {
+    "evals": 200,
+    "coverage": 24,
+    "qd_score": 23.582
+   },
+   {
+    "evals": 250,
+    "coverage": 26,
+    "qd_score": 25.77
+   },
+   {
+    "evals": 300,
+    "coverage": 28,
+    "qd_score": 27.598
+   },
+   {
+    "evals": 350,
+    "coverage": 28,
+    "qd_score": 27.598
+   },
+   {
+    "evals": 450,
+    "coverage": 29,
+    "qd_score": 28.779
+   },
+   {
+    "evals": 500,
+    "coverage": 31,
+    "qd_score": 30.779
+   },
+   {
+    "evals": 550,
+    "coverage": 31,
+    "qd_score": 30.779
+   },
+   {
+    "evals": 600,
+    "coverage": 32,
+    "qd_score": 31.779
+   },
+   {
+    "evals": 650,
+    "coverage": 32,
+    "qd_score": 31.779
+   },
+   {
+    "evals": 700,
+    "coverage": 33,
+    "qd_score": 32.779
+   },
+   {
+    "evals": 800,
+    "coverage": 34,
+    "qd_score": 33.779
+   },
+   {
+    "evals": 850,
+    "coverage": 34,
+    "qd_score": 33.779
+   },
+   {
+    "evals": 900,
+    "coverage": 34,
+    "qd_score": 33.779
+   },
+   {
+    "evals": 950,
+    "coverage": 35,
+    "qd_score": 34.779
+   }
+  ]
+ },
+ {
+  "method": "random",
+  "seed": 1,
+  "budget": 1000,
+  "coverage": 32,
+  "cells": 64,
+  "qd_score": 32.0,
+  "mean_quality": 1.0,
+  "trace": [
+   {
+    "evals": 50,
+    "coverage": 19,
+    "qd_score": 18.631
+   },
+   {
+    "evals": 200,
+    "coverage": 25,
+    "qd_score": 24.631
+   },
+   {
+    "evals": 250,
+    "coverage": 26,
+    "qd_score": 25.631
+   },
+   {
+    "evals": 300,
+    "coverage": 28,
+    "qd_score": 27.631
+   },
+   {
+    "evals": 350,
+    "coverage": 29,
+    "qd_score": 28.802
+   },
+   {
+    "evals": 400,
+    "coverage": 29,
+    "qd_score": 28.802
+   },
+   {
+    "evals": 450,
+    "coverage": 30,
+    "qd_score": 29.802
+   },
+   {
+    "evals": 500,
+    "coverage": 30,
+    "qd_score": 29.802
+   },
+   {
+    "evals": 550,
+    "coverage": 30,
+    "qd_score": 29.802
+   },
+   {
+    "evals": 600,
+    "coverage": 30,
+    "qd_score": 29.802
+   },
+   {
+    "evals": 700,
+    "coverage": 31,
+    "qd_score": 30.802
+   },
+   {
+    "evals": 800,
+    "coverage": 32,
+    "qd_score": 31.802
+   },
+   {
+    "evals": 850,
+    "coverage": 32,
+    "qd_score": 32.0
+   },
+   {
+    "evals": 900,
+    "coverage": 32,
+    "qd_score": 32.0
+   },
+   {
+    "evals": 950,
+    "coverage": 32,
+    "qd_score": 32.0
+   },
+   {
+    "evals": 1000,
+    "coverage": 32,
+    "qd_score": 32.0
+   }
+  ]
+ },
+ {
+  "method": "random",
+  "seed": 2,
+  "budget": 1000,
+  "coverage": 34,
+  "cells": 64,
+  "qd_score": 33.631,
+  "mean_quality": 0.989,
+  "trace": [
+   {
+    "evals": 50,
+    "coverage": 13,
+    "qd_score": 13.0
+   },
+   {
+    "evals": 100,
+    "coverage": 17,
+    "qd_score": 16.972
+   },
+   {
+    "evals": 150,
+    "coverage": 18,
+    "qd_score": 17.972
+   },
+   {
+    "evals": 200,
+    "coverage": 19,
+    "qd_score": 18.972
+   },
+   {
+    "evals": 250,
+    "coverage": 24,
+    "qd_score": 23.843
+   },
+   {
+    "evals": 450,
+    "coverage": 30,
+    "qd_score": 29.646
+   },
+   {
+    "evals": 550,
+    "coverage": 31,
+    "qd_score": 30.646
+   },
+   {
+    "evals": 600,
+    "coverage": 32,
+    "qd_score": 31.646
+   },
+   {
+    "evals": 650,
+    "coverage": 33,
+    "qd_score": 32.474
+   },
+   {
+    "evals": 700,
+    "coverage": 33,
+    "qd_score": 32.631
+   },
+   {
+    "evals": 750,
+    "coverage": 33,
+    "qd_score": 32.631
+   },
+   {
+    "evals": 850,
+    "coverage": 34,
+    "qd_score": 33.631
+   },
+   {
+    "evals": 900,
+    "coverage": 34,
+    "qd_score": 33.631
+   },
+   {
+    "evals": 950,
+    "coverage": 34,
+    "qd_score": 33.631
+   }
+  ]
+ }
+]
