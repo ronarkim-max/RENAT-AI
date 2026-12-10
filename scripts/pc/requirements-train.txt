@@ -1,6 +1,6 @@
 # FC-02 T1 QLoRA environment (isolated venv at tools\train-venv). torch comes from the official PyTorch CUDA index.
 --extra-index-url https://download.pytorch.org/whl/cu130
-torch==2.15.0+cu130
+torch==2.14.1+cu130
 transformers>=5.2
 peft
 bitsandbytes
