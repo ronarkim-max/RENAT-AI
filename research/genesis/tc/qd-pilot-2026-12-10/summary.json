@@ -333,6 +333,294 @@
   ]
  },
  {
+  "method": "map-elites-struct",
+  "seed": 0,
+  "budget": 1000,
+  "coverage": 48,
+  "cells": 64,
+  "qd_score": 48.0,
+  "mean_quality": 1.0,
+  "trace": [
+   {
+    "evals": 50,
+    "coverage": 14,
+    "qd_score": 13.58
+   },
+   {
+    "evals": 100,
+    "coverage": 19,
+    "qd_score": 17.152
+   },
+   {
+    "evals": 150,
+    "coverage": 25,
+    "qd_score": 25.0
+   },
+   {
+    "evals": 200,
+    "coverage": 30,
+    "qd_score": 30.0
+   },
+   {
+    "evals": 250,
+    "coverage": 32,
+    "qd_score": 31.605
+   },
+   {
+    "evals": 300,
+    "coverage": 35,
+    "qd_score": 34.978
+   },
+   {
+    "evals": 350,
+    "coverage": 36,
+    "qd_score": 36.0
+   },
+   {
+    "evals": 400,
+    "coverage": 40,
+    "qd_score": 40.0
+   },
+   {
+    "evals": 450,
+    "coverage": 42,
+    "qd_score": 42.0
+   },
+   {
+    "evals": 550,
+    "coverage": 44,
+    "qd_score": 44.0
+   },
+   {
+    "evals": 600,
+    "coverage": 45,
+    "qd_score": 45.0
+   },
+   {
+    "evals": 650,
+    "coverage": 45,
+    "qd_score": 45.0
+   },
+   {
+    "evals": 700,
+    "coverage": 47,
+    "qd_score": 47.0
+   },
+   {
+    "evals": 800,
+    "coverage": 48,
+    "qd_score": 48.0
+   },
+   {
+    "evals": 850,
+    "coverage": 48,
+    "qd_score": 48.0
+   },
+   {
+    "evals": 900,
+    "coverage": 48,
+    "qd_score": 48.0
+   },
+   {
+    "evals": 1000,
+    "coverage": 48,
+    "qd_score": 48.0
+   }
+  ]
+ },
+ {
+  "method": "map-elites-struct",
+  "seed": 1,
+  "budget": 1000,
+  "coverage": 49,
+  "cells": 64,
+  "qd_score": 49.0,
+  "mean_quality": 1.0,
+  "trace": [
+   {
+    "evals": 50,
+    "coverage": 16,
+    "qd_score": 15.811
+   },
+   {
+    "evals": 150,
+    "coverage": 28,
+    "qd_score": 27.316
+   },
+   {
+    "evals": 200,
+    "coverage": 30,
+    "qd_score": 29.355
+   },
+   {
+    "evals": 250,
+    "coverage": 33,
+    "qd_score": 32.355
+   },
+   {
+    "evals": 300,
+    "coverage": 34,
+    "qd_score": 33.75
+   },
+   {
+    "evals": 350,
+    "coverage": 34,
+    "qd_score": 34.0
+   },
+   {
+    "evals": 400,
+    "coverage": 36,
+    "qd_score": 36.0
+   },
+   {
+    "evals": 500,
+    "coverage": 41,
+    "qd_score": 40.949
+   },
+   {
+    "evals": 550,
+    "coverage": 42,
+    "qd_score": 42.0
+   },
+   {
+    "evals": 600,
+    "coverage": 46,
+    "qd_score": 46.0
+   },
+   {
+    "evals": 650,
+    "coverage": 46,
+    "qd_score": 46.0
+   },
+   {
+    "evals": 700,
+    "coverage": 47,
+    "qd_score": 47.0
+   },
+   {
+    "evals": 750,
+    "coverage": 47,
+    "qd_score": 47.0
+   },
+   {
+    "evals": 800,
+    "coverage": 47,
+    "qd_score": 47.0
+   },
+   {
+    "evals": 850,
+    "coverage": 48,
+    "qd_score": 48.0
+   },
+   {
+    "evals": 900,
+    "coverage": 49,
+    "qd_score": 49.0
+   },
+   {
+    "evals": 950,
+    "coverage": 49,
+    "qd_score": 49.0
+   },
+   {
+    "evals": 1000,
+    "coverage": 49,
+    "qd_score": 49.0
+   }
+  ]
+ },
+ {
+  "method": "map-elites-struct",
+  "seed": 2,
+  "budget": 1000,
+  "coverage": 52,
+  "cells": 64,
+  "qd_score": 49.889,
+  "mean_quality": 0.959,
+  "trace": [
+   {
+    "evals": 50,
+    "coverage": 12,
+    "qd_score": 12.0
+   },
+   {
+    "evals": 100,
+    "coverage": 21,
+    "qd_score": 20.382
+   },
+   {
+    "evals": 150,
+    "coverage": 27,
+    "qd_score": 25.765
+   },
+   {
+    "evals": 200,
+    "coverage": 34,
+    "qd_score": 31.404
+   },
+   {
+    "evals": 250,
+    "coverage": 38,
+    "qd_score": 34.477
+   },
+   {
+    "evals": 300,
+    "coverage": 41,
+    "qd_score": 37.455
+   },
+   {
+    "evals": 400,
+    "coverage": 43,
+    "qd_score": 38.978
+   },
+   {
+    "evals": 450,
+    "coverage": 44,
+    "qd_score": 40.569
+   },
+   {
+    "evals": 500,
+    "coverage": 47,
+    "qd_score": 42.636
+   },
+   {
+    "evals": 550,
+    "coverage": 48,
+    "qd_score": 44.602
+   },
+   {
+    "evals": 600,
+    "coverage": 48,
+    "qd_score": 44.602
+   },
+   {
+    "evals": 650,
+    "coverage": 48,
+    "qd_score": 45.015
+   },
+   {
+    "evals": 750,
+    "coverage": 51,
+    "qd_score": 47.667
+   },
+   {
+    "evals": 800,
+    "coverage": 52,
+    "qd_score": 48.667
+   },
+   {
+    "evals": 950,
+    "coverage": 52,
+    "qd_score": 49.889
+   },
+   {
+    "evals": 1000,
+    "coverage": 52,
+    "qd_score": 49.889
+   }
+  ]
+ },
+ {
   "method": "random",
   "seed": 0,
   "budget": 1000,

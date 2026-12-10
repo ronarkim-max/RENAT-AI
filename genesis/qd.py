@@ -64,6 +64,53 @@ def _mutate(plan: dict, rng: random.Random) -> dict:
     return p
 
 
+def _structural(plan: dict, rng: random.Random) -> dict | None:
+    """Transformational move: bring in a principle the work does not use yet (or replace one) and hand it one
+    medium's input. The new driver's range is measured by executing the work, then mapped to 0..1."""
+    from .curriculum import _INPUT_SRC, PRINCIPLES
+    p = copy.deepcopy(plan)
+    have = {lw["kind"] for lw in p["laws"]}
+    new = rng.choice([k for k in PRINCIPLES if k not in have] or PRINCIPLES)
+    outs = [o for o in LAW_SPECS[new]["out"] if o not in ("p_wind", "phases", "field")]
+    targets = [(m["id"], r) for m in p["media"] for r in p["routes"]
+               if r[1].startswith(m["id"] + ".") and m["type"] in ("granular_audio", "tone_audio", "modal_audio", "particle_video", "light")]
+    if not outs or not targets:
+        return None
+    i = len(p["laws"])
+    lid, mid_map = f"x{new.split('_')[0]}{i}", f"xmap{i}"
+    p["laws"].append({"id": lid, "kind": new})
+    for inp in LAW_SPECS[new]["in"]:
+        shapes, br, pk = _INPUT_SRC[inp]
+        sid = f"x{inp}{i}"
+        p["sources"].append({"id": sid, "shape": rng.choice(shapes), "base": round(rng.uniform(*br), 3), "peak": round(rng.uniform(*pk), 3)})
+        p["routes"].append([f"{sid}.out", f"{lid}.{inp}"])
+    out = rng.choice(outs)
+    _, route = rng.choice(targets)
+    p["routes"].remove(route)
+    p["laws"].append({"id": mid_map, "kind": "linear_map"})
+    p["routes"] += [[f"{lid}.{out}", f"{mid_map}.in"], [f"{mid_map}.out", route[1]]]
+    # drop laws/sources that no longer reach any medium (keeps the work non-decorative)
+    for _ in range(3):
+        used = {r[0].split(".")[0] for r in p["routes"]}
+        dead = [lw["id"] for lw in p["laws"] if lw["id"] not in used]
+        p["laws"] = [lw for lw in p["laws"] if lw["id"] not in dead]
+        p["routes"] = [r for r in p["routes"] if r[1].split(".")[0] not in dead]
+        used = {r[0].split(".")[0] for r in p["routes"]}
+        p["sources"] = [s_ for s_ in p["sources"] if s_["id"] in used]
+    if len(p["sources"]) > 6 or len(p["laws"]) > 8 or len(p["routes"]) > 24:
+        return None
+    try:
+        res = execute(compile_plan(p, seed=7, duration_s=DUR))
+        x = np.asarray(res["outputs"][f"{lid}.{out}"], float)
+    except Exception:  # noqa: BLE001
+        return None
+    lo, hi = float(np.percentile(x, 2)), float(np.percentile(x, 98))
+    if hi - lo < 1e-6:
+        return None
+    next(lw for lw in p["laws"] if lw["id"] == mid_map)["params"] = {"in_lo": round(lo, 4), "in_hi": round(hi, 4), "out_lo": 0.0, "out_hi": 1.0}
+    return p
+
+
 def evaluate(plan: dict, seed: int = 7) -> dict | None:
     try:
         res = execute(compile_plan(plan, seed=seed, duration_s=DUR))
@@ -101,7 +148,15 @@ def run(method: str, budget: int, seed: int, init: int = 40) -> dict:
                 evals += 1  # a failed draw costs an evaluation too (same budget accounting for both methods)
                 continue
         else:
-            plan = _mutate(rng.choice(list(archive.values()))[1], rng)
+            parent = rng.choice(list(archive.values()))[1]
+            plan = None
+            if method == "map-elites-struct" and rng.random() < 0.3:
+                plan = _structural(parent, rng)
+                if plan is None:
+                    evals += 1
+                    continue
+            if plan is None:
+                plan = _mutate(parent, rng)
         evals += 1
         r = evaluate(plan)
         if r and r["quality"] > 0 and (r["cell"] not in archive or r["quality"] > archive[r["cell"]][0]):
