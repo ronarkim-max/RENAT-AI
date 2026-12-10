@@ -38,6 +38,24 @@ def check_data(path):
     return rows
 
 
+def _cap_fla_stages(stages: int = 1):
+    import importlib
+    import pkgutil
+    import fla.ops
+    n = 0
+    for m in pkgutil.walk_packages(fla.ops.__path__, "fla.ops."):
+        try:
+            mod = importlib.import_module(m.name)
+        except Exception:  # noqa: BLE001
+            continue
+        for obj in vars(mod).values():
+            for c in getattr(obj, "configs", None) or []:
+                if hasattr(c, "num_stages") and c.num_stages > stages:
+                    c.num_stages = stages
+                    n += 1
+    print(json.dumps({"fla_configs_capped": n}), flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", required=False)
@@ -53,6 +71,9 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--compute", choices=["fp16", "fp32"], default="fp16",
                     help="Turing has no bf16; Qwen3.5 was trained in bf16, so fp16 activations may overflow -> fp32 fallback")
+    ap.add_argument("--linear-attn", choices=["torch", "fla"], default="torch",
+                    help="Gated DeltaNet kernels: exact torch fallback, or flash-linear-attention (triton) with num_stages capped "
+                         "because Turing has 64 KB shared memory (fla bwd kernel asked for 72 KB)")
     ap.add_argument("--cpu-test", action="store_true", help="code-path test on CPU, no quantization (tiny random model)")
     ap.add_argument("--max-seqs", type=int, default=0, help="smoke test: stop after this many sequences")
     ap.add_argument("--dry-run", action="store_true")
@@ -63,6 +84,10 @@ def main():
         return
     if not a.revision:
         raise SystemExit("pin --revision (commit sha) of the base model for lineage")
+    if a.linear_attn == "torch":
+        sys.modules["fla"] = None  # import fails -> transformers uses its exact torch implementation
+    else:
+        _cap_fla_stages()
     import torch
     from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
     from transformers import AutoConfig, AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer, BitsAndBytesConfig
