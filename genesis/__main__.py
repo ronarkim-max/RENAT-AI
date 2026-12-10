@@ -316,6 +316,8 @@ def main(argv=None):
     r.add_argument("--max-tokens", type=int, default=1200)
     r.add_argument("--only", default="", help="comma-separated family prefixes")
     r.add_argument("--cases", default="", help="comma-separated case ids")
+    r.add_argument("--min-variant", type=int, default=0, help="only briefs with variant index >= this (A1 extra briefs: 2)")
+    r.add_argument("--train-only", action="store_true", help="skip held-out families")
     r.add_argument("--repair", type=int, default=0, help="student self-repair from IR gate + dry run (no grader signal)")
     r.add_argument("--manifest", default="qwen3.8-27b")
     r.add_argument("--out", required=True)
@@ -409,6 +411,10 @@ def main(argv=None):
             cases = [c for c in cases if any(c["family"].startswith(x) for x in a.only.split(","))]
         if a.cases:
             cases = [c for c in cases if c["id"] in a.cases.split(",")]
+        if a.min_variant:
+            cases = [c for c in cases if int(c["id"].rsplit("-v", 1)[1]) >= a.min_variant]
+        if a.train_only:
+            cases = [c for c in cases if c["family"] not in rft.HELDOUT_FAMILIES]
         print(json.dumps(rft.check_disjoint(cases)))
         be = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, temperature=a.temperature, max_tokens=a.max_tokens,
                                  chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
