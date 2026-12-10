@@ -1,0 +1,143 @@
+"""T3 (planned): internalising law invention — the model proposes a NEW dynamical law for a behaviour target.
+
+Task: system prompt states the closed grammar (bounded v2 form) as JSON; user gives a behaviour target in words
+(`invent.describe_text`). The answer is one JSON law {"n", "f", "out", "scale"}. Verification is the same oracle the
+invention search uses (alive, steerable, not a pass-through, stable over 4x horizon), then the behaviour categories
+of the proposed law are compared with the target's, and novelty is measured against the built-in laws.
+Reported separately: parse/grammar validity, oracle pass rate, category match given pass, novelty given pass.
+Targets for evaluation are category combinations absent from the training rows (split fixed by hash).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+
+import numpy as np
+
+from . import invent
+
+SYSTEM = (
+    "You invent control-rate dynamical laws for generative art. Answer with ONE JSON object only:\n"
+    '{"n": 2|3, "f": [expr, ...n], "out": expr, "scale": 1|3|10|30}\n'
+    "State update: s_i <- s_i + 0.01*scale*f_i(s,u). Output y = out(s,u). u is the control input in [0,1].\n"
+    "Each f_i MUST be [\"sub\", [\"mul\", [\"c\", A], [\"tanh\", E]], [\"mul\", [\"c\", c], [\"var\", i]]] with A in [0.5,3], c in [0.2,2]"
+    " (bounded form).\nexpr grammar: [\"var\", k] | [\"u\"] | [\"c\", number] | [op1, expr] | [op2, expr, expr];"
+    " op1 in sin,tanh,neg,sq,abs; op2 in add,sub,mul,max,min."
+)
+
+
+def categories(desc) -> dict:
+    peak, ent, a5, a25, a100, gain, resp, lin, drift = desc
+    return {"pace": "fast" if peak > 0.5 else "moderate" if peak > 0.15 else "slow",
+            "regularity": "irregular" if ent > 0.75 else "somewhat" if ent > 0.4 else "regular",
+            "memory": "long" if a100 > 0.5 else "short" if a25 < 0.2 else "medium",
+            "gain": "up" if gain > 0.3 else "down" if gain < -0.3 else "loose",
+            "step": "up" if resp > 0.3 else "down" if resp < -0.3 else "flat",
+            "drift": "up" if drift > 0.3 else "down" if drift < -0.3 else "none"}
+
+
+def combo_key(desc) -> str:
+    return json.dumps(categories(desc), sort_keys=True)
+
+
+def is_eval_combo(key: str, frac: float = 0.25) -> bool:
+    """Fixed split by hash of the category combination: ~25% of combinations are evaluation-only."""
+    return int(hashlib.sha256(key.encode()).hexdigest()[:8], 16) / 2**32 < frac
+
+
+def _tup(x):
+    return tuple(_tup(i) if isinstance(i, list) else i for i in x)
+
+
+def check_grammar(law) -> str | None:
+    if not isinstance(law, dict) or set(law) != {"n", "f", "out", "scale"}:
+        return "keys must be n, f, out, scale"
+    if law["n"] not in (2, 3) or not isinstance(law["f"], list) or len(law["f"]) != law["n"]:
+        return "n must be 2|3 and f must have n expressions"
+    if law["scale"] not in (1, 3, 10, 30, 1.0, 3.0, 10.0, 30.0):
+        return "scale must be 1|3|10|30"
+
+    def ok(e, depth=0):
+        if depth > 8 or not isinstance(e, list) or not e:
+            return False
+        t = e[0]
+        if t == "var":
+            return len(e) == 2 and isinstance(e[1], int) and 0 <= e[1] < law["n"]
+        if t == "u":
+            return len(e) == 1
+        if t == "c":
+            return len(e) == 2 and isinstance(e[1], (int, float)) and abs(e[1]) <= 100
+        if t in invent.OPS1:
+            return len(e) == 2 and ok(e[1], depth + 1)
+        if t in invent.OPS2:
+            return len(e) == 3 and ok(e[1], depth + 1) and ok(e[2], depth + 1)
+        return False
+    for i, fi in enumerate(law["f"]):
+        bounded = (isinstance(fi, list) and len(fi) == 3 and fi[0] == "sub" and fi[1][:1] == ["mul"] and fi[1][1][:1] == ["c"]
+                   and fi[1][2][:1] == ["tanh"] and fi[2] == ["mul", fi[2][1], ["var", i]] and fi[2][1][:1] == ["c"])
+        if not bounded or not ok(fi):
+            return f"f[{i}] not in the bounded form"
+    return None if ok(law["out"]) else "out is not a valid expression"
+
+
+def verify(answer_text: str, target_desc, builtin: np.ndarray) -> dict:
+    try:
+        law = json.loads(answer_text)
+    except Exception:  # noqa: BLE001
+        return {"parsed": False}
+    g = check_grammar(law)
+    if g:
+        return {"parsed": True, "grammar": False, "error": g}
+    L = {"n": law["n"], "f": [_tup(f) for f in law["f"]], "out": _tup(law["out"]), "scale": float(law["scale"])}
+    r = invent.evaluate(L)
+    if r is None:
+        return {"parsed": True, "grammar": True, "oracle": False}
+    want, got = categories(target_desc), categories(r["desc"])
+    match = sum(want[k] == got[k] for k in want) / len(want)
+    nov = float(np.min(np.linalg.norm(builtin - r["desc"], axis=1)))
+    return {"parsed": True, "grammar": True, "oracle": True, "category_match": match, "novelty": nov, "steer": r["steer"]}
+
+
+def rows_from_accepted(accepted: list[dict], seed: int = 0) -> tuple[list[dict], list[dict]]:
+    """Training rows (description -> law) for combinations outside the eval split; eval targets for the rest."""
+    import random
+    rng = random.Random(seed)
+    train, ev = [], []
+    for a in accepted:
+        key = combo_key(a["desc"])
+        lang = rng.choice([0, 1])
+        prompt = invent.describe_text(a["desc"], lang)
+        if is_eval_combo(key):
+            ev.append({"target": prompt, "desc": a["desc"], "combo": key})
+        else:
+            train.append({"messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt},
+                                       {"role": "assistant", "content": json.dumps(a["law"], separators=(",", ":"))}],
+                          "provenance": {"source": "law-invention search (verified)", "combo": key, "novelty": a["novelty"],
+                                         "curator": "execution-oracle"}})
+    return train, ev
+
+
+def run_eval(backend, targets: list[dict], n: int, seed: int = 0) -> dict:
+    import random
+    rng = random.Random(seed)
+    pick = rng.sample(targets, min(n, len(targets)))
+    B = np.array(list(invent.builtin_descriptors().values()))
+    rows = []
+    for t in pick:
+        try:
+            txt = backend.chat([{"role": "system", "content": SYSTEM}, {"role": "user", "content": t["target"]}], max_tokens=600, temperature=0.0)
+            txt = txt.strip().strip("`")
+            if txt.startswith("json"):
+                txt = txt[4:]
+            i, j = txt.find("{"), txt.rfind("}")
+            txt = txt[i:j + 1] if i >= 0 else txt
+        except Exception as e:  # noqa: BLE001
+            txt = f"error: {e}"
+        v = verify(txt, t["desc"], B)
+        rows.append({"combo": t["combo"], "answer": txt[:600], **v})
+    k = len(rows)
+    passed = [r for r in rows if r.get("oracle")]
+    return {"n": k, "parsed": sum(r.get("parsed", False) for r in rows) / k, "grammar": sum(bool(r.get("grammar")) for r in rows) / k,
+            "oracle_pass": len(passed) / k,
+            "category_match_given_pass": float(np.mean([r["category_match"] for r in passed])) if passed else None,
+            "novelty_given_pass": float(np.mean([r["novelty"] for r in passed])) if passed else None, "rows": rows}

@@ -341,6 +341,14 @@ def main(argv=None):
     cu.add_argument("--seed", type=int, default=0)
     cu.add_argument("--rules", action="store_true")
     cu.add_argument("--out", required=True, help="training rows JSONL; raw samples go to <out>.samples.jsonl")
+    le = sub.add_parser("law-eval", help="T3: model proposes new laws for held-out behaviour targets, verified by the oracle")
+    le.add_argument("--url", default="http://127.0.0.1:8080/v1")
+    le.add_argument("--model", default="local")
+    le.add_argument("--targets", required=True)
+    le.add_argument("--n", type=int, default=60)
+    le.add_argument("--no-think", action="store_true")
+    le.add_argument("--manifest", default="qwen3.8-27b")
+    le.add_argument("--out", required=True)
     k = sub.add_parser("keygen", help="HUMAN ONLY: create an approver key on your own machine")
     k.add_argument("--out", required=True)
     k.add_argument("--id", required=True)
@@ -459,6 +467,17 @@ def main(argv=None):
         print(json.dumps({"rows": len(rows), "sha256": sha256_file(a.out), "families": len({x["family"] for x in smp}),
                           "props": collections.Counter(x["prop"]["type"] for x in smp),
                           "principles": collections.Counter(p for x in smp for p in x["principles"])}))
+    elif a.cmd == "law-eval":
+        from . import law_task
+        from .backends import OpenAICompatBackend, manifest_template
+        be = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, temperature=0.0, max_tokens=600,
+                                 chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
+        be.load()
+        targets = [json.loads(x) for x in Path(a.targets).read_text("utf-8").splitlines() if x.strip()]
+        rep = law_task.run_eval(be, targets, a.n)
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.out).write_text(json.dumps(rep, indent=1, ensure_ascii=False), "utf-8")
+        print(json.dumps({k: v for k, v in rep.items() if k != "rows"}))
     elif a.cmd == "rft-select":
         from . import rft
         from .backends import SYSTEM, OpenAICompatBackend
