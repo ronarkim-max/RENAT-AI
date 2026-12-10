@@ -7,7 +7,8 @@ import time
 from genesis import invent, law_task, library
 
 OUT = sys.argv[1]
-BUDGET, SEEDS, P = 5000, [101, 102, 103, 104, 105], 0.25
+BUDGET, P = 5000, 0.25
+SEEDS = [int(x) for x in sys.argv[2].split(",")] if len(sys.argv) > 2 else [101, 102, 103, 104, 105]
 
 laws = library.laws_from_rows("research/genesis/fc/t3-law-2026-12-11/t3-law-train.jsonl")
 mined = library.mine(laws)
