@@ -1,0 +1,233 @@
+"""TC-01 next step: inventing NEW generative laws, not recombining the seven built-in ones.
+
+A law here is a small dynamical system  s' = s + dt * f(s, u)  (2-3 state variables, one control input u, one
+output y = g(s)), written in a closed expression grammar and run by an interpreter (no generated code is executed).
+Program search (random generation + mutation, MAP-Elites over behaviour descriptors) keeps laws that are
+  * alive      — bounded, finite, not settling to a constant, not trivially periodic copies of u;
+  * steerable  — the output responds measurably and consistently to the control input (an artist can drive it);
+  * new        — far, in descriptor space, from every built-in law under the same drives and from each other.
+Kept laws are emitted as LCE-01 modules (generated Python from the expression tree) so plans and the Table V2
+runtime can execute them through the existing sandboxed module path (no second engine).
+Measures are behavioural and technical; artistic value still needs human judgement.
+"""
+from __future__ import annotations
+
+import json
+import math
+import random
+
+import numpy as np
+
+DT, N = 0.01, 600  # 6 s at 100 Hz control rate
+OPS1 = ["sin", "tanh", "neg", "sq", "abs"]
+OPS2 = ["add", "sub", "mul", "max", "min"]
+
+
+def rand_expr(rng: random.Random, nvars: int, depth: int = 3):
+    if depth == 0 or rng.random() < 0.3:
+        r = rng.random()
+        if r < 0.55:
+            return ("var", rng.randrange(nvars))
+        if r < 0.8:
+            return ("u",)
+        return ("c", round(rng.uniform(-2, 2), 2))
+    if rng.random() < 0.35:
+        return (rng.choice(OPS1), rand_expr(rng, nvars, depth - 1))
+    return (rng.choice(OPS2), rand_expr(rng, nvars, depth - 1), rand_expr(rng, nvars, depth - 1))
+
+
+def ev(e, s, u):
+    t = e[0]
+    if t == "var":
+        return s[e[1]]
+    if t == "u":
+        return u
+    if t == "c":
+        return e[1]
+    if t in OPS1:
+        a = ev(e[1], s, u)
+        return {"sin": np.sin, "tanh": np.tanh, "neg": np.negative, "sq": np.square, "abs": np.abs}[t](a)
+    a, b = ev(e[1], s, u), ev(e[2], s, u)
+    return {"add": np.add, "sub": np.subtract, "mul": np.multiply, "max": np.maximum, "min": np.minimum}[t](a, b)
+
+
+def to_py(e) -> str:
+    t = e[0]
+    if t == "var":
+        return f"s[{e[1]}]"
+    if t == "u":
+        return "u"
+    if t == "c":
+        return repr(e[1])
+    if t in OPS1:
+        return {"sin": "math.sin({})", "tanh": "math.tanh({})", "neg": "(-{})", "sq": "({})**2", "abs": "abs({})"}[t].format(to_py(e[1]))
+    a, b = to_py(e[1]), to_py(e[2])
+    return {"add": f"({a} + {b})", "sub": f"({a} - {b})", "mul": f"({a} * {b})", "max": f"max({a}, {b})", "min": f"min({a}, {b})"}[t]
+
+
+def size(e) -> int:
+    return 1 + sum(size(x) for x in e[1:] if isinstance(x, tuple))
+
+
+def random_law(rng):
+    n = rng.choice([2, 2, 3])
+    # each derivative gets a damping term so most programs stay bounded; the rest is free structure
+    f = [("sub", rand_expr(rng, n), ("mul", ("c", round(rng.uniform(0.2, 2.0), 2)), ("var", i))) for i in range(n)]
+    return {"n": n, "f": f, "out": rand_expr(rng, n, 2), "scale": round(rng.choice([1.0, 3.0, 10.0]), 1)}
+
+
+def mutate(law, rng):
+    L = json.loads(json.dumps(law), object_hook=None)
+    L = {"n": law["n"], "f": list(law["f"]), "out": law["out"], "scale": law["scale"]}
+    k = rng.randrange(3)
+    if k == 0:
+        i = rng.randrange(L["n"])
+        L["f"][i] = ("sub", rand_expr(rng, L["n"]), L["f"][i][2])
+    elif k == 1:
+        L["out"] = rand_expr(rng, L["n"], 2)
+    else:
+        L["scale"] = round(rng.choice([1.0, 3.0, 10.0, 30.0]), 1)
+    return L
+
+
+DRIVES = {"const": lambda t: np.full_like(t, 0.5), "ramp": lambda t: np.clip(t / 6.0, 0, 1),
+          "step": lambda t: (t > 2.0).astype(float), "sine": lambda t: 0.5 + 0.5 * np.sin(2 * np.pi * 0.5 * t)}
+
+
+def simulate(law, u):
+    s = np.full(law["n"], 0.1) + 0.01 * np.arange(law["n"])
+    y = np.empty(N)
+    with np.errstate(all="ignore"):
+        for k in range(N):
+            d = np.array([ev(fi, s, u[k]) for fi in law["f"]], float) * law["scale"]
+            s = s + DT * d
+            if not np.all(np.isfinite(s)) or np.max(np.abs(s)) > 1e6:
+                return None
+            y[k] = ev(law["out"], s, u[k])
+    return y if np.all(np.isfinite(y)) else None
+
+
+def describe(ys: dict) -> np.ndarray | None:
+    """Behaviour of one law under the four drives: oscillation, irregularity, memory, gain, nonlinearity, drift."""
+    t = np.arange(N) * DT
+    y0 = ys["const"]
+    if y0 is None:
+        return None
+    tt = np.arange(N)
+    y0d = y0[100:] - np.polyval(np.polyfit(tt[100:], y0[100:], 1), tt[100:])  # skip transient, remove drift
+    z = (y0d - y0d.mean()) / (y0d.std() + 1e-12)
+    sp = np.abs(np.fft.rfft(z)) ** 2
+    sp = sp[1:] / (sp[1:].sum() + 1e-12)
+    peak = float(np.argmax(sp) + 1) / (len(z) * DT)  # Hz
+    ent = float(-(sp * np.log(sp + 1e-12)).sum() / np.log(len(sp)))
+    ac = [float(np.mean(z[:-l] * z[l:])) for l in (5, 25, 100)] if y0d.std() > 1e-9 else [1.0, 1.0, 1.0]
+    gain = float(np.corrcoef(ys["ramp"], DRIVES["ramp"](t))[0, 1]) if np.std(ys["ramp"]) > 1e-9 else 0.0
+    step = ys["step"]
+    resp = float((step[-100:].mean() - step[:150].mean()) / (np.ptp(step) + 1e-9))
+    sine = ys["sine"]
+    lin = float(np.max(np.abs(np.fft.rfft(sine - sine.mean()))[1:]) / (np.abs(np.fft.rfft(sine - sine.mean()))[1:].sum() + 1e-9))
+    drift = float((y0[-100:].mean() - y0[:100].mean()) / (np.ptp(y0) + 1e-9))
+    if y0d.std() <= 1e-9:
+        peak, ent = 0.0, 0.0
+    return np.array([min(peak, 5) / 5, ent, *ac, gain, resp, lin, drift])
+
+
+def evaluate(law) -> dict | None:
+    t = np.arange(N) * DT
+    ys = {k: simulate(law, f(t)) for k, f in DRIVES.items()}
+    if any(v is None for v in ys.values()):
+        return None
+    y = ys["const"]
+    if np.std(y[200:]) < 1e-3 * (1 + abs(y.mean())):  # dead: settles to a constant
+        return None
+    # steerable: different drives must give measurably different outputs
+    diff = np.mean([np.mean(np.abs(ys[a] - ys[b])) for a, b in (("const", "ramp"), ("const", "step"), ("ramp", "sine"))])
+    steer = float(diff / (np.ptp(np.concatenate(list(ys.values()))) + 1e-9))
+    if steer < 0.05:
+        return None
+    # not a pass-through: the output must carry dynamics the drive alone does not explain
+    for k in ("ramp", "sine"):
+        x = DRIVES[k](t)
+        A = np.vstack([x, np.ones_like(x)]).T
+        res = ys[k] - A @ np.linalg.lstsq(A, ys[k], rcond=None)[0]
+        if np.var(res) < 0.2 * np.var(ys[k]):
+            return None
+    d = describe(ys)
+    return None if d is None or not np.all(np.isfinite(d)) else {"desc": d, "steer": steer}
+
+
+def builtin_descriptors() -> dict:
+    """The seven built-in laws under the same drives, through their own executor (reference for 'new')."""
+    from .compile import compile_plan
+    from .curriculum import _INPUT_SRC
+    from .laws import LAW_SPECS
+    from .world import execute
+    out = {}
+    for kind in ["resource_competition", "lotka_volterra", "wind_rotor", "damped_oscillator", "sir", "kuramoto", "gray_scott"]:
+        spec = LAW_SPECS[kind]
+        port = [o for o in spec["out"] if o not in ("phases", "field", "p_wind")][0]
+        ys = {}
+        for dn in DRIVES:
+            shape = {"const": "const", "ramp": "ramp", "step": "step", "sine": "sine"}[dn]
+            srcs, routes = [], []
+            for inp in spec["in"]:
+                _, br, pk = _INPUT_SRC[inp]
+                s = {"id": f"s_{inp}", "shape": shape, "base": br[0], "peak": pk[1]}
+                if shape in ("step", "ramp"):
+                    s["t0"] = 2.0 if shape == "step" else 0.0
+                if shape == "sine":
+                    s["hz"] = 0.5
+                srcs.append(s)
+                routes.append([f"s_{inp}.out", f"L.{inp}"])
+            plan = {"sources": srcs, "laws": [{"id": "L", "kind": kind}, {"id": "m", "kind": "linear_map"}],
+                    "media": [{"id": "lt", "type": "light"}], "routes": routes + [[f"L.{port}", "m.in"], ["m.out", "lt.intensity"]]}
+            res = execute(compile_plan(plan, seed=1, duration_s=6.0))
+            x = np.asarray(res["outputs"][f"L.{port}"], float)
+            ys[dn] = np.interp(np.linspace(0, len(x) - 1, N), np.arange(len(x)), x)
+        out[kind] = describe(ys)
+    return out
+
+
+def search(budget: int, seed: int, grid: int = 6, log=lambda *_: None) -> dict:
+    rng = random.Random(seed)
+    ref = builtin_descriptors()
+    R = np.array(list(ref.values()))
+    archive: dict[tuple, dict] = {}
+    for it in range(budget):
+        law = random_law(rng) if len(archive) < 8 or rng.random() < 0.3 else mutate(rng.choice(list(archive.values()))["law"], rng)
+        r = evaluate(law)
+        if r is None:
+            continue
+        d = r["desc"]
+        nov = float(np.min(np.linalg.norm(R - d, axis=1)))  # distance to the nearest built-in law
+        cell = (min(grid - 1, int(d[0] * grid)), min(grid - 1, int(d[1] * grid)))  # dominant frequency x irregularity
+        q = nov * min(1.0, r["steer"] * 4) / (1 + 0.02 * sum(size(f) for f in law["f"]))  # novel, steerable, simple
+        if cell not in archive or q > archive[cell]["quality"]:
+            archive[cell] = {"law": law, "quality": q, "novelty": nov, "steer": r["steer"], "desc": d.tolist()}
+        if (it + 1) % 200 == 0:
+            log(json.dumps({"it": it + 1, "cells": len(archive)}))
+    return {"seed": seed, "budget": budget, "builtin": {k: v.tolist() for k, v in ref.items()},
+            "builtin_pairwise_min": float(min(np.linalg.norm(R[i] - R[j]) for i in range(len(R)) for j in range(i + 1, len(R)))),
+            "archive": {f"{c[0]},{c[1]}": v for c, v in archive.items()}}
+
+
+def lce_module_source(law: dict, name: str) -> str:
+    """Python for an LCE-01 module step (control-rate in -> out), generated from the expression tree."""
+    fs = ",\n            ".join(to_py(f) for f in law["f"])
+    return f'''"""Invented law {name} (genesis.invent): s' = s + dt*scale*f(s,u), y = g(s)."""
+import math
+
+
+class Law:
+    def __init__(self):
+        self.s = [0.1 + 0.01 * i for i in range({law["n"]})]
+
+    def step(self, u, dt=0.01):
+        s = self.s
+        d = [
+            {fs}
+        ]
+        self.s = [s[i] + dt * {law["scale"]} * d[i] for i in range({law["n"]})]
+        s = self.s
+        return {to_py(law["out"])}
+'''
