@@ -30,6 +30,7 @@ from .util import ContractError, sha256_obj
 from .world import CONTROL_HZ, execute
 
 CURRICULUM_VERSION = "curr-v1"
+MULTI_P = None  # None = curr-v1 draw (rng.choice([1, 1, 2]), reproduces curr-800); a float = share of 2-principle works
 PRINCIPLES = ["resource_competition", "lotka_volterra", "wind_rotor", "damped_oscillator", "sir", "kuramoto", "gray_scott"]
 
 # driving sources per law input: (shape choices, base range, peak range)
@@ -111,7 +112,7 @@ def _excluded_keys() -> set:
 
 
 def make_one(rng: random.Random, excluded: set, duration: float = 6.0) -> dict | None:
-    k = rng.choice([1, 1, 2])
+    k = rng.choice([1, 1, 2]) if MULTI_P is None else (2 if rng.random() < MULTI_P else 1)
     prin = sorted(rng.sample(PRINCIPLES, k))
     n_media = rng.choice([1, 2, 2, 3])
     plan = {"sources": [], "laws": [], "media": [], "routes": []}
