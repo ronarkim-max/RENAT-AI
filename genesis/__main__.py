@@ -322,6 +322,13 @@ def main(argv=None):
     rs.add_argument("--threshold", type=float, default=0.6)
     rs.add_argument("--rules", action="store_true", help="system prompt with generic plan rules (condition D)")
     rs.add_argument("--out", required=True)
+    re_ = sub.add_parser("rft-eval", help="FC-02 T1: held-out dev families (oracle) + general forgetting probe")
+    re_.add_argument("--url", default="http://127.0.0.1:8080/v1")
+    re_.add_argument("--model", default="local")
+    re_.add_argument("--rules", action="store_true")
+    re_.add_argument("--no-think", action="store_true")
+    re_.add_argument("--manifest", default="qwen3.8-27b")
+    re_.add_argument("--out", required=True)
     k = sub.add_parser("keygen", help="HUMAN ONLY: create an approver key on your own machine")
     k.add_argument("--out", required=True)
     k.add_argument("--id", required=True)
@@ -405,6 +412,18 @@ def main(argv=None):
         rows = rft.sample(be, cases, a.k, rules=a.rules, out_path=Path(a.out))
         print(json.dumps({"samples": len(rows), "valid": sum(r["grade"]["valid"] for r in rows),
                           "mean_score": round(sum(r["grade"]["score"] or 0 for r in rows) / max(1, len(rows)), 4), "usage": be.usage}))
+    elif a.cmd == "rft-eval":
+        from . import rft
+        from .backends import OpenAICompatBackend, manifest_template
+        be = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, temperature=0.0, max_tokens=1200,
+                                 chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
+        be.load()
+        rep = {"heldout": rft.eval_heldout(be, rules=a.rules), "general": rft.eval_general(be, rft.general_probe()),
+               "heldout_families": list(rft.HELDOUT_FAMILIES), "rules": a.rules}
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.out).write_text(json.dumps(rep, indent=1, ensure_ascii=False), "utf-8")
+        print(json.dumps({"heldout_score": rep["heldout"]["score"], "heldout_valid": rep["heldout"]["valid_rate"],
+                          "general_acc": rep["general"]["accuracy"]}))
     elif a.cmd == "rft-select":
         from . import rft
         from .backends import SYSTEM, OpenAICompatBackend

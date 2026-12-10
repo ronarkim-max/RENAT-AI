@@ -6,6 +6,8 @@ use serde_json::{json, Value};
 use std::collections::{BTreeMap, HashSet};
 
 pub const RFT_VERSION: &str = "rft-v1";
+pub const HELDOUT_FAMILIES: [&str; 6] = ["D03-ecology-image-leads-light", "D07-contagion-recovery-image", "D09-sync-sound-image",
+    "D12-resonance-sound-only", "D17-contagion-and-wind", "D20-competition-and-morpho"];
 
 fn score(r: &Value) -> f64 {
     r["grade"]["score"].as_f64().unwrap_or(0.0)
@@ -15,6 +17,9 @@ fn score(r: &Value) -> f64 {
 pub fn select(rows: &[Value], threshold: f64, system: &str) -> Result<Vec<Value>, CanonError> {
     let mut best: BTreeMap<String, &Value> = BTreeMap::new();
     for r in rows {
+        if HELDOUT_FAMILIES.contains(&r["family"].as_str().unwrap_or_default()) {
+            continue;
+        }
         if r["grade"]["valid"].as_bool() == Some(true) && score(r) >= threshold {
             let case = r["case"].as_str().unwrap_or_default().to_string();
             match best.get(&case) {

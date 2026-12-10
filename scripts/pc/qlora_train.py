@@ -43,6 +43,7 @@ def main():
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--accum", type=int, default=4)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--max-seqs", type=int, default=0, help="smoke test: stop after this many sequences")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     rows = check_data(a.data)
@@ -53,7 +54,7 @@ def main():
         raise SystemExit("pin --revision (commit sha) of the base model for lineage")
     import torch
     from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
-    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+    from transformers import AutoConfig, AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer, BitsAndBytesConfig
 
     assert torch.cuda.is_available(), "CUDA GPU required"
     random.seed(a.seed)
@@ -62,10 +63,19 @@ def main():
     tok = AutoTokenizer.from_pretrained(a.base)
     bnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.float16,
                              bnb_4bit_use_double_quant=True)
-    model = AutoModelForCausalLM.from_pretrained(a.base, quantization_config=bnb, device_map={"": 0}, dtype=torch.float16)
-    model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
+    cfg = AutoConfig.from_pretrained(a.base)
+    multimodal = "ForConditionalGeneration" in " ".join(getattr(cfg, "architectures", None) or [])
+    # Qwen3.5 checkpoints are image-text-to-text; load the real class so language weights keep their names
+    # (a text-only class would silently re-initialize mismatched weights). Only language-model linears get LoRA.
+    Auto = AutoModelForImageTextToText if multimodal else AutoModelForCausalLM
+    model = Auto.from_pretrained(a.base, quantization_config=bnb, device_map={"": 0}, dtype=torch.float16)
+    model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True,
+                                            gradient_checkpointing_kwargs={"use_reentrant": False})
+    target = r".*language_model.*\.[a-z_]*proj[a-z_]*" if multimodal else r".*\.[a-z_]*proj[a-z_]*"
     model = get_peft_model(model, LoraConfig(r=a.rank, lora_alpha=2 * a.rank, lora_dropout=0.05, task_type="CAUSAL_LM",
-                                             target_modules="all-linear"))
+                                             target_modules=target))
+    lora_names = sorted({n.split(".lora_")[0].split(".")[-1] for n, p in model.named_parameters() if p.requires_grad})
+    print(json.dumps({"multimodal": multimodal, "lora_on": lora_names}), flush=True)
     for p in model.parameters():
         if p.requires_grad:
             p.data = p.data.float()
@@ -81,6 +91,8 @@ def main():
 
     data = [encode(r) for r in rows]
     total = math.ceil(len(data) * a.epochs)
+    if a.max_seqs:
+        total = min(total, a.max_seqs)
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=a.lr, weight_decay=0.0)
     steps = math.ceil(total / a.accum)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / 3) * max(0.1, 1 - s / max(1, steps)))
@@ -114,7 +126,7 @@ def main():
     out = Path(a.out)
     model.save_pretrained(out)
     tok.save_pretrained(out)
-    info = {"examples": len(rows), "sequences": total, "optimizer_steps": len(log), "trainable_params": trainable,
+    info = {"examples": len(rows), "lora_on": lora_names, "max_len": max(len(d[0]) for d in data), "sequences": total, "optimizer_steps": len(log), "trainable_params": trainable,
             "vram_peak_mib": round(torch.cuda.max_memory_allocated() / 2**20), "seconds": round(time.time() - t0, 1),
             "device": torch.cuda.get_device_name(0), "cc": list(torch.cuda.get_device_capability()),
             "torch": torch.__version__, "args": vars(a), "log": log}
