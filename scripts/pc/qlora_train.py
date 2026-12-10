@@ -74,6 +74,7 @@ def main():
     ap.add_argument("--linear-attn", choices=["torch", "fla"], default="torch",
                     help="Gated DeltaNet kernels: exact torch fallback, or flash-linear-attention (triton) with num_stages capped "
                          "because Turing has 64 KB shared memory (fla bwd kernel asked for 72 KB)")
+    ap.add_argument("--init-adapter", default=None, help="continue training this LoRA adapter (same r/targets)")
     ap.add_argument("--cpu-test", action="store_true", help="code-path test on CPU, no quantization (tiny random model)")
     ap.add_argument("--max-seqs", type=int, default=0, help="smoke test: stop after this many sequences")
     ap.add_argument("--dry-run", action="store_true")
@@ -124,8 +125,12 @@ def main():
         model.model.visual = torch.nn.Identity()  # text-only training: drop the vision tower from memory
         torch.cuda.empty_cache() if not a.cpu_test else None
     target = r".*language_model.*\.[a-z_]*proj[a-z_]*" if multimodal else r".*\.[a-z_]*proj[a-z_]*"
-    model = get_peft_model(model, LoraConfig(r=a.rank, lora_alpha=2 * a.rank, lora_dropout=0.05, task_type="CAUSAL_LM",
-                                             target_modules=target))
+    if a.init_adapter:
+        from peft import PeftModel
+        model = PeftModel.from_pretrained(model, a.init_adapter, is_trainable=True)
+    else:
+        model = get_peft_model(model, LoraConfig(r=a.rank, lora_alpha=2 * a.rank, lora_dropout=0.05, task_type="CAUSAL_LM",
+                                                 target_modules=target))
     lora_names = sorted({n.split(".lora_")[0].split(".")[-1] for n, p in model.named_parameters() if p.requires_grad})
     print(json.dumps({"multimodal": multimodal, "lora_on": lora_names}), flush=True)
     for p in model.parameters():
@@ -201,7 +206,7 @@ def main():
             "torch": torch.__version__, "args": vars(a), "log": log}
     (out / "train_log.json").write_text(json.dumps(info, indent=1))
     (out / "RENAT_LINEAGE.json").write_text(json.dumps({"lineage": "renat-derived (LoRA)", "base": a.base, "revision": a.revision,
-        "data": a.data, "data_source": "self-verified student samples (FC-02 T1)", "precision": f"nf4 base + fp32 LoRA, {a.compute} compute",
+        "data": a.data, "parent_adapter": a.init_adapter, "data_source": "see provenance in data rows", "precision": f"nf4 base + fp32 LoRA, {a.compute} compute",
         "status": "research candidate, not promoted"}, indent=1))
     print(json.dumps({k: v for k, v in info.items() if k != "log"}), flush=True)
 
