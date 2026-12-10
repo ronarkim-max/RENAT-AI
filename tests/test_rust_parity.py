@@ -195,3 +195,21 @@ class TestRustPlanGateParity(unittest.TestCase):
         self.assertEqual(len(got), len(plans))
         bad = [(g, _py_gate(p)) for g, p in zip(got, plans) if g != _py_gate(p)]
         self.assertEqual(bad[:5], [])
+
+
+@unittest.skipUnless(BIN.exists(), "rust binary not built")
+class TestRustLawSimParity(unittest.TestCase):
+    def test_law_sim_matches_python_interpreter(self):
+        import numpy as np
+        from genesis import invent
+        rng = random.Random(5)
+        t = np.arange(invent.N) * invent.DT
+        laws = [invent.random_law(rng) for _ in range(60)]
+        us = [f(t) for f in invent.DRIVES.values()]
+        inp = [json.dumps({"law": L, "u": u.tolist()}) for L in laws for u in us]
+        out = [json.loads(x)["y"] for x in run(["law-sim"], "\n".join(inp))[1].splitlines()]
+        py = [invent.simulate(L, u) for L in laws for u in us]
+        self.assertEqual([a is None for a in py], [b is None for b in out])
+        for a, b in zip(py, out):
+            if a is not None:
+                self.assertLess(float(np.max(np.abs(np.asarray(a) - np.asarray(b)))), 1e-9)

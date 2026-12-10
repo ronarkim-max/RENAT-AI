@@ -6,6 +6,7 @@ pub mod canon;
 pub mod rft;
 pub mod sandbox;
 pub mod plan;
+pub mod invent;
 
 use sha2::{Digest, Sha256};
 

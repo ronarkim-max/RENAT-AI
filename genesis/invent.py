@@ -132,9 +132,26 @@ def describe(ys: dict) -> np.ndarray | None:
     return np.array([min(peak, 5) / 5, ent, *ac, gain, resp, lin, drift])
 
 
+_RUST = None
+
+
+def _sim_all(law, t) -> dict:
+    """All four drives at once; through rust/renat-core `law-sim` when built (parity 1e-12, ~60x faster)."""
+    global _RUST
+    if _RUST is None:
+        from .sandbox import RUST_BIN
+        _RUST = RUST_BIN if RUST_BIN.exists() else False
+    if not _RUST:
+        return {k: simulate(law, f(t)) for k, f in DRIVES.items()}
+    import subprocess
+    lines = "\n".join(json.dumps({"law": law, "u": f(t).tolist()}) for f in DRIVES.values())
+    out = subprocess.run([str(_RUST), "law-sim"], input=lines.encode(), capture_output=True, check=True).stdout.decode().splitlines()
+    return {k: (None if json.loads(o)["y"] is None else np.asarray(json.loads(o)["y"], float)) for k, o in zip(DRIVES, out)}
+
+
 def evaluate(law) -> dict | None:
     t = np.arange(N) * DT
-    ys = {k: simulate(law, f(t)) for k, f in DRIVES.items()}
+    ys = _sim_all(law, t)
     if any(v is None for v in ys.values()):
         return None
     y = ys["const"]

@@ -77,6 +77,17 @@ fn main() {
                 }
             }
         }
+        Some("law-sim") => {
+            // JSONL on stdin: {"law": {...}, "u": [..]} -> {"y": [..]} | {"y": null}
+            let mut s = String::new();
+            io::stdin().read_to_string(&mut s).unwrap();
+            for l in s.lines().filter(|l| !l.trim().is_empty()) {
+                let v: Value = serde_json::from_str(l).unwrap();
+                let law = renat_core::invent::law_from_json(&v["law"]).unwrap_or_else(|e| die(&e));
+                let u: Vec<f64> = v["u"].as_array().unwrap().iter().map(|x| x.as_f64().unwrap()).collect();
+                println!("{}", serde_json::json!({"y": renat_core::invent::simulate(&law, &u)}));
+            }
+        }
         Some("sandbox-run") => {
             let sp: renat_core::sandbox::Spec = serde_json::from_value(stdin_json()).unwrap_or_else(|e| die(&format!("bad spec: {e}")));
             println!("{}", serde_json::to_string(&renat_core::sandbox::run(&sp)).unwrap());
