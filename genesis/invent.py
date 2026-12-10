@@ -69,10 +69,16 @@ def size(e) -> int:
     return 1 + sum(size(x) for x in e[1:] if isinstance(x, tuple))
 
 
+BOUNDED = True  # v2 (12-11): f_i = A*tanh(expr) - c*s_i  =>  |s_i| <= A/c for all time (provably bounded)
+
+
 def random_law(rng):
     n = rng.choice([2, 2, 3])
-    # each derivative gets a damping term so most programs stay bounded; the rest is free structure
-    f = [("sub", rand_expr(rng, n), ("mul", ("c", round(rng.uniform(0.2, 2.0), 2)), ("var", i))) for i in range(n)]
+    if BOUNDED:
+        f = [("sub", ("mul", ("c", round(rng.uniform(0.5, 3.0), 2)), ("tanh", rand_expr(rng, n))),
+              ("mul", ("c", round(rng.uniform(0.2, 2.0), 2)), ("var", i))) for i in range(n)]
+    else:  # v1: damping term only (many programs diverge on long horizons)
+        f = [("sub", rand_expr(rng, n), ("mul", ("c", round(rng.uniform(0.2, 2.0), 2)), ("var", i))) for i in range(n)]
     return {"n": n, "f": f, "out": rand_expr(rng, n, 2), "scale": round(rng.choice([1.0, 3.0, 10.0]), 1)}
 
 
@@ -82,7 +88,8 @@ def mutate(law, rng):
     k = rng.randrange(3)
     if k == 0:
         i = rng.randrange(L["n"])
-        L["f"][i] = ("sub", rand_expr(rng, L["n"]), L["f"][i][2])
+        inner = ("mul", ("c", round(rng.uniform(0.5, 3.0), 2)), ("tanh", rand_expr(rng, L["n"]))) if BOUNDED else rand_expr(rng, L["n"])
+        L["f"][i] = ("sub", inner, L["f"][i][2])
     elif k == 1:
         L["out"] = rand_expr(rng, L["n"], 2)
     else:
@@ -149,6 +156,15 @@ def _sim_all(law, t) -> dict:
     return {k: (None if json.loads(o)["y"] is None else np.asarray(json.loads(o)["y"], float)) for k, o in zip(DRIVES, out)}
 
 
+LONG = 4  # stability horizon: a law must stay bounded for 4x the descriptor window under every drive
+
+
+def stable_long(law) -> bool:
+    t = np.arange(N * LONG) * DT
+    ys = _sim_all(law, t)
+    return all(v is not None and np.max(np.abs(v)) < 1e4 for v in ys.values())
+
+
 def evaluate(law) -> dict | None:
     t = np.arange(N) * DT
     ys = _sim_all(law, t)
@@ -170,7 +186,9 @@ def evaluate(law) -> dict | None:
         if np.var(res) < 0.2 * np.var(ys[k]):
             return None
     d = describe(ys)
-    return None if d is None or not np.all(np.isfinite(d)) else {"desc": d, "steer": steer}
+    if d is None or not np.all(np.isfinite(d)) or not stable_long(law):  # 12-11: a law diverged in a 12 s Table render
+        return None
+    return {"desc": d, "steer": steer}
 
 
 def builtin_descriptors() -> dict:

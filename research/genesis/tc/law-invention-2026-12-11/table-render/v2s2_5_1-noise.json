@@ -1,0 +1,92 @@
+{
+ "module": "881089b411fea582cb5c0c48147499466b3e22698ad4a917f9b7aa39169ea172",
+ "drive": "noise",
+ "samples": 576000,
+ "ms": 606,
+ "nodes": {
+  "drive": {
+   "status": "ok",
+   "runtime": "native",
+   "isolation": "in-process",
+   "ms": 1
+  },
+  "law": {
+   "status": "ok",
+   "runtime": "python3",
+   "isolation": "linux-ns(user,net,pid,mount)+ro-root+rlimits",
+   "ms": 364
+  },
+  "saw1": {
+   "status": "ok",
+   "runtime": "native",
+   "isolation": "in-process",
+   "ms": 27
+  },
+  "saw2": {
+   "status": "ok",
+   "runtime": "native",
+   "isolation": "in-process",
+   "ms": 14
+  },
+  "mix": {
+   "status": "ok",
+   "runtime": "native",
+   "isolation": "in-process",
+   "ms": 13
+  },
+  "sm": {
+   "status": "ok",
+   "runtime": "native",
+   "isolation": "in-process",
+   "ms": 0
+  },
+  "col": {
+   "status": "ok",
+   "runtime": "native",
+   "isolation": "in-process",
+   "ms": 0
+  },
+  "colA": {
+   "status": "ok",
+   "runtime": "native",
+   "isolation": "in-process",
+   "ms": 14
+  },
+  "lp": {
+   "status": "ok",
+   "runtime": "native",
+   "isolation": "in-process",
+   "ms": 85
+  },
+  "lvl": {
+   "status": "ok",
+   "runtime": "native",
+   "isolation": "in-process",
+   "ms": 1
+  },
+  "lvlA": {
+   "status": "ok",
+   "runtime": "native",
+   "isolation": "in-process",
+   "ms": 25
+  },
+  "vca": {
+   "status": "ok",
+   "runtime": "native",
+   "isolation": "in-process",
+   "ms": 16
+  },
+  "soft": {
+   "status": "ok",
+   "runtime": "native",
+   "isolation": "in-process",
+   "ms": 28
+  },
+  "spk": {
+   "status": "ok",
+   "runtime": "native",
+   "isolation": "in-process",
+   "ms": 17
+  }
+ }
+}
