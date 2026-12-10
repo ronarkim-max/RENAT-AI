@@ -349,6 +349,14 @@ def main(argv=None):
     le.add_argument("--no-think", action="store_true")
     le.add_argument("--manifest", default="qwen3.8-27b")
     le.add_argument("--out", required=True)
+    rg = sub.add_parser("replay-gen", help="T1e: base model's own greedy answers on general prompts -> self-distillation replay rows")
+    rg.add_argument("--url", default="http://127.0.0.1:8080/v1")
+    rg.add_argument("--model", default="local")
+    rg.add_argument("--n", type=int, default=160)
+    rg.add_argument("--seed", type=int, default=7)
+    rg.add_argument("--no-think", action="store_true")
+    rg.add_argument("--manifest", default="qwen3.8-27b")
+    rg.add_argument("--out", required=True)
     k = sub.add_parser("keygen", help="HUMAN ONLY: create an approver key on your own machine")
     k.add_argument("--out", required=True)
     k.add_argument("--id", required=True)
@@ -478,6 +486,15 @@ def main(argv=None):
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(json.dumps(rep, indent=1, ensure_ascii=False), "utf-8")
         print(json.dumps({k: v for k, v in rep.items() if k != "rows"}))
+    elif a.cmd == "replay-gen":
+        from . import replay
+        from .backends import OpenAICompatBackend, manifest_template
+        be = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, temperature=0.0, max_tokens=400,
+                                 chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
+        be.load()
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        rep = replay.generate(be, a.n, a.seed, a.out)
+        print(json.dumps({**rep, "sha256": sha256_file(a.out)}))
     elif a.cmd == "rft-select":
         from . import rft
         from .backends import SYSTEM, OpenAICompatBackend
