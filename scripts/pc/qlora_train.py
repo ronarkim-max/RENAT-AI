@@ -9,6 +9,13 @@ the prompt is rendered exactly as llama-server renders it at inference (chat tem
 Writes <out>/adapter_model.safetensors, adapter_config.json, train_log.json (loss per step, VRAM peak, seconds) and
 RENAT_LINEAGE.json. The adapter is a research candidate: never promoted automatically.
 """
+import os
+
+# No code downloaded at run time: transformers would otherwise fetch hub "kernels" (e.g. fla, needs triton, absent on
+# Windows) and execute them. Local files only; slow-but-exact torch fallbacks are used for linear attention.
+os.environ["USE_HUB_KERNELS"] = "NO"
+os.environ["HF_HUB_OFFLINE"] = "1"
+
 import argparse
 import json
 import math
