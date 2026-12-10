@@ -46,7 +46,8 @@ def main():
     ap.add_argument("--out", default="var/pc/lora-0001")
     ap.add_argument("--epochs", type=float, default=2.0)
     ap.add_argument("--seq", type=int, default=2048)
-    ap.add_argument("--rank", type=int, default=16)
+    ap.add_argument("--rank", type=int, default=8)
+    ap.add_argument("--chunk", type=int, default=128, help="assistant positions per lm_head chunk")
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--accum", type=int, default=4)
     ap.add_argument("--seed", type=int, default=0)
@@ -88,8 +89,15 @@ def main():
         bnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=cdt,
                                  bnb_4bit_use_double_quant=True)
         model = Auto.from_pretrained(a.base, quantization_config=bnb, device_map={"": 0}, dtype=cdt)
-        model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True,
-                                                gradient_checkpointing_kwargs={"use_reentrant": False})
+        # NOT prepare_model_for_kbit_training: it up-casts every non-quantized tensor to fp32, i.e. the tied
+        # 248k x 2560 embedding (1.3 GB fp16 -> 2.5 GB) — measured 7.3 GB peak on a 6 GB card (WDDM spill, 86 s/seq).
+        for p in model.parameters():
+            p.requires_grad_(False)
+        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+        model.enable_input_require_grads()
+    if multimodal and getattr(getattr(model, "model", None), "visual", None) is not None:
+        model.model.visual = torch.nn.Identity()  # text-only training: drop the vision tower from memory
+        torch.cuda.empty_cache() if not a.cpu_test else None
     target = r".*language_model.*\.[a-z_]*proj[a-z_]*" if multimodal else r".*\.[a-z_]*proj[a-z_]*"
     model = get_peft_model(model, LoraConfig(r=a.rank, lora_alpha=2 * a.rank, lora_dropout=0.05, task_type="CAUSAL_LM",
                                              target_modules=target))
@@ -108,6 +116,12 @@ def main():
 
     enc_all = [encode(r) for r in rows]
     data = [d for d in enc_all if len(d[0]) <= a.seq]
+    head = model.get_output_embeddings()
+
+    def _chunk_ce(head_, hc, yc):
+        with torch.autocast(dev, dtype=torch.float16, enabled=a.compute == "fp16"):
+            lg = head_(hc)
+        return torch.nn.functional.cross_entropy(lg.float(), yc, reduction="sum")
     print(json.dumps({"encoded": len(enc_all), "kept": len(data), "max_len": max(len(d[0]) for d in enc_all),
                       "mean_assistant_tokens": round(sum(d[1] for d in enc_all) / len(enc_all), 1)}), flush=True)
     total = math.ceil(len(data) * a.epochs)
@@ -121,6 +135,7 @@ def main():
     log, order, run = [], [], 0.0
     if not a.cpu_test:
         torch.cuda.reset_peak_memory_stats()
+        print(json.dumps({"vram_after_load_mib": round(torch.cuda.memory_allocated() / 2**20)}), flush=True)
     for i in range(total):
         if not order:
             order = list(range(len(data)))
@@ -129,9 +144,15 @@ def main():
         x = torch.tensor([ids], device=dev)
         y = torch.tensor([ids[-n_a:]], device=dev)
         with torch.autocast(dev, dtype=torch.float16, enabled=a.compute == "fp16"):
-            # only the trailing assistant positions get logits (vocab 248k: full-sequence logits would not fit 6 GB)
-            logits = model(input_ids=x, logits_to_keep=n_a + 1).logits[:, :-1].float()
-        loss = torch.nn.functional.cross_entropy(logits.reshape(-1, logits.shape[-1]), y.reshape(-1)) / a.accum
+            out = model(input_ids=x, logits_to_keep=1, output_hidden_states=True)
+        # loss only on assistant positions, lm_head applied in checkpointed chunks: the 248k-vocab logits are never
+        # held for the whole answer (that alone was ~1 GB at fp32 with its gradient).
+        h = out.hidden_states[-1][0, -(n_a + 1):-1]  # final-norm hidden states predicting each assistant token
+        loss = 0.0
+        for c0 in range(0, n_a, a.chunk):
+            hc, yc = h[c0:c0 + a.chunk], y[0, c0:c0 + a.chunk]
+            loss = loss + torch.utils.checkpoint.checkpoint(_chunk_ce, head, hc, yc, use_reentrant=False)
+        loss = loss / n_a / a.accum
         scaler.scale(loss).backward()
         run += loss.item()
         if (i + 1) % a.accum == 0 or i + 1 == total:
