@@ -38,11 +38,14 @@ def main():
     ap.add_argument("--data", required=True)
     ap.add_argument("--out", default="var/pc/lora-0001")
     ap.add_argument("--epochs", type=float, default=2.0)
-    ap.add_argument("--seq", type=int, default=1536)
+    ap.add_argument("--seq", type=int, default=2048)
     ap.add_argument("--rank", type=int, default=16)
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--accum", type=int, default=4)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--compute", choices=["fp16", "fp32"], default="fp16",
+                    help="Turing has no bf16; Qwen3.5 was trained in bf16, so fp16 activations may overflow -> fp32 fallback")
+    ap.add_argument("--cpu-test", action="store_true", help="code-path test on CPU, no quantization (tiny random model)")
     ap.add_argument("--max-seqs", type=int, default=0, help="smoke test: stop after this many sequences")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
@@ -56,21 +59,30 @@ def main():
     from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
     from transformers import AutoConfig, AutoModelForCausalLM, AutoModelForImageTextToText, AutoTokenizer, BitsAndBytesConfig
 
-    assert torch.cuda.is_available(), "CUDA GPU required"
+    dev = "cpu" if a.cpu_test else "cuda"
+    assert a.cpu_test or torch.cuda.is_available(), "CUDA GPU required"
     random.seed(a.seed)
     torch.manual_seed(a.seed)
     t0 = time.time()
     tok = AutoTokenizer.from_pretrained(a.base)
-    bnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.float16,
-                             bnb_4bit_use_double_quant=True)
+    if a.cpu_test:
+        a.compute = "fp32"
+    cdt = torch.float16 if a.compute == "fp16" else torch.float32
     cfg = AutoConfig.from_pretrained(a.base)
     multimodal = "ForConditionalGeneration" in " ".join(getattr(cfg, "architectures", None) or [])
     # Qwen3.5 checkpoints are image-text-to-text; load the real class so language weights keep their names
     # (a text-only class would silently re-initialize mismatched weights). Only language-model linears get LoRA.
     Auto = AutoModelForImageTextToText if multimodal else AutoModelForCausalLM
-    model = Auto.from_pretrained(a.base, quantization_config=bnb, device_map={"": 0}, dtype=torch.float16)
-    model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True,
-                                            gradient_checkpointing_kwargs={"use_reentrant": False})
+    if a.cpu_test:
+        model = Auto.from_pretrained(a.base, dtype=cdt)
+        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+        model.enable_input_require_grads()
+    else:
+        bnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=cdt,
+                                 bnb_4bit_use_double_quant=True)
+        model = Auto.from_pretrained(a.base, quantization_config=bnb, device_map={"": 0}, dtype=cdt)
+        model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True,
+                                                gradient_checkpointing_kwargs={"use_reentrant": False})
     target = r".*language_model.*\.[a-z_]*proj[a-z_]*" if multimodal else r".*\.[a-z_]*proj[a-z_]*"
     model = get_peft_model(model, LoraConfig(r=a.rank, lora_alpha=2 * a.rank, lora_dropout=0.05, task_type="CAUSAL_LM",
                                              target_modules=target))
@@ -85,30 +97,34 @@ def main():
         prompt = tok.apply_chat_template(r["messages"][:2], tokenize=False, add_generation_prompt=True, enable_thinking=False)
         p_ids = tok(prompt, add_special_tokens=False)["input_ids"]
         a_ids = tok(r["messages"][2]["content"] + "<|im_end|>\n", add_special_tokens=False)["input_ids"]
-        ids = (p_ids + a_ids)[: a.seq]
-        labels = ([-100] * len(p_ids) + a_ids)[: a.seq]
-        return ids, labels
+        return p_ids + a_ids, len(a_ids)
 
-    data = [encode(r) for r in rows]
+    enc_all = [encode(r) for r in rows]
+    data = [d for d in enc_all if len(d[0]) <= a.seq]
+    print(json.dumps({"encoded": len(enc_all), "kept": len(data), "max_len": max(len(d[0]) for d in enc_all),
+                      "mean_assistant_tokens": round(sum(d[1] for d in enc_all) / len(enc_all), 1)}), flush=True)
     total = math.ceil(len(data) * a.epochs)
     if a.max_seqs:
         total = min(total, a.max_seqs)
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=a.lr, weight_decay=0.0)
     steps = math.ceil(total / a.accum)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / 3) * max(0.1, 1 - s / max(1, steps)))
-    scaler = torch.amp.GradScaler("cuda")
+    scaler = torch.amp.GradScaler(dev, enabled=a.compute == "fp16")
     model.train()
     log, order, run = [], [], 0.0
-    torch.cuda.reset_peak_memory_stats()
+    if not a.cpu_test:
+        torch.cuda.reset_peak_memory_stats()
     for i in range(total):
         if not order:
             order = list(range(len(data)))
             random.shuffle(order)
-        ids, labels = data[order.pop()]
-        x = torch.tensor([ids], device="cuda")
-        y = torch.tensor([labels], device="cuda")
-        with torch.autocast("cuda", dtype=torch.float16):
-            loss = model(input_ids=x, labels=y).loss / a.accum
+        ids, n_a = data[order.pop()]
+        x = torch.tensor([ids], device=dev)
+        y = torch.tensor([ids[-n_a:]], device=dev)
+        with torch.autocast(dev, dtype=torch.float16, enabled=a.compute == "fp16"):
+            # only the trailing assistant positions get logits (vocab 248k: full-sequence logits would not fit 6 GB)
+            logits = model(input_ids=x, logits_to_keep=n_a + 1).logits[:, :-1].float()
+        loss = torch.nn.functional.cross_entropy(logits.reshape(-1, logits.shape[-1]), y.reshape(-1)) / a.accum
         scaler.scale(loss).backward()
         run += loss.item()
         if (i + 1) % a.accum == 0 or i + 1 == total:
@@ -126,13 +142,13 @@ def main():
     out = Path(a.out)
     model.save_pretrained(out)
     tok.save_pretrained(out)
-    info = {"examples": len(rows), "lora_on": lora_names, "max_len": max(len(d[0]) for d in data), "sequences": total, "optimizer_steps": len(log), "trainable_params": trainable,
-            "vram_peak_mib": round(torch.cuda.max_memory_allocated() / 2**20), "seconds": round(time.time() - t0, 1),
-            "device": torch.cuda.get_device_name(0), "cc": list(torch.cuda.get_device_capability()),
+    info = {"examples": len(rows), "kept": len(data), "lora_on": lora_names, "max_len": max(len(d[0]) for d in data), "sequences": total, "optimizer_steps": len(log), "trainable_params": trainable,
+            "vram_peak_mib": None if a.cpu_test else round(torch.cuda.max_memory_allocated() / 2**20), "seconds": round(time.time() - t0, 1),
+            "device": "cpu" if a.cpu_test else torch.cuda.get_device_name(0), "cc": None if a.cpu_test else list(torch.cuda.get_device_capability()),
             "torch": torch.__version__, "args": vars(a), "log": log}
     (out / "train_log.json").write_text(json.dumps(info, indent=1))
     (out / "RENAT_LINEAGE.json").write_text(json.dumps({"lineage": "renat-derived (LoRA)", "base": a.base, "revision": a.revision,
-        "data": a.data, "data_source": "self-verified student samples (FC-02 T1)", "precision": "nf4 base + fp32 LoRA, fp16 autocast",
+        "data": a.data, "data_source": "self-verified student samples (FC-02 T1)", "precision": f"nf4 base + fp32 LoRA, {a.compute} compute",
         "status": "research candidate, not promoted"}, indent=1))
     print(json.dumps({k: v for k, v in info.items() if k != "log"}), flush=True)
 
