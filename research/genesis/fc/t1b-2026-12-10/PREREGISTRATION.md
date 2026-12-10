@@ -22,3 +22,9 @@
 - **보류 개발 세트 확장:** 6가족 × 6브리프 = 36(기존 12 + 새 24, `rft._HELDOUT_EXTRA`, 학습 전 추가). 기준선은 확장 세트로 다시 잰다.
 - 망각 탐침 40문항(A2 형식): 5%p 넘게 떨어지면 회귀로 보고 기각한다.
 - 보류 세트가 나빠지면 "과적합 의심"으로 기각한다.
+
+## 수정 B1 (학습 전)
+- **flash-linear-attention 0.6.1 + triton-windows 3.9 시험:** 순전파는 컴파일됐다. 하지만 역전파 커널(`chunk_gated_delta_rule_bwd_wy_dqkg`)이 공유 메모리 72 KB를 요구하는데 Turing 한도는 64 KB다(OutOfResources). triton config 469개의 num_stages를 1로 낮춰도 같았다. 그래서 torch 참조 구현을 쓴다(시퀀스당 약 41초).
+- 처리량 때문에 **앞 400행**(`curr-400.jsonl`, sha256 a77407b0…)을 쓴다. 원리별 kuramoto 108, damped 91, competition 85, gray_scott 81, wind 74, sir 72, LV 58.
+- 1 epoch, accum 8(50 optimizer step), lr 1e-4. 예상 4.5시간.
+- 잠금 V2 기준선은 오늘 측정한 D 3회(평균 0.100)와 B 1회(0.042)를 그대로 쓴다(같은 날, 같은 서버 설정). 보류 세트는 확장판(36)으로 기준선을 다시 잰다.
