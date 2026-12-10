@@ -270,7 +270,7 @@ while (-not (Test-Path (Join-Path $Root "STOP"))) {
       Write-Result $id @{ id = $id; status = "error"; error = "$_"; seconds = [math]::Round(((Get-Date) - $t0).TotalSeconds, 1) }
       Log "job $id error: $_"
     }
-    Move-Item -Force $f.FullName (Join-Path $Done $f.Name)
+    if (Test-Path $f.FullName) { Move-Item -Force $f.FullName (Join-Path $Done $f.Name) }  # a job file removed while queued must not kill the runner
   }
   if (-not (Get-ChildItem $Jobs -Filter *.json)) { Set-Awake $false }
   Start-Sleep -Seconds 3

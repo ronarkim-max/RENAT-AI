@@ -315,6 +315,8 @@ def main(argv=None):
     r.add_argument("--no-think", action="store_true")
     r.add_argument("--max-tokens", type=int, default=1200)
     r.add_argument("--only", default="", help="comma-separated family prefixes")
+    r.add_argument("--cases", default="", help="comma-separated case ids")
+    r.add_argument("--repair", type=int, default=0, help="student self-repair from IR gate + dry run (no grader signal)")
     r.add_argument("--manifest", default="qwen3.8-27b")
     r.add_argument("--out", required=True)
     rs = sub.add_parser("rft-select", help="FC-02 T1: best verified sample per dev case -> chat SFT rows")
@@ -404,12 +406,14 @@ def main(argv=None):
         cases = rft.dev_cases()
         if a.only:
             cases = [c for c in cases if any(c["family"].startswith(x) for x in a.only.split(","))]
+        if a.cases:
+            cases = [c for c in cases if c["id"] in a.cases.split(",")]
         print(json.dumps(rft.check_disjoint(cases)))
         be = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, temperature=a.temperature, max_tokens=a.max_tokens,
                                  chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
         be.load()
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-        rows = rft.sample(be, cases, a.k, rules=a.rules, out_path=Path(a.out))
+        rows = rft.sample(be, cases, a.k, rules=a.rules, out_path=Path(a.out), repair=a.repair)
         print(json.dumps({"samples": len(rows), "valid": sum(r["grade"]["valid"] for r in rows),
                           "mean_score": round(sum(r["grade"]["score"] or 0 for r in rows) / max(1, len(rows)), 4), "usage": be.usage}))
     elif a.cmd == "rft-eval":
