@@ -1,0 +1,108 @@
+{
+ "lce": "01-draft.2",
+ "module": {
+  "id": "renat.invented.s1_5_5",
+  "version": "0.1.0",
+  "hash": "3fc10e87705d4c084d7f90eca06989adfa3539255d00101e841a517e61eb04ca",
+  "title": "Invented law s1_5_5"
+ },
+ "source": {
+  "files": [
+   {
+    "path": "module.py",
+    "sha256": "6f3993d9afe449985f056c945e78e3aa8f6869815310c44e8fadd501158e08e3"
+   }
+  ],
+  "entrypoint": "module:InventedLaw",
+  "runtime": "python3",
+  "abi": "renat-module-py/0"
+ },
+ "capabilities": [
+  "law.invented",
+  "signal.dynamics"
+ ],
+ "project_revision": null,
+ "dependencies": {
+  "lock": [
+   {
+    "name": "numpy",
+    "version": ">=1.26",
+    "platform": "any",
+    "sha256": null,
+    "license": "BSD-3-Clause"
+   }
+  ]
+ },
+ "rights": {
+  "license": "repository license",
+  "author": "RENAT AI Genesis (law-invention search)",
+  "provenance": "{\"archive\": \"seed1\", \"cell\": \"5,5\", \"novelty\": 1.763}",
+  "trust": "first-party"
+ },
+ "permissions": {
+  "network": false,
+  "filesystem": "none",
+  "subprocess": false,
+  "devices": []
+ },
+ "resources": {
+  "cpu_s": 10,
+  "mem_mb": 256,
+  "wall_s": 30
+ },
+ "side_effects": [],
+ "ports": [
+  {
+   "id": "u",
+   "direction": "in",
+   "type": "signal",
+   "unit": "1",
+   "time_domain": "control",
+   "rate_hz": null,
+   "timestamp": "sample-index",
+   "latency_s": 0,
+   "buffering": "block",
+   "optional": true
+  },
+  {
+   "id": "y",
+   "direction": "out",
+   "type": "signal",
+   "unit": "1",
+   "time_domain": "control",
+   "rate_hz": null,
+   "timestamp": "sample-index",
+   "latency_s": 0,
+   "buffering": "block"
+  }
+ ],
+ "parameters": [],
+ "lifecycle": {
+  "supports": [
+   "init",
+   "step",
+   "reset",
+   "snapshot",
+   "restore",
+   "health",
+   "dispose"
+  ],
+  "modes": [
+   "offline",
+   "batch"
+  ],
+  "deterministic": true,
+  "seed": "unused",
+  "state_migration": "reset",
+  "state_schema": {
+   "s": "state vector"
+  }
+ },
+ "tests": [
+  {
+   "id": "fixture.json",
+   "kind": "fixture"
+  }
+ ],
+ "evidence": []
+}

@@ -1,0 +1,45 @@
+{
+ "ok": false,
+ "failed": {
+  "law": {
+   "status": "failed",
+   "error": "step: ValueError: state diverged"
+  },
+  "sm": {
+   "status": "blocked",
+   "error": "waiting for law"
+  },
+  "col": {
+   "status": "blocked",
+   "error": "waiting for sm"
+  },
+  "colA": {
+   "status": "blocked",
+   "error": "waiting for col"
+  },
+  "lp": {
+   "status": "blocked",
+   "error": "waiting for colA"
+  },
+  "lvl": {
+   "status": "blocked",
+   "error": "waiting for sm"
+  },
+  "lvlA": {
+   "status": "blocked",
+   "error": "waiting for lvl"
+  },
+  "vca": {
+   "status": "blocked",
+   "error": "waiting for lvlA"
+  },
+  "soft": {
+   "status": "blocked",
+   "error": "waiting for vca"
+  },
+  "spk": {
+   "status": "blocked",
+   "error": "waiting for soft"
+  }
+ }
+}
