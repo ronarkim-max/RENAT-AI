@@ -1,0 +1,300 @@
+{
+ "budget": 5000,
+ "p": 0.25,
+ "mined": [
+  {
+   "pattern": "[\"neg\", [\"sub\", [\"sub\", [\"?v\"], [\"?v\"]], [\"tanh\", [\"?v\"]]]]",
+   "laws": 120,
+   "size": 7,
+   "score": 720
+  },
+  {
+   "pattern": "[\"min\", [\"tanh\", [\"u\"]], [\"max\", [\"?v\"], [\"?v\"]]]",
+   "laws": 130,
+   "size": 6,
+   "score": 650
+  },
+  {
+   "pattern": "[\"sub\", [\"min\", [\"?v\"], [\"?c\"]], [\"min\", [\"?c\"], [\"?v\"]]]",
+   "laws": 105,
+   "size": 7,
+   "score": 630
+  },
+  {
+   "pattern": "[\"sub\", [\"?v\"], [\"min\", [\"u\"], [\"?v\"]]]",
+   "laws": 130,
+   "size": 5,
+   "score": 520
+  },
+  {
+   "pattern": "[\"min\", [\"sub\", [\"abs\", [\"?v\"]], [\"?v\"]], [\"tanh\", [\"u\"]]]",
+   "laws": 55,
+   "size": 7,
+   "score": 330
+  },
+  {
+   "pattern": "[\"max\", [\"u\"], [\"min\", [\"?c\"], [\"u\"]]]",
+   "laws": 56,
+   "size": 5,
+   "score": 224
+  },
+  {
+   "pattern": "[\"mul\", [\"?v\"], [\"?v\"]]",
+   "laws": 98,
+   "size": 3,
+   "score": 196
+  },
+  {
+   "pattern": "[\"min\", [\"?v\"], [\"?v\"]]",
+   "laws": 92,
+   "size": 3,
+   "score": 184
+  }
+ ],
+ "random": [
+  {
+   "pattern": "[\"sub\", [\"max\", [\"max\", [\"u\"], [\"u\"]], [\"u\"]], [\"?c\"]]",
+   "size": 7
+  },
+  {
+   "pattern": "[\"abs\", [\"sub\", [\"?c\"], [\"sub\", [\"?c\"], [\"?v\"]]]]",
+   "size": 6
+  },
+  {
+   "pattern": "[\"sub\", [\"u\"], [\"sub\", [\"min\", [\"?v\"], [\"?v\"]], [\"u\"]]]",
+   "size": 7
+  },
+  {
+   "pattern": "[\"sub\", [\"neg\", [\"?c\"]], [\"sin\", [\"?c\"]]]",
+   "size": 5
+  },
+  {
+   "pattern": "[\"sq\", [\"min\", [\"min\", [\"?v\"], [\"u\"]], [\"sin\", [\"u\"]]]]",
+   "size": 7
+  },
+  {
+   "pattern": "[\"tanh\", [\"sq\", [\"min\", [\"?v\"], [\"?v\"]]]]",
+   "size": 5
+  },
+  {
+   "pattern": "[\"add\", [\"u\"], [\"?c\"]]",
+   "size": 3
+  },
+  {
+   "pattern": "[\"mul\", [\"?v\"], [\"?v\"]]",
+   "size": 3
+  }
+ ],
+ "runs": {
+  "A_plain/106": {
+   "cells": 7,
+   "combos": 33,
+   "pass_rate": 0.057,
+   "novelty_archive_mean": 1.0795405298192537,
+   "seconds": 35.2
+  },
+  "B_mined/106": {
+   "cells": 18,
+   "combos": 76,
+   "pass_rate": 0.17,
+   "novelty_archive_mean": 1.6364313525166545,
+   "seconds": 41.2
+  },
+  "C_random/106": {
+   "cells": 7,
+   "combos": 33,
+   "pass_rate": 0.0556,
+   "novelty_archive_mean": 1.3846596481363957,
+   "seconds": 29.9
+  },
+  "A_plain/107": {
+   "cells": 6,
+   "combos": 34,
+   "pass_rate": 0.0508,
+   "novelty_archive_mean": 1.3364018819210628,
+   "seconds": 30.0
+  },
+  "B_mined/107": {
+   "cells": 7,
+   "combos": 36,
+   "pass_rate": 0.0666,
+   "novelty_archive_mean": 1.325636643018566,
+   "seconds": 32.1
+  },
+  "C_random/107": {
+   "cells": 20,
+   "combos": 90,
+   "pass_rate": 0.183,
+   "novelty_archive_mean": 1.708698181367831,
+   "seconds": 42.9
+  },
+  "A_plain/108": {
+   "cells": 7,
+   "combos": 39,
+   "pass_rate": 0.0522,
+   "novelty_archive_mean": 1.3619287847604895,
+   "seconds": 34.6
+  },
+  "B_mined/108": {
+   "cells": 7,
+   "combos": 42,
+   "pass_rate": 0.066,
+   "novelty_archive_mean": 1.388312765715472,
+   "seconds": 38.4
+  },
+  "C_random/108": {
+   "cells": 5,
+   "combos": 30,
+   "pass_rate": 0.053,
+   "novelty_archive_mean": 1.1527675413369154,
+   "seconds": 36.9
+  },
+  "A_plain/109": {
+   "cells": 5,
+   "combos": 36,
+   "pass_rate": 0.0472,
+   "novelty_archive_mean": 1.276268325578049,
+   "seconds": 33.2
+  },
+  "B_mined/109": {
+   "cells": 6,
+   "combos": 40,
+   "pass_rate": 0.0594,
+   "novelty_archive_mean": 1.3707366551251632,
+   "seconds": 30.5
+  },
+  "C_random/109": {
+   "cells": 7,
+   "combos": 30,
+   "pass_rate": 0.055,
+   "novelty_archive_mean": 1.4441426033731204,
+   "seconds": 30.0
+  },
+  "A_plain/110": {
+   "cells": 7,
+   "combos": 35,
+   "pass_rate": 0.0528,
+   "novelty_archive_mean": 1.4824766108602596,
+   "seconds": 29.6
+  },
+  "B_mined/110": {
+   "cells": 23,
+   "combos": 79,
+   "pass_rate": 0.235,
+   "novelty_archive_mean": 1.6498687198896516,
+   "seconds": 45.1
+  },
+  "C_random/110": {
+   "cells": 5,
+   "combos": 31,
+   "pass_rate": 0.0552,
+   "novelty_archive_mean": 1.2545029812558135,
+   "seconds": 30.2
+  },
+  "A_plain/111": {
+   "cells": 6,
+   "combos": 31,
+   "pass_rate": 0.0486,
+   "novelty_archive_mean": 1.2652603115571397,
+   "seconds": 29.0
+  },
+  "B_mined/111": {
+   "cells": 23,
+   "combos": 110,
+   "pass_rate": 0.2594,
+   "novelty_archive_mean": 1.7599369449836473,
+   "seconds": 47.5
+  },
+  "C_random/111": {
+   "cells": 4,
+   "combos": 32,
+   "pass_rate": 0.0534,
+   "novelty_archive_mean": 1.3220813732882362,
+   "seconds": 31.6
+  },
+  "A_plain/112": {
+   "cells": 7,
+   "combos": 36,
+   "pass_rate": 0.0508,
+   "novelty_archive_mean": 1.2761243299269096,
+   "seconds": 33.0
+  },
+  "B_mined/112": {
+   "cells": 7,
+   "combos": 42,
+   "pass_rate": 0.064,
+   "novelty_archive_mean": 1.321003338347317,
+   "seconds": 36.4
+  },
+  "C_random/112": {
+   "cells": 6,
+   "combos": 36,
+   "pass_rate": 0.0538,
+   "novelty_archive_mean": 1.1651680681944019,
+   "seconds": 34.4
+  },
+  "A_plain/113": {
+   "cells": 14,
+   "combos": 58,
+   "pass_rate": 0.0882,
+   "novelty_archive_mean": 1.5030976965270533,
+   "seconds": 35.4
+  },
+  "B_mined/113": {
+   "cells": 7,
+   "combos": 36,
+   "pass_rate": 0.0674,
+   "novelty_archive_mean": 1.1990112506379071,
+   "seconds": 34.5
+  },
+  "C_random/113": {
+   "cells": 3,
+   "combos": 30,
+   "pass_rate": 0.048,
+   "novelty_archive_mean": 1.204896337970143,
+   "seconds": 34.9
+  },
+  "A_plain/114": {
+   "cells": 6,
+   "combos": 38,
+   "pass_rate": 0.0564,
+   "novelty_archive_mean": 1.2533379009006038,
+   "seconds": 31.9
+  },
+  "B_mined/114": {
+   "cells": 21,
+   "combos": 80,
+   "pass_rate": 0.1838,
+   "novelty_archive_mean": 1.7833255000484347,
+   "seconds": 41.6
+  },
+  "C_random/114": {
+   "cells": 5,
+   "combos": 33,
+   "pass_rate": 0.0492,
+   "novelty_archive_mean": 1.1768589618949432,
+   "seconds": 30.0
+  },
+  "A_plain/115": {
+   "cells": 18,
+   "combos": 83,
+   "pass_rate": 0.1716,
+   "novelty_archive_mean": 1.7127664088337626,
+   "seconds": 41.1
+  },
+  "B_mined/115": {
+   "cells": 7,
+   "combos": 42,
+   "pass_rate": 0.0646,
+   "novelty_archive_mean": 1.265791215876693,
+   "seconds": 34.2
+  },
+  "C_random/115": {
+   "cells": 4,
+   "combos": 29,
+   "pass_rate": 0.0544,
+   "novelty_archive_mean": 1.0195185149812547,
+   "seconds": 30.9
+  }
+ }
+}
