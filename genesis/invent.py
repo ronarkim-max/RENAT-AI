@@ -287,14 +287,17 @@ def describe_text(d, lang: int = 1) -> str:
     return f"출력이 {fk} {irk} 움직이며 {mk}을 갖는 제어 법칙을 발명하라. {gk}, 주기적인 밀어줌에는 {'깨끗한 단일 리듬' if lin > 0.5 else '풍부하게 일그러진 반응'}을 보인다."
 
 
-def search(budget: int, seed: int, grid: int = 6, log=lambda *_: None, keep_all: bool = False) -> dict:
+def search(budget: int, seed: int, grid: int = 6, log=lambda *_: None, keep_all: bool = False, init: list | None = None) -> dict:
     rng = random.Random(seed)
     ref = builtin_descriptors()
     R = np.array(list(ref.values()))
     archive: dict[tuple, dict] = {}
     accepted: list[dict] = []
     for it in range(budget):
-        law = random_law(rng) if len(archive) < 8 or rng.random() < 0.3 else mutate(rng.choice(list(archive.values()))["law"], rng)
+        if init and it < len(init):  # seeded search: given proposals are evaluated first and count against the budget
+            law = init[it]
+        else:
+            law = random_law(rng) if len(archive) < 8 or rng.random() < 0.3 else mutate(rng.choice(list(archive.values()))["law"], rng)
         r = evaluate(law)
         if r is None:
             continue
