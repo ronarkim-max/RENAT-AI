@@ -1,0 +1,58 @@
+[
+ {
+  "pattern": "[\"sub\", [\"?e\"], [\"min\", [\"u\"], [\"?v\"]]]",
+  "pairs": 14,
+  "fixed": 3,
+  "holes_e": 1,
+  "score": 28
+ },
+ {
+  "pattern": "[\"sub\", [\"?e\"], [\"min\", [\"?e\"], [\"var\", 0]]]",
+  "pairs": 3,
+  "fixed": 3,
+  "holes_e": 2,
+  "score": 6
+ },
+ {
+  "pattern": "[\"sub\", [\"sub\", [\"?e\"], [\"var\", 1]], [\"?e\"]]",
+  "pairs": 3,
+  "fixed": 3,
+  "holes_e": 2,
+  "score": 6
+ },
+ {
+  "pattern": "[\"add\", [\"?e\"], [\"max\", [\"?e\"], [\"var\", 0]]]",
+  "pairs": 2,
+  "fixed": 3,
+  "holes_e": 2,
+  "score": 4
+ },
+ {
+  "pattern": "[\"add\", [\"neg\", [\"var\", 1]], [\"?e\"]]",
+  "pairs": 2,
+  "fixed": 3,
+  "holes_e": 1,
+  "score": 4
+ },
+ {
+  "pattern": "[\"min\", [\"sq\", [\"var\", 0]], [\"?e\"]]",
+  "pairs": 2,
+  "fixed": 3,
+  "holes_e": 1,
+  "score": 4
+ },
+ {
+  "pattern": "[\"min\", [\"tanh\", [\"u\"]], [\"?e\"]]",
+  "pairs": 2,
+  "fixed": 3,
+  "holes_e": 1,
+  "score": 4
+ },
+ {
+  "pattern": "[\"sub\", [\"max\", [\"u\"], [\"?e\"]], [\"?e\"]]",
+  "pairs": 2,
+  "fixed": 3,
+  "holes_e": 2,
+  "score": 4
+ }
+]
