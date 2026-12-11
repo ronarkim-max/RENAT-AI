@@ -1,0 +1,641 @@
+{
+ "bench": "creative-bench-v2",
+ "grader_sha256": "8030a273cdbcdc4ebf10dc8f8d7c9ae2221b08996bfba9e85ac3e59c7efcf836",
+ "planner": "openai",
+ "summary": {
+  "n": 36,
+  "score": 0.0,
+  "by_tier": {
+   "T1": 0.0,
+   "T2": 0.0,
+   "T3": 0.0,
+   "T4": 0.0
+  },
+  "components": {
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0
+  },
+  "valid_rate": 0.0,
+  "saturated_tiers": [],
+  "by_family": {
+   "F01-competition-sound-image": 0.0,
+   "F02-ecology-sound-light": 0.0,
+   "F03-wind-light-image": 0.0,
+   "F04-resonance-light-sound": 0.0,
+   "F05-competition-modal-light": 0.0,
+   "F06-ecology-stereo-image": 0.0,
+   "F07-wind-modal-light": 0.0,
+   "F08-resonance-image-stereo": 0.0,
+   "F09-contagion-sound-light": 0.0,
+   "F10-sync-pulse-space": 0.0,
+   "F11-morphogenesis-image-light": 0.0,
+   "F12-contagion-image-modal": 0.0,
+   "F13-contagion-drives-sync": 0.0,
+   "F14-ecology-feeds-pattern": 0.0,
+   "F15-contagion-vs-ecology-compete": 0.0,
+   "F16-wind-drives-resonance": 0.0
+  }
+ },
+ "rows": [
+  {
+   "id": "F01-competition-sound-image-v0",
+   "tier": "T1",
+   "family": "F01-competition-sound-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: law fixed_budget: bad param k",
+   "score": 0.0
+  },
+  {
+   "id": "F01-competition-sound-image-v1",
+   "tier": "T1",
+   "family": "F01-competition-sound-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: law resource_competition: bad param demand_audio",
+   "score": 0.0
+  },
+  {
+   "id": "F01-competition-sound-image-v2",
+   "tier": "T1",
+   "family": "F01-competition-sound-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: bad or duplicate id 'linear_map'",
+   "score": 0.0
+  },
+  {
+   "id": "F02-ecology-sound-light-v0",
+   "tier": "T1",
+   "family": "F02-ecology-sound-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: bad or duplicate id 'linear_map'",
+   "score": 0.0
+  },
+  {
+   "id": "F02-ecology-sound-light-v1",
+   "tier": "T1",
+   "family": "F02-ecology-sound-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: source prey_source invalid",
+   "score": 0.0
+  },
+  {
+   "id": "F02-ecology-sound-light-v2",
+   "tier": "T1",
+   "family": "F02-ecology-sound-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: plan.media exceeds limit 6",
+   "score": 0.0
+  },
+  {
+   "id": "F03-wind-light-image-v0",
+   "tier": "T1",
+   "family": "F03-wind-light-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: bad or duplicate id 'wind_rotor'",
+   "score": 0.0
+  },
+  {
+   "id": "F03-wind-light-image-v1",
+   "tier": "T1",
+   "family": "F03-wind-light-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: law wind_rotor: bad param k",
+   "score": 0.0
+  },
+  {
+   "id": "F03-wind-light-image-v2",
+   "tier": "T1",
+   "family": "F03-wind-light-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: bad or duplicate id 'wind_rotor'",
+   "score": 0.0
+  },
+  {
+   "id": "F04-resonance-light-sound-v0",
+   "tier": "T1",
+   "family": "F04-resonance-light-sound",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: bad or duplicate id 'damped_oscillator_0'",
+   "score": 0.0
+  },
+  {
+   "id": "F04-resonance-light-sound-v1",
+   "tier": "T1",
+   "family": "F04-resonance-light-sound",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: route source 'a.out_port' unknown",
+   "score": 0.0
+  },
+  {
+   "id": "F04-resonance-light-sound-v2",
+   "tier": "T1",
+   "family": "F04-resonance-light-sound",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: route source 'a.out_port' unknown",
+   "score": 0.0
+  },
+  {
+   "id": "F05-competition-modal-light-v0",
+   "tier": "T2",
+   "family": "F05-competition-modal-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 8: unknown id 'light_in_port'",
+   "score": 0.0
+  },
+  {
+   "id": "F05-competition-modal-light-v1",
+   "tier": "T2",
+   "family": "F05-competition-modal-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: law tone_gen: bad param in",
+   "score": 0.0
+  },
+  {
+   "id": "F06-ecology-stereo-image-v0",
+   "tier": "T2",
+   "family": "F06-ecology-stereo-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: route source 'a.out_port' unknown",
+   "score": 0.0
+  },
+  {
+   "id": "F06-ecology-stereo-image-v1",
+   "tier": "T2",
+   "family": "F06-ecology-stereo-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: law prey_panning: bad param k",
+   "score": 0.0
+  },
+  {
+   "id": "F07-wind-modal-light-v0",
+   "tier": "T2",
+   "family": "F07-wind-modal-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: bad or duplicate id 'wind_rotor'",
+   "score": 0.0
+  },
+  {
+   "id": "F07-wind-modal-light-v1",
+   "tier": "T2",
+   "family": "F07-wind-modal-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: bad or duplicate id 'wind_rotor'",
+   "score": 0.0
+  },
+  {
+   "id": "F08-resonance-image-stereo-v0",
+   "tier": "T2",
+   "family": "F08-resonance-image-stereo",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 3: unexpected token 'ural_wind_out_1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "score": 0.0
+  },
+  {
+   "id": "F08-resonance-image-stereo-v1",
+   "tier": "T2",
+   "family": "F08-resonance-image-stereo",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 14: expected src/law/media <id> <kind> ...",
+   "score": 0.0
+  },
+  {
+   "id": "F09-contagion-sound-light-v0",
+   "tier": "T3",
+   "family": "F09-contagion-sound-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: route source 'a.out_port' unknown",
+   "score": 0.0
+  },
+  {
+   "id": "F09-contagion-sound-light-v1",
+   "tier": "T3",
+   "family": "F09-contagion-sound-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: bad or duplicate id 'sir'",
+   "score": 0.0
+  },
+  {
+   "id": "F10-sync-pulse-space-v0",
+   "tier": "T3",
+   "family": "F10-sync-pulse-space",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 7: unexpected token 'romeo_juliet_kuramoto_kuramoto_couple_kuramoto_couple_kuramoto_couple_kuramoto_couple_kuramoto_couple_kuramoto_couple_kuramoto_couple_kuramoto_couple_kuramoto_couple_kuramoto_couple_kuramoto_couple_kuramoto_couple_kuramoto_couple_kuramoto_couple_",
+   "score": 0.0
+  },
+  {
+   "id": "F10-sync-pulse-space-v1",
+   "tier": "T3",
+   "family": "F10-sync-pulse-space",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: law kuramoto_0: bad param coupling",
+   "score": 0.0
+  },
+  {
+   "id": "F11-morphogenesis-image-light-v0",
+   "tier": "T3",
+   "family": "F11-morphogenesis-image-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: bad or duplicate id 'gray_scott_1'",
+   "score": 0.0
+  },
+  {
+   "id": "F11-morphogenesis-image-light-v1",
+   "tier": "T3",
+   "family": "F11-morphogenesis-image-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: bad or duplicate id 'gray_scott_1'",
+   "score": 0.0
+  },
+  {
+   "id": "F12-contagion-image-modal-v0",
+   "tier": "T3",
+   "family": "F12-contagion-image-modal",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: route source 'a.out_port' unknown",
+   "score": 0.0
+  },
+  {
+   "id": "F12-contagion-image-modal-v1",
+   "tier": "T3",
+   "family": "F12-contagion-image-modal",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: route source 'a.out_port' unknown",
+   "score": 0.0
+  },
+  {
+   "id": "F13-contagion-drives-sync-v0",
+   "tier": "T4",
+   "family": "F13-contagion-drives-sync",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 6: unexpected token 'light_pointcloud_pointcloud_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pa",
+   "score": 0.0
+  },
+  {
+   "id": "F13-contagion-drives-sync-v1",
+   "tier": "T4",
+   "family": "F13-contagion-drives-sync",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: source fever_source invalid",
+   "score": 0.0
+  },
+  {
+   "id": "F14-ecology-feeds-pattern-v0",
+   "tier": "T4",
+   "family": "F14-ecology-feeds-pattern",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: law lotka_volterra: bad param gray_scott",
+   "score": 0.0
+  },
+  {
+   "id": "F14-ecology-feeds-pattern-v1",
+   "tier": "T4",
+   "family": "F14-ecology-feeds-pattern",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: source prey_sensor invalid",
+   "score": 0.0
+  },
+  {
+   "id": "F15-contagion-vs-ecology-compete-v0",
+   "tier": "T4",
+   "family": "F15-contagion-vs-ecology-compete",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: bad or duplicate id 'linear_map'",
+   "score": 0.0
+  },
+  {
+   "id": "F15-contagion-vs-ecology-compete-v1",
+   "tier": "T4",
+   "family": "F15-contagion-vs-ecology-compete",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: law resource_competition: bad param demand_a",
+   "score": 0.0
+  },
+  {
+   "id": "F16-wind-drives-resonance-v0",
+   "tier": "T4",
+   "family": "F16-wind-drives-resonance",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 5: unexpected token 'modal_audio_light_pointcloud_pulse_audio_particle_video_field_video_stereo_pan_light_intensity_pointcloud_phases_stereo_pan_audio_pan_particle_video_density_field_video_field_light_intensity_light_intensity_stereo_pan_audio_pan_particle_video_den",
+   "score": 0.0
+  },
+  {
+   "id": "F16-wind-drives-resonance-v1",
+   "tier": "T4",
+   "family": "F16-wind-drives-resonance",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: plan.media exceeds limit 6",
+   "score": 0.0
+  }
+ ],
+ "wall_s": 198.6,
+ "grader_exceptions": [],
+ "conditions": {
+  "model": "local",
+  "thinking": false,
+  "schema": true,
+  "rules": true,
+  "repair": 0,
+  "max_tokens": 1200
+ },
+ "backend": {
+  "usage": {
+   "prompt": 20346,
+   "completion": 11483
+  },
+  "calls": 36,
+  "repair_log": [],
+  "typed_log": null,
+  "cps_log": [
+   {
+    "ok": false,
+    "error": "law fixed_budget: bad param k"
+   },
+   {
+    "ok": false,
+    "error": "law resource_competition: bad param demand_audio"
+   },
+   {
+    "ok": false,
+    "error": "bad or duplicate id 'linear_map'"
+   },
+   {
+    "ok": false,
+    "error": "bad or duplicate id 'linear_map'"
+   },
+   {
+    "ok": false,
+    "error": "source prey_source invalid"
+   },
+   {
+    "ok": false,
+    "error": "plan.media exceeds limit 6"
+   },
+   {
+    "ok": false,
+    "error": "bad or duplicate id 'wind_rotor'"
+   },
+   {
+    "ok": false,
+    "error": "law wind_rotor: bad param k"
+   },
+   {
+    "ok": false,
+    "error": "bad or duplicate id 'wind_rotor'"
+   },
+   {
+    "ok": false,
+    "error": "bad or duplicate id 'damped_oscillator_0'"
+   },
+   {
+    "ok": false,
+    "error": "route source 'a.out_port' unknown"
+   },
+   {
+    "ok": false,
+    "error": "route source 'a.out_port' unknown"
+   },
+   {
+    "ok": false,
+    "error": "cps line 8: unknown id 'light_in_port'"
+   },
+   {
+    "ok": false,
+    "error": "law tone_gen: bad param in"
+   },
+   {
+    "ok": false,
+    "error": "route source 'a.out_port' unknown"
+   },
+   {
+    "ok": false,
+    "error": "law prey_panning: bad param k"
+   },
+   {
+    "ok": false,
+    "error": "bad or duplicate id 'wind_rotor'"
+   },
+   {
+    "ok": false,
+    "error": "bad or duplicate id 'wind_rotor'"
+   },
+   {
+    "ok": false,
+    "error": "cps line 3: unexpected token 'ural_wind_out_100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   {
+    "ok": false,
+    "error": "cps line 14: expected src/law/media <id> <kind> ..."
+   },
+   {
+    "ok": false,
+    "error": "route source 'a.out_port' unknown"
+   },
+   {
+    "ok": false,
+    "error": "bad or duplicate id 'sir'"
+   },
+   {
+    "ok": false,
+    "error": "cps line 7: unexpected token 'romeo_juliet_kuramoto_kuramoto_couple_kuramoto_couple_kuramoto_couple_kuramoto_couple_kuramoto_couple_kuramoto_couple_kuramoto_couple_kuramoto_couple_kuramoto_couple_kura"
+   },
+   {
+    "ok": false,
+    "error": "law kuramoto_0: bad param coupling"
+   },
+   {
+    "ok": false,
+    "error": "bad or duplicate id 'gray_scott_1'"
+   },
+   {
+    "ok": false,
+    "error": "bad or duplicate id 'gray_scott_1'"
+   },
+   {
+    "ok": false,
+    "error": "route source 'a.out_port' unknown"
+   },
+   {
+    "ok": false,
+    "error": "route source 'a.out_port' unknown"
+   },
+   {
+    "ok": false,
+    "error": "cps line 6: unexpected token 'light_pointcloud_pointcloud_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pan_stereo_pan"
+   },
+   {
+    "ok": false,
+    "error": "source fever_source invalid"
+   },
+   {
+    "ok": false,
+    "error": "law lotka_volterra: bad param gray_scott"
+   },
+   {
+    "ok": false,
+    "error": "source prey_sensor invalid"
+   },
+   {
+    "ok": false,
+    "error": "bad or duplicate id 'linear_map'"
+   },
+   {
+    "ok": false,
+    "error": "law resource_competition: bad param demand_a"
+   },
+   {
+    "ok": false,
+    "error": "cps line 5: unexpected token 'modal_audio_light_pointcloud_pulse_audio_particle_video_field_video_stereo_pan_light_intensity_pointcloud_phases_stereo_pan_audio_pan_particle_video_density_field_video_f"
+   },
+   {
+    "ok": false,
+    "error": "plan.media exceeds limit 6"
+   }
+  ],
+  "latency_ms_p50": 3430.8400999871083
+ }
+}

@@ -71,11 +71,18 @@ def _kinds(view: dict) -> list[str]:
         ps = []
         for c in sfc.get("controls", []):
             t = c["id"]
+            ty = c.get("type")
             if c.get("choices"):
                 t += "{" + "|".join(map(str, c["choices"])) + "}"
-            elif c.get("type") == "number":
+            elif ty in ("number", "integer"):
+                # typed return shape: every numeric parameter says it is a number (G2; G wrote "1.0" strings 3/16)
                 rng = f"{_fmt(c['min'])}..{_fmt(c['max'])}" if "min" in c and "max" in c else ""
+                t += ":" + ("int" if ty == "integer" else "num")
                 t += f"[{' '.join(x for x in (c.get('unit', ''), rng) if x)}]" if (c.get("unit") or rng) else ""
+            elif ty == "boolean":
+                t += ":bool"
+            elif ty == "string":
+                t += ":text"
             if not c.get("editable", True):
                 t += "!"
             ps.append(t)
@@ -89,7 +96,7 @@ def digest(view: dict, kinds: bool = False) -> str:
     h = view["head"]
     lines = [f"work {h['workId']} rev {h['revision']} hash {h['hash'][:12]}"]
     if kinds:
-        lines += ["kinds:"] + ["  " + k for k in _kinds(view)] + ["nodes:"]
+        lines += ["kinds (parameter:type[unit range]; values below are JSON-typed accordingly):"] + ["  " + k for k in _kinds(view)] + ["nodes:"]
     for nid, (kind, params, flags) in _nodes(view).items():
         kv = " ".join(f"{k}={_fmt(v)}" for k, v in params.items())
         lines.append(" ".join(x for x in (f"{nid}={kind}", kv, " ".join(flags)) if x))
