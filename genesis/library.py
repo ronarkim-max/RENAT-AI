@@ -276,3 +276,106 @@ class use_operator_library(use_library):
             return orig(rng, nvars, depth)
         invent.rand_expr = rand_expr
         return self
+
+
+# --- Stitch (MIT, Bowers et al. POPL 2023; pip stitch_core) as the abstraction learner --------------------------
+# External, proven compressor in place of the home-made miner. Programs are the free expressions of accepted laws
+# with leaves coarsened (x = any state variable, k = any constant, u = input); Stitch returns lambda-abstractions
+# whose holes (#i) may stand for operators as well as sub-expressions; fn_j may call earlier fn_i.
+
+def to_stitch(e) -> str:
+    if e[0] == "c":
+        return "k"
+    if e[0] == "var":
+        return "x"
+    if e[0] == "u":
+        return "u"
+    return "(" + e[0] + " " + " ".join(to_stitch(x) for x in e[1:]) + ")"
+
+
+def parse_sexpr(s: str):
+    toks = s.replace("(", " ( ").replace(")", " ) ").split()
+    pos = 0
+
+    def rd():
+        nonlocal pos
+        t = toks[pos]
+        pos += 1
+        if t == "(":
+            out = []
+            while toks[pos] != ")":
+                out.append(rd())
+            pos += 1
+            return out
+        return t
+    return rd()
+
+
+def stitch_library(laws: list[dict], iterations: int = 8, max_arity: int = 3) -> list[dict]:
+    from stitch_core import compress
+    progs = sorted({to_stitch(e) for law in laws for e in law_exprs(law)})
+    res = compress(progs, iterations=iterations, max_arity=max_arity)
+    return [{"name": a.name, "arity": a.arity, "body": a.body} for a in res.abstractions]
+
+
+def _inst_stitch(t, rng, nvars, fns, args, base_rand):
+    if isinstance(t, str):
+        if t.startswith("#"):
+            a = args[int(t[1:])]
+            return a if a is not None else base_rand(rng, nvars, 1)
+        if t == "x":
+            return ("var", rng.randrange(nvars))
+        if t == "k":
+            return ("c", round(rng.uniform(-2, 2), 2))
+        if t == "u":
+            return ("u",)
+        if t in fns:  # zero-arity abstraction used as a value
+            return _inst_stitch(fns[t]["tree"], rng, nvars, fns, [None] * fns[t]["arity"], base_rand)
+        raise ValueError(f"unknown leaf {t}")
+    head, rest = t[0], t[1:]
+    if isinstance(head, list) or head in fns:  # application of an abstraction (possibly curried)
+        fn = head if isinstance(head, str) else None
+        if fn is None:
+            sub = _inst_stitch(head, rng, nvars, fns, args, base_rand)
+            raise ValueError(f"unsupported higher-order application {sub}")
+        f = fns[fn]
+        new_args = [None] * f["arity"]
+        for i, x in enumerate(rest):
+            if i < f["arity"]:
+                new_args[i] = ("__op__", x) if isinstance(x, str) and x in invent.OPS1 + invent.OPS2 else _inst_stitch(x, rng, nvars, fns, args, base_rand)
+        return _inst_stitch(f["tree"], rng, nvars, fns, new_args, base_rand)
+    if head.startswith("#"):  # operator hole
+        a = args[int(head[1:])]
+        if isinstance(a, tuple) and a and a[0] == "__op__":
+            op = a[1]
+        else:
+            op = rng.choice(invent.GEN_OPS1 if len(rest) == 1 else invent.OPS2)
+        head = op
+    kids = [_inst_stitch(x, rng, nvars, fns, args, base_rand) for x in rest]
+    return (head, *kids)
+
+
+class use_stitch_library(use_library):
+    """Generator draws a Stitch abstraction with probability p at inner nodes (depth-capped to the T3 grammar)."""
+
+    def __init__(self, abstractions: list[dict], p: float = 0.25):
+        super().__init__([], p)
+        self.fns = {a["name"]: {"arity": a["arity"], "tree": parse_sexpr(a["body"])} for a in abstractions}
+        self.names = [a["name"] for a in abstractions]
+
+    def __enter__(self):
+        orig = self._orig = invent.rand_expr
+        fns, names, p = self.fns, self.names, self.p
+
+        def rand_expr(rng, nvars, depth=3):
+            if names and depth > 0 and rng.random() < p:
+                f = fns[rng.choice(names)]
+                try:
+                    e = _inst_stitch(f["tree"], rng, nvars, fns, [None] * f["arity"], orig)
+                except ValueError:
+                    e = None
+                if e is not None and expr_depth(e) <= depth + 3:
+                    return e
+            return orig(rng, nvars, depth)
+        invent.rand_expr = rand_expr
+        return self
