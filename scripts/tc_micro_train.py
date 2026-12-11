@@ -12,6 +12,8 @@ import torch
 from genesis import invent, micro
 
 OUT = sys.argv[1]
+if len(sys.argv) > 2 and sys.argv[2] == "--v3":  # grammar v3 generator (frac, sign): the space T3v3 works in
+    invent.GEN_OPS1[:] = invent.OPS1 + ["frac", "sign"]
 
 
 def collect(seeds, per_seed=1000):

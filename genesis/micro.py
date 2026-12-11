@@ -100,3 +100,10 @@ def search_with_scorer(budget: int, seed: int, scorer: Int8MLP | None, threshold
         if evals % 200 == 0:
             trace.append({"it": evals, "cells": len(archive), "s": round(time.perf_counter() - t0, 2), "skipped": skipped})
     return {"cells": len(archive), "evals": evals, "skipped": skipped, "seconds": round(time.perf_counter() - t0, 2), "trace": trace}
+
+
+def prefilter(path: str = "research/genesis/tc/library-learning-2026-12-11/micro-scorer.json", keep: str = "thr_keep90"):
+    """invent.search(prefilter=...) callable from an exported scorer."""
+    m = json.load(open(path))
+    sc, th = Int8MLP(m["q"]), m["report"][keep]["threshold"]
+    return lambda law: sc.score(features(law)) >= th
