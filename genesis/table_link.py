@@ -48,6 +48,14 @@ class Table:
     def work(self) -> dict:
         return self._req("/api/work")
 
+    def observe(self, since: dict | None = None) -> tuple[str, dict]:
+        """The adopted observation for a model (OBS G2/G3: typed digest with edge ids, ~1/23 of /api/work's tokens,
+        16/16 edits like the full content): returns (text, view). With `since` (an earlier view) the text is only
+        the delta. The view stays available for exact queries and for expectedRevision/expectedHash."""
+        from . import table_digest
+        v = self.work()
+        return (table_digest.delta(since, v) if since else table_digest.digest(v, kinds=True, edge_ids=True)), v
+
     def render(self) -> dict:
         return self._req("/api/render")
 
