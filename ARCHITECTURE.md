@@ -1,5 +1,8 @@
 # 아키텍처
 
+## 2026-12-11 — 구조적 융합 및 표현 병목
+[외부 성과 우선 정책](research/development-plan/TECHNOLOGY_PORTFOLIO.md#현행-최상위-방법론--외부-성과-우선-2026-12-11). 조합체는 외부 호출을 나열한 래퍼가 아니라 기술·의미·상태·제어·실행 및 필요한 가중치·표현의 융합이다. 타입·스코프·심볼 제약/결정론적 ID/포트 계약, 구조적 action/patch IR의 선행 연구와 공개 구현을 먼저 조사한다. JSON Schema/동적 타입 제약/단계별·patch 표현의 필요한 최소 비교로 기존 IR의 병목을 제거하되 불가능한 구조만 제한하고 새 기능·문법 발명 경로(LCE)를 보존. 기존 Table 3-Primitive/Override/pin/직접 편집/AI 없는 실행·실시간 안전 유지. 공개 라이브러리 재사용 가능; 중복 코어/조직 금지. 잠재 표현 교환은 별도 후보, 구조화 전달 기준선 및 호환·정렬 검증 우선.
+
 ## 2026-12-11 — 실행 환경과 능력별 학습 연결
 기존 Creative World/IR/오라클/Experiment를 환경으로 재사용하고 필요 시 episode/step/observation 계약만 추가한다. Table 연결은 기존 LCE/ABI·사용자 승인·revision·pin 경계를 지킨다. 공유 기반 위 분리 adapter의 순차 라우팅과 구조화된 결과 교환을 비교; 가중치 병합/자동 분류는 별도 실험. 새 실행 엔진·DB·에이전트 조직 금지. [구현 경계](research/development-plan/FRONTIER_EXECUTION.md#2026-12-11--실행-경험-기반-지능-발전-fc-02--tc-01).
 

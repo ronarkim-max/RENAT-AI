@@ -1,5 +1,13 @@
 # FC-02 — Frontier Continuity 실전 연구·운영 프로토콜
 
+## 2026-12-11 후속 — 외부 성과 우선 및 독립 검토 반영
+이 절이 아래 같은 날짜의 자체 실험 순서보다 우선한다. [방법론](TECHNOLOGY_PORTFOLIO.md#현행-최상위-방법론--외부-성과-우선-2026-12-11). Gemini 검토의 구조 유효성·데이터 편중/수율·선호 신호·독립 가족·자원 기회비용·가중치/시스템 구분을 반영한다. 독자 기반·신경망 자체 우위·극한 경량화 목표 유지. Gemini 제안 60%/0.40 등은 검증된 보편 임계점 아님. D=0.134, E=0.043, D+E=0.107이므로 D→E를 repair 단독 효과로 해석 금지; 속도 조절 대상은 작품 1. 외부 논문 수치/권리 원문 확인 전 채택 확정 금지.
+- 최신 HEAD/로컬 변경/실험 확인. 원격 integration-01 [trajectory 사전등록](https://github.com/ronarkim-max/RENAT-AI/blob/f9bab84d3481d11ee1765bf6859b5986c0ca3e54/research/genesis/fc/traj-2026-12-11/PREREGISTRATION.md), [실패 분석](https://github.com/ronarkim-max/RENAT-AI/blob/f9bab84d3481d11ee1765bf6859b5986c0ca3e54/research/genesis/fc/traj-2026-12-11/FAILURE-ANALYSIS.md), [기술 평가](https://github.com/ronarkim-max/RENAT-AI/blob/f9bab84d3481d11ee1765bf6859b5986c0ca3e54/research/genesis/fc/TECHNIQUES-2026-12-11.md): T3 제안 400개 중 347 episode, 313 해결, 266 다단계; S1/S2/S3 사전등록 및 loss masking 구현 기록. 학습 효과는 이 원격 자료에서 미확인. 이미 완료/진행 중인 작업 반복·무조건 중단 금지.
+- 표현 병목: 타입/심볼/포트 제약·action/patch·단계 생성, constrained decoding+실행 진단/학습의 선행 결합과 공개 구현 조사. 기존 컴파일러/하네스에 흡수해 최소 검증. 구조 유효성·의미/전체/조건부 품질·표현력·토큰/시간 분리, 남은 병목을 데이터/의미/전이/자원/구조로 재분류; 4B 용량 한계 성급 단정 금지.
+- T3/TC는 최신 T3v3/seeded-search/작품 피드백 및 Expert Iteration/QD/library 결합 연구/공개 레시피 활용 우선. plain/library/GBNF/학습 seed의 필요한 대조로 신경망 순기여를 확인. 외부 연구에서 충분히 해결한 결론은 재실험하지 않음. 신규 학습은 잔여 병목·비용·권리 근거 필요.
+- 신경망/하네스/시스템/작품, 학습·압축 효율, 최신 참조군 격차 분리. 독립 가족 확대, 사용자 n=1 피드백은 개발 신호, 전문 블라인드 평가와 구별. 기존 V2/P1·권리·승격/예산 불변.
+- 활성 과제는 외부 조사 및 표현 병목·발명 학습의 필요한 검증·극한 경량화 선행 조합 발굴에 집중. 잠재 추론/로짓 증류/RLVR/MoE/독자 기반의 외부 연구 추적은 유지하되 직접 고비용 실험은 근거/자원 확보 후. 새 플랫폼/조직 금지.
+
 ## 2026-12-11 — 실행 경험 기반 지능 발전 (FC-02 × TC-01)
 사용자 승인 방향. Microsoft 사례에서 배운 환경-데이터-모델-검증 순환을 기존 연구에 흡수한다. 새 런타임/DB/에이전트 조직/상시 학습 서비스는 만들지 않는다. [공개 기술 출처](TECHNOLOGY_PORTFOLIO.md#mai-환경-기반-학습-2026-12-11). 이 절은 변경 계획이며 구현·훈련·승격 완료가 아니다. 아래 순서는 현재 증거에 따른 제안으로, 이미 완료된 작업은 반복하지 않는다.
 

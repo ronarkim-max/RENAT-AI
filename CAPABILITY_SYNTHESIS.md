@@ -1,5 +1,8 @@
 # RENAT AI — Capability Synthesis & Learning
 
+## 2026-12-11 — 개발 연구의 재사용 원칙
+외부 공개 구현·이미 통합된 연구를 조사하고 권리/성능/의존성/보안/공통 계약에 맞으면 재사용·개조할 수 있다. 연구 개발 방법론과 제품 런타임은 구분: 이 지시는 Table A/B/C/D 순서·설치/승인·독립 실행·정본/pin·실시간 안전을 변경하지 않는다. AI가 창작 중 기능 연구·합성·실행·검증의 단일 주체이며 일반 도구는 손발이다. 원리만 참고하고 모든 AI 코드를 다시 작성해야 한다는 해석은 대체. [현행 정책](research/development-plan/TECHNOLOGY_PORTFOLIO.md#현행-최상위-방법론--외부-성과-우선-2026-12-11).
+
 ## 현행 공동 실행 계약 및 합성 경로
 [2026-12-06 공동 결정](research/decisions.md) 적용. 현행 정책 우선; 문서 명세이며 실측 완료가 아니다.
 [최신 LCE-01 정본](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/LIVE_CREATIVE_EXTENSIBILITY.md), [3-core/Override](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ARCHITECTURE.md), [P0~P5](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ROADMAP.md). A 재조합/B 제한 코드·수식·셰이더·DSP 우선; 결정론적 schema/컴파일러 검사→격리 실행·관측→모델 국소 수정→재검증. C 외부 의존성/D 신규 연구는 A/B 부적합 근거, 기존 명시 승인 범위 및 자원·공급망·권리·재시도 상한 확인. 초기 최대 2회 자동 수정/총 3회 시도는 검증할 정책 후보, 별도 승인으로 확대 가능. 초과/실패시 중단·격리/rollback·정본/출력 보존·대체안, 미검증 코드 실시간 투입 금지. 기존 시간 목표는 역사적 연구 가설, SLA/완료 보장 아님. 경로별 cold/warm/성숙도/실패 실측.
