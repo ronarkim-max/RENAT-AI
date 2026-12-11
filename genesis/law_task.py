@@ -228,7 +228,8 @@ def run_eval(backend, targets: list[dict], n: int, seed: int = 0, grammar: bool 
             "rows": rows}
 
 
-def sample_proposals(backend, prompts: list[str], n: int, seed: int, temperature: float, out_path: str, grammar: bool = False) -> dict:
+def sample_proposals(backend, prompts: list[str], n: int, seed: int, temperature: float, out_path: str, grammar: bool = False,
+                     version: int = 2) -> dict:
     """Free proposals for seeding the invention search (model -> discovery). Prompts come from training-split
     behaviour combinations only, never the evaluation targets. Answers are stored raw; verification happens later."""
     import random
@@ -238,8 +239,8 @@ def sample_proposals(backend, prompts: list[str], n: int, seed: int, temperature
         for _ in range(n):
             p = rng.choice(prompts)
             try:
-                txt = backend.chat([{"role": "system", "content": SYSTEM}, {"role": "user", "content": p}], max_tokens=600, temperature=temperature,
-                                   extra={"grammar": gbnf()} if grammar else None)
+                txt = backend.chat([{"role": "system", "content": system_for(version)}, {"role": "user", "content": p}], max_tokens=600,
+                                   temperature=temperature, extra={"grammar": gbnf(ops_for(version))} if grammar else None)
             except Exception as e:  # noqa: BLE001
                 txt = f"error: {e}"
             f.write(json.dumps({"prompt": p, "answer": txt[:1500]}, ensure_ascii=False) + "\n")

@@ -372,6 +372,7 @@ def main(argv=None):
     ls_.add_argument("--temperature", type=float, default=0.8)
     ls_.add_argument("--no-think", action="store_true")
     ls_.add_argument("--manifest", default="qwen3.8-27b")
+    ls_.add_argument("--grammar-version", type=int, default=2, choices=[2, 3])
     ls_.add_argument("--grammar", action="store_true")
     ls_.add_argument("--out", required=True)
     rg = sub.add_parser("replay-gen", help="T1e: base model's own greedy answers on general prompts -> self-distillation replay rows")
@@ -536,7 +537,8 @@ def main(argv=None):
         be.load()
         prompts = [json.loads(x)["messages"][1]["content"] for x in Path(a.prompts).read_text("utf-8").splitlines() if x.strip()]
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-        print(json.dumps(law_task.sample_proposals(be, prompts, a.n, a.seed, a.temperature, a.out, grammar=a.grammar)))
+        print(json.dumps(law_task.sample_proposals(be, prompts, a.n, a.seed, a.temperature, a.out, grammar=a.grammar,
+                                                    version=a.grammar_version)))
     elif a.cmd == "replay-gen":
         from . import replay
         from .backends import OpenAICompatBackend, manifest_template
