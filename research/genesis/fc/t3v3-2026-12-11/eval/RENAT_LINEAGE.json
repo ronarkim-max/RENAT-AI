@@ -1,0 +1,10 @@
+{
+ "lineage": "renat-derived (LoRA)",
+ "base": "D:\\renat-models\\qwen35-4b-hf",
+ "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+ "data": "var/pc/t3v3/t3v3-train-400.jsonl",
+ "parent_adapter": null,
+ "data_source": "see provenance in data rows",
+ "precision": "nf4 base + fp32 LoRA, fp16 compute",
+ "status": "research candidate, not promoted"
+}

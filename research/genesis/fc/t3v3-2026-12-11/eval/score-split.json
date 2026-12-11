@@ -1,0 +1,66 @@
+{
+ "base": {
+  "n": 60,
+  "parsed": 0.9667,
+  "grammar": 0.0,
+  "accept (oracle)": 0.0,
+  "stages": {
+   "grammar": 58,
+   "unparsed": 2
+  },
+  "given_accept": {
+   "category_match": null,
+   "target_dist": null,
+   "steer": null,
+   "quality": null,
+   "novelty_builtin": null,
+   "novelty_train": null,
+   "copy_of_train": 0,
+   "skeleton_in_train": 0
+  },
+  "category_match_all (0 if not accepted)": 0.0
+ },
+ "t3v2": {
+  "n": 60,
+  "parsed": 1.0,
+  "grammar": 1.0,
+  "accept (oracle)": 0.0,
+  "stages": {
+   "not_steerable": 52,
+   "dead": 8
+  },
+  "given_accept": {
+   "category_match": null,
+   "target_dist": null,
+   "steer": null,
+   "quality": null,
+   "novelty_builtin": null,
+   "novelty_train": null,
+   "copy_of_train": 0,
+   "skeleton_in_train": 0
+  },
+  "category_match_all (0 if not accepted)": 0.0
+ },
+ "t3v3": {
+  "n": 60,
+  "parsed": 1.0,
+  "grammar": 1.0,
+  "accept (oracle)": 0.6,
+  "stages": {
+   "accepted": 36,
+   "passthrough": 15,
+   "dead": 9
+  },
+  "given_accept": {
+   "category_match": 0.3519,
+   "target_dist": 1.0424,
+   "steer": 0.3998,
+   "quality": 0.9894,
+   "novelty_builtin": 1.4511,
+   "novelty_train": 0.2996,
+   "copy_of_train": 0,
+   "skeleton_in_train": 0
+  },
+  "category_match_all (0 if not accepted)": 0.2111
+ }
+}

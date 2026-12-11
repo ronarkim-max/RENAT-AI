@@ -1,0 +1,64 @@
+{
+ "search@1": {
+  "n": 60,
+  "parsed": 1.0,
+  "grammar": 1.0,
+  "accept (oracle)": 0.0333,
+  "stages": {
+   "none_accepted": 58,
+   "accepted": 2
+  },
+  "given_accept": {
+   "category_match": 0.3333,
+   "target_dist": 1.0283,
+   "steer": 0.1921,
+   "quality": 0.2594,
+   "novelty_builtin": 0.7437,
+   "novelty_train": 0.3636,
+   "copy_of_train": 0,
+   "skeleton_in_train": 0
+  },
+  "category_match_all (0 if not accepted)": 0.0111
+ },
+ "search@10": {
+  "n": 60,
+  "parsed": 1.0,
+  "grammar": 1.0,
+  "accept (oracle)": 0.4667,
+  "stages": {
+   "accepted": 28,
+   "none_accepted": 32
+  },
+  "given_accept": {
+   "category_match": 0.5476,
+   "target_dist": 0.8379,
+   "steer": 0.2177,
+   "quality": 0.3557,
+   "novelty_builtin": 0.8434,
+   "novelty_train": 0.36,
+   "copy_of_train": 0,
+   "skeleton_in_train": 0
+  },
+  "category_match_all (0 if not accepted)": 0.2556
+ },
+ "search@100": {
+  "n": 60,
+  "parsed": 1.0,
+  "grammar": 1.0,
+  "accept (oracle)": 1.0,
+  "stages": {
+   "accepted": 60
+  },
+  "given_accept": {
+   "category_match": 0.6611,
+   "target_dist": 0.7,
+   "steer": 0.2152,
+   "quality": 0.4291,
+   "novelty_builtin": 0.9632,
+   "novelty_train": 0.3987,
+   "copy_of_train": 0,
+   "skeleton_in_train": 0
+  },
+  "category_match_all (0 if not accepted)": 0.6611
+ }
+}

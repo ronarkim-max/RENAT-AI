@@ -16,9 +16,16 @@ import numpy as np
 
 from genesis import invent, law_task, library
 
-T3 = Path("research/genesis/fc/t3-law-2026-12-11")
-TARGETS = T3 / "t3-law-eval-targets.jsonl"
-TRAIN = T3 / "t3-train-400.jsonl"  # the rows actually trained on
+import os
+
+if os.environ.get("T3V3"):  # grammar v3 run (frac, sign): its own targets/train rows, and the v3 generator for search
+    T3 = Path("research/genesis/fc/t3v3-2026-12-11")
+    TARGETS, TRAIN = T3 / "t3v3-eval-targets.jsonl", T3 / "t3v3-train-400.jsonl"
+    invent.GEN_OPS1[:] = invent.OPS1 + ["frac", "sign"]
+else:
+    T3 = Path("research/genesis/fc/t3-law-2026-12-11")
+    TARGETS = T3 / "t3-law-eval-targets.jsonl"
+    TRAIN = T3 / "t3-train-400.jsonl"  # the rows actually trained on
 CACHE = T3 / "eval" / "train-law-descs.json"
 
 
