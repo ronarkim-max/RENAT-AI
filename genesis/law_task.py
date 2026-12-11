@@ -24,14 +24,26 @@ SYSTEM = (
     " (bounded form).\nexpr grammar: [\"var\", k] | [\"u\"] | [\"c\", number] | [op1, expr] | [op2, expr, expr];"
     " op1 in sin,tanh,neg,sq,abs; op2 in add,sub,mul,max,min."
 )
+# Grammar v3 (12-11): adds the two operators adopted by experience (TC operator selection): frac(x) = x - floor(x)
+# (folds a value into [0,1)) and sign(x). v2 stays the T3 grammar; v3 is a separate, versioned task.
+OPS1_V3 = ["sin", "tanh", "neg", "sq", "abs", "frac", "sign"]
+SYSTEM_V3 = SYSTEM.replace("op1 in sin,tanh,neg,sq,abs;", "op1 in sin,tanh,neg,sq,abs,frac,sign (frac(x) = x - floor(x), sign(x) in -1,0,1);")
 
 
-def gbnf() -> str:
+def ops_for(version: int) -> list:
+    return OPS1_V3 if version == 3 else list(invent.OPS1)
+
+
+def system_for(version: int) -> str:
+    return SYSTEM_V3 if version == 3 else SYSTEM
+
+
+def gbnf(ops1: list | None = None) -> str:
     """llama.cpp GBNF grammar that only admits laws in the bounded form (baseline: grammar-constrained decoding).
     It fixes the key order n, f, out, scale and the variable ranges per n; depth and |c| <= 100 stay with check_grammar."""
     num = 'num ::= "-"? [0-9]+ ("." [0-9]+)?'
     rules = ['root ::= law2 | law3', 'ws ::= [ \\t\\n]*', num, 'scale ::= "1" | "3" | "10" | "30"',
-             'op1 ::= "\\"sin\\"" | "\\"tanh\\"" | "\\"neg\\"" | "\\"sq\\"" | "\\"abs\\""',
+             'op1 ::= ' + ' | '.join('"\\"' + o + '\\""' for o in (ops1 or invent.OPS1)),
              'op2 ::= "\\"add\\"" | "\\"sub\\"" | "\\"mul\\"" | "\\"max\\"" | "\\"min\\""',
              'c ::= "[" ws "\\"c\\"" ws "," ws num ws "]"', 'u ::= "[" ws "\\"u\\"" ws "]"']
     for n in (2, 3):
@@ -89,7 +101,7 @@ def _is_bounded(fi, i: int) -> bool:
             and _int(fi[2][2][1]) and fi[2][2][1] == i)
 
 
-def check_grammar(law) -> str | None:
+def check_grammar(law, ops1: list | None = None) -> str | None:
     """Total (never raises) on any JSON value; booleans are not numbers. Mirrored by `renat law-check` (Rust)."""
     if not isinstance(law, dict) or set(law) != {"n", "f", "out", "scale"}:
         return "keys must be n, f, out, scale"
@@ -109,7 +121,7 @@ def check_grammar(law) -> str | None:
             return len(e) == 1
         if t == "c":
             return len(e) == 2 and _num(e[1]) and abs(e[1]) <= 100
-        if t in invent.OPS1:
+        if t in (ops1 or invent.OPS1):
             return len(e) == 2 and ok(e[1], depth + 1)
         if t in invent.OPS2:
             return len(e) == 3 and ok(e[1], depth + 1) and ok(e[2], depth + 1)
@@ -120,12 +132,12 @@ def check_grammar(law) -> str | None:
     return None if ok(law["out"]) else "out is not a valid expression"
 
 
-def verify(answer_text: str, target_desc, builtin: np.ndarray) -> dict:
+def verify(answer_text: str, target_desc, builtin: np.ndarray, ops1: list | None = None) -> dict:
     try:
         law = json.loads(answer_text)
     except Exception:  # noqa: BLE001
         return {"parsed": False}
-    g = check_grammar(law)
+    g = check_grammar(law, ops1)
     if g:
         return {"parsed": True, "grammar": False, "error": g}
     L = {"n": int(law["n"]), "f": [_tup(f) for f in law["f"]], "out": _tup(law["out"]), "scale": float(law["scale"])}
@@ -138,7 +150,7 @@ def verify(answer_text: str, target_desc, builtin: np.ndarray) -> dict:
     return {"parsed": True, "grammar": True, "oracle": True, "category_match": match, "novelty": nov, "steer": r["steer"]}
 
 
-def rows_from_accepted(accepted: list[dict], seed: int = 0) -> tuple[list[dict], list[dict]]:
+def rows_from_accepted(accepted: list[dict], seed: int = 0, version: int = 2) -> tuple[list[dict], list[dict]]:
     """Training rows (description -> law) for combinations outside the eval split; eval targets for the rest."""
     import random
     rng = random.Random(seed)
@@ -150,14 +162,14 @@ def rows_from_accepted(accepted: list[dict], seed: int = 0) -> tuple[list[dict],
         if is_eval_combo(key):
             ev.append({"target": prompt, "desc": a["desc"], "combo": key})
         else:
-            train.append({"messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt},
+            train.append({"messages": [{"role": "system", "content": system_for(version)}, {"role": "user", "content": prompt},
                                        {"role": "assistant", "content": json.dumps(a["law"], separators=(",", ":"))}],
                           "provenance": {"source": "law-invention search (verified)", "combo": key, "novelty": a["novelty"],
                                          "curator": "execution-oracle"}})
     return train, ev
 
 
-def run_eval(backend, targets: list[dict], n: int, seed: int = 0, grammar: bool = False) -> dict:
+def run_eval(backend, targets: list[dict], n: int, seed: int = 0, grammar: bool = False, version: int = 2) -> dict:
     import random
     rng = random.Random(seed)
     pick = rng.sample(targets, min(n, len(targets)))
@@ -165,8 +177,8 @@ def run_eval(backend, targets: list[dict], n: int, seed: int = 0, grammar: bool 
     rows = []
     for t in pick:
         try:
-            txt = backend.chat([{"role": "system", "content": SYSTEM}, {"role": "user", "content": t["target"]}], max_tokens=600, temperature=0.0,
-                               extra={"grammar": gbnf()} if grammar else None)
+            txt = backend.chat([{"role": "system", "content": system_for(version)}, {"role": "user", "content": t["target"]}], max_tokens=600,
+                               temperature=0.0, extra={"grammar": gbnf(ops_for(version))} if grammar else None)
             txt = txt.strip().strip("`")
             if txt.startswith("json"):
                 txt = txt[4:]
@@ -174,7 +186,7 @@ def run_eval(backend, targets: list[dict], n: int, seed: int = 0, grammar: bool 
             txt = txt[i:j + 1] if i >= 0 else txt
         except Exception as e:  # noqa: BLE001
             txt = f"error: {e}"
-        v = verify(txt, t["desc"], B)
+        v = verify(txt, t["desc"], B, ops_for(version))
         rows.append({"combo": t["combo"], "answer": txt[:600], **v})
     k = len(rows)
     passed = [r for r in rows if r.get("oracle")]

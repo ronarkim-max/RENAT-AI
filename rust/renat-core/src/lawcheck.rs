@@ -3,6 +3,8 @@
 use serde_json::Value;
 
 const OPS1: [&str; 5] = ["sin", "tanh", "neg", "sq", "abs"];
+/// grammar v3 (genesis/law_task.py OPS1_V3): adds the two operators adopted by experience
+const OPS1_V3: [&str; 7] = ["sin", "tanh", "neg", "sq", "abs", "frac", "sign"];
 const OPS2: [&str; 5] = ["add", "sub", "mul", "max", "min"];
 
 fn num(v: &Value) -> Option<f64> {
@@ -32,7 +34,7 @@ fn bounded(fi: &Value, i: usize) -> bool {
     .is_some()
 }
 
-fn ok(e: &Value, n: i64, depth: usize) -> bool {
+fn ok(e: &Value, n: i64, depth: usize, ops1: &[&str]) -> bool {
     let Some(a) = e.as_array() else { return false };
     if depth > 8 || a.is_empty() {
         return false;
@@ -41,13 +43,21 @@ fn ok(e: &Value, n: i64, depth: usize) -> bool {
         Some("var") => a.len() == 2 && int(&a[1]).is_some_and(|x| (0..n).contains(&x)),
         Some("u") => a.len() == 1,
         Some("c") => a.len() == 2 && num(&a[1]).is_some_and(|x| x.abs() <= 100.0),
-        Some(t) if OPS1.contains(&t) => a.len() == 2 && ok(&a[1], n, depth + 1),
-        Some(t) if OPS2.contains(&t) => a.len() == 3 && ok(&a[1], n, depth + 1) && ok(&a[2], n, depth + 1),
+        Some(t) if ops1.contains(&t) => a.len() == 2 && ok(&a[1], n, depth + 1, ops1),
+        Some(t) if OPS2.contains(&t) => a.len() == 3 && ok(&a[1], n, depth + 1, ops1) && ok(&a[2], n, depth + 1, ops1),
         _ => false,
     }
 }
 
 pub fn check_grammar(law: &Value) -> Option<String> {
+    check_grammar_ops(law, &OPS1)
+}
+
+pub fn check_grammar_v3(law: &Value) -> Option<String> {
+    check_grammar_ops(law, &OPS1_V3)
+}
+
+fn check_grammar_ops(law: &Value, ops1: &[&str]) -> Option<String> {
     let Some(o) = law.as_object() else { return Some("keys must be n, f, out, scale".into()) };
     let mut keys: Vec<&str> = o.keys().map(|k| k.as_str()).collect();
     keys.sort();
@@ -65,9 +75,9 @@ pub fn check_grammar(law: &Value) -> Option<String> {
     }
     let n = n as i64;
     for (i, fi) in f.iter().enumerate() {
-        if !bounded(fi, i) || !ok(fi, n, 0) {
+        if !bounded(fi, i) || !ok(fi, n, 0, ops1) {
             return Some(format!("f[{i}] not in the bounded form"));
         }
     }
-    if ok(&o["out"], n, 0) { None } else { Some("out is not a valid expression".into()) }
+    if ok(&o["out"], n, 0, ops1) { None } else { Some("out is not a valid expression".into()) }
 }

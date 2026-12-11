@@ -249,7 +249,15 @@ class TestLawCheckParity(unittest.TestCase):
                     c = corrupt(c)
                 cases.append(c)
         cases += [None, 1, [], {}, {"n": True, "f": [], "out": ["u"], "scale": 1}, {"n": 2, "f": [1, 2], "out": ["u"], "scale": True}]
+        # grammar v3 operators appear in some cases: rejected by v2, accepted by v3
+        for c in list(cases[:200]):
+            if isinstance(c, dict) and isinstance(c.get("out"), list):
+                cases.append(dict(c, out=["frac", c["out"]]))
+                cases.append(dict(c, out=["sign", c["out"]]))
         lines = "\n".join(json.dumps(c) for c in cases)
+        code3, out3 = run(["law-check", "--v3"], lines)
+        self.assertEqual(code3, 0)
+        self.assertEqual([json.loads(l)["error"] for l in out3.splitlines()], [law_task.check_grammar(c, law_task.OPS1_V3) for c in cases])
         code, out = run(["law-check"], lines)
         self.assertEqual(code, 0)
         got = [json.loads(l)["error"] for l in out.splitlines()]

@@ -101,7 +101,10 @@ fn main() {
             io::stdin().read_to_string(&mut s).unwrap();
             for l in s.lines().filter(|l| !l.trim().is_empty()) {
                 match serde_json::from_str::<Value>(l) {
-                    Ok(v) => println!("{}", serde_json::json!({"error": renat_core::lawcheck::check_grammar(&v)})),
+                    Ok(v) => {
+                        let e = if args.iter().any(|a| a == "--v3") { renat_core::lawcheck::check_grammar_v3(&v) } else { renat_core::lawcheck::check_grammar(&v) };
+                        println!("{}", serde_json::json!({"error": e}))
+                    }
                     Err(_) => println!("{}", serde_json::json!({"error": "unparsable"})),
                 }
             }
