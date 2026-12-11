@@ -1,0 +1,108 @@
+{
+ "lce": "01-draft.2",
+ "module": {
+  "id": "renat.invented.art2_2",
+  "version": "0.1.0",
+  "hash": "3b3f97b6093710b114a72d12be713e5567c00e790e254c4dfa40d8229f0e7713",
+  "title": "Invented law art2_2"
+ },
+ "source": {
+  "files": [
+   {
+    "path": "module.py",
+    "sha256": "2d2b5910bf377aa7367d5760c0fc2298cf7d7166829e28a8c1833d5580414a9d"
+   }
+  ],
+  "entrypoint": "module:InventedLaw",
+  "runtime": "python3",
+  "abi": "renat-module-py/0"
+ },
+ "capabilities": [
+  "law.invented",
+  "signal.dynamics"
+ ],
+ "project_revision": null,
+ "dependencies": {
+  "lock": [
+   {
+    "name": "numpy",
+    "version": ">=1.26",
+    "platform": "any",
+    "sha256": null,
+    "license": "BSD-3-Clause"
+   }
+  ]
+ },
+ "rights": {
+  "license": "repository license",
+  "author": "RENAT AI Genesis (law-invention search)",
+  "provenance": "{\"novelty\": 1.3600757176422458, \"source\": \"plain generator + frac/sign, seed 1200, combination never reached by the base generator\", \"steer\": 0.41311096153937543}",
+  "trust": "first-party"
+ },
+ "permissions": {
+  "network": false,
+  "filesystem": "none",
+  "subprocess": false,
+  "devices": []
+ },
+ "resources": {
+  "cpu_s": 10,
+  "mem_mb": 256,
+  "wall_s": 30
+ },
+ "side_effects": [],
+ "ports": [
+  {
+   "id": "u",
+   "direction": "in",
+   "type": "signal",
+   "unit": "1",
+   "time_domain": "control",
+   "rate_hz": null,
+   "timestamp": "sample-index",
+   "latency_s": 0,
+   "buffering": "block",
+   "optional": true
+  },
+  {
+   "id": "y",
+   "direction": "out",
+   "type": "signal",
+   "unit": "1",
+   "time_domain": "control",
+   "rate_hz": null,
+   "timestamp": "sample-index",
+   "latency_s": 0,
+   "buffering": "block"
+  }
+ ],
+ "parameters": [],
+ "lifecycle": {
+  "supports": [
+   "init",
+   "step",
+   "reset",
+   "snapshot",
+   "restore",
+   "health",
+   "dispose"
+  ],
+  "modes": [
+   "offline",
+   "batch"
+  ],
+  "deterministic": true,
+  "seed": "unused",
+  "state_migration": "reset",
+  "state_schema": {
+   "s": "state vector"
+  }
+ },
+ "tests": [
+  {
+   "id": "fixture.json",
+   "kind": "fixture"
+  }
+ ],
+ "evidence": []
+}

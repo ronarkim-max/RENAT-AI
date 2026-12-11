@@ -76,5 +76,44 @@
    "level_db_std": 3.57,
    "side_to_mid_db": -16.6
   }
+ },
+ "expanded": {
+  "As": {
+   "ac": [
+    0.978,
+    0.62,
+    0.12
+   ],
+   "perm_entropy": 0.69
+  },
+  "Bs": {
+   "ac": [
+    0.995,
+    0.668,
+    0.006
+   ],
+   "perm_entropy": 0.388
+  },
+  "Cs": {
+   "ac": [
+    0.987,
+    0.488,
+    -0.134
+   ],
+   "perm_entropy": 0.321
+  },
+  "audio": {
+   "centroid_hz_mean": 353.8,
+   "centroid_hz_std": 224.2,
+   "centroid": {
+    "ac": [
+     0.683,
+     -0.004
+    ],
+    "perm_entropy": 0.859
+   },
+   "level_db_std": 5.03,
+   "side_to_mid_db": -16.4
+  }
  }
 }
