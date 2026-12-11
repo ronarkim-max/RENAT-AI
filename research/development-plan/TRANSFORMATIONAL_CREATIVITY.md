@@ -1,4 +1,8 @@
 # TC-01 — Transformational Creative Intelligence
+
+## 2026-12-11 — 발견과 가중치 내재화의 반복 검증
+[FC-02 × TC-01](FRONTIER_EXECUTION.md#2026-12-11--실행-경험-기반-지능-발전-fc-02--tc-01)과 연결. 검증 발견→모델의 법칙 제안→동일 예산 씨앗 탐색→새 발견→재학습의 순환을 plain/library/GBNF 기준선과 비교. L0/L1 속도 이득과 새 의미 연산에 따른 행동 공간 확장을 분리하고, L2 포화·실패 사례를 보존. 문법 확장 시 v2와 v3를 별도 버전으로 기록; 기존 평가 변경 금지. 실제 소리/영상/공간 작품에서 독립 인간 평가 전 미학적 우위를 주장하지 않는다.
+
 2026-12-09 사용자 승인 방향. 연구 가설과 실험 후보이며 구현·학습·우위 실측이 아니다. [CREATIVITY](../../CREATIVITY.md), [FC-01](../../FRONTIER_CONTINUITY.md), [FC-02](FRONTIER_EXECUTION.md), [EVALUATION](../../EVALUATION.md) 및 기존 P0~P5를 확장한다. 독립 코어/에이전트/기억/평가기 플랫폼을 추가하지 않는다.
 
 ## 목적

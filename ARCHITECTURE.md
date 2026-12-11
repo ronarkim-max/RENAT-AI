@@ -1,5 +1,8 @@
 # 아키텍처
 
+## 2026-12-11 — 실행 환경과 능력별 학습 연결
+기존 Creative World/IR/오라클/Experiment를 환경으로 재사용하고 필요 시 episode/step/observation 계약만 추가한다. Table 연결은 기존 LCE/ABI·사용자 승인·revision·pin 경계를 지킨다. 공유 기반 위 분리 adapter의 순차 라우팅과 구조화된 결과 교환을 비교; 가중치 병합/자동 분류는 별도 실험. 새 실행 엔진·DB·에이전트 조직 금지. [구현 경계](research/development-plan/FRONTIER_EXECUTION.md#2026-12-11--실행-경험-기반-지능-발전-fc-02--tc-01).
+
 ## 현행 Table 공통 구조와 책임
 [2026-12-06 공동 결정](research/decisions.md) 적용. 현행 정책 우선; 문서 명세이며 실측 완료가 아니다.
 [Table 3-Primitive Core](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ARCHITECTURE.md)와 [공통 LCE](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/LIVE_CREATIVE_EXTENSIBILITY.md). World Graph & Revision, Typed Capability ABI, Execution Islands가 정본·행동·실행 경계. AI 기존 Genesis 4계층 유지, 별도 정본·runtime/하네스/기억 추가 금지. UCR/IR/Module Protocol은 공통 버전/fixture/호환성·migration. 실제 버퍼는 binary/handles. 구조적/실행 재현성/결과 보존 구분, AI 제안은 검증 diff만. 보호 대상 불명/충돌 시 원본·핀/출력 보존·명시 대기. 고급 연산은 실시간과 분리. P0~P5 및 모델 연구 독립 진행.

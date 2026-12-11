@@ -1,5 +1,9 @@
 # 기술 포트폴리오 — 많은 능력, 적은 시스템
 
+## MAI 환경 기반 학습 (2026-12-11)
+공개 근거: [MAI Code 2/Flash model card, 2026-11-17, §1](https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf) — 제품과 같은 Copilot CLI/VS Code 하네스에서 RL, Flash의 자체 교사 로짓 증류 사전학습, 희소 MoE/가변 추론량. [Flash data card §1.3.6–1.3.7](https://microsoft.ai/pdf/MAI-Code-2-Flash-Data-Card.pdf) — 약 53.7만 과제, 510만 완료 정책 rollout을 포함한 합성 후학습 데이터. 이는 모든 rollout이 성공하거나 궤적 SFT에 사용됐다는 뜻이 아니다. [Hill-climbing, 2026-07-23](https://microsoft.ai/news/hill-climbing-mai-models-for-github-copilot-and-excel/) — 데이터/모델/하네스 반복 개선 및 실제 환경 특화 사례. [MAI Code 2 공개 설명](https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/). MAI Code 2.1의 별도 세부 학습법 및 성능 향상의 인과는 미확인. Flash 12B active/398B total, 직접 복제/개인 GPU 훈련 가정 금지.
+RENAT 적용: 실행 환경 재사용, 검증된 궤적/오류 수정, 독립 평가 hill climbing, 발견 기반 학습, 적응 추론. 로짓 증류/온라인 RL/MoE는 권리·호환성·비용·실측 병목 충족 시만. [실행 명세](FRONTIER_EXECUTION.md#2026-12-11--실행-경험-기반-지능-발전-fc-02--tc-01). 외부 모델 출력/가중치 사용권 별도 확인; 공개 연구 원리를 독자 구현한다.
+
 ## 현행 기술 채택 기준
 [HARDWARE](../../HARDWARE.md), [LEARNING](../../LEARNING.md), [공동 AQB](https://github.com/ronarkim-max/Renat-table-v2/blob/52da78be6b8b36a788e55241557c7255a7a24a08/docs/ARTISTIC_QUALITY_BENCHMARK.md) 적용. DDSP 및 미분 가능 물리/그래픽스 역설계는 후보, 전체 엔진 강제 금지. 양자화·압축·학습·추론 기법은 결합 이득을 동일 예산과 ablation으로 검증, 고비용 구조 연구 유보 및 저비용 독립 실험 허용. 새 상시 서비스 금지.
 

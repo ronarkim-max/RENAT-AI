@@ -1,5 +1,41 @@
 # FC-02 — Frontier Continuity 실전 연구·운영 프로토콜
 
+## 2026-12-11 — 실행 경험 기반 지능 발전 (FC-02 × TC-01)
+사용자 승인 방향. Microsoft 사례에서 배운 환경-데이터-모델-검증 순환을 기존 연구에 흡수한다. 새 런타임/DB/에이전트 조직/상시 학습 서비스는 만들지 않는다. [공개 기술 출처](TECHNOLOGY_PORTFOLIO.md#mai-환경-기반-학습-2026-12-11). 이 절은 변경 계획이며 구현·훈련·승격 완료가 아니다. 아래 순서는 현재 증거에 따른 제안으로, 이미 완료된 작업은 반복하지 않는다.
+
+### 현행 증거 및 병목
+원격 genesis/integration-01의 확인 시점 커밋 `86a43044c7c46cdd41672b77889d32cec7f308eb`:
+- [라우팅 결과](https://github.com/ronarkim-max/RENAT-AI/blob/86a43044c7c46cdd41672b77889d32cec7f308eb/research/genesis/fc/routing-2026-12-11/RESULTS.md): 분리 어댑터의 명시적 라우팅은 단독 경로를 보존. 두 어댑터 동시 활성화는 D 0.191→0.124, 법칙 통과 13.3%→0%. 일반 탐침 보존은 측정 범위에 한함. 자동 라우터와 능력 간 전이는 미검증. T1c−기반 D +0.097, 가족 군집 CI [−0.052,0.270]; 개선 확정 아님. greedy 반복은 독립 표본 아님(36사례/16가족).
+- [T1e](https://github.com/ronarkim-max/RENAT-AI/blob/86a43044c7c46cdd41672b77889d32cec7f308eb/research/genesis/fc/t1e-replay-2026-12-11/RESULTS.md): 두 망각 탐침 통과(100%,95.8%), D 0.105; 특화 개선 미확인. [T2](https://github.com/ronarkim-max/RENAT-AI/blob/86a43044c7c46cdd41672b77889d32cec7f308eb/research/genesis/fc/t2-2026-12-11/RESULTS.md): ORPO 120쌍/15 step, 로그 오즈 신호 거의 움직이지 않음, 기각. 단순 데이터 확대 전에 선호 신호 실측.
+- [T3](https://github.com/ronarkim-max/RENAT-AI/blob/86a43044c7c46cdd41672b77889d32cec7f308eb/research/genesis/fc/t3-law-2026-12-11/RESULTS.md): 자체 발견 400행, 기반 0/60→8/60(13.3%, CI 6.9–24.2%). 문법 100%, 통과 시 범주 일치 0.83. 실패는 passthrough 23, not_steerable 19, dead 10. GBNF 기반 및 모델 씨앗 탐색 대조 결과 확인 필요. 개발 신호이며 승격/프론티어 우위 아님.
+- [TC-01](https://github.com/ronarkim-max/RENAT-AI/blob/86a43044c7c46cdd41672b77889d32cec7f308eb/research/genesis/tc/library-learning-2026-12-11/README.md): 동일 20 seed의 L0+L1 vs 기본 탐색 이륙 중앙값 3800 vs 7700회(p=0.0022), L2 유의 추가 이득 미확인. frac/sign 후보가 행동 영역 확장 기준 통과, 기존 문법 조합만으로는 실패. 기술 행동의 다양성≠미학적 우위. v2/v3 문법·평가는 분리 유지.
+- 1660 SUPER 실측 기록: T3 50 step 약 2.6h/3726 MiB, T1e 70 step 약 5.4h/4076 MiB. 새 PC 실행/로컬 변경은 본 문서에서 확인하지 않았다. 현재 작업 HEAD/미푸시·테스트·실험 결과를 먼저 재확인.
+
+### 구현 경계 (현장 확인 후 최소 변경)
+| 기존 위치 | 변경 후보 및 완료 증거 |
+|---|---|
+| genesis/rft.py, backends.py | sample/select/repair 기록을 초기 계획→행동→실행 관측/오류→수정→최종 검증까지 연결. 최종 정답 전용 SFT는 대조군으로 유지. 실패와 성공 모두 재현 가능. |
+| genesis/experience.py, approval.py, datasets.py | 기존 append-only registry/manifest 재사용. episode/step, parent/revision, 모델/도구/환경 버전, 관측 및 artifact hash, 비용, split/family, 권리/승인, verifier 버전 연결. raw model/external/dream/run의 자동 학습 금지 유지; 적법하게 승인된 검증 파생 기록만 내보냄. |
+| genesis/world.py, compile.py, bench.py, experiment.py, sandbox.py | 기존 Creative World/IR/개발 오라클을 환경으로 사용. reset/step/observe/terminate에 해당하는 얇은 계약만 필요 시 추가. 변경은 실험 사본에만; 보호된 평가기·작품·pin·사용자 상태 수정 금지. |
+| genesis/invent.py, law_task.py, library.py, intent_search.py | 개발 가족에서 diagnose의 실패 유형별 수정쌍 생성. 목표 행동/안정성/조종성/비복제 검증. 모델 씨앗→동일 예산 탐색→검증 발견→학습 순환, 새 의미 연산과 계층 라이브러리의 독립 ablation. |
+| scripts/pc/qlora_train.py, genesis/replay.py | 기존 SFT/QLoRA·resume·계보 재사용. 다중 턴에서 assistant의 행동/수정만 loss, 관측/도구/시스템 토큰은 mask. tokenization·truncate·loss masking·권리·resume 테스트. 기존 replay 및 분리 adapter 비교 유지. |
+| genesis/model.py, backends.py, compute.py | 단일 기반 공유, 계획/발명/일반 어댑터의 순차 선택 및 구조화된 결과 전달 실험. 동시 활성화는 간섭 대조. 자동 라우팅/복합 과제 성공, 전환 비용·VRAM·지연 검증. 병합(TIES/DARE)·다중 과제 학습은 근거 있을 때만. |
+| genesis/table_link.py, 기존 LCE/ABI | 실제 Table 통합은 P0/P1 및 공통 계약 확인 뒤 실험 작품 복제본에서 관측/렌더/수정 제안 기록. 실제 작품 자동 변경/사용자 대리 승인 금지. Table은 정본/실행/편집 권한 유지. |
+| genesis/evalproc.py, scripts/split_metrics.py, tests | 잠금 평가를 변경하지 않고 새 독립 평가 담당·개발 진단·재현/회귀 검사를 추가. 기존 실험/릴리스 승격 경로 유지. |
+
+### 실행과 반증
+1. 최신 branch/dirty worktree, 기존 미완료 T3 seeded-search/GBNF·TC 포화/연산 확장 및 통합 작품 결과를 확인한다. 기존 결과를 덮어쓰지 않는다. 개발 환경의 실패/수정 전후 상태 재현, 권리/누출 및 자원 스모크부터.
+2. 학습 전 기존 학생을 대상으로 개발 가족의 최종답 1회, 동일 하네스+수정, oracle/search 기준선을 확보. 200~500개는 기존 FC 파일럿 제안이며 강제 규모 아님. 먼저 적은 표본으로 기록/실행/학습 경로 테스트; 데이터는 독립된 개발 가족에서 생성. 잠금 문제·정답·세부 grader 피드백을 학습/탐색/교사에 제공하지 않음. 관측 가능한 compile/dry-run/개발 oracle 피드백만 허용.
+3. 같은 초기 모델·하네스·가족·총 assistant 학습 토큰/steps/계산량을 가능한 통제해 무학습, 최종답 SFT, 다중 단계 궤적 SFT, 실패→수정 SFT를 비교; 차이는 기록. 첫 시도와 동일 예산 내 복구를 분리. 성공한 궤적만 학습한다는 뜻이 아니라, 검증된 실패 진단과 수정 행동을 포함한다. 하네스만의 개선은 시스템 성과. 실패/부적합은 보존하되 자동 학습하지 않음.
+4. FC/TC expert iteration: plain 탐색, library 탐색, GBNF 기반 모델 seed, T3 seed를 동일 평가/토큰/시간 예산으로 비교하고 씨앗 비용도 계산. 실제 가속·새 발견·모델 독립 성능이 개선될 때만 재학습, 독립 가족/seed로 반복(기존 H3 3주기 기준). 발명 속도와 도달 공간 분리. 기존 깊이 제한/문법/오라클은 버전 고정.
+5. 분리 어댑터의 복합 과제 전이부터 측정: plan→law→검증→plan 수정과 명시적 단일 라우팅/동시 활성/기반 비교. 시스템 정보 전달과 모델 가중치 전이를 분리.
+6. 실제 Table 작품 복제본에서 기술/인과 검사, 렌더, 사용자 승인·AQB/ACS 블라인드 평가를 연결. 실제 작품의 예술적 가치는 자동 보상 하나로 환원하지 않는다.
+7. RLVR는 위 SFT/검색 대조가 충분하고 보상 해킹·검증 독립성을 시험할 수 있을 때만; 온라인 RL은 자원·승인·실용성 확인 후. 로짓 증류는 접근/라이선스/호환 tokenizer 또는 정당화된 분포 정렬을 검증한 공개 가중치 모델에서 작은 대조부터. 외부 API의 내부 사고/로짓 무단 추출 및 서비스 약관 우회 금지. MoE/구조 변경은 실측 병목이 있을 때.
+8. 기존 6GB/24GB 파일럿 상한 및 PC 승인 범위를 유지하고 이전 사용량도 확인. 새 유료 자원 0원 기본. 중단/실패도 기록; GPU 작업은 체크포인트/resume·시간 상한·메모리 측정 후 실행. 외부 교사·새 모델 없이 자체 오라클부터 가능.
+
+### 평가/승격
+첫 시도 유효율, 전체 품질 및 유효 시 품질(공통 유효 사례 짝비교 포함), 복구율/수정당 비용, 미지 가족 일반화, 법칙 통과·목표 일치·다양성·탐색 효율, 양쪽 망각 탐침, 실제 작품 품질, 동일 조건 최신 프론티어 격차를 분리. 동일 greedy 재측정은 독립 표본으로 세지 않음. 기존 잠금 V2 및 봉인 P1의 해시·기준·정답을 수정하거나 소급 판정하지 않는다. 신규 확증 세트는 독립 평가 담당이 사람 브리프와 가족을 새로 구성, 사전등록 후 읽기 분리. 기존 FC-02 승격·권리·안전·회귀·비용 조건 및 AQB/ACS 유지. 개선 없는 후보는 기각/보류하고 기존 체크포인트로 복귀. 결과는 기존 experiments/failures/findings/model-lineage 및 해당 실행 폴더에 남긴다. 신경망 향상·시스템 향상·전문 작품 우위는 별도 주장이다.
+
 ## TC-001 연계 (2026-12-09)
 [창의성 초월 파일럿](TRANSFORMATIONAL_CREATIVITY.md)을 H4의 작품 기반 확장으로 사용한다. 기존 DSP/노드 기준선과 P0~P5 우선순위를 보존하고 규칙 변형·자체 발견·인간 평가가 실제 효과를 보일 때 학습 실험을 확대한다. 신규 예산이나 실측 완료 아님.
 2026-12-08 / [FC-01 전략](FRONTIER_CONTINUITY.md)의 실행 명세. 아래 일정·숫자는 초기 파일럿의 제안 상한/사전등록 후보이지 성능 예측, 자동 비용 승인 또는 기존 잠금 평가 기준 변경이 아니다. 실제 수행은 승인된 자원, 권리, P0~P5 우선순위 내에서만. 구현/학습/실측 미완료.

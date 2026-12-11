@@ -1,5 +1,8 @@
 # FC-01 — Frontier Continuity & Selective Superiority
 
+## 2026-12-11 — 환경·경험 기반 지속 추격
+[실행 개편](research/development-plan/FRONTIER_EXECUTION.md#2026-12-11--실행-경험-기반-지능-발전-fc-02--tc-01): 외부 기술 선별뿐 아니라 자체 Creative World의 반복 실행·오류 수정·발견으로 검증된 데이터를 생산한다. 외부/자체/혼합 및 학습 없는 동일 하네스 대조, 실제 비용·일반화·회귀를 유지한다. MAI Code 2 계열에서 관찰한 환경 학습/대규모 rollout/로짓 증류는 원리 참고이지 2.1 상승의 원인이나 RENAT 우위의 증거가 아니다.
+
 ## TC-01 — 창의적 우위의 별도 검증
 [TC-01](research/development-plan/TRANSFORMATIONAL_CREATIVITY.md)은 FC-02 H4를 실제 예술 작품의 변혁적 창의성·품질·다양성으로 확장한다. 기술 능력과 창의성 격차를 분리 추적하며 동일 도구/예산의 참조군과 비교한다. 프론티어의 미학적 열위를 전제하지 않는다.
 
