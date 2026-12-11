@@ -1,0 +1,45 @@
+{
+ "tool": "stitch_core 0.1.29 (MIT)",
+ "abstractions": [
+  {
+   "name": "fn_0",
+   "arity": 0,
+   "body": "(sub (min (tanh u) (max x x)) (sub x (min u x)))"
+  },
+  {
+   "name": "fn_1",
+   "arity": 0,
+   "body": "(mul u (sub (min x k) (min k x)))"
+  },
+  {
+   "name": "fn_2",
+   "arity": 0,
+   "body": "(neg (sub (sub x x) (tanh x)))"
+  },
+  {
+   "name": "fn_3",
+   "arity": 0,
+   "body": "(sub (max u (min k u)) (sin (max k x)))"
+  },
+  {
+   "name": "fn_4",
+   "arity": 1,
+   "body": "(#0 x x)"
+  },
+  {
+   "name": "fn_5",
+   "arity": 0,
+   "body": "(min (sub (abs x) x) (tanh u))"
+  },
+  {
+   "name": "fn_6",
+   "arity": 1,
+   "body": "(#0 x u)"
+  },
+  {
+   "name": "fn_7",
+   "arity": 1,
+   "body": "(#0 u x)"
+  }
+ ]
+}
