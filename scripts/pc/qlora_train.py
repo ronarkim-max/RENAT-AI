@@ -89,6 +89,8 @@ def main():
     ap.add_argument("--init-adapter", default=None, help="continue training this LoRA adapter (same r/targets)")
     ap.add_argument("--cpu-test", action="store_true", help="code-path test on CPU, no quantization (tiny random model)")
     ap.add_argument("--max-seqs", type=int, default=0, help="smoke test: stop after this many sequences")
+    ap.add_argument("--save-every", type=int, default=10, help="checkpoint every N optimizer steps to <out>/ckpt (0 = off)")
+    ap.add_argument("--die-after-step", type=int, default=0, help=argparse.SUPPRESS)  # resume test only
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     rows = check_data(a.data)
@@ -197,7 +199,30 @@ def main():
     if not a.cpu_test:
         torch.cuda.reset_peak_memory_stats()
         print(json.dumps({"vram_after_load_mib": round(torch.cuda.memory_allocated() / 2**20)}), flush=True)
-    for i in range(total):
+    ck = Path(a.out) / "ckpt"
+    i0 = 0
+    if a.save_every and (ck / "state.pt").exists():
+        # Resume (F-023: a host app restart killed a 4.6 h run at step 61/70 with nothing saved).
+        from peft import set_peft_model_state_dict
+        from safetensors.torch import load_file
+        st = torch.load(ck / "state.pt", map_location="cpu", weights_only=False)
+        set_peft_model_state_dict(model, load_file(str(ck / "adapter_model.safetensors")))
+        for p_ in model.parameters():
+            if p_.requires_grad:
+                p_.data = p_.data.float()
+        opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=a.lr, weight_decay=0.0)
+        sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / 3) * max(0.1, 1 - s / max(1, steps)))
+        opt.load_state_dict(st["opt"])
+        sched.load_state_dict(st["sched"])
+        scaler.load_state_dict(st["scaler"])
+        random.setstate(st["py_random"])
+        torch.set_rng_state(st["torch_rng"])
+        if st.get("cuda_rng") is not None:
+            torch.cuda.set_rng_state(st["cuda_rng"])
+        order, log, i0 = st["order"], st["log"], st["i"]
+        t0 -= st["elapsed"]
+        print(json.dumps({"resumed_from_step": len(log), "sequence": i0}), flush=True)
+    for i in range(i0, total):
         if not order:
             order = list(range(len(data)))
             random.shuffle(order)
@@ -228,8 +253,21 @@ def main():
             run = 0.0
             if not all(math.isfinite(e["loss"]) for e in log[-1:]):
                 raise SystemExit("non-finite loss")
+            if a.save_every and len(log) % a.save_every == 0 and i + 1 < total:
+                ck.mkdir(parents=True, exist_ok=True)
+                model.save_pretrained(ck)
+                torch.save({"opt": opt.state_dict(), "sched": sched.state_dict(), "scaler": scaler.state_dict(),
+                            "py_random": random.getstate(), "torch_rng": torch.get_rng_state(),
+                            "cuda_rng": None if a.cpu_test else torch.cuda.get_rng_state(), "order": list(order), "log": log, "i": i + 1,
+                            "elapsed": time.time() - t0}, ck / "state.tmp")
+                os.replace(ck / "state.tmp", ck / "state.pt")
+            if a.die_after_step and len(log) == a.die_after_step:
+                raise SystemExit("test: simulated crash")
     out = Path(a.out)
     model.save_pretrained(out)
+    if ck.exists():  # finished: a later run into the same directory must start fresh, not resume
+        import shutil
+        shutil.rmtree(ck)
     tok.save_pretrained(out)
     info = {"examples": len(rows), "kept": len(data), "lora_on": lora_names, "max_len": max(len(d[1][0]) for d in data), "pairs": sum(d[0] == "pair" for d in data), "sequences": total, "optimizer_steps": len(log), "trainable_params": trainable,
             "vram_peak_mib": None if a.cpu_test else round(torch.cuda.max_memory_allocated() / 2**20), "seconds": round(time.time() - t0, 1),
