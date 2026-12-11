@@ -8,9 +8,12 @@ from genesis import invent, library
 OUT, SEEDS = sys.argv[1], [int(x) for x in sys.argv[2].split(",")]
 BUDGET, P, TAKEOFF = 15000, 0.25, 12
 mined = library.mine(library.laws_from_rows("research/genesis/fc/t3-law-2026-12-11/t3-law-train.jsonl"))
-out = {"budget": BUDGET, "takeoff_cells": TAKEOFF, "runs": {}}
+import os
+out = json.load(open(OUT)) if os.path.exists(OUT) else {"budget": BUDGET, "takeoff_cells": TAKEOFF, "runs": {}}
 for seed in SEEDS:
     for arm, lib in (("A_plain", None), ("B_mined", mined)):
+        if f"{arm}/{seed}" in out["runs"]:
+            continue
         trace = []
         log = lambda s: trace.append(json.loads(s))  # noqa: E731
         if lib is None:
