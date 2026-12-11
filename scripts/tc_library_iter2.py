@@ -23,11 +23,12 @@ if not os.path.exists(lpath):
 L1 = [{"pattern": library._tup(json.loads(x["pattern"]))} for x in json.load(open(lpath))["L1"]]
 out = json.load(open(OUT)) if os.path.exists(OUT) else {"runs": {}}
 for seed in SEEDS:
-    for arm in ("L0", "L0+L1"):
+    for arm in (os.environ.get("ARMS", "L0,L0+L1").split(",")):
         if f"{arm}/{seed}" in out["runs"]:
             continue
         trace = []
-        ctx = library.use_library(L0, P) if arm == "L0" else library.use_layered_library(L0, L1, P)
+        ctx = (library.use_library([], 0.0) if arm == "plain" else library.use_library(L0, P) if arm == "L0"
+               else library.use_layered_library(L0, L1, P))
         with ctx:
             res = invent.search(BUDGET, seed, log=lambda s: trace.append(json.loads(s)))
         t = next((x["it"] for x in trace if x["cells"] >= TAKEOFF), None)
