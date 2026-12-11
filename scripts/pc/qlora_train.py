@@ -42,6 +42,12 @@ def check_data(path):
             elif roles == ["user", "assistant"]:
                 if "replay" not in (r.get("provenance") or {}).get("source", ""):
                     raise SystemExit("system-less rows are only allowed for replay")
+            elif (len(roles) >= 5 and roles[:2] == ["system", "user"] and roles[-1] == "assistant"
+                  and all(x == ("assistant" if k % 2 == 0 else "user") for k, x in enumerate(roles[2:]))):
+                # execution trajectory: system, task, then assistant action / observation pairs, ending on an action
+                for m in r["messages"][2:]:
+                    if m["role"] == "assistant" and m.get("loss", True):
+                        json.loads(m["content"])  # every trained action must be a law/plan JSON
             else:
                 raise SystemExit("wrong chat format")
         if not (r.get("provenance") or {}).get("curator"):
@@ -159,11 +165,20 @@ def main():
         return p_ids + a_ids, len(a_ids)
 
     def encode(r):
+        """One example per loss-bearing assistant turn. Multi-turn rows (execution trajectories): each assistant turn is
+        encoded with the history exactly as the server renders it at that turn; turns marked "loss": false (e.g. the
+        model's own failed first attempt) and every observation/system/user token carry no loss."""
         if "rejected" in r:
-            return ("pair", enc1(r["messages"][:2], r["chosen"]), enc1(r["messages"][:2], r["rejected"]))
-        return ("sft", enc1(r["messages"][:-1], r["messages"][-1]["content"]), None)
+            return [("pair", enc1(r["messages"][:2], r["chosen"]), enc1(r["messages"][:2], r["rejected"]))]
+        ms = r["messages"]
+        out = []
+        for i, m in enumerate(ms):
+            if m["role"] == "assistant" and m.get("loss", i == len(ms) - 1):
+                hist = [{"role": x["role"], "content": x["content"]} for x in ms[:i]]
+                out.append(("sft", enc1(hist, m["content"]), None))
+        return out
 
-    enc_all = [encode(r) for r in rows]
+    enc_all = [e for r in rows for e in encode(r)]
     data = [d for d in enc_all if len(d[1][0]) <= a.seq and (d[2] is None or len(d[2][0]) <= a.seq)]
     pref_log = []
 

@@ -351,6 +351,7 @@ def main(argv=None):
     le.add_argument("--manifest", default="qwen3.8-27b")
     le.add_argument("--grammar", action="store_true", help="baseline: constrain decoding to the bounded form (llama.cpp GBNF)")
     le.add_argument("--grammar-version", type=int, default=2, choices=[2, 3], help="3 = with frac/sign (adopted by experience)")
+    le.add_argument("--repair", type=int, default=0, help="revisions allowed after the first attempt, with the oracle's observation")
     le.add_argument("--out", required=True)
     ls_ = sub.add_parser("law-sample", help="T3 loop: free proposals from training-split prompts (seeds for the invention search)")
     ls_.add_argument("--url", default="http://127.0.0.1:8080/v1")
@@ -503,7 +504,7 @@ def main(argv=None):
                                  chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
         be.load()
         targets = [json.loads(x) for x in Path(a.targets).read_text("utf-8").splitlines() if x.strip()]
-        rep = law_task.run_eval(be, targets, a.n, grammar=a.grammar, version=a.grammar_version)
+        rep = law_task.run_eval(be, targets, a.n, grammar=a.grammar, version=a.grammar_version, repair=a.repair)
         rep["grammar_constrained"] = a.grammar
         rep["grammar_version"] = a.grammar_version
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)

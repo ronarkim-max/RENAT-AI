@@ -169,31 +169,63 @@ def rows_from_accepted(accepted: list[dict], seed: int = 0, version: int = 2) ->
     return train, ev
 
 
-def run_eval(backend, targets: list[dict], n: int, seed: int = 0, grammar: bool = False, version: int = 2) -> dict:
+def _extract(txt: str) -> str:
+    txt = txt.strip().strip("`")
+    if txt.startswith("json"):
+        txt = txt[4:]
+    i, j = txt.find("{"), txt.rfind("}")
+    return txt[i:j + 1] if i >= 0 else txt
+
+
+def run_eval(backend, targets: list[dict], n: int, seed: int = 0, grammar: bool = False, version: int = 2, repair: int = 0) -> dict:
+    """First attempt, then (repair > 0) up to `repair` revisions with the environment's observation (oracle stage
+    and behaviour mismatch, genesis.repair.observe) — the same harness for every model. Round-0 metrics are the
+    first-attempt result; final metrics include the repairs."""
     import random
+    from . import repair as rep_mod
     rng = random.Random(seed)
     pick = rng.sample(targets, min(n, len(targets)))
     B = np.array(list(invent.builtin_descriptors().values()))
+    ops = ops_for(version)
     rows = []
     for t in pick:
-        try:
-            txt = backend.chat([{"role": "system", "content": system_for(version)}, {"role": "user", "content": t["target"]}], max_tokens=600,
-                               temperature=0.0, extra={"grammar": gbnf(ops_for(version))} if grammar else None)
-            txt = txt.strip().strip("`")
-            if txt.startswith("json"):
-                txt = txt[4:]
-            i, j = txt.find("{"), txt.rfind("}")
-            txt = txt[i:j + 1] if i >= 0 else txt
-        except Exception as e:  # noqa: BLE001
-            txt = f"error: {e}"
-        v = verify(txt, t["desc"], B, ops_for(version))
-        rows.append({"combo": t["combo"], "answer": txt[:600], **v})
+        msgs = [{"role": "system", "content": system_for(version)}, {"role": "user", "content": t["target"]}]
+        hist = []
+        for rnd in range(repair + 1):
+            try:
+                txt = _extract(backend.chat(msgs, max_tokens=600, temperature=0.0, extra={"grammar": gbnf(ops)} if grammar else None))
+            except Exception as e:  # noqa: BLE001
+                txt = f"error: {e}"
+            v = verify(txt, t["desc"], B, ops)
+            hist.append({"answer": txt[:600], **v})
+            done = v.get("oracle") and v.get("category_match") == 1.0
+            if done or rnd == repair:
+                break
+            if v.get("grammar"):
+                L = json.loads(txt)
+                L = {"n": int(L["n"]), "f": [_tup(f) for f in L["f"]], "out": _tup(L["out"]), "scale": float(L["scale"])}
+                obs = rep_mod.observe(L, t["desc"])[1]
+            elif v.get("parsed"):
+                obs = f"Grammar check failed: {v.get('error')}. Answer with ONE JSON law in the bounded form."
+            else:
+                obs = "The answer was not a JSON object. Answer with ONE JSON law in the bounded form."
+            msgs = msgs + [{"role": "assistant", "content": txt}, {"role": "user", "content": "Execution result. " + obs}]
+        best = max(hist, key=lambda h: (bool(h.get("oracle")), h.get("category_match") or 0))
+        rows.append({"combo": t["combo"], **{k: v for k, v in hist[0].items()}, "rounds": len(hist), "final": best,
+                     "history": hist if repair else None})
     k = len(rows)
     passed = [r for r in rows if r.get("oracle")]
+    fin = [r["final"] for r in rows]
+    fpass = [f for f in fin if f.get("oracle")]
     return {"n": k, "parsed": sum(r.get("parsed", False) for r in rows) / k, "grammar": sum(bool(r.get("grammar")) for r in rows) / k,
             "oracle_pass": len(passed) / k,
             "category_match_given_pass": float(np.mean([r["category_match"] for r in passed])) if passed else None,
-            "novelty_given_pass": float(np.mean([r["novelty"] for r in passed])) if passed else None, "rows": rows}
+            "novelty_given_pass": float(np.mean([r["novelty"] for r in passed])) if passed else None,
+            "repair_rounds_max": repair,
+            "final_oracle_pass": len(fpass) / k if repair else None,
+            "final_category_match_given_pass": float(np.mean([f["category_match"] for f in fpass])) if (repair and fpass) else None,
+            "recovered": sum(1 for r in rows if not r.get("oracle") and r["final"].get("oracle")) if repair else None,
+            "rows": rows}
 
 
 def sample_proposals(backend, prompts: list[str], n: int, seed: int, temperature: float, out_path: str, grammar: bool = False) -> dict:
