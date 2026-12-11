@@ -38,7 +38,12 @@ def check_data(path):
             json.loads(r["rejected"])
         else:
             if roles == ["system", "user", "assistant"]:
-                json.loads(r["messages"][2]["content"])  # skill row: assistant turn must be a plan_v2 / law JSON
+                if str((r.get("provenance") or {}).get("representation", "")).startswith("cps"):
+                    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+                    from genesis import compact  # skill row in the compact plan surface: must lower to plan_v2
+                    compact.from_compact(r["messages"][2]["content"])
+                else:
+                    json.loads(r["messages"][2]["content"])  # skill row: assistant turn must be a plan_v2 / law JSON
             elif roles == ["user", "assistant"]:
                 if "replay" not in (r.get("provenance") or {}).get("source", ""):
                     raise SystemExit("system-less rows are only allowed for replay")
