@@ -74,6 +74,26 @@ def typed_slots(plan: dict) -> tuple[list[str], list[str]]:
     return outs, ins
 
 
+def _cycle_choices(wiring: dict) -> dict:
+    """{input: chosen output} pairs whose node edge lies inside a strongly connected component (i.e. on a cycle)."""
+    node = lambda x: x.split(".")[0]  # noqa: E731
+    g = {}
+    for dst, src in wiring.items():
+        g.setdefault(node(src), set()).add(node(dst))
+
+    def reach(a, b):
+        seen, st = set(), [a]
+        while st:
+            x = st.pop()
+            if x == b:
+                return True
+            if x not in seen:
+                seen.add(x)
+                st.extend(g.get(x, ()))
+        return False
+    return {dst: src for dst, src in wiring.items() if reach(node(dst), node(src))}
+
+
 class OpenAICompatBackend:
     """runtime='llama.cpp' or 'vllm'. base_url like http://127.0.0.1:8080/v1 (loopback only by default)."""
 
@@ -210,25 +230,36 @@ class OpenAICompatBackend:
                 {"role": "user", "content": "Keep these sources, laws and media exactly:\n" + json.dumps(nodes)
                  + "\nNow choose the wiring: for every input port listed in the schema, the output port that should drive it,"
                    " so that the brief's causal story holds."}]
-        body = {"model": self.model, "temperature": self.temperature, "max_tokens": self.max_tokens, "messages": msgs,
-                "response_format": {"type": "json_schema", "json_schema": {"name": "wiring", "schema": schema2, "strict": True}}}
-        data = self._post("/chat/completions", body)
-        self.calls += 1
-        u = data.get("usage") or {}  # stage-2 tokens count too (first run 12-12 missed them; noted in RESULTS)
-        self.usage["prompt"] += int(u.get("prompt_tokens", 0))
-        self.usage["completion"] += int(u.get("completion_tokens", 0))
-        try:
-            wiring = json.loads(data["choices"][0]["message"]["content"])
-        except Exception as e:  # noqa: BLE001
-            self.typed_log.append({"stage": 2, "error": err1[:200], "typed": "wiring not JSON"})
-            raise ContractError(f"typed wiring not JSON: {e}") from e
-        plan2 = dict(nodes, routes=[[src, dst] for dst, src in wiring.items()])
-        try:
-            world.execute(compile_plan(plan2, duration_s=0.5))
-        except (ContractError, KeyError, ValueError, TypeError) as e:
-            self.typed_log.append({"stage": 2, "error": err1[:200], "typed": f"still invalid: {type(e).__name__}: {str(e)[:150]}"})
-            raise ContractError(f"typed wiring failed: {e}") from e
-        self.typed_log.append({"stage": 2, "error": err1[:200], "typed": "fixed"})
+        retries = 2 if getattr(self, "typed_cycle", False) else 0
+        for attempt in range(retries + 1):
+            schema2 = {"type": "object", "additionalProperties": False, "properties": props, "required": list(ins)}
+            body = {"model": self.model, "temperature": self.temperature, "max_tokens": self.max_tokens, "messages": msgs,
+                    "response_format": {"type": "json_schema", "json_schema": {"name": "wiring", "schema": schema2, "strict": True}}}
+            data = self._post("/chat/completions", body)
+            self.calls += 1
+            u = data.get("usage") or {}  # stage-2 tokens count too (first run 12-12 missed them; noted in RESULTS)
+            self.usage["prompt"] += int(u.get("prompt_tokens", 0))
+            self.usage["completion"] += int(u.get("completion_tokens", 0))
+            try:
+                wiring = json.loads(data["choices"][0]["message"]["content"])
+            except Exception as e:  # noqa: BLE001
+                self.typed_log.append({"stage": 2, "error": err1[:200], "typed": "wiring not JSON"})
+                raise ContractError(f"typed wiring not JSON: {e}") from e
+            plan2 = dict(nodes, routes=[[src, dst] for dst, src in wiring.items()])
+            try:
+                world.execute(compile_plan(plan2, duration_s=0.5))
+                break
+            except (ContractError, KeyError, ValueError, TypeError) as e:
+                banned = _cycle_choices(wiring) if (attempt < retries and "cycle" in str(e)) else {}
+                if not banned:
+                    self.typed_log.append({"stage": 2, "error": err1[:200], "attempts": attempt + 1,
+                                           "typed": f"still invalid: {type(e).__name__}: {str(e)[:150]}"})
+                    raise ContractError(f"typed wiring failed: {e}") from e
+                # Tc: remove exactly the choices that closed a cycle from those inputs' types, then decode again
+                for i, src in banned.items():
+                    keep = [o for o in props[i]["enum"] if o != src]
+                    props[i] = {"enum": keep or props[i]["enum"]}
+        self.typed_log.append({"stage": 2, "error": err1[:200], "typed": "fixed", "attempts": attempt + 1})
         return plan2
 
     def plan_cps(self, brief: str, *, rules: bool = False, schema: bool = True) -> dict:
