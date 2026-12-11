@@ -259,3 +259,29 @@ class TestLawCheckParity(unittest.TestCase):
         self.assertEqual(mism[:3], [])
         self.assertGreater(sum(w is None for w in want), 300)
         self.assertGreater(sum(w is not None for w in want), 300)
+
+
+@unittest.skipUnless(BIN.exists(), "rust binary not built")
+class TestLawSimExtendedOps(unittest.TestCase):
+    def test_extended_unary_ops_parity(self):
+        """Candidate operators (frac, sign, gauss, step): Rust law-sim equals the Python interpreter."""
+        import numpy as np
+        from genesis import invent
+        r = random.Random(5)
+        old = list(invent.GEN_OPS1)
+        invent.GEN_OPS1[:] = invent.OPS1 + invent.OPS1_EXT
+        try:
+            t = np.arange(invent.N) * invent.DT
+            n_cmp = 0
+            for _ in range(60):
+                law = invent.random_law(r)
+                py = {k: invent.simulate(law, f(t)) for k, f in invent.DRIVES.items()}
+                rs = invent._sim_all(law, t)
+                for k in py:
+                    self.assertEqual(py[k] is None, rs[k] is None)
+                    if py[k] is not None:
+                        self.assertLess(float(np.max(np.abs(py[k] - rs[k]))), 1e-6)
+                        n_cmp += 1
+            self.assertGreater(n_cmp, 50)
+        finally:
+            invent.GEN_OPS1[:] = old

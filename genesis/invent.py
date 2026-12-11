@@ -20,6 +20,13 @@ import numpy as np
 
 DT, N = 0.01, 600  # 6 s at 100 Hz control rate
 OPS1 = ["sin", "tanh", "neg", "sq", "abs"]
+# Candidate operator extensions (12-11): semantics the closed grammar cannot express exactly (a wrap, a sign, a bump,
+# a threshold). Not part of the T3 grammar; the generator uses them only when GEN_OPS1 is extended for an experiment.
+OPS1_EXT = ["frac", "sign", "gauss", "step"]
+GEN_OPS1 = list(OPS1)
+_OP1_FN = {"sin": np.sin, "tanh": np.tanh, "neg": np.negative, "sq": np.square, "abs": np.abs,
+           "frac": lambda x: x - np.floor(x), "sign": np.sign, "gauss": lambda x: np.exp(-np.square(x)),
+           "step": lambda x: (np.asarray(x) > 0).astype(float) if np.ndim(x) else float(x > 0)}
 OPS2 = ["add", "sub", "mul", "max", "min"]
 
 
@@ -32,7 +39,7 @@ def rand_expr(rng: random.Random, nvars: int, depth: int = 3):
             return ("u",)
         return ("c", round(rng.uniform(-2, 2), 2))
     if rng.random() < 0.35:
-        return (rng.choice(OPS1), rand_expr(rng, nvars, depth - 1))
+        return (rng.choice(GEN_OPS1), rand_expr(rng, nvars, depth - 1))
     return (rng.choice(OPS2), rand_expr(rng, nvars, depth - 1), rand_expr(rng, nvars, depth - 1))
 
 
@@ -44,9 +51,8 @@ def ev(e, s, u):
         return u
     if t == "c":
         return e[1]
-    if t in OPS1:
-        a = ev(e[1], s, u)
-        return {"sin": np.sin, "tanh": np.tanh, "neg": np.negative, "sq": np.square, "abs": np.abs}[t](a)
+    if t in _OP1_FN:
+        return _OP1_FN[t](ev(e[1], s, u))
     a, b = ev(e[1], s, u), ev(e[2], s, u)
     return {"add": np.add, "sub": np.subtract, "mul": np.multiply, "max": np.maximum, "min": np.minimum}[t](a, b)
 
@@ -59,8 +65,9 @@ def to_py(e) -> str:
         return "u"
     if t == "c":
         return repr(e[1])
-    if t in OPS1:
-        return {"sin": "math.sin({})", "tanh": "math.tanh({})", "neg": "(-{})", "sq": "({})**2", "abs": "abs({})"}[t].format(to_py(e[1]))
+    if t in _OP1_FN:
+        return {"sin": "math.sin({})", "tanh": "math.tanh({})", "neg": "(-{})", "sq": "({})**2", "abs": "abs({})",
+                "frac": "_frac({})", "sign": "_sign({})", "gauss": "math.exp(-({})**2)", "step": "(1.0 if ({}) > 0 else 0.0)"}[t].format(to_py(e[1]))
     a, b = to_py(e[1]), to_py(e[2])
     return {"add": f"({a} + {b})", "sub": f"({a} - {b})", "mul": f"({a} * {b})", "max": f"max({a}, {b})", "min": f"min({a}, {b})"}[t]
 

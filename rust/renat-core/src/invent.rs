@@ -13,7 +13,8 @@ pub enum E {
 }
 
 fn op1(s: &str) -> Option<&'static str> {
-    ["sin", "tanh", "neg", "sq", "abs"].into_iter().find(|x| *x == s)
+    // the last four are candidate extensions (semantics the closed grammar cannot express exactly); see genesis/invent.py
+    ["sin", "tanh", "neg", "sq", "abs", "frac", "sign", "gauss", "step"].into_iter().find(|x| *x == s)
 }
 fn op2(s: &str) -> Option<&'static str> {
     ["add", "sub", "mul", "max", "min"].into_iter().find(|x| *x == s)
@@ -40,7 +41,19 @@ pub fn ev(e: &E, s: &[f64], u: f64) -> f64 {
         E::C(c) => *c,
         E::Un(o, a) => {
             let x = ev(a, s, u);
-            match *o { "sin" => x.sin(), "tanh" => x.tanh(), "neg" => -x, "sq" => x * x, _ => x.abs() }
+            match *o {
+                "sin" => x.sin(),
+                "tanh" => x.tanh(),
+                "neg" => -x,
+                "sq" => x * x,
+                "abs" => x.abs(),
+                "frac" => x - x.floor(),
+                // numpy sign: 0 at 0, NaN stays NaN
+                "sign" => if x.is_nan() { f64::NAN } else if x > 0.0 { 1.0 } else if x < 0.0 { -1.0 } else { 0.0 },
+                "gauss" => (-x * x).exp(),
+                // (x > 0) as float: NaN -> 0 like numpy's comparison
+                _ => if x > 0.0 { 1.0 } else { 0.0 },
+            }
         }
         E::Bin(o, a, b) => {
             let (x, y) = (ev(a, s, u), ev(b, s, u));

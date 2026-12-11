@@ -28,6 +28,14 @@ import math
 import numpy as np
 
 
+def _frac(x):
+    return x - math.floor(x)
+
+
+def _sign(x):
+    return 0.0 if x == 0 else math.copysign(1.0, x)
+
+
 class {cls}:
     def init(self, params, seed):
         self.s = [0.1 + 0.01 * i for i in range({n})]
