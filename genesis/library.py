@@ -118,3 +118,65 @@ def laws_from_rows(path: str) -> list[dict]:
             L = json.loads(json.loads(line)["messages"][-1]["content"])
             laws.append({"n": L["n"], "f": [_tup(f) for f in L["f"]], "out": _tup(L["out"]), "scale": L["scale"]})
     return laws
+
+
+# --- library-aware abstraction (second round): known patterns become atoms before mining -------------------------
+
+def match(p, e) -> bool:
+    if p == HOLE_C:
+        return e[0] == "c"
+    if p == HOLE_V:
+        return e[0] == "var"
+    if not isinstance(e, tuple) or p[0] != e[0] or len(p) != len(e):
+        return False
+    return all(match(a, b) for a, b in zip(p[1:], e[1:]))
+
+
+def rewrite(e, pats: list) -> tuple:
+    """Replace every occurrence of a known pattern by an atom ("@k",) (top-down, largest pattern first)."""
+    for k, p in pats:
+        if match(p, e):
+            return (f"@{k}",)
+    if e[0] in ("c", "var", "u"):
+        return e
+    return (e[0], *[rewrite(x, pats) for x in e[1:]])
+
+
+def mine_over(laws: list[dict], lib: list[dict], k: int = 8, min_size: int = 3, max_size: int = 7) -> list[dict]:
+    """Mine new patterns where known library patterns count as single atoms; returns only patterns that use an atom
+    or are new, each with its expansion rule kept as atoms (expanded at instantiation)."""
+    pats = sorted(enumerate(x["pattern"] for x in lib), key=lambda kp: -psize(kp[1]))
+    known = {x["pattern"] for x in lib}
+    rewritten = [{"f": [("sub", ("mul", ("c", 1.0), ("tanh", rewrite(f[1][2][1], pats))), f[2]) for f in law["f"]],
+                  "out": rewrite(law["out"], pats), "n": law["n"]} for law in laws]
+    cand = mine(rewritten, k=k + len(lib), min_size=min_size, max_size=max_size)
+    out = [x for x in cand if x["pattern"] not in known and x["pattern"][0][:1] != "@"][:k]
+    return out
+
+
+def instantiate_with(p, rng: random.Random, nvars: int, lib_patterns: list):
+    if isinstance(p, tuple) and p and isinstance(p[0], str) and p[0].startswith("@"):
+        return instantiate(lib_patterns[int(p[0][1:])], rng, nvars)
+    if p in (HOLE_C, HOLE_V) or p[0] == "u":
+        return instantiate(p, rng, nvars)
+    return (p[0], *[instantiate_with(x, rng, nvars, lib_patterns) for x in p[1:]])
+
+
+class use_layered_library(use_library):
+    """L0 patterns plus higher-level patterns whose atoms expand to L0 patterns."""
+
+    def __init__(self, l0: list[dict], l1: list[dict], p: float = 0.25):
+        super().__init__(l0 + l1, p)
+        self.l0 = [x["pattern"] for x in l0]
+        self.all = self.lib
+
+    def __enter__(self):
+        orig = self._orig = invent.rand_expr
+        allp, l0, p = self.all, self.l0, self.p
+
+        def rand_expr(rng, nvars, depth=3):
+            if allp and depth > 0 and rng.random() < p:
+                return instantiate_with(rng.choice(allp), rng, nvars, l0)
+            return orig(rng, nvars, depth)
+        invent.rand_expr = rand_expr
+        return self
