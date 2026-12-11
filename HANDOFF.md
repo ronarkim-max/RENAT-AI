@@ -260,3 +260,9 @@
   - L2 포화 실험이 진행 중이다.
   - 다음: 의미가 새로운 연산 계열을 경험으로 선택하고, 상태 구조를 확장한다.
 - **운영:** 라이브러리 생성기의 약 9%가 T3 문법 깊이를 넘는 것을 발견했다. 깊이 제한을 선택 사항으로 추가했고, 기존 실험의 재현성은 유지했다.
+- **12-11 밤 결과 요약:**
+  - **T3:** 사전등록 기준 충족. 처음 보는 행동 조합에서 오라클 통과 13%(기반 0%), 통과한 법칙의 품질은 모든 탐색 기준선보다 높다. [RESULTS](https://github.com/ronarkim-max/RENAT-AI/blob/genesis/integration-01/research/genesis/fc/t3-law-2026-12-11/RESULTS.md)
+  - **라우팅:** 경로별 결과가 단독 서버와 완전히 같다. 어댑터를 합치면 간섭이 크다. [RESULTS](https://github.com/ronarkim-max/RENAT-AI/blob/genesis/integration-01/research/genesis/fc/routing-2026-12-11/RESULTS.md)
+  - **잠금 V2 반복 측정:** greedy라 회차 사이 변동이 거의 없다. 판정력은 사례 수에서 나오므로, 같은 모델 반복은 중단하고 사례를 늘린다.
+  - **의미가 새로운 연산(frac·sign):** 표현 공간을 실제로 넓힌다(칸 25.5 → 33). 닫힌 문법 안의 고차 연산자는 효과가 없었다.
+  - **진행 중 (PC 3882–3885):** T3와 문법 제약 기반 모델의 제안 각 400개, 그리고 문법 제약 기반 law-eval(GBNF 수정 후 재실행). 다음은 `scripts/t3_seeded_search.py`로 씨앗 탐색 비교다(사전등록 완료).
