@@ -245,6 +245,7 @@ def cmd_bench(a) -> dict:
                                  chat_template_kwargs={"enable_thinking": False} if a.no_think else None,
                                  max_tokens=a.max_tokens)
         be.load()
+        be.typed_dag = getattr(a, "typed_dag", False)
         pl = be.planner(rules=a.rules, repair=a.repair, schema=not a.no_schema, typed=getattr(a, "typed", False), cps=getattr(a, "cps", False))
     else:
         raise SystemExit(f"unknown planner {a.planner}")
@@ -303,6 +304,7 @@ def main(argv=None):
     b.add_argument("--rules", action="store_true", help="openai planner: append generic plan rules (condition D)")
     b.add_argument("--repair", type=int, default=0, help="openai planner: repairs from IR gate + dry run (condition E)")
     b.add_argument("--cps", action="store_true", help="openai planner: compact plan surface + GBNF (condition C)")
+    b.add_argument("--typed-dag", action="store_true", help="with --typed: declaration-order (acyclic) wiring enums (condition T2)")
     b.add_argument("--typed", action="store_true", help="openai planner: type-constrained wiring stage on invalid plans (condition T)")
     b.add_argument("--no-schema", action="store_true", help="openai planner: no constrained decoding (condition C off)")
     b.add_argument("--max-tokens", type=int, default=1200, help="openai planner: output token budget (thinking shares it)")

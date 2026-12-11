@@ -194,7 +194,15 @@ class OpenAICompatBackend:
             self.typed_log.append({"stage": 1, "error": err1[:200], "typed": f"nodes invalid: {str(e)[:150]}"})
             raise ContractError(err1) from e
         node_ids = lambda x: x.split(".")[0]  # noqa: E731
-        props = {i: {"enum": [o for o in outs if node_ids(o) != node_ids(i)] or outs} for i in ins}
+        if getattr(self, "typed_dag", False):
+            # T2: an input may only be driven by a node declared before it (SSA-like order), so the wiring is a DAG
+            # by construction: the 20/28 'cycle in IR graph' failures of T cannot occur.
+            order = {}
+            for x in [s["id"] for s in plan.get("sources", [])] + [lw["id"] for lw in plan.get("laws", [])] + [m["id"] for m in plan.get("media", [])]:
+                order.setdefault(x, len(order))
+            props = {i: {"enum": [o for o in outs if order[node_ids(o)] < order[node_ids(i)]] or ["__none__"]} for i in ins}
+        else:
+            props = {i: {"enum": [o for o in outs if node_ids(o) != node_ids(i)] or outs} for i in ins}
         schema2 = {"type": "object", "additionalProperties": False, "properties": props, "required": list(ins)}
         nodes = {k: v for k, v in plan.items() if k != "routes"}
         msgs = [{"role": "system", "content": SYSTEM + (self.PLAN_RULES if rules else "")}, {"role": "user", "content": brief},
@@ -206,6 +214,9 @@ class OpenAICompatBackend:
                 "response_format": {"type": "json_schema", "json_schema": {"name": "wiring", "schema": schema2, "strict": True}}}
         data = self._post("/chat/completions", body)
         self.calls += 1
+        u = data.get("usage") or {}  # stage-2 tokens count too (first run 12-12 missed them; noted in RESULTS)
+        self.usage["prompt"] += int(u.get("prompt_tokens", 0))
+        self.usage["completion"] += int(u.get("completion_tokens", 0))
         try:
             wiring = json.loads(data["choices"][0]["message"]["content"])
         except Exception as e:  # noqa: BLE001
