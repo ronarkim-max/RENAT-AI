@@ -1,0 +1,54 @@
+{
+ "source": "L0+L1 (capped) search seed 301, 15000",
+ "accepted": 4526,
+ "L2": [
+  {
+   "pattern": "[\"add\", [\"mul\", [\"?v\"], [\"add\", [\"?v\"], [\"u\"]]], [\"?v\"]]",
+   "laws": 977,
+   "size": 7,
+   "score": 5862
+  },
+  {
+   "pattern": "[\"abs\", [\"mul\", [\"sin\", [\"?v\"]], [\"sin\", [\"u\"]]]]",
+   "laws": 251,
+   "size": 6,
+   "score": 1255
+  },
+  {
+   "pattern": "[\"min\", [\"max\", [\"?v\"], [\"u\"]], [\"max\", [\"?v\"], [\"?v\"]]]",
+   "laws": 203,
+   "size": 7,
+   "score": 1218
+  },
+  {
+   "pattern": "[\"sin\", [\"sub\", [\"add\", [\"?c\"], [\"?v\"]], [\"neg\", [\"?v\"]]]]",
+   "laws": 186,
+   "size": 7,
+   "score": 1116
+  },
+  {
+   "pattern": "[\"sub\", [\"sq\", [\"?v\"]], [\"abs\", [\"?c\"]]]",
+   "laws": 203,
+   "size": 5,
+   "score": 812
+  },
+  {
+   "pattern": "[\"add\", [\"@0\"], [\"sq\", [\"tanh\", [\"u\"]]]]",
+   "laws": 191,
+   "size": 5,
+   "score": 764
+  },
+  {
+   "pattern": "[\"tanh\", [\"min\", [\"?v\"], [\"abs\", [\"u\"]]]]",
+   "laws": 182,
+   "size": 5,
+   "score": 728
+  },
+  {
+   "pattern": "[\"max\", [\"?v\"], [\"?c\"]]",
+   "laws": 255,
+   "size": 3,
+   "score": 510
+  }
+ ]
+}
