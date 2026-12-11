@@ -1,0 +1,1144 @@
+{
+ "heldout": null,
+ "general": {
+  "n": 40,
+  "accuracy": 0.9,
+  "rows": [
+   {
+    "id": "gp00",
+    "ok": true,
+    "got": 1,
+    "answer": 1,
+    "text": "You start with 7 boxes of apples, which equals $7 \\times 10 = 70$ apples. After giving away 69 apples, you have $70 - 69 = 1$ apple remaining.\n\nAnswer: 1"
+   },
+   {
+    "id": "gp01",
+    "ok": true,
+    "got": 26,
+    "answer": 26,
+    "text": "먼저 12 명이 420 개의 사탕을 똑같이 나누면 한 명당 $420 \\div 12 = 35$ 개를 받습니다. 그 후 각자가 9 개를 먹으면 한 명당 남는 사탕 수는 $35 - 9 = 26$ 개가 됩니다.\n\nAnswer: 26"
+   },
+   {
+    "id": "gp02",
+    "ok": true,
+    "got": 271,
+    "answer": 271,
+    "text": "The train travels 17 km/h for 11 hours, covering $17 \\times 11 = 187$ km. It then travels an additional 84 km. Adding these together: $187 + 84 = 271$ km.\nAnswer: 271"
+   },
+   {
+    "id": "gp03",
+    "ok": true,
+    "got": 452,
+    "answer": 452,
+    "text": "38과 8의 곱은 304입니다. 304에서 78을 빼면 226이 되고, 226을 2로 곱하면 452가 됩니다.\nAnswer: 452"
+   },
+   {
+    "id": "gp04",
+    "ok": true,
+    "got": 262,
+    "answer": 262,
+    "text": "You buy 9 boxes, which equals $9 \\times 38 = 342$ apples. After giving away 80 apples, you have $342 - 80 = 262$ apples remaining.\n\nAnswer: 262"
+   },
+   {
+    "id": "gp05",
+    "ok": true,
+    "got": 29,
+    "answer": 29,
+    "text": "먼저 5 명이 똑같이 나누어 가져간 사탕의 수를 구합니다. 155 개를 5 로 나누면 31 개가每人이 됩니다. 그 후 각자가 2 개를 먹었으므로, 한 사람에게 먹은 총 수는 2 × 5 = 10 개입니다. 따라서 한 사람에게 남은 사탕은 31 - 2 = 29 개입니다.\n\nAnswer: 29"
+   },
+   {
+    "id": "gp06",
+    "ok": true,
+    "got": 65,
+    "answer": 65,
+    "text": "The train travels 8 km/h for 3 hours, covering $8 \\times 3 = 24$ km. It then travels an additional 41 km. Adding these together: $24 + 41 = 65$ km.\nAnswer: 65"
+   },
+   {
+    "id": "gp07",
+    "ok": true,
+    "got": 150,
+    "answer": 150,
+    "text": "9와 9의 곱은 81입니다. 여기에 6을 빼면 75가 되고, 75에 2를 곱하면 150이 됩니다.\nAnswer: 150"
+   },
+   {
+    "id": "gp08",
+    "ok": true,
+    "got": 363,
+    "answer": 363,
+    "text": "You buy 12 boxes of apples, which equals $12 \\times 34 = 408$ apples. After giving away 45 apples, you have $408 - 45 = 363$ apples remaining.\n\nAnswer: 363"
+   },
+   {
+    "id": "gp09",
+    "ok": false,
+    "got": 64,
+    "answer": 8,
+    "text": "먼저 8 명이 모두 8 개씩 먹었으므로 먹은 사탕의 총 수를 계산합니다. 8 × 8 = 64 개입니다. 이제 초기에 있던 사탕 128 개에서 먹은 64 개를 빼면 남는 사탕의 수를 알 수 있습니다. 128 - 64 = 64 개입니다.\n\nAnswer: 64"
+   },
+   {
+    "id": "gp10",
+    "ok": true,
+    "got": 228,
+    "answer": 228,
+    "text": "The train travels 25 km/h for 7 hours, covering $25 \\times 7 = 175$ km. It then travels an additional 53 km. Adding these together: $175 + 53 = 228$ km.\nAnswer: 228"
+   },
+   {
+    "id": "gp11",
+    "ok": true,
+    "got": 812,
+    "answer": 812,
+    "text": "35와 12의 곱은 420입니다. 여기에 14를 빼면 406이 되고, 그 결과에 2를 곱하면 812가 됩니다.\nAnswer: 812"
+   },
+   {
+    "id": "gp12",
+    "ok": true,
+    "got": -4,
+    "answer": -4,
+    "text": "You buy 3 boxes of apples, which equals $3 \\times 24 = 72$ apples. After giving away 76 apples, you have $72 - 76 = -4$ apples remaining.\n\nAnswer: -4"
+   },
+   {
+    "id": "gp13",
+    "ok": false,
+    "got": 114,
+    "answer": 19,
+    "text": "먼저 6 명이 모두 18 개씩 먹었으므로 먹은 사탕의 총 수를 계산합니다. $6 \\times 18 = 108$ 개입니다.\n\n초기에 222 개가 있었으므로, 먹은 수에서 먹은 수를 빼면 남는 사탕의 수를 구할 수 있습니다. $222 - 108 = 114$ 개입니다.\n\nAnswer: 114"
+   },
+   {
+    "id": "gp14",
+    "ok": true,
+    "got": 215,
+    "answer": 215,
+    "text": "The train travels 32 km/h for 4 hours, covering $32 \\times 4 = 128$ km. It then travels an additional 87 km. Adding these together: $128 + 87 = 215$ km.\nAnswer: 215"
+   },
+   {
+    "id": "gp15",
+    "ok": true,
+    "got": 452,
+    "answer": 452,
+    "text": "39와 6의 곱은 234입니다. 여기에 8을 빼면 226이 되고, 이 수에 2를 곱하면 452가 됩니다.\nAnswer: 452"
+   },
+   {
+    "id": "gp16",
+    "ok": true,
+    "got": 118,
+    "answer": 118,
+    "text": "You buy 7 boxes, which equals $7 \\times 26 = 182$ apples. After giving away 64 apples, you have $182 - 64 = 118$ apples remaining.\n\nAnswer: 118"
+   },
+   {
+    "id": "gp17",
+    "ok": true,
+    "got": 15,
+    "answer": 15,
+    "text": "사탕 90 개를 3 명이 똑같이 나누면每人 30 개를 받습니다. 각자가 15 개를 먹었으므로, 한 사람에게 남은 사탕은 30 - 15 = 15 개입니다.\n\nAnswer: 15"
+   },
+   {
+    "id": "gp18",
+    "ok": true,
+    "got": 468,
+    "answer": 468,
+    "text": "The train travels 40 km/h for 10 hours, covering $40 \\times 10 = 400$ km. It then travels an additional 68 km. Adding these together: $400 + 68 = 468$ km.\nAnswer: 468"
+   },
+   {
+    "id": "gp19",
+    "ok": true,
+    "got": 22,
+    "answer": 22,
+    "text": "10과 8의 곱은 80입니다. 80에서 69를 빼면 11이 되고, 이 결과에 2를 곱하면 22가 됩니다.\nAnswer: 22"
+   },
+   {
+    "id": "gp20",
+    "ok": true,
+    "got": 200,
+    "answer": 200,
+    "text": "You buy 8 boxes, which equals $8 \\times 34 = 272$ apples. After giving away 72 apples, you have $272 - 72 = 200$ apples remaining.\n\nAnswer: 200"
+   },
+   {
+    "id": "gp21",
+    "ok": false,
+    "got": 80,
+    "answer": 10,
+    "text": "먼저 8 명이 모두 9 개씩 먹었으므로 먹은 사탕의 총 수를 계산합니다. $8 \\times 9 = 72$ 개입니다.\n\n초기에 152 개가 있었으므로, 먹은 수를 원래 수에서 빼면 남는 사탕의 수를 구할 수 있습니다. $152 - 72 = 80$ 개입니다.\n\nAnswer: 80"
+   },
+   {
+    "id": "gp22",
+    "ok": true,
+    "got": 401,
+    "answer": 401,
+    "text": "The train travels 33 km/h for 10 hours, covering $33 \\times 10 = 330$ km. It then travels an additional 71 km. Adding these together: $330 + 71 = 401$ km.\nAnswer: 401"
+   },
+   {
+    "id": "gp23",
+    "ok": true,
+    "got": 22,
+    "answer": 22,
+    "text": "4와 11의 곱은 44입니다. 44에서 33을 빼면 11이 되고, 이 결과에 2를 곱하면 22가 됩니다.\nAnswer: 22"
+   },
+   {
+    "id": "gp24",
+    "ok": true,
+    "got": -49,
+    "answer": -49,
+    "text": "You buy 2 boxes, which equals $2 \\times 11 = 22$ apples. After giving away 71 apples, you have $22 - 71 = -49$ apples remaining.\n\nAnswer: -49"
+   },
+   {
+    "id": "gp25",
+    "ok": true,
+    "got": 5,
+    "answer": 5,
+    "text": "먼저 11 명이 사탕을 똑같이 나누면 한 명당 $99 \\div 11 = 9$ 개가 됩니다. 그 후 각자가 4 개를 먹으므로, 한 사람에게 남은 사탕은 $9 - 4 = 5$ 개가 됩니다.\n\nAnswer: 5"
+   },
+   {
+    "id": "gp26",
+    "ok": true,
+    "got": 198,
+    "answer": 198,
+    "text": "The train travels 33 km/h for 4 hours, covering $33 \\times 4 = 132$ km. It then travels an additional 66 km. Adding these together: $132 + 66 = 198$ km.\nAnswer: 198"
+   },
+   {
+    "id": "gp27",
+    "ok": true,
+    "got": -68,
+    "answer": -68,
+    "text": "17과 3의 곱은 51입니다. 51에서 85를 빼면 -34가 되고, 이 결과에 2를 곱하면 -68이 됩니다.\nAnswer: -68"
+   },
+   {
+    "id": "gp28",
+    "ok": true,
+    "got": 319,
+    "answer": 319,
+    "text": "You start with 32 apples per box and buy 12 boxes, giving you $32 \\times 12 = 384$ apples. After giving away 65 apples, you have $384 - 65 = 319$ apples remaining.\n\nAnswer: 319"
+   },
+   {
+    "id": "gp29",
+    "ok": false,
+    "got": 114,
+    "answer": 19,
+    "text": "먼저 6 명이 모두 18 개씩 먹었으므로 먹은 사탕의 총 수를 계산합니다. $6 \\times 18 = 108$ 개입니다.\n\n초기에 222 개가 있었으므로, 먹은 수에서 먹은 수를 빼면 남는 사탕의 수를 구할 수 있습니다. $222 - 108 = 114$ 개입니다.\n\nAnswer: 114"
+   },
+   {
+    "id": "gp30",
+    "ok": true,
+    "got": 380,
+    "answer": 380,
+    "text": "The train travels 28 km/h for 12 hours, covering $28 \\times 12 = 336$ km. It then travels an additional 44 km. Adding these together: $336 + 44 = 380$ km.\nAnswer: 380"
+   },
+   {
+    "id": "gp31",
+    "ok": true,
+    "got": 774,
+    "answer": 774,
+    "text": "38과 12의 곱은 456입니다. 456에서 69를 빼면 387이 되고, 이 수에 2를 곱하면 774가 됩니다.\nAnswer: 774"
+   },
+   {
+    "id": "gp32",
+    "ok": true,
+    "got": 204,
+    "answer": 204,
+    "text": "You buy 8 boxes, which equals $8 \\times 33 = 264$ apples. After giving away 60 apples, you have $264 - 60 = 204$ apples remaining.\n\nAnswer: 204"
+   },
+   {
+    "id": "gp33",
+    "ok": true,
+    "got": 8,
+    "answer": 8,
+    "text": "먼저 6 명이 사탕을 똑같이 나누어 받으면 한 명당 $90 \\div 6 = 15$ 개를 받습니다. 그 후 각자가 7 개를 먹으므로 한 명당 남은 사탕 수는 $15 - 7 = 8$ 개가 됩니다.\n\nAnswer: 8"
+   },
+   {
+    "id": "gp34",
+    "ok": true,
+    "got": 30,
+    "answer": 30,
+    "text": "The train travels 3 km/h for 2 hours, covering $3 \\times 2 = 6$ km. It then travels an additional 24 km. Adding these together: $6 + 24 = 30$ km.\nAnswer: 30"
+   },
+   {
+    "id": "gp35",
+    "ok": true,
+    "got": 506,
+    "answer": 506,
+    "text": "32와 10의 곱은 320입니다. 여기에 67를 빼면 253이 되고, 이 결과에 2를 곱하면 506이 됩니다.\nAnswer: 506"
+   },
+   {
+    "id": "gp36",
+    "ok": true,
+    "got": 92,
+    "answer": 92,
+    "text": "You buy 5 boxes, which equals $5 \\times 26 = 130$ apples. After giving away 38 apples, you have $130 - 38 = 92$ apples remaining.\n\nAnswer: 92"
+   },
+   {
+    "id": "gp37",
+    "ok": true,
+    "got": 17,
+    "answer": 17,
+    "text": "총 사탕 306 개를 9 명이 똑같이 나누면 한 명당 $306 \\div 9 = 34$ 개가 됩니다. 각자가 17 개를 먹었으므로, 한 사람에게 남은 사탕은 $34 - 17 = 17$ 개입니다.\n\nAnswer: 17"
+   },
+   {
+    "id": "gp38",
+    "ok": true,
+    "got": 348,
+    "answer": 348,
+    "text": "The train travels 34 km/h for 8 hours, covering $34 \\times 8 = 272$ km. It then travels an additional 76 km. Adding these together: $272 + 76 = 348$ km.\nAnswer: 348"
+   },
+   {
+    "id": "gp39",
+    "ok": true,
+    "got": -30,
+    "answer": -30,
+    "text": "5와 6의 곱은 30입니다. 30에서 45를 빼면 -15가 되고, 이 결과에 2를 곱하면 -30이 됩니다.\nAnswer: -30"
+   }
+  ]
+ },
+ "heldout_families": [
+  "D03-ecology-image-leads-light",
+  "D07-contagion-recovery-image",
+  "D09-sync-sound-image",
+  "D12-resonance-sound-only",
+  "D17-contagion-and-wind",
+  "D20-competition-and-morpho"
+ ],
+ "rules": true,
+ "general_v2": {
+  "n": 120,
+  "accuracy": 0.925,
+  "rows": [
+   {
+    "id": "agp00",
+    "ok": true,
+    "got": 255,
+    "answer": 255,
+    "text": "You buy 9 boxes, which equals $9 \\times 32 = 288$ apples. After giving away 33 apples, you have $288 - 33 = 255$ apples remaining.\n\nAnswer: 255"
+   },
+   {
+    "id": "agp01",
+    "ok": true,
+    "got": 5,
+    "answer": 5,
+    "text": "사탕 50 개를 5 명이 똑같이 나누면每人 10 개를 받습니다. 그중에서 각자가 5 개를 먹으면, 한 사람에게 남는 사탕은 10 - 5 = 5 개입니다.\n\nAnswer: 5"
+   },
+   {
+    "id": "agp02",
+    "ok": true,
+    "got": 297,
+    "answer": 297,
+    "text": "The train travels 34 km/h for 7 hours, covering $34 \\times 7 = 238$ km. It then travels an additional 59 km. Adding these together: $238 + 59 = 297$ km.\nAnswer: 297"
+   },
+   {
+    "id": "agp03",
+    "ok": true,
+    "got": 550,
+    "answer": 550,
+    "text": "34와 9의 곱은 306입니다. 여기에 31을 빼면 275가 되고, 그 결과에 2를 곱하면 550이 됩니다.\nAnswer: 550"
+   },
+   {
+    "id": "agp04",
+    "ok": true,
+    "got": -67,
+    "answer": -67,
+    "text": "You start with 4 boxes containing 3 apples each, which equals $4 \\times 3 = 12$ apples. After giving away 79 apples, you have $12 - 79 = -67$ apples.\n\nAnswer: -67"
+   },
+   {
+    "id": "agp05",
+    "ok": true,
+    "got": 9,
+    "answer": 9,
+    "text": "먼저 4 명이 똑같이 나누어 가져간 사탕의 총 수를 구합니다. 68 개를 4 로 나누면 17 개가 됩니다. 이어 각자가 8 개를 먹었으므로, 한 사람이 먹은 총 수는 17 에서 8 을 빼면 9 개가 남습니다. 따라서 한 사람에게 남은 사탕은 9 개입니다.\n\nAnswer: 9"
+   },
+   {
+    "id": "agp06",
+    "ok": true,
+    "got": 425,
+    "answer": 425,
+    "text": "The train travels 33 km/h for 12 hours, covering $33 \\times 12 = 396$ km. It then travels an additional 29 km. Adding these together: $396 + 29 = 425$ km.\nAnswer: 425"
+   },
+   {
+    "id": "agp07",
+    "ok": true,
+    "got": -26,
+    "answer": -26,
+    "text": "35와 2의 곱은 70입니다. 70에서 83을 빼면 -13이 되고, 이 결과에 2를 곱하면 -26이 됩니다.\nAnswer: -26"
+   },
+   {
+    "id": "agp08",
+    "ok": true,
+    "got": 93,
+    "answer": 93,
+    "text": "You buy 3 boxes, which equals $3 \\times 35 = 105$ apples. After giving away 12 apples, you have $105 - 12 = 93$ apples remaining.\n\nAnswer: 93"
+   },
+   {
+    "id": "agp09",
+    "ok": false,
+    "got": 187,
+    "answer": 17,
+    "text": "먼저 11 명이 모두 17 개씩 먹었으므로 먹은 사탕의 총 수를 계산합니다. $11 \\times 17 = 187$ 개입니다.\n\n초기에 374 개가 있었으므로, 먹은 수에서 먹은 수를 빼면 남는 사탕의 수를 구할 수 있습니다. $374 - 187 = 187$ 개입니다.\n\nAnswer: 187"
+   },
+   {
+    "id": "agp10",
+    "ok": true,
+    "got": 342,
+    "answer": 342,
+    "text": "The train travels 38 km/h for 8 hours, covering $38 \\times 8 = 304$ km. It then travels an additional 38 km. The total distance is $304 + 38 = 342$ km.\nAnswer: 342"
+   },
+   {
+    "id": "agp11",
+    "ok": true,
+    "got": 180,
+    "answer": 180,
+    "text": "33과 4의 곱은 132입니다. 132에서 42를 빼면 90이 되고, 90을 2로 곱하면 180이 됩니다.\nAnswer: 180"
+   },
+   {
+    "id": "agp12",
+    "ok": true,
+    "got": 84,
+    "answer": 84,
+    "text": "You buy 6 boxes, which equals $6 \\times 23 = 138$ apples. After giving away 54 apples, you have $138 - 54 = 84$ apples remaining.\n\nAnswer: 84"
+   },
+   {
+    "id": "agp13",
+    "ok": true,
+    "got": 18,
+    "answer": 18,
+    "text": "사탕 72 개를 2 명이 똑같이 나누면 각자는 $72 \\div 2 = 36$ 개를 받습니다. 한 사람이 18 개를 먹으면 남은 사탕 수는 $36 - 18 = 18$ 개가 됩니다.\n\nAnswer: 18"
+   },
+   {
+    "id": "agp14",
+    "ok": true,
+    "got": 276,
+    "answer": 276,
+    "text": "The train travels 28 km/h for 8 hours, covering $28 \\times 8 = 224$ km. It then travels an additional 52 km. Adding these together: $224 + 52 = 276$ km.\nAnswer: 276"
+   },
+   {
+    "id": "agp15",
+    "ok": true,
+    "got": 782,
+    "answer": 782,
+    "text": "35와 12의 곱은 420입니다. 여기에 29를 빼면 391이 되고, 이 결과에 2를 곱하면 782가 됩니다.\nAnswer: 782"
+   },
+   {
+    "id": "agp16",
+    "ok": true,
+    "got": 10,
+    "answer": 10,
+    "text": "You buy 2 boxes, which is $2 \\times 32 = 64$ apples. After giving away 54 apples, you have $64 - 54 = 10$ apples remaining.\n\nAnswer: 10"
+   },
+   {
+    "id": "agp17",
+    "ok": false,
+    "got": 200,
+    "answer": 20,
+    "text": "먼저 10 명이 각각 19 개를 먹었으므로 먹은 사탕의 총 수는 $19 \\times 10 = 190$ 개입니다. 원래 사탕이 390 개이므로, 한 사람에게 남은 사탕은 $390 - 190 = 200$ 개입니다.\n\nAnswer: 200"
+   },
+   {
+    "id": "agp18",
+    "ok": true,
+    "got": 169,
+    "answer": 169,
+    "text": "The train travels 9 km/h for 11 hours, covering $9 \\times 11 = 99$ km. It then travels an additional 70 km. Adding these together: $99 + 70 = 169$ km.\nAnswer: 169"
+   },
+   {
+    "id": "agp19",
+    "ok": true,
+    "got": 216,
+    "answer": 216,
+    "text": "28과 7의 곱은 196입니다. 196에서 88를 빼면 108가 되고, 이 결과에 2를 곱하면 216이 됩니다.\nAnswer: 216"
+   },
+   {
+    "id": "agp20",
+    "ok": true,
+    "got": -30,
+    "answer": -30,
+    "text": "You start with 7 apples per box and buy 4 boxes, giving you $7 \\times 4 = 28$ apples. After giving away 58 apples, you have $28 - 58 = -30$ apples.\n\nAnswer: -30"
+   },
+   {
+    "id": "agp21",
+    "ok": true,
+    "got": 9,
+    "answer": 9,
+    "text": "먼저 7 명이 각각 8 개의 사탕을 먹었으므로 먹은 사탕의 총 수는 $7 \\times 8 = 56$ 개입니다. 원래 사탕이 119 개이므로, 먹은 것에서 빼면 남는 사탕의 개수는 $119 - 56 = 63$ 개가 됩니다. 이 63 개를 7 명으로 똑같이 나누면 한 사람에게 남는 사탕은 $63 \\div 7 = 9$ 개입니다.\n\nAnswer: 9"
+   },
+   {
+    "id": "agp22",
+    "ok": true,
+    "got": 360,
+    "answer": 360,
+    "text": "The train travels 31 km/h for 9 hours, covering $31 \\times 9 = 279$ km. It then travels an additional 81 km. Adding these together: $279 + 81 = 360$ km.\nAnswer: 360"
+   },
+   {
+    "id": "agp23",
+    "ok": true,
+    "got": 24,
+    "answer": 24,
+    "text": "12와 6의 곱은 72입니다. 72에서 60을 빼면 12가 되고, 이 결과에 2를 곱하면 24가 됩니다.\nAnswer: 24"
+   },
+   {
+    "id": "agp24",
+    "ok": true,
+    "got": 170,
+    "answer": 170,
+    "text": "You buy 6 boxes, which equals $6 \\times 30 = 180$ apples. After giving away 10 apples, you have $180 - 10 = 170$ apples remaining.\n\nAnswer: 170"
+   },
+   {
+    "id": "agp25",
+    "ok": false,
+    "got": 102,
+    "answer": 17,
+    "text": "먼저 6 명이 모두 17 개씩 먹었으므로 먹은 사탕의 총 수를 계산합니다. $17 \\times 6 = 102$ 개입니다.\n\n초기에 204 개가 있었으므로, 먹은 수에서 먹은 수를 빼면 남는 사탕의 수를 구할 수 있습니다. $204 - 102 = 102$ 개입니다.\n\nAnswer: 102"
+   },
+   {
+    "id": "agp26",
+    "ok": true,
+    "got": 223,
+    "answer": 223,
+    "text": "The train travels 13 km/h for 12 hours, covering $13 \\times 12 = 156$ km. It then travels an additional 67 km. Adding these together: $156 + 67 = 223$ km.\nAnswer: 223"
+   },
+   {
+    "id": "agp27",
+    "ok": true,
+    "got": 50,
+    "answer": 50,
+    "text": "17과 6의 곱은 102입니다. 102에서 77을 빼면 25가 되고, 이 결과에 2를 곱하면 50이 됩니다.\nAnswer: 50"
+   },
+   {
+    "id": "agp28",
+    "ok": true,
+    "got": -6,
+    "answer": -6,
+    "text": "You start with 7 apples per box and buy 11 boxes, giving you $7 \\times 11 = 77$ apples. After giving away 83 apples, you have $77 - 83 = -6$ apples remaining.\n\nAnswer: -6"
+   },
+   {
+    "id": "agp29",
+    "ok": true,
+    "got": 8,
+    "answer": 8,
+    "text": "먼저 4 명이 사탕을 똑같이 나누면 한 명당 $60 \\div 4 = 15$ 개가 됩니다. 그 후 각자가 7 개를 먹으므로 한 명당 남은 사탕 수는 $15 - 7 = 8$ 개가 됩니다.\n\nAnswer: 8"
+   },
+   {
+    "id": "agp30",
+    "ok": true,
+    "got": 61,
+    "answer": 61,
+    "text": "The train travels 3 km/h for 12 hours, covering $3 \\times 12 = 36$ km. It then travels an additional 25 km. Adding these together: $36 + 25 = 61$ km.\nAnswer: 61"
+   },
+   {
+    "id": "agp31",
+    "ok": true,
+    "got": 150,
+    "answer": 150,
+    "text": "32와 4의 곱은 128입니다. 128에서 53을 빼면 75가 되고, 75에 2를 곱하면 150이 됩니다.\nAnswer: 150"
+   },
+   {
+    "id": "agp32",
+    "ok": true,
+    "got": 122,
+    "answer": 122,
+    "text": "You buy 5 boxes, which equals $5 \\times 38 = 190$ apples. After giving away 68 apples, you have $190 - 68 = 122$ apples remaining.\n\nAnswer: 122"
+   },
+   {
+    "id": "agp33",
+    "ok": false,
+    "got": 102,
+    "answer": 17,
+    "text": "먼저 6 명이 모두 16 개씩 먹었으므로 먹은 사탕의 총 수를 계산합니다. $16 \\times 6 = 96$ 개입니다.\n\n초기에 198 개가 있었으므로, 먹은 수에서 먹은 수를 빼면 남는 사탕의 수를 구할 수 있습니다. $198 - 96 = 102$ 개입니다.\n\nAnswer: 102"
+   },
+   {
+    "id": "agp34",
+    "ok": true,
+    "got": 281,
+    "answer": 281,
+    "text": "The train travels 38 km/h for 6 hours, covering $38 \\times 6 = 228$ km. It then travels an additional 53 km. Adding these together: $228 + 53 = 281$ km.\nAnswer: 281"
+   },
+   {
+    "id": "agp35",
+    "ok": true,
+    "got": 528,
+    "answer": 528,
+    "text": "32와 11의 곱은 352입니다. 여기에 88를 빼면 264가 되고, 이 결과에 2를 곱하면 528이 됩니다.\nAnswer: 528"
+   },
+   {
+    "id": "agp36",
+    "ok": true,
+    "got": -19,
+    "answer": -19,
+    "text": "You start with 5 boxes, each holding 5 apples, which equals $5 \\times 5 = 25$ apples. After giving away 44 apples, you calculate the remainder as $25 - 44 = -19$.\n\nAnswer: -19"
+   },
+   {
+    "id": "agp37",
+    "ok": true,
+    "got": 27,
+    "answer": 27,
+    "text": "먼저 8 명이 사탕을 똑같이 나누면 한 명당 $240 \\div 8 = 30$ 개가 됩니다. 그 후 각자가 3 개를 먹으면 한 명당 $30 - 3 = 27$ 개가 남습니다.\n\nAnswer: 27"
+   },
+   {
+    "id": "agp38",
+    "ok": true,
+    "got": 177,
+    "answer": 177,
+    "text": "The train travels 35 km/h for 4 hours, covering $35 \\times 4 = 140$ km. It then travels an additional 37 km. Adding these together: $140 + 37 = 177$ km.\nAnswer: 177"
+   },
+   {
+    "id": "agp39",
+    "ok": true,
+    "got": 366,
+    "answer": 366,
+    "text": "28과 9의 곱은 252입니다. 252에서 69를 빼면 183이 되고, 이 결과에 2를 곱하면 366이 됩니다.\nAnswer: 366"
+   },
+   {
+    "id": "l00",
+    "ok": true,
+    "got": 63,
+    "answer": 63,
+    "text": "To find the second largest number in the list [63, 96, 29, 15, 32, 19, 63, 43], first identify the largest value, which is 96. Next, remove one instance of the largest value from the list, leaving [63"
+   },
+   {
+    "id": "l01",
+    "ok": true,
+    "got": 3,
+    "answer": 3,
+    "text": "주어진 숫자 목록 [85, 85, 64, 61, 27, 2, 24, 75]을 하나씩 확인해 보면:\n- 85: 홀수\n- 85: 홀수\n- 64: 짝수 (1개)\n- 61: 홀수\n- 27: 홀수\n- 2: 짝수 (2개)\n- 24: 짝수 (3개)\n- 75: 홀수\n\n총 3개의 짝수가 있습니다.\n\nAnswer: 3"
+   },
+   {
+    "id": "l02",
+    "ok": true,
+    "got": 88,
+    "answer": 88,
+    "text": "The first number in the list [22, 85, 62, 86, 25, 66] is 22. The last number is 66. Adding them together: 22 + 66 = 88.\n\nAnswer: 88"
+   },
+   {
+    "id": "l03",
+    "ok": true,
+    "got": 71,
+    "answer": 71,
+    "text": "주어진 숫자 목록 [79, 65, 15, 8, 63]에서 가장 큰 수는 79이고, 가장 작은 수는 8입니다. 두 수의 차이는 79 - 8 = 71입니다.\n\nAnswer: 71"
+   },
+   {
+    "id": "l04",
+    "ok": true,
+    "got": 71,
+    "answer": 71,
+    "text": "To find the second largest number in the list [71, 92, 50, 34, 61, 20, 38, 42], first identify the largest value, which is 92. Next, compare the remaining numbers to find the next highest: 71, 61, 50,"
+   },
+   {
+    "id": "l05",
+    "ok": true,
+    "got": 4,
+    "answer": 4,
+    "text": "주어진 숫자 목록 [50, 67, 5, 86, 51, 56, 48]을 하나씩 확인해 보면:\n- 50: 짝수\n- 67: 홀수\n- 5: 홀수\n- 86: 짝수\n- 51: 홀수\n- 56: 짝수\n- 48: 짝수\n\n짝수는 50, 86, 56, 48로 총 4개입니다.\n\nAnswer: 4"
+   },
+   {
+    "id": "l06",
+    "ok": true,
+    "got": 135,
+    "answer": 135,
+    "text": "The first number in the list [59, 8, 50, 73, 68, 76] is 59. The last number is 76. Adding them together: 59 + 76 = 135.\n\nAnswer: 135"
+   },
+   {
+    "id": "l07",
+    "ok": true,
+    "got": 43,
+    "answer": 43,
+    "text": "주어진 숫자 목록 [80, 66, 51, 41, 84]에서 가장 큰 수는 84이고, 가장 작은 수는 41입니다. 두 수의 차이는 84 - 41 = 43입니다.\n\nAnswer: 43"
+   },
+   {
+    "id": "l08",
+    "ok": true,
+    "got": 54,
+    "answer": 54,
+    "text": "To find the second largest number in the list [96, 17, 54, 30, 44], first sort the numbers in descending order: 96, 54, 44, 30, 17. The largest is 96, and the next one is 54.\n\nAnswer: 54"
+   },
+   {
+    "id": "l09",
+    "ok": true,
+    "got": 3,
+    "answer": 3,
+    "text": "주어진 숫자 목록 [92, 78, 57, 62, 77, 19]을 하나씩 확인해 보면:\n- 92는 짝수입니다.\n- 78은 짝수입니다.\n- 57은 홀수입니다.\n- 62는 짝수입니다.\n- 77은 홀수입니다.\n- 19는 홀수입니다.\n\n따라서 짝수는 92, 78, 62로 총 3개입니다.\n\nAnswer: 3"
+   },
+   {
+    "id": "l10",
+    "ok": true,
+    "got": 96,
+    "answer": 96,
+    "text": "The first number in the list [56, 55, 40, 6, 90, 63, 40] is 56.\nThe last number in the list is 40.\nAdding them together: 56 + 40 = 96.\n\nAnswer: 96"
+   },
+   {
+    "id": "l11",
+    "ok": true,
+    "got": 71,
+    "answer": 71,
+    "text": "주어진 숫자 목록 [81, 63, 30, 34, 73, 10]을 분석하면, 가장 큰 수는 81이고 가장 작은 수는 10입니다. 두 수의 차이는 81 - 10 = 71입니다.\n\nAnswer: 71"
+   },
+   {
+    "id": "l12",
+    "ok": true,
+    "got": 84,
+    "answer": 84,
+    "text": "To find the second largest number in the list [21, 25, 1, 84, 92, 21], first identify the largest value, which is 92. Next, remove one instance of 92 from the list, leaving [21, 25, 1, 84, 21]. The la"
+   },
+   {
+    "id": "l13",
+    "ok": true,
+    "got": 5,
+    "answer": 5,
+    "text": "주어진 숫자 목록 [99, 22, 49, 71, 26, 64, 90, 62]을 하나씩 확인해 보면:\n- 99: 홀수\n- 22: 짝수 (1)\n- 49: 홀수\n- 71: 홀수\n- 26: 짝수 (2)\n- 64: 짝수 (3)\n- 90: 짝수 (4)\n- 62: 짝수 (5)\n\n총 5개의 짝수가 있습니다.\n\nAnswer: 5"
+   },
+   {
+    "id": "l14",
+    "ok": true,
+    "got": 142,
+    "answer": 142,
+    "text": "The first number in the list [58, 72, 35, 49, 60, 80, 84] is 58. The last number is 84. Adding them together: 58 + 84 = 142.\n\nAnswer: 142"
+   },
+   {
+    "id": "l15",
+    "ok": true,
+    "got": 70,
+    "answer": 70,
+    "text": "주어진 숫자 목록 [29, 40, 55, 49, 99]에서 가장 큰 수는 99이고, 가장 작은 수는 29입니다. 두 수의 차이는 99 - 29 = 70입니다.\n\nAnswer: 70"
+   },
+   {
+    "id": "l16",
+    "ok": false,
+    "got": 51,
+    "answer": 63,
+    "text": "To find the second largest number in the list [65, 18, 33, 51, 63], first identify the largest value, which is 65. Next, remove 65 from the list, leaving [18, 33, 51, 63]. The largest remaining number"
+   },
+   {
+    "id": "l17",
+    "ok": true,
+    "got": 3,
+    "answer": 3,
+    "text": "주어진 숫자 목록 [89, 28, 83, 23, 3, 64, 16]을 하나씩 확인해 보면:\n- 89: 홀수\n- 28: 짝수 (1개)\n- 83: 홀수\n- 23: 홀수\n- 3: 홀수\n- 64: 짝수 (2개)\n- 16: 짝수 (3개)\n\n짝수는 28, 64, 16 총 3 개입니다.\n\nAnswer: 3"
+   },
+   {
+    "id": "l18",
+    "ok": true,
+    "got": 102,
+    "answer": 102,
+    "text": "The first number in the list [50, 82, 40, 34, 52] is 50. The last number is 52. Adding them together: 50 + 52 = 102.\n\nAnswer: 102"
+   },
+   {
+    "id": "l19",
+    "ok": true,
+    "got": 62,
+    "answer": 62,
+    "text": "주어진 숫자 목록 [29, 91, 86, 40, 78, 30, 86]을 분석하면, 가장 큰 수는 91이고 가장 작은 수는 29입니다. 두 수의 차이는 91 - 29 = 62입니다.\n\nAnswer: 62"
+   },
+   {
+    "id": "l20",
+    "ok": true,
+    "got": 59,
+    "answer": 59,
+    "text": "To find the second largest number in the list [16, 70, 30, 23, 41, 59], first identify the largest value, which is 70. Next, compare the remaining numbers (16, 30, 23, 41, 59) to find the next highest"
+   },
+   {
+    "id": "l21",
+    "ok": true,
+    "got": 5,
+    "answer": 5,
+    "text": "주어진 숫자 목록 [63, 13, 22, 54, 27, 30, 84, 50]을 하나씩 확인해 보면:\n- 63: 홀수\n- 13: 홀수\n- 22: 짝수 (1개)\n- 54: 짝수 (2개)\n- 27: 홀수\n- 30: 짝수 (3개)\n- 84: 짝수 (4개)\n- 50: 짝수 (5개)\n\n총 5개의 짝수가 있습니다.\n\nAnswer: 5"
+   },
+   {
+    "id": "l22",
+    "ok": true,
+    "got": 102,
+    "answer": 102,
+    "text": "The first number in the list [12, 7, 13, 7, 90] is 12. The last number is 90. Adding them together: 12 + 90 = 102.\n\nAnswer: 102"
+   },
+   {
+    "id": "l23",
+    "ok": true,
+    "got": 93,
+    "answer": 93,
+    "text": "주어진 숫자 목록 [89, 14, 62, 96, 98, 5]에서 가장 큰 수는 98이고, 가장 작은 수는 5입니다. 두 수의 차이는 98 - 5 = 93입니다.\n\nAnswer: 93"
+   },
+   {
+    "id": "l24",
+    "ok": true,
+    "got": 44,
+    "answer": 44,
+    "text": "To find the second largest number in the list [2, 35, 81, 34, 44], first identify the largest value, which is 81. Next, compare the remaining numbers (35, 34, 44) to find the next highest. The order f"
+   },
+   {
+    "id": "l25",
+    "ok": true,
+    "got": 1,
+    "answer": 1,
+    "text": "주어진 숫자 목록 [59, 64, 85, 61, 9]을 하나씩 확인해 보면:\n- 59: 홀수\n- 64: 짝수\n- 85: 홀수\n- 61: 홀수\n- 9: 홀수\n\n짝수는 64 하나뿐입니다.\n\nAnswer: 1"
+   },
+   {
+    "id": "l26",
+    "ok": true,
+    "got": 118,
+    "answer": 118,
+    "text": "The first number in the list is 27, and the last number is 91. Adding them together: 27 + 91 = 118.\n\nAnswer: 118"
+   },
+   {
+    "id": "l27",
+    "ok": true,
+    "got": 35,
+    "answer": 35,
+    "text": "주어진 숫자 목록 [52, 19, 54, 25, 50]에서 가장 큰 수는 54이고, 가장 작은 수는 19입니다. 두 수의 차이는 54 - 19 = 35입니다.\n\nAnswer: 35"
+   },
+   {
+    "id": "l28",
+    "ok": true,
+    "got": 87,
+    "answer": 87,
+    "text": "To find the second largest number in the list [66, 12, 91, 87, 87, 7, 16, 43], first identify the largest value, which is 91. Next, look for the next highest value. The numbers 87 and 87 are the next "
+   },
+   {
+    "id": "l29",
+    "ok": true,
+    "got": 2,
+    "answer": 2,
+    "text": "주어진 숫자 목록 [89, 9, 82, 16, 27, 29]을 하나씩 확인해 보면:\n- 89: 홀수\n- 9: 홀수\n- 82: 짝수\n- 16: 짝수\n- 27: 홀수\n- 29: 홀수\n\n짝수는 82와 16으로 총 2개입니다.\n\nAnswer: 2"
+   },
+   {
+    "id": "l30",
+    "ok": true,
+    "got": 154,
+    "answer": 154,
+    "text": "The first number in the list [91, 43, 14, 63, 63] is 91. The last number is 63. Adding them together: 91 + 63 = 154.\n\nAnswer: 154"
+   },
+   {
+    "id": "l31",
+    "ok": true,
+    "got": 59,
+    "answer": 59,
+    "text": "주어진 숫자 목록 [58, 53, 62, 86, 39, 98, 76]에서 가장 큰 수는 98이고, 가장 작은 수는 39입니다. 두 수의 차이는 98 - 39 = 59입니다.\n\nAnswer: 59"
+   },
+   {
+    "id": "l32",
+    "ok": true,
+    "got": 90,
+    "answer": 90,
+    "text": "To find the second largest number in the list [92, 90, 61, 27, 36], first identify the largest value, which is 92. The next highest value in the list is 90.\n\nAnswer: 90"
+   },
+   {
+    "id": "l33",
+    "ok": true,
+    "got": 4,
+    "answer": 4,
+    "text": "주어진 숫자 목록 [44, 96, 61, 13, 96, 68]을 하나씩 확인해 보면:\n- 44: 짝수\n- 96: 짝수\n- 61: 홀수\n- 13: 홀수\n- 96: 짝수\n- 68: 짝수\n\n짝수는 44, 96, 96, 68로 총 4개입니다.\n\nAnswer: 4"
+   },
+   {
+    "id": "l34",
+    "ok": true,
+    "got": 92,
+    "answer": 92,
+    "text": "The first number in the list is 53, and the last number is 39. Adding them together: 53 + 39 = 92.\n\nAnswer: 92"
+   },
+   {
+    "id": "l35",
+    "ok": true,
+    "got": 83,
+    "answer": 83,
+    "text": "주어진 숫자 목록 [81, 93, 62, 53, 10, 18, 86]에서 가장 큰 수는 93이고, 가장 작은 수는 10입니다. 두 수의 차이는 93 - 10 = 83입니다.\n\nAnswer: 83"
+   },
+   {
+    "id": "l36",
+    "ok": true,
+    "got": 77,
+    "answer": 77,
+    "text": "To find the second largest number in the list [22, 77, 85, 61, 67], first sort the numbers in descending order: 85, 77, 67, 61, 22. The largest is 85, and the next one is 77.\n\nAnswer: 77"
+   },
+   {
+    "id": "l37",
+    "ok": true,
+    "got": 5,
+    "answer": 5,
+    "text": "주어진 숫자 목록 [58, 31, 80, 82, 22, 72]을 하나씩 확인해 보면:\n- 58: 짝수\n- 31: 홀수\n- 80: 짝수\n- 82: 짝수\n- 22: 짝수\n- 72: 짝수\n\n짝수는 58, 80, 82, 22, 72 로 총 5 개입니다.\n\nAnswer: 5"
+   },
+   {
+    "id": "l38",
+    "ok": true,
+    "got": 100,
+    "answer": 100,
+    "text": "The first number in the list [85, 74, 3, 78, 42, 15] is 85.\nThe last number in the list is 15.\nAdding them together: 85 + 15 = 100.\n\nAnswer: 100"
+   },
+   {
+    "id": "l39",
+    "ok": true,
+    "got": 86,
+    "answer": 86,
+    "text": "주어진 숫자 목록 [60, 67, 2, 55, 49, 67, 88, 78]을 분석해 보면, 가장 큰 수는 88이고 가장 작은 수는 2입니다. 두 수의 차이는 88 - 2 = 86입니다.\n\nAnswer: 86"
+   },
+   {
+    "id": "u00",
+    "ok": true,
+    "got": 5340,
+    "answer": 5340,
+    "text": "To convert hours to minutes, multiply the number of hours by 60. For 89 hours, the calculation is $89 \\times 60 = 5340$.\n\nAnswer: 5340"
+   },
+   {
+    "id": "u01",
+    "ok": true,
+    "got": 76,
+    "answer": 76,
+    "text": "1 킬로미터는 1,000 미터이므로, 76,000 미터를 1,000 으로 나누면 76 킬로미터가 됩니다.\nAnswer: 76"
+   },
+   {
+    "id": "u02",
+    "ok": true,
+    "got": 120,
+    "answer": 120,
+    "text": "To find the total grams, multiply the grams per portion by the number of portions: 40 × 3 = 120.\nAnswer: 120"
+   },
+   {
+    "id": "u03",
+    "ok": false,
+    "got": 0,
+    "answer": 528,
+    "text": "22 일이라는 날짜는 시간과 관련된 정보 없이 단독으로 존재하므로, 이를 몇 시간으로 변환할 수 없습니다. 날짜는 일의 일자를 나타내는 반면, 시간은 하루 내의 위치를 나타냅니다.\n\nAnswer: 0"
+   },
+   {
+    "id": "u04",
+    "ok": true,
+    "got": 2760,
+    "answer": 2760,
+    "text": "To find the number of minutes in 46 hours, multiply the number of hours by 60 (since there are 60 minutes in one hour):\n\n46 × 60 = 2760\n\nAnswer: 2760"
+   },
+   {
+    "id": "u05",
+    "ok": true,
+    "got": 70,
+    "answer": 70,
+    "text": "1 킬로미터는 1000 미터이므로, 70000 미터를 1000 으로 나누면 70 킬로미터가 됩니다.\n\nAnswer: 70"
+   },
+   {
+    "id": "u06",
+    "ok": true,
+    "got": 35,
+    "answer": 35,
+    "text": "To find the total grams, multiply the grams per portion by the number of portions: 7 × 5 = 35.\nAnswer: 35"
+   },
+   {
+    "id": "u07",
+    "ok": false,
+    "got": 0,
+    "answer": 576,
+    "text": "24 일 (24 일) 은 날짜를 나타내는 단위이며, 시간 단위로 변환할 수 없습니다. 따라서 24 일은 0 시간입니다.\nAnswer: 0"
+   },
+   {
+    "id": "u08",
+    "ok": true,
+    "got": 120,
+    "answer": 120,
+    "text": "There are 60 minutes in one hour. To find the total minutes in 2 hours, multiply 60 by 2, which equals 120.\nAnswer: 120"
+   },
+   {
+    "id": "u09",
+    "ok": true,
+    "got": 86,
+    "answer": 86,
+    "text": "1 킬로미터는 1,000 미터이므로, 86,000 미터를 1,000 으로 나누면 86 킬로미터가 됩니다.\nAnswer: 86"
+   },
+   {
+    "id": "u10",
+    "ok": true,
+    "got": 444,
+    "answer": 444,
+    "text": "To find the total grams, multiply the grams per portion by the number of portions: $74 \\times 6 = 444$.\n\nAnswer: 444"
+   },
+   {
+    "id": "u11",
+    "ok": false,
+    "got": 0,
+    "answer": 480,
+    "text": "20 일은 날짜를 나타내는 단위이며, 시간과는 다른 개념이므로 구체적인 시간값을 계산할 수 없습니다.\n\nAnswer: 0"
+   },
+   {
+    "id": "u12",
+    "ok": true,
+    "got": 4800,
+    "answer": 4800,
+    "text": "To convert hours to minutes, multiply the number of hours by 60, since there are 60 minutes in one hour.\n\n$80 \\times 60 = 4800$\n\nAnswer: 4800"
+   },
+   {
+    "id": "u13",
+    "ok": true,
+    "got": 11,
+    "answer": 11,
+    "text": "1 킬로미터는 1,000 미터이므로, 11,000 미터를 1,000 으로 나누면 11 킬로미터가 됩니다.\n\nAnswer: 11"
+   },
+   {
+    "id": "u14",
+    "ok": true,
+    "got": 112,
+    "answer": 112,
+    "text": "To find the total grams, multiply the grams per portion by the number of portions: 28 × 4 = 112.\nAnswer: 112"
+   },
+   {
+    "id": "u15",
+    "ok": true,
+    "got": 1872,
+    "answer": 1872,
+    "text": "78 일의 시간을 계산하려면 하루에 24 시간이 있다는 점을 이용합니다. 따라서 78 일 × 24 시간/일을 계산하면 총 1,872 시간이 됩니다.\n\nAnswer: 1872"
+   },
+   {
+    "id": "u16",
+    "ok": true,
+    "got": 3240,
+    "answer": 3240,
+    "text": "To find the number of minutes in 54 hours, multiply the number of hours by 60 (since there are 60 minutes in one hour):\n\n$54 \\times 60 = 3240$\n\nAnswer: 3240"
+   },
+   {
+    "id": "u17",
+    "ok": true,
+    "got": 79,
+    "answer": 79,
+    "text": "1 킬로미터는 1,000 미터이므로, 79,000 미터를 1,000 으로 나누면 79 킬로미터가 됩니다.\n\nAnswer: 79"
+   },
+   {
+    "id": "u18",
+    "ok": true,
+    "got": 102,
+    "answer": 102,
+    "text": "To find the total grams, multiply the grams per portion by the number of portions: $17 \\times 6 = 102$.\n\nAnswer: 102"
+   },
+   {
+    "id": "u19",
+    "ok": true,
+    "got": 2112,
+    "answer": 2112,
+    "text": "88 일의 시간을 계산하려면 하루에 24 시간이 있다는 점을 이용합니다. 따라서 88 일을 24 시간으로 곱하면 총 시간이 나옵니다. 88 × 24 = 2112 입니다.\n\nAnswer: 2112"
+   },
+   {
+    "id": "u20",
+    "ok": true,
+    "got": 3420,
+    "answer": 3420,
+    "text": "To convert hours to minutes, multiply the number of hours by 60, since there are 60 minutes in one hour.\n\nCalculation: $57 \\times 60 = 3420$\n\nAnswer: 3420"
+   },
+   {
+    "id": "u21",
+    "ok": true,
+    "got": 22,
+    "answer": 22,
+    "text": "1 킬로미터는 1,000 미터이므로, 22,000 미터를 1,000 으로 나누면 22 킬로미터가 됩니다.\nAnswer: 22"
+   },
+   {
+    "id": "u22",
+    "ok": true,
+    "got": 40,
+    "answer": 40,
+    "text": "To find the total grams, multiply the grams per portion by the number of portions: 5 × 8 = 40.\nAnswer: 40"
+   },
+   {
+    "id": "u23",
+    "ok": true,
+    "got": 1776,
+    "answer": 1776,
+    "text": "74 일의 시간을 계산하려면 하루에 24 시간이 있다는 점을 이용합니다. 따라서 74 일을 24 시간으로 곱하면 총 시간이 나옵니다. 계산 과정은 다음과 같습니다: $74 \\times 24 = 1776$.\n\nAnswer: 1776"
+   },
+   {
+    "id": "u24",
+    "ok": true,
+    "got": 4260,
+    "answer": 4260,
+    "text": "To convert hours to minutes, multiply the number of hours by 60. For 71 hours, the calculation is $71 \\times 60 = 4260$.\n\nAnswer: 4260"
+   },
+   {
+    "id": "u25",
+    "ok": true,
+    "got": 72,
+    "answer": 72,
+    "text": "1 킬로미터는 1,000 미터이므로, 72,000 미터를 1,000 으로 나누면 72 킬로미터가 됩니다.\n\nAnswer: 72"
+   },
+   {
+    "id": "u26",
+    "ok": true,
+    "got": 9,
+    "answer": 9,
+    "text": "To find the total grams, multiply the grams per portion by the number of portions: 3 grams × 3 portions = 9 grams.\nAnswer: 9"
+   },
+   {
+    "id": "u27",
+    "ok": false,
+    "got": 0,
+    "answer": 744,
+    "text": "31 일이라는 표현은 날짜를 나타내는 것으로, 시간 단위로 변환할 수 없습니다. 날짜와 시간은 서로 다른 단위이므로 직접적으로 환산되지 않습니다.\n\nAnswer: 0"
+   },
+   {
+    "id": "u28",
+    "ok": true,
+    "got": 2340,
+    "answer": 2340,
+    "text": "To find the number of minutes in 39 hours, multiply the number of hours by 60 (since there are 60 minutes in one hour):\n\n$39 \\times 60 = 2340$\n\nAnswer: 2340"
+   },
+   {
+    "id": "u29",
+    "ok": true,
+    "got": 76,
+    "answer": 76,
+    "text": "1 킬로미터는 1,000 미터이므로, 76,000 미터를 1,000 으로 나누면 76 킬로미터가 됩니다.\nAnswer: 76"
+   },
+   {
+    "id": "u30",
+    "ok": true,
+    "got": 12,
+    "answer": 12,
+    "text": "To find the total grams, multiply the grams per portion by the number of portions: 3 grams × 4 portions = 12 grams.\nAnswer: 12"
+   },
+   {
+    "id": "u31",
+    "ok": true,
+    "got": 960,
+    "answer": 960,
+    "text": "40 일의 시간을 계산하려면 하루에 24 시간이 있다는 점을 고려해야 합니다. 따라서 40 일 × 24 시간/일을 계산하면 960 시간이 됩니다.\n\nAnswer: 960"
+   },
+   {
+    "id": "u32",
+    "ok": true,
+    "got": 2580,
+    "answer": 2580,
+    "text": "To convert hours to minutes, multiply the number of hours by 60, since there are 60 minutes in one hour.\n\nCalculation: $43 \\times 60 = 2580$\n\nAnswer: 2580"
+   },
+   {
+    "id": "u33",
+    "ok": true,
+    "got": 44,
+    "answer": 44,
+    "text": "1 킬로미터는 1,000 미터이므로, 44,000 미터를 1,000 으로 나누면 44 킬로미터가 됩니다.\nAnswer: 44"
+   },
+   {
+    "id": "u34",
+    "ok": true,
+    "got": 330,
+    "answer": 330,
+    "text": "To find the total grams, multiply the grams per portion by the number of portions: $66 \\times 5 = 330$.\n\nAnswer: 330"
+   },
+   {
+    "id": "u35",
+    "ok": true,
+    "got": 1704,
+    "answer": 1704,
+    "text": "71 일의 시간을 계산하려면 하루에 24 시간이 있다는 점을 이용합니다. 따라서 71 일 × 24 시간/일을 계산하면 1,704 시간이 됩니다.\n\nAnswer: 1704"
+   },
+   {
+    "id": "u36",
+    "ok": true,
+    "got": 1680,
+    "answer": 1680,
+    "text": "To find the number of minutes in 28 hours, multiply the number of hours by 60 (since there are 60 minutes in one hour): $28 \\times 60 = 1680$.\n\nAnswer: 1680"
+   },
+   {
+    "id": "u37",
+    "ok": true,
+    "got": 27,
+    "answer": 27,
+    "text": "1 킬로미터는 1000 미터이므로, 27000 미터를 1000 으로 나누면 27 킬로미터가 됩니다.\nAnswer: 27"
+   },
+   {
+    "id": "u38",
+    "ok": true,
+    "got": 420,
+    "answer": 420,
+    "text": "To find the total weight, multiply the grams per portion by the number of portions: $70 \\times 6 = 420$.\n\nAnswer: 420"
+   },
+   {
+    "id": "u39",
+    "ok": true,
+    "got": 48,
+    "answer": 48,
+    "text": "\"2 일\"은 24 시간 기준 하루를 의미하므로, 2 일 × 24 시간/일 = 48 시간이 됩니다.\nAnswer: 48"
+   }
+  ]
+ }
+}
