@@ -19,6 +19,26 @@
   },
   "category_match_all (0 if not accepted)": 0.0
  },
+ "base_gbnf": {
+  "n": 60,
+  "parsed": 1.0,
+  "grammar": 1.0,
+  "accept (oracle)": 0.0,
+  "stages": {
+   "dead": 60
+  },
+  "given_accept": {
+   "category_match": null,
+   "target_dist": null,
+   "steer": null,
+   "quality": null,
+   "novelty_builtin": null,
+   "novelty_train": null,
+   "copy_of_train": 0,
+   "skeleton_in_train": 0
+  },
+  "category_match_all (0 if not accepted)": 0.0
+ },
  "t3": {
   "n": 60,
   "parsed": 1.0,
