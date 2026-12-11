@@ -335,6 +335,18 @@ def _close(a, b, atol: float) -> bool:
         return a == b
 
 
+def _summary(value) -> str:
+    """Short observed-value summary for failure messages (so an author can tell a wrong test from wrong code)."""
+    if isinstance(value, dict):
+        return "{" + ", ".join(f"{k}: {_summary(v)}" for k, v in list(value.items())[:4]) + "}"
+    try:
+        arr = np.asarray(value, dtype=float).ravel()
+    except (TypeError, ValueError):
+        return repr(value)[:80]
+    head = ", ".join(f"{x:.6g}" for x in arr[:4])
+    return f"[{head}{', ...' if arr.size > 4 else ''}] (n={arr.size}, last={arr[-1]:.6g})" if arr.size else "[]"
+
+
 def check(name: str, value, spec: list) -> list[str]:
     fails = []
     for chk in spec:
@@ -349,7 +361,7 @@ def check(name: str, value, spec: list) -> list[str]:
                 fails.append(f"{name}: face index out of range")
         elif kind == "approx":
             if not _close(value, chk["value"], chk["atol"]):
-                fails.append(f"{name}: value !~ {chk['value']} (atol {chk['atol']})")
+                fails.append(f"{name}: observed {_summary(value)} but expected {chk['value']} (atol {chk['atol']})")
         elif kind == "final_approx":
             last = float(np.asarray(value, dtype=float).ravel()[-1])
             if abs(last - chk["value"]) > chk["atol"]:
@@ -357,7 +369,7 @@ def check(name: str, value, spec: list) -> list[str]:
         elif kind == "bounds":
             arr = np.asarray(value, dtype=float)
             if arr.min() < chk["min"] or arr.max() > chk["max"]:
-                fails.append(f"{name}: outside [{chk['min']}, {chk['max']}]")
+                fails.append(f"{name}: observed {_summary(value)} outside [{chk['min']}, {chk['max']}]")
         elif kind == "finite":
             if not np.all(np.isfinite(np.asarray(value, dtype=float))):
                 fails.append(f"{name}: non-finite")
@@ -432,9 +444,19 @@ def score_case(fx: dict, case: dict, res: dict) -> dict:
             last = steps[-1] if steps else {}
             for port, spec in case.get("expect", {}).items():
                 if port == "@resume_equals_uninterrupted":
+                    # the fixture names steps by index: one that is not there is a fixture error, said as such
+                    idx = [spec.get("a")] + list(spec.get("b", []))
+                    bad = [i for i in idx if not isinstance(i, int) or not -len(steps) <= i < len(steps)]
+                    missing = [i for i in idx if i not in bad and spec.get("port") not in steps[i]]
+                    if bad:
+                        fails.append(f"@resume_equals_uninterrupted: step {bad[0]} does not exist (the case ran {len(steps)} step(s))")
+                        continue
+                    if missing:
+                        fails.append(f"@resume_equals_uninterrupted: step {missing[0]} has no output {spec.get('port')!r}")
+                        continue
                     a = np.asarray(steps[spec["a"]][spec["port"]])
                     b = np.concatenate([np.asarray(steps[i][spec["port"]]) for i in spec["b"]])
-                    if not np.allclose(a, b, atol=spec["atol"], rtol=0):
+                    if a.shape != b.shape or not np.allclose(a, b, atol=spec["atol"], rtol=0):
                         fails.append("snapshot/restore resume differs from uninterrupted run")
                 elif port not in last:
                     fails.append(f"missing output {port}")

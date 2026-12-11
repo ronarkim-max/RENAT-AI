@@ -1,7 +1,7 @@
 {
  "canonical_repo": "ronarkim-max/Renat-table-v2",
  "path": "contracts/lce-01",
- "commit": "d38264b (branch claude/v2-handoff-2026-12-09; contracts/lce-01 identical to claude/v2-runtime-02 6b8719e)",
+ "commit": "6c4d670 (branch claude/v2-p0-03, 2026-12-11; LCE-01 01-draft.2; tools/lce_conformance.py reports a missing resume step instead of IndexError, observed-value summaries; new tools/test_messages.py)",
  "lce": "01-draft.2",
  "license": "Apache-2.0, contracts/lce-01 only (see LICENSE, NOTICE)",
  "files": {
@@ -21,9 +21,10 @@
   "fixtures/undeclared_output/module.json": "11b7f3c4c75683dbb2ea91410bb912907505cc31b7d15d6634a813f8d4fb9d1f",
   "fixtures/undeclared_output/module.py": "85aa7375f6489796c724d0c6dd8688604eb95e36e77b1c6fd4d11c6d49c29688",
   "module.schema.json": "a3c540e24f0cca12c5632337ca5e295f0768d4f70d414f76e33dcfe43c5dea8f",
-  "tools/lce_conformance.py": "2a0145443e833a36177a91e05fde54cca918c66a0972bb9f86911dbd8920f48c",
+  "tools/lce_conformance.py": "f025de64444f6533ff726460fb0786261c34852648fe3ffbc7189232baa1e062",
   "tools/modhost.py": "abfab78e2e89a24a0da8d22f318a935b00407b1cdd68e97f15114b15cf96afbf",
   "tools/test_jcs.py": "06034f2295d45ac3e50fb22ffdd056e665ef649af1957f5430d3b971e1b2682e",
+  "tools/test_messages.py": "3dd24b557aa0b05f321e64cbf933a61a18f7fc6a1ce081eaadab43d854a18eb8",
   "vectors/rfc8785/LICENSE": "6821faaddedf2d78c95bb6d98b127e9e616097afd2f6bcc34389f000d13ab12d",
   "vectors/rfc8785/SOURCE.md": "f715f2b3ad312d6ddb21c4fdd3db95364d13bae887a1dd221095d158d2370b01",
   "vectors/rfc8785/arrays.input.json": "e503b6d71d1afa595b1c74b1016445c944cd89f90418066b23de1aeda7d17563",
@@ -38,5 +39,6 @@
   "vectors/rfc8785/values.output.json": "2d5e01a318d0f0879ab568c4be289c8b1f64ef8921a53c6277d5e069978baacb",
   "vectors/rfc8785/weird.input.json": "a3a905266bd4a49a969274ea69baa14ee0c4af0ead926d6fa2b7612b4af75387",
   "vectors/rfc8785/weird.output.json": "6af595a9aa80110b964b4de3f82a05fa6ae7423005019bacfa2620dddc4e94d1"
- }
+ },
+ "previous": "d38264b (claude/v2-handoff-2026-12-09)"
 }
