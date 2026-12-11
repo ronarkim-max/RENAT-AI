@@ -278,3 +278,19 @@
   - v3 기반 모델은 문법 적합 0/60이다.
 - **씨앗 탐색 진행 중:** 제안 400개에서 통과는 T3 41개, 문법 제약 기반 모델 7개였다. 문법 제약 기반 law-eval은 60개 모두 dead였다. T3의 이득은 문법 준수만으로 설명되지 않는다.
 - **작품:** 사용자 청취 결과, 확장 문법 작품(C)이 가장 선호됐다. 너무 빠른 법칙은 `speed` 매개변수로 늦췄고, X/Y 청취 비교가 대기 중이다.
+
+### 11-j. 12-12 새벽 (사용자 23:58 외부 흡수 우선, 00:27 초경량화 지시: main abf0f07, Table f38993c)
+- **흡수 실측 (재연구 없이 최소 검증):**
+  - **Stitch(MIT) 대 자체 L0 추출기:** 사전등록, 20쌍. 이륙 중앙값 3,600 대 5,800으로 Stitch가 더 빠르다(p = 0.001). → **Stitch 채택.**
+  - **Hullyeah 마이크로 모델 레시피:** 오라클을 증류한 16-32-16-1 int8 법칙 후보 점수기. 1,248 B, AUC 0.777(float과 int8 동일), 27 µs. 정확한 오라클은 그대로 판정한다. 벽시계 비교가 진행 중이다(`micro-eval.json`).
+  - **타입 제약 배선(PLDI 2025):** 조건 T, PC 3903–3907.
+- **표현 경량화 (Sculta, Beyond Plain MCP, HDSL 흡수):**
+  - `genesis/compact.py`(CPS): 한 줄 DSL, 포트 타입으로 해석하는 의미 참조, GBNF.
+  - plan_v2로 손실 없이 낮춘다(800/800). 출력 토큰은 1.77배 적다.
+  - 잠금 V2 조건 C를 PC 39045/39065에 넣었다. [사전등록](https://github.com/ronarkim-max/RENAT-AI/blob/genesis/integration-01/research/genesis/fc/cps-2026-12-12/PREREGISTRATION.md)
+- **관측 경량화 (Sculta delta observe, Cochlea digest 흡수):**
+  - `genesis/table_digest.py`, Table 변경 없음.
+  - 실제 41노드 작품에서 45,699 → 902 토큰, 편집 delta 35 토큰.
+  - 편집 16개로 F 대 G를 비교한다(Table이 판정). PC 39125/39126에 넣었다. [README](https://github.com/ronarkim-max/RENAT-AI/blob/genesis/integration-01/research/genesis/fc/observe-2026-12-12/README.md)
+- **Table main:** p0-03이 병합됐다(4cf55f6). LCE-01 계약 파일은 6c4d670과 같으므로 재고정이 필요 없다.
+- **승인 필요 (미요청):** llama-quantize/imatrix 작업 유형(양자화 파레토), 프런티어 비교(유료·외부 전송).
