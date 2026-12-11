@@ -1,5 +1,7 @@
 # 연구 인덱스
 
+- 2026-12-11 현행: [외부 성과·기술 조합 우선, 독립 커뮤니티, 극한 경량화](research/development-plan/TECHNOLOGY_PORTFOLIO.md#현행-최상위-방법론--외부-성과-우선-2026-12-11). [과거 요구 복원](research/decisions.md#d-absorption-2026-12-11--사용자-최신-전략-및-과거-요구-복원). 최신 연구 상태는 실제 실행 브랜치 및 실험 기록을 확인한다. 아래 이전 날짜의 미실행 상태 표시는 역사적 기록으로 최신 실측 결과가 대체할 수 있다.
+
 - TC-01 / TC-001 (2026-12-09): [Transformational Creative Intelligence](research/development-plan/TRANSFORMATIONAL_CREATIVITY.md) — 생성 규칙 발명·평균 회귀 방지·독자 발견 학습·작품 창의성 비교. 사용자 승인 방향, 연구 미실행.
 
 - FC-02 (2026-12-08): [Frontier Execution](research/development-plan/FRONTIER_EXECUTION.md) — 실제 비교군, 검증 데이터, 6GB/24GB 실험 상한, H1~H5 반증 및 3주기 지속 가능성 연구. 실측 미실행.
