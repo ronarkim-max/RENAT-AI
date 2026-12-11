@@ -29,6 +29,7 @@ class TestGbnfShape(unittest.TestCase):
         import re
         from genesis import law_task
         g = law_task.gbnf()
-        defined = set(re.findall(r"^([a-z0-9_]+) ::=", g, re.M))
-        used = set(re.findall(r"(?<![\"\\\\a-z0-9_])([a-z][a-z0-9_]*)(?![\"a-z0-9_])", re.sub(r'"(?:[^"\\\\]|\\\\.)*"', "", g)))
+        defined = set(re.findall(r"^([a-z0-9-]+) ::=", g, re.M))
+        self.assertEqual(set(re.findall(r"^(\S+) ::=", g, re.M)), defined)  # llama.cpp: names are [a-zA-Z0-9-] (no underscore)
+        used = set(re.findall(r"(?<![\"\\\\a-z0-9-])([a-z][a-z0-9-]*)(?![\"a-z0-9-])", re.sub(r'"(?:[^"\\\\]|\\\\.)*"', "", g)))
         self.assertTrue(used <= defined, used - defined)

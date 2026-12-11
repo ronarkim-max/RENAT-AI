@@ -40,9 +40,9 @@ def gbnf() -> str:
                   f'e{n} ::= var{n} | u | c | "[" ws op1 ws "," ws e{n} ws "]" | "[" ws op2 ws "," ws e{n} ws "," ws e{n} ws "]"']
         fs = []
         for i in range(n):
-            rules.append(f'f{n}_{i} ::= "[" ws "\\"sub\\"" ws "," ws "[" ws "\\"mul\\"" ws "," ws c ws "," ws "[" ws "\\"tanh\\"" ws "," ws e{n} ws "]" ws "]" ws "," ws '
+            rules.append(f'f{n}-{i} ::= "[" ws "\\"sub\\"" ws "," ws "[" ws "\\"mul\\"" ws "," ws c ws "," ws "[" ws "\\"tanh\\"" ws "," ws e{n} ws "]" ws "]" ws "," ws '
                          f'"[" ws "\\"mul\\"" ws "," ws c ws "," ws "[" ws "\\"var\\"" ws "," ws "{i}" ws "]" ws "]" ws "]"')
-            fs.append(f"f{n}_{i}")
+            fs.append(f"f{n}-{i}")
         flist = ' ws "," ws '.join(fs)
         rules.append(f'law{n} ::= "{{" ws "\\"n\\"" ws ":" ws "{n}" ws "," ws "\\"f\\"" ws ":" ws "[" ws {flist} ws "]" ws "," ws '
                      f'"\\"out\\"" ws ":" ws e{n} ws "," ws "\\"scale\\"" ws ":" ws scale ws "}}"')
