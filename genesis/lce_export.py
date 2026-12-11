@@ -38,6 +38,8 @@ def _sign(x):
 
 class {cls}:
     def init(self, params, seed):
+        # speed: time multiplier (12-11, from listening: a law's own pace can be wrong for a piece)
+        self.speed = float((params or {{}}).get("speed", 1.0))
         self.s = [0.1 + 0.01 * i for i in range({n})]
         return {{"ready": True}}
 
@@ -55,7 +57,7 @@ class {cls}:
             d = [
                 {fs}
             ]
-            s = [s[i] + dt * {law["scale"]} * d[i] for i in range({n})]
+            s = [s[i] + dt * self.speed * {law["scale"]} * d[i] for i in range({n})]
             if not all(math.isfinite(x) and abs(x) <= 1e6 for x in s):
                 raise ValueError("state diverged")
             y[k] = {out}
@@ -110,7 +112,9 @@ def export(law: dict, out_dir: str | Path, name: str, meta: dict | None = None) 
                       "provenance": json.dumps(meta or {}, sort_keys=True)[:400], "trust": "first-party"},
            "permissions": {"network": False, "filesystem": "none", "subprocess": False, "devices": []},
            "resources": {"cpu_s": 10, "mem_mb": 256, "wall_s": 30}, "side_effects": [],
-           "ports": [port("u", "in", True), port("y", "out")], "parameters": [],
+           "ports": [port("u", "in", True), port("y", "out")],
+           "parameters": [{"id": "speed", "type": "number", "default": 1.0, "range": [0.05, 4.0], "unit": "1", "update": "rebuild",
+                           "modulatable": False, "smoothing_s": 0}],
            "lifecycle": {"supports": ["init", "step", "reset", "snapshot", "restore", "health", "dispose"],
                          "modes": ["offline", "batch"], "deterministic": True, "seed": "unused", "state_migration": "reset",
                          "state_schema": {"s": "state vector"}},
