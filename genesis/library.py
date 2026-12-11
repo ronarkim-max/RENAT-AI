@@ -155,8 +155,10 @@ def mine_over(laws: list[dict], lib: list[dict], k: int = 8, min_size: int = 3, 
 
 
 def instantiate_with(p, rng: random.Random, nvars: int, lib_patterns: list):
+    """Atoms @k refer to lib_patterns[k]; a referenced pattern may itself hold atoms (deeper layers), expanded
+    recursively (layers only refer downwards, so this ends)."""
     if isinstance(p, tuple) and p and isinstance(p[0], str) and p[0].startswith("@"):
-        return instantiate(lib_patterns[int(p[0][1:])], rng, nvars)
+        return instantiate_with(lib_patterns[int(p[0][1:])], rng, nvars, lib_patterns)
     if p in (HOLE_C, HOLE_V) or p[0] == "u":
         return instantiate(p, rng, nvars)
     return (p[0], *[instantiate_with(x, rng, nvars, lib_patterns) for x in p[1:]])
@@ -165,18 +167,21 @@ def instantiate_with(p, rng: random.Random, nvars: int, lib_patterns: list):
 class use_layered_library(use_library):
     """L0 patterns plus higher-level patterns whose atoms expand to L0 patterns."""
 
-    def __init__(self, l0: list[dict], l1: list[dict], p: float = 0.25):
-        super().__init__(l0 + l1, p)
-        self.l0 = [x["pattern"] for x in l0]
+    def __init__(self, l0: list[dict], l1: list[dict], p: float = 0.25, l2: list[dict] | None = None, depth_cap: bool = False):
+        super().__init__(l0 + l1 + (l2 or []), p)
+        self.depth_cap = depth_cap  # False keeps the recorded L0+L1 runs reproducible (about 9% exceed the T3 grammar depth)
+        self.l0 = self.lib  # atoms index the combined list (L0 first, then L1): layers only refer downwards
         self.all = self.lib
 
     def __enter__(self):
         orig = self._orig = invent.rand_expr
-        allp, l0, p = self.all, self.l0, self.p
+        allp, l0, p, cap = self.all, self.l0, self.p, self.depth_cap
 
         def rand_expr(rng, nvars, depth=3):
             if allp and depth > 0 and rng.random() < p:
-                return instantiate_with(rng.choice(allp), rng, nvars, l0)
+                e = instantiate_with(rng.choice(allp), rng, nvars, l0)
+                if not cap or expr_depth(e) <= depth + 3:
+                    return e
             return orig(rng, nvars, depth)
         invent.rand_expr = rand_expr
         return self
