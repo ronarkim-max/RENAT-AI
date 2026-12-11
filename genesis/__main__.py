@@ -369,6 +369,14 @@ def main(argv=None):
     oe.add_argument("--no-think", action="store_true")
     oe.add_argument("--manifest", default="qwen3.8-27b")
     oe.add_argument("--out", required=True)
+    li = sub.add_parser("law-invent", help="TC-01 adopted invention search (v3: Stitch + optional model seeds + optional int8 scorer)")
+    li.add_argument("--budget", type=int, default=15000)
+    li.add_argument("--seed", type=int, default=0)
+    li.add_argument("--version", type=int, default=3, choices=[2, 3])
+    li.add_argument("--proposals", help="law-sample JSONL whose grammatical answers seed the search")
+    li.add_argument("--no-stitch", action="store_true")
+    li.add_argument("--scorer", action="store_true")
+    li.add_argument("--out", required=True)
     ls_ = sub.add_parser("law-sample", help="T3 loop: free proposals from training-split prompts (seeds for the invention search)")
     ls_.add_argument("--url", default="http://127.0.0.1:8080/v1")
     ls_.add_argument("--model", default="local")
@@ -527,6 +535,13 @@ def main(argv=None):
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(json.dumps(rep, indent=1, ensure_ascii=False), "utf-8")
         print(json.dumps({k: v for k, v in rep.items() if k != "rows"}))
+    elif a.cmd == "law-invent":
+        from . import invent_system
+        props = invent_system.load_proposals(a.proposals, a.version) if a.proposals else None
+        res = invent_system.system_search(a.budget, a.seed, version=a.version, stitch=not a.no_stitch, proposals=props, scorer=a.scorer)
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.out).write_text(json.dumps(res, indent=1))
+        print(json.dumps({"cells": len(res["archive"]), "skipped": res["skipped"], "seeds": len(props or [])}))
     elif a.cmd == "obs-edit":
         from . import obs_edit
         from .backends import OpenAICompatBackend, manifest_template
