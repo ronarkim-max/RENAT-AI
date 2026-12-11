@@ -1,0 +1,641 @@
+{
+ "bench": "creative-bench-v2",
+ "grader_sha256": "8030a273cdbcdc4ebf10dc8f8d7c9ae2221b08996bfba9e85ac3e59c7efcf836",
+ "planner": "openai",
+ "summary": {
+  "n": 36,
+  "score": 0.0,
+  "by_tier": {
+   "T1": 0.0,
+   "T2": 0.0,
+   "T3": 0.0,
+   "T4": 0.0
+  },
+  "components": {
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0
+  },
+  "valid_rate": 0.0,
+  "saturated_tiers": [],
+  "by_family": {
+   "F01-competition-sound-image": 0.0,
+   "F02-ecology-sound-light": 0.0,
+   "F03-wind-light-image": 0.0,
+   "F04-resonance-light-sound": 0.0,
+   "F05-competition-modal-light": 0.0,
+   "F06-ecology-stereo-image": 0.0,
+   "F07-wind-modal-light": 0.0,
+   "F08-resonance-image-stereo": 0.0,
+   "F09-contagion-sound-light": 0.0,
+   "F10-sync-pulse-space": 0.0,
+   "F11-morphogenesis-image-light": 0.0,
+   "F12-contagion-image-modal": 0.0,
+   "F13-contagion-drives-sync": 0.0,
+   "F14-ecology-feeds-pattern": 0.0,
+   "F15-contagion-vs-ecology-compete": 0.0,
+   "F16-wind-drives-resonance": 0.0
+  }
+ },
+ "rows": [
+  {
+   "id": "F01-competition-sound-image-v0",
+   "tier": "T1",
+   "family": "F01-competition-sound-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 7: unknown id 'route'",
+   "score": 0.0
+  },
+  {
+   "id": "F01-competition-sound-image-v1",
+   "tier": "T1",
+   "family": "F01-competition-sound-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: plan.media exceeds limit 6",
+   "score": 0.0
+  },
+  {
+   "id": "F01-competition-sound-image-v2",
+   "tier": "T1",
+   "family": "F01-competition-sound-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 7: unknown id 'from'",
+   "score": 0.0
+  },
+  {
+   "id": "F02-ecology-sound-light-v0",
+   "tier": "T1",
+   "family": "F02-ecology-sound-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 166: expected src/law/media <id> <kind> ...",
+   "score": 0.0
+  },
+  {
+   "id": "F02-ecology-sound-light-v1",
+   "tier": "T1",
+   "family": "F02-ecology-sound-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: plan.sources exceeds limit 6",
+   "score": 0.0
+  },
+  {
+   "id": "F02-ecology-sound-light-v2",
+   "tier": "T1",
+   "family": "F02-ecology-sound-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 7: unknown id 'route'",
+   "score": 0.0
+  },
+  {
+   "id": "F03-wind-light-image-v0",
+   "tier": "T1",
+   "family": "F03-wind-light-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 3: unknown id 'route'",
+   "score": 0.0
+  },
+  {
+   "id": "F03-wind-light-image-v1",
+   "tier": "T1",
+   "family": "F03-wind-light-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: bad or duplicate id 'gusts'",
+   "score": 0.0
+  },
+  {
+   "id": "F03-wind-light-image-v2",
+   "tier": "T1",
+   "family": "F03-wind-light-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 5: unknown id 'route'",
+   "score": 0.0
+  },
+  {
+   "id": "F04-resonance-light-sound-v0",
+   "tier": "T1",
+   "family": "F04-resonance-light-sound",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 3: unknown id 'route'",
+   "score": 0.0
+  },
+  {
+   "id": "F04-resonance-light-sound-v1",
+   "tier": "T1",
+   "family": "F04-resonance-light-sound",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 7: unknown id 'route'",
+   "score": 0.0
+  },
+  {
+   "id": "F04-resonance-light-sound-v2",
+   "tier": "T1",
+   "family": "F04-resonance-light-sound",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: plan.sources exceeds limit 6",
+   "score": 0.0
+  },
+  {
+   "id": "F05-competition-modal-light-v0",
+   "tier": "T2",
+   "family": "F05-competition-modal-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 9: unknown id 'from'",
+   "score": 0.0
+  },
+  {
+   "id": "F05-competition-modal-light-v1",
+   "tier": "T2",
+   "family": "F05-competition-modal-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 6: unknown id 'route'",
+   "score": 0.0
+  },
+  {
+   "id": "F06-ecology-stereo-image-v0",
+   "tier": "T2",
+   "family": "F06-ecology-stereo-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 74: expected src/law/media <id> <kind> ...",
+   "score": 0.0
+  },
+  {
+   "id": "F06-ecology-stereo-image-v1",
+   "tier": "T2",
+   "family": "F06-ecology-stereo-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: plan.laws exceeds limit 8",
+   "score": 0.0
+  },
+  {
+   "id": "F07-wind-modal-light-v0",
+   "tier": "T2",
+   "family": "F07-wind-modal-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: source wind_rotor invalid",
+   "score": 0.0
+  },
+  {
+   "id": "F07-wind-modal-light-v1",
+   "tier": "T2",
+   "family": "F07-wind-modal-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 10: 'wind' has 0 input ports []; write wind.<port>",
+   "score": 0.0
+  },
+  {
+   "id": "F08-resonance-image-stereo-v0",
+   "tier": "T2",
+   "family": "F08-resonance-image-stereo",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 9: unknown id 'from'",
+   "score": 0.0
+  },
+  {
+   "id": "F08-resonance-image-stereo-v1",
+   "tier": "T2",
+   "family": "F08-resonance-image-stereo",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: plan.sources exceeds limit 6",
+   "score": 0.0
+  },
+  {
+   "id": "F09-contagion-sound-light-v0",
+   "tier": "T3",
+   "family": "F09-contagion-sound-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 11: unknown id 'route'",
+   "score": 0.0
+  },
+  {
+   "id": "F09-contagion-sound-light-v1",
+   "tier": "T3",
+   "family": "F09-contagion-sound-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 219: expected src/law/media <id> <kind> ...",
+   "score": 0.0
+  },
+  {
+   "id": "F10-sync-pulse-space-v0",
+   "tier": "T3",
+   "family": "F10-sync-pulse-space",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: plan.sources exceeds limit 6",
+   "score": 0.0
+  },
+  {
+   "id": "F10-sync-pulse-space-v1",
+   "tier": "T3",
+   "family": "F10-sync-pulse-space",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: plan.media exceeds limit 6",
+   "score": 0.0
+  },
+  {
+   "id": "F11-morphogenesis-image-light-v0",
+   "tier": "T3",
+   "family": "F11-morphogenesis-image-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 5: unknown id 'route'",
+   "score": 0.0
+  },
+  {
+   "id": "F11-morphogenesis-image-light-v1",
+   "tier": "T3",
+   "family": "F11-morphogenesis-image-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: law gray_scott: bad param feed",
+   "score": 0.0
+  },
+  {
+   "id": "F12-contagion-image-modal-v0",
+   "tier": "T3",
+   "family": "F12-contagion-image-modal",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: plan.laws exceeds limit 8",
+   "score": 0.0
+  },
+  {
+   "id": "F12-contagion-image-modal-v1",
+   "tier": "T3",
+   "family": "F12-contagion-image-modal",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: plan.media exceeds limit 6",
+   "score": 0.0
+  },
+  {
+   "id": "F13-contagion-drives-sync-v0",
+   "tier": "T4",
+   "family": "F13-contagion-drives-sync",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: law kuramoto: bad param coupling",
+   "score": 0.0
+  },
+  {
+   "id": "F13-contagion-drives-sync-v1",
+   "tier": "T4",
+   "family": "F13-contagion-drives-sync",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: plan.sources exceeds limit 6",
+   "score": 0.0
+  },
+  {
+   "id": "F14-ecology-feeds-pattern-v0",
+   "tier": "T4",
+   "family": "F14-ecology-feeds-pattern",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 170: expected src/law/media <id> <kind> ...",
+   "score": 0.0
+  },
+  {
+   "id": "F14-ecology-feeds-pattern-v1",
+   "tier": "T4",
+   "family": "F14-ecology-feeds-pattern",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 13: unknown id 'from'",
+   "score": 0.0
+  },
+  {
+   "id": "F15-contagion-vs-ecology-compete-v0",
+   "tier": "T4",
+   "family": "F15-contagion-vs-ecology-compete",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 20: unknown id 'from'",
+   "score": 0.0
+  },
+  {
+   "id": "F15-contagion-vs-ecology-compete-v1",
+   "tier": "T4",
+   "family": "F15-contagion-vs-ecology-compete",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 209: bad route 'route >'",
+   "score": 0.0
+  },
+  {
+   "id": "F16-wind-drives-resonance-v0",
+   "tier": "T4",
+   "family": "F16-wind-drives-resonance",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 27: 'wind_rotor' has 3 output ports ['omega', 'power', 'p_wind']; write wind_rotor.<port>",
+   "score": 0.0
+  },
+  {
+   "id": "F16-wind-drives-resonance-v1",
+   "tier": "T4",
+   "family": "F16-wind-drives-resonance",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: cps line 13: 'wind_rotor' has 3 output ports ['omega', 'power', 'p_wind']; write wind_rotor.<port>",
+   "score": 0.0
+  }
+ ],
+ "wall_s": 391.3,
+ "grader_exceptions": [],
+ "conditions": {
+  "model": "local",
+  "thinking": false,
+  "schema": true,
+  "rules": true,
+  "repair": 0,
+  "max_tokens": 1200
+ },
+ "backend": {
+  "usage": {
+   "prompt": 18582,
+   "completion": 23411
+  },
+  "calls": 36,
+  "repair_log": [],
+  "typed_log": null,
+  "cps_log": [
+   {
+    "ok": false,
+    "error": "cps line 7: unknown id 'route'"
+   },
+   {
+    "ok": false,
+    "error": "plan.media exceeds limit 6"
+   },
+   {
+    "ok": false,
+    "error": "cps line 7: unknown id 'from'"
+   },
+   {
+    "ok": false,
+    "error": "cps line 166: expected src/law/media <id> <kind> ..."
+   },
+   {
+    "ok": false,
+    "error": "plan.sources exceeds limit 6"
+   },
+   {
+    "ok": false,
+    "error": "cps line 7: unknown id 'route'"
+   },
+   {
+    "ok": false,
+    "error": "cps line 3: unknown id 'route'"
+   },
+   {
+    "ok": false,
+    "error": "bad or duplicate id 'gusts'"
+   },
+   {
+    "ok": false,
+    "error": "cps line 5: unknown id 'route'"
+   },
+   {
+    "ok": false,
+    "error": "cps line 3: unknown id 'route'"
+   },
+   {
+    "ok": false,
+    "error": "cps line 7: unknown id 'route'"
+   },
+   {
+    "ok": false,
+    "error": "plan.sources exceeds limit 6"
+   },
+   {
+    "ok": false,
+    "error": "cps line 9: unknown id 'from'"
+   },
+   {
+    "ok": false,
+    "error": "cps line 6: unknown id 'route'"
+   },
+   {
+    "ok": false,
+    "error": "cps line 74: expected src/law/media <id> <kind> ..."
+   },
+   {
+    "ok": false,
+    "error": "plan.laws exceeds limit 8"
+   },
+   {
+    "ok": false,
+    "error": "source wind_rotor invalid"
+   },
+   {
+    "ok": false,
+    "error": "cps line 10: 'wind' has 0 input ports []; write wind.<port>"
+   },
+   {
+    "ok": false,
+    "error": "cps line 9: unknown id 'from'"
+   },
+   {
+    "ok": false,
+    "error": "plan.sources exceeds limit 6"
+   },
+   {
+    "ok": false,
+    "error": "cps line 11: unknown id 'route'"
+   },
+   {
+    "ok": false,
+    "error": "cps line 219: expected src/law/media <id> <kind> ..."
+   },
+   {
+    "ok": false,
+    "error": "plan.sources exceeds limit 6"
+   },
+   {
+    "ok": false,
+    "error": "plan.media exceeds limit 6"
+   },
+   {
+    "ok": false,
+    "error": "cps line 5: unknown id 'route'"
+   },
+   {
+    "ok": false,
+    "error": "law gray_scott: bad param feed"
+   },
+   {
+    "ok": false,
+    "error": "plan.laws exceeds limit 8"
+   },
+   {
+    "ok": false,
+    "error": "plan.media exceeds limit 6"
+   },
+   {
+    "ok": false,
+    "error": "law kuramoto: bad param coupling"
+   },
+   {
+    "ok": false,
+    "error": "plan.sources exceeds limit 6"
+   },
+   {
+    "ok": false,
+    "error": "cps line 170: expected src/law/media <id> <kind> ..."
+   },
+   {
+    "ok": false,
+    "error": "cps line 13: unknown id 'from'"
+   },
+   {
+    "ok": false,
+    "error": "cps line 20: unknown id 'from'"
+   },
+   {
+    "ok": false,
+    "error": "cps line 209: bad route 'route >'"
+   },
+   {
+    "ok": false,
+    "error": "cps line 27: 'wind_rotor' has 3 output ports ['omega', 'power', 'p_wind']; write wind_rotor.<port>"
+   },
+   {
+    "ok": false,
+    "error": "cps line 13: 'wind_rotor' has 3 output ports ['omega', 'power', 'p_wind']; write wind_rotor.<port>"
+   }
+  ],
+  "latency_ms_p50": 6491.756400006125
+ }
+}

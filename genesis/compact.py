@@ -163,7 +163,9 @@ def spec_text() -> str:
 SYSTEM_CPS = (
     "You are the planner of RENAT AI's Creative World. Return ONLY a plan in this line format:\n"
     "src <id> <shape> [k=v ...]\nlaw <id> <kind> [physical|artistic] [k=v ...]\nmedia <id> <type> [k=v ...]\n"
-    "<from> > <to>   (route; write id.port, or just id when that node has a single output/input port)\n"
+    "a.out_port > b.in_port   (a route line: source node id and output port, '>', target node id and input port; the port may be\n"
+    "  left out when that node has a single output (source side) or a single input (target side))\n"
+    "Write all src lines, then law lines, then media lines, then route lines; nothing else.\n"
     "Use real mechanisms: each law kind implements a scientific principle; route law outputs to media inputs. "
     "Signals into media should be 0..1 (use linear_map laws for scaling). Every law input must be routed exactly once.\n"
 )
@@ -175,11 +177,12 @@ def system_cps() -> str:
 
 def gbnf() -> str:
     """GBNF for CPS (llama.cpp): kinds/types/shapes are closed enums; ids and ports are identifiers (scope is checked
-    at lowering, as in staged type-constrained decoding). Rule names use hyphens only."""
+    at lowering, as in staged type-constrained decoding). Sections are ordered and bounded by the same limits the
+    plan_v2 JSON schema has (sources <= 6, laws <= 8, media 1..6, routes <= 24), so generation always terminates.
+    Rule names use hyphens only."""
     alt = lambda xs: " | ".join(json.dumps(x) for x in sorted(xs))
     return "\n".join([
-        'root ::= (stmt "\\n")* stmt "\\n"?',
-        "stmt ::= src | law | media | route",
+        'root ::= (src "\\n"){0,6} (law "\\n"){0,8} (media "\\n"){1,6} (route "\\n"){0,23} route "\\n"?',
         'src ::= "src " id " " shape kvs',
         'law ::= "law " id " " kind mode? kvs',
         'media ::= "media " id " " mtype kvs',
