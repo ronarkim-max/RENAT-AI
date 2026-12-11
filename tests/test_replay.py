@@ -13,3 +13,22 @@ class TestReplayPrompts(unittest.TestCase):
         probe = set().union(*[grams(x["q"]) for x in rft.general_probe_v2()], *[grams(x["q"]) for x in rft.general_probe()])
         self.assertEqual([p for p in ps if grams(p) & probe], [])
         self.assertFalse(any(b in p for p in ps for b in replay.BANNED))
+
+
+class TestDiagnoseMatchesEvaluate(unittest.TestCase):
+    def test_same_acceptance(self):
+        import random
+        from genesis import invent
+        r = random.Random(17)
+        laws = [invent.random_law(r) for _ in range(300)]
+        self.assertEqual([invent.evaluate(L) is not None for L in laws], [invent.diagnose(L)["accept"] for L in laws])
+
+
+class TestGbnfShape(unittest.TestCase):
+    def test_rules_defined(self):
+        import re
+        from genesis import law_task
+        g = law_task.gbnf()
+        defined = set(re.findall(r"^([a-z0-9_]+) ::=", g, re.M))
+        used = set(re.findall(r"(?<![\"\\\\a-z0-9_])([a-z][a-z0-9_]*)(?![\"a-z0-9_])", re.sub(r'"(?:[^"\\\\]|\\\\.)*"', "", g)))
+        self.assertTrue(used <= defined, used - defined)

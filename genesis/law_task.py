@@ -26,6 +26,29 @@ SYSTEM = (
 )
 
 
+def gbnf() -> str:
+    """llama.cpp GBNF grammar that only admits laws in the bounded form (baseline: grammar-constrained decoding).
+    It fixes the key order n, f, out, scale and the variable ranges per n; depth and |c| <= 100 stay with check_grammar."""
+    num = 'num ::= "-"? [0-9]+ ("." [0-9]+)?'
+    rules = ['root ::= law2 | law3', 'ws ::= [ \\t\\n]*', num, 'scale ::= "1" | "3" | "10" | "30"',
+             'op1 ::= "\\"sin\\"" | "\\"tanh\\"" | "\\"neg\\"" | "\\"sq\\"" | "\\"abs\\""',
+             'op2 ::= "\\"add\\"" | "\\"sub\\"" | "\\"mul\\"" | "\\"max\\"" | "\\"min\\""',
+             'c ::= "[" ws "\\"c\\"" ws "," ws num ws "]"', 'u ::= "[" ws "\\"u\\"" ws "]"']
+    for n in (2, 3):
+        idx = " | ".join(f'"{i}"' for i in range(n))
+        rules += [f'var{n} ::= "[" ws "\\"var\\"" ws "," ws ({idx}) ws "]"',
+                  f'e{n} ::= var{n} | u | c | "[" ws op1 ws "," ws e{n} ws "]" | "[" ws op2 ws "," ws e{n} ws "," ws e{n} ws "]"']
+        fs = []
+        for i in range(n):
+            rules.append(f'f{n}_{i} ::= "[" ws "\\"sub\\"" ws "," ws "[" ws "\\"mul\\"" ws "," ws c ws "," ws "[" ws "\\"tanh\\"" ws "," ws e{n} ws "]" ws "]" ws "," ws '
+                         f'"[" ws "\\"mul\\"" ws "," ws c ws "," ws "[" ws "\\"var\\"" ws "," ws "{i}" ws "]" ws "]" ws "]"')
+            fs.append(f"f{n}_{i}")
+        flist = ' ws "," ws '.join(fs)
+        rules.append(f'law{n} ::= "{{" ws "\\"n\\"" ws ":" ws "{n}" ws "," ws "\\"f\\"" ws ":" ws "[" ws {flist} ws "]" ws "," ws '
+                     f'"\\"out\\"" ws ":" ws e{n} ws "," ws "\\"scale\\"" ws ":" ws scale ws "}}"')
+    return "\n".join(rules) + "\n"
+
+
 def categories(desc) -> dict:
     peak, ent, a5, a25, a100, gain, resp, lin, drift = desc
     return {"pace": "fast" if peak > 0.5 else "moderate" if peak > 0.15 else "slow",
@@ -134,7 +157,7 @@ def rows_from_accepted(accepted: list[dict], seed: int = 0) -> tuple[list[dict],
     return train, ev
 
 
-def run_eval(backend, targets: list[dict], n: int, seed: int = 0) -> dict:
+def run_eval(backend, targets: list[dict], n: int, seed: int = 0, grammar: bool = False) -> dict:
     import random
     rng = random.Random(seed)
     pick = rng.sample(targets, min(n, len(targets)))
@@ -142,7 +165,8 @@ def run_eval(backend, targets: list[dict], n: int, seed: int = 0) -> dict:
     rows = []
     for t in pick:
         try:
-            txt = backend.chat([{"role": "system", "content": SYSTEM}, {"role": "user", "content": t["target"]}], max_tokens=600, temperature=0.0)
+            txt = backend.chat([{"role": "system", "content": SYSTEM}, {"role": "user", "content": t["target"]}], max_tokens=600, temperature=0.0,
+                               extra={"grammar": gbnf()} if grammar else None)
             txt = txt.strip().strip("`")
             if txt.startswith("json"):
                 txt = txt[4:]

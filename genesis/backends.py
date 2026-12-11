@@ -123,13 +123,13 @@ class OpenAICompatBackend:
         compile_plan(plan)  # IR gate: raises ContractError on invalid programs
         return {"status": "ok", "plan": plan}
 
-    def chat(self, messages: list[dict], max_tokens: int = 800, temperature: float = 0.7) -> str:
+    def chat(self, messages: list[dict], max_tokens: int = 800, temperature: float = 0.7, extra: dict | None = None) -> str:
         """Free-form conversation (no schema). Text is never executed; only plans pass the IR gate."""
         if not self.loaded:
             raise ContractError("backend not loaded")
         t0 = time.perf_counter()
         data = self._post("/chat/completions", {"model": self.model, "temperature": temperature, "max_tokens": max_tokens,
-                                                "messages": messages})
+                                                "messages": messages, **(extra or {})})
         self.latency_ms.append((time.perf_counter() - t0) * 1000)
         self.calls += 1
         u = data.get("usage") or {}

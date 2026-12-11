@@ -205,6 +205,35 @@ def evaluate(law) -> dict | None:
     return {"desc": d, "steer": steer}
 
 
+def diagnose(law) -> dict:
+    """The same checks as evaluate(), reported one by one (first failing stage), for evaluation reports.
+    accept == (evaluate(law) is not None) by construction (tested)."""
+    t = np.arange(N) * DT
+    ys = _sim_all(law, t)
+    out = {"finite": all(v is not None for v in ys.values())}
+    if not out["finite"]:
+        return out | {"stage": "diverged", "accept": False}
+    y = ys["const"]
+    out["alive"] = bool(np.std(y[200:]) >= 1e-3 * (1 + abs(y.mean())))
+    diff = np.mean([np.mean(np.abs(ys[a] - ys[b])) for a, b in (("const", "ramp"), ("const", "step"), ("ramp", "sine"))])
+    out["steer"] = float(diff / (np.ptp(np.concatenate(list(ys.values()))) + 1e-9))
+    pt = []
+    for k in ("ramp", "sine"):
+        x = DRIVES[k](t)
+        A = np.vstack([x, np.ones_like(x)]).T
+        res = ys[k] - A @ np.linalg.lstsq(A, ys[k], rcond=None)[0]
+        pt.append(bool(np.var(res) < 0.2 * np.var(ys[k])))
+    out["passthrough"] = any(pt)
+    d = describe(ys)
+    out["desc_ok"] = d is not None and bool(np.all(np.isfinite(d)))
+    out["stable_long"] = stable_long(law)
+    for stage, ok in (("dead", out["alive"]), ("not_steerable", out["steer"] >= 0.05), ("passthrough", not out["passthrough"]),
+                      ("no_descriptor", out["desc_ok"]), ("unstable_long", out["stable_long"])):
+        if not ok:
+            return out | {"stage": stage, "accept": False}
+    return out | {"stage": "accepted", "accept": True, "desc": d.tolist()}
+
+
 def builtin_descriptors() -> dict:
     """The seven built-in laws under the same drives, through their own executor (reference for 'new')."""
     from .compile import compile_plan
