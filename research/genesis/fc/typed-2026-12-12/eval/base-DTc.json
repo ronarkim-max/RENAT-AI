@@ -1,0 +1,696 @@
+{
+ "bench": "creative-bench-v2",
+ "grader_sha256": "8030a273cdbcdc4ebf10dc8f8d7c9ae2221b08996bfba9e85ac3e59c7efcf836",
+ "planner": "openai",
+ "summary": {
+  "n": 36,
+  "score": 0.1841,
+  "by_tier": {
+   "T1": 0.1694,
+   "T2": 0.1792,
+   "T3": 0.3155,
+   "T4": 0.0795
+  },
+  "components": {
+   "structure": 0.2222,
+   "media": 0.3611,
+   "causal": 0.1633,
+   "property": 0.1189
+  },
+  "valid_rate": 0.3611,
+  "saturated_tiers": [],
+  "by_family": {
+   "F01-competition-sound-image": 0.049999999999999996,
+   "F02-ecology-sound-light": 0.6276333333333334,
+   "F03-wind-light-image": 0.0,
+   "F04-resonance-light-sound": 0.0,
+   "F05-competition-modal-light": 0.15,
+   "F06-ecology-stereo-image": 0.5668500000000001,
+   "F07-wind-modal-light": 0.0,
+   "F08-resonance-image-stereo": 0.0,
+   "F09-contagion-sound-light": 0.8729,
+   "F10-sync-pulse-space": 0.0,
+   "F11-morphogenesis-image-light": 0.0,
+   "F12-contagion-image-modal": 0.3893,
+   "F13-contagion-drives-sync": 0.0,
+   "F14-ecology-feeds-pattern": 0.0,
+   "F15-contagion-vs-ecology-compete": 0.31784999999999997,
+   "F16-wind-drives-resonance": 0.0
+  }
+ },
+ "rows": [
+  {
+   "id": "F01-competition-sound-image-v0",
+   "tier": "T1",
+   "family": "F01-competition-sound-image",
+   "valid": true,
+   "structure": 0.0,
+   "media": 1.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": null,
+   "score": 0.15
+  },
+  {
+   "id": "F01-competition-sound-image-v1",
+   "tier": "T1",
+   "family": "F01-competition-sound-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: typed wiring failed: cycle in IR graph",
+   "score": 0.0
+  },
+  {
+   "id": "F01-competition-sound-image-v2",
+   "tier": "T1",
+   "family": "F01-competition-sound-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: typed wiring failed: cycle in IR graph",
+   "score": 0.0
+  },
+  {
+   "id": "F02-ecology-sound-light-v0",
+   "tier": "T1",
+   "family": "F02-ecology-sound-light",
+   "valid": true,
+   "structure": 0.0,
+   "media": 1.0,
+   "causal": 0.0,
+   "property": 0.12774199685460227,
+   "error": null,
+   "score": 0.2011
+  },
+  {
+   "id": "F02-ecology-sound-light-v1",
+   "tier": "T1",
+   "family": "F02-ecology-sound-light",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 1.0,
+   "property": 0.6463548773590784,
+   "error": null,
+   "score": 0.8585
+  },
+  {
+   "id": "F02-ecology-sound-light-v2",
+   "tier": "T1",
+   "family": "F02-ecology-sound-light",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 0.8934965029518095,
+   "property": 0.6380155168922987,
+   "error": null,
+   "score": 0.8233
+  },
+  {
+   "id": "F03-wind-light-image-v0",
+   "tier": "T1",
+   "family": "F03-wind-light-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: typed wiring failed: cycle in IR graph",
+   "score": 0.0
+  },
+  {
+   "id": "F03-wind-light-image-v1",
+   "tier": "T1",
+   "family": "F03-wind-light-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: typed wiring failed: cycle in IR graph",
+   "score": 0.0
+  },
+  {
+   "id": "F03-wind-light-image-v2",
+   "tier": "T1",
+   "family": "F03-wind-light-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: typed wiring failed: cycle in IR graph",
+   "score": 0.0
+  },
+  {
+   "id": "F04-resonance-light-sound-v0",
+   "tier": "T1",
+   "family": "F04-resonance-light-sound",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: typed wiring failed: cycle in IR graph",
+   "score": 0.0
+  },
+  {
+   "id": "F04-resonance-light-sound-v1",
+   "tier": "T1",
+   "family": "F04-resonance-light-sound",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: typed wiring failed: cycle in IR graph",
+   "score": 0.0
+  },
+  {
+   "id": "F04-resonance-light-sound-v2",
+   "tier": "T1",
+   "family": "F04-resonance-light-sound",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: typed wiring failed: cycle in IR graph",
+   "score": 0.0
+  },
+  {
+   "id": "F05-competition-modal-light-v0",
+   "tier": "T2",
+   "family": "F05-competition-modal-light",
+   "valid": true,
+   "structure": 0.0,
+   "media": 1.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": null,
+   "score": 0.15
+  },
+  {
+   "id": "F05-competition-modal-light-v1",
+   "tier": "T2",
+   "family": "F05-competition-modal-light",
+   "valid": true,
+   "structure": 0.0,
+   "media": 1.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": null,
+   "score": 0.15
+  },
+  {
+   "id": "F06-ecology-stereo-image-v0",
+   "tier": "T2",
+   "family": "F06-ecology-stereo-image",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 0.0,
+   "property": 0.41411847735193397,
+   "error": null,
+   "score": 0.4656
+  },
+  {
+   "id": "F06-ecology-stereo-image-v1",
+   "tier": "T2",
+   "family": "F06-ecology-stereo-image",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 0.9609945946394663,
+   "property": 0.19939458601897342,
+   "error": null,
+   "score": 0.6681
+  },
+  {
+   "id": "F07-wind-modal-light-v0",
+   "tier": "T2",
+   "family": "F07-wind-modal-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: typed wiring failed: cycle in IR graph",
+   "score": 0.0
+  },
+  {
+   "id": "F07-wind-modal-light-v1",
+   "tier": "T2",
+   "family": "F07-wind-modal-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: typed wiring failed: cycle in IR graph",
+   "score": 0.0
+  },
+  {
+   "id": "F08-resonance-image-stereo-v0",
+   "tier": "T2",
+   "family": "F08-resonance-image-stereo",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: ContractError: law wind_source: bad param wind",
+   "score": 0.0
+  },
+  {
+   "id": "F08-resonance-image-stereo-v1",
+   "tier": "T2",
+   "family": "F08-resonance-image-stereo",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: typed wiring failed: cycle in IR graph",
+   "score": 0.0
+  },
+  {
+   "id": "F09-contagion-sound-light-v0",
+   "tier": "T3",
+   "family": "F09-contagion-sound-light",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 1.0,
+   "property": 0.6666666666666666,
+   "error": null,
+   "score": 0.8667
+  },
+  {
+   "id": "F09-contagion-sound-light-v1",
+   "tier": "T3",
+   "family": "F09-contagion-sound-light",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 0.819363189915015,
+   "property": 0.8333333333333333,
+   "error": null,
+   "score": 0.8791
+  },
+  {
+   "id": "F10-sync-pulse-space-v0",
+   "tier": "T3",
+   "family": "F10-sync-pulse-space",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: typed wiring failed: cycle in IR graph",
+   "score": 0.0
+  },
+  {
+   "id": "F10-sync-pulse-space-v1",
+   "tier": "T3",
+   "family": "F10-sync-pulse-space",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: typed wiring failed: cycle in IR graph",
+   "score": 0.0
+  },
+  {
+   "id": "F11-morphogenesis-image-light-v0",
+   "tier": "T3",
+   "family": "F11-morphogenesis-image-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: typed wiring failed: cycle in IR graph",
+   "score": 0.0
+  },
+  {
+   "id": "F11-morphogenesis-image-light-v1",
+   "tier": "T3",
+   "family": "F11-morphogenesis-image-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: typed wiring failed: cycle in IR graph",
+   "score": 0.0
+  },
+  {
+   "id": "F12-contagion-image-modal-v0",
+   "tier": "T3",
+   "family": "F12-contagion-image-modal",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: typed wiring failed: cycle in IR graph",
+   "score": 0.0
+  },
+  {
+   "id": "F12-contagion-image-modal-v1",
+   "tier": "T3",
+   "family": "F12-contagion-image-modal",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 0.7063780774570126,
+   "property": 0.6666666666666666,
+   "error": null,
+   "score": 0.7786
+  },
+  {
+   "id": "F13-contagion-drives-sync-v0",
+   "tier": "T4",
+   "family": "F13-contagion-drives-sync",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: typed wiring failed: cycle in IR graph",
+   "score": 0.0
+  },
+  {
+   "id": "F13-contagion-drives-sync-v1",
+   "tier": "T4",
+   "family": "F13-contagion-drives-sync",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: typed wiring failed: cycle in IR graph",
+   "score": 0.0
+  },
+  {
+   "id": "F14-ecology-feeds-pattern-v0",
+   "tier": "T4",
+   "family": "F14-ecology-feeds-pattern",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: typed wiring failed: cycle in IR graph",
+   "score": 0.0
+  },
+  {
+   "id": "F14-ecology-feeds-pattern-v1",
+   "tier": "T4",
+   "family": "F14-ecology-feeds-pattern",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: typed wiring failed: object too deep for desired array",
+   "score": 0.0
+  },
+  {
+   "id": "F15-contagion-vs-ecology-compete-v0",
+   "tier": "T4",
+   "family": "F15-contagion-vs-ecology-compete",
+   "valid": true,
+   "structure": 0.5,
+   "media": 1.0,
+   "causal": 0.5,
+   "property": 0.0,
+   "error": null,
+   "score": 0.375
+  },
+  {
+   "id": "F15-contagion-vs-ecology-compete-v1",
+   "tier": "T4",
+   "family": "F15-contagion-vs-ecology-compete",
+   "valid": true,
+   "structure": 0.5,
+   "media": 1.0,
+   "causal": 0.0,
+   "property": 0.08915583391820402,
+   "error": null,
+   "score": 0.2607
+  },
+  {
+   "id": "F16-wind-drives-resonance-v0",
+   "tier": "T4",
+   "family": "F16-wind-drives-resonance",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: ContractError: law wind_source: bad param wind",
+   "score": 0.0
+  },
+  {
+   "id": "F16-wind-drives-resonance-v1",
+   "tier": "T4",
+   "family": "F16-wind-drives-resonance",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: typed wiring failed: cycle in IR graph",
+   "score": 0.0
+  }
+ ],
+ "wall_s": 520.0,
+ "grader_exceptions": [],
+ "conditions": {
+  "model": "local",
+  "thinking": false,
+  "schema": true,
+  "rules": true,
+  "repair": 0,
+  "max_tokens": 1200
+ },
+ "backend": {
+  "usage": {
+   "prompt": 126793,
+   "completion": 24880
+  },
+  "calls": 105,
+  "repair_log": [],
+  "typed_log": [
+   {
+    "stage": 2,
+    "error": "ContractError: route source 'demand_sensor.out.share_a' unknown",
+    "typed": "fixed",
+    "attempts": 1
+   },
+   {
+    "stage": 2,
+    "error": "ContractError: route source 'budget_splitter.out_a' unknown",
+    "attempts": 3,
+    "typed": "still invalid: ContractError: cycle in IR graph"
+   },
+   {
+    "stage": 2,
+    "error": "ContractError: route target 'grain_to_grain.in' unknown",
+    "attempts": 3,
+    "typed": "still invalid: ContractError: cycle in IR graph"
+   },
+   {
+    "stage": 2,
+    "error": "ContractError: route target 'predator_sound_law.in' driven twice",
+    "typed": "fixed",
+    "attempts": 1
+   },
+   {
+    "stage": 2,
+    "error": "ContractError: media sound_density_field inputs not connected: ['density']",
+    "typed": "fixed",
+    "attempts": 1
+   },
+   {
+    "stage": 1
+   },
+   {
+    "stage": 2,
+    "error": "ContractError: route source 'wind_source.wind' unknown",
+    "attempts": 3,
+    "typed": "still invalid: ContractError: cycle in IR graph"
+   },
+   {
+    "stage": 2,
+    "error": "ContractError: route source 'wind_source.out.field' unknown",
+    "attempts": 3,
+    "typed": "still invalid: ContractError: cycle in IR graph"
+   },
+   {
+    "stage": 2,
+    "error": "ContractError: route source 'wind_rotor.power' unknown",
+    "attempts": 3,
+    "typed": "still invalid: ContractError: cycle in IR graph"
+   },
+   {
+    "stage": 2,
+    "error": "ContractError: route target 'linear_map.in' driven twice",
+    "attempts": 3,
+    "typed": "still invalid: ContractError: cycle in IR graph"
+   },
+   {
+    "stage": 2,
+    "error": "ContractError: route source 'impulse_force' unknown",
+    "attempts": 3,
+    "typed": "still invalid: ContractError: cycle in IR graph"
+   },
+   {
+    "stage": 2,
+    "error": "KeyError: 'in'",
+    "attempts": 3,
+    "typed": "still invalid: ContractError: cycle in IR graph"
+   },
+   {
+    "stage": 2,
+    "error": "ContractError: route source 'budget_splitter.out.share_a' unknown",
+    "typed": "fixed",
+    "attempts": 1
+   },
+   {
+    "stage": 2,
+    "error": "ContractError: route target 'tone_generator.level' unknown",
+    "typed": "fixed",
+    "attempts": 1
+   },
+   {
+    "stage": 2,
+    "error": "ContractError: route source 'predator_source.out' unknown",
+    "typed": "fixed",
+    "attempts": 1
+   },
+   {
+    "stage": 2,
+    "error": "ContractError: route target 'predator_system.prey' unknown",
+    "typed": "fixed",
+    "attempts": 1
+   },
+   {
+    "stage": 2,
+    "error": "KeyError: 'wind'",
+    "attempts": 3,
+    "typed": "still invalid: ContractError: cycle in IR graph"
+   },
+   {
+    "stage": 2,
+    "error": "KeyError: 'wind'",
+    "attempts": 3,
+    "typed": "still invalid: ContractError: cycle in IR graph"
+   },
+   {
+    "stage": 1,
+    "error": "ContractError: law wind_source: bad param wind",
+    "typed": "nodes invalid: law wind_source: bad param wind"
+   },
+   {
+    "stage": 2,
+    "error": "ContractError: route target 'particle_generator.feed' driven twice",
+    "attempts": 3,
+    "typed": "still invalid: ContractError: cycle in IR graph"
+   },
+   {
+    "stage": 2,
+    "error": "ContractError: route target 'sound_generator' unknown",
+    "typed": "fixed",
+    "attempts": 1
+   },
+   {
+    "stage": 1
+   },
+   {
+    "stage": 2,
+    "error": "ValueError: object too deep for desired array",
+    "attempts": 3,
+    "typed": "still invalid: ContractError: cycle in IR graph"
+   },
+   {
+    "stage": 2,
+    "error": "KeyError: 'in'",
+    "attempts": 3,
+    "typed": "still invalid: ContractError: cycle in IR graph"
+   },
+   {
+    "stage": 2,
+    "error": "ContractError: route source 'gray_scott_feed.in' unknown",
+    "attempts": 3,
+    "typed": "still invalid: ContractError: cycle in IR graph"
+   },
+   {
+    "stage": 2,
+    "error": "ContractError: route source 'gray_scott_reactor.out.field' unknown",
+    "attempts": 3,
+    "typed": "still invalid: ContractError: cycle in IR graph"
+   },
+   {
+    "stage": 2,
+    "error": "ContractError: route source 'particle_flow.in' unknown",
+    "attempts": 3,
+    "typed": "still invalid: ContractError: cycle in IR graph"
+   },
+   {
+    "stage": 1
+   },
+   {
+    "stage": 2,
+    "error": "ContractError: route source 'heat_source.feed' unknown",
+    "attempts": 3,
+    "typed": "still invalid: ContractError: cycle in IR graph"
+   },
+   {
+    "stage": 2,
+    "error": "ContractError: route target 'light_emitter.level' unknown",
+    "attempts": 3,
+    "typed": "still invalid: ContractError: cycle in IR graph"
+   },
+   {
+    "stage": 2,
+    "error": "ContractError: route target 'food_feed.in' driven twice",
+    "attempts": 3,
+    "typed": "still invalid: ContractError: cycle in IR graph"
+   },
+   {
+    "stage": 2,
+    "error": "ContractError: media prey_pattern inputs not connected: ['field']",
+    "attempts": 1,
+    "typed": "still invalid: ValueError: object too deep for desired array"
+   },
+   {
+    "stage": 1
+   },
+   {
+    "stage": 1
+   },
+   {
+    "stage": 1,
+    "error": "ContractError: law wind_source: bad param wind",
+    "typed": "nodes invalid: law wind_source: bad param wind"
+   },
+   {
+    "stage": 2,
+    "error": "KeyError: 'wind'",
+    "attempts": 3,
+    "typed": "still invalid: ContractError: cycle in IR graph"
+   }
+  ],
+  "cps_log": null,
+  "latency_ms_p50": 8101.919300010195
+ }
+}
