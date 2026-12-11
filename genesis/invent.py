@@ -158,11 +158,22 @@ def _sim_all(law, t) -> dict:
     if not _RUST:
         return {k: simulate(law, f(t)) for k, f in DRIVES.items()}
     p = _rust_proc()
-    for f in DRIVES.values():
-        p.stdin.write(json.dumps({"law": law, "u": f(t).tolist()}) + "\n")
+    refs = []
+    for k, f in DRIVES.items():  # register each fixed drive once per process and length (bridge v2)
+        name = f"{k}/{len(t)}"
+        if name not in _SENT:
+            p.stdin.write(json.dumps({"set_u": name, "u": f(t).tolist()}) + "\n")
+            p.stdin.flush()
+            json.loads(p.stdout.readline())
+            _SENT.add(name)
+        refs.append(name)
+    p.stdin.write(json.dumps({"law": law, "u_refs": refs}) + "\n")
     p.stdin.flush()
-    out = [json.loads(p.stdout.readline())["y"] for _ in DRIVES]
-    return {k: (None if o is None else np.asarray(o, float)) for k, o in zip(DRIVES, out)}
+    out = json.loads(p.stdout.readline())["yh"]
+    return {k: (None if o is None else np.frombuffer(bytes.fromhex(o), "<f8").copy()) for k, o in zip(DRIVES, out)}
+
+
+_SENT: set = set()
 
 
 _PROC = None
@@ -173,6 +184,7 @@ def _rust_proc():
     global _PROC
     import subprocess
     if _PROC is None or _PROC.poll() is not None:
+        _SENT.clear()
         _PROC = subprocess.Popen([str(_RUST), "law-sim"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
     return _PROC
 

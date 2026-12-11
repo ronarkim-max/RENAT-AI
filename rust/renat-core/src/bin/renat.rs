@@ -83,13 +83,49 @@ fn main() {
             use std::io::{BufRead, Write};
             let stdin = io::stdin();
             let mut out = io::stdout().lock();
+            let mut drives: std::collections::HashMap<String, Vec<f64>> = std::collections::HashMap::new();
             for l in stdin.lock().lines() {
                 let l = l.unwrap();
                 if l.trim().is_empty() {
                     continue;
                 }
                 let v: Value = serde_json::from_str(&l).unwrap();
+                // v2 (lightweight bridge): {"set_u": name, "u": [..]} stores a drive once; {"law":..,"u_refs":[names]}
+                // simulates under each stored drive and answers one line {"yh": [hex f64 LE | null, ..]}, so the
+                // fixed drives are never re-sent and outputs are bit-exact without float text encoding.
+                if let Some(name) = v["set_u"].as_str() {
+                    let u: Vec<f64> = v["u"].as_array().unwrap().iter().map(|x| x.as_f64().unwrap()).collect();
+                    drives.insert(name.to_string(), u);
+                    writeln!(out, "{{\"ok\":true}}").unwrap();
+                    out.flush().unwrap();
+                    continue;
+                }
                 let law = renat_core::invent::law_from_json(&v["law"]).unwrap_or_else(|e| die(&e));
+                if let Some(refs) = v["u_refs"].as_array() {
+                    let mut parts = Vec::with_capacity(refs.len());
+                    for r in refs {
+                        let u = &drives[r.as_str().unwrap()];
+                        parts.push(match renat_core::invent::simulate(&law, u) {
+                            Some(y) => {
+                                let mut h = String::with_capacity(y.len() * 16 + 2);
+                                h.push('"');
+                                for x in y {
+                                    for b in x.to_le_bytes() {
+                                        const HX: &[u8; 16] = b"0123456789abcdef";
+                                        h.push(HX[(b >> 4) as usize] as char);
+                                        h.push(HX[(b & 15) as usize] as char);
+                                    }
+                                }
+                                h.push('"');
+                                h
+                            }
+                            None => "null".to_string(),
+                        });
+                    }
+                    writeln!(out, "{{\"yh\":[{}]}}", parts.join(",")).unwrap();
+                    out.flush().unwrap();
+                    continue;
+                }
                 let u: Vec<f64> = v["u"].as_array().unwrap().iter().map(|x| x.as_f64().unwrap()).collect();
                 writeln!(out, "{}", serde_json::json!({"y": renat_core::invent::simulate(&law, &u)})).unwrap();
                 out.flush().unwrap();
