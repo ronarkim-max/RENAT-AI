@@ -1,0 +1,45 @@
+{
+ "base": {
+  "n": 60,
+  "parsed": 1.0,
+  "grammar": 0.0,
+  "accept (oracle)": 0.0,
+  "stages": {
+   "grammar": 60
+  },
+  "given_accept": {
+   "category_match": null,
+   "target_dist": null,
+   "steer": null,
+   "quality": null,
+   "novelty_builtin": null,
+   "novelty_train": null,
+   "copy_of_train": 0,
+   "skeleton_in_train": 0
+  },
+  "category_match_all (0 if not accepted)": 0.0
+ },
+ "t3": {
+  "n": 60,
+  "parsed": 1.0,
+  "grammar": 1.0,
+  "accept (oracle)": 0.1333,
+  "stages": {
+   "dead": 10,
+   "passthrough": 23,
+   "not_steerable": 19,
+   "accepted": 8
+  },
+  "given_accept": {
+   "category_match": 0.8333,
+   "target_dist": 0.8435,
+   "steer": 0.3189,
+   "quality": 0.7435,
+   "novelty_builtin": 1.1748,
+   "novelty_train": 0.3551,
+   "copy_of_train": 0,
+   "skeleton_in_train": 0
+  },
+  "category_match_all (0 if not accepted)": 0.1111
+ }
+}
