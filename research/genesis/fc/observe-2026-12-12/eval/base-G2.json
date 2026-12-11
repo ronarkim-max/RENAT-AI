@@ -1,0 +1,279 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "t01",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "lp",
+     "param": "freq",
+     "value": 150
+    }
+   ],
+   "error": null,
+   "s": 8.62,
+   "prompt_tokens": 1998,
+   "completion_tokens": 32
+  },
+  {
+   "id": "t02",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "echo",
+     "param": "feedback",
+     "value": 0.7
+    }
+   ],
+   "error": null,
+   "s": 0.71,
+   "prompt_tokens": 1993,
+   "completion_tokens": 32
+  },
+  {
+   "id": "t03",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "drive",
+     "param": "freq",
+     "value": 0.0125
+    }
+   ],
+   "error": null,
+   "s": 0.73,
+   "prompt_tokens": 1992,
+   "completion_tokens": 35
+  },
+  {
+   "id": "t04",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "d2",
+     "param": "freq",
+     "value": 56
+    }
+   ],
+   "error": null,
+   "s": 0.71,
+   "prompt_tokens": 1995,
+   "completion_tokens": 32
+  },
+  {
+   "id": "t05",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "benv",
+     "param": "decay_s",
+     "value": 1.0
+    }
+   ],
+   "error": null,
+   "s": 0.7,
+   "prompt_tokens": 1988,
+   "completion_tokens": 34
+  },
+  {
+   "id": "t06",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "ping",
+     "param": "min_gap_s",
+     "value": 1.0
+    }
+   ],
+   "error": null,
+   "s": 0.69,
+   "prompt_tokens": 1987,
+   "completion_tokens": 34
+  },
+  {
+   "id": "t07",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.35
+    }
+   ],
+   "error": null,
+   "s": 0.69,
+   "prompt_tokens": 1989,
+   "completion_tokens": 34
+  },
+  {
+   "id": "t08",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "lp",
+     "param": "type",
+     "value": "bandpass"
+    }
+   ],
+   "error": null,
+   "s": 0.64,
+   "prompt_tokens": 1986,
+   "completion_tokens": 31
+  },
+  {
+   "id": "t09",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "echo",
+     "param": "delay_s",
+     "value": 0.6
+    }
+   ],
+   "error": null,
+   "s": 0.67,
+   "prompt_tokens": 1987,
+   "completion_tokens": 33
+  },
+  {
+   "id": "t10",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "echo",
+     "param": "mix",
+     "value": 0.6
+    }
+   ],
+   "error": null,
+   "s": 0.65,
+   "prompt_tokens": 1988,
+   "completion_tokens": 32
+  },
+  {
+   "id": "t11",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "bell",
+     "param": "amp",
+     "value": 0.15
+    }
+   ],
+   "error": null,
+   "s": 0.67,
+   "prompt_tokens": 1989,
+   "completion_tokens": 33
+  },
+  {
+   "id": "t12",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "d3",
+     "param": "shape",
+     "value": "square"
+    }
+   ],
+   "error": null,
+   "s": 0.64,
+   "prompt_tokens": 1986,
+   "completion_tokens": 31
+  },
+  {
+   "id": "t13",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_w",
+     "value": 16
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_d",
+     "value": 20
+    }
+   ],
+   "error": null,
+   "s": 1.12,
+   "prompt_tokens": 1994,
+   "completion_tokens": 59
+  },
+  {
+   "id": "t14",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "lp",
+     "param": "q",
+     "value": 6
+    },
+    {
+     "op": "setParam",
+     "node": "lp",
+     "param": "freq",
+     "value": 400
+    }
+   ],
+   "error": null,
+   "s": 1.08,
+   "prompt_tokens": 1997,
+   "completion_tokens": 57
+  },
+  {
+   "id": "t15",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 2.0
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 2.0
+    }
+   ],
+   "error": null,
+   "s": 1.08,
+   "prompt_tokens": 1992,
+   "completion_tokens": 59
+  },
+  {
+   "id": "t16",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "form",
+     "param": "tube",
+     "value": 0.3
+    }
+   ],
+   "error": null,
+   "s": 0.66,
+   "prompt_tokens": 1988,
+   "completion_tokens": 32
+  }
+ ]
+}
