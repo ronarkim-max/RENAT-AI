@@ -1,0 +1,122 @@
+{
+ "lce": "01-draft.2",
+ "module": {
+  "id": "renat.invented.art1s_1",
+  "version": "0.1.0",
+  "hash": "35303a058ef1e9fec4c27004dde4a45c26ff0cb2682ecf248742de42f44677ce",
+  "title": "Invented law art1s_1"
+ },
+ "source": {
+  "files": [
+   {
+    "path": "module.py",
+    "sha256": "4e7ff867234111dbcf4b8205092806951e7a363ccb841484b02980187ddd26cb"
+   }
+  ],
+  "entrypoint": "module:InventedLaw",
+  "runtime": "python3",
+  "abi": "renat-module-py/0"
+ },
+ "capabilities": [
+  "law.invented",
+  "signal.dynamics"
+ ],
+ "project_revision": null,
+ "dependencies": {
+  "lock": [
+   {
+    "name": "numpy",
+    "version": ">=1.26",
+    "platform": "any",
+    "sha256": null,
+    "license": "BSD-3-Clause"
+   }
+  ]
+ },
+ "rights": {
+  "license": "repository license",
+  "author": "RENAT AI Genesis (law-invention search)",
+  "provenance": "{\"source\": \"artwork 1 laws re-exported with the speed parameter\"}",
+  "trust": "first-party"
+ },
+ "permissions": {
+  "network": false,
+  "filesystem": "none",
+  "subprocess": false,
+  "devices": []
+ },
+ "resources": {
+  "cpu_s": 10,
+  "mem_mb": 256,
+  "wall_s": 30
+ },
+ "side_effects": [],
+ "ports": [
+  {
+   "id": "u",
+   "direction": "in",
+   "type": "signal",
+   "unit": "1",
+   "time_domain": "control",
+   "rate_hz": null,
+   "timestamp": "sample-index",
+   "latency_s": 0,
+   "buffering": "block",
+   "optional": true
+  },
+  {
+   "id": "y",
+   "direction": "out",
+   "type": "signal",
+   "unit": "1",
+   "time_domain": "control",
+   "rate_hz": null,
+   "timestamp": "sample-index",
+   "latency_s": 0,
+   "buffering": "block"
+  }
+ ],
+ "parameters": [
+  {
+   "id": "speed",
+   "type": "number",
+   "default": 1.0,
+   "range": [
+    0.05,
+    4.0
+   ],
+   "unit": "1",
+   "update": "rebuild",
+   "modulatable": false,
+   "smoothing_s": 0
+  }
+ ],
+ "lifecycle": {
+  "supports": [
+   "init",
+   "step",
+   "reset",
+   "snapshot",
+   "restore",
+   "health",
+   "dispose"
+  ],
+  "modes": [
+   "offline",
+   "batch"
+  ],
+  "deterministic": true,
+  "seed": "unused",
+  "state_migration": "reset",
+  "state_schema": {
+   "s": "state vector"
+  }
+ },
+ "tests": [
+  {
+   "id": "fixture.json",
+   "kind": "fixture"
+  }
+ ],
+ "evidence": []
+}
