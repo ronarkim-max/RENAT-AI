@@ -220,7 +220,28 @@ class OpenAICompatBackend:
         self.typed_log.append({"stage": 2, "error": err1[:200], "typed": "fixed"})
         return plan2
 
-    def planner(self, *, rules: bool = False, repair: int = 0, schema: bool = True, typed: bool = False):
+    def plan_cps(self, brief: str, *, rules: bool = False, schema: bool = True) -> dict:
+        """Condition C: the compact plan surface (genesis.compact) under a GBNF grammar, lowered to the same plan_v2
+        and judged by the unchanged IR gate. Same information as condition D, fewer tokens."""
+        from . import compact
+        msgs = [{"role": "system", "content": compact.system_cps() + (self.PLAN_RULES if rules else "")},
+                {"role": "user", "content": brief}]
+        extra = {"grammar": compact.gbnf()} if schema else {}
+        text = self.chat(msgs, max_tokens=self.max_tokens, temperature=self.temperature, extra=extra)
+        self._last_text = text
+        self.cps_log = getattr(self, "cps_log", [])
+        try:
+            plan = compact.from_compact(text)
+            compile_plan(plan)
+        except ContractError as e:
+            self.cps_log.append({"ok": False, "error": str(e)[:200]})
+            raise
+        self.cps_log.append({"ok": True})
+        return plan
+
+    def planner(self, *, rules: bool = False, repair: int = 0, schema: bool = True, typed: bool = False, cps: bool = False):
+        if cps:
+            return lambda brief: self.plan_cps(brief, rules=rules, schema=schema)
         if typed:
             return lambda brief: self.plan_typed(brief, rules=rules, schema=schema)
         if not repair:
