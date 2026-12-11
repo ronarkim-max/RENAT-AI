@@ -225,8 +225,9 @@ class OpenAICompatBackend:
             props = {i: {"enum": [o for o in outs if node_ids(o) != node_ids(i)] or outs} for i in ins}
         schema2 = {"type": "object", "additionalProperties": False, "properties": props, "required": list(ins)}
         nodes = {k: v for k, v in plan.items() if k != "routes"}
+        prior = [] if getattr(self, "typed_lite", False) else [{"role": "assistant", "content": text[:6000]}]  # Tl: nodes only
         msgs = [{"role": "system", "content": SYSTEM + (self.PLAN_RULES if rules else "")}, {"role": "user", "content": brief},
-                {"role": "assistant", "content": text[:6000]},
+                *prior,
                 {"role": "user", "content": "Keep these sources, laws and media exactly:\n" + json.dumps(nodes)
                  + "\nNow choose the wiring: for every input port listed in the schema, the output port that should drive it,"
                    " so that the brief's causal story holds."}]
