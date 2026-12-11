@@ -1,5 +1,8 @@
 # 현재 작업 — 2026-12-11 (외부 성과 우선 개편)
 
+## 2026-12-12 — Sculta 계열 및 다매체 AI-native 효율 연구 반영
+[외부 기술 조사·구체적 적용](research/development-plan/TECHNOLOGY_PORTFOLIO.md#2026-12-12--ai-native-표현-최적화와-극한-지능시스템-압축-sculta-계열)와 [Table 공개 기술 포트폴리오](https://github.com/ronarkim-max/Renat-table-v2/blob/f38993c031805cd179b55c05be5008a776822b32/docs/TECHNOLOGY_PORTFOLIO.md)를 확인하고 나열된 각 프로젝트·논문·선행 결합의 원본/소스/공개 데이터·학습 레시피·벤치·실패·권리를 더 깊게 조사하라. 현재 진행/완료/로컬 작업 확인, 기존 compiler/ABI/API에서 표현·참조·부분 관측/반환 타입의 작은 개선을 우선 검토하고 실제 병목에 필요한 기술만 통합. 기존 external-first 원칙, 가중치/시스템 구분, 극한 경량화/독자 AI/특화 프론티어 목표 유지. 공개 미시 정책 증류 및 기존 탐색/실행/학습 결합 사례는 실제 잔여 필요성·자원/권리 근거가 있을 때만 적용. 기술 목록 전체 구현/설치 지시 아님. 잠금 평가, 공통 계약, 현행 승인 불변.
+
 [AGENTS](AGENTS.md)와 최신 사용자 요청 우선. [기술 정책](research/development-plan/TECHNOLOGY_PORTFOLIO.md#현행-최상위-방법론--외부-성과-우선-2026-12-11) 및 [FC-02](research/development-plan/FRONTIER_EXECUTION.md) 참조. 모든 후보를 새 연구 목록으로 실행하지 않는다.
 
 ## 목표

@@ -1,5 +1,8 @@
 # TC-01 — Transformational Creative Intelligence
 
+## 2026-12-12 — 표현 진화·미시 정책과 기존 탐색 결합
+[Sculta 계열/Hullyeah 등 기술 조사](TECHNOLOGY_PORTFOLIO.md#2026-12-12--ai-native-표현-최적화와-극한-지능시스템-압축-sculta-계열). 짧은 생성 규칙·의미 참조·계층적 표현·procedural compression·공개 오라클 증류 micro-policy를 기존 TC-01/QD/library/법칙 문법/Creative World에 필요한 경우만 흡수한다. Hullyeah의 원본 train/test scripts·오라클/INT8 레시피·실패 비교를 우선 조사, TC 후보 선택/실패 수정의 실제 순이득이 있어야 채택. 기존 학습/탐색/평가 및 독립 새 연산자·인간 미학 검증 유지. 고정 문법으로 새로운 표현을 막지 않는다. 신경망 독립/창의성 목표를 미시 정책이나 엔진 우위로 대체하지 않음.
+
 ## 2026-12-11 — 외부 창의성 연구와 독자 발견의 결합
 [현행 외부 성과 우선 정책](TECHNOLOGY_PORTFOLIO.md#현행-최상위-방법론--외부-성과-우선-2026-12-11). MAP-Elites/library learning/Expert Iteration/신경 기호 합성/연산자 발명/미학 연구의 개별 및 기존 결합 연구·구현·데이터·실패 활용. 발명 능력 자체는 유지하되 AI 개발의 독자 연구량을 목적화하지 않는다. T3/TC의 발견→학습→발견 가속은 검증할 가설; 기술 다양성과 실제 작품 품질 독립. 인간의 최종 감각·자유 탐색·미지 장르·다양성·시간 척도 유지. 최신 후속 결과/선행 연구 확인 후 필요한 잔차만 수행.
 

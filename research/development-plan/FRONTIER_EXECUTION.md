@@ -1,5 +1,8 @@
 # FC-02 — Frontier Continuity 실전 연구·운영 프로토콜
 
+## 2026-12-12 — 표현 병목에 대한 외부 선행 해결책
+[기술 포트폴리오](TECHNOLOGY_PORTFOLIO.md#2026-12-12--ai-native-표현-최적화와-극한-지능시스템-압축-sculta-계열) 및 [Table 공개 기술 조사](https://github.com/ronarkim-max/Renat-table-v2/blob/f38993c031805cd179b55c05be5008a776822b32/docs/TECHNOLOGY_PORTFOLIO.md). Sculta/LLM4CAD/AIDL/HDSL/type-aware decoding + Code Mode/typed return shape 등 이미 연구된 개별·결합 기술을 먼저 흡수. 현재 compile.py/backends.py/table_link.py/기존 Table Op의 작은 변경 및 실제 독립 가족 평가부터. 현재 JSON/rules 대조, 같은 canonical 의미·실행/편집·신규 표현, 유효/전체 품질·토큰/시간/실패·회귀 기록. 충분한 외부 근거가 있는 일반 결론은 재실험하지 않는다. 하네스 효과와 신경망 학습 분리, 구조 오류가 줄어도 미학/원리 이해가 입증된 것은 아님. 공개 데이터/레시피 활용, 기존 FC/TC trajectory/seeded 진행 확인, 새 학습은 남은 병목의 필요 조건. 잠금 평가/권리/비용·P/G 보존.
+
 ## 2026-12-11 후속 — 외부 성과 우선 및 독립 검토 반영
 이 절이 아래 같은 날짜의 자체 실험 순서보다 우선한다. [방법론](TECHNOLOGY_PORTFOLIO.md#현행-최상위-방법론--외부-성과-우선-2026-12-11). Gemini 검토의 구조 유효성·데이터 편중/수율·선호 신호·독립 가족·자원 기회비용·가중치/시스템 구분을 반영한다. 독자 기반·신경망 자체 우위·극한 경량화 목표 유지. Gemini 제안 60%/0.40 등은 검증된 보편 임계점 아님. D=0.134, E=0.043, D+E=0.107이므로 D→E를 repair 단독 효과로 해석 금지; 속도 조절 대상은 작품 1. 외부 논문 수치/권리 원문 확인 전 채택 확정 금지.
 - 최신 HEAD/로컬 변경/실험 확인. 원격 integration-01 [trajectory 사전등록](https://github.com/ronarkim-max/RENAT-AI/blob/f9bab84d3481d11ee1765bf6859b5986c0ca3e54/research/genesis/fc/traj-2026-12-11/PREREGISTRATION.md), [실패 분석](https://github.com/ronarkim-max/RENAT-AI/blob/f9bab84d3481d11ee1765bf6859b5986c0ca3e54/research/genesis/fc/traj-2026-12-11/FAILURE-ANALYSIS.md), [기술 평가](https://github.com/ronarkim-max/RENAT-AI/blob/f9bab84d3481d11ee1765bf6859b5986c0ca3e54/research/genesis/fc/TECHNIQUES-2026-12-11.md): T3 제안 400개 중 347 episode, 313 해결, 266 다단계; S1/S2/S3 사전등록 및 loss masking 구현 기록. 학습 효과는 이 원격 자료에서 미확인. 이미 완료/진행 중인 작업 반복·무조건 중단 금지.

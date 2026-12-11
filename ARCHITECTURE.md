@@ -1,5 +1,8 @@
 # 아키텍처
 
+## 2026-12-12 — AI-native 표현 및 관측 최적화
+[Sculta 및 다매체 선행 통합 연구](research/development-plan/TECHNOLOGY_PORTFOLIO.md#2026-12-12--ai-native-표현-최적화와-극한-지능시스템-압축-sculta-계열). 기존 정본/Op/ABI에 compact typed action·scope/semantic resolver/관계 표현, constrained decoding, selective context·typed return·delta/digest를 검토한다. 기존 컴파일러/도구/거래/검증기에 흡수하고 새 독립 언어 실행 엔진·정본·agent router를 강제하지 않는다. 기존 raw/새 기능 합성/LCE·보호·회귀 유지. 목표 기반 실행·캐시·적응형 preview는 순수/오프라인·안전 범위에서 기존 Table 실행기에 위임. [Table 정본 기술 조사](https://github.com/ronarkim-max/Renat-table-v2/blob/f38993c031805cd179b55c05be5008a776822b32/docs/TECHNOLOGY_PORTFOLIO.md).
+
 ## 2026-12-11 — 구조적 융합 및 표현 병목
 [외부 성과 우선 정책](research/development-plan/TECHNOLOGY_PORTFOLIO.md#현행-최상위-방법론--외부-성과-우선-2026-12-11). 조합체는 외부 호출을 나열한 래퍼가 아니라 기술·의미·상태·제어·실행 및 필요한 가중치·표현의 융합이다. 타입·스코프·심볼 제약/결정론적 ID/포트 계약, 구조적 action/patch IR의 선행 연구와 공개 구현을 먼저 조사한다. JSON Schema/동적 타입 제약/단계별·patch 표현의 필요한 최소 비교로 기존 IR의 병목을 제거하되 불가능한 구조만 제한하고 새 기능·문법 발명 경로(LCE)를 보존. 기존 Table 3-Primitive/Override/pin/직접 편집/AI 없는 실행·실시간 안전 유지. 공개 라이브러리 재사용 가능; 중복 코어/조직 금지. 잠재 표현 교환은 별도 후보, 구조화 전달 기준선 및 호환·정렬 검증 우선.
 

@@ -1,5 +1,8 @@
 # 의사결정
 
+## 2026-12-12 — Sculta 및 다매체 표현·실행 초경량화
+사용자 요청. [AI 기술 포트폴리오](development-plan/TECHNOLOGY_PORTFOLIO.md#2026-12-12--ai-native-표현-최적화와-극한-지능시스템-압축-sculta-계열)와 [Table 공개 기술 조사](https://github.com/ronarkim-max/Renat-table-v2/blob/f38993c031805cd179b55c05be5008a776822b32/docs/TECHNOLOGY_PORTFOLIO.md)를 기존 전략에 통합한다. AI-friendly DSL/semantic references/typed decoding/선택적 컨텍스트·관측/목표 실행·캐시/절차 데이터 및 micro-model+검증된 커널의 선행 결합 연구·구현을 우선 흡수. 기존 신경망 압축·독자 기반/프론티어 목표와 실제 전문 작품·인간 편집 보존. 기존 컴파일러/IR/Experience/공통 계약 위에 필요한 잔여 개선만 수행. 문서 변경이며 기술 채택/코드/실측/신규 비용 승인 아님.
+
 ## D-ABSORPTION-2026-12-11 — 사용자 최신 전략 및 과거 요구 복원
 [현행 정책](development-plan/TECHNOLOGY_PORTFOLIO.md#현행-최상위-방법론--외부-성과-우선-2026-12-11). 검색 가능한 과거 대화/기록 및 원격 문서에 기반, 모든 대화 원문 전수 검토를 주장하지 않는다.
 | 시기/요구 | 현행 판정 |
