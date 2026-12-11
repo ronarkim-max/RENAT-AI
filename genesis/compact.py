@@ -11,6 +11,8 @@ Syntax (one statement per line, '#' comments):
     media <id> <type> [k=v ...]
     <ref> > <ref>                      # route; a ref is id.port, or bare id when the node has exactly one port
                                        # on that side (one output for a source of the route, one input for a target)
+Relation to genesis.plandsl (G1-prep): plandsl is the closed, quantized token language of the in-house sequence model
+(lossy numbers, no references); CPS is the lossless LLM-facing spelling with typed references and a grammar.
 Nothing here changes what is valid: lowering only spells the same plan; compile_plan stays the judge."""
 from __future__ import annotations
 
