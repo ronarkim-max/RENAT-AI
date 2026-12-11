@@ -245,7 +245,7 @@ def cmd_bench(a) -> dict:
                                  chat_template_kwargs={"enable_thinking": False} if a.no_think else None,
                                  max_tokens=a.max_tokens)
         be.load()
-        pl = be.planner(rules=a.rules, repair=a.repair, schema=not a.no_schema)
+        pl = be.planner(rules=a.rules, repair=a.repair, schema=not a.no_schema, typed=getattr(a, "typed", False))
     else:
         raise SystemExit(f"unknown planner {a.planner}")
     t_bench = time.perf_counter()
@@ -270,7 +270,7 @@ def cmd_bench(a) -> dict:
     if a.planner == "openai":
         rep["conditions"] = {"model": a.model, "thinking": not a.no_think, "schema": not a.no_schema,
                              "rules": a.rules, "repair": a.repair, "max_tokens": a.max_tokens}
-        rep["backend"] = {"usage": be.usage, "calls": be.calls, "repair_log": be.repair_log,
+        rep["backend"] = {"usage": be.usage, "calls": be.calls, "repair_log": be.repair_log, "typed_log": getattr(be, "typed_log", None),
                           "latency_ms_p50": sorted(be.latency_ms)[len(be.latency_ms) // 2] if be.latency_ms else None}
     if a.out:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
@@ -302,6 +302,7 @@ def main(argv=None):
     b.add_argument("--no-think", action="store_true", help="send chat_template_kwargs.enable_thinking=false")
     b.add_argument("--rules", action="store_true", help="openai planner: append generic plan rules (condition D)")
     b.add_argument("--repair", type=int, default=0, help="openai planner: repairs from IR gate + dry run (condition E)")
+    b.add_argument("--typed", action="store_true", help="openai planner: type-constrained wiring stage on invalid plans (condition T)")
     b.add_argument("--no-schema", action="store_true", help="openai planner: no constrained decoding (condition C off)")
     b.add_argument("--max-tokens", type=int, default=1200, help="openai planner: output token budget (thinking shares it)")
     b.add_argument("--manifest", default="qwen3.8-27b")

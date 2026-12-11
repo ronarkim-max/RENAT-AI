@@ -49,6 +49,31 @@ PLAN_JSON_SCHEMA = {
 }
 
 
+def typed_slots(plan: dict) -> tuple[list[str], list[str]]:
+    """Type information for constrained routing (staged, type-constrained decoding; cf. Muendler et al., PLDI 2025):
+    every output port that may drive something ("id.port") and every input port that must be driven exactly once
+    (all law inputs, which the executor reads, and all media inputs). Raises if the node part itself is invalid.
+    Lives here, not in compile.py: the compiler is part of the locked Bench V2 grader hash."""
+    probe = {k: v for k, v in plan.items() if k != "routes"}
+    try:
+        compile_plan(dict(probe, routes=[]))
+    except ContractError as e:
+        if "inputs not connected" not in str(e):
+            raise
+    outs, ins = [], []
+    for s in plan.get("sources", []):
+        outs.append(f"{s['id']}.out")
+    for lw in plan.get("laws", []):
+        spec = LAW_SPECS[lw["kind"]]
+        outs += [f"{lw['id']}.{p}" for p in spec["out"]]
+        ins += [f"{lw['id']}.{p}" for p in spec["in"]]
+    for m in plan.get("media", []):
+        spec = MEDIA_SPECS[m["type"]]
+        outs += [f"{m['id']}.{p}" for p in spec["out"]]
+        ins += [f"{m['id']}.{p}" for p in spec["in"]]
+    return outs, ins
+
+
 class OpenAICompatBackend:
     """runtime='llama.cpp' or 'vllm'. base_url like http://127.0.0.1:8080/v1 (loopback only by default)."""
 
@@ -146,7 +171,58 @@ class OpenAICompatBackend:
                f"Revise the plan. Instruction: {instruction or 'fix dead laws, silent or saturated media, weak causality'}")
         return self.infer({"task": "plan_v2", "brief": msg})["plan"]
 
-    def planner(self, *, rules: bool = False, repair: int = 0, schema: bool = True):
+    def plan_typed(self, brief: str, *, rules: bool = False, schema: bool = True) -> dict:
+        """Stage 1: the usual plan. If it fails the IR gate (or a 0.5 s dry run), keep its declared nodes and re-ask
+        ONLY the wiring as a typed slot-filling object: one key per input port that must be driven, each value
+        constrained to the declared output ports (json_schema enum). Every slot is filled exactly once by a real
+        output, so unknown ports, double drives and unconnected inputs cannot occur. Valid stage-1 plans are kept
+        unchanged. A harness (system) condition, reported apart from the model-alone condition."""
+        from . import world
+        self.typed_log = getattr(self, "typed_log", [])
+        try:
+            plan = self.infer({"task": "plan_v2", "brief": brief}, rules=rules, schema=schema)["plan"]
+            world.execute(compile_plan(plan, duration_s=0.5))
+            self.typed_log.append({"stage": 1})
+            return plan
+        except (ContractError, KeyError, ValueError, TypeError) as e:
+            err1 = f"{type(e).__name__}: {e}"
+        try:
+            text = getattr(self, "_last_text", "")
+            plan = json.loads(text[text.find("{"): text.rfind("}") + 1])
+            outs, ins = typed_slots(plan)
+        except Exception as e:  # noqa: BLE001 — the node part itself is invalid: nothing to wire
+            self.typed_log.append({"stage": 1, "error": err1[:200], "typed": f"nodes invalid: {str(e)[:150]}"})
+            raise ContractError(err1) from e
+        node_ids = lambda x: x.split(".")[0]  # noqa: E731
+        props = {i: {"enum": [o for o in outs if node_ids(o) != node_ids(i)] or outs} for i in ins}
+        schema2 = {"type": "object", "additionalProperties": False, "properties": props, "required": list(ins)}
+        nodes = {k: v for k, v in plan.items() if k != "routes"}
+        msgs = [{"role": "system", "content": SYSTEM + (self.PLAN_RULES if rules else "")}, {"role": "user", "content": brief},
+                {"role": "assistant", "content": text[:6000]},
+                {"role": "user", "content": "Keep these sources, laws and media exactly:\n" + json.dumps(nodes)
+                 + "\nNow choose the wiring: for every input port listed in the schema, the output port that should drive it,"
+                   " so that the brief's causal story holds."}]
+        body = {"model": self.model, "temperature": self.temperature, "max_tokens": self.max_tokens, "messages": msgs,
+                "response_format": {"type": "json_schema", "json_schema": {"name": "wiring", "schema": schema2, "strict": True}}}
+        data = self._post("/chat/completions", body)
+        self.calls += 1
+        try:
+            wiring = json.loads(data["choices"][0]["message"]["content"])
+        except Exception as e:  # noqa: BLE001
+            self.typed_log.append({"stage": 2, "error": err1[:200], "typed": "wiring not JSON"})
+            raise ContractError(f"typed wiring not JSON: {e}") from e
+        plan2 = dict(nodes, routes=[[src, dst] for dst, src in wiring.items()])
+        try:
+            world.execute(compile_plan(plan2, duration_s=0.5))
+        except (ContractError, KeyError, ValueError, TypeError) as e:
+            self.typed_log.append({"stage": 2, "error": err1[:200], "typed": f"still invalid: {type(e).__name__}: {str(e)[:150]}"})
+            raise ContractError(f"typed wiring failed: {e}") from e
+        self.typed_log.append({"stage": 2, "error": err1[:200], "typed": "fixed"})
+        return plan2
+
+    def planner(self, *, rules: bool = False, repair: int = 0, schema: bool = True, typed: bool = False):
+        if typed:
+            return lambda brief: self.plan_typed(brief, rules=rules, schema=schema)
         if not repair:
             return lambda brief: self.infer({"task": "plan_v2", "brief": brief}, rules=rules, schema=schema)["plan"]
 
