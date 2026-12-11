@@ -351,6 +351,17 @@ def main(argv=None):
     le.add_argument("--manifest", default="qwen3.8-27b")
     le.add_argument("--grammar", action="store_true", help="baseline: constrain decoding to the bounded form (llama.cpp GBNF)")
     le.add_argument("--out", required=True)
+    ls_ = sub.add_parser("law-sample", help="T3 loop: free proposals from training-split prompts (seeds for the invention search)")
+    ls_.add_argument("--url", default="http://127.0.0.1:8080/v1")
+    ls_.add_argument("--model", default="local")
+    ls_.add_argument("--prompts", required=True, help="JSONL rows (chat format); the user turn is the prompt")
+    ls_.add_argument("--n", type=int, default=300)
+    ls_.add_argument("--seed", type=int, default=0)
+    ls_.add_argument("--temperature", type=float, default=0.8)
+    ls_.add_argument("--no-think", action="store_true")
+    ls_.add_argument("--manifest", default="qwen3.8-27b")
+    ls_.add_argument("--grammar", action="store_true")
+    ls_.add_argument("--out", required=True)
     rg = sub.add_parser("replay-gen", help="T1e: base model's own greedy answers on general prompts -> self-distillation replay rows")
     rg.add_argument("--url", default="http://127.0.0.1:8080/v1")
     rg.add_argument("--model", default="local")
@@ -496,6 +507,15 @@ def main(argv=None):
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(json.dumps(rep, indent=1, ensure_ascii=False), "utf-8")
         print(json.dumps({k: v for k, v in rep.items() if k != "rows"}))
+    elif a.cmd == "law-sample":
+        from . import law_task
+        from .backends import OpenAICompatBackend, manifest_template
+        be = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, temperature=a.temperature, max_tokens=600,
+                                 chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
+        be.load()
+        prompts = [json.loads(x)["messages"][1]["content"] for x in Path(a.prompts).read_text("utf-8").splitlines() if x.strip()]
+        Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+        print(json.dumps(law_task.sample_proposals(be, prompts, a.n, a.seed, a.temperature, a.out, grammar=a.grammar)))
     elif a.cmd == "replay-gen":
         from . import replay
         from .backends import OpenAICompatBackend, manifest_template
