@@ -1,0 +1,46 @@
+{
+ "tool": "stitch_core 0.1.29 (MIT)",
+ "corpus": "t3v3-train (multiset)",
+ "abstractions": [
+  {
+   "name": "fn_0",
+   "arity": 0,
+   "body": "(add x (sign x))"
+  },
+  {
+   "name": "fn_1",
+   "arity": 0,
+   "body": "(sub (mul x (neg x)) k)"
+  },
+  {
+   "name": "fn_2",
+   "arity": 0,
+   "body": "(add (min (tanh x) x) (add x k))"
+  },
+  {
+   "name": "fn_3",
+   "arity": 0,
+   "body": "(add (add (neg x) u) (sub (max x x) x))"
+  },
+  {
+   "name": "fn_4",
+   "arity": 0,
+   "body": "(sub (frac x) u)"
+  },
+  {
+   "name": "fn_5",
+   "arity": 0,
+   "body": "(min (max x u) (add x (frac u)))"
+  },
+  {
+   "name": "fn_6",
+   "arity": 1,
+   "body": "(#0 x x)"
+  },
+  {
+   "name": "fn_7",
+   "arity": 0,
+   "body": "(add (max (min u x) (mul x k)) (mul x (sub x u)))"
+  }
+ ]
+}
