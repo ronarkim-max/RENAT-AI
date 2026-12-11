@@ -286,6 +286,7 @@ def main(argv=None):
         from .table_link import cli as _table_cli
         return _table_cli(_argv[1:])
     ap = argparse.ArgumentParser(prog="genesis")
+    ap.add_argument("--lora", default=None, help="per-request LoRA scales for llama-server, e.g. 0:1,1:0 (adapter routing)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     g = sub.add_parser("g0")
     g.add_argument("--out", default=str(ROOT / "var" / "g0"))
@@ -386,7 +387,14 @@ def main(argv=None):
     lc.add_argument("--allow-unisolated", action="store_true", help="first-party modules only; report says isolation=none")
     gr = sub.add_parser("grade", help="trusted grader for an untrusted plans file")
     gr.add_argument("--plans", required=True)
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if "--lora" in argv[1:]:  # also accepted after the subcommand (the PC runner puts the subcommand first)
+        i = argv.index("--lora", 1)
+        argv = ["--lora", argv[i + 1]] + argv[:i] + argv[i + 2:]
     a = ap.parse_args(argv)
+    if a.lora is not None:
+        import os
+        os.environ["RENAT_LORA"] = a.lora
     if a.cmd == "replay":
         cmd_replay(a.work)
     elif a.cmd == "bench":

@@ -11,6 +11,7 @@ run through it in this environment (no GPU). See research/genesis/G1-runbook.md.
 from __future__ import annotations
 
 import json
+import os
 import time
 import urllib.error
 import urllib.request
@@ -172,6 +173,9 @@ class OpenAICompatBackend:
     def _post(self, path, body):
         if self.chat_template_kwargs and path.endswith("/chat/completions"):
             body = dict(body, chat_template_kwargs=self.chat_template_kwargs)
+        lora = os.environ.get("RENAT_LORA")
+        if lora and path.endswith("/chat/completions"):  # adapter routing: llama-server per-request LoRA scales
+            body = dict(body, lora=[{"id": int(i), "scale": float(s)} for i, s in (x.split(":") for x in lora.split(","))])
         req = urllib.request.Request(self.base_url + path, data=json.dumps(body).encode(), method="POST",
                                      headers={"Content-Type": "application/json"})
         return self._send(req)
