@@ -150,10 +150,24 @@ def _sim_all(law, t) -> dict:
         _RUST = RUST_BIN if RUST_BIN.exists() else False
     if not _RUST:
         return {k: simulate(law, f(t)) for k, f in DRIVES.items()}
+    p = _rust_proc()
+    for f in DRIVES.values():
+        p.stdin.write(json.dumps({"law": law, "u": f(t).tolist()}) + "\n")
+    p.stdin.flush()
+    out = [json.loads(p.stdout.readline())["y"] for _ in DRIVES]
+    return {k: (None if o is None else np.asarray(o, float)) for k, o in zip(DRIVES, out)}
+
+
+_PROC = None
+
+
+def _rust_proc():
+    """One persistent `renat law-sim` process (streams JSONL); restarted if it died."""
+    global _PROC
     import subprocess
-    lines = "\n".join(json.dumps({"law": law, "u": f(t).tolist()}) for f in DRIVES.values())
-    out = subprocess.run([str(_RUST), "law-sim"], input=lines.encode(), capture_output=True, check=True).stdout.decode().splitlines()
-    return {k: (None if json.loads(o)["y"] is None else np.asarray(json.loads(o)["y"], float)) for k, o in zip(DRIVES, out)}
+    if _PROC is None or _PROC.poll() is not None:
+        _PROC = subprocess.Popen([str(_RUST), "law-sim"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
+    return _PROC
 
 
 LONG = 4  # stability horizon: a law must stay bounded for 4x the descriptor window under every drive
