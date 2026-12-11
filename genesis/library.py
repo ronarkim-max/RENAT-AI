@@ -180,3 +180,94 @@ class use_layered_library(use_library):
             return orig(rng, nvars, depth)
         invent.rand_expr = rand_expr
         return self
+
+
+# --- expression-hole abstractions (anti-unification): new higher-order operators ----------------------------------
+HOLE_E = ("?e",)
+
+
+def antiunify(a, b):
+    """Least general generalisation of two expressions: identical parts kept, differing parts become an expression
+    hole ?e (leaf constants and variable indices that differ become ?c / ?v)."""
+    if a == b:
+        return a
+    if a[0] == "c" and b[0] == "c":
+        return HOLE_C
+    if a[0] == "var" and b[0] == "var":
+        return HOLE_V
+    if a[0] == b[0] and len(a) == len(b) and a[0] not in ("c", "var", "u"):
+        return (a[0], *[antiunify(x, y) for x, y in zip(a[1:], b[1:])])
+    return HOLE_E
+
+
+def n_holes_e(p) -> int:
+    if p == HOLE_E:
+        return 1
+    return sum(n_holes_e(x) for x in p[1:] if isinstance(x, tuple)) if p[0] not in ("c", "var", "u", "?c", "?v") else 0
+
+
+def concrete_size(p) -> int:
+    """Nodes that are not holes (what a pattern actually fixes)."""
+    if p in (HOLE_E, HOLE_C, HOLE_V):
+        return 0
+    return 1 + sum(concrete_size(x) for x in p[1:] if isinstance(x, tuple))
+
+
+def mine_operators(laws: list[dict], k: int = 8, pairs: int = 20000, seed: int = 0, min_fixed: int = 3, max_holes: int = 3) -> list[dict]:
+    """Higher-order operators: anti-unify random pairs of accepted sub-expressions; keep generalisations with 1..3
+    expression holes that recur; score = recurrence x (fixed nodes - 1)."""
+    rng = random.Random(seed)
+    subs = [s for law in laws for e in law_exprs(law) for s in subtrees(e) if 4 <= psize(s) <= 14]
+    cnt: collections.Counter = collections.Counter()
+    for _ in range(pairs):
+        a, b = rng.choice(subs), rng.choice(subs)
+        g = antiunify(a, b)
+        if 1 <= n_holes_e(g) <= max_holes and concrete_size(g) >= min_fixed:
+            cnt[g] += 1
+    scored = sorted(((n * (concrete_size(p) - 1), n, p) for p, n in cnt.items()), key=lambda x: (-x[0], json.dumps(x[2])))
+    out, kept = [], []
+    for score, n, p in scored:
+        if any(_contains(q, p) or _contains(p, q) for q in kept):
+            continue
+        kept.append(p)
+        out.append({"pattern": p, "pairs": n, "fixed": concrete_size(p), "holes_e": n_holes_e(p), "score": score})
+        if len(out) == k:
+            break
+    return out
+
+
+def instantiate_ops(p, rng: random.Random, nvars: int, base_rand, lib_patterns: list):
+    if p == HOLE_E:
+        return base_rand(rng, nvars, 1)
+    if isinstance(p, tuple) and p and isinstance(p[0], str) and p[0].startswith("@"):
+        return instantiate(lib_patterns[int(p[0][1:])], rng, nvars)
+    if p in (HOLE_C, HOLE_V):
+        return instantiate(p, rng, nvars)
+    if p[0] in ("c", "var", "u"):
+        return p
+    return (p[0], *[instantiate_ops(x, rng, nvars, base_rand, lib_patterns) for x in p[1:]])
+
+
+def expr_depth(e) -> int:
+    return 1 + max([expr_depth(x) for x in e[1:] if isinstance(x, tuple)] or [0])
+
+
+class use_operator_library(use_library):
+    """L0 + L1 patterns plus higher-order operators whose expression holes are filled by (recursive) generation."""
+
+    def __init__(self, l0: list[dict], l1: list[dict], ops: list[dict], p: float = 0.25):
+        super().__init__(l0 + l1 + ops, p)
+        self.l0 = [x["pattern"] for x in l0]
+
+    def __enter__(self):
+        orig = self._orig = invent.rand_expr
+        allp, l0, p = self.lib, self.l0, self.p
+
+        def rand_expr(rng, nvars, depth=3):
+            if allp and depth > 0 and rng.random() < p:
+                e = instantiate_ops(rng.choice(allp), rng, nvars, orig, l0)  # holes: plain generation, depth 1
+                if expr_depth(e) <= depth + 3:  # stays inside the closed grammar's depth limit (check_grammar)
+                    return e
+            return orig(rng, nvars, depth)
+        invent.rand_expr = rand_expr
+        return self
