@@ -1,0 +1,545 @@
+{
+ "examples": 560,
+ "kept": 560,
+ "lora_on": [
+  "down_proj",
+  "gate_proj",
+  "in_proj_a",
+  "in_proj_b",
+  "in_proj_qkv",
+  "in_proj_z",
+  "k_proj",
+  "o_proj",
+  "out_proj",
+  "q_proj",
+  "up_proj",
+  "v_proj"
+ ],
+ "max_len": 1133,
+ "pairs": 0,
+ "sequences": 560,
+ "optimizer_steps": 70,
+ "trainable_params": 16232448,
+ "vram_peak_mib": 4076,
+ "seconds": 19322.6,
+ "device": "NVIDIA GeForce GTX 1660 SUPER",
+ "cc": [
+  7,
+  5
+ ],
+ "torch": "2.14.1+cu130",
+ "args": {
+  "base": "D:\\renat-models\\qwen35-4b-hf",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "data": "var/pc/t1e/t1e-train.jsonl",
+  "out": "var/pc/t1e/lora-t1e",
+  "epochs": 1.0,
+  "seq": 2048,
+  "rank": 8,
+  "chunk": 128,
+  "lr": 0.0001,
+  "accum": 8,
+  "seed": 0,
+  "compute": "fp16",
+  "linear_attn": "torch",
+  "orpo_lambda": 0.2,
+  "init_adapter": "var/pc/t1b/lora-t1b",
+  "cpu_test": false,
+  "max_seqs": 0,
+  "save_every": 10,
+  "die_after_step": 0,
+  "dry_run": false
+ },
+ "log": [
+  {
+   "step": 1,
+   "loss": 0.5113,
+   "lr": 6.571428571428571e-05,
+   "s": 222.7,
+   "log_odds_mean": null
+  },
+  {
+   "step": 2,
+   "loss": 0.2975,
+   "lr": 9.714285714285715e-05,
+   "s": 546.3,
+   "log_odds_mean": null
+  },
+  {
+   "step": 3,
+   "loss": 0.2472,
+   "lr": 9.571428571428573e-05,
+   "s": 868.7,
+   "log_odds_mean": null
+  },
+  {
+   "step": 4,
+   "loss": 0.4285,
+   "lr": 9.428571428571429e-05,
+   "s": 1141.0,
+   "log_odds_mean": null
+  },
+  {
+   "step": 5,
+   "loss": 0.3494,
+   "lr": 9.285714285714286e-05,
+   "s": 1403.7,
+   "log_odds_mean": null
+  },
+  {
+   "step": 6,
+   "loss": 0.4536,
+   "lr": 9.142857142857143e-05,
+   "s": 1650.6,
+   "log_odds_mean": null
+  },
+  {
+   "step": 7,
+   "loss": 0.3442,
+   "lr": 9e-05,
+   "s": 1931.7,
+   "log_odds_mean": null
+  },
+  {
+   "step": 8,
+   "loss": 0.3759,
+   "lr": 8.857142857142857e-05,
+   "s": 2253.9,
+   "log_odds_mean": null
+  },
+  {
+   "step": 9,
+   "loss": 0.4036,
+   "lr": 8.714285714285715e-05,
+   "s": 2497.4,
+   "log_odds_mean": null
+  },
+  {
+   "step": 10,
+   "loss": 0.2884,
+   "lr": 8.571428571428573e-05,
+   "s": 2778.5,
+   "log_odds_mean": null
+  },
+  {
+   "step": 11,
+   "loss": 0.2572,
+   "lr": 8.428571428571429e-05,
+   "s": 3089.3,
+   "log_odds_mean": null
+  },
+  {
+   "step": 12,
+   "loss": 0.4381,
+   "lr": 8.285714285714286e-05,
+   "s": 3351.0,
+   "log_odds_mean": null
+  },
+  {
+   "step": 13,
+   "loss": 0.2889,
+   "lr": 8.142857142857143e-05,
+   "s": 3692.8,
+   "log_odds_mean": null
+  },
+  {
+   "step": 14,
+   "loss": 0.4208,
+   "lr": 8e-05,
+   "s": 3926.0,
+   "log_odds_mean": null
+  },
+  {
+   "step": 15,
+   "loss": 0.2923,
+   "lr": 7.857142857142858e-05,
+   "s": 4228.5,
+   "log_odds_mean": null
+  },
+  {
+   "step": 16,
+   "loss": 0.3232,
+   "lr": 7.714285714285715e-05,
+   "s": 4434.0,
+   "log_odds_mean": null
+  },
+  {
+   "step": 17,
+   "loss": 0.4928,
+   "lr": 7.571428571428571e-05,
+   "s": 4709.5,
+   "log_odds_mean": null
+  },
+  {
+   "step": 18,
+   "loss": 0.3982,
+   "lr": 7.428571428571429e-05,
+   "s": 4991.5,
+   "log_odds_mean": null
+  },
+  {
+   "step": 19,
+   "loss": 0.5686,
+   "lr": 7.285714285714287e-05,
+   "s": 5209.1,
+   "log_odds_mean": null
+  },
+  {
+   "step": 20,
+   "loss": 0.3182,
+   "lr": 7.142857142857143e-05,
+   "s": 5505.5,
+   "log_odds_mean": null
+  },
+  {
+   "step": 21,
+   "loss": 0.3518,
+   "lr": 7e-05,
+   "s": 5761.7,
+   "log_odds_mean": null
+  },
+  {
+   "step": 22,
+   "loss": 0.2515,
+   "lr": 6.857142857142858e-05,
+   "s": 6090.3,
+   "log_odds_mean": null
+  },
+  {
+   "step": 23,
+   "loss": 0.279,
+   "lr": 6.714285714285715e-05,
+   "s": 6334.7,
+   "log_odds_mean": null
+  },
+  {
+   "step": 24,
+   "loss": 0.2987,
+   "lr": 6.571428571428571e-05,
+   "s": 6600.6,
+   "log_odds_mean": null
+  },
+  {
+   "step": 25,
+   "loss": 0.4668,
+   "lr": 6.428571428571429e-05,
+   "s": 6846.4,
+   "log_odds_mean": null
+  },
+  {
+   "step": 26,
+   "loss": 0.4855,
+   "lr": 6.285714285714286e-05,
+   "s": 7089.8,
+   "log_odds_mean": null
+  },
+  {
+   "step": 27,
+   "loss": 0.2022,
+   "lr": 6.142857142857143e-05,
+   "s": 7389.1,
+   "log_odds_mean": null
+  },
+  {
+   "step": 28,
+   "loss": 0.3623,
+   "lr": 6e-05,
+   "s": 7665.8,
+   "log_odds_mean": null
+  },
+  {
+   "step": 29,
+   "loss": 0.3646,
+   "lr": 5.857142857142857e-05,
+   "s": 7984.1,
+   "log_odds_mean": null
+  },
+  {
+   "step": 30,
+   "loss": 0.2443,
+   "lr": 5.714285714285714e-05,
+   "s": 8327.4,
+   "log_odds_mean": null
+  },
+  {
+   "step": 31,
+   "loss": 0.2856,
+   "lr": 5.571428571428572e-05,
+   "s": 8643.3,
+   "log_odds_mean": null
+  },
+  {
+   "step": 32,
+   "loss": 0.2844,
+   "lr": 5.4285714285714295e-05,
+   "s": 8921.2,
+   "log_odds_mean": null
+  },
+  {
+   "step": 33,
+   "loss": 0.3296,
+   "lr": 5.285714285714286e-05,
+   "s": 9179.2,
+   "log_odds_mean": null
+  },
+  {
+   "step": 34,
+   "loss": 0.3459,
+   "lr": 5.142857142857143e-05,
+   "s": 9472.4,
+   "log_odds_mean": null
+  },
+  {
+   "step": 35,
+   "loss": 0.4802,
+   "lr": 5e-05,
+   "s": 9724.9,
+   "log_odds_mean": null
+  },
+  {
+   "step": 36,
+   "loss": 0.3271,
+   "lr": 4.8571428571428576e-05,
+   "s": 9981.8,
+   "log_odds_mean": null
+  },
+  {
+   "step": 37,
+   "loss": 0.2418,
+   "lr": 4.714285714285714e-05,
+   "s": 10347.5,
+   "log_odds_mean": null
+  },
+  {
+   "step": 38,
+   "loss": 0.4249,
+   "lr": 4.571428571428572e-05,
+   "s": 10593.8,
+   "log_odds_mean": null
+  },
+  {
+   "step": 39,
+   "loss": 0.3508,
+   "lr": 4.428571428571428e-05,
+   "s": 10875.1,
+   "log_odds_mean": null
+  },
+  {
+   "step": 40,
+   "loss": 0.2382,
+   "lr": 4.285714285714286e-05,
+   "s": 11172.1,
+   "log_odds_mean": null
+  },
+  {
+   "step": 41,
+   "loss": 0.2762,
+   "lr": 4.142857142857143e-05,
+   "s": 11456.6,
+   "log_odds_mean": null
+  },
+  {
+   "step": 42,
+   "loss": 0.3496,
+   "lr": 4e-05,
+   "s": 11669.5,
+   "log_odds_mean": null
+  },
+  {
+   "step": 43,
+   "loss": 0.3489,
+   "lr": 3.857142857142857e-05,
+   "s": 11911.9,
+   "log_odds_mean": null
+  },
+  {
+   "step": 44,
+   "loss": 0.4051,
+   "lr": 3.7142857142857143e-05,
+   "s": 12121.7,
+   "log_odds_mean": null
+  },
+  {
+   "step": 45,
+   "loss": 0.1985,
+   "lr": 3.571428571428571e-05,
+   "s": 12400.4,
+   "log_odds_mean": null
+  },
+  {
+   "step": 46,
+   "loss": 0.6658,
+   "lr": 3.428571428571429e-05,
+   "s": 12597.2,
+   "log_odds_mean": null
+  },
+  {
+   "step": 47,
+   "loss": 0.389,
+   "lr": 3.2857142857142864e-05,
+   "s": 12920.7,
+   "log_odds_mean": null
+  },
+  {
+   "step": 48,
+   "loss": 0.3451,
+   "lr": 3.142857142857143e-05,
+   "s": 13238.4,
+   "log_odds_mean": null
+  },
+  {
+   "step": 49,
+   "loss": 0.391,
+   "lr": 3.0000000000000008e-05,
+   "s": 13494.7,
+   "log_odds_mean": null
+  },
+  {
+   "step": 50,
+   "loss": 0.2401,
+   "lr": 2.857142857142857e-05,
+   "s": 13864.7,
+   "log_odds_mean": null
+  },
+  {
+   "step": 51,
+   "loss": 0.3392,
+   "lr": 2.7142857142857148e-05,
+   "s": 14123.0,
+   "log_odds_mean": null
+  },
+  {
+   "step": 52,
+   "loss": 0.3185,
+   "lr": 2.5714285714285714e-05,
+   "s": 14403.9,
+   "log_odds_mean": null
+  },
+  {
+   "step": 53,
+   "loss": 0.38,
+   "lr": 2.4285714285714288e-05,
+   "s": 14655.3,
+   "log_odds_mean": null
+  },
+  {
+   "step": 54,
+   "loss": 0.2679,
+   "lr": 2.2857142857142855e-05,
+   "s": 14986.5,
+   "log_odds_mean": null
+  },
+  {
+   "step": 55,
+   "loss": 0.3465,
+   "lr": 2.142857142857143e-05,
+   "s": 15277.6,
+   "log_odds_mean": null
+  },
+  {
+   "step": 56,
+   "loss": 0.4236,
+   "lr": 1.9999999999999995e-05,
+   "s": 15488.6,
+   "log_odds_mean": null
+  },
+  {
+   "step": 57,
+   "loss": 0.3482,
+   "lr": 1.8571428571428572e-05,
+   "s": 15719.6,
+   "log_odds_mean": null
+  },
+  {
+   "step": 58,
+   "loss": 0.3319,
+   "lr": 1.714285714285714e-05,
+   "s": 15921.7,
+   "log_odds_mean": null
+  },
+  {
+   "step": 59,
+   "loss": 0.4748,
+   "lr": 1.5714285714285715e-05,
+   "s": 16143.1,
+   "log_odds_mean": null
+  },
+  {
+   "step": 60,
+   "loss": 0.1952,
+   "lr": 1.428571428571429e-05,
+   "s": 16464.9,
+   "log_odds_mean": null
+  },
+  {
+   "step": 61,
+   "loss": 0.3699,
+   "lr": 1.2857142857142857e-05,
+   "s": 16719.6,
+   "log_odds_mean": null
+  },
+  {
+   "step": 62,
+   "loss": 0.2808,
+   "lr": 1.1428571428571432e-05,
+   "s": 17001.0,
+   "log_odds_mean": null
+  },
+  {
+   "step": 63,
+   "loss": 0.3885,
+   "lr": 1e-05,
+   "s": 17279.2,
+   "log_odds_mean": null
+  },
+  {
+   "step": 64,
+   "loss": 0.3506,
+   "lr": 1e-05,
+   "s": 17524.6,
+   "log_odds_mean": null
+  },
+  {
+   "step": 65,
+   "loss": 0.3324,
+   "lr": 1e-05,
+   "s": 17844.3,
+   "log_odds_mean": null
+  },
+  {
+   "step": 66,
+   "loss": 0.4452,
+   "lr": 1e-05,
+   "s": 18122.7,
+   "log_odds_mean": null
+  },
+  {
+   "step": 67,
+   "loss": 0.3802,
+   "lr": 1e-05,
+   "s": 18402.7,
+   "log_odds_mean": null
+  },
+  {
+   "step": 68,
+   "loss": 0.2867,
+   "lr": 1e-05,
+   "s": 18719.8,
+   "log_odds_mean": null
+  },
+  {
+   "step": 69,
+   "loss": 0.3794,
+   "lr": 1e-05,
+   "s": 19025.5,
+   "log_odds_mean": null
+  },
+  {
+   "step": 70,
+   "loss": 0.2869,
+   "lr": 1e-05,
+   "s": 19321.9,
+   "log_odds_mean": null
+  }
+ ]
+}
