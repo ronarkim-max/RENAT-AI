@@ -53,10 +53,10 @@ def _nodes(view: dict) -> dict:
     return out
 
 
-def _edges(view: dict) -> list[str]:
+def _edges(view: dict, ids: bool = False) -> list[str]:
     e = view["content"]["edges"]
     es = e.values() if isinstance(e, dict) else e
-    return sorted(f"{x['from']['node']}.{x['from']['port']}>{x['to']['node']}.{x['to']['port']}" for x in es)
+    return sorted((f"{x['id']}:" if ids else "") + f"{x['from']['node']}.{x['from']['port']}>{x['to']['node']}.{x['to']['port']}" for x in es)
 
 
 def _kinds(view: dict) -> list[str]:
@@ -92,7 +92,7 @@ def _kinds(view: dict) -> list[str]:
     return out
 
 
-def digest(view: dict, kinds: bool = False) -> str:
+def digest(view: dict, kinds: bool = False, edge_ids: bool = False) -> str:
     h = view["head"]
     lines = [f"work {h['workId']} rev {h['revision']} hash {h['hash'][:12]}"]
     if kinds:
@@ -100,7 +100,7 @@ def digest(view: dict, kinds: bool = False) -> str:
     for nid, (kind, params, flags) in _nodes(view).items():
         kv = " ".join(f"{k}={_fmt(v)}" for k, v in params.items())
         lines.append(" ".join(x for x in (f"{nid}={kind}", kv, " ".join(flags)) if x))
-    lines.append("wires " + " ".join(_edges(view)))
+    lines.append(("wires (edge id:from>to) " if edge_ids else "wires ") + " ".join(_edges(view, edge_ids)))
     iss = view.get("issues") or {}
     errs, warns = iss.get("errors", []), iss.get("warnings", [])
     by = {}

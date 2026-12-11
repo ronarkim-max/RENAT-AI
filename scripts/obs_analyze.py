@@ -18,7 +18,7 @@ for cond, f in (("F", fF), ("G", fG)):
     gen = {r["id"]: r for r in json.load(open(f))["rows"]}
     rows = []
     for a in json.load(open(applied)):
-        ok = a["accepted"] and obs_edit.check(tasks[a["id"]], a["params"])
+        ok = a["accepted"] and obs_edit.check(tasks[a["id"]], a["params"], a.get("wires"))
         g = gen[a["id"]]
         rows.append({"id": a["id"], "success": ok, "accepted": a["accepted"], "code": a["code"], "ops": g["ops"],
                      "prompt_tokens": g["prompt_tokens"], "completion_tokens": g["completion_tokens"], "s": g["s"]})

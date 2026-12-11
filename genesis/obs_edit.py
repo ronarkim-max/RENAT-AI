@@ -14,6 +14,24 @@ OPS_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["ops
                   "properties": {"op": {"enum": ["setParam"]}, "node": {"type": "string"}, "param": {"type": "string"},
                                  "value": {"type": ["number", "string", "boolean"]}}}}}}
 
+_REF = {"type": "object", "additionalProperties": False, "required": ["node", "port"],
+        "properties": {"node": {"type": "string"}, "port": {"type": "string"}}}
+OPS_SCHEMA_WIRE = {"type": "object", "additionalProperties": False, "required": ["ops"],
+                   "properties": {"ops": {"type": "array", "minItems": 1, "maxItems": 6, "items": {"anyOf": [
+                       OPS_SCHEMA["properties"]["ops"]["items"],
+                       {"type": "object", "additionalProperties": False, "required": ["op", "edge"],
+                        "properties": {"op": {"enum": ["connect"]}, "edge": {
+                            "type": "object", "additionalProperties": False, "required": ["id", "from", "to"],
+                            "properties": {"id": {"type": "string"}, "from": _REF, "to": _REF}}}},
+                       {"type": "object", "additionalProperties": False, "required": ["op", "id"],
+                        "properties": {"op": {"enum": ["disconnect"]}, "id": {"type": "string"}}}]}}}}
+
+SYSTEM_WIRE = ("You edit a Renat Table work. Reply ONLY with JSON {\"ops\": [...]} where each op is one of "
+               "{\"op\": \"setParam\", \"node\", \"param\", \"value\"}, {\"op\": \"connect\", \"edge\": {\"id\": <new unique edge id>, "
+               "\"from\": {\"node\", \"port\"}, \"to\": {\"node\", \"port\"}}} or {\"op\": \"disconnect\", \"id\": <existing edge id>}. "
+               "An input takes one wire: disconnect its old wire before connecting a new one. Use ids exactly as they appear "
+               "in the work below; change only what the instruction asks.\n\nThe work:\n")
+
 SYSTEM = ("You edit a Renat Table work. Reply ONLY with JSON {\"ops\": [{\"op\": \"setParam\", \"node\": <node id>, "
           "\"param\": <parameter id>, \"value\": <value>}]}. Use node ids and parameter ids exactly as they appear in the "
           "work below; change only what the instruction asks.\n\nThe work:\n")
@@ -23,15 +41,17 @@ def generate(backend, task_dir: str, cond: str, out_path: str) -> dict:
     d = Path(task_dir)
     obs = (d / "content.json").read_text() if cond == "F" else (d / "digest.txt").read_text()
     tasks = [json.loads(x) for x in (d / "tasks.jsonl").read_text().splitlines() if x.strip()]
+    wire = (d / "WIRE").exists()  # rewiring task set: wider op schema and prompt
+    schema, system = (OPS_SCHEMA_WIRE, SYSTEM_WIRE) if wire else (OPS_SCHEMA, SYSTEM)
     rows = []
     for t in tasks:
-        msgs = [{"role": "system", "content": SYSTEM + obs}, {"role": "user", "content": t["instruction"]}]
+        msgs = [{"role": "system", "content": system + obs}, {"role": "user", "content": t["instruction"]}]
         u0 = dict(backend.usage)
         t0 = time.perf_counter()
         try:
             text = backend.chat(msgs, max_tokens=400, temperature=0.0,
                                 extra={"response_format": {"type": "json_schema",
-                                                           "json_schema": {"name": "ops", "schema": OPS_SCHEMA, "strict": True}}})
+                                                           "json_schema": {"name": "ops", "schema": schema, "strict": True}}})
             ops, err = json.loads(text)["ops"], None
         except Exception as e:  # recorded, judged as a failure
             ops, err = None, f"{type(e).__name__}: {str(e)[:200]}"
@@ -44,9 +64,14 @@ def generate(backend, task_dir: str, cond: str, out_path: str) -> dict:
     return rep
 
 
-def check(task: dict, params: dict) -> bool:
-    """params: {"node.param": value} read from the Table after applying the ops."""
-    for k, want in task["check"].items():
+def check(task: dict, params: dict, wires: list | None = None) -> bool:
+    """params: {"node.param": value} read from the Table after applying the ops; wires: ["a.p>b.q", ...]."""
+    w = set(wires or [])
+    if any(x not in w for x in task.get("wires_present", [])) or any(x in w for x in task.get("wires_absent", [])):
+        return False
+    if any(x.endswith(">" + i) for i in task.get("no_input", []) for x in w):
+        return False
+    for k, want in task.get("check", {}).items():
         v = params.get(k)
         if isinstance(want[0], str):
             if v not in want:

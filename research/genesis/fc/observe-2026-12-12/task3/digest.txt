@@ -1,0 +1,65 @@
+work law_piece rev 1 hash ade2806b6390
+kinds (parameter:type[unit range]; values below are JSON-typed accordingly):
+  oscillator(freq_mod,phase_mod)->out: freq:num[Hz 0..20000] amp:num offset:num phase:num[0..1] shape{sine|triangle|saw|square} bandlimit:bool smooth_s:num[s 0..1]
+  art2_0(u)->y: 
+  map_range(in)->out: in_min:num in_max:num out_min:num out_max:num curve:num[0.01..100] clamp:bool
+  art2_1(u)->y: 
+  art2_2(u)->y: 
+  slew(in)->out: time_s:num[s 0..60] fall_s:num[s 0..60]
+  mix(in1,in2,in3,in4,in5,in6,in7,in8)->out: g1:num[-4..4] g2:num[-4..4] g3:num[-4..4] g4:num[-4..4] g5:num[-4..4] g6:num[-4..4] g7:num[-4..4] g8:num[-4..4] gain:num[0..4]
+  to_audio(in)->out: 
+  filter(in,cutoff_mod)->out: type{lowpass|highpass|bandpass|notch|peak|lowshelf|highshelf} freq:num[Hz 0.001..24000] q:num[0.01..100] gain_db:num[dB -48..48]
+  math(a,b)->out: op{add|sub|mul|div|min|max|pow} scale_a:num b:num
+  chance(clock)->gate,value: rate_hz:num[Hz 0..1000] probability:num[0..1] min_gap_s:num[s 0..60] length_s:num[s 0..60] lo:num hi:num values:text
+  envelope(gate)->out: attack_s:num[s 0..60] decay_s:num[s 0..60] sustain:num[0..1] release_s:num[s 0..60]
+  delay(in,time_mod)->out: delay_s:num[s 0..60] max_delay_s:num[s 0.001..60] feedback:num[-0.999..0.999] mix:num[0..1]
+  place(in,x,y,z)->left,right: x:num[m -1000..1000] y:num[m -1000..1000] z:num[m -1000..1000] glide_s:num[s 0..10] speed_ms:num[m/s 1..1000000] max_dist_m:num[m 0..10000] room_w:num[m 0..1000] room_d:num[m 0..1000] room_h:num[m 0..1000] absorb:num[0..1] head:num[0..1] tail:num[0..4] pinna:num[0..1]
+  shaper(in)->out: mode{soft|hard|fold} drive:num[0..1000] level:num
+  audio_out(left,right)->out_left,out_right: gain:num[0..4] mute:bool
+  to_control(in)->out: mode{rms|peak|mean}
+  sweep_tube(profile)->mesh: segments:int[2..4000] sides:int[3..64] radius:num[m 0..1000] turns:num[0..1000] height:num[m -1000..1000] tube:num[m 0..100] depth:num[-10..10]
+  mesh_view(mesh,turn,scale,swell,hue,s1,s2,s3,s4)->shown,turn_now,scale_now,swell_now,hue_now,s1_now,s2_now,s3_now,s4_now,hits,impact,centre_x,centre_y,centre_z: turn:num[turn] scale:num[0..100] swell:num[-10..10] hue:num s1:num s2:num s3:num s4:num shape:text colour:text motion:text damping:num[0..100] motion_hz:int[1..1000] light:text solid:text bounce:num[0..1] friction:num[0..1] spacing:num[m 0..10]
+nodes:
+drive=oscillator freq=0.025 amp=0.5 offset=0.5
+A=art2_0
+Bin=map_range
+B=art2_1
+Cin=map_range
+C=art2_2
+As=slew
+Bs=slew
+Cs=slew
+d1=oscillator freq=55 amp=0.3 shape=saw bandlimit=true domain=audio
+d2=oscillator freq=55.3 amp=0.3 shape=saw bandlimit=true domain=audio
+d3=oscillator freq=82.6 amp=0.2 shape=saw bandlimit=true domain=audio
+dmix=mix domain=audio
+col=map_range out_min=-1 out_max=3
+colA=to_audio
+lp=filter freq=300 q=3 domain=audio
+lvl=map_range out_min=0.2
+lvlA=to_audio
+vca=math domain=audio
+ping=chance min_gap_s=0.3 values="220 261.63 293.66 329.63 392 440 523.25"
+pitchA=to_audio
+bell=oscillator freq=0 amp=0.3 domain=audio
+benv=envelope attack_s=0.002 decay_s=2.2 sustain=0 release_s=0.6
+benvA=to_audio
+bvca=math domain=audio
+echo=delay delay_s=0.43 feedback=0.45 mix=0.4 domain=audio
+px=map_range out_min=-3 out_max=3
+pz=map_range out_min=-1 out_max=2
+pxA=to_audio
+pzA=to_audio
+room=place y=2 glide_s=0.2 room_w=8 room_d=10 room_h=4 absorb=0.35 tail=0.6 domain=audio
+L=mix g1=0.8 domain=audio
+R=mix g1=0.8 domain=audio
+sl=shaper drive=1.1 domain=audio
+sr=shaper drive=1.1 domain=audio
+spk=audio_out gain=0.7
+dl=to_control
+size=map_range in_min=0 in_max=0.3 out_min=0.7 out_max=1.4
+hue=map_range out_min=0.05 out_max=0.75
+form=sweep_tube segments=300 sides=32 turns=2
+show=mesh_view
+wires (edge id:from>to) e0:drive.out>A.u e10:d3.out>dmix.in3 e11:As.out>col.in e12:col.out>colA.in e13:dmix.out>lp.in e14:colA.out>lp.cutoff_mod e15:Bs.out>lvl.in e16:lvl.out>lvlA.in e17:lp.out>vca.a e18:lvlA.out>vca.b e19:ping.value>pitchA.in e1:A.y>Bin.in e20:pitchA.out>bell.freq_mod e21:ping.gate>benv.gate e22:benv.out>benvA.in e23:bell.out>bvca.a e24:benvA.out>bvca.b e25:bvca.out>echo.in e26:Cs.out>px.in e27:As.out>pz.in e28:px.out>pxA.in e29:pz.out>pzA.in e2:Bin.out>B.u e30:echo.out>room.in e31:pxA.out>room.x e32:pzA.out>room.z e33:vca.out>L.in1 e34:room.left>L.in2 e35:vca.out>R.in1 e36:room.right>R.in2 e37:L.out>sl.in e38:R.out>sr.in e39:sl.out>spk.left e3:B.y>Cin.in e40:sr.out>spk.right e41:vca.out>dl.in e42:dl.out>size.in e43:Cs.out>hue.in e44:form.mesh>show.mesh e45:size.out>show.scale e46:hue.out>show.hue e47:benv.out>show.swell e48:drive.out>show.turn e4:Cin.out>C.u e5:A.y>As.in e6:B.y>Bs.in e7:C.y>Cs.in e8:d1.out>dmix.in1 e9:d2.out>dmix.in2
+issues errors=0 unit-assumedx3@e20,e31,e32 unit-unknownx2@e14,e48
