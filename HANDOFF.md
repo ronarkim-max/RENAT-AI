@@ -294,3 +294,13 @@
   - 편집 16개로 F 대 G를 비교한다(Table이 판정). PC 39125/39126에 넣었다. [README](https://github.com/ronarkim-max/RENAT-AI/blob/genesis/integration-01/research/genesis/fc/observe-2026-12-12/README.md)
 - **Table main:** p0-03이 병합됐다(4cf55f6). LCE-01 계약 파일은 6c4d670과 같으므로 재고정이 필요 없다.
 - **승인 필요 (미요청):** llama-quantize/imatrix 작업 유형(양자화 파레토), 프런티어 비교(유료·외부 전송).
+- **12-12 03:00 결과:**
+  - **T3v3:** 사전등록 기준 충족. 통과 0.60(기반·v2 어댑터 0), 망각 −0.8%p, 통과 법칙의 34/36이 frac·sign을 쓴다. 약점은 목표 범주 일치 0.35다. [RESULTS](https://github.com/ronarkim-max/RENAT-AI/blob/genesis/integration-01/research/genesis/fc/t3v3-2026-12-11/RESULTS.md)
+  - **타입 배선 T:**
+    - 기반: 유효 5 → 13/36(p = 0.008), 기준 충족.
+    - T1c: 9 → 14.
+    - T2(선언 순서)는 기각. 다음은 Tc(순환 선택만 제거)다.
+  - **CPS:** C와 C2 모두 0/36으로 기각. 4B 모델은 학습하지 않은 표기를 쓰지 못한다. 같은 데이터를 CPS로 학습하는 T1b-CPS를 등록했다(PC 3960–).
+  - **관측 digest G:** 12/16 대 F 16/16, 토큰 −80%. 기각. 원인은 타입 누락(문자열로 쓴 수) 3건이다. G2(타입 표기)를 등록했다.
+  - **엔진:** 마이크로 점수기 채택(이륙 −24%). law-sim 다리 v2로 같은 탐색이 1.9배 빨라졌고 결과는 비트 단위로 같다.
+  - **PC 대기열 순서:** harness-t3 → T3v3 하네스와 제안 400개 → 기반 G2/Tc → T1c C2/Tc → 궤적 S1–S3(약 8시간) → T1b-CPS.
