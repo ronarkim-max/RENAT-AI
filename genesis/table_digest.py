@@ -59,9 +59,37 @@ def _edges(view: dict) -> list[str]:
     return sorted(f"{x['from']['node']}.{x['from']['port']}>{x['to']['node']}.{x['to']['port']}" for x in es)
 
 
-def digest(view: dict) -> str:
+def _kinds(view: dict) -> list[str]:
+    """One signature line per module kind in the work: parameters (unit, range or choices, default) and ports, so a
+    planner can name parameters that are still at their defaults (typed return shape, compact)."""
+    seen, out = set(), []
+    for nid, sfc in (view.get("surfaces") or {}).items():
+        kind = _short(sfc.get("module", {}).get("id", "?"))
+        if kind in seen:
+            continue
+        seen.add(kind)
+        ps = []
+        for c in sfc.get("controls", []):
+            t = c["id"]
+            if c.get("choices"):
+                t += "{" + "|".join(map(str, c["choices"])) + "}"
+            elif c.get("type") == "number":
+                rng = f"{_fmt(c['min'])}..{_fmt(c['max'])}" if "min" in c and "max" in c else ""
+                t += f"[{' '.join(x for x in (c.get('unit', ''), rng) if x)}]" if (c.get("unit") or rng) else ""
+            if not c.get("editable", True):
+                t += "!"
+            ps.append(t)
+        ins = ",".join(i["id"] for i in sfc.get("inputs", []))
+        outs = ",".join(o["id"] for o in sfc.get("outputs", []))
+        out.append(f"{kind}({ins})->{outs}: {' '.join(ps)}")
+    return out
+
+
+def digest(view: dict, kinds: bool = False) -> str:
     h = view["head"]
     lines = [f"work {h['workId']} rev {h['revision']} hash {h['hash'][:12]}"]
+    if kinds:
+        lines += ["kinds:"] + ["  " + k for k in _kinds(view)] + ["nodes:"]
     for nid, (kind, params, flags) in _nodes(view).items():
         kv = " ".join(f"{k}={_fmt(v)}" for k, v in params.items())
         lines.append(" ".join(x for x in (f"{nid}={kind}", kv, " ".join(flags)) if x))

@@ -1,0 +1,16 @@
+{"id": "t01", "instruction": "Make the drone darker: lower the low-pass filter's cutoff frequency to about half of what it is now.", "check": {"lp.freq": [120, 180]}}
+{"id": "t02", "instruction": "Make the bell echo repeat longer by raising its feedback to about 0.7.", "check": {"echo.feedback": [0.6, 0.8]}}
+{"id": "t03", "instruction": "Slow the very slow modulation oscillator that drives the laws to half its current rate.", "check": {"drive.freq": [0.011, 0.014]}}
+{"id": "t04", "instruction": "Set the second drone saw oscillator to 56 Hz so it beats more against the first.", "check": {"d2.freq": [55.9, 56.1]}}
+{"id": "t05", "instruction": "Shorten the bell envelope's decay to about one second.", "check": {"benv.decay_s": [0.8, 1.2]}}
+{"id": "t06", "instruction": "Bells should never come closer than one second apart.", "check": {"ping.min_gap_s": [0.95, 1.05]}}
+{"id": "t07", "instruction": "Turn the speaker output gain down to 0.35.", "check": {"spk.gain": [0.34, 0.36]}}
+{"id": "t08", "instruction": "Change the drone filter to a band-pass filter.", "check": {"lp.type": ["bandpass"]}}
+{"id": "t09", "instruction": "Make the echo delay time 0.6 seconds.", "check": {"echo.delay_s": [0.59, 0.61]}}
+{"id": "t10", "instruction": "Make the echo wetter: mix 0.6.", "check": {"echo.mix": [0.59, 0.61]}}
+{"id": "t11", "instruction": "Make the bell oscillator quieter: amplitude 0.15.", "check": {"bell.amp": [0.14, 0.16]}}
+{"id": "t12", "instruction": "Change the third drone oscillator's waveform to square.", "check": {"d3.shape": ["square"]}}
+{"id": "t13", "instruction": "Make the virtual room bigger: 16 m wide and 20 m deep.", "check": {"room.room_w": [15.9, 16.1], "room.room_d": [19.9, 20.1]}}
+{"id": "t14", "instruction": "Raise the drone filter resonance (Q) to 6 and its cutoff to 400 Hz.", "check": {"lp.q": [5.9, 6.1], "lp.freq": [399, 401]}}
+{"id": "t15", "instruction": "Make the soft clipping on both output channels drive harder: 2.0.", "check": {"sl.drive": [1.9, 2.1], "sr.drive": [1.9, 2.1]}}
+{"id": "t16", "instruction": "Make the sculpture tube thicker: tube 0.3.", "check": {"form.tube": [0.29, 0.31]}}

@@ -221,7 +221,7 @@ function Wait-Proc($p, $timeoutS) {
 
 function Job-Genesis($a) {
   $repo = Inside-Root "renat-ai"; $sub = "$($a.subcommand)"
-  if (@("bench", "pc-plan", "grade", "rft-sample", "rft-select", "rft-eval", "law-eval", "replay-gen", "law-sample") -notcontains $sub) { throw "genesis subcommand not allowlisted: $sub" }
+  if (@("bench", "pc-plan", "grade", "rft-sample", "rft-select", "rft-eval", "law-eval", "replay-gen", "law-sample", "obs-edit") -notcontains $sub) { throw "genesis subcommand not allowlisted: $sub" }
   $argv = @("-m", "genesis", $sub); if ($a.args) { Check-Args @($a.args); $argv += @($a.args) }
   $outF = Join-Path $Res "$($a.id).stdout.txt"; $errF = Join-Path $Res "$($a.id).stderr.txt"
   $p = Start-Process -FilePath "python" -ArgumentList $argv -WorkingDirectory $repo -NoNewWindow -PassThru -RedirectStandardOutput $outF -RedirectStandardError $errF

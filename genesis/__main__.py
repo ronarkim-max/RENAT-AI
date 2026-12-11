@@ -355,6 +355,14 @@ def main(argv=None):
     le.add_argument("--grammar-version", type=int, default=2, choices=[2, 3], help="3 = with frac/sign (adopted by experience)")
     le.add_argument("--repair", type=int, default=0, help="revisions allowed after the first attempt, with the oracle's observation")
     le.add_argument("--out", required=True)
+    oe = sub.add_parser("obs-edit", help="observation-format experiment: Table edits from full content (F) or digest (G)")
+    oe.add_argument("--url", default="http://127.0.0.1:8080/v1")
+    oe.add_argument("--model", default="local")
+    oe.add_argument("--task-dir", required=True)
+    oe.add_argument("--cond", required=True, choices=["F", "G"])
+    oe.add_argument("--no-think", action="store_true")
+    oe.add_argument("--manifest", default="qwen3.8-27b")
+    oe.add_argument("--out", required=True)
     ls_ = sub.add_parser("law-sample", help="T3 loop: free proposals from training-split prompts (seeds for the invention search)")
     ls_.add_argument("--url", default="http://127.0.0.1:8080/v1")
     ls_.add_argument("--model", default="local")
@@ -512,6 +520,14 @@ def main(argv=None):
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(json.dumps(rep, indent=1, ensure_ascii=False), "utf-8")
         print(json.dumps({k: v for k, v in rep.items() if k != "rows"}))
+    elif a.cmd == "obs-edit":
+        from . import obs_edit
+        from .backends import OpenAICompatBackend, manifest_template
+        be = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, temperature=0.0, max_tokens=400,
+                                 chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
+        be.load()
+        rep = obs_edit.generate(be, a.task_dir, a.cond, a.out)
+        print(json.dumps({"cond": a.cond, "n": len(rep["rows"]), "errors": sum(r["error"] is not None for r in rep["rows"])}))
     elif a.cmd == "law-sample":
         from . import law_task
         from .backends import OpenAICompatBackend, manifest_template
