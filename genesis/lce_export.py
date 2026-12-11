@@ -93,7 +93,7 @@ def export(law: dict, out_dir: str | Path, name: str, meta: dict | None = None) 
                                       "rate_hz": None, "timestamp": "sample-index", "latency_s": 0, "buffering": "block",
                                       **({"optional": True} if opt else {})}
     man = {"lce": "01-draft.2",
-           "module": {"id": f"renat.invented.{name}", "version": "0.1.0", "hash": "0" * 64, "title": f"Invented law {name}"},
+           "module": {"id": name if name.startswith("renat.invented.") else f"renat.invented.{name}", "version": "0.1.0", "hash": "0" * 64, "title": f"Invented law {name}"},
            "source": {"files": [{"path": "module.py", "sha256": sha256_file(out / "module.py")}], "entrypoint": f"module:{cls}",
                       "runtime": "python3", "abi": "renat-module-py/0"},
            "capabilities": ["law.invented", "signal.dynamics"], "project_revision": None,
