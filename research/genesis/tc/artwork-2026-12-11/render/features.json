@@ -1,0 +1,80 @@
+{
+ "laws": {
+  "As": {
+   "ac": [
+    -0.553,
+    0.248,
+    -0.106
+   ],
+   "perm_entropy": 0.717
+  },
+  "Bs": {
+   "ac": [
+    -0.04,
+    0.066,
+    -0.21
+   ],
+   "perm_entropy": 0.722
+  },
+  "Cs": {
+   "ac": [
+    0.903,
+    0.252,
+    -0.095
+   ],
+   "perm_entropy": 0.368
+  },
+  "audio": {
+   "centroid_hz_mean": 235.9,
+   "centroid_hz_std": 81.3,
+   "centroid": {
+    "ac": [
+     0.012,
+     0.047
+    ],
+    "perm_entropy": 0.796
+   },
+   "level_db_std": 2.5,
+   "side_to_mid_db": -19.6
+  }
+ },
+ "control": {
+  "As": {
+   "ac": [
+    0.952,
+    -0.013,
+    0.009
+   ],
+   "perm_entropy": 0.263
+  },
+  "Bs": {
+   "ac": [
+    0.988,
+    0.394,
+    0.414
+   ],
+   "perm_entropy": 0.232
+  },
+  "Cs": {
+   "ac": [
+    0.996,
+    0.885,
+    -0.419
+   ],
+   "perm_entropy": 0.205
+  },
+  "audio": {
+   "centroid_hz_mean": 464.6,
+   "centroid_hz_std": 254.0,
+   "centroid": {
+    "ac": [
+     0.089,
+     0.032
+    ],
+    "perm_entropy": 0.676
+   },
+   "level_db_std": 3.57,
+   "side_to_mid_db": -16.6
+  }
+ }
+}
