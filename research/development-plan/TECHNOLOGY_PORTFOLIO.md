@@ -1,5 +1,20 @@
 # 기술 포트폴리오 — 많은 능력, 적은 시스템
 
+## 2026-12-12 — 병목 재정렬: 외부 성과 흡수와 잔여 연구
+
+12-11 최상위 방법론의 실행 보강. 실제 활성 AI 브랜치에 오래된 AGENTS.md가 남아 있었고, 일부 연구에서 공개 논문의 발상만 활용한 자체 소형 모델 반복 학습이 관찰됐다. 로컬 세션의 실제 지침 참조 여부나 모든 지연의 원인은 확인하지 못했다. [융합 실험](https://github.com/ronarkim-max/RENAT-AI/blob/51c2f4948111061d2940fd2d6376266db91da13f/research/genesis/pc-av-2026-12-12/fusion.md)과 [독립 감사](https://github.com/ronarkim-max/RENAT-AI/blob/66b769cd8658bc746f2860e82d73979453c00176/research/audit-2026-12-12/README.md)의 한계는 기술 선택을 재검토할 근거다. 아래는 활성 연구의 선택 지도이며 신규 의무 실험/설치/학습 목록이 아니다.
+
+| 실제 병목 | 우선 조사·흡수할 공개 원본 예시 | 직접 연구가 필요한 잔차 |
+|---|---|---|
+| 시청각 지각/세밀한 동기·관계 추론 | [PE-AV](https://github.com/facebookresearch/perception_models), [CAV-MAE Sync](https://arxiv.org/abs/2505.01237), 기존 AV 특징·정렬 및 통합 인식 코드/가중치 | 예술 표현의 미지 관계·비언어적 잠재 통신·경량 적응, 실제 지각이 창작에 기여하는지 |
+| 음원 분리·가변 선율/동일 리듬 | [iQuery](https://arxiv.org/abs/2212.03814), [SAM Audio](https://github.com/facebookresearch/sam-audio), [Demucs](https://github.com/facebookresearch/demucs), 학습된 AV 분리/추적·합성 레시피와 단순 DSP | 창작 맥락·동적 표현 관계·조작 가능한 잠재 구조, 강한 대조 대비 실질적 총효율 |
+| 미학적 지각·비평 | [Audiobox Aesthetics](https://github.com/facebookresearch/audiobox-aesthetics), [DOVER](https://github.com/VQAssessment/DOVER), [Music Flamingo](https://research.nvidia.com/labs/adlr/MF/), [ArtEmis](https://artemisdataset.org/), [QDHF](https://proceedings.mlr.press/v235/ding24h.html) 및 [Artistic Intelligence PR](https://github.com/ronarkim-max/RENAT-AI/pull/4) | 복수 관점의 실제 작품 지각→인과 비평→수정→학습, 예술사적 맥락·변혁적 창의성; 선호/장르 편향 방지 |
+| 판단 보류·잘못된 수정 | [MAPIE](https://github.com/scikit-learn-contrib/MAPIE), selective prediction, risk–coverage, 검증된 calibration/능동 관측 | 미지 작품의 분포 이동·부분 오류·의도 보존·실제 수정 성공; 전부 보류를 지능 향상으로 세지 않음 |
+| 일반화/모드 붕괴/망각/학습 수율 | 공개 학습 레시피·데이터/adapter·pretrained representation·검증된 curriculum/replay/증류/구조적 대칭·조합 학습, 기존 FC/TC 실패 및 공개 통합 구현 | 실제 창작 가족 전이, 새로운 법칙의 발명 및 독자 신경망에 내재화. 합성 과제만 반복하지 않음 |
+| 극한 압축과 독자 기반 | 기존 양자화/증류/저랭크/희소화/latent alignment·학습 및 커널 통합 성과, Hullyeah·Stitch 등 기존 성공 | 강한 능력의 총자원 Pareto 개선, 독자 가중치/아키텍처 및 지속 추격. 소형화 자체를 성공으로 세지 않음 |
+
+각 후보는 접근성·권리·버전·하드웨어·통합 구조·실제 강한 기준선 확인 전 채택 확정 아님. 특히 비상업/별도 모델 라이선스·데이터/출력의 파생 학습 권리를 따로 확인. 큰 모델을 그대로 상시 탑재하거나 새 GPU/비용을 승인하는 지시가 아니다. 현재 6GB 장비와 공유 학습을 고려해 허용된 기존 자원·오프라인 특징/작은 대조·부분 재사용부터 선택할 수 있다. 원래 외부 성과 우선 정책의 조사→흡수→결합→잔여 연구 순서 유지; 이미 알려진 일반 결론 재실험 금지. 실제 작품과 모델/하네스 각각의 우위, 실패·비용·창작 주권을 검증한다.
+
 ## 2026-12-12 — AI-native 표현 최적화와 극한 지능·시스템 압축 (Sculta 계열)
 
 [Table 공동 공개 기술 지도](https://github.com/ronarkim-max/Renat-table-v2/blob/f38993c031805cd179b55c05be5008a776822b32/docs/TECHNOLOGY_PORTFOLIO.md)에 3D·DSP·영상·도구/컴파일러 원본, 구현 원리, 선행 결합, 재사용/권리 경계 및 Table 적용 지점을 상세히 기록했다. AI는 이 목록을 실제로 조사·흡수하고 현재 개발의 병목을 해결하라. 2026-12-12 공개 문서/논문 조회 및 원격 구현 비교. 기술 채택, 코드 구현, 독립 실측 또는 신규 비용 승인 아님.
