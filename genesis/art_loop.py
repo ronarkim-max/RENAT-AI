@@ -150,3 +150,15 @@ def run(condition: str, base_work: str, out_dir: str, rounds: int = 3, critic=No
         (out / "log.json").write_text(json.dumps(log, indent=1, ensure_ascii=False))
     (out / "log.json").write_text(json.dumps(log, indent=1, ensure_ascii=False))
     return log
+
+
+def critic_messages(intent: str, work_digest: str, sense_text: str, history: list) -> list:
+    hist = "".join(f"\nround {x['round']} edits: {json.dumps(x.get('ops'))}" for x in history)
+    return [{"role": "system", "content": CRITIC_SYSTEM},
+            {"role": "user", "content": f"Intent: {intent}\n\n{sense_text}\n\nThe work:\n{work_digest}{hist}"}]
+
+
+def critique(critic, msgs: list) -> dict:
+    txt = critic.chat(msgs, max_tokens=2000, temperature=0.0,
+                      extra={"response_format": {"type": "json_schema", "json_schema": {"name": "critique", "schema": CRITIC_SCHEMA, "strict": True}}})
+    return json.loads(txt)

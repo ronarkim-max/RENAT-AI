@@ -392,8 +392,9 @@ def main(argv=None):
     li.add_argument("--out", required=True)
     al = sub.add_parser("art-loop", help="A2 pilot: critique->edit loop on a real Table work (conditions A, B, C)")
     al.add_argument("--condition", required=True, choices=["A", "B", "C"])
-    al.add_argument("--base", required=True, help="Table work directory to copy")
+    al.add_argument("--base", help="Table work directory to copy")
     al.add_argument("--out", required=True)
+    al.add_argument("--critic-only", help="messages JSON prepared elsewhere (renders made where the Table engine runs): write the critique to --out")
     al.add_argument("--rounds", type=int, default=3)
     al.add_argument("--table-dir", help="Renat Table source (sets RENAT_TABLE_DIR)")
     al.add_argument("--ckpt", help="optional Audiobox Aesthetics checkpoint for the sensory digest")
@@ -592,6 +593,19 @@ def main(argv=None):
                                              chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
             critic.load()
         intent = Path(a.intent_file).read_text("utf-8").strip() if a.intent_file else a.intent
+        if a.critic_only:
+            msgs = json.loads(Path(a.critic_only).read_text("utf-8"))
+            import time as _t
+            t0 = _t.perf_counter()
+            try:
+                res = {"critique": art_loop.critique(critic, msgs), "s": round(_t.perf_counter() - t0, 2), "usage": critic.usage,
+                       "cli_calls": getattr(critic, "calls_log", None)}
+            except Exception as e:  # noqa: BLE001
+                res = {"error": f"{type(e).__name__}: {str(e)[:400]}", "cli_calls": getattr(critic, "calls_log", None)}
+            Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+            Path(a.out).write_text(json.dumps(res, indent=1, ensure_ascii=False), "utf-8")
+            print(json.dumps({"critic_only": True, "ok": "error" not in res}))
+            return 0
         log = art_loop.run(a.condition, a.base, a.out, rounds=a.rounds, critic=critic, intent=intent, ckpt=a.ckpt)
         if critic is not None and getattr(critic, "calls_log", None) is not None:
             log["cli_calls"] = critic.calls_log
