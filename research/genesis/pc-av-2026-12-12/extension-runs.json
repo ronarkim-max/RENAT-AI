@@ -1,0 +1,2900 @@
+[
+  {
+    "parent": "565d7327b5f32e83c62867b1a1e7f998e142a1af520fb16a8f22ae6e3843d34c",
+    "seed": 17,
+    "runs": [
+      {
+        "mode": "frozen",
+        "count": 2,
+        "params": 260,
+        "train_s": 0.038,
+        "digest": "c0457148c50c0009b194ff955baed0c7205f5fccc60103790d467e9d39ef61aa",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:46Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "2f82a58a576108c186e445a3917ca026a27ecfb865eff8d37295ceec9a4f5184",
+          "hashes": [
+            "0c8f8e1d71db5e046697e37e4a4280d1ead0354fda8dbc7b9ba306186111e4e9",
+            "039734bdbaebc58a315b410bcbc64fe1e566cd5677582714fc84e7c79a4bc872"
+          ],
+          "id": "av-extension-1152-2",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1154
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 17,
+          "data": "38a223c65296bc1a4dc9fbc6fbc0af128f38d718c6410a3d400e160982c9bd9e",
+          "recipe": "frozen-565d7327b5f32e83c62867b1a1e7f998e142a1af520fb16a8f22ae6e3843d34c",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "de8fbaa9de8f5d6911991bece0a02c93bf8216d280980c21156e99627a5718e4"
+        ],
+        "sha": "be31a0c63bb8a5fce4e05df94a395010d6ce626cd6fb83031e3ea234a7017771",
+        "loss": [
+          250,
+          0.0024718212247209206
+        ]
+      },
+      {
+        "mode": "random",
+        "count": 2,
+        "params": 260,
+        "train_s": 0.038,
+        "digest": "a0048bbf73f8d30044744a14d804d9a25d9aeb959c630f2a299f4789603095fa",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:46Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "2f82a58a576108c186e445a3917ca026a27ecfb865eff8d37295ceec9a4f5184",
+          "hashes": [
+            "0c8f8e1d71db5e046697e37e4a4280d1ead0354fda8dbc7b9ba306186111e4e9",
+            "039734bdbaebc58a315b410bcbc64fe1e566cd5677582714fc84e7c79a4bc872"
+          ],
+          "id": "av-extension-1152-2",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1154
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 17,
+          "data": "38a223c65296bc1a4dc9fbc6fbc0af128f38d718c6410a3d400e160982c9bd9e",
+          "recipe": "random-565d7327b5f32e83c62867b1a1e7f998e142a1af520fb16a8f22ae6e3843d34c",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "8d2ec575e0cb8b442c7387ca4b06e68cec83c22a6b3e36bc98bc8a00811eb11a"
+        ],
+        "sha": "a8bafd956941a3fa1b75f1df45482b8b2b23a8d8f6872438df20736b94422071",
+        "loss": [
+          250,
+          0.0497326107026193
+        ]
+      },
+      {
+        "mode": "fresh",
+        "count": 2,
+        "params": 1092,
+        "train_s": 0.044,
+        "digest": "c29af5242a65f1265913525b5ae619d09f566efba2a9649fb31b8156b87dfd0d",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:46Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "2f82a58a576108c186e445a3917ca026a27ecfb865eff8d37295ceec9a4f5184",
+          "hashes": [
+            "0c8f8e1d71db5e046697e37e4a4280d1ead0354fda8dbc7b9ba306186111e4e9",
+            "039734bdbaebc58a315b410bcbc64fe1e566cd5677582714fc84e7c79a4bc872"
+          ],
+          "id": "av-extension-1152-2",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1154
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 17,
+          "data": "38a223c65296bc1a4dc9fbc6fbc0af128f38d718c6410a3d400e160982c9bd9e",
+          "recipe": "fresh-565d7327b5f32e83c62867b1a1e7f998e142a1af520fb16a8f22ae6e3843d34c",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "8d2ec575e0cb8b442c7387ca4b06e68cec83c22a6b3e36bc98bc8a00811eb11a"
+        ],
+        "sha": "a87a90d3ec93a87bb86c6cb2df8079d7e09d915dca3bd007ade7f56bb47b2390",
+        "loss": [
+          250,
+          0.0007572582626205084
+        ]
+      },
+      {
+        "mode": "warm",
+        "count": 2,
+        "params": 1092,
+        "train_s": 0.045,
+        "digest": "e269fd5fe3038cad9b4d44ac456b6ca29c666542dab9d611aabdf4ea65817df8",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:46Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "2f82a58a576108c186e445a3917ca026a27ecfb865eff8d37295ceec9a4f5184",
+          "hashes": [
+            "0c8f8e1d71db5e046697e37e4a4280d1ead0354fda8dbc7b9ba306186111e4e9",
+            "039734bdbaebc58a315b410bcbc64fe1e566cd5677582714fc84e7c79a4bc872"
+          ],
+          "id": "av-extension-1152-2",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1154
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 17,
+          "data": "38a223c65296bc1a4dc9fbc6fbc0af128f38d718c6410a3d400e160982c9bd9e",
+          "recipe": "warm-565d7327b5f32e83c62867b1a1e7f998e142a1af520fb16a8f22ae6e3843d34c",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "de8fbaa9de8f5d6911991bece0a02c93bf8216d280980c21156e99627a5718e4"
+        ],
+        "sha": "1a181803607774aee0cdbe9d7a4416c252a5de63b9476106c3b269c1a7f4bd76",
+        "loss": [
+          250,
+          0.0005605048430289376
+        ]
+      },
+      {
+        "mode": "frozen",
+        "count": 8,
+        "params": 260,
+        "train_s": 0.062,
+        "digest": "6b3f3ce46b88d5d50f75a5c22157703c6faa83d507228f4784faa4040a1b757f",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:46Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "3f4d266f81f08810e5a59c0b52537d8e82298a318fe8764efc6cebae3f0c6d1c",
+          "hashes": [
+            "7ec043cdce021cae01b0ff91f5bd1ed622667eefb0535a002228e1ddc4750776",
+            "9cde18dfc096fb7fe7769bfe0971dae9fead5f7557da594a4df71b1e29d9ba4b"
+          ],
+          "id": "av-extension-1152-8",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1160
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 17,
+          "data": "95cb16f737ca58292aa7c1d125e4d94380f3067d330f87aa0322baa606c297a0",
+          "recipe": "frozen-565d7327b5f32e83c62867b1a1e7f998e142a1af520fb16a8f22ae6e3843d34c",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "de8fbaa9de8f5d6911991bece0a02c93bf8216d280980c21156e99627a5718e4"
+        ],
+        "sha": "d85c043282d12f2d4348fcd2bc999f827f2d31075d9b2fc3a98dc94a9511852f",
+        "loss": [
+          250,
+          0.005704969509055683
+        ]
+      },
+      {
+        "mode": "random",
+        "count": 8,
+        "params": 260,
+        "train_s": 0.065,
+        "digest": "bb935989b078461613e36dfaf9f6e84cbbbc5e7eb07fa6cdcb75df672b84f752",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:46Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "3f4d266f81f08810e5a59c0b52537d8e82298a318fe8764efc6cebae3f0c6d1c",
+          "hashes": [
+            "7ec043cdce021cae01b0ff91f5bd1ed622667eefb0535a002228e1ddc4750776",
+            "9cde18dfc096fb7fe7769bfe0971dae9fead5f7557da594a4df71b1e29d9ba4b"
+          ],
+          "id": "av-extension-1152-8",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1160
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 17,
+          "data": "95cb16f737ca58292aa7c1d125e4d94380f3067d330f87aa0322baa606c297a0",
+          "recipe": "random-565d7327b5f32e83c62867b1a1e7f998e142a1af520fb16a8f22ae6e3843d34c",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "8d2ec575e0cb8b442c7387ca4b06e68cec83c22a6b3e36bc98bc8a00811eb11a"
+        ],
+        "sha": "4654fdf9fb43a17c18753067e46ef73df33e37d96f4fae28b59a4547d29c6e8b",
+        "loss": [
+          250,
+          0.12714837033762694
+        ]
+      },
+      {
+        "mode": "fresh",
+        "count": 8,
+        "params": 1092,
+        "train_s": 0.08,
+        "digest": "73e14246ca556a8848323d77f3c80f47ebb85b8960982afdc00e9db01fe5e1b0",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:46Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "3f4d266f81f08810e5a59c0b52537d8e82298a318fe8764efc6cebae3f0c6d1c",
+          "hashes": [
+            "7ec043cdce021cae01b0ff91f5bd1ed622667eefb0535a002228e1ddc4750776",
+            "9cde18dfc096fb7fe7769bfe0971dae9fead5f7557da594a4df71b1e29d9ba4b"
+          ],
+          "id": "av-extension-1152-8",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1160
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 17,
+          "data": "95cb16f737ca58292aa7c1d125e4d94380f3067d330f87aa0322baa606c297a0",
+          "recipe": "fresh-565d7327b5f32e83c62867b1a1e7f998e142a1af520fb16a8f22ae6e3843d34c",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "8d2ec575e0cb8b442c7387ca4b06e68cec83c22a6b3e36bc98bc8a00811eb11a"
+        ],
+        "sha": "18e02b1a372aebeb9eb4bf6b8b80bb814e11c5b85fcafd63f2bce7faed69c48a",
+        "loss": [
+          250,
+          0.0010195206603578002
+        ]
+      },
+      {
+        "mode": "warm",
+        "count": 8,
+        "params": 1092,
+        "train_s": 0.072,
+        "digest": "1ecbe92323b0c9fc113433f38a8a4fa5fce27034c08d86f77a3f095685c8f4bf",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:46Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "3f4d266f81f08810e5a59c0b52537d8e82298a318fe8764efc6cebae3f0c6d1c",
+          "hashes": [
+            "7ec043cdce021cae01b0ff91f5bd1ed622667eefb0535a002228e1ddc4750776",
+            "9cde18dfc096fb7fe7769bfe0971dae9fead5f7557da594a4df71b1e29d9ba4b"
+          ],
+          "id": "av-extension-1152-8",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1160
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 17,
+          "data": "95cb16f737ca58292aa7c1d125e4d94380f3067d330f87aa0322baa606c297a0",
+          "recipe": "warm-565d7327b5f32e83c62867b1a1e7f998e142a1af520fb16a8f22ae6e3843d34c",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "de8fbaa9de8f5d6911991bece0a02c93bf8216d280980c21156e99627a5718e4"
+        ],
+        "sha": "692753e889a0ec47dbb96118a1ec2da7ebe994a94d8ac60e7b6201b0f675d9e3",
+        "loss": [
+          250,
+          0.0008708219953219321
+        ]
+      },
+      {
+        "mode": "frozen",
+        "count": 32,
+        "params": 260,
+        "train_s": 0.087,
+        "digest": "575f592757d2a15f1ade57028abdd05c61cb65740880ca8225253b7548511a94",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:46Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "c505696956e387650f81d5d0df62626a83333f876fbbfbeb02c84efa011b3a2e",
+          "hashes": [
+            "1a041ee10f2843587a013e1ac3acb3315f1c37137cd410e60cbe816f567eca2b",
+            "63df476115ca37bcb4503fcbd385773984eb044c89ec654afffc185f31d42aa9"
+          ],
+          "id": "av-extension-1152-32",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1184
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 17,
+          "data": "9d0014d3fb841e6bc6315ce072cf9b90c757f5dd16c8225015b4bf449bc7cf32",
+          "recipe": "frozen-565d7327b5f32e83c62867b1a1e7f998e142a1af520fb16a8f22ae6e3843d34c",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "de8fbaa9de8f5d6911991bece0a02c93bf8216d280980c21156e99627a5718e4"
+        ],
+        "sha": "8f2a81eb0acc29a00c5c9ac5693d1d327927424083e2da08a0df233e1430271a",
+        "loss": [
+          250,
+          0.008149903586799968
+        ]
+      },
+      {
+        "mode": "random",
+        "count": 32,
+        "params": 260,
+        "train_s": 0.078,
+        "digest": "ee4271271454bbd8faef56d8b4494dd5453b5bde78217b4cd5876c5acaed8756",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:46Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "c505696956e387650f81d5d0df62626a83333f876fbbfbeb02c84efa011b3a2e",
+          "hashes": [
+            "1a041ee10f2843587a013e1ac3acb3315f1c37137cd410e60cbe816f567eca2b",
+            "63df476115ca37bcb4503fcbd385773984eb044c89ec654afffc185f31d42aa9"
+          ],
+          "id": "av-extension-1152-32",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1184
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 17,
+          "data": "9d0014d3fb841e6bc6315ce072cf9b90c757f5dd16c8225015b4bf449bc7cf32",
+          "recipe": "random-565d7327b5f32e83c62867b1a1e7f998e142a1af520fb16a8f22ae6e3843d34c",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "8d2ec575e0cb8b442c7387ca4b06e68cec83c22a6b3e36bc98bc8a00811eb11a"
+        ],
+        "sha": "ed87aedaae2f67986e06c34a2045f26e39ebca0031e612e67c1f7066ce3af73a",
+        "loss": [
+          250,
+          0.2041469767333209
+        ]
+      },
+      {
+        "mode": "fresh",
+        "count": 32,
+        "params": 1092,
+        "train_s": 0.082,
+        "digest": "1be012a7ca727aa3ec00ac893d65825b4afb521d03b268b3070e7baaf1d5842a",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:46Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "c505696956e387650f81d5d0df62626a83333f876fbbfbeb02c84efa011b3a2e",
+          "hashes": [
+            "1a041ee10f2843587a013e1ac3acb3315f1c37137cd410e60cbe816f567eca2b",
+            "63df476115ca37bcb4503fcbd385773984eb044c89ec654afffc185f31d42aa9"
+          ],
+          "id": "av-extension-1152-32",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1184
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 17,
+          "data": "9d0014d3fb841e6bc6315ce072cf9b90c757f5dd16c8225015b4bf449bc7cf32",
+          "recipe": "fresh-565d7327b5f32e83c62867b1a1e7f998e142a1af520fb16a8f22ae6e3843d34c",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "8d2ec575e0cb8b442c7387ca4b06e68cec83c22a6b3e36bc98bc8a00811eb11a"
+        ],
+        "sha": "4d51db94649e2d22f2c7a71c43e751ed55047ad97a8fc1e9d0cbe05022335a3b",
+        "loss": [
+          250,
+          0.002362351175649133
+        ]
+      },
+      {
+        "mode": "warm",
+        "count": 32,
+        "params": 1092,
+        "train_s": 0.089,
+        "digest": "5c4c38e74309f5d488e4be0e6dfdddac47900d71076e3d74abf1286915c7d8fc",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:47Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "692925a9be2bb546747a5b7a22426d85686b388e3fa84f47d21bdfbdc4eb2aae",
+          "hashes": [
+            "1a041ee10f2843587a013e1ac3acb3315f1c37137cd410e60cbe816f567eca2b",
+            "63df476115ca37bcb4503fcbd385773984eb044c89ec654afffc185f31d42aa9"
+          ],
+          "id": "av-extension-1152-32",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1184
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 17,
+          "data": "9d0014d3fb841e6bc6315ce072cf9b90c757f5dd16c8225015b4bf449bc7cf32",
+          "recipe": "warm-565d7327b5f32e83c62867b1a1e7f998e142a1af520fb16a8f22ae6e3843d34c",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "de8fbaa9de8f5d6911991bece0a02c93bf8216d280980c21156e99627a5718e4"
+        ],
+        "sha": "389be06f6ea7115b736d0e1d1772fa39dc23fa4ec288c2e73a976a72ce7c4d2e",
+        "loss": [
+          250,
+          0.0014113789650685318
+        ]
+      },
+      {
+        "mode": "frozen",
+        "count": 128,
+        "params": 260,
+        "train_s": 0.081,
+        "digest": "0409b6f4500adb47d30592ebff7e1ec02342ca0ab2aa2bf4b15a3c5c1ff32aef",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:47Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "d5e67f9a65061f840b6fb66ca7733c293342c4db1aadb060a8f9294d64b9563e",
+          "hashes": [
+            "64546cf418e68cf59c196ce2459bfd2c4127aabb562946608deba7155f6d5c16",
+            "e8104224a67a167d7e7f1730b9b0eb7fa32dc6d70ce988cec15b78025cd335f6"
+          ],
+          "id": "av-extension-1152-128",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1280
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 17,
+          "data": "6ed2c30132ee55c291f5665b61e443603bed82afaa46912ecccd1173e3c4f6dd",
+          "recipe": "frozen-565d7327b5f32e83c62867b1a1e7f998e142a1af520fb16a8f22ae6e3843d34c",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "de8fbaa9de8f5d6911991bece0a02c93bf8216d280980c21156e99627a5718e4"
+        ],
+        "sha": "5569601cc948fdd8ff1416a5942faad4e23c9d7de3ac0f2912e95a7c770b6fe4",
+        "loss": [
+          250,
+          0.007557675385253742
+        ]
+      },
+      {
+        "mode": "random",
+        "count": 128,
+        "params": 260,
+        "train_s": 0.083,
+        "digest": "6030d8e715d572ee006247269c2078ff9f5c4262ae4a7aff41ff572726359462",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:47Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "d5e67f9a65061f840b6fb66ca7733c293342c4db1aadb060a8f9294d64b9563e",
+          "hashes": [
+            "64546cf418e68cf59c196ce2459bfd2c4127aabb562946608deba7155f6d5c16",
+            "e8104224a67a167d7e7f1730b9b0eb7fa32dc6d70ce988cec15b78025cd335f6"
+          ],
+          "id": "av-extension-1152-128",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1280
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 17,
+          "data": "6ed2c30132ee55c291f5665b61e443603bed82afaa46912ecccd1173e3c4f6dd",
+          "recipe": "random-565d7327b5f32e83c62867b1a1e7f998e142a1af520fb16a8f22ae6e3843d34c",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "8d2ec575e0cb8b442c7387ca4b06e68cec83c22a6b3e36bc98bc8a00811eb11a"
+        ],
+        "sha": "3a866cabd0ab53fba2c018248d4892796fac615f3ce0cd6636e0e13719757560",
+        "loss": [
+          250,
+          0.24788430816933615
+        ]
+      },
+      {
+        "mode": "fresh",
+        "count": 128,
+        "params": 1092,
+        "train_s": 0.087,
+        "digest": "21d9aa34d025576e51f8a55b237d025cbd64e6ebca50c631812816a83db6a44f",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:47Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "d5e67f9a65061f840b6fb66ca7733c293342c4db1aadb060a8f9294d64b9563e",
+          "hashes": [
+            "64546cf418e68cf59c196ce2459bfd2c4127aabb562946608deba7155f6d5c16",
+            "e8104224a67a167d7e7f1730b9b0eb7fa32dc6d70ce988cec15b78025cd335f6"
+          ],
+          "id": "av-extension-1152-128",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1280
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 17,
+          "data": "6ed2c30132ee55c291f5665b61e443603bed82afaa46912ecccd1173e3c4f6dd",
+          "recipe": "fresh-565d7327b5f32e83c62867b1a1e7f998e142a1af520fb16a8f22ae6e3843d34c",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "8d2ec575e0cb8b442c7387ca4b06e68cec83c22a6b3e36bc98bc8a00811eb11a"
+        ],
+        "sha": "edad271aa3622c972263b67d8ba39bfbc6cfeaa622471301abf7999189fd2ed3",
+        "loss": [
+          250,
+          0.0032502366630282106
+        ]
+      },
+      {
+        "mode": "warm",
+        "count": 128,
+        "params": 1092,
+        "train_s": 0.085,
+        "digest": "287717418febd1592cc78887b7decced106ca3a44260f88755e97e4cab90fa71",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:47Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "d5e67f9a65061f840b6fb66ca7733c293342c4db1aadb060a8f9294d64b9563e",
+          "hashes": [
+            "64546cf418e68cf59c196ce2459bfd2c4127aabb562946608deba7155f6d5c16",
+            "e8104224a67a167d7e7f1730b9b0eb7fa32dc6d70ce988cec15b78025cd335f6"
+          ],
+          "id": "av-extension-1152-128",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1280
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 17,
+          "data": "6ed2c30132ee55c291f5665b61e443603bed82afaa46912ecccd1173e3c4f6dd",
+          "recipe": "warm-565d7327b5f32e83c62867b1a1e7f998e142a1af520fb16a8f22ae6e3843d34c",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "de8fbaa9de8f5d6911991bece0a02c93bf8216d280980c21156e99627a5718e4"
+        ],
+        "sha": "37271f5e53645e7767139c987ac8e83e4b1c4a5cdc61064c005e123874061e8d",
+        "loss": [
+          250,
+          0.001351928035544744
+        ]
+      }
+    ]
+  },
+  {
+    "parent": "c4d932e886ca7143648a2c501b05760e6146f2b76532aaaff3558e58d1d53271",
+    "seed": 29,
+    "runs": [
+      {
+        "mode": "frozen",
+        "count": 2,
+        "params": 260,
+        "train_s": 0.037,
+        "digest": "d5fe8c3b7d500d209fd9399c8a8b5647ea37fa21987f06e71f40a40932710dcb",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:48Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "2ffe742d3304fe326ae47197f0304e52e841244af6017e5dda7f51e7529fc822",
+          "hashes": [
+            "0c8f8e1d71db5e046697e37e4a4280d1ead0354fda8dbc7b9ba306186111e4e9",
+            "039734bdbaebc58a315b410bcbc64fe1e566cd5677582714fc84e7c79a4bc872"
+          ],
+          "id": "av-extension-1152-2",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1154
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 29,
+          "data": "38a223c65296bc1a4dc9fbc6fbc0af128f38d718c6410a3d400e160982c9bd9e",
+          "recipe": "frozen-c4d932e886ca7143648a2c501b05760e6146f2b76532aaaff3558e58d1d53271",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "f25ca924fd24bebb33f016d08671bf0748d61008015a6eb18c701d3fad853b5c"
+        ],
+        "sha": "e012d369b95234047f4442c8ee12dca626e6cf5afa021458b8e800b032bacf82",
+        "loss": [
+          250,
+          0.0028211827774034643
+        ]
+      },
+      {
+        "mode": "random",
+        "count": 2,
+        "params": 260,
+        "train_s": 0.045,
+        "digest": "be3fb21df66afbde1f9674492f8a1b22af390a27b89099d63a923b6cde891ea4",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:48Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "2ffe742d3304fe326ae47197f0304e52e841244af6017e5dda7f51e7529fc822",
+          "hashes": [
+            "0c8f8e1d71db5e046697e37e4a4280d1ead0354fda8dbc7b9ba306186111e4e9",
+            "039734bdbaebc58a315b410bcbc64fe1e566cd5677582714fc84e7c79a4bc872"
+          ],
+          "id": "av-extension-1152-2",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1154
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 29,
+          "data": "38a223c65296bc1a4dc9fbc6fbc0af128f38d718c6410a3d400e160982c9bd9e",
+          "recipe": "random-c4d932e886ca7143648a2c501b05760e6146f2b76532aaaff3558e58d1d53271",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "5f9d576b4688202aae4c2dfa7e214a8e6b84aafef276b32f1b67487218b8747a"
+        ],
+        "sha": "6cbb30fabc09cb554c59e126220e7eabb2337a8635e1b5f4f828434750accf77",
+        "loss": [
+          250,
+          0.06256850277756071
+        ]
+      },
+      {
+        "mode": "fresh",
+        "count": 2,
+        "params": 1092,
+        "train_s": 0.033,
+        "digest": "d48e6e6a02e034e5566ddf264b900467bebb64f596e6c70794e7cb240e12f5b5",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:48Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "2ffe742d3304fe326ae47197f0304e52e841244af6017e5dda7f51e7529fc822",
+          "hashes": [
+            "0c8f8e1d71db5e046697e37e4a4280d1ead0354fda8dbc7b9ba306186111e4e9",
+            "039734bdbaebc58a315b410bcbc64fe1e566cd5677582714fc84e7c79a4bc872"
+          ],
+          "id": "av-extension-1152-2",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1154
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 29,
+          "data": "38a223c65296bc1a4dc9fbc6fbc0af128f38d718c6410a3d400e160982c9bd9e",
+          "recipe": "fresh-c4d932e886ca7143648a2c501b05760e6146f2b76532aaaff3558e58d1d53271",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "5f9d576b4688202aae4c2dfa7e214a8e6b84aafef276b32f1b67487218b8747a"
+        ],
+        "sha": "4f29518e88db5650bfd29c46749989a94929db5dec469c1486b29a0940d363d7",
+        "loss": [
+          250,
+          0.000841551828180652
+        ]
+      },
+      {
+        "mode": "warm",
+        "count": 2,
+        "params": 1092,
+        "train_s": 0.052,
+        "digest": "8d9ea67a942f375ed2adfd48a1a57f35def201fe5f5237ccd6207719d9cee3aa",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:48Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "2ffe742d3304fe326ae47197f0304e52e841244af6017e5dda7f51e7529fc822",
+          "hashes": [
+            "0c8f8e1d71db5e046697e37e4a4280d1ead0354fda8dbc7b9ba306186111e4e9",
+            "039734bdbaebc58a315b410bcbc64fe1e566cd5677582714fc84e7c79a4bc872"
+          ],
+          "id": "av-extension-1152-2",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1154
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 29,
+          "data": "38a223c65296bc1a4dc9fbc6fbc0af128f38d718c6410a3d400e160982c9bd9e",
+          "recipe": "warm-c4d932e886ca7143648a2c501b05760e6146f2b76532aaaff3558e58d1d53271",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "f25ca924fd24bebb33f016d08671bf0748d61008015a6eb18c701d3fad853b5c"
+        ],
+        "sha": "f92f92816787eaba52ded5b038d72a67651366799017ee527e74bd3ba7b7612d",
+        "loss": [
+          250,
+          0.0006496683959290026
+        ]
+      },
+      {
+        "mode": "frozen",
+        "count": 8,
+        "params": 260,
+        "train_s": 0.06,
+        "digest": "576158f4e3470e15ac19716dcaec8725f5386a6a5619def4e4c332e836a6d7e1",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:49Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "01492da0dd6f2da246b7ff1f862d35a55bdfffdb2370394f9068509e8609837b",
+          "hashes": [
+            "7ec043cdce021cae01b0ff91f5bd1ed622667eefb0535a002228e1ddc4750776",
+            "9cde18dfc096fb7fe7769bfe0971dae9fead5f7557da594a4df71b1e29d9ba4b"
+          ],
+          "id": "av-extension-1152-8",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1160
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 29,
+          "data": "95cb16f737ca58292aa7c1d125e4d94380f3067d330f87aa0322baa606c297a0",
+          "recipe": "frozen-c4d932e886ca7143648a2c501b05760e6146f2b76532aaaff3558e58d1d53271",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "f25ca924fd24bebb33f016d08671bf0748d61008015a6eb18c701d3fad853b5c"
+        ],
+        "sha": "7fc28ce969a248a36e65f9e3d4c2c16724616b9613e031a7cea270cba62bac88",
+        "loss": [
+          250,
+          0.005949177819643319
+        ]
+      },
+      {
+        "mode": "random",
+        "count": 8,
+        "params": 260,
+        "train_s": 0.064,
+        "digest": "f301ffbf8ca5fa1a85d76c7a7601dfb05527b1294255dccf01dfeb606c191aed",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:49Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "01492da0dd6f2da246b7ff1f862d35a55bdfffdb2370394f9068509e8609837b",
+          "hashes": [
+            "7ec043cdce021cae01b0ff91f5bd1ed622667eefb0535a002228e1ddc4750776",
+            "9cde18dfc096fb7fe7769bfe0971dae9fead5f7557da594a4df71b1e29d9ba4b"
+          ],
+          "id": "av-extension-1152-8",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1160
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 29,
+          "data": "95cb16f737ca58292aa7c1d125e4d94380f3067d330f87aa0322baa606c297a0",
+          "recipe": "random-c4d932e886ca7143648a2c501b05760e6146f2b76532aaaff3558e58d1d53271",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "5f9d576b4688202aae4c2dfa7e214a8e6b84aafef276b32f1b67487218b8747a"
+        ],
+        "sha": "745b264d6bc66c6aaedf8a678bda2bc5e70d2a47a386cf6796dda7b45186f17e",
+        "loss": [
+          250,
+          0.17823868041711027
+        ]
+      },
+      {
+        "mode": "fresh",
+        "count": 8,
+        "params": 1092,
+        "train_s": 0.053,
+        "digest": "8ecfbb73ef926fd1745317c04cb2d3890ce15743fe499a2ac939d1880d189664",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:49Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "01492da0dd6f2da246b7ff1f862d35a55bdfffdb2370394f9068509e8609837b",
+          "hashes": [
+            "7ec043cdce021cae01b0ff91f5bd1ed622667eefb0535a002228e1ddc4750776",
+            "9cde18dfc096fb7fe7769bfe0971dae9fead5f7557da594a4df71b1e29d9ba4b"
+          ],
+          "id": "av-extension-1152-8",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1160
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 29,
+          "data": "95cb16f737ca58292aa7c1d125e4d94380f3067d330f87aa0322baa606c297a0",
+          "recipe": "fresh-c4d932e886ca7143648a2c501b05760e6146f2b76532aaaff3558e58d1d53271",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "5f9d576b4688202aae4c2dfa7e214a8e6b84aafef276b32f1b67487218b8747a"
+        ],
+        "sha": "b8bd33a5c8f524a6da9db980c6ae4dc10149b43b2289545bbb4e6a25f5021ead",
+        "loss": [
+          250,
+          0.001096397397362737
+        ]
+      },
+      {
+        "mode": "warm",
+        "count": 8,
+        "params": 1092,
+        "train_s": 0.061,
+        "digest": "6404c49f2b18c2c68727b224d83b23cd1cfb6d95ce546aa07a9c1724b7fe8a3f",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:49Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "01492da0dd6f2da246b7ff1f862d35a55bdfffdb2370394f9068509e8609837b",
+          "hashes": [
+            "7ec043cdce021cae01b0ff91f5bd1ed622667eefb0535a002228e1ddc4750776",
+            "9cde18dfc096fb7fe7769bfe0971dae9fead5f7557da594a4df71b1e29d9ba4b"
+          ],
+          "id": "av-extension-1152-8",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1160
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 29,
+          "data": "95cb16f737ca58292aa7c1d125e4d94380f3067d330f87aa0322baa606c297a0",
+          "recipe": "warm-c4d932e886ca7143648a2c501b05760e6146f2b76532aaaff3558e58d1d53271",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "f25ca924fd24bebb33f016d08671bf0748d61008015a6eb18c701d3fad853b5c"
+        ],
+        "sha": "d1555280829db7510f0113689637fc186ad0ad65f28740f127f6680764740b34",
+        "loss": [
+          250,
+          0.000968934438609224
+        ]
+      },
+      {
+        "mode": "frozen",
+        "count": 32,
+        "params": 260,
+        "train_s": 0.078,
+        "digest": "d0de3a0abba21394f2fd52e6fa0fbe36b17ca61571dd76b23ad0222c40406687",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:49Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "02996207ccb557a05c0acb6e52a7a151c3400d00983eabe589364ecebc7b7f0f",
+          "hashes": [
+            "1a041ee10f2843587a013e1ac3acb3315f1c37137cd410e60cbe816f567eca2b",
+            "63df476115ca37bcb4503fcbd385773984eb044c89ec654afffc185f31d42aa9"
+          ],
+          "id": "av-extension-1152-32",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1184
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 29,
+          "data": "9d0014d3fb841e6bc6315ce072cf9b90c757f5dd16c8225015b4bf449bc7cf32",
+          "recipe": "frozen-c4d932e886ca7143648a2c501b05760e6146f2b76532aaaff3558e58d1d53271",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "f25ca924fd24bebb33f016d08671bf0748d61008015a6eb18c701d3fad853b5c"
+        ],
+        "sha": "4ed093168132d4ffc35aa11f084a5b68b40a9db9ab17b1c6c881e31af8f02825",
+        "loss": [
+          250,
+          0.008135631498217541
+        ]
+      },
+      {
+        "mode": "random",
+        "count": 32,
+        "params": 260,
+        "train_s": 0.083,
+        "digest": "4df21c0243a28e077d56ad28cf21222639be0a1837b7113cdc3efed5aa4dca10",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:49Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "02996207ccb557a05c0acb6e52a7a151c3400d00983eabe589364ecebc7b7f0f",
+          "hashes": [
+            "1a041ee10f2843587a013e1ac3acb3315f1c37137cd410e60cbe816f567eca2b",
+            "63df476115ca37bcb4503fcbd385773984eb044c89ec654afffc185f31d42aa9"
+          ],
+          "id": "av-extension-1152-32",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1184
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 29,
+          "data": "9d0014d3fb841e6bc6315ce072cf9b90c757f5dd16c8225015b4bf449bc7cf32",
+          "recipe": "random-c4d932e886ca7143648a2c501b05760e6146f2b76532aaaff3558e58d1d53271",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "5f9d576b4688202aae4c2dfa7e214a8e6b84aafef276b32f1b67487218b8747a"
+        ],
+        "sha": "1328f17f31d7e32e8bd2dcf3b77e844f6f0b0bb82c073a6edbd60d947a776c50",
+        "loss": [
+          250,
+          0.2505012433469347
+        ]
+      },
+      {
+        "mode": "fresh",
+        "count": 32,
+        "params": 1092,
+        "train_s": 0.084,
+        "digest": "ace113092f0d0010d6907ad7d98116649c30dbfe7fa16a6bda3ab78e2a4a501d",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:49Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "02996207ccb557a05c0acb6e52a7a151c3400d00983eabe589364ecebc7b7f0f",
+          "hashes": [
+            "1a041ee10f2843587a013e1ac3acb3315f1c37137cd410e60cbe816f567eca2b",
+            "63df476115ca37bcb4503fcbd385773984eb044c89ec654afffc185f31d42aa9"
+          ],
+          "id": "av-extension-1152-32",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1184
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 29,
+          "data": "9d0014d3fb841e6bc6315ce072cf9b90c757f5dd16c8225015b4bf449bc7cf32",
+          "recipe": "fresh-c4d932e886ca7143648a2c501b05760e6146f2b76532aaaff3558e58d1d53271",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "5f9d576b4688202aae4c2dfa7e214a8e6b84aafef276b32f1b67487218b8747a"
+        ],
+        "sha": "669e59a364c5d1a5b26f4d70dae5c0eafd68fabb20ebf66875dd09a7224dce99",
+        "loss": [
+          250,
+          0.0034515117562850337
+        ]
+      },
+      {
+        "mode": "warm",
+        "count": 32,
+        "params": 1092,
+        "train_s": 0.088,
+        "digest": "a2a79cfd4e5db5dbadb3f2d02c46f2dc4423e8928314f64bee4fbb49d266b1a2",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:49Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "02996207ccb557a05c0acb6e52a7a151c3400d00983eabe589364ecebc7b7f0f",
+          "hashes": [
+            "1a041ee10f2843587a013e1ac3acb3315f1c37137cd410e60cbe816f567eca2b",
+            "63df476115ca37bcb4503fcbd385773984eb044c89ec654afffc185f31d42aa9"
+          ],
+          "id": "av-extension-1152-32",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1184
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 29,
+          "data": "9d0014d3fb841e6bc6315ce072cf9b90c757f5dd16c8225015b4bf449bc7cf32",
+          "recipe": "warm-c4d932e886ca7143648a2c501b05760e6146f2b76532aaaff3558e58d1d53271",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "f25ca924fd24bebb33f016d08671bf0748d61008015a6eb18c701d3fad853b5c"
+        ],
+        "sha": "6f71156de10b28ff9d774690d9cb04cfcb8ee7318b13ed0ad0985143fe6a99f7",
+        "loss": [
+          250,
+          0.0013499278456535783
+        ]
+      },
+      {
+        "mode": "frozen",
+        "count": 128,
+        "params": 260,
+        "train_s": 0.084,
+        "digest": "7dd75543827db0f7adffa6a827c152faf3ca344e1c6447aaa8af9c66307d1e9a",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:49Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "412ca1e7ee8f717c67202dd3f840d16e469295cb5e3ddd0ddd4dcd0ac68febb4",
+          "hashes": [
+            "64546cf418e68cf59c196ce2459bfd2c4127aabb562946608deba7155f6d5c16",
+            "e8104224a67a167d7e7f1730b9b0eb7fa32dc6d70ce988cec15b78025cd335f6"
+          ],
+          "id": "av-extension-1152-128",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1280
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 29,
+          "data": "6ed2c30132ee55c291f5665b61e443603bed82afaa46912ecccd1173e3c4f6dd",
+          "recipe": "frozen-c4d932e886ca7143648a2c501b05760e6146f2b76532aaaff3558e58d1d53271",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "f25ca924fd24bebb33f016d08671bf0748d61008015a6eb18c701d3fad853b5c"
+        ],
+        "sha": "91eee458d61bd71bd7dc65ad3ea14d01a4ef8e197d20454bfd0c10d7cd567449",
+        "loss": [
+          250,
+          0.009523179878759983
+        ]
+      },
+      {
+        "mode": "random",
+        "count": 128,
+        "params": 260,
+        "train_s": 0.086,
+        "digest": "6bb4481f3e24aa4288388f08a05ecb71f7237f40dc7475984fbaa933ec781e1c",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:49Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "412ca1e7ee8f717c67202dd3f840d16e469295cb5e3ddd0ddd4dcd0ac68febb4",
+          "hashes": [
+            "64546cf418e68cf59c196ce2459bfd2c4127aabb562946608deba7155f6d5c16",
+            "e8104224a67a167d7e7f1730b9b0eb7fa32dc6d70ce988cec15b78025cd335f6"
+          ],
+          "id": "av-extension-1152-128",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1280
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 29,
+          "data": "6ed2c30132ee55c291f5665b61e443603bed82afaa46912ecccd1173e3c4f6dd",
+          "recipe": "random-c4d932e886ca7143648a2c501b05760e6146f2b76532aaaff3558e58d1d53271",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "5f9d576b4688202aae4c2dfa7e214a8e6b84aafef276b32f1b67487218b8747a"
+        ],
+        "sha": "731bddb645bc801467cfab1de1608ee4651ba7d95ea63a3d12d34c1a11e88c90",
+        "loss": [
+          250,
+          0.2852197070380529
+        ]
+      },
+      {
+        "mode": "fresh",
+        "count": 128,
+        "params": 1092,
+        "train_s": 0.098,
+        "digest": "d2eea93153682cadad28b4f912fde2b13662d57524f5eb3b69c027884c34609a",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:50Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "943dce258068f113f20aac485abbdb5d326539e06c46313d20353417f9da6360",
+          "hashes": [
+            "64546cf418e68cf59c196ce2459bfd2c4127aabb562946608deba7155f6d5c16",
+            "e8104224a67a167d7e7f1730b9b0eb7fa32dc6d70ce988cec15b78025cd335f6"
+          ],
+          "id": "av-extension-1152-128",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1280
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 29,
+          "data": "6ed2c30132ee55c291f5665b61e443603bed82afaa46912ecccd1173e3c4f6dd",
+          "recipe": "fresh-c4d932e886ca7143648a2c501b05760e6146f2b76532aaaff3558e58d1d53271",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "5f9d576b4688202aae4c2dfa7e214a8e6b84aafef276b32f1b67487218b8747a"
+        ],
+        "sha": "92e41264a390c1f3e4eb01aa373bb111ca056dd6262039feb1d25526c319629c",
+        "loss": [
+          250,
+          0.004701380763426705
+        ]
+      },
+      {
+        "mode": "warm",
+        "count": 128,
+        "params": 1092,
+        "train_s": 0.093,
+        "digest": "6515f12bf42bd9e4c528a2db87ac68d236f2c4ad7e34af9754d6099542e72530",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:50Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "943dce258068f113f20aac485abbdb5d326539e06c46313d20353417f9da6360",
+          "hashes": [
+            "64546cf418e68cf59c196ce2459bfd2c4127aabb562946608deba7155f6d5c16",
+            "e8104224a67a167d7e7f1730b9b0eb7fa32dc6d70ce988cec15b78025cd335f6"
+          ],
+          "id": "av-extension-1152-128",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1280
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 29,
+          "data": "6ed2c30132ee55c291f5665b61e443603bed82afaa46912ecccd1173e3c4f6dd",
+          "recipe": "warm-c4d932e886ca7143648a2c501b05760e6146f2b76532aaaff3558e58d1d53271",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "f25ca924fd24bebb33f016d08671bf0748d61008015a6eb18c701d3fad853b5c"
+        ],
+        "sha": "c74dba5016ba1872b40d68263280b49e083d7f47a8f453077f429ab1a95a97b5",
+        "loss": [
+          250,
+          0.0018135785123534664
+        ]
+      }
+    ]
+  },
+  {
+    "parent": "afcbe94f9de08614b45ef200bf123a8085a5f8d4b405444914d11e5dad7d35c5",
+    "seed": 41,
+    "runs": [
+      {
+        "mode": "frozen",
+        "count": 2,
+        "params": 260,
+        "train_s": 0.044,
+        "digest": "f438d30e31b10c785d28bddf3b60387f243e3fa802f937fa8789bd59e855e1f6",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:51Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "b7c8a88e312f0e43253f6845d32ab953365517c1a4c79cad05f92d4d42ce4997",
+          "hashes": [
+            "0c8f8e1d71db5e046697e37e4a4280d1ead0354fda8dbc7b9ba306186111e4e9",
+            "039734bdbaebc58a315b410bcbc64fe1e566cd5677582714fc84e7c79a4bc872"
+          ],
+          "id": "av-extension-1152-2",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1154
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 41,
+          "data": "38a223c65296bc1a4dc9fbc6fbc0af128f38d718c6410a3d400e160982c9bd9e",
+          "recipe": "frozen-afcbe94f9de08614b45ef200bf123a8085a5f8d4b405444914d11e5dad7d35c5",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "06b9dbdba372aba5cc63f0ff34e0988dec29b5e148155f223553df8f1e4e5263"
+        ],
+        "sha": "c2c8ac7c512710abf6e667744929cbbf9b55738f8471e2388fec641ff218e12d",
+        "loss": [
+          250,
+          0.0028276989622679468
+        ]
+      },
+      {
+        "mode": "random",
+        "count": 2,
+        "params": 260,
+        "train_s": 0.045,
+        "digest": "b7f684d33e2a8867463cb935cdbf6ae7a517f92eabccaa2e61669cb8a99fcdac",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:51Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "b7c8a88e312f0e43253f6845d32ab953365517c1a4c79cad05f92d4d42ce4997",
+          "hashes": [
+            "0c8f8e1d71db5e046697e37e4a4280d1ead0354fda8dbc7b9ba306186111e4e9",
+            "039734bdbaebc58a315b410bcbc64fe1e566cd5677582714fc84e7c79a4bc872"
+          ],
+          "id": "av-extension-1152-2",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1154
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 41,
+          "data": "38a223c65296bc1a4dc9fbc6fbc0af128f38d718c6410a3d400e160982c9bd9e",
+          "recipe": "random-afcbe94f9de08614b45ef200bf123a8085a5f8d4b405444914d11e5dad7d35c5",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "4c060dc6d8b3ef0481bad2a53f97d43734456127a823b6612156eec865b6d626"
+        ],
+        "sha": "d23e1e02714b63d8f77d0b0654a36874459a7be98c4de746a1ebe39b4a335a37",
+        "loss": [
+          250,
+          0.04026671491869058
+        ]
+      },
+      {
+        "mode": "fresh",
+        "count": 2,
+        "params": 1092,
+        "train_s": 0.064,
+        "digest": "4294861b8f854d2556219cb59e507b39df5684690467f33222c23d97e315d516",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:51Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "b7c8a88e312f0e43253f6845d32ab953365517c1a4c79cad05f92d4d42ce4997",
+          "hashes": [
+            "0c8f8e1d71db5e046697e37e4a4280d1ead0354fda8dbc7b9ba306186111e4e9",
+            "039734bdbaebc58a315b410bcbc64fe1e566cd5677582714fc84e7c79a4bc872"
+          ],
+          "id": "av-extension-1152-2",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1154
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 41,
+          "data": "38a223c65296bc1a4dc9fbc6fbc0af128f38d718c6410a3d400e160982c9bd9e",
+          "recipe": "fresh-afcbe94f9de08614b45ef200bf123a8085a5f8d4b405444914d11e5dad7d35c5",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "4c060dc6d8b3ef0481bad2a53f97d43734456127a823b6612156eec865b6d626"
+        ],
+        "sha": "e5f8ba47d0d0ab0745e92d652dd646778af967fc3bf5fc709b2eb5f2726d33a9",
+        "loss": [
+          250,
+          0.0006768780837862012
+        ]
+      },
+      {
+        "mode": "warm",
+        "count": 2,
+        "params": 1092,
+        "train_s": 0.048,
+        "digest": "cb2371052a5000925ba3f57383d4d948ea627889d3cb03836d8417fdeeb35a38",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:51Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "b7c8a88e312f0e43253f6845d32ab953365517c1a4c79cad05f92d4d42ce4997",
+          "hashes": [
+            "0c8f8e1d71db5e046697e37e4a4280d1ead0354fda8dbc7b9ba306186111e4e9",
+            "039734bdbaebc58a315b410bcbc64fe1e566cd5677582714fc84e7c79a4bc872"
+          ],
+          "id": "av-extension-1152-2",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1154
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 41,
+          "data": "38a223c65296bc1a4dc9fbc6fbc0af128f38d718c6410a3d400e160982c9bd9e",
+          "recipe": "warm-afcbe94f9de08614b45ef200bf123a8085a5f8d4b405444914d11e5dad7d35c5",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "06b9dbdba372aba5cc63f0ff34e0988dec29b5e148155f223553df8f1e4e5263"
+        ],
+        "sha": "b56a1a0a125dee18dbfe2cbf61f4c046d6ea566fe84033eb2646d4b6fe32e512",
+        "loss": [
+          250,
+          0.0007122579556704676
+        ]
+      },
+      {
+        "mode": "frozen",
+        "count": 8,
+        "params": 260,
+        "train_s": 0.067,
+        "digest": "baf4c3287e05d0677b45ab58b4d9c6d0bc5517d65feb2916b38cb4bd08c7299c",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:51Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "8ccd368e847d4b4ea28e95d5e6bbf6c8ed79479b231d247aa8918e77abe15771",
+          "hashes": [
+            "7ec043cdce021cae01b0ff91f5bd1ed622667eefb0535a002228e1ddc4750776",
+            "9cde18dfc096fb7fe7769bfe0971dae9fead5f7557da594a4df71b1e29d9ba4b"
+          ],
+          "id": "av-extension-1152-8",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1160
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 41,
+          "data": "95cb16f737ca58292aa7c1d125e4d94380f3067d330f87aa0322baa606c297a0",
+          "recipe": "frozen-afcbe94f9de08614b45ef200bf123a8085a5f8d4b405444914d11e5dad7d35c5",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "06b9dbdba372aba5cc63f0ff34e0988dec29b5e148155f223553df8f1e4e5263"
+        ],
+        "sha": "268fe499ebf61fbd39ab21a2a46d60af2b7f7fcf8da343a937f6b4f059960a5e",
+        "loss": [
+          250,
+          0.007606842791109878
+        ]
+      },
+      {
+        "mode": "random",
+        "count": 8,
+        "params": 260,
+        "train_s": 0.057,
+        "digest": "58556b2f143756b4b2f3ec6e16795b3607d9b03dedaa50f18ca5093a722f04ba",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:51Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "8ccd368e847d4b4ea28e95d5e6bbf6c8ed79479b231d247aa8918e77abe15771",
+          "hashes": [
+            "7ec043cdce021cae01b0ff91f5bd1ed622667eefb0535a002228e1ddc4750776",
+            "9cde18dfc096fb7fe7769bfe0971dae9fead5f7557da594a4df71b1e29d9ba4b"
+          ],
+          "id": "av-extension-1152-8",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1160
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 41,
+          "data": "95cb16f737ca58292aa7c1d125e4d94380f3067d330f87aa0322baa606c297a0",
+          "recipe": "random-afcbe94f9de08614b45ef200bf123a8085a5f8d4b405444914d11e5dad7d35c5",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "4c060dc6d8b3ef0481bad2a53f97d43734456127a823b6612156eec865b6d626"
+        ],
+        "sha": "8c05fc170193c51e168dd0d4f224f9bec4b816b7b3fcc9789da5edfb11dba907",
+        "loss": [
+          250,
+          0.12766108544857582
+        ]
+      },
+      {
+        "mode": "fresh",
+        "count": 8,
+        "params": 1092,
+        "train_s": 0.088,
+        "digest": "455bbfb1e281a5bb744852600700494d76479a54f8f916546441f1dff43e95e3",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:51Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "8ccd368e847d4b4ea28e95d5e6bbf6c8ed79479b231d247aa8918e77abe15771",
+          "hashes": [
+            "7ec043cdce021cae01b0ff91f5bd1ed622667eefb0535a002228e1ddc4750776",
+            "9cde18dfc096fb7fe7769bfe0971dae9fead5f7557da594a4df71b1e29d9ba4b"
+          ],
+          "id": "av-extension-1152-8",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1160
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 41,
+          "data": "95cb16f737ca58292aa7c1d125e4d94380f3067d330f87aa0322baa606c297a0",
+          "recipe": "fresh-afcbe94f9de08614b45ef200bf123a8085a5f8d4b405444914d11e5dad7d35c5",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "4c060dc6d8b3ef0481bad2a53f97d43734456127a823b6612156eec865b6d626"
+        ],
+        "sha": "2ef3ae2c758019a3cff6c8016a36028be7ebfd5722a535a7f39850e1c41f434c",
+        "loss": [
+          250,
+          0.0011021061521466168
+        ]
+      },
+      {
+        "mode": "warm",
+        "count": 8,
+        "params": 1092,
+        "train_s": 0.078,
+        "digest": "930bc0c6b7bea74814660c4dc7c2bd904e5f01c03271364ddbf188101213cb20",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:51Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "8ccd368e847d4b4ea28e95d5e6bbf6c8ed79479b231d247aa8918e77abe15771",
+          "hashes": [
+            "7ec043cdce021cae01b0ff91f5bd1ed622667eefb0535a002228e1ddc4750776",
+            "9cde18dfc096fb7fe7769bfe0971dae9fead5f7557da594a4df71b1e29d9ba4b"
+          ],
+          "id": "av-extension-1152-8",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1160
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 41,
+          "data": "95cb16f737ca58292aa7c1d125e4d94380f3067d330f87aa0322baa606c297a0",
+          "recipe": "warm-afcbe94f9de08614b45ef200bf123a8085a5f8d4b405444914d11e5dad7d35c5",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "06b9dbdba372aba5cc63f0ff34e0988dec29b5e148155f223553df8f1e4e5263"
+        ],
+        "sha": "6c81d85744c449191224dd382c4f2df6be4b2b618bdd1c49e6deb2df570725f9",
+        "loss": [
+          250,
+          0.0009904718692784044
+        ]
+      },
+      {
+        "mode": "frozen",
+        "count": 32,
+        "params": 260,
+        "train_s": 0.088,
+        "digest": "5cb11d05a78dddf9fc3651ae57be7f4c3dab16a247df6e69f83d116fa941ce3f",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:52Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "e9ca66ba3d3998fdf1dee58f6f8167556b99e727a465069c1ea52d299f1dfc12",
+          "hashes": [
+            "1a041ee10f2843587a013e1ac3acb3315f1c37137cd410e60cbe816f567eca2b",
+            "63df476115ca37bcb4503fcbd385773984eb044c89ec654afffc185f31d42aa9"
+          ],
+          "id": "av-extension-1152-32",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1184
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 41,
+          "data": "9d0014d3fb841e6bc6315ce072cf9b90c757f5dd16c8225015b4bf449bc7cf32",
+          "recipe": "frozen-afcbe94f9de08614b45ef200bf123a8085a5f8d4b405444914d11e5dad7d35c5",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "06b9dbdba372aba5cc63f0ff34e0988dec29b5e148155f223553df8f1e4e5263"
+        ],
+        "sha": "be482692e1d22a63443e0e9f5f031b0da6a98ecde4467be3dee0da8978db0806",
+        "loss": [
+          250,
+          0.00962967856565266
+        ]
+      },
+      {
+        "mode": "random",
+        "count": 32,
+        "params": 260,
+        "train_s": 0.091,
+        "digest": "d6c9b4acaccbaa8381eeacca5e8cb2baf59923af06be6c7989f094d941aab999",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:52Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "e9ca66ba3d3998fdf1dee58f6f8167556b99e727a465069c1ea52d299f1dfc12",
+          "hashes": [
+            "1a041ee10f2843587a013e1ac3acb3315f1c37137cd410e60cbe816f567eca2b",
+            "63df476115ca37bcb4503fcbd385773984eb044c89ec654afffc185f31d42aa9"
+          ],
+          "id": "av-extension-1152-32",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1184
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 41,
+          "data": "9d0014d3fb841e6bc6315ce072cf9b90c757f5dd16c8225015b4bf449bc7cf32",
+          "recipe": "random-afcbe94f9de08614b45ef200bf123a8085a5f8d4b405444914d11e5dad7d35c5",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "4c060dc6d8b3ef0481bad2a53f97d43734456127a823b6612156eec865b6d626"
+        ],
+        "sha": "a776234ba4f7e62a50eba47a7f0c0ef74dfe4470fadbe3bffb5a0a3a68c159f0",
+        "loss": [
+          250,
+          0.19920295254647968
+        ]
+      },
+      {
+        "mode": "fresh",
+        "count": 32,
+        "params": 1092,
+        "train_s": 0.098,
+        "digest": "3a647e81cdfd922ceed20033bda7b13a6973a67344791a5545d8ff28b8d35286",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:52Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "e9ca66ba3d3998fdf1dee58f6f8167556b99e727a465069c1ea52d299f1dfc12",
+          "hashes": [
+            "1a041ee10f2843587a013e1ac3acb3315f1c37137cd410e60cbe816f567eca2b",
+            "63df476115ca37bcb4503fcbd385773984eb044c89ec654afffc185f31d42aa9"
+          ],
+          "id": "av-extension-1152-32",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1184
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 41,
+          "data": "9d0014d3fb841e6bc6315ce072cf9b90c757f5dd16c8225015b4bf449bc7cf32",
+          "recipe": "fresh-afcbe94f9de08614b45ef200bf123a8085a5f8d4b405444914d11e5dad7d35c5",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "4c060dc6d8b3ef0481bad2a53f97d43734456127a823b6612156eec865b6d626"
+        ],
+        "sha": "4545270b9ec7c121a3f400760a3664d89382c63377bc6d091b60b39c12804fd0",
+        "loss": [
+          250,
+          0.002318759818140759
+        ]
+      },
+      {
+        "mode": "warm",
+        "count": 32,
+        "params": 1092,
+        "train_s": 0.106,
+        "digest": "5ba794a193d2f8896bd70380f29e831ac1eba997269b5e227e507f3daec11803",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:52Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "e9ca66ba3d3998fdf1dee58f6f8167556b99e727a465069c1ea52d299f1dfc12",
+          "hashes": [
+            "1a041ee10f2843587a013e1ac3acb3315f1c37137cd410e60cbe816f567eca2b",
+            "63df476115ca37bcb4503fcbd385773984eb044c89ec654afffc185f31d42aa9"
+          ],
+          "id": "av-extension-1152-32",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1184
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 41,
+          "data": "9d0014d3fb841e6bc6315ce072cf9b90c757f5dd16c8225015b4bf449bc7cf32",
+          "recipe": "warm-afcbe94f9de08614b45ef200bf123a8085a5f8d4b405444914d11e5dad7d35c5",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "06b9dbdba372aba5cc63f0ff34e0988dec29b5e148155f223553df8f1e4e5263"
+        ],
+        "sha": "fd55ffadba8e4455bc68ee93bea30edba5925d0d4978bd13e037cc76b603cf74",
+        "loss": [
+          250,
+          0.001393332038876442
+        ]
+      },
+      {
+        "mode": "frozen",
+        "count": 128,
+        "params": 260,
+        "train_s": 0.098,
+        "digest": "9d0d67f93613c96a60af4732a48244dc016a1e8b72960523b65a7b30fa80a4ce",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:52Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "6d6b584f4c4737364b67e3397eb7701a7e3728e5fb1f35cbbafcb7fb2801644a",
+          "hashes": [
+            "64546cf418e68cf59c196ce2459bfd2c4127aabb562946608deba7155f6d5c16",
+            "e8104224a67a167d7e7f1730b9b0eb7fa32dc6d70ce988cec15b78025cd335f6"
+          ],
+          "id": "av-extension-1152-128",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1280
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 41,
+          "data": "6ed2c30132ee55c291f5665b61e443603bed82afaa46912ecccd1173e3c4f6dd",
+          "recipe": "frozen-afcbe94f9de08614b45ef200bf123a8085a5f8d4b405444914d11e5dad7d35c5",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "06b9dbdba372aba5cc63f0ff34e0988dec29b5e148155f223553df8f1e4e5263"
+        ],
+        "sha": "397b5dea49c9aa403ca973b5a6e0cef9c2d5a1e5267e9b07ceb8d6225a24a5e8",
+        "loss": [
+          250,
+          0.010567142442369316
+        ]
+      },
+      {
+        "mode": "random",
+        "count": 128,
+        "params": 260,
+        "train_s": 0.087,
+        "digest": "9173f2bee5965fd63bec1e5cdd0dc44f01dfe759ed81e687257bdf78cfe230d9",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:52Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "6d6b584f4c4737364b67e3397eb7701a7e3728e5fb1f35cbbafcb7fb2801644a",
+          "hashes": [
+            "64546cf418e68cf59c196ce2459bfd2c4127aabb562946608deba7155f6d5c16",
+            "e8104224a67a167d7e7f1730b9b0eb7fa32dc6d70ce988cec15b78025cd335f6"
+          ],
+          "id": "av-extension-1152-128",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1280
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 41,
+          "data": "6ed2c30132ee55c291f5665b61e443603bed82afaa46912ecccd1173e3c4f6dd",
+          "recipe": "random-afcbe94f9de08614b45ef200bf123a8085a5f8d4b405444914d11e5dad7d35c5",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "4c060dc6d8b3ef0481bad2a53f97d43734456127a823b6612156eec865b6d626"
+        ],
+        "sha": "80e483863571eac768f814249e105a1b05adb609c9753ee93987c718b37b6b42",
+        "loss": [
+          250,
+          0.2366836507003126
+        ]
+      },
+      {
+        "mode": "fresh",
+        "count": 128,
+        "params": 1092,
+        "train_s": 0.093,
+        "digest": "9a85feb3b8e5c81cf99d5869cb211e9fc0053ee80e6aae498735f2f510168120",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:52Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "6d6b584f4c4737364b67e3397eb7701a7e3728e5fb1f35cbbafcb7fb2801644a",
+          "hashes": [
+            "64546cf418e68cf59c196ce2459bfd2c4127aabb562946608deba7155f6d5c16",
+            "e8104224a67a167d7e7f1730b9b0eb7fa32dc6d70ce988cec15b78025cd335f6"
+          ],
+          "id": "av-extension-1152-128",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1280
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 41,
+          "data": "6ed2c30132ee55c291f5665b61e443603bed82afaa46912ecccd1173e3c4f6dd",
+          "recipe": "fresh-afcbe94f9de08614b45ef200bf123a8085a5f8d4b405444914d11e5dad7d35c5",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "4c060dc6d8b3ef0481bad2a53f97d43734456127a823b6612156eec865b6d626"
+        ],
+        "sha": "36bb9e2dedbd800b84d64a6305e8c1f0cb338e4ea911933cf7f3d76489e5bedb",
+        "loss": [
+          250,
+          0.0036876783179213926
+        ]
+      },
+      {
+        "mode": "warm",
+        "count": 128,
+        "params": 1092,
+        "train_s": 0.078,
+        "digest": "35b9578e5f6f82d1b270252b7d46c10120e8f2b4e99889edb9822eabc261085f",
+        "resumed": true,
+        "experience": {
+          "created": "2026-12-12T03:37:52Z",
+          "family": "synthetic-counterfactual-v2",
+          "hash": "6d6b584f4c4737364b67e3397eb7701a7e3728e5fb1f35cbbafcb7fb2801644a",
+          "hashes": [
+            "64546cf418e68cf59c196ce2459bfd2c4127aabb562946608deba7155f6d5c16",
+            "e8104224a67a167d7e7f1730b9b0eb7fa32dc6d70ce988cec15b78025cd335f6"
+          ],
+          "id": "av-extension-1152-128",
+          "kind": "evidence",
+          "origin": "simulation",
+          "prev": null,
+          "recipe": "one-unmatched",
+          "rights": {
+            "consent": true,
+            "license": "self-generated",
+            "uses": [
+              "analysis",
+              "train"
+            ]
+          },
+          "seeds": [
+            1152,
+            1280
+          ],
+          "split": "train",
+          "task": "add a sound completion for the unexplained simulation in each group",
+          "verification": {
+            "checks": [
+              "distinct-tables",
+              "one-unmatched",
+              "measured-labels",
+              "finite"
+            ],
+            "status": "passed"
+          }
+        },
+        "meta": {
+          "arch": "genesis-av-extension/0.1",
+          "seed": 41,
+          "data": "6ed2c30132ee55c291f5665b61e443603bed82afaa46912ecccd1173e3c4f6dd",
+          "recipe": "warm-afcbe94f9de08614b45ef200bf123a8085a5f8d4b405444914d11e5dad7d35c5",
+          "code": "f97b389ed8c6bada36bd77a061be543e7b294ac04a7e50deb160f67ce555b750"
+        },
+        "initial": [
+          "06b9dbdba372aba5cc63f0ff34e0988dec29b5e148155f223553df8f1e4e5263"
+        ],
+        "sha": "efc6165e34afe2f3df8f533bd81c8682e45c7c7077b52313aa9057a619a968d7",
+        "loss": [
+          250,
+          0.001721806648751243
+        ]
+      }
+    ]
+  }
+]
