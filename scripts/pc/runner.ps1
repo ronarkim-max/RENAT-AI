@@ -27,7 +27,9 @@ $AllowedJsonPrefixes = @(
   "https://api.github.com/repos/ggml-org/llama.cpp/releases", "https://api.github.com/repos/microsoft/diskspd/releases",
   "https://api.github.com/repos/Edge0-AI/Edge0/releases", "https://huggingface.co/api/models/", "https://huggingface.co/api/models?"
 )
-$AllowedTools = @("llama-bench.exe", "llama-server.exe", "llama-cli.exe", "diskspd.exe", "nvidia-smi.exe", "llama-gguf-split.exe")
+# llama-quantize/imatrix/perplexity: quantization Pareto experiments (user approval 2026-12-12 10:08 KST, "all pending")
+$AllowedTools = @("llama-bench.exe", "llama-server.exe", "llama-cli.exe", "diskspd.exe", "nvidia-smi.exe", "llama-gguf-split.exe",
+  "llama-quantize.exe", "llama-imatrix.exe", "llama-perplexity.exe")
 $SafeArg = '^[A-Za-z0-9_\-\.=:,+/\\ ]{1,400}$'
 
 function Write-Result($id, $obj) {
@@ -106,7 +108,8 @@ function Job-TrainEnv($a) {
   $freeze = (& $py -m pip freeze) -join "`n"
   return @{ exit = $code; tail = (Get-Content $outF -Tail 10) -join "`n"; err = (Get-Content $errF -Tail 10 -ErrorAction SilentlyContinue) -join "`n"; freeze = $freeze }
 }
-$AllowedPyScripts = @("scripts/pc/qlora_train.py", "scripts/pc/train_env_check.py", "third_party/llama.cpp-b12977/convert_lora_to_gguf.py")
+$AllowedPyScripts = @("scripts/pc/qlora_train.py", "scripts/pc/train_env_check.py", "third_party/llama.cpp-b12977/convert_lora_to_gguf.py",
+  "third_party/llama.cpp-b12977/convert_hf_to_gguf.py")
 function Job-PyScript($a) {
   $rel = "$($a.script)"; if ($AllowedPyScripts -notcontains $rel) { throw "script not allowlisted: $rel" }
   $repo = Inside-Root "renat-ai"; $py = Join-Path (Inside-Root "tools\train-venv") "Scripts\python.exe"
