@@ -63,6 +63,12 @@ class ActEndToEnd(unittest.TestCase):
         self.assertGreater(zc(bright["probes"][0]), zc(dark["probes"][0]))
         self.assertTrue(t.faust_check(KS)["ok"])
         self.assertFalse(t.faust_check("process = os.osc(;")["ok"])
+        # a physical model from Faust's libraries (it calls sinf, powf, …), its controls wired by name
+        mar = 'import("stdfaust.lib");\nf = hslider("freq",220,40,2000,0.01);\ng = button("gate");\nprocess = pm.marimba(f, 1, 7000, 0.25, 0.8, g) * 0.5 <: _, _;'
+        r2 = t.act("mar = faust(code=%s)\npulse -> mar.gate; pitch.value -> mar.freq\nmar.out1 -> spk.left" % json.dumps(mar))
+        self.assertTrue(r2.get("ok"), r2)
+        self.assertRegex(t.act_view(["mar"], 1), r"(?m)^pulse\.out -> mar\.gate$")
+        self.assertRegex(t.probe("mar", "out1", 4), r"rms -[1-5]?\ddB")
         bad = t.act("ks.nope = 1")
         self.assertFalse(bad.get("ok"))
         self.assertEqual(bad["errors"][0]["line"], 1)
