@@ -50,7 +50,10 @@ def aes_scores(x: np.ndarray, sr: int, ckpt: str | None, win_s: float = 10.0) ->
         return None
     import sys
 
-    import torch
+    try:
+        import torch
+    except ImportError:  # this Python has no torch: external perception unavailable here (recorded as None)
+        return None
     sys.path.insert(0, "third_party")
     from audiobox_aesthetics.infer import initialize_predictor
     mono = x.mean(axis=1)
