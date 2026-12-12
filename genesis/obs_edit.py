@@ -43,6 +43,8 @@ def generate(backend, task_dir: str, cond: str, out_path: str) -> dict:
     tasks = [json.loads(x) for x in (d / "tasks.jsonl").read_text().splitlines() if x.strip()]
     wire = (d / "WIRE").exists()  # rewiring task set: wider op schema and prompt
     schema, system = (OPS_SCHEMA_WIRE, SYSTEM_WIRE) if wire else (OPS_SCHEMA, SYSTEM)
+    if (d / "SEMANTIC").exists():  # semantic wiring references (G4/F4)
+        schema, system = OPS_SCHEMA_SEM, SYSTEM_SEM
     rows = []
     for t in tasks:
         msgs = [{"role": "system", "content": system + obs}, {"role": "user", "content": t["instruction"]}]
@@ -79,3 +81,42 @@ def check(task: dict, params: dict, wires: list | None = None) -> bool:
         elif not isinstance(v, (int, float)) or isinstance(v, bool) or not (want[0] <= v <= want[1]):
             return False
     return True
+
+
+# G4 / F4: semantic wiring references (Sculta-style selectors instead of guessed ids): the model names the input it
+# wants driven and the output that should drive it; RENAT lowers this deterministically to Table ops against the
+# current view (the edge into that input is looked up, a fresh id is minted). Ambiguity is impossible: an input has
+# at most one wire.
+SEM_REF = {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*\\.[A-Za-z_][A-Za-z0-9_]*$"}
+OPS_SCHEMA_SEM = {"type": "object", "additionalProperties": False, "required": ["ops"],
+                  "properties": {"ops": {"type": "array", "minItems": 1, "maxItems": 6, "items": {"anyOf": [
+                      OPS_SCHEMA["properties"]["ops"]["items"],
+                      {"type": "object", "additionalProperties": False, "required": ["op", "input", "from"],
+                       "properties": {"op": {"enum": ["rewire"]}, "input": SEM_REF, "from": SEM_REF}},
+                      {"type": "object", "additionalProperties": False, "required": ["op", "input"],
+                       "properties": {"op": {"enum": ["unwire"]}, "input": SEM_REF}}]}}}}
+
+SYSTEM_SEM = ("You edit a Renat Table work. Reply ONLY with JSON {\"ops\": [...]} where each op is one of "
+              "{\"op\": \"setParam\", \"node\", \"param\", \"value\"}, {\"op\": \"rewire\", \"input\": \"node.input_port\", "
+              "\"from\": \"node.output_port\"} (whatever drove that input is replaced) or {\"op\": \"unwire\", \"input\": \"node.input_port\"}. "
+              "Use node and port names exactly as they appear in the work below; change only what the instruction asks."
+              "\n\nThe work:\n")
+
+
+def lower_semantic(ops: list, content: dict) -> list:
+    """rewire/unwire -> disconnect/connect on the given content (deterministic; unknown inputs pass through so the
+    Table reports them)."""
+    edges = content["edges"].values() if isinstance(content["edges"], dict) else content["edges"]
+    into = {f"{e['to']['node']}.{e['to']['port']}": e["id"] for e in edges}
+    out, k = [], 0
+    for op in ops:
+        if op.get("op") in ("rewire", "unwire"):
+            if op["input"] in into:
+                out.append({"op": "disconnect", "id": into[op["input"]]})
+            if op["op"] == "rewire":
+                (fn, fp), (tn, tp) = op["from"].split(".", 1), op["input"].split(".", 1)
+                k += 1
+                out.append({"op": "connect", "edge": {"id": f"renat_w{k}", "from": {"node": fn, "port": fp}, "to": {"node": tn, "port": tp}}})
+        else:
+            out.append(op)
+    return out
