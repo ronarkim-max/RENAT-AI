@@ -28,16 +28,16 @@ def formula(x, family):
 
 def regression(v, a):
     # Per-work fit. Each query's exact pair is missing.
-    flat = net.normalize(v)[0].reshape(len(v), 16, 6)
+    flat = net.normalize(v)[0].reshape(len(v), 16, -1)
     items = np.concatenate([flat, np.ones((len(v), 16, 1))], axis=-1)
     support = items[:, :net.S]
     t = support.swapaxes(1, 2)
-    beta = np.linalg.solve(t @ support + .01*np.eye(7), t @ np.eye(4)[a.argmax(-1)])
+    beta = np.linalg.solve(t @ support + .01*np.eye(items.shape[-1]), t @ np.eye(4)[a.argmax(-1)])
     return (items[:, net.S:] @ beta).argmax(-1)
 
 
 def nearest(v, a):
-    flat = net.normalize(v)[0].reshape(len(v), 16, 6)
+    flat = net.normalize(v)[0].reshape(len(v), 16, -1)
     sim = flat[:, net.S:] @ flat[:, :net.S].swapaxes(1, 2)
     return a.argmax(-1)[np.arange(len(v))[:, None], sim.argmax(-1)]
 
@@ -61,7 +61,10 @@ def report(answers, truth, pairs):
 
 
 def compare(models, first, count, material="sine", family="cycle"):
-    v, a, y, pairs = score.batch(first, count, material, family)
+    shared = next(iter(models.values())).shared
+    if any(m.shared != shared for m in models.values()):
+        raise ValueError("pass only one architecture")
+    v, a, y, pairs = score.batch(first, count, material, family, four=shared)
     training = {x.tobytes() for x in score.catalogue()[:score.TRAIN]}
     tables = {x.tobytes() for x in score.catalogue(family)[first:first+count]}
     if len(tables) != count or training & tables:
@@ -89,7 +92,7 @@ def compare(models, first, count, material="sine", family="cycle"):
     path_counts = {"raw": int((raw_choice == correct).sum())}
     for seed, model in models.items():
         label = str(seed)
-        initial = net.Composer(seed)
+        initial = net.Composer(seed, shared=shared)
         logits, attention = model.forward(v, a)
         path_counts[label] = int(np.sum(attention.argmax(-1) == correct))
         record("trained_"+label, logits.argmax(-1))
@@ -99,6 +102,8 @@ def compare(models, first, count, material="sine", family="cycle"):
         record("random_key_"+label, from_attention(model.mix, a, untrained))
         record("random_mix_"+label, from_attention(initial.mix, a, attention))
         record("raw_key_"+label, from_attention(model.mix, a, raw_attention))
+        record("hard_raw_"+label, model.mix.forward(
+            np.eye(4)[paths(a, raw_choice)].reshape(len(v), 9, 12))[1].argmax(-1))
         record("true_paths_"+label, model.mix.forward(
             np.eye(4)[expected].reshape(len(v), 9, 12))[1].argmax(-1))
     return dict(first=first, tables=len(tables), training_overlap=0,
@@ -107,7 +112,7 @@ def compare(models, first, count, material="sine", family="cycle"):
 
 
 def costs(model):
-    v, a, _, _ = score.batch(score.PILOT, 1)
+    v, a, _, _ = score.batch(score.PILOT, 1, four=model.shared)
     def rule():
         ids = net.path_scores(net.normalize(v)[0]).argmax(-1)
         return formula(paths(a, ids), "cycle")
@@ -142,7 +147,7 @@ def run(paths, first, count):
         if seed in models:
             raise ValueError("duplicate init")
         models[seed] = model
-    return dict(cost=costs(next(iter(models.values()))), comparisons=[
+    return dict(shared=next(iter(models.values())).shared, cost=costs(next(iter(models.values()))), comparisons=[
         compare(models, first, count, material, family)
         for material, family in (("sine", "cycle"), ("ink", "cycle"),
                                  ("stroke", "cycle"), ("sine", "xor"))])

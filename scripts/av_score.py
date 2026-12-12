@@ -75,18 +75,23 @@ def render(index, material="sine", family="cycle"):
     return frames, sound, pairs
 
 
-def observe(frames, known):
+def observe(frames, known, *, four=False):
     """The inference boundary does not accept query audio."""
     if frames.shape != (32, 24, 24) or known.shape != (SUPPORT, sensory.SAMPLES):
         raise ValueError("expected 16 panel pairs and 7 support packets only")
     v = sensory.visual_features(frames).reshape(16, 2, 3)
+    if four:
+        f = np.asarray(frames, dtype=float)
+        opposite = f[:, 1:, :-1] - f[:, :-1, 1:]
+        fourth = np.mean(opposite*opposite, axis=(1, 2)).reshape(16, 2, 1)
+        v = np.concatenate([v, fourth], axis=-1)
     a = sensory.harmonic_features(known.ravel())
     return v, a
 
 
-def item(index, material="sine", family="cycle"):
+def item(index, material="sine", family="cycle", *, four=False):
     f, a, pairs = render(index, material, family)
-    v, heard = observe(f, a[:SUPPORT])
+    v, heard = observe(f, a[:SUPPORT], four=four)
     wanted = sensory.harmonic_features(a[SUPPORT:].ravel()).argmax(1)
     observed = np.concatenate([heard.argmax(1), wanted])
     if not np.array_equal(observed, catalogue(family)[index][tuple(pairs.T)]):
@@ -94,8 +99,8 @@ def item(index, material="sine", family="cycle"):
     return v, heard, wanted, pairs
 
 
-def batch(start, count, material="sine", family="cycle"):
+def batch(start, count, material="sine", family="cycle", *, four=False):
     if not 1 <= count <= 2048:
         raise ValueError("invalid simulation size")
     return tuple(np.stack(part) for part in zip(*(
-        item(i, material, family) for i in range(start, start+count))))
+        item(i, material, family, four=four) for i in range(start, start+count))))

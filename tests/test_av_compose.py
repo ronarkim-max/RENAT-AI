@@ -44,19 +44,20 @@ class CompositionalScores(unittest.TestCase):
 
     def test_key_and_composition_gradients(self):
         rng = np.random.default_rng(22)
-        v, a, y, _ = score.batch(score.PILOT, 4)
-        model = net.Composer(23)
-        _, dk, dm = model.forward(v, a, y)
-        for tower, grad in ((model.key, dk), (model.mix, dm)):
-            for key, x in tower.p.items():
-                direction = rng.normal(size=x.shape)
-                old = x.copy()
-                x[:] = old + 1e-6*direction
-                high = model.forward(v, a, y)[0]
-                x[:] = old - 1e-6*direction
-                low = model.forward(v, a, y)[0]
-                x[:] = old
-                self.assertAlmostEqual((high-low)/2e-6, float((direction*grad[key]).sum()), places=5)
+        for shared in (False, True):
+            v, a, y, _ = score.batch(score.PILOT, 4, four=shared)
+            model = net.Composer(23, shared=shared)
+            _, dk, dm = model.forward(v, a, y)
+            for tower, grad in ((model.key, dk), (model.mix, dm)):
+                for key, x in tower.p.items():
+                    direction = rng.normal(size=x.shape)
+                    old = x.copy()
+                    x[:] = old + 1e-6*direction
+                    high = model.forward(v, a, y)[0]
+                    x[:] = old - 1e-6*direction
+                    low = model.forward(v, a, y)[0]
+                    x[:] = old
+                    self.assertAlmostEqual((high-low)/2e-6, float((direction*grad[key]).sum()), places=5)
 
     def test_training_provenance_and_independent_restoration(self):
         with TemporaryDirectory() as td:
@@ -69,3 +70,18 @@ class CompositionalScores(unittest.TestCase):
                 load_relation(path)
             with self.assertRaises(FileExistsError):
                 train(path, 5, 16, 3)
+
+    def test_shared_channels_and_cross_architecture_guard(self):
+        v, a, _, _ = score.batch(score.PILOT, 5, material="stroke", four=True)
+        model = net.Composer(13, shared=True)
+        out, attention = model.forward(v, a)
+        for p in ([1, 2, 3, 0], [0, 2, 1, 3], [3, 2, 1, 0]):
+            changed, routes = model.forward(v[..., p], a)
+            np.testing.assert_allclose(out, changed, atol=1e-12)
+            np.testing.assert_allclose(attention, routes, atol=1e-12)
+        with self.assertRaises(ValueError):
+            net.Composer(13).forward(v, a)
+        with TemporaryDirectory() as td:
+            path = Path(td)/"shared"
+            self.assertEqual(train(path, 7, 16, 3, shared=True)["n_params"], 845)
+            self.assertTrue(load(path)[0].shared)

@@ -14,6 +14,7 @@ from .av_relation import log_probs
 from .nn import TinyNet
 
 ARCH = "genesis-av-composition/0.1"
+SHARED_ARCH = "genesis-av-composition-shared/0.1"
 S = 7
 PATHS = np.array(list(permutations(range(S), 3)))
 I, J, K = PATHS.T
@@ -53,18 +54,27 @@ def backward(tower, h, d):
 
 
 class Composer:
-    def __init__(self, seed):
-        self.key = TinyNet(0, 4, hidden=8, seed=seed, dim=3)
+    def __init__(self, seed, shared=False):
+        self.shared = shared
+        self.key = (TinyNet(0, 1, hidden=8, seed=seed, dim=1) if shared
+                    else TinyNet(0, 4, hidden=8, seed=seed, dim=3))
         self.mix = TinyNet(4, 0, hidden=48, seed=seed+1, dim=12)
 
     def forward(self, visual, heard, truth=None):
-        if (visual.ndim != 4 or visual.shape[1:] != (16, 2, 3)
+        if (visual.ndim != 4 or visual.shape[1:] != (16, 2, 4 if self.shared else 3)
                 or heard.shape != (len(visual), S, 4) or not len(visual)
                 or not np.isfinite(visual).all() or not np.isfinite(heard).all()
                 or np.any(visual < 0) or np.any(heard.max(axis=-1) < .6)):
             raise ValueError("expected visible events and measured support audio")
         x = normalize(visual)[0]
+        if self.shared:
+            # Same scalar network for every orientation. Permuting all four
+            # gradient channels preserves the dot products and the retrieval.
+            x = (x[..., None] - .5)*2
         hv, z = self.key.forward(x)
+        if self.shared:
+            z = z[..., 0]
+            z = z - z.mean(axis=-1, keepdims=True)
         keys, length = normalize(z)
         attention = np.exp(log_probs(SHARPNESS * path_scores(keys)))
         codes = np.eye(4)[heard.argmax(-1)]
@@ -85,6 +95,8 @@ class Composer:
         dscore = SHARPNESS * attention * (h - (h*attention).sum(-1, keepdims=True))
         dk = key_grad(keys, dscore)
         dz = (dk - keys*(dk*keys).sum(-1, keepdims=True))/length
+        if self.shared:
+            dz = (dz - dz.mean(axis=-1, keepdims=True))[..., None]
         grad_key = _tower_grad(self.key, x, hv, dz)
         return float(loss), grad_key, grad_mix
 
