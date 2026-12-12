@@ -6,6 +6,12 @@ module in its own isolated runtime, shows it to the human and applies it only on
 The agent token in <work>/.table-session.json cannot apply proposals or act as a human (Table enforces it).
 This module never writes a work directly and holds no editor, scheduler or UI logic (Table owns those).
 
+Act (Table V2 V2-IMPL-22, 2026-12-12): the same work graph as short text — read a part (`act_view`), write
+lines that Table lowers to its typed commands and commits as one revision (`act`, strict: any error applies
+nothing), measure a change before making it (`act(..., dry=True, probe=[...])`). `act_grammar()` is a GBNF
+for constrained decoding (module names → their value names and kinds); `probe()` reads one output as one line.
+A `faust` node runs a Faust program (V2-IMPL-24); `faust_check()` compiles one without changing anything.
+
     python -m genesis table inspect --work DIR
     python -m genesis table propose MODULE_DIR --work DIR --intent TEXT [--origin ai:renat-genesis] [--suggest FILE.json]
 
@@ -45,8 +51,61 @@ class Table:
         except urllib.error.HTTPError as e:  # 409 etc. carry a JSON reason
             return json.loads(e.read() or b"{}") | {"http_status": e.code}
 
+    def _text(self, path: str, timeout: float = 120) -> str:
+        req = urllib.request.Request(self.url + path, headers={"x-renat-token": self.token})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read().decode("utf-8")
+        except urllib.error.HTTPError as e:
+            return (e.read() or b"").decode("utf-8")
+
     def work(self) -> dict:
         return self._req("/api/work")
+
+    # ---------------------------------------------------------------- Act (short text over the same graph)
+    def act_view(self, around: list[str] | None = None, depth: int = 1) -> str:
+        """The work (or `around` some nodes within `depth` connections) as Act text."""
+        from urllib.parse import quote
+        q = f"?around={quote(','.join(around))}&depth={int(depth)}" if around else ""
+        return self._text("/api/act" + q)
+
+    def act_spec(self, module: str | None = None) -> str:
+        """Lazy help: the statements and module names, or one module's ports and values."""
+        from urllib.parse import quote
+        return self._text("/api/act/spec" + (f"?module={quote(module)}" if module else ""))
+
+    def act_grammar(self) -> str:
+        """GBNF (llama.cpp grammar) of Act for this Table's modules: decode under it to write valid lines."""
+        return self._text("/api/act/grammar")
+
+    def act(self, text: str, origin: str = "ai:renat-genesis", dry: bool = False, probe: list[str] | None = None,
+            replace: bool = False, around: list[str] | None = None, depth: int = 1, command_id: str | None = None) -> dict:
+        """Apply Act lines as one revision (the same rules as `command`: protection → a waiting candidate).
+        dry=True measures without changing the work; probe=["node.port"] returns those outputs' one-line digests."""
+        import uuid
+        if not origin.startswith(("ai:", "tool:")):
+            raise ContractError("RENAT AI commands carry an ai:/tool: origin")
+        head = self.work()["head"]
+        body = {"text": text, "origin": origin, "expected": {"revision": head["revision"], "hash": head["hash"]},
+                "commandId": command_id or f"genesis-act-{uuid.uuid4().hex[:12]}"}
+        if dry:
+            body["dry"] = True
+        if probe:
+            body["probe"] = list(probe)
+        if replace:
+            body["replace"] = True
+            if around:
+                body["around"], body["depth"] = list(around), int(depth)
+        return self._req("/api/act", body, timeout=600)
+
+    def probe(self, node: str, port: str | None = None, segs: int = 8) -> str:
+        """One output as one line: level, peak, pitch, brightness per stretch, onsets (only its upstream renders)."""
+        from urllib.parse import quote
+        return self._text(f"/api/probe?node={quote(node)}" + (f"&port={quote(port)}" if port else "") + f"&segs={int(segs)}").strip()
+
+    def faust_check(self, code: str) -> dict:
+        """Compile a Faust program in Table (nothing changes): inputs, outputs, controls (k1..k4 order) or the message."""
+        return self._req("/api/faust/check", {"code": code})
 
     def observe(self, since: dict | None = None) -> tuple[str, dict]:
         """The adopted observation for a model (OBS G2/G3: typed digest with edge ids, ~1/23 of /api/work's tokens,
