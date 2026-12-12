@@ -201,12 +201,14 @@ def check_disjoint(cases: list[dict]) -> dict:
     return dict(lc, locked_families=len({c['family'] for c in locked}), dev_families=len({c['family'] for c in cases}))
 
 
-def sample(backend, cases: list[dict], k: int, *, rules: bool, out_path: Path, log=print, repair: int = 0) -> list[dict]:
+def sample(backend, cases: list[dict], k: int, *, rules: bool, out_path: Path, log=print, repair: int = 0, typed: bool = False) -> list[dict]:
     """k samples per case; every attempt is graded by the execution oracle and appended to out_path (JSONL).
     repair > 0: the student may fix its own plan from IR-gate / 0.5 s dry-run errors (no grader signal); the final
     plan is still the student's own output and is graded like any other sample."""
     rows = []
-    plan_fn = backend.planner(rules=rules, repair=repair) if repair else None
+    # typed: the type-constrained wiring stage (condition T) produces the final plan, so the sample is the
+    # system's output (model + harness); used to distil harness gains into weights. Still graded by the oracle.
+    plan_fn = backend.planner(rules=rules, typed=True) if typed else (backend.planner(rules=rules, repair=repair) if repair else None)
     with open(out_path, "a", encoding="utf-8") as f:
         for c in cases:
             for s in range(k):
@@ -219,7 +221,7 @@ def sample(backend, cases: list[dict], k: int, *, rules: bool, out_path: Path, l
                 except Exception as e:  # noqa: BLE001 — a failed attempt is experience, not a crash
                     plan, g = None, {"valid": False, "score": 0.0, "error": f"{type(e).__name__}: {e}"[:300]}
                 r = {"rft": RFT_VERSION, "case": c["id"], "family": c["family"], "sample": s, "brief": c["brief"],
-                     "rules": rules, "temperature": backend.temperature, "plan": plan, "repair": repair,
+                     "rules": rules, "temperature": backend.temperature, "plan": plan, "repair": repair, "typed": typed,
                      "repair_attempts": (backend.repair_log[-1]["attempts"] if plan_fn and len(backend.repair_log) > n_rep else 1),
                      "grade": {k2: g.get(k2) for k2 in ("valid", "score", "structure", "media", "causal", "property", "error")},
                      "tokens": backend.usage["completion"] - u0["completion"], "wall_s": round(time.perf_counter() - t0, 2)}

@@ -346,6 +346,7 @@ def main(argv=None):
     r.add_argument("--max-tokens", type=int, default=1200)
     r.add_argument("--only", default="", help="comma-separated family prefixes")
     r.add_argument("--cases", default="", help="comma-separated case ids")
+    r.add_argument("--typed", action="store_true", help="sample through the typed wiring harness (condition T); output is model+harness")
     r.add_argument("--min-variant", type=int, default=0, help="only briefs with variant index >= this (A1 extra briefs: 2)")
     r.add_argument("--train-only", action="store_true", help="skip held-out families")
     r.add_argument("--repair", type=int, default=0, help="student self-repair from IR gate + dry run (no grader signal)")
@@ -557,7 +558,7 @@ def main(argv=None):
                                  chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
         be.load()
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-        rows = rft.sample(be, cases, a.k, rules=a.rules, out_path=Path(a.out), repair=a.repair)
+        rows = rft.sample(be, cases, a.k, rules=a.rules, out_path=Path(a.out), repair=a.repair, typed=a.typed)
         print(json.dumps({"samples": len(rows), "valid": sum(r["grade"]["valid"] for r in rows),
                           "mean_score": round(sum(r["grade"]["score"] or 0 for r in rows) / max(1, len(rows)), 4), "usage": be.usage}))
     elif a.cmd == "rft-eval":
