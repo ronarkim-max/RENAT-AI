@@ -1,0 +1,26 @@
+{
+ "P": {
+  "cond": "A",
+  "excerpt_lufs": -14.6,
+  "true_peak": -4.1,
+  "gain_db": -3.4
+ },
+ "Q": {
+  "cond": "C-claude",
+  "excerpt_lufs": -17.7,
+  "true_peak": -5.4,
+  "gain_db": -0.3
+ },
+ "R": {
+  "cond": "B",
+  "excerpt_lufs": -14.6,
+  "true_peak": -4.7,
+  "gain_db": -3.4
+ },
+ "S": {
+  "cond": "C-renat",
+  "excerpt_lufs": -10.3,
+  "true_peak": -4.0,
+  "gain_db": -7.7
+ }
+}

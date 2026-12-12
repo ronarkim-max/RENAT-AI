@@ -1,0 +1,352 @@
+{
+ "A": [
+  {
+   "round": 0,
+   "ops": null,
+   "commit": null,
+   "objective": 0.8696975602975217,
+   "lufs": null,
+   "critic_s": null
+  }
+ ],
+ "B": [
+  {
+   "round": 0,
+   "ops": null,
+   "commit": null,
+   "objective": 0.8696975602975217,
+   "lufs": null,
+   "critic_s": null
+  },
+  {
+   "round": 1,
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "L",
+     "param": "g2",
+     "value": 0.9437
+    }
+   ],
+   "commit": {
+    "ok": true,
+    "code": null,
+    "message": null
+   },
+   "objective": 0.8658050052422781,
+   "lufs": null,
+   "critic_s": null
+  },
+  {
+   "round": 2,
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "dmix",
+     "param": "g8",
+     "value": 1.0187
+    }
+   ],
+   "commit": {
+    "ok": true,
+    "code": null,
+    "message": null
+   },
+   "objective": 0.8658050052422781,
+   "lufs": null,
+   "critic_s": null
+  },
+  {
+   "round": 3,
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "d1",
+     "param": "phase",
+     "value": 0.0592
+    }
+   ],
+   "commit": {
+    "ok": true,
+    "code": null,
+    "message": null
+   },
+   "objective": 0.8838735394662922,
+   "lufs": null,
+   "critic_s": null
+  }
+ ],
+ "C-renat": [
+  {
+   "round": 0,
+   "ops": null,
+   "commit": null,
+   "objective": null,
+   "lufs": null,
+   "critic_s": null
+  },
+  {
+   "round": 1,
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "vca",
+     "param": "a",
+     "value": 2.0
+    },
+    {
+     "op": "setParam",
+     "node": "vca",
+     "param": "b",
+     "value": 1.0
+    },
+    {
+     "op": "setParam",
+     "node": "dmix",
+     "param": "g1",
+     "value": 2.0
+    },
+    {
+     "op": "setParam",
+     "node": "dmix",
+     "param": "g2",
+     "value": 2.0
+    }
+   ],
+   "commit": {
+    "ok": false,
+    "code": "unknown-param",
+    "message": "unknown parameter a"
+   },
+   "objective": 0.8696975602975217,
+   "lufs": null,
+   "critic_s": 26.38
+  },
+  {
+   "round": 2,
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "bell",
+     "param": "freq",
+     "value": 440
+    },
+    {
+     "op": "setParam",
+     "node": "d1",
+     "param": "freq",
+     "value": 110
+    },
+    {
+     "op": "setParam",
+     "node": "d2",
+     "param": "freq",
+     "value": 220
+    },
+    {
+     "op": "setParam",
+     "node": "d3",
+     "param": "freq",
+     "value": 440
+    }
+   ],
+   "commit": {
+    "ok": true,
+    "code": null,
+    "message": null
+   },
+   "objective": 0.35749399075497523,
+   "lufs": null,
+   "critic_s": 26.59
+  },
+  {
+   "round": 3,
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "As",
+     "param": "fall_s",
+     "value": 5.0
+    },
+    {
+     "op": "setParam",
+     "node": "lp",
+     "param": "freq",
+     "value": 800
+    },
+    {
+     "op": "setParam",
+     "node": "benv",
+     "param": "attack_s",
+     "value": 0.1
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "tail",
+     "value": 2.0
+    }
+   ],
+   "commit": {
+    "ok": true,
+    "code": null,
+    "message": null
+   },
+   "objective": 0.3054105922240706,
+   "lufs": null,
+   "critic_s": 25.29
+  }
+ ],
+ "C-claude": [
+  {
+   "round": 0,
+   "ops": null,
+   "commit": null,
+   "objective": null,
+   "lufs": null,
+   "critic_s": null
+  },
+  {
+   "round": 1,
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "As",
+     "param": "time_s",
+     "value": 2
+    },
+    {
+     "op": "setParam",
+     "node": "Bs",
+     "param": "time_s",
+     "value": 2
+    },
+    {
+     "op": "setParam",
+     "node": "Cs",
+     "param": "time_s",
+     "value": 2
+    },
+    {
+     "op": "setParam",
+     "node": "bell",
+     "param": "amp",
+     "value": 0.6
+    }
+   ],
+   "commit": {
+    "ok": true,
+    "code": null,
+    "message": null
+   },
+   "objective": 1.1775065077261266,
+   "lufs": null,
+   "critic_s": 30.18
+  },
+  {
+   "round": 2,
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "col",
+     "param": "out_max",
+     "value": 5
+    },
+    {
+     "op": "setParam",
+     "node": "lvl",
+     "param": "out_min",
+     "value": 0.05
+    },
+    {
+     "op": "setParam",
+     "node": "L",
+     "param": "g1",
+     "value": 0.55
+    },
+    {
+     "op": "setParam",
+     "node": "R",
+     "param": "g1",
+     "value": 0.55
+    }
+   ],
+   "commit": {
+    "ok": true,
+    "code": null,
+    "message": null
+   },
+   "objective": 1.4467985759377453,
+   "lufs": null,
+   "critic_s": 29.65
+  },
+  {
+   "round": 3,
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "drive",
+     "param": "freq",
+     "value": 0.0167
+    },
+    {
+     "op": "setParam",
+     "node": "L",
+     "param": "g2",
+     "value": 1.6
+    },
+    {
+     "op": "setParam",
+     "node": "R",
+     "param": "g2",
+     "value": 1.6
+    }
+   ],
+   "commit": {
+    "ok": true,
+    "code": null,
+    "message": null
+   },
+   "objective": 1.6500343772222,
+   "lufs": null,
+   "critic_s": 30.82
+  },
+  {
+   "round": 4,
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "drive",
+     "param": "phase",
+     "value": 0.75
+    },
+    {
+     "op": "setParam",
+     "node": "lvl",
+     "param": "out_min",
+     "value": 0.02
+    },
+    {
+     "op": "setParam",
+     "node": "L",
+     "param": "g1",
+     "value": 0.4
+    },
+    {
+     "op": "setParam",
+     "node": "R",
+     "param": "g1",
+     "value": 0.4
+    }
+   ],
+   "commit": {
+    "ok": true,
+    "code": null,
+    "message": null
+   },
+   "objective": 1.863494658921663,
+   "lufs": null,
+   "critic_s": 29.6
+  }
+ ]
+}

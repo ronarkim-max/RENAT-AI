@@ -37,3 +37,14 @@ Artistic Intelligence(PR #4) §6의 첫 수직 실험을 작게 시작한다. **
   1. The ops schema now allows only editable (node, param) pairs that exist in the work (`typed_schema`, the same idea as Bench T). It changes validity only, not quality.
   2. The history now shows edits the Table rejected as "REJECTED, not applied".
   - Rounds before the change used the original schema and are kept as they were.
+
+## Three rounds done, 12-12 17:00 (blind listening pending)
+- **C-renat r2 (typed, valid):** set d1/d2/d3 to 110/220/440 Hz and the bell to 440 Hz. Result: −9.96 LUFS, 1.4 dB range, stereo correlation 1.0, so louder and flatter than the intent.
+- **C-renat r3 (valid):** As.fall_s 5, lp 800 Hz, bell attack 0.1, room tail 2. Result: −10.34 LUFS, range 0.5 dB, brightness ~1200 Hz, correlation 0.999. Objective went 0.87 → 0.36 → 0.31.
+  - It says it judges the "missing cascade" a problem, but its edits do not touch the cascade. The 4B fails to connect sensory observation → cause → edit.
+- **C-claude:** r3 is the final version for the comparison. r4 (an extra round after the typed change) is kept and recorded but not used.
+- **Blind page** (artifact "A2 블라인드 청취"):
+  - Excerpts 15–45 s, random order P/Q/R/S with seed 20261212.
+  - Loudness matched to −18 LUFS, with true peak ≤ −1 dBTP (`blind/levels.json`). The pre-registration did not specify this; it was added to reduce bias toward louder clips.
+  - The key is in `blind/KEY-sealed-open-after-listening.json`. Do not open it before the user answers.
+- The objective is a reference metric only. Success is decided by the blind listening.
