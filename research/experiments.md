@@ -44,5 +44,5 @@
 | T3v3b (12-13) | +800 rows on T3v3 | pass 0.85 (p=.004), overall category +0.167 [.078,.256], forgetting fine; distinct passing 11→6 | Pre-registered rule met (alignment). Diversity collapsed; stop same-format 4B SFT |
 | 9B-QLoRA smoke (12-13) | 16 seqs on 6 GB | VRAM peak 8.0 GB (shared-memory spill), ~90 s/seq, ~20 h/epoch | Rejected on this GPU; 9B used as teacher |
 | S-PERCEPT (12-13) | 36 synthetic clips | 4B text .630 < rule .667; 9B text .667; 9B image pitch .97 but mean .611; digest+image .681 (fusion lost pitch); section undetected | Vision rule not met. Next: typed trend harness + direct audio encoders |
-| F-028 fused-LoRA (12-13) | Fused adapter on our Q3/Q4 | Loads (400 tensors), but law 0/60, same as base; t1c-fused DT .247 vs Q3 base .197 | Unresolved: diagnosing with an unfused conversion (no-shared-merge) and Q8+fused (4001–4008) |
+| F-028 fused-LoRA (12-13) | Fused adapter on our Q3/Q4 | Loads (400 tensors), but law 0/60, same as base; t1c-fused DT .247 vs Q3 base .197 | Resolved: Q8+fused 0.867/15 (conversion correct); Q3/Q4 0 is low-bit attention quantization; MIX8 being measured |
 | DIST-T (12-13) | 9B+T teacher vs 4B+T control → T1c student | Pre-registered; sampling 4020–4029 | Waiting |
