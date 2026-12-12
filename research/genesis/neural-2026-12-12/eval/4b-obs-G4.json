@@ -1,0 +1,153 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "w01",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "rewire",
+     "input": "show.hue",
+     "from": "Cs.out"
+    }
+   ],
+   "error": null,
+   "s": 8.88,
+   "prompt_tokens": 2053,
+   "completion_tokens": 28
+  },
+  {
+   "id": "w02",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "rewire",
+     "input": "room.x",
+     "from": "As.out"
+    }
+   ],
+   "error": null,
+   "s": 0.7,
+   "prompt_tokens": 2053,
+   "completion_tokens": 27
+  },
+  {
+   "id": "w03",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "unwire",
+     "input": "hue.in"
+    }
+   ],
+   "error": null,
+   "s": 0.57,
+   "prompt_tokens": 2051,
+   "completion_tokens": 20
+  },
+  {
+   "id": "w04",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "rewire",
+     "input": "lvl.in",
+     "from": "Bs.out"
+    }
+   ],
+   "error": null,
+   "s": 0.69,
+   "prompt_tokens": 2051,
+   "completion_tokens": 27
+  },
+  {
+   "id": "w05",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "rewire",
+     "input": "room.z",
+     "from": "pzA.out"
+    }
+   ],
+   "error": null,
+   "s": 0.72,
+   "prompt_tokens": 2053,
+   "completion_tokens": 28
+  },
+  {
+   "id": "w06",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "rewire",
+     "input": "Bin.in",
+     "from": "As.out"
+    }
+   ],
+   "error": null,
+   "s": 0.72,
+   "prompt_tokens": 2053,
+   "completion_tokens": 27
+  },
+  {
+   "id": "w07",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "unwire",
+     "input": "show.turn"
+    }
+   ],
+   "error": null,
+   "s": 0.55,
+   "prompt_tokens": 2044,
+   "completion_tokens": 20
+  },
+  {
+   "id": "w08",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "rewire",
+     "input": "show.swell",
+     "from": "lvlA.out"
+    }
+   ],
+   "error": null,
+   "s": 0.72,
+   "prompt_tokens": 2051,
+   "completion_tokens": 29
+  },
+  {
+   "id": "w09",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "rewire",
+     "input": "lvlA.in",
+     "from": "vca.out"
+    }
+   ],
+   "error": null,
+   "s": 0.73,
+   "prompt_tokens": 2053,
+   "completion_tokens": 29
+  },
+  {
+   "id": "w10",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "rewire",
+     "input": "Cin.in",
+     "from": "A.y"
+    }
+   ],
+   "error": null,
+   "s": 0.68,
+   "prompt_tokens": 2049,
+   "completion_tokens": 28
+  }
+ ]
+}

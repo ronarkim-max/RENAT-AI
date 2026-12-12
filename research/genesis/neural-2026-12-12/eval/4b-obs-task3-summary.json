@@ -1,0 +1,584 @@
+{
+ "summary": {
+  "F": {
+   "success": 6,
+   "accepted": 8,
+   "n": 10,
+   "reject_codes": [
+    "input-occupied",
+    "time-domain"
+   ],
+   "prompt_tokens_mean": 9448.1,
+   "completion_tokens_mean": 43.9,
+   "s_mean": 5.14
+  },
+  "G": {
+   "success": 2,
+   "accepted": 3,
+   "n": 10,
+   "reject_codes": [
+    "input-occupied",
+    "time-domain",
+    "unknown-port"
+   ],
+   "prompt_tokens_mean": 2231.1,
+   "completion_tokens_mean": 60.2,
+   "s_mean": 2.05
+  },
+  "mcnemar": {
+   "G_only": 0,
+   "F_only": 4,
+   "p": 0.125
+  }
+ },
+ "rows": {
+  "F": [
+   {
+    "id": "w01",
+    "success": false,
+    "accepted": true,
+    "code": null,
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e43"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "e43",
+       "from": {
+        "node": "Bs",
+        "port": "out"
+       },
+       "to": {
+        "node": "hue",
+        "port": "in"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 9450,
+    "completion_tokens": 49,
+    "s": 42.05
+   },
+   {
+    "id": "w02",
+    "success": false,
+    "accepted": false,
+    "code": "time-domain",
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e31"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "e31",
+       "from": {
+        "node": "As",
+        "port": "out"
+       },
+       "to": {
+        "node": "room",
+        "port": "x"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 9450,
+    "completion_tokens": 49,
+    "s": 1.18
+   },
+   {
+    "id": "w03",
+    "success": true,
+    "accepted": true,
+    "code": null,
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e43"
+     }
+    ],
+    "prompt_tokens": 9448,
+    "completion_tokens": 16,
+    "s": 0.56
+   },
+   {
+    "id": "w04",
+    "success": true,
+    "accepted": true,
+    "code": null,
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e15"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "e15",
+       "from": {
+        "node": "Cs",
+        "port": "out"
+       },
+       "to": {
+        "node": "lvl",
+        "port": "in"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 9448,
+    "completion_tokens": 49,
+    "s": 1.16
+   },
+   {
+    "id": "w05",
+    "success": false,
+    "accepted": true,
+    "code": null,
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e29"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "e29",
+       "from": {
+        "node": "Bs",
+        "port": "out"
+       },
+       "to": {
+        "node": "pzA",
+        "port": "in"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 9450,
+    "completion_tokens": 50,
+    "s": 1.18
+   },
+   {
+    "id": "w06",
+    "success": false,
+    "accepted": false,
+    "code": "input-occupied",
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e3"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "e3",
+       "from": {
+        "node": "drive",
+        "port": "out"
+       },
+       "to": {
+        "node": "Bin",
+        "port": "in"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 9450,
+    "completion_tokens": 46,
+    "s": 1.05
+   },
+   {
+    "id": "w07",
+    "success": true,
+    "accepted": true,
+    "code": null,
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e48"
+     }
+    ],
+    "prompt_tokens": 9441,
+    "completion_tokens": 15,
+    "s": 0.46
+   },
+   {
+    "id": "w08",
+    "success": true,
+    "accepted": true,
+    "code": null,
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e47"
+     },
+     {
+      "op": "setParam",
+      "node": "lvl",
+      "param": "out_min",
+      "value": 0
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "e47",
+       "from": {
+        "node": "lvl",
+        "port": "out"
+       },
+       "to": {
+        "node": "show",
+        "port": "swell"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 9448,
+    "completion_tokens": 68,
+    "s": 1.5
+   },
+   {
+    "id": "w09",
+    "success": true,
+    "accepted": true,
+    "code": null,
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e41"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "e41",
+       "from": {
+        "node": "sr",
+        "port": "out"
+       },
+       "to": {
+        "node": "dl",
+        "port": "in"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 9450,
+    "completion_tokens": 49,
+    "s": 1.17
+   },
+   {
+    "id": "w10",
+    "success": true,
+    "accepted": true,
+    "code": null,
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e3"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "e3",
+       "from": {
+        "node": "A",
+        "port": "y"
+       },
+       "to": {
+        "node": "Cin",
+        "port": "in"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 9446,
+    "completion_tokens": 48,
+    "s": 1.1
+   }
+  ],
+  "G": [
+   {
+    "id": "w01",
+    "success": false,
+    "accepted": true,
+    "code": null,
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e48"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "e49",
+       "from": {
+        "node": "Bs",
+        "port": "out"
+       },
+       "to": {
+        "node": "show",
+        "port": "turn"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 2233,
+    "completion_tokens": 67,
+    "s": 10.1
+   },
+   {
+    "id": "w02",
+    "success": false,
+    "accepted": false,
+    "code": "time-domain",
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e31"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "e31",
+       "from": {
+        "node": "As",
+        "port": "out"
+       },
+       "to": {
+        "node": "room",
+        "port": "x"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 2233,
+    "completion_tokens": 67,
+    "s": 1.27
+   },
+   {
+    "id": "w03",
+    "success": true,
+    "accepted": true,
+    "code": null,
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e43"
+     }
+    ],
+    "prompt_tokens": 2231,
+    "completion_tokens": 16,
+    "s": 0.47
+   },
+   {
+    "id": "w04",
+    "success": false,
+    "accepted": false,
+    "code": "input-occupied",
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e6"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "e6_new",
+       "from": {
+        "node": "C",
+        "port": "y"
+       },
+       "to": {
+        "node": "As",
+        "port": "in"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 2231,
+    "completion_tokens": 48,
+    "s": 1.0
+   },
+   {
+    "id": "w05",
+    "success": false,
+    "accepted": false,
+    "code": "time-domain",
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e32"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "e32",
+       "from": {
+        "node": "Bs",
+        "port": "out"
+       },
+       "to": {
+        "node": "room",
+        "port": "z"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 2233,
+    "completion_tokens": 67,
+    "s": 1.27
+   },
+   {
+    "id": "w06",
+    "success": false,
+    "accepted": false,
+    "code": "input-occupied",
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e19"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "e19",
+       "from": {
+        "node": "drive",
+        "port": "out"
+       },
+       "to": {
+        "node": "Bin",
+        "port": "in"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 2233,
+    "completion_tokens": 68,
+    "s": 1.33
+   },
+   {
+    "id": "w07",
+    "success": false,
+    "accepted": false,
+    "code": "unknown-port",
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e48"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "e49",
+       "from": {
+        "node": "show",
+        "port": "turn"
+       },
+       "to": {
+        "node": "drive",
+        "port": "out"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 2224,
+    "completion_tokens": 67,
+    "s": 1.22
+   },
+   {
+    "id": "w08",
+    "success": false,
+    "accepted": false,
+    "code": "time-domain",
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e47"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "e47",
+       "from": {
+        "node": "lvlA",
+        "port": "out"
+       },
+       "to": {
+        "node": "show",
+        "port": "swell"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 2231,
+    "completion_tokens": 69,
+    "s": 1.3
+   },
+   {
+    "id": "w09",
+    "success": true,
+    "accepted": true,
+    "code": null,
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e41"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "e41",
+       "from": {
+        "node": "sr",
+        "port": "out"
+       },
+       "to": {
+        "node": "dl",
+        "port": "in"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 2233,
+    "completion_tokens": 67,
+    "s": 1.28
+   },
+   {
+    "id": "w10",
+    "success": false,
+    "accepted": false,
+    "code": "input-occupied",
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e2"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "e2",
+       "from": {
+        "node": "A",
+        "port": "y"
+       },
+       "to": {
+        "node": "Cin",
+        "port": "in"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 2229,
+    "completion_tokens": 66,
+    "s": 1.23
+   }
+  ]
+ }
+}

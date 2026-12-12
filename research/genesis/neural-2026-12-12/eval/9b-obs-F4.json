@@ -1,0 +1,195 @@
+{
+ "cond": "F",
+ "rows": [
+  {
+   "id": "w01",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "unwire",
+     "input": "e11.input"
+    },
+    {
+     "op": "rewire",
+     "input": "e11.input",
+     "from": "Bs.output_port"
+    }
+   ],
+   "error": null,
+   "s": 87.17,
+   "prompt_tokens": 9432,
+   "completion_tokens": 35
+  },
+  {
+   "id": "w02",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "unwire",
+     "input": "room.x"
+    },
+    {
+     "op": "rewire",
+     "input": "room.x",
+     "from": "As.out"
+    }
+   ],
+   "error": null,
+   "s": 3.24,
+   "prompt_tokens": 9432,
+   "completion_tokens": 30
+  },
+  {
+   "id": "w03",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "unwire",
+     "input": "hue.in"
+    }
+   ],
+   "error": null,
+   "s": 2.05,
+   "prompt_tokens": 9430,
+   "completion_tokens": 15
+  },
+  {
+   "id": "w04",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "unwire",
+     "input": "dmix.in2"
+    },
+    {
+     "op": "rewire",
+     "input": "dmix.in2",
+     "from": "Cs.out"
+    }
+   ],
+   "error": null,
+   "s": 3.6,
+   "prompt_tokens": 9430,
+   "completion_tokens": 34
+  },
+  {
+   "id": "w05",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "unwire",
+     "input": "e27.input"
+    },
+    {
+     "op": "rewire",
+     "input": "e27.input",
+     "from": "Bs.output_port"
+    }
+   ],
+   "error": null,
+   "s": 4.14,
+   "prompt_tokens": 9432,
+   "completion_tokens": 35
+  },
+  {
+   "id": "w06",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "unwire",
+     "input": "B.in"
+    },
+    {
+     "op": "rewire",
+     "input": "B.in",
+     "from": "drive.out"
+    }
+   ],
+   "error": null,
+   "s": 3.39,
+   "prompt_tokens": 9432,
+   "completion_tokens": 30
+  },
+  {
+   "id": "w07",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "unwire",
+     "input": "show.turn"
+    }
+   ],
+   "error": null,
+   "s": 2.0,
+   "prompt_tokens": 9423,
+   "completion_tokens": 15
+  },
+  {
+   "id": "w08",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "unwire",
+     "input": "show.swell"
+    },
+    {
+     "op": "rewire",
+     "input": "show.swell",
+     "from": "benv.out"
+    },
+    {
+     "op": "rewire",
+     "input": "show.swell",
+     "from": "lvl.out"
+    }
+   ],
+   "error": null,
+   "s": 4.89,
+   "prompt_tokens": 9430,
+   "completion_tokens": 49
+  },
+  {
+   "id": "w09",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "unwire",
+     "input": "e41.from"
+    },
+    {
+     "op": "rewire",
+     "input": "e41.from",
+     "from": "sr.output_port"
+    },
+    {
+     "op": "rewire",
+     "input": "e41.from",
+     "from": "sr.output_port"
+    }
+   ],
+   "error": null,
+   "s": 5.68,
+   "prompt_tokens": 9432,
+   "completion_tokens": 53
+  },
+  {
+   "id": "w10",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "unwire",
+     "input": "Cin.in"
+    },
+    {
+     "op": "rewire",
+     "input": "Cin.in",
+     "from": "A.out"
+    }
+   ],
+   "error": null,
+   "s": 3.53,
+   "prompt_tokens": 9428,
+   "completion_tokens": 32
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "cond": "F",
+ "rows": [
+  {
+   "id": "w01",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "rewire",
+     "input": "e43.from",
+     "from": "Cs.out"
+    },
+    {
+     "op": "rewire",
+     "input": "e43.to",
+     "from": "hue.in"
+    }
+   ],
+   "error": null,
+   "s": 41.87,
+   "prompt_tokens": 9432,
+   "completion_tokens": 40
+  },
+  {
+   "id": "w02",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "unwire",
+     "input": "room.input_x"
+    },
+    {
+     "op": "rewire",
+     "input": "room.input_x",
+     "from": "As.output"
+    }
+   ],
+   "error": null,
+   "s": 0.82,
+   "prompt_tokens": 9432,
+   "completion_tokens": 32
+  },
+  {
+   "id": "w03",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "unwire",
+     "input": "hue.in"
+    }
+   ],
+   "error": null,
+   "s": 0.55,
+   "prompt_tokens": 9430,
+   "completion_tokens": 16
+  },
+  {
+   "id": "w04",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "rewire",
+     "input": "e15.input",
+     "from": "e6.output"
+    }
+   ],
+   "error": null,
+   "s": 0.74,
+   "prompt_tokens": 9430,
+   "completion_tokens": 24
+  },
+  {
+   "id": "w05",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "rewire",
+     "input": "e32.to",
+     "from": "pzA.out"
+    },
+    {
+     "op": "unwire",
+     "input": "e27.to"
+    }
+   ],
+   "error": null,
+   "s": 0.95,
+   "prompt_tokens": 9432,
+   "completion_tokens": 36
+  },
+  {
+   "id": "w06",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "rewire",
+     "input": "Bin.in",
+     "from": "A.y"
+    },
+    {
+     "op": "rewire",
+     "input": "Bin.in",
+     "from": "drive.out"
+    }
+   ],
+   "error": null,
+   "s": 0.86,
+   "prompt_tokens": 9432,
+   "completion_tokens": 35
+  },
+  {
+   "id": "w07",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "unwire",
+     "input": "show.turn"
+    }
+   ],
+   "error": null,
+   "s": 0.53,
+   "prompt_tokens": 9423,
+   "completion_tokens": 16
+  },
+  {
+   "id": "w08",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "rewire",
+     "input": "e47.to",
+     "from": "benv.out"
+    },
+    {
+     "op": "rewire",
+     "input": "e47.to",
+     "from": "lvl.out"
+    }
+   ],
+   "error": null,
+   "s": 1.07,
+   "prompt_tokens": 9430,
+   "completion_tokens": 41
+  },
+  {
+   "id": "w09",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "rewire",
+     "input": "dl.in",
+     "from": "vca.out"
+    }
+   ],
+   "error": null,
+   "s": 0.67,
+   "prompt_tokens": 9432,
+   "completion_tokens": 22
+  },
+  {
+   "id": "w10",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "rewire",
+     "input": "Cin.in",
+     "from": "B.y"
+    }
+   ],
+   "error": null,
+   "s": 0.63,
+   "prompt_tokens": 9428,
+   "completion_tokens": 22
+  }
+ ]
+}

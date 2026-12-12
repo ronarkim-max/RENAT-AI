@@ -1,0 +1,815 @@
+{
+ "n": 60,
+ "parsed": 0.5666666666666667,
+ "grammar": 0.4666666666666667,
+ "oracle_pass": 0.0,
+ "category_match_given_pass": null,
+ "novelty_given_pass": null,
+ "distinct_answers": 26,
+ "distinct_passing": 0,
+ "repair_rounds_max": 0,
+ "final_oracle_pass": null,
+ "final_category_match_given_pass": null,
+ "recovered": null,
+ "rows": [
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"short\", \"pace\": \"moderate\", \"regularity\": \"somewhat\", \"step\": \"flat\"}",
+   "answer": "{\n  \"n\": 2,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"neg\", [\"var\", 1]]]], [\"mul\", [\"c\", 0.5], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"c\", 0.8]]]], [\"mul\", [\"c\", 0.8], [\"var\", 1]]]\n  ],\n  \"out\": [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]],\n  \"scale\": 10\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 2,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"neg\", [\"var\", 1]]]], [\"mul\", [\"c\", 0.5], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"c\", 0.8]]]], [\"mul\", [\"c\", 0.8], [\"var\", 1]]]\n  ],\n  \"out\": [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]],\n  \"scale\": 10\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"up\", \"gain\": \"up\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"flat\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.5], [\"u\"]]]]], [\"mul\", [\"c\", 0.8], [\"var\", 1]], [\"mul\", [\"c\", 1.2], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1]], \"scale\": 10}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.5], [\"u\"]]]]], [\"mul\", [\"c\", 0.8], [\"var\", 1]], [\"mul\", [\"c\", 1.2], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1]], \"scale\": 10}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"c\", -0.3]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"c\", -0.2]]]], [\"mul\", [\"c\", 0.4], [\"var\", 2]]]\n  ],\n  \"out\": [\"sub\", [\"var\", 1], [\"c\", 0.5]],\n  \"scale\": 1\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"c\", -0.3]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"c\", -0.2]]]], [\"mul\", [\"c\", 0.4], [\"var\", 2]]]\n  ],\n  \"out\": [\"sub\", [\"var\", 1], [\"c\", 0.5]],\n  \"scale\": 1\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"neg\", [\"var\", 2]]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"neg\", [\"var\", 1]]]]], [\"mul\", [\"c\", 0.4], [\"var\", 2]]]\n  ],\n  \"out\": [\"sub\", [\"var\", 0], [\"c\", 0.5]],\n  \"scale\": 1\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"neg\", [\"var\", 2]]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"neg\", [\"var\", 1]]]]], [\"mul\", [\"c\", 0.4], [\"var\", 2]]]\n  ],\n  \"out\": [\"sub\", [\"var\", 0], [\"c\", 0.5]],\n  \"scale\": 1\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"neg\", [\"var\", 2]]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"neg\", [\"var\", 1]]]]], [\"mul\", [\"c\", 0.4], [\"var\", 2]]]\n  ],\n  \"out\": [\"sub\", [\"var\", 0], [\"c\", 0.5]],\n  \"scale\": 1\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"neg\", [\"var\", 2]]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"neg\", [\"var\", 1]]]]], [\"mul\", [\"c\", 0.4], [\"var\", 2]]]\n  ],\n  \"out\": [\"sub\", [\"var\", 0], [\"c\", 0.5]],\n  \"scale\": 1\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"up\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.5], [\"u\"]]]]], [\"mul\", [\"c\", 0.8], [\"var\", 1]], [\"mul\", [\"c\", 1.2], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1]], \"scale\": 10}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.5], [\"u\"]]]]], [\"mul\", [\"c\", 0.8], [\"var\", 1]], [\"mul\", [\"c\", 1.2], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1]], \"scale\": 10}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"loose\", \"memory\": \"long\", \"pace\": \"fast\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 2]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 2], [\"var\", 0]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 1]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]]\n  ],\n  \"out\": [\"mul\", [\"c\", 1.0], [\"var\", 0]],\n  \"scale\": 30\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 2]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 2], [\"var\", 0]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 1]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]]\n  ],\n  \"out\": [\"mul\", [\"c\", 1.0], [\"var\", 0]],\n  \"scale\": 30\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"up\", \"gain\": \"up\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"somewhat\", \"step\": \"up\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 2], [\"mul\", [\"c\", 0.8], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"mul\", [\"c\", 0.6], [\"u\"]]]]], [\"mul\", [\"c\", 0.4], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.5], [\"u\"]]]]], [\"mul\", [\"c\", 0.3], [\"var\", 2]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.1], [\"var\", 1]]],\n  \"scale\": 1\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 2], [\"mul\", [\"c\", 0.8], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"mul\", [\"c\", 0.6], [\"u\"]]]]], [\"mul\", [\"c\", 0.4], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.5], [\"u\"]]]]], [\"mul\", [\"c\", 0.3], [\"var\", 2]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.1], [\"var\", 1]]],\n  \"scale\": 1\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"down\", \"memory\": \"short\", \"pace\": \"fast\", \"regularity\": \"irregular\", \"step\": \"flat\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"neg\", [\"var\", 2]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.2], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"var\", 2]]]]], [\"mul\", [\"c\", 1.1], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 0.9], [\"tanh\", [\"sq\", [\"var\", 0]]]], [\"mul\", [\"c\", 0.5], [\"var\", 2]]]\n  ],\n  \"out\": [\"max\", [\"var\", 0], [\"var\", 1], [\"var\", 2]],\n  \"scale\": 30\n}",
+   "parsed": true,
+   "grammar": false,
+   "error": "out is not a valid expression",
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"neg\", [\"var\", 2]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.2], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"var\", 2]]]]], [\"mul\", [\"c\", 1.1], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 0.9], [\"tanh\", [\"sq\", [\"var\", 0]]]], [\"mul\", [\"c\", 0.5], [\"var\", 2]]]\n  ],\n  \"out\": [\"max\", [\"var\", 0], [\"var\", 1], [\"var\", 2]],\n  \"scale\": 30\n}",
+    "parsed": true,
+    "grammar": false,
+    "error": "out is not a valid expression"
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"somewhat\", \"step\": \"down\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"c\", -0.3]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"mul\", [\"c\", 0.4], [\"var\", 0]]]], [\"mul\", [\"c\", 0.5], [\"var\", 2]]]\n  ],\n  \"out\": [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]],\n  \"scale\": 1\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"c\", -0.3]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"mul\", [\"c\", 0.4], [\"var\", 0]]]], [\"mul\", [\"c\", 0.5], [\"var\", 2]]]\n  ],\n  \"out\": [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]],\n  \"scale\": 1\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"somewhat\", \"step\": \"down\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"c\", -0.3]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"mul\", [\"c\", 0.4], [\"var\", 0]]]], [\"mul\", [\"c\", 0.5], [\"var\", 2]]]\n  ],\n  \"out\": [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]],\n  \"scale\": 1\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"c\", -0.3]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"mul\", [\"c\", 0.4], [\"var\", 0]]]], [\"mul\", [\"c\", 0.5], [\"var\", 2]]]\n  ],\n  \"out\": [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]],\n  \"scale\": 1\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"mul\", [\"c\", 3.0], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"sub\", [\"var\", 2], [\"sq\", [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"mul\", [\"c\", 3.0], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"sub\", [\"var\", 2], [\"sq\", [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"up\", \"gain\": \"up\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"somewhat\", \"step\": \"up\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 2], [\"mul\", [\"c\", 0.8], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"mul\", [\"c\", 0.6], [\"u\"]]]]], [\"mul\", [\"c\", 0.4], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.5], [\"u\"]]]]], [\"mul\", [\"c\", 0.3], [\"var\", 2]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.1], [\"var\", 1]]],\n  \"scale\": 1\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 2], [\"mul\", [\"c\", 0.8], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"mul\", [\"c\", 0.6], [\"u\"]]]]], [\"mul\", [\"c\", 0.4], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.5], [\"u\"]]]]], [\"mul\", [\"c\", 0.3], [\"var\", 2]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.1], [\"var\", 1]]],\n  \"scale\": 1\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"up\", \"gain\": \"up\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"flat\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"c\", 0.3]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"c\", 0.6]]]], [\"mul\", [\"c\", 0.6], [\"var\", 2]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"c\", 0.1]],\n  \"scale\": 1\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"c\", 0.3]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"c\", 0.6]]]], [\"mul\", [\"c\", 0.6], [\"var\", 2]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"c\", 0.1]],\n  \"scale\": 1\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"moderate\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"c\", 0.3]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]], [\"sub\", [\"mul\", [\"c\", 1.8], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.4]]]], [\"mul\", [\"c\", 0.9], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"c\", 0.3]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]], [\"sub\", [\"mul\", [\"c\", 1.8], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.4]]]], [\"mul\", [\"c\", 0.9], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"up\", \"memory\": \"short\", \"pace\": \"fast\", \"regularity\": \"somewhat\", \"step\": \"up\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.5], [\"u\"]]]]], [\"mul\", [\"c\", 0.8], [\"var\", 1]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 2], [\"mul\", [\"c\", 0.3], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 30}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.5], [\"u\"]]]]], [\"mul\", [\"c\", 0.8], [\"var\", 1]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 2], [\"mul\", [\"c\", 0.3], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 30}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"mul\", [\"c\", 3.0], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"sub\", [\"var\", 2], [\"sq\", [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"mul\", [\"c\", 3.0], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"sub\", [\"var\", 2], [\"sq\", [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"mul\", [\"c\", 3.0], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"sub\", [\"var\", 2], [\"sq\", [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"mul\", [\"c\", 3.0], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"sub\", [\"var\", 2], [\"sq\", [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"up\", \"gain\": \"up\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"flat\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"c\", 0.3]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"c\", 0.6]]]], [\"mul\", [\"c\", 0.6], [\"var\", 2]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"c\", 0.1]],\n  \"scale\": 1\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"c\", 0.3]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"c\", 0.6]]]], [\"mul\", [\"c\", 0.6], [\"var\", 2]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"c\", 0.1]],\n  \"scale\": 1\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"up\", \"memory\": \"short\", \"pace\": \"fast\", \"regularity\": \"somewhat\", \"step\": \"up\"}",
+   "answer": "{\n  \"n\": 2,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.8], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"mul\", [\"c\", 0.6], [\"u\"]]]]], [\"mul\", [\"c\", 0.4], [\"var\", 1]]]\n  ],\n  \"out\": [\"mul\", [\"c\", 1.2], [\"add\", [\"var\", 0], [\"var\", 1]]],\n  \"scale\": 30\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 2,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.8], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"mul\", [\"c\", 0.6], [\"u\"]]]]], [\"mul\", [\"c\", 0.4], [\"var\", 1]]]\n  ],\n  \"out\": [\"mul\", [\"c\", 1.2], [\"add\", [\"var\", 0], [\"var\", 1]]],\n  \"scale\": 30\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"loose\", \"memory\": \"short\", \"pace\": \"moderate\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.8], [\"sin\", [\"mul\", [\"c\", 2.5], [\"var\", 2]]]]]]], [\"var\", 1]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"mul\", [\"c\", 0.6], [\"sin\", [\"mul\", [\"c\", 3.0], [\"var\", 0]]]]]]], [\"var\", 2]], \"out\": [\"mul\", [\"c\", 1.0], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]]]], \"scale\": 10}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.8], [\"sin\", [\"mul\", [\"c\", 2.5], [\"var\", 2]]]]]]], [\"var\", 1]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"mul\", [\"c\", 0.6], [\"sin\", [\"mul\", [\"c\", 3.0], [\"var\", 0]]]]]]], [\"var\", 2]], \"out\": [\"mul\", [\"c\", 1.0], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]]]], \"scale\": 10}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"loose\", \"memory\": \"short\", \"pace\": \"fast\", \"regularity\": \"regular\", \"step\": \"flat\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 2]]]], [\"mul\", [\"c\", 0.5], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 2], [\"var\", 0]]]], [\"mul\", [\"c\", 0.8], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 1]]]], [\"mul\", [\"c\", 0.3], [\"var\", 2]]]\n  ],\n  \"out\": [\"mul\", [\"c\", 1.0], [\"var\", 0]],\n  \"scale\": 30\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 2]]]], [\"mul\", [\"c\", 0.5], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 2], [\"var\", 0]]]], [\"mul\", [\"c\", 0.8], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 1]]]], [\"mul\", [\"c\", 0.3], [\"var\", 2]]]\n  ],\n  \"out\": [\"mul\", [\"c\", 1.0], [\"var\", 0]],\n  \"scale\": 30\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"up\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"c\", 0.3]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"c\", 0.2]]]], [\"mul\", [\"c\", 0.4], [\"var\", 2]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"c\", 0.1]],\n  \"scale\": 1\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"c\", 0.3]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"c\", 0.2]]]], [\"mul\", [\"c\", 0.4], [\"var\", 2]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"c\", 0.1]],\n  \"scale\": 1\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"down\", \"memory\": \"long\", \"pace\": \"fast\", \"regularity\": \"somewhat\", \"step\": \"down\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"var\", 2]]]]], [\"mul\", [\"c\", 1.2], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1]], \"scale\": 30}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"var\", 2]]]]], [\"mul\", [\"c\", 1.2], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1]], \"scale\": 30}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"up\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"mul\", [\"c\", 3.0], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"sub\", [\"var\", 2], [\"sq\", [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"mul\", [\"c\", 3.0], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"sub\", [\"var\", 2], [\"sq\", [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"up\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"mul\", [\"c\", 3.0], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"sub\", [\"var\", 2], [\"sq\", [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"mul\", [\"c\", 3.0], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"sub\", [\"var\", 2], [\"sq\", [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"short\", \"pace\": \"moderate\", \"regularity\": \"somewhat\", \"step\": \"flat\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"var\", 2]]]]], [\"mul\", [\"c\", 1.2], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1]], \"scale\": 10}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"var\", 2]]]]], [\"mul\", [\"c\", 1.2], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1]], \"scale\": 10}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"down\", \"memory\": \"short\", \"pace\": \"slow\", \"regularity\": \"somewhat\", \"step\": \"flat\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"var\", 2]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1]], \"scale\": 10}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"var\", 2]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1]], \"scale\": 10}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"up\", \"gain\": \"up\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"flat\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"c\", 0.3]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"c\", 0.6]]]], [\"mul\", [\"c\", 0.6], [\"var\", 2]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"c\", 0.1]],\n  \"scale\": 1\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"c\", 0.3]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"c\", 0.6]]]], [\"mul\", [\"c\", 0.6], [\"var\", 2]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"c\", 0.1]],\n  \"scale\": 1\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"loose\", \"memory\": \"long\", \"pace\": \"fast\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 2]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 2]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 1]]]], [\"mul\", [\"c\", 0.6], [\"var\", 2]]]\n  ],\n  \"out\": [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]]],\n  \"scale\": 30\n}",
+   "parsed": true,
+   "grammar": false,
+   "error": "out is not a valid expression",
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 2]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 2]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 1]]]], [\"mul\", [\"c\", 0.6], [\"var\", 2]]]\n  ],\n  \"out\": [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]]],\n  \"scale\": 30\n}",
+    "parsed": true,
+    "grammar": false,
+    "error": "out is not a valid expression"
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"mul\", [\"c\", 3.0], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"sub\", [\"var\", 2], [\"sq\", [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"mul\", [\"c\", 3.0], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"sub\", [\"var\", 2], [\"sq\", [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"up\", \"memory\": \"short\", \"pace\": \"moderate\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.5], [\"u\"]]]]], [\"mul\", [\"c\", 0.8], [\"var\", 1]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 2], [\"mul\", [\"c\", 0.3], [\"u\"]]]]], [\"mul\", [\"c\", 0.6], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.5], [\"u\"]]]]], [\"mul\", [\"c\", 0.8], [\"var\", 1]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 2], [\"mul\", [\"c\", 0.3], [\"u\"]]]]], [\"mul\", [\"c\", 0.6], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"up\", \"memory\": \"long\", \"pace\": \"fast\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 2]]]], [\"mul\", [\"c\", 0.5], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 2]]]], [\"mul\", [\"c\", 0.8], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 0]]]], [\"mul\", [\"c\", 0.3], [\"var\", 2]]]\n  ],\n  \"out\": [\"mul\", [\"c\", 1.0], [\"var\", 0]],\n  \"scale\": 30\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 2]]]], [\"mul\", [\"c\", 0.5], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 2]]]], [\"mul\", [\"c\", 0.8], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 0]]]], [\"mul\", [\"c\", 0.3], [\"var\", 2]]]\n  ],\n  \"out\": [\"mul\", [\"c\", 1.0], [\"var\", 0]],\n  \"scale\": 30\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"up\", \"memory\": \"long\", \"pace\": \"fast\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 2]]]], [\"mul\", [\"c\", 0.5], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 2]]]], [\"mul\", [\"c\", 0.8], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 0]]]], [\"mul\", [\"c\", 0.3], [\"var\", 2]]]\n  ],\n  \"out\": [\"mul\", [\"c\", 1.0], [\"var\", 0]],\n  \"scale\": 30\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 2]]]], [\"mul\", [\"c\", 0.5], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 2]]]], [\"mul\", [\"c\", 0.8], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 0]]]], [\"mul\", [\"c\", 0.3], [\"var\", 2]]]\n  ],\n  \"out\": [\"mul\", [\"c\", 1.0], [\"var\", 0]],\n  \"scale\": 30\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"up\", \"memory\": \"short\", \"pace\": \"moderate\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\n  \"n\": 2,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.8], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"mul\", [\"c\", 0.6], [\"u\"]]]]], [\"mul\", [\"c\", 0.4], [\"var\", 1]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"var\", 1]],\n  \"scale\": 10\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 2,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.8], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"mul\", [\"c\", 0.6], [\"u\"]]]]], [\"mul\", [\"c\", 0.4], [\"var\", 1]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"var\", 1]],\n  \"scale\": 10\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"mul\", [\"c\", 3.0], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"sub\", [\"var\", 2], [\"sq\", [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"mul\", [\"c\", 3.0], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"sub\", [\"var\", 2], [\"sq\", [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"up\", \"memory\": \"short\", \"pace\": \"moderate\", \"regularity\": \"irregular\", \"step\": \"flat\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 2]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 2], [\"var\", 0]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 1]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]]\n  ],\n  \"out\": [\"mul\", [\"c\", 1.0], [\"var\", 0]],\n  \"scale\": 10\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 2]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 2], [\"var\", 0]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 1]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]]\n  ],\n  \"out\": [\"mul\", [\"c\", 1.0], [\"var\", 0]],\n  \"scale\": 10\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"loose\", \"memory\": \"long\", \"pace\": \"fast\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 2]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 2], [\"var\", 0]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 1]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]]\n  ],\n  \"out\": [\"mul\", [\"c\", 1.0], [\"var\", 0]],\n  \"scale\": 30\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 2]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 2], [\"var\", 0]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 1]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]]\n  ],\n  \"out\": [\"mul\", [\"c\", 1.0], [\"var\", 0]],\n  \"scale\": 30\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"up\", \"memory\": \"short\", \"pace\": \"fast\", \"regularity\": \"somewhat\", \"step\": \"up\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.5], [\"u\"]]]]], [\"mul\", [\"c\", 0.8], [\"var\", 1]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 2], [\"mul\", [\"c\", 0.3], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 30}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.5], [\"u\"]]]]], [\"mul\", [\"c\", 0.8], [\"var\", 1]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 2], [\"mul\", [\"c\", 0.3], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 30}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"up\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"flat\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 2]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 2]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.8], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 1]]]], [\"mul\", [\"c\", 0.5], [\"var\", 2]]]\n  ],\n  \"out\": [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]]],\n  \"scale\": 1\n}",
+   "parsed": true,
+   "grammar": false,
+   "error": "out is not a valid expression",
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 2]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 2]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.8], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 1]]]], [\"mul\", [\"c\", 0.5], [\"var\", 2]]]\n  ],\n  \"out\": [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]]],\n  \"scale\": 1\n}",
+    "parsed": true,
+    "grammar": false,
+    "error": "out is not a valid expression"
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"neg\", [\"var\", 2]]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"neg\", [\"var\", 1]]]]], [\"mul\", [\"c\", 0.4], [\"var\", 2]]]\n  ],\n  \"out\": [\"sub\", [\"var\", 0], [\"c\", 0.5]],\n  \"scale\": 1\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"neg\", [\"var\", 2]]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"neg\", [\"var\", 1]]]]], [\"mul\", [\"c\", 0.4], [\"var\", 2]]]\n  ],\n  \"out\": [\"sub\", [\"var\", 0], [\"c\", 0.5]],\n  \"scale\": 1\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"mul\", [\"c\", 3.0], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"sub\", [\"var\", 2], [\"sq\", [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"mul\", [\"c\", 3.0], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"sub\", [\"var\", 2], [\"sq\", [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"down\", \"memory\": \"long\", \"pace\": \"fast\", \"regularity\": \"somewhat\", \"step\": \"down\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"var\", 2]]]]], [\"mul\", [\"c\", 1.2], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1]], \"scale\": 30}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"var\", 2]]]]], [\"mul\", [\"c\", 1.2], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1]], \"scale\": 30}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"up\", \"memory\": \"long\", \"pace\": \"fast\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 2], [\"var\", 0]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 1]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 2]]]], [\"mul\", [\"c\", 0.6], [\"var\", 2]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]],\n  \"scale\": 30\n}",
+   "parsed": true,
+   "grammar": false,
+   "error": "out is not a valid expression",
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 2], [\"var\", 0]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 1]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 2]]]], [\"mul\", [\"c\", 0.6], [\"var\", 2]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]],\n  \"scale\": 30\n}",
+    "parsed": true,
+    "grammar": false,
+    "error": "out is not a valid expression"
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"loose\", \"memory\": \"long\", \"pace\": \"fast\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 2]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 2]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 1]]]], [\"mul\", [\"c\", 0.6], [\"var\", 2]]]\n  ],\n  \"out\": [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]]],\n  \"scale\": 30\n}",
+   "parsed": true,
+   "grammar": false,
+   "error": "out is not a valid expression",
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 2]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 2]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 1]]]], [\"mul\", [\"c\", 0.6], [\"var\", 2]]]\n  ],\n  \"out\": [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]]],\n  \"scale\": 30\n}",
+    "parsed": true,
+    "grammar": false,
+    "error": "out is not a valid expression"
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"mul\", [\"c\", 3.0], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"sub\", [\"var\", 2], [\"sq\", [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"mul\", [\"c\", 3.0], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"sub\", [\"var\", 2], [\"sq\", [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"up\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"c\", 0.3]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"c\", 0.2]]]], [\"mul\", [\"c\", 0.4], [\"var\", 2]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"c\", 0.1]],\n  \"scale\": 1\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"c\", 0.3]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"c\", 0.2]]]], [\"mul\", [\"c\", 0.4], [\"var\", 2]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"c\", 0.1]],\n  \"scale\": 1\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"up\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"c\", 0.3]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"c\", 0.2]]]], [\"mul\", [\"c\", 0.4], [\"var\", 2]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"c\", 0.1]],\n  \"scale\": 1\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"c\", 0.3]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"c\", 0.2]]]], [\"mul\", [\"c\", 0.4], [\"var\", 2]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"c\", 0.1]],\n  \"scale\": 1\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"up\", \"memory\": \"long\", \"pace\": \"fast\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 2], [\"var\", 0]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 1]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 2]]]], [\"mul\", [\"c\", 0.6], [\"var\", 2]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]],\n  \"scale\": 30\n}",
+   "parsed": true,
+   "grammar": false,
+   "error": "out is not a valid expression",
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 2], [\"var\", 0]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 1]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 2]]]], [\"mul\", [\"c\", 0.6], [\"var\", 2]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]],\n  \"scale\": 30\n}",
+    "parsed": true,
+    "grammar": false,
+    "error": "out is not a valid expression"
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"c\", -0.3]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"c\", -0.2]]]], [\"mul\", [\"c\", 0.4], [\"var\", 2]]]\n  ],\n  \"out\": [\"sub\", [\"var\", 1], [\"c\", 0.5]],\n  \"scale\": 1\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"c\", -0.3]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"c\", -0.2]]]], [\"mul\", [\"c\", 0.4], [\"var\", 2]]]\n  ],\n  \"out\": [\"sub\", [\"var\", 1], [\"c\", 0.5]],\n  \"scale\": 1\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"neg\", [\"var\", 2]]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"neg\", [\"var\", 1]]]]], [\"mul\", [\"c\", 0.4], [\"var\", 2]]]\n  ],\n  \"out\": [\"sub\", [\"var\", 0], [\"c\", 0.5]],\n  \"scale\": 1\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"neg\", [\"var\", 2]]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"neg\", [\"var\", 1]]]]], [\"mul\", [\"c\", 0.4], [\"var\", 2]]]\n  ],\n  \"out\": [\"sub\", [\"var\", 0], [\"c\", 0.5]],\n  \"scale\": 1\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"loose\", \"memory\": \"short\", \"pace\": \"fast\", \"regularity\": \"regular\", \"step\": \"flat\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 2]]]], [\"mul\", [\"c\", 0.5], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 2], [\"var\", 0]]]], [\"mul\", [\"c\", 0.8], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 1]]]], [\"mul\", [\"c\", 0.3], [\"var\", 2]]]\n  ],\n  \"out\": [\"mul\", [\"c\", 1.0], [\"var\", 0]],\n  \"scale\": 30\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 1], [\"var\", 2]]]], [\"mul\", [\"c\", 0.5], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 2], [\"var\", 0]]]], [\"mul\", [\"c\", 0.8], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 0], [\"var\", 1]]]], [\"mul\", [\"c\", 0.3], [\"var\", 2]]]\n  ],\n  \"out\": [\"mul\", [\"c\", 1.0], [\"var\", 0]],\n  \"scale\": 30\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"up\", \"memory\": \"short\", \"pace\": \"moderate\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.5], [\"u\"]]]]], [\"mul\", [\"c\", 0.8], [\"var\", 1]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 2], [\"mul\", [\"c\", 0.3], [\"u\"]]]]], [\"mul\", [\"c\", 0.6], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.5], [\"u\"]]]]], [\"mul\", [\"c\", 0.8], [\"var\", 1]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 2], [\"mul\", [\"c\", 0.3], [\"u\"]]]]], [\"mul\", [\"c\", 0.6], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"short\", \"pace\": \"moderate\", \"regularity\": \"somewhat\", \"step\": \"flat\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"var\", 2]]]]], [\"mul\", [\"c\", 1.2], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1]], \"scale\": 10}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"var\", 2]]]]], [\"mul\", [\"c\", 1.2], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1]], \"scale\": 10}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"mul\", [\"c\", 3.0], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"sub\", [\"var\", 2], [\"sq\", [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"mul\", [\"c\", 3.0], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"sub\", [\"var\", 2], [\"sq\", [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"up\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"c\", 0.3]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"c\", 0.2]]]], [\"mul\", [\"c\", 0.4], [\"var\", 2]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"c\", 0.1]],\n  \"scale\": 1\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 3,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 2], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"c\", 0.3]]]], [\"mul\", [\"c\", 0.6], [\"var\", 1]]],\n    [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 0], [\"c\", 0.2]]]], [\"mul\", [\"c\", 0.4], [\"var\", 2]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"c\", 0.1]],\n  \"scale\": 1\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"up\", \"memory\": \"short\", \"pace\": \"moderate\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\n  \"n\": 2,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.8], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"mul\", [\"c\", 0.6], [\"u\"]]]]], [\"mul\", [\"c\", 0.4], [\"var\", 1]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"var\", 1]],\n  \"scale\": 10\n}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\n  \"n\": 2,\n  \"f\": [\n    [\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"add\", [\"var\", 0], [\"mul\", [\"c\", 0.8], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 0]]],\n    [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"add\", [\"var\", 1], [\"mul\", [\"c\", 0.6], [\"u\"]]]]], [\"mul\", [\"c\", 0.4], [\"var\", 1]]]\n  ],\n  \"out\": [\"add\", [\"var\", 0], [\"var\", 1]],\n  \"scale\": 10\n}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"mul\", [\"c\", 3.0], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"sub\", [\"var\", 2], [\"sq\", [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"mul\", [\"c\", 3.0], [\"u\"]]]]], [\"mul\", [\"c\", 0.5], [\"var\", 1]]], [\"sub\", [\"mul\", [\"c\", 1.2], [\"tanh\", [\"sub\", [\"var\", 2], [\"sq\", [\"frac\", [\"add\", [\"var\", 0], [\"var\", 1]]]]]], [\"mul\", [\"c\", 1.0], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1], [\"var\", 2]], \"scale\": 10}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"short\", \"pace\": \"moderate\", \"regularity\": \"somewhat\", \"step\": \"flat\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"var\", 2]]]]], [\"mul\", [\"c\", 1.2], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1]], \"scale\": 10}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"var\", 2]]]]], [\"mul\", [\"c\", 1.2], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1]], \"scale\": 10}",
+    "parsed": false
+   },
+   "history": null
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"down\", \"memory\": \"long\", \"pace\": \"fast\", \"regularity\": \"somewhat\", \"step\": \"down\"}",
+   "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"var\", 2]]]]], [\"mul\", [\"c\", 1.2], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1]], \"scale\": 30}",
+   "parsed": false,
+   "rounds": 1,
+   "final": {
+    "answer": "{\"n\": 3, \"f\": [[\"sub\", [\"mul\", [\"c\", 1.5], [\"tanh\", [\"sub\", [\"var\", 0], [\"c\", 0.5]]]], [\"mul\", [\"c\", 0.8], [\"var\", 0]]], [\"sub\", [\"mul\", [\"c\", 2.0], [\"tanh\", [\"add\", [\"var\", 1], [\"frac\", [\"var\", 2]]]]], [\"mul\", [\"c\", 1.2], [\"var\", 2]]], \"out\": [\"add\", [\"var\", 0], [\"var\", 1]], \"scale\": 30}",
+    "parsed": false
+   },
+   "history": null
+  }
+ ],
+ "grammar_constrained": false,
+ "grammar_version": 3,
+ "cli_calls": null
+}

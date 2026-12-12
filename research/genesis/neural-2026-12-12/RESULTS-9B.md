@@ -1,0 +1,35 @@
+# Qwen3.5-9B base vs 4B results (12-12 21:00, verdict per PREREG-9B)
+
+All measurements were local (GTX 1660S 6 GB). The locked V2 grader is 8030a273, unchanged, and nothing was sent outside. The 4B numbers were re-measured the same day (5030–5043).
+
+| Metric | 4B base (official Q4) | 4B best | **9B base (Q4_K_M, our imatrix)** |
+|---|---|---|---|
+| Locked V2 D | 0.087 (valid 5/36) | — | 0.115 (7/36) |
+| Locked V2 **T** (adopted harness) | 0.184 (13/36) | T1c+T **0.271** (14/36) | **0.283 (18/36)** |
+| law-eval v3 (n=60) pass / distinct passes | 0 / 0 (grammar on or off) | T3v3 **0.60 / 11** | 0 / 0 (grammar on or off; 26 distinct answers) |
+| obs edit G2 / F3 / G3 / F4 / G4 | 16/16 · 6 · 2 · 2 · 3 | — | 16/16 · 7 · 3 · 2 · 2 |
+| forgetting probe v1 / v2 | 0.90 / 0.92 (our Q4) | — | 1.00 / 0.975 |
+| generation speed | ~70 tok/s | same | 37 tok/s (full GPU offload, llama-bench); **14.6 tok/s** on server ctx 16k (auto fit, 4.5 GB VRAM) |
+| T wall time (36 cases) | 456 s | 194 s | 1743 s |
+
+Paired bootstrap on T (10k resamples, per-case difference):
+- 9B − 4B-best(T1c): **+0.013 [−0.142, +0.158]**
+- 9B − 4B base: **+0.099 [+0.032, +0.168]**
+
+## Verdict (rules fixed in advance)
+- **Default base adoption: no.** On T, 9B does not exceed 4B-best by +0.05 with a CI that excludes 0.
+  - Per the rule, **T3v3b runs as planned**: moved back from jobs-held into jobs.
+- **Facts recorded:**
+  1. The untrained 9B **reaches the same level as the task-trained 4B (T1c)** on T and beats 4B base significantly (+0.10).
+     - The size jump buys about as much as the T1c training did.
+  2. Law invention is **0 for both base models**. Only the task-trained T3v3 adapter passes (0.60).
+     - The bottleneck on this task is not model size but learning the task's form and search space.
+  3. Critic: the 4B proposed the same edit four times. The 9B changed the three laws' slew times (As/Bs/Cs) and the bell decay, which is the intent ("slowly moving cascade").
+     - That edit links cause to intent, but it is one sample, and all its judgements were "intended".
+  4. Cost: in server mode 9B is 3.8× slower than 4B (layer split in 6 GB).
+- **Next decision (based on the facts above, not on adoption):**
+  - The 9B gain and the training gain are of similar size. If they add up, **a 9B task adapter** is the most promising next step.
+    - Whether a 9B QLoRA fits in 6 GB (about 5 GB of NF4 weights) is the first thing to check.
+    - If it doesn't fit, distill 9B outputs, filtered by an oracle with a diversity condition, into 4B.
+  - Choose after the T3v3b result; avoid repeat training.
+  - In parallel, S-PERCEPT (approval pending) measures how much the 9B vision path helps sensory understanding.
