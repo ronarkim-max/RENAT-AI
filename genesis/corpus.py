@@ -115,8 +115,38 @@ def curate_for_training(reg, creation_id: str, *, approval: dict, trust: dict[st
 
 
 # ------------------------------------------------------------------ blind human evaluation kit
+def comparison_rounds(names, rng):
+    """Round robin with one appearance per round (+ one bye for odd n).
+    Orient the edges on a random circle. Opposite pairs break ties randomly, so
+    every item has at most one extra appearance on either side.
+    """
+    order = list(names)
+    rng.shuffle(order)
+    n = len(order)
+    if n < 2 or len(set(order)) != n:
+        raise ContractError("distinct media identifiers required")
+    positions = list(range(n))
+    if n % 2:
+        positions.append(None)
+    pairs = []
+    for _ in range(len(positions)-1):
+        block = []
+        for k in range(len(positions)//2):
+            i, j = positions[k], positions[-1-k]
+            if i is None or j is None:
+                continue
+            delta = 2*((j-i) % n)
+            if delta > n or (delta == n and rng.random() < .5):
+                i, j = j, i
+            block.append((order[i], order[j]))
+        rng.shuffle(block)
+        pairs.extend(block)
+        positions = [positions[0], positions[-1], *positions[1:-1]]
+    return pairs
+
+
 def blind_kit(items: dict[str, Path], out_dir: Path, *, seed: int = 0, criteria=("coherence", "surprise", "preference"),
-              allow_abstain=False) -> dict:
+              allow_abstain=False, balanced_order=False) -> dict:
     """items: {condition_id: media file}. Writes anonymized copies + all pairs sheet; the key goes in a
     separate file that must NOT be given to raters. Returns the key hash for the registry."""
     out_dir = Path(out_dir)
@@ -137,8 +167,11 @@ def blind_kit(items: dict[str, Path], out_dir: Path, *, seed: int = 0, criteria=
         shutil.copyfile(src, rater / name)
         key[name] = {"condition": cid, "sha256": sha256_file(src)}
     names = sorted(key)
-    pairs = [(a, b) if rng.random() < 0.5 else (b, a) for i, a in enumerate(names) for b in names[i + 1:]]
-    rng.shuffle(pairs)
+    if balanced_order:
+        pairs = comparison_rounds(names, rng)
+    else:
+        pairs = [(a, b) if rng.random() < 0.5 else (b, a) for i, a in enumerate(names) for b in names[i + 1:]]
+        rng.shuffle(pairs)
     with open(rater / "pairs.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["pair", "left", "right", *[f"{c}_winner({options})" for c in criteria], "rater_id", "consent(yes/no)"])

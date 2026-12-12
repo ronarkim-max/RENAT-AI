@@ -1,0 +1,263 @@
+{
+  "criterion_order": [
+    "craft",
+    "form",
+    "material",
+    "time",
+    "concept",
+    "originality",
+    "finish",
+    "preference"
+  ],
+  "target_lufs": -18.0,
+  "presentations": {
+    "0-A": {
+      "frames": 384,
+      "width": 768,
+      "height": 768,
+      "fps": 24,
+      "audio_samples": 768000,
+      "codec_padding": 0,
+      "sha256": "111815b1d4d2498d76d98214f278a29130c51157bffa5f0fac8bbf92691a6769",
+      "level": {
+        "lufs": -18.0,
+        "true_peak": -4.8
+      },
+      "timing": 5,
+      "pre_timing": 5,
+      "source_media": {
+        "score": "e83a4e246825b240532ef2ff270a145f5e6ad3d00aa15590dd05f62bffe77c82",
+        "edit": null,
+        "wav": "c625bf0a2d7f46f2f20ad9fa763045a2c5d395ea78d45232776f5f7029107918",
+        "rgb": "fc52bde717bd153a1e875219e31d27b1d78cec1ea6b2d51140d7ee486b32a427"
+      },
+      "master_level": {
+        "lufs": -18.9,
+        "true_peak": -5.7
+      },
+      "gain_db": 0.9,
+      "seconds": 10.898
+    },
+    "0-B": {
+      "frames": 384,
+      "width": 768,
+      "height": 768,
+      "fps": 24,
+      "audio_samples": 768000,
+      "codec_padding": 0,
+      "sha256": "55675431779753e89ef7be4e1969b72741e47d14a960c9b731b41569b3742485",
+      "level": {
+        "lufs": -18.0,
+        "true_peak": -4.8
+      },
+      "timing": 5,
+      "pre_timing": 5,
+      "source_media": {
+        "score": "e83a4e246825b240532ef2ff270a145f5e6ad3d00aa15590dd05f62bffe77c82",
+        "edit": "b76ffdb12251237730667366203bdd1afa05ad16573ea426d66e7d9c433ca46b",
+        "wav": "50101bec54d76c96dc915807cf4faacd6bc3f434f6030e9dfd7e5c92285487e5",
+        "rgb": "fc52bde717bd153a1e875219e31d27b1d78cec1ea6b2d51140d7ee486b32a427"
+      },
+      "master_level": {
+        "lufs": -16.0,
+        "true_peak": -2.8
+      },
+      "gain_db": -2.0,
+      "seconds": 11.452
+    },
+    "0-C": {
+      "frames": 384,
+      "width": 768,
+      "height": 768,
+      "fps": 24,
+      "audio_samples": 768000,
+      "codec_padding": 0,
+      "sha256": "5cf03019e39051183e920d61e022654d88132fd08063f25135f96ef2bf47b362",
+      "level": {
+        "lufs": -18.0,
+        "true_peak": -4.8
+      },
+      "timing": 0,
+      "pre_timing": 0,
+      "source_media": {
+        "score": "e83a4e246825b240532ef2ff270a145f5e6ad3d00aa15590dd05f62bffe77c82",
+        "edit": "6d3aa9b309fc3387e2407b36f9ab54e71291f281dbf1bb45637f824e2f730998",
+        "wav": "50101bec54d76c96dc915807cf4faacd6bc3f434f6030e9dfd7e5c92285487e5",
+        "rgb": "b9b83f42d4112e690c221f198dd9cf7039bd4926f488938d39e1e26490597a24"
+      },
+      "master_level": {
+        "lufs": -16.0,
+        "true_peak": -2.8
+      },
+      "gain_db": -2.0,
+      "seconds": 11.381
+    },
+    "0-D": {
+      "frames": 384,
+      "width": 768,
+      "height": 768,
+      "fps": 24,
+      "audio_samples": 768000,
+      "codec_padding": 0,
+      "sha256": "acb4aff5959353e67a9f53321a5e4bed7602acbc4dcc729ca34112e4ab620468",
+      "level": {
+        "lufs": -18.0,
+        "true_peak": -5.0
+      },
+      "timing": 0,
+      "pre_timing": 0,
+      "source_media": {
+        "score": "e83a4e246825b240532ef2ff270a145f5e6ad3d00aa15590dd05f62bffe77c82",
+        "edit": "6c51e6b3756b008fd2d1357c22f9cf381380afa44eb0b4e43c09441bb61cf537",
+        "wav": "adb574c57b79a53deca6f35ef3ab5ad2179c9c72968f3a207b5c903562d8e554",
+        "rgb": "5f05ec965ddddcedf61808641b483e9aff5623903cc5ae038a6643e124d9111b"
+      },
+      "master_level": {
+        "lufs": -15.6,
+        "true_peak": -2.6
+      },
+      "gain_db": -2.4,
+      "seconds": 11.436
+    },
+    "3-A": {
+      "frames": 336,
+      "width": 768,
+      "height": 768,
+      "fps": 24,
+      "audio_samples": 672000,
+      "codec_padding": 0,
+      "sha256": "f4adde769b83fff9997a5edbb8682633e93edfe564ff8a2bf2da8180ddf50917",
+      "level": {
+        "lufs": -18.0,
+        "true_peak": -4.6
+      },
+      "timing": -2,
+      "pre_timing": -2,
+      "source_media": {
+        "score": "4177db339a5811f6630842568285dd2d072125245b2e65ad32b7387a2fdfb2c3",
+        "edit": null,
+        "wav": "bd4c4d253d80947e834c8f303500b5e89e7a490af5af313d6cc42f8ddf96d4aa",
+        "rgb": "370f9a50be3ceabd85b23a86f0fa9627aa5447ed18c0affd1c00cace2a37a42d"
+      },
+      "master_level": {
+        "lufs": -20.9,
+        "true_peak": -7.4
+      },
+      "gain_db": 2.9,
+      "seconds": 8.902
+    },
+    "3-B": {
+      "frames": 336,
+      "width": 768,
+      "height": 768,
+      "fps": 24,
+      "audio_samples": 672000,
+      "codec_padding": 0,
+      "sha256": "535bdc25c265eb3b0186e052414efabad3c93b66b75ffe9126aa71385c3ff725",
+      "level": {
+        "lufs": -18.0,
+        "true_peak": -4.5
+      },
+      "timing": -2,
+      "pre_timing": -2,
+      "source_media": {
+        "score": "4177db339a5811f6630842568285dd2d072125245b2e65ad32b7387a2fdfb2c3",
+        "edit": "1df845ef9d1d194edc838170b4bc0bc718c118ba6037f25d6bddd4212eef8824",
+        "wav": "ffa578e2ce0d9e4914c76409152ca758663372fac0e22b3d1c13701a7a053df7",
+        "rgb": "370f9a50be3ceabd85b23a86f0fa9627aa5447ed18c0affd1c00cace2a37a42d"
+      },
+      "master_level": {
+        "lufs": -16.0,
+        "true_peak": -2.5
+      },
+      "gain_db": -2.0,
+      "seconds": 8.475
+    },
+    "3-C": {
+      "frames": 336,
+      "width": 768,
+      "height": 768,
+      "fps": 24,
+      "audio_samples": 672000,
+      "codec_padding": 0,
+      "sha256": "596a004c153c178de6b1a3f225ec846036a5807560623cf6df0bd7691dc3acae",
+      "level": {
+        "lufs": -18.0,
+        "true_peak": -4.5
+      },
+      "timing": 3,
+      "pre_timing": 3,
+      "source_media": {
+        "score": "4177db339a5811f6630842568285dd2d072125245b2e65ad32b7387a2fdfb2c3",
+        "edit": "d4de253d5cf9dbd5ac7448de0c9220335624972a71fe999d9dddb2928df2f258",
+        "wav": "ffa578e2ce0d9e4914c76409152ca758663372fac0e22b3d1c13701a7a053df7",
+        "rgb": "e86aab38f54d02c7072fed988b5af2f1de1703d7ccf2d3ffe2a7bb6d12aaf049"
+      },
+      "master_level": {
+        "lufs": -16.0,
+        "true_peak": -2.5
+      },
+      "gain_db": -2.0,
+      "seconds": 8.65
+    },
+    "3-D": {
+      "frames": 336,
+      "width": 768,
+      "height": 768,
+      "fps": 24,
+      "audio_samples": 672000,
+      "codec_padding": 0,
+      "sha256": "963ccadcd518cd180bdbf8dd4ee3dd66e1f287a1237b279146907ac1fff78f33",
+      "level": {
+        "lufs": -18.0,
+        "true_peak": -4.8
+      },
+      "timing": 3,
+      "pre_timing": 3,
+      "source_media": {
+        "score": "4177db339a5811f6630842568285dd2d072125245b2e65ad32b7387a2fdfb2c3",
+        "edit": "fe044a3131053c226999b666f135aa401bc5986c48227126cdadd2c0d94027a5",
+        "wav": "3fc8de5de0a14a5112f9e98b29bd8e7eff140c84ab86ebbaa5b5810403176cef",
+        "rgb": "3ec927b21a163a9b04d6a8fbb19ee7973993fd8f7f1e0955632fa3a1c19f5a1e"
+      },
+      "master_level": {
+        "lufs": -15.8,
+        "true_peak": -2.5
+      },
+      "gain_db": -2.2,
+      "seconds": 9.022
+    }
+  },
+  "kits": [
+    {
+      "n_items": 4,
+      "n_pairs": 6,
+      "key_sha256": "0c7afd4d73a1da15b6cae13568d411f9fbd9773d0789a925c8c1ae9c58732e57",
+      "criteria": [
+        "craft",
+        "form",
+        "material",
+        "time",
+        "concept",
+        "originality",
+        "finish",
+        "preference"
+      ]
+    },
+    {
+      "n_items": 4,
+      "n_pairs": 6,
+      "key_sha256": "28f1dfa3ee3de690716a22455344833c0e74373594d24e036cbef1f3ec74d0c8",
+      "criteria": [
+        "craft",
+        "form",
+        "material",
+        "time",
+        "concept",
+        "originality",
+        "finish",
+        "preference"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>RENAT · 작품 비교</title>
+<style>
+:root{color-scheme:dark;--ink:#edf0f6;--muted:#aeb9cb;--rule:#414b5a;--aqua:#8eddd2;--human:#f2c46d;--base:#1d2330;--panel:#252d3b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);color:var(--ink);font:15px/1.5 "Segoe UI Variable Text","Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
+header,main,footer{width:min(1180px,93vw);margin:auto}
+header,nav,.row,.actions,footer{display:flex;align-items:center;gap:10px}
+header,footer{justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--rule)}
+.brand{font-size:15px;letter-spacing:.19em;font-weight:750}
+header span,small,.hint,footer{color:var(--muted);font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(398px,1fr);gap:clamp(24px,4vw,60px);padding:24px 0}
+section{min-width:0}
+h1,h2,p{margin:0}
+h1{font-size:clamp(21px,2vw,29px);letter-spacing:-.04em;font-weight:650}
+h2{font-size:19px}
+p{line-height:1.6}
+nav button{min-width:78px}
+button,input,textarea{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;background:var(--panel);border:1px solid var(--rule);padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:600;min-height:40px}
+button:hover:not(:disabled){border-color:var(--ink)}
+button:disabled{opacity:.42;cursor:default}
+button[aria-pressed=true]{color:var(--aqua);border-color:var(--aqua);background:#203c42}
+:focus-visible,input[type=radio]:focus-visible+span{outline:3px solid var(--human);outline-offset:3px}
+.row{justify-content:space-between;margin-bottom:12px}
+#counter{font-size:14px;color:var(--aqua);font-variant-numeric:tabular-nums}
+#screen{aspect-ratio:1;background:black;position:relative;border:1px solid var(--rule);border-radius:5px;isolation:isolate;overflow:hidden;width:100%;margin:auto}
+video{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+video[hidden]{display:none}
+#badge{position:absolute;top:12px;left:14px;pointer-events:none;font-variant-numeric:tabular-nums;color:#dce2eb;font-size:13px;letter-spacing:.05em;background:#171c24c9;padding:3px 9px;border-radius:4px}
+.actions{margin:13px 0 9px}
+.actions>button{flex:1;white-space:nowrap}
+.actions>button:last-child{flex:0 1 auto}
+#intent{margin-bottom:10px;font-size:15px;color:#d8dfea}
+#ratings{margin:13px 0 16px;border-top:1px solid var(--rule)}
+.vote{display:grid;grid-template-columns:minmax(95px,1fr) repeat(4,minmax(45px,.45fr));align-items:center;gap:5px;border-bottom:1px solid var(--rule);padding:6px 0}
+.axis{padding-right:6px;font-weight:600;line-height:1.4}
+.axis small{display:block;font-size:12px;font-weight:400}
+.vote label{position:relative;cursor:pointer}
+.vote input{opacity:0;position:absolute;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.vote label span{display:block;padding:8px 2px;min-height:36px;border:1px solid transparent;border-radius:5px;text-align:center;font-size:14px;color:#d3dbe8;background:var(--panel)}
+.vote input:checked+span{color:var(--human);background:#41392b;border-color:var(--human);font-weight:700}
+.vote input:hover+span{border-color:var(--muted)}
+textarea{resize:vertical;width:100%;background:#171d28;border:1px solid var(--rule);border-radius:5px;padding:9px 11px;min-height:66px;font-size:14px}
+textarea::placeholder{color:#9ba8bd}
+.agree{display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.55;margin:10px 0 8px}
+.agree input{width:18px;height:18px;margin:2px 0;accent-color:var(--human);flex-shrink:0}
+#save{background:var(--human);color:#211d17;border-color:transparent}
+#message{min-height:22px;color:var(--human);font-size:13px}
+#playerError{color:#ffa298}
+footer{flex-wrap:wrap;border-top:1px solid var(--rule);border-bottom:0;gap:4px;margin-bottom:20px}
+#noteLabel{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+#stamp{padding:3px 9px;min-height:30px;color:var(--aqua);font-weight:500;font-size:13px}
+@media(max-width:895px){main{grid-template-columns:1fr;max-width:610px;padding-top:16px;gap:22px}header,footer{max-width:610px}header span{display:none}}
+@media(max-width:480px){body{font-size:14px}.vote{grid-template-columns:minmax(76px,1fr) repeat(4,minmax(38px,.44fr));gap:4px}.axis small{font-size:11px}.vote label span{font-size:13px;min-height:40px;line-height:22px}.actions{gap:6px}.actions>button{padding:8px}header{padding:12px 0}nav button{min-width:64px;padding:6px 11px}.row{gap:6px}#save{padding:7px 10px}#screen{max-height:72svh}}
+</style>
+<header><div><b class="brand">RENAT</b><span>　작품 비교실</span></div><nav aria-label="작품 선택"><button id="first">작품 Ⅰ</button><button id="second">작품 Ⅱ</button></nav></header>
+<main>
+<section aria-labelledby="title">
+  <div class="row"><h1 id="title">두 버전 감상</h1><span id="counter" aria-live="polite"></span></div>
+  <div id="screen">
+    <video id="v0" playsinline controls preload="auto" aria-label="왼쪽 후보"></video>
+    <video id="v1" playsinline controls preload="auto" aria-label="오른쪽 후보" hidden></video>
+    <span id="badge"></span>
+  </div>
+  <div class="actions">
+    <button id="left">왼쪽 듣기</button><button id="right">오른쪽 듣기</button><button id="restart">처음부터</button>
+  </div>
+  <p class="hint">같은 시점에서 전환합니다. 숫자 키 1과 2도 쓸 수 있습니다. 음량을 낮게 시작해 같은 조건에서 감상하세요.</p>
+  <p id="playerError" role="alert"></p>
+</section>
+<section aria-labelledby="judge">
+  <div class="row"><h2 id="judge">어느 쪽이 더 설득력 있나요?</h2><small id="done"></small></div>
+  <p id="intent"></p>
+  <p class="hint">동률은 두 쪽이 비슷할 때, 유보는 판단하기 어려울 때 선택하세요. 같은 작품 안에서만 비교합니다.</p>
+  <div id="ratings"></div>
+  <div id="noteLabel"><label for="reason">이유와 반대 의견 <small>선택</small></label><button id="stamp">현재 시점 넣기</button></div>
+  <textarea id="reason" rows="2" maxlength="600" placeholder="다시 보고 싶은 장면이나 들린 차이를 남겨 주세요. 실명은 쓰지 마세요."></textarea>
+  <div class="actions"><button id="prev">이전 쌍</button><button id="next">다음 쌍</button></div>
+  <label class="agree"><input type="checkbox" id="consent">이 작품의 익명 응답을 RENAT 연구 분석용으로 저장하는 데 동의합니다. 학습이나 공개에 동의하는 항목은 없습니다.</label>
+  <div class="row"><button id="save" disabled>작품 Ⅰ 응답 저장</button><small>기기 내 CSV</small></div>
+  <p role="status" id="message"></p>
+</section>
+</main>
+<footer><span>오프라인 재생 · 자동 전송 없음 · 새로고침하면 저장하지 않은 응답은 사라집니다.</span><span>768 × 768　24 fps　스테레오</span></footer>
+<script>
+'use strict'
+const sets = __PAIR_DATA__
+const get = id => document.getElementById(id)
+const axes = [['기술 완성도','소리와 화면의 안정성'],['구성','흐름과 전체 균형'],['재료','음색·형상·빛'],['시간','리듬과 움직임'],['개념','의도의 전달'],['독창성','느껴지는 새로움'],['마감','섬세함과 끝맺음'],['개인 선호','다시 보고 싶은 쪽']]
+const values = ['left','right','tie','skip'], names = ['왼쪽','오른쪽','동률','유보']
+const clips = [get('v0'),get('v1')]
+const id = 'r'+Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>x.toString(16).padStart(2,'0')).join('')
+let group = 0, side = 0, version = 0
+const current = () => sets[group]
+const pair = () => current().pairs[current().index]
+const complete = p => p.vote.every(v => v !== '')
+const used = p => p.note.trim() || p.vote.some(Boolean)
+for (const s of sets) {
+  s.index=0
+  s.consent=false
+  for(const p of s.pairs){p.vote=Array(axes.length).fill('');p.note='';p.watched=[false,false]}
+}
+function state() {
+  const s=current()
+  const n=s.pairs.filter(complete).length
+  get('done').textContent=n+'쌍 작성'
+  get('save').disabled=!s.consent || !s.pairs.some(p=>complete(p) && p.vote.some(v=>v!=='skip'))
+  get('message').textContent=''
+}
+function shown() {
+  for(let i=0;i<2;i++){
+    clips[i].hidden=i!==side
+    get(values[i]).setAttribute('aria-pressed',String(side===i))
+  }
+  get('badge').textContent=names[side]+' 후보'
+}
+function display() {
+  version++
+  clips.forEach(v=>v.pause())
+  side=0
+  const s=current(), p=pair()
+  get('playerError').textContent=''
+  get('first').setAttribute('aria-pressed',String(group===0))
+  get('second').setAttribute('aria-pressed',String(group===1))
+  get('title').textContent='작품 '+s.mark+'  /  두 버전 감상'
+  get('counter').textContent=(s.index+1)+' / '+s.pairs.length+'쌍'
+  get('intent').textContent=group===0?'소리가 닿는 순간 빛이 함께 열리는 장면을 의도했습니다.':'소리 뒤에 색과 움직임이 조금 늦게 남는 장면을 의도했습니다.'
+  get('prev').disabled=s.index===0
+  get('next').disabled=s.index===s.pairs.length-1
+  get('consent').checked=s.consent
+  get('save').textContent='작품 '+s.mark+' 응답 저장'
+  get('reason').value=p.note
+  const list=get('ratings')
+  list.replaceChildren()
+  axes.forEach(([title,description],idx)=>{
+    const row=document.createElement('div')
+    row.className='vote'
+    row.role='radiogroup'
+    row.setAttribute('aria-label',title)
+    const head=document.createElement('div')
+    head.className='axis'
+    head.textContent=title
+    const d=document.createElement('small')
+    d.textContent=description
+    head.appendChild(d)
+    row.appendChild(head)
+    values.forEach((value,k)=>{
+      const label=document.createElement('label'), radio=document.createElement('input'), text=document.createElement('span')
+      radio.type='radio'
+      radio.name='axis'+idx
+      radio.value=value
+      radio.checked=p.vote[idx]===value
+      radio.onchange=()=>{p.vote[idx]=value;state()}
+      text.textContent=names[k]
+      label.append(radio,text)
+      row.appendChild(label)
+    })
+    list.appendChild(row)
+  })
+  clips.forEach((v,i)=>{
+    v.src=s.label+'/'+p.files[i]
+    v.load()
+    v.onplaying=()=>{if(side===i)p.watched[i]=true;else v.pause()}
+    v.onerror=()=>{get('playerError').textContent='동영상을 열 수 없습니다. 전체 압축을 풀고 브라우저에서 열어 주세요.'}
+  })
+  shown()
+  state()
+}
+async function play(i,restart=false) {
+  const tick=++version, was=clips[side], time=restart||was.ended?0:was.currentTime
+  was.pause()
+  side=i
+  shown()
+  const v=clips[i]
+  v.volume=was.volume
+  v.muted=was.muted
+  v.playbackRate=was.playbackRate
+  try{
+    if(v.readyState<1) await new Promise((ok,fail)=>{
+      v.addEventListener('loadedmetadata',ok,{once:true})
+      v.addEventListener('error',fail,{once:true})
+    })
+    if(tick!==version)return
+    v.currentTime=time
+    await v.play()
+  }catch(e){
+    if(tick===version)get('playerError').textContent='재생이 보류됐습니다. 화면의 재생 버튼을 눌러 주세요.'
+  }
+}
+get('left').onclick=()=>play(0)
+get('right').onclick=()=>play(1)
+get('restart').onclick=()=>play(side,true)
+get('prev').onclick=()=>{current().index--;display()}
+get('next').onclick=()=>{current().index++;display()}
+get('first').onclick=()=>{group=0;display()}
+get('second').onclick=()=>{group=1;display()}
+get('reason').oninput=e=>{pair().note=e.target.value;state()}
+get('stamp').onclick=()=>{
+  const t=get('reason')
+  t.value=(t.value+' ['+names[side]+' '+clips[side].currentTime.toFixed(2)+'초] ').slice(0,t.maxLength)
+  pair().note=t.value
+  t.focus()
+}
+get('consent').onchange=e=>{current().consent=e.target.checked;state()}
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat||e.target.matches('textarea,input,video'))return
+  if(e.key==='1'||e.key==='2')play(Number(e.key)-1)
+})
+function field(value){
+  const raw=String(value)
+  return '"'+(/^\s*[=+@-]/.test(raw)?"'":"")+raw.replaceAll('"','""')+'"'
+}
+get('save').onclick=()=>{
+  const s=current()
+  if(!s.consent)return
+  const rows=[[...s.header,'note']]
+  for(const [n,p] of s.pairs.entries()){
+    if(!used(p))continue
+    if(!complete(p)){get('message').textContent=(n+1)+'번째 쌍에 빈 항목이 있습니다. 판단하기 어려우면 유보를 선택하세요.';return}
+    if(!p.vote.some(v=>v!=='skip'))continue
+    if(!p.watched.every(Boolean)){get('message').textContent=(n+1)+'번째 쌍의 두 영상을 모두 재생해 주세요.';return}
+    rows.push([p.id,...p.files,...p.vote,id,'yes',p.note])
+  }
+  if(rows.length<2)return
+  const csv='\ufeff'+rows.map(row=>row.map(field).join(',')).join('\r\n')+'\r\n'
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}))
+  a.download='RENAT-'+s.label+'-'+id+'.csv'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),15000)
+  get('message').textContent='작품 '+s.mark+' 응답 '+(rows.length-1)+'쌍의 다운로드를 요청했습니다. 자동 전송은 없습니다.'
+}
+display()
+</script>
+</html>

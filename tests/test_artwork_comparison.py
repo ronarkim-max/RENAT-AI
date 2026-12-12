@@ -1,6 +1,7 @@
 """Synthetic ballots and pixels only, never a judgment on an artwork."""
 import csv
 import json
+import random
 from pathlib import Path
 import tempfile
 import unittest
@@ -82,3 +83,15 @@ class Comparison(unittest.TestCase):
         self.assertEqual(return_score(np.array([.12, .10])), return_score(np.array([.12, .98])))
         with self.assertRaises(ValueError):
             return_score(np.array([.2, np.nan]))
+
+    def test_rounds_never_show_one_condition_only_on_one_side_for_four_arms(self):
+        for seed in range(30):
+            for n in range(2, 13):
+                pairs = corpus.comparison_rounds(list(range(n)), random.Random(seed))
+                self.assertEqual(len(pairs), n*(n-1)//2)
+                self.assertEqual(len(set(tuple(sorted(p)) for p in pairs)), len(pairs))
+                for i in range(n):
+                    self.assertLessEqual(abs(sum(a == i for a, b in pairs)-sum(b == i for a, b in pairs)), 1)
+                for j in range(0, len(pairs), n//2):
+                    block = pairs[j:j+n//2]
+                    self.assertEqual(len({x for p in block for x in p}), 2*(n//2))

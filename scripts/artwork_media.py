@@ -121,7 +121,8 @@ def run(study, edition, output):
                 or len({(v["width"], v["height"], v["frames"], v["fps"]) for v in these}) != 1
                 or these[0]["source_media"]["rgb"] != these[1]["source_media"]["rgb"]):
             raise ContractError("non-equivalent presentation")
-        kit = blind_kit(items, output/label, seed=secrets.randbits(128), criteria=CRITERIA, allow_abstain=True)
+        kit = blind_kit(items, output/label, seed=secrets.randbits(128), criteria=CRITERIA, allow_abstain=True,
+                        balanced_order=True)
         report["kits"].append(kit)
     write(output/"measurements.json", report)
 
