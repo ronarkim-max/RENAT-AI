@@ -1,5 +1,8 @@
 # 현재 작업 — 2026-12-11 (외부 성과 우선 개편)
 
+## 2026-12-12 — 실질 융합 우선 및 Unreal 기술 흡수
+[공동 기술 지도](https://github.com/ronarkim-max/Renat-table-v2/blob/main/docs/UNREAL_TECHNOLOGY_ABSORPTION.md)와 [AGENTS](AGENTS.md)의 단일 RENAT 통합 원칙을 적용한다. 외부 모델·연구·코드·가중치의 허용된 흡수/내재화와 공통 표현·관측·실행의 연결을 우선한다. 실제 Table의 capability를 활용하고 별도 엔진/상태/라우터를 만들지 않는다. 외부 기술 나열이 아니라 미지 창작 능력·전문 품질·총자원 및 신경망 자체 향상으로 판단한다. 중단된 연구 재개/새 설치/비용/가중치 변경 명령 아님.
+
 ## 2026-12-12 — 외부 성과 흡수 우선 재정렬 (최신 사용자 지시)
 [AGENTS](AGENTS.md)와 [병목별 적용 지도](research/development-plan/TECHNOLOGY_PORTFOLIO.md#2026-12-12--병목-재정렬-외부-성과-흡수와-잔여-연구)를 우선한다. 진행 중인 유효 연구를 보존하되 반복 자체 학습/구현의 다음 안전한 경계에서 공개 통합 구현·가중치·데이터·레시피 등으로 대체·가속할 수 있는지 판단하고 실제 흡수/융합으로 전환한다. 모델 크기 자체보다 실제 창작 지능·품질 대비 총자원·일반화·독자성. Claude/Codex의 활성 브랜치에서 오래된 Clean Start 지침을 사용하지 않는다. 별도 시스템/고정 연구 목록/새 승인 없음. 기존 지각 [PR #2](https://github.com/ronarkim-max/RENAT-AI/pull/2), 예술 판단 [PR #4](https://github.com/ronarkim-max/RENAT-AI/pull/4)는 목표 및 참고 자료이며 방법은 근거로 선택한다.
 
