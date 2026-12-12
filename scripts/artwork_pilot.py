@@ -43,8 +43,9 @@ def render(root, name, source, edit=None, size=160):
         subprocess.run(["node", str(runner), str(directory), str(score_file), str(delta), "eye", str(size), str(size)],
                        cwd=root, env=env, stdout=f, stderr=subprocess.STDOUT, check=True, timeout=360)
     trace, receipt = art.read_study(directory)
-    assert receipt["media"]["score"] == sha256_bytes(source.encode())
-    assert receipt["media"]["edit"] == (sha256_bytes(edit.encode()) if edit else None)
+    if (receipt["media"]["score"] != sha256_bytes(source.encode()) or
+            receipt["media"]["edit"] != (sha256_bytes(edit.encode()) if edit else None)):
+        raise art.ContractError("rendered a different candidate")
     print(name, receipt["ms"]["total"], receipt["sound"]["integrated_lufs"], receipt["sound"]["batchPeakError"], flush=True)
     return trace, receipt
 
@@ -113,9 +114,11 @@ def run(root):
     started = perf_counter()
     registry = ExperienceRegistry(root/"experience.jsonl")
     report = {"scope": "development only. No preference, professional or originality ratings.", "scenes": []}
-    ref, rr = render(root, "calibration", score("reference", 0))
+    reference = score("reference", 0)
+    _, rr = render(root, "calibration", reference)
     report["calibration"] = evidence(rr)
-    art.record_calibration(registry, ref, rr, "reference",
+    art.record_calibration(registry, root/"calibration", "reference",
+                           expected_score=sha256_bytes(reference.encode()),
                            rights=dict(license="self-generated", consent=True, uses=["analysis", "train"]))
     models = [art.train(registry, s) for s in SEEDS]
     net = models[0][0]
@@ -168,8 +171,9 @@ def run(root):
         write(root/("scene-"+str(i)+".json"), scene)
     report.update(entries=registry.verify(), manifest=registry.training_manifest(), families=registry.leak_audit(),
                   seconds=round(perf_counter()-started, 4))
-    assert report["manifest"]["records"] == report["models"][0]["inputs"]
-    assert art.train(registry, SEEDS[0])[1]["sha256"] == net.param_hash()
+    if (report["manifest"]["records"] != report["models"][0]["inputs"] or
+            art.train(registry, SEEDS[0])[1]["sha256"] != net.param_hash()):
+        raise art.ContractError("model or training input changed after evaluation")
     report["registry_file"] = sha256_file(root/"experience.jsonl")
     write(root/"results.json", report)
     if any(s["errors"] for s in report["scenes"]):

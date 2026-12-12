@@ -1,0 +1,36 @@
+[
+  {
+    "scene": "0",
+    "control": {
+      "score": "e83a4e246825b240532ef2ff270a145f5e6ad3d00aa15590dd05f62bffe77c82",
+      "edit": "c654b5aee7879abd05f35c1fa147bb4079dbfa38320b4e40999c35c654b23eaa",
+      "wav": "adb574c57b79a53deca6f35ef3ab5ad2179c9c72968f3a207b5c903562d8e554",
+      "rgb": "7562c988f29cff531f069baa9ba776c78fb730d9b55d2bba834b2fed16fc17de"
+    },
+    "measured": {
+      "score": "e83a4e246825b240532ef2ff270a145f5e6ad3d00aa15590dd05f62bffe77c82",
+      "edit": "6c51e6b3756b008fd2d1357c22f9cf381380afa44eb0b4e43c09441bb61cf537",
+      "wav": "adb574c57b79a53deca6f35ef3ab5ad2179c9c72968f3a207b5c903562d8e554",
+      "rgb": "7562c988f29cff531f069baa9ba776c78fb730d9b55d2bba834b2fed16fc17de"
+    },
+    "same_sound": true,
+    "same_screen": true
+  },
+  {
+    "scene": "3",
+    "control": {
+      "score": "4177db339a5811f6630842568285dd2d072125245b2e65ad32b7387a2fdfb2c3",
+      "edit": "da020a0abdac44a786bf535ce384ded87d3d4bbf46d6b17b0424aa0e33919b78",
+      "wav": "3fc8de5de0a14a5112f9e98b29bd8e7eff140c84ab86ebbaa5b5810403176cef",
+      "rgb": "99fdf25c84cbe521e3d319733de7e378d90f1524a3420a08c81e415d7a40a65e"
+    },
+    "measured": {
+      "score": "4177db339a5811f6630842568285dd2d072125245b2e65ad32b7387a2fdfb2c3",
+      "edit": "fe044a3131053c226999b666f135aa401bc5986c48227126cdadd2c0d94027a5",
+      "wav": "3fc8de5de0a14a5112f9e98b29bd8e7eff140c84ab86ebbaa5b5810403176cef",
+      "rgb": "99fdf25c84cbe521e3d319733de7e378d90f1524a3420a08c81e415d7a40a65e"
+    },
+    "same_sound": true,
+    "same_screen": true
+  }
+]

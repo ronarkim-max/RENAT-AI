@@ -1,0 +1,4502 @@
+{
+  "model": "d6d31dfc4fa03f405695e59123d470b2968846b372c83a5ffa3a69fcc561e032",
+  "changes": {
+    "exploratory": {
+      "summary": {
+        "whole": {
+          "keep": 8,
+          "abstain": 5,
+          "propose": 11
+        },
+        "sections": {
+          "abstain": 24
+        }
+      },
+      "observations": [
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 96,
+          "shift": -6,
+          "whole": {
+            "action": "keep",
+            "delta": 0,
+            "reason": "within-one-frame"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": -6,
+              "match": 0.920607
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": -6,
+              "match": 0.959583
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 0,
+              "match": 0.644223
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 0,
+              "match": 0.946781
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 0,
+              "match": 0.936674
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 0,
+              "match": 0.959731
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 0,
+              "match": 0.959592
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 0,
+              "match": 0.966217
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 0,
+              "match": 0.952557
+            },
+            {
+              "start": 288,
+              "end": 352,
+              "lag": 0,
+              "match": 0.903544
+            },
+            {
+              "start": 320,
+              "end": 384,
+              "lag": 0,
+              "match": 0.913831
+            }
+          ]
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 96,
+          "shift": -4,
+          "whole": {
+            "action": "keep",
+            "delta": 0,
+            "reason": "within-one-frame"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": -4,
+              "match": 0.920607
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": -4,
+              "match": 0.959583
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 0,
+              "match": 0.590034
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 0,
+              "match": 0.946781
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 0,
+              "match": 0.936674
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 0,
+              "match": 0.959731
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 0,
+              "match": 0.959592
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 0,
+              "match": 0.966217
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 0,
+              "match": 0.952557
+            },
+            {
+              "start": 288,
+              "end": 352,
+              "lag": 0,
+              "match": 0.903544
+            },
+            {
+              "start": 320,
+              "end": 384,
+              "lag": 0,
+              "match": 0.913831
+            }
+          ]
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 96,
+          "shift": 3,
+          "whole": {
+            "action": "keep",
+            "delta": 0,
+            "reason": "within-one-frame"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 3,
+              "match": 0.920607
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 3,
+              "match": 0.959583
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 0,
+              "match": 0.590664
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 0,
+              "match": 0.946781
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 0,
+              "match": 0.936674
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 0,
+              "match": 0.959731
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 0,
+              "match": 0.959592
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 0,
+              "match": 0.966217
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 0,
+              "match": 0.952557
+            },
+            {
+              "start": 288,
+              "end": 352,
+              "lag": 0,
+              "match": 0.903544
+            },
+            {
+              "start": 320,
+              "end": 384,
+              "lag": 0,
+              "match": 0.913831
+            }
+          ]
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 96,
+          "shift": 5,
+          "whole": {
+            "action": "keep",
+            "delta": 0,
+            "reason": "within-one-frame"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 5,
+              "match": 0.920607
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 5,
+              "match": 0.959583
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 0,
+              "match": 0.590664
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 0,
+              "match": 0.946781
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 0,
+              "match": 0.936674
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 0,
+              "match": 0.959731
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 0,
+              "match": 0.959592
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 0,
+              "match": 0.966217
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 0,
+              "match": 0.952557
+            },
+            {
+              "start": 288,
+              "end": 352,
+              "lag": 0,
+              "match": 0.903544
+            },
+            {
+              "start": 320,
+              "end": 384,
+              "lag": 0,
+              "match": 0.913831
+            }
+          ]
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 192,
+          "shift": -6,
+          "whole": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": []
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 192,
+          "shift": -4,
+          "whole": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": []
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 192,
+          "shift": 3,
+          "whole": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": []
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 192,
+          "shift": 5,
+          "whole": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": []
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 288,
+          "shift": -6,
+          "whole": {
+            "action": "propose",
+            "delta": 6,
+            "reason": "picture-early"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": -6,
+              "match": 0.920607
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": -6,
+              "match": 0.959583
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": -6,
+              "match": 0.949838
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": -6,
+              "match": 0.946781
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": -6,
+              "match": 0.936674
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": -6,
+              "match": 0.959731
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": -6,
+              "match": 0.959592
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": -6,
+              "match": 0.966217
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": -6,
+              "match": 0.718749
+            },
+            {
+              "start": 288,
+              "end": 352,
+              "lag": 0,
+              "match": 0.903544
+            },
+            {
+              "start": 320,
+              "end": 384,
+              "lag": 0,
+              "match": 0.913831
+            }
+          ]
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 288,
+          "shift": -4,
+          "whole": {
+            "action": "propose",
+            "delta": 4,
+            "reason": "picture-early"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": -4,
+              "match": 0.920607
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": -4,
+              "match": 0.959583
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": -4,
+              "match": 0.949838
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": -4,
+              "match": 0.946781
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": -4,
+              "match": 0.936674
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": -4,
+              "match": 0.959731
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": -4,
+              "match": 0.959592
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": -4,
+              "match": 0.966217
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": -4,
+              "match": 0.702375
+            },
+            {
+              "start": 288,
+              "end": 352,
+              "lag": 0,
+              "match": 0.903544
+            },
+            {
+              "start": 320,
+              "end": 384,
+              "lag": 0,
+              "match": 0.913831
+            }
+          ]
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 288,
+          "shift": 3,
+          "whole": {
+            "action": "propose",
+            "delta": -3,
+            "reason": "picture-late"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 3,
+              "match": 0.920607
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 3,
+              "match": 0.959583
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 3,
+              "match": 0.949838
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 3,
+              "match": 0.946781
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 3,
+              "match": 0.936674
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 3,
+              "match": 0.959731
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 3,
+              "match": 0.959592
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 3,
+              "match": 0.966217
+            },
+            {
+              "start": 288,
+              "end": 352,
+              "lag": 0,
+              "match": 0.903544
+            },
+            {
+              "start": 320,
+              "end": 384,
+              "lag": 0,
+              "match": 0.913831
+            }
+          ]
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 288,
+          "shift": 5,
+          "whole": {
+            "action": "propose",
+            "delta": -5,
+            "reason": "picture-late"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 5,
+              "match": 0.920607
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 5,
+              "match": 0.959583
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 5,
+              "match": 0.949838
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 5,
+              "match": 0.946781
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 5,
+              "match": 0.936674
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 5,
+              "match": 0.959731
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 5,
+              "match": 0.959592
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 5,
+              "match": 0.966217
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 5,
+              "match": 0.523696
+            },
+            {
+              "start": 288,
+              "end": 352,
+              "lag": 0,
+              "match": 0.903544
+            },
+            {
+              "start": 320,
+              "end": 384,
+              "lag": 0,
+              "match": 0.913831
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 84,
+          "shift": -6,
+          "whole": {
+            "action": "keep",
+            "delta": 0,
+            "reason": "within-one-frame"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": -3,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": -3,
+              "match": 0.943503
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 3,
+              "match": 0.735803
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 3,
+              "match": 0.920551
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 3,
+              "match": 0.970479
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 3,
+              "match": 0.990373
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 3,
+              "match": 0.988868
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 3,
+              "match": 0.933036
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.976069
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 84,
+          "shift": -4,
+          "whole": {
+            "action": "keep",
+            "delta": 0,
+            "reason": "within-one-frame"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": -1,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": -1,
+              "match": 0.858273
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 3,
+              "match": 0.735803
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 3,
+              "match": 0.920551
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 3,
+              "match": 0.970479
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 3,
+              "match": 0.990373
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 3,
+              "match": 0.988868
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 3,
+              "match": 0.933036
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.976069
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 84,
+          "shift": 3,
+          "whole": {
+            "action": "keep",
+            "delta": 0,
+            "reason": "within-one-frame"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 6,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 6,
+              "match": 0.697469
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 3,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 3,
+              "match": 0.920551
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 3,
+              "match": 0.970479
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 3,
+              "match": 0.990373
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 3,
+              "match": 0.988868
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 3,
+              "match": 0.933036
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.976069
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 84,
+          "shift": 5,
+          "whole": {
+            "action": "keep",
+            "delta": 0,
+            "reason": "within-one-frame"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 8,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 8,
+              "match": 0.697469
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 3,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 3,
+              "match": 0.920551
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 3,
+              "match": 0.970479
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 3,
+              "match": 0.990373
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 3,
+              "match": 0.988868
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 3,
+              "match": 0.933036
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.976069
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 168,
+          "shift": -6,
+          "whole": {
+            "action": "propose",
+            "delta": 6,
+            "reason": "picture-early"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": -3,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": -3,
+              "match": 0.943503
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": -3,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": -3,
+              "match": 0.920551
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": -3,
+              "match": 0.80858
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 3,
+              "match": 0.990373
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 3,
+              "match": 0.988868
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 3,
+              "match": 0.933036
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.976069
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 168,
+          "shift": -4,
+          "whole": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": []
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 168,
+          "shift": 3,
+          "whole": {
+            "action": "propose",
+            "delta": -3,
+            "reason": "picture-late"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 6,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 6,
+              "match": 0.943503
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 6,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 6,
+              "match": 0.920551
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 6,
+              "match": 0.661019
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 3,
+              "match": 0.990373
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 3,
+              "match": 0.988868
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 3,
+              "match": 0.933036
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.976069
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 168,
+          "shift": 5,
+          "whole": {
+            "action": "propose",
+            "delta": -5,
+            "reason": "picture-late"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 8,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 8,
+              "match": 0.943503
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 8,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 8,
+              "match": 0.920551
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 8,
+              "match": 0.661019
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 3,
+              "match": 0.990373
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 3,
+              "match": 0.988868
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 3,
+              "match": 0.933036
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.976069
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 252,
+          "shift": -6,
+          "whole": {
+            "action": "propose",
+            "delta": 6,
+            "reason": "picture-early"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": -3,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": -3,
+              "match": 0.943503
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": -3,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": -3,
+              "match": 0.920551
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": -3,
+              "match": 0.970479
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": -3,
+              "match": 0.990373
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": -3,
+              "match": 0.988868
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 3,
+              "match": 0.840074
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.976069
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 252,
+          "shift": -4,
+          "whole": {
+            "action": "propose",
+            "delta": 4,
+            "reason": "picture-early"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": -1,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": -1,
+              "match": 0.943503
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": -1,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": -1,
+              "match": 0.920551
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": -1,
+              "match": 0.970479
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": -1,
+              "match": 0.990373
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": -1,
+              "match": 0.988868
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 3,
+              "match": 0.840211
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.976069
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 252,
+          "shift": 3,
+          "whole": {
+            "action": "propose",
+            "delta": -3,
+            "reason": "picture-late"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 6,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 6,
+              "match": 0.943503
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 6,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 6,
+              "match": 0.920551
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 6,
+              "match": 0.970479
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 6,
+              "match": 0.990373
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 6,
+              "match": 0.988868
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 3,
+              "match": 0.743671
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.976069
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 252,
+          "shift": 5,
+          "whole": {
+            "action": "propose",
+            "delta": -5,
+            "reason": "picture-late"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 8,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 8,
+              "match": 0.943503
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 8,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 8,
+              "match": 0.920551
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 8,
+              "match": 0.970479
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 8,
+              "match": 0.990373
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 8,
+              "match": 0.988868
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 3,
+              "match": 0.743671
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.976069
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        }
+      ]
+    },
+    "new_combinations": {
+      "summary": {
+        "whole": {
+          "keep": 14,
+          "abstain": 2,
+          "propose": 16
+        },
+        "sections": {
+          "abstain": 32
+        }
+      },
+      "observations": [
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 76,
+          "shift": -5,
+          "whole": {
+            "action": "keep",
+            "delta": 0,
+            "reason": "within-one-frame"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": -5,
+              "match": 0.920607
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": -5,
+              "match": 0.819813
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 0,
+              "match": 0.879678
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 0,
+              "match": 0.946781
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 0,
+              "match": 0.936674
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 0,
+              "match": 0.959731
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 0,
+              "match": 0.959592
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 0,
+              "match": 0.966217
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 0,
+              "match": 0.952557
+            },
+            {
+              "start": 288,
+              "end": 352,
+              "lag": 0,
+              "match": 0.903544
+            },
+            {
+              "start": 320,
+              "end": 384,
+              "lag": 0,
+              "match": 0.913831
+            }
+          ]
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 76,
+          "shift": -3,
+          "whole": {
+            "action": "keep",
+            "delta": 0,
+            "reason": "within-one-frame"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": -3,
+              "match": 0.920607
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": -3,
+              "match": 0.819813
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 0,
+              "match": 0.885319
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 0,
+              "match": 0.946781
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 0,
+              "match": 0.936674
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 0,
+              "match": 0.959731
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 0,
+              "match": 0.959592
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 0,
+              "match": 0.966217
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 0,
+              "match": 0.952557
+            },
+            {
+              "start": 288,
+              "end": 352,
+              "lag": 0,
+              "match": 0.903544
+            },
+            {
+              "start": 320,
+              "end": 384,
+              "lag": 0,
+              "match": 0.913831
+            }
+          ]
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 76,
+          "shift": 2,
+          "whole": {
+            "action": "keep",
+            "delta": 0,
+            "reason": "within-one-frame"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 2,
+              "match": 0.920607
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 2,
+              "match": 0.624288
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 0,
+              "match": 0.949838
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 0,
+              "match": 0.946781
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 0,
+              "match": 0.936674
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 0,
+              "match": 0.959731
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 0,
+              "match": 0.959592
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 0,
+              "match": 0.966217
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 0,
+              "match": 0.952557
+            },
+            {
+              "start": 288,
+              "end": 352,
+              "lag": 0,
+              "match": 0.903544
+            },
+            {
+              "start": 320,
+              "end": 384,
+              "lag": 0,
+              "match": 0.913831
+            }
+          ]
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 76,
+          "shift": 4,
+          "whole": {
+            "action": "keep",
+            "delta": 0,
+            "reason": "within-one-frame"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 4,
+              "match": 0.920607
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 4,
+              "match": 0.515409
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 0,
+              "match": 0.949838
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 0,
+              "match": 0.946781
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 0,
+              "match": 0.936674
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 0,
+              "match": 0.959731
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 0,
+              "match": 0.959592
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 0,
+              "match": 0.966217
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 0,
+              "match": 0.952557
+            },
+            {
+              "start": 288,
+              "end": 352,
+              "lag": 0,
+              "match": 0.903544
+            },
+            {
+              "start": 320,
+              "end": 384,
+              "lag": 0,
+              "match": 0.913831
+            }
+          ]
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 144,
+          "shift": -5,
+          "whole": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": []
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 144,
+          "shift": -3,
+          "whole": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": []
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 144,
+          "shift": 2,
+          "whole": {
+            "action": "keep",
+            "delta": 0,
+            "reason": "within-one-frame"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 2,
+              "match": 0.920607
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 2,
+              "match": 0.959583
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 2,
+              "match": 0.949838
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 2,
+              "match": 0.821104
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 0,
+              "match": 0.694363
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 0,
+              "match": 0.959731
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 0,
+              "match": 0.959592
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 0,
+              "match": 0.966217
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 0,
+              "match": 0.952557
+            },
+            {
+              "start": 288,
+              "end": 352,
+              "lag": 0,
+              "match": 0.903544
+            },
+            {
+              "start": 320,
+              "end": 384,
+              "lag": 0,
+              "match": 0.913831
+            }
+          ]
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 144,
+          "shift": 4,
+          "whole": {
+            "action": "keep",
+            "delta": 0,
+            "reason": "within-one-frame"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 4,
+              "match": 0.920607
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 4,
+              "match": 0.959583
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 4,
+              "match": 0.949838
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 4,
+              "match": 0.835259
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 0,
+              "match": 0.638563
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 0,
+              "match": 0.959731
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 0,
+              "match": 0.959592
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 0,
+              "match": 0.966217
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 0,
+              "match": 0.952557
+            },
+            {
+              "start": 288,
+              "end": 352,
+              "lag": 0,
+              "match": 0.903544
+            },
+            {
+              "start": 320,
+              "end": 384,
+              "lag": 0,
+              "match": 0.913831
+            }
+          ]
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 240,
+          "shift": -5,
+          "whole": {
+            "action": "propose",
+            "delta": 5,
+            "reason": "picture-early"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": -5,
+              "match": 0.920607
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": -5,
+              "match": 0.959583
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": -5,
+              "match": 0.949838
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": -5,
+              "match": 0.946781
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": -5,
+              "match": 0.936674
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": -5,
+              "match": 0.959731
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": -5,
+              "match": 0.900197
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 0,
+              "match": 0.848485
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 0,
+              "match": 0.952557
+            },
+            {
+              "start": 288,
+              "end": 352,
+              "lag": 0,
+              "match": 0.903544
+            },
+            {
+              "start": 320,
+              "end": 384,
+              "lag": 0,
+              "match": 0.913831
+            }
+          ]
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 240,
+          "shift": -3,
+          "whole": {
+            "action": "propose",
+            "delta": 3,
+            "reason": "picture-early"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": -3,
+              "match": 0.920607
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": -3,
+              "match": 0.959583
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": -3,
+              "match": 0.949838
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": -3,
+              "match": 0.946781
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": -3,
+              "match": 0.936674
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": -3,
+              "match": 0.959731
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": -3,
+              "match": 0.792133
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 0,
+              "match": 0.813911
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 0,
+              "match": 0.952557
+            },
+            {
+              "start": 288,
+              "end": 352,
+              "lag": 0,
+              "match": 0.903544
+            },
+            {
+              "start": 320,
+              "end": 384,
+              "lag": 0,
+              "match": 0.913831
+            }
+          ]
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 240,
+          "shift": 2,
+          "whole": {
+            "action": "propose",
+            "delta": -2,
+            "reason": "picture-late"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 2,
+              "match": 0.920607
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 2,
+              "match": 0.959583
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 2,
+              "match": 0.949838
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 2,
+              "match": 0.946781
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 2,
+              "match": 0.936674
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 2,
+              "match": 0.959731
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 2,
+              "match": 0.584473
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 0,
+              "match": 0.966217
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 0,
+              "match": 0.952557
+            },
+            {
+              "start": 288,
+              "end": 352,
+              "lag": 0,
+              "match": 0.903544
+            },
+            {
+              "start": 320,
+              "end": 384,
+              "lag": 0,
+              "match": 0.913831
+            }
+          ]
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 240,
+          "shift": 4,
+          "whole": {
+            "action": "propose",
+            "delta": -4,
+            "reason": "picture-late"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 4,
+              "match": 0.920607
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 4,
+              "match": 0.959583
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 4,
+              "match": 0.949838
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 4,
+              "match": 0.946781
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 4,
+              "match": 0.936674
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 4,
+              "match": 0.959731
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 4,
+              "match": 0.59271
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 0,
+              "match": 0.966217
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 0,
+              "match": 0.952557
+            },
+            {
+              "start": 288,
+              "end": 352,
+              "lag": 0,
+              "match": 0.903544
+            },
+            {
+              "start": 320,
+              "end": 384,
+              "lag": 0,
+              "match": 0.913831
+            }
+          ]
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 307,
+          "shift": -5,
+          "whole": {
+            "action": "propose",
+            "delta": 5,
+            "reason": "picture-early"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": -5,
+              "match": 0.920607
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": -5,
+              "match": 0.959583
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": -5,
+              "match": 0.949838
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": -5,
+              "match": 0.946781
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": -5,
+              "match": 0.936674
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": -5,
+              "match": 0.959731
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": -5,
+              "match": 0.959592
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": -5,
+              "match": 0.966217
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": -5,
+              "match": 0.952557
+            },
+            {
+              "start": 288,
+              "end": 352,
+              "lag": 0,
+              "match": 0.746351
+            },
+            {
+              "start": 320,
+              "end": 384,
+              "lag": 0,
+              "match": 0.913831
+            }
+          ]
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 307,
+          "shift": -3,
+          "whole": {
+            "action": "propose",
+            "delta": 3,
+            "reason": "picture-early"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": -3,
+              "match": 0.920607
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": -3,
+              "match": 0.959583
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": -3,
+              "match": 0.949838
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": -3,
+              "match": 0.946781
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": -3,
+              "match": 0.936674
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": -3,
+              "match": 0.959731
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": -3,
+              "match": 0.959592
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": -3,
+              "match": 0.966217
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": -3,
+              "match": 0.947763
+            },
+            {
+              "start": 288,
+              "end": 352,
+              "lag": 0,
+              "match": 0.760179
+            },
+            {
+              "start": 320,
+              "end": 384,
+              "lag": 0,
+              "match": 0.913831
+            }
+          ]
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 307,
+          "shift": 2,
+          "whole": {
+            "action": "propose",
+            "delta": -2,
+            "reason": "picture-late"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 2,
+              "match": 0.920607
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 2,
+              "match": 0.959583
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 2,
+              "match": 0.949838
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 2,
+              "match": 0.946781
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 2,
+              "match": 0.936674
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 2,
+              "match": 0.959731
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 2,
+              "match": 0.959592
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 2,
+              "match": 0.966217
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 2,
+              "match": 0.952557
+            },
+            {
+              "start": 288,
+              "end": 352,
+              "lag": 0,
+              "match": 0.789335
+            },
+            {
+              "start": 320,
+              "end": 384,
+              "lag": 0,
+              "match": 0.913831
+            }
+          ]
+        },
+        {
+          "id": 0,
+          "source": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f",
+          "frames": 384,
+          "cut": 307,
+          "shift": 4,
+          "whole": {
+            "action": "propose",
+            "delta": -4,
+            "reason": "picture-late"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 4,
+              "match": 0.920607
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 4,
+              "match": 0.959583
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 4,
+              "match": 0.949838
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 4,
+              "match": 0.946781
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 4,
+              "match": 0.936674
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 4,
+              "match": 0.959731
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 4,
+              "match": 0.959592
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 4,
+              "match": 0.966217
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 4,
+              "match": 0.967653
+            },
+            {
+              "start": 288,
+              "end": 352,
+              "lag": 0,
+              "match": 0.840611
+            },
+            {
+              "start": 320,
+              "end": 384,
+              "lag": 0,
+              "match": 0.913831
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 67,
+          "shift": -5,
+          "whole": {
+            "action": "keep",
+            "delta": 0,
+            "reason": "within-one-frame"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": -2,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": -2,
+              "match": 0.713719
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 3,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 3,
+              "match": 0.920551
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 3,
+              "match": 0.970479
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 3,
+              "match": 0.990373
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 3,
+              "match": 0.988868
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 3,
+              "match": 0.933036
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.976069
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 67,
+          "shift": -3,
+          "whole": {
+            "action": "keep",
+            "delta": 0,
+            "reason": "within-one-frame"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 0,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 0,
+              "match": 0.646622
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 3,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 3,
+              "match": 0.920551
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 3,
+              "match": 0.970479
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 3,
+              "match": 0.990373
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 3,
+              "match": 0.988868
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 3,
+              "match": 0.933036
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.976069
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 67,
+          "shift": 2,
+          "whole": {
+            "action": "keep",
+            "delta": 0,
+            "reason": "within-one-frame"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 5,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 5,
+              "match": 0.610412
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 3,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 3,
+              "match": 0.920551
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 3,
+              "match": 0.970479
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 3,
+              "match": 0.990373
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 3,
+              "match": 0.988868
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 3,
+              "match": 0.933036
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.976069
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 67,
+          "shift": 4,
+          "whole": {
+            "action": "keep",
+            "delta": 0,
+            "reason": "within-one-frame"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 7,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 7,
+              "match": 0.610412
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 3,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 3,
+              "match": 0.920551
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 3,
+              "match": 0.970479
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 3,
+              "match": 0.990373
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 3,
+              "match": 0.988868
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 3,
+              "match": 0.933036
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.976069
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 126,
+          "shift": -5,
+          "whole": {
+            "action": "keep",
+            "delta": 0,
+            "reason": "within-one-frame"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": -2,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": -2,
+              "match": 0.943503
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": -2,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 3,
+              "match": 0.745852
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 3,
+              "match": 0.970479
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 3,
+              "match": 0.990373
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 3,
+              "match": 0.988868
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 3,
+              "match": 0.933036
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.976069
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 126,
+          "shift": -3,
+          "whole": {
+            "action": "keep",
+            "delta": 0,
+            "reason": "within-one-frame"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 0,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 0,
+              "match": 0.943503
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 0,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 3,
+              "match": 0.825068
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 3,
+              "match": 0.970479
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 3,
+              "match": 0.990373
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 3,
+              "match": 0.988868
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 3,
+              "match": 0.933036
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.976069
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 126,
+          "shift": 2,
+          "whole": {
+            "action": "keep",
+            "delta": 0,
+            "reason": "within-one-frame"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 5,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 5,
+              "match": 0.943503
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 5,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 3,
+              "match": 0.749002
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 3,
+              "match": 0.970479
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 3,
+              "match": 0.990373
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 3,
+              "match": 0.988868
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 3,
+              "match": 0.933036
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.976069
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 126,
+          "shift": 4,
+          "whole": {
+            "action": "keep",
+            "delta": 0,
+            "reason": "within-one-frame"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 7,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 7,
+              "match": 0.943503
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 7,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 3,
+              "match": 0.749211
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 3,
+              "match": 0.970479
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 3,
+              "match": 0.990373
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 3,
+              "match": 0.988868
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 3,
+              "match": 0.933036
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.976069
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 210,
+          "shift": -5,
+          "whole": {
+            "action": "propose",
+            "delta": 5,
+            "reason": "picture-early"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": -2,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": -2,
+              "match": 0.943503
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": -2,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": -2,
+              "match": 0.920551
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": -2,
+              "match": 0.970479
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": -2,
+              "match": 0.985168
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 3,
+              "match": 0.809058
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 3,
+              "match": 0.933036
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.976069
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 210,
+          "shift": -3,
+          "whole": {
+            "action": "propose",
+            "delta": 3,
+            "reason": "picture-early"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 0,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 0,
+              "match": 0.943503
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 0,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 0,
+              "match": 0.920551
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 0,
+              "match": 0.970479
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 0,
+              "match": 0.989926
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 3,
+              "match": 0.813706
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 3,
+              "match": 0.933036
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.976069
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 210,
+          "shift": 2,
+          "whole": {
+            "action": "propose",
+            "delta": -2,
+            "reason": "picture-late"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 5,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 5,
+              "match": 0.943503
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 5,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 5,
+              "match": 0.920551
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 5,
+              "match": 0.970479
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 5,
+              "match": 0.875497
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 3,
+              "match": 0.697493
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 3,
+              "match": 0.933036
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.976069
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 210,
+          "shift": 4,
+          "whole": {
+            "action": "propose",
+            "delta": -4,
+            "reason": "picture-late"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 7,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 7,
+              "match": 0.943503
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 7,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 7,
+              "match": 0.920551
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 7,
+              "match": 0.970479
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 7,
+              "match": 0.873905
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 3,
+              "match": 0.697493
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 3,
+              "match": 0.933036
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.976069
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 268,
+          "shift": -5,
+          "whole": {
+            "action": "propose",
+            "delta": 5,
+            "reason": "picture-early"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": -2,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": -2,
+              "match": 0.943503
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": -2,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": -2,
+              "match": 0.920551
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": -2,
+              "match": 0.970479
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": -2,
+              "match": 0.990373
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": -2,
+              "match": 0.988868
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": -2,
+              "match": 0.739627
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.947818
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 268,
+          "shift": -3,
+          "whole": {
+            "action": "propose",
+            "delta": 3,
+            "reason": "picture-early"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 0,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 0,
+              "match": 0.943503
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 0,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 0,
+              "match": 0.920551
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 0,
+              "match": 0.970479
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 0,
+              "match": 0.990373
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 0,
+              "match": 0.988868
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 0,
+              "match": 0.629897
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.965812
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 268,
+          "shift": 2,
+          "whole": {
+            "action": "propose",
+            "delta": -2,
+            "reason": "picture-late"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 5,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 5,
+              "match": 0.943503
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 5,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 5,
+              "match": 0.920551
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 5,
+              "match": 0.970479
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 5,
+              "match": 0.990373
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 5,
+              "match": 0.988868
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 5,
+              "match": 0.664547
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.842048
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "source": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3",
+          "frames": 336,
+          "cut": 268,
+          "shift": 4,
+          "whole": {
+            "action": "propose",
+            "delta": -4,
+            "reason": "picture-late"
+          },
+          "sections": {
+            "action": "abstain",
+            "delta": 0,
+            "reason": "uncertain"
+          },
+          "lags": [
+            {
+              "start": 0,
+              "end": 64,
+              "lag": 7,
+              "match": 0.970595
+            },
+            {
+              "start": 32,
+              "end": 96,
+              "lag": 7,
+              "match": 0.943503
+            },
+            {
+              "start": 64,
+              "end": 128,
+              "lag": 7,
+              "match": 0.848127
+            },
+            {
+              "start": 96,
+              "end": 160,
+              "lag": 7,
+              "match": 0.920551
+            },
+            {
+              "start": 128,
+              "end": 192,
+              "lag": 7,
+              "match": 0.970479
+            },
+            {
+              "start": 160,
+              "end": 224,
+              "lag": 7,
+              "match": 0.990373
+            },
+            {
+              "start": 192,
+              "end": 256,
+              "lag": 7,
+              "match": 0.988868
+            },
+            {
+              "start": 224,
+              "end": 288,
+              "lag": 7,
+              "match": 0.435659
+            },
+            {
+              "start": 256,
+              "end": 320,
+              "lag": 3,
+              "match": 0.964753
+            },
+            {
+              "start": 272,
+              "end": 336,
+              "lag": 3,
+              "match": 0.997686
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "stationary": [
+    {
+      "id": 0,
+      "target": 0,
+      "observation": {
+        "direct": 5,
+        "learned": 5,
+        "match": 0.93264,
+        "separation": 0.691673,
+        "logit_margin": 6.344809,
+        "reasons": [],
+        "lag": 5,
+        "windows": [
+          {
+            "start": 0,
+            "end": 64,
+            "lag": 5,
+            "match": 0.922616
+          },
+          {
+            "start": 32,
+            "end": 96,
+            "lag": 5,
+            "match": 0.957601
+          },
+          {
+            "start": 64,
+            "end": 128,
+            "lag": 5,
+            "match": 0.949429
+          },
+          {
+            "start": 96,
+            "end": 160,
+            "lag": 5,
+            "match": 0.947325
+          },
+          {
+            "start": 128,
+            "end": 192,
+            "lag": 5,
+            "match": 0.937232
+          },
+          {
+            "start": 160,
+            "end": 224,
+            "lag": 5,
+            "match": 0.960316
+          },
+          {
+            "start": 192,
+            "end": 256,
+            "lag": 5,
+            "match": 0.960405
+          },
+          {
+            "start": 224,
+            "end": 288,
+            "lag": 5,
+            "match": 0.966762
+          },
+          {
+            "start": 256,
+            "end": 320,
+            "lag": 5,
+            "match": 0.952209
+          },
+          {
+            "start": 288,
+            "end": 352,
+            "lag": 5,
+            "match": 0.899663
+          },
+          {
+            "start": 320,
+            "end": 384,
+            "lag": 5,
+            "match": 0.909908
+          }
+        ]
+      },
+      "decision": {
+        "action": "propose",
+        "delta": -5,
+        "reason": "picture-late"
+      }
+    },
+    {
+      "id": 1,
+      "target": 0,
+      "observation": {
+        "direct": -3,
+        "learned": -3,
+        "match": 0.932654,
+        "separation": 0.813733,
+        "logit_margin": 6.348654,
+        "reasons": [],
+        "lag": -3,
+        "windows": [
+          {
+            "start": 0,
+            "end": 64,
+            "lag": -3,
+            "match": 0.920392
+          },
+          {
+            "start": 32,
+            "end": 96,
+            "lag": -3,
+            "match": 0.95726
+          },
+          {
+            "start": 64,
+            "end": 128,
+            "lag": -3,
+            "match": 0.949864
+          },
+          {
+            "start": 96,
+            "end": 160,
+            "lag": -3,
+            "match": 0.94643
+          },
+          {
+            "start": 128,
+            "end": 192,
+            "lag": -3,
+            "match": 0.938255
+          },
+          {
+            "start": 160,
+            "end": 224,
+            "lag": -3,
+            "match": 0.960578
+          },
+          {
+            "start": 192,
+            "end": 256,
+            "lag": -3,
+            "match": 0.959612
+          },
+          {
+            "start": 224,
+            "end": 288,
+            "lag": -3,
+            "match": 0.96614
+          },
+          {
+            "start": 256,
+            "end": 320,
+            "lag": -3,
+            "match": 0.950624
+          },
+          {
+            "start": 288,
+            "end": 352,
+            "lag": -3,
+            "match": 0.904138
+          },
+          {
+            "start": 320,
+            "end": 384,
+            "lag": -3,
+            "match": 0.915436
+          }
+        ]
+      },
+      "decision": {
+        "action": "propose",
+        "delta": 3,
+        "reason": "picture-early"
+      }
+    },
+    {
+      "id": 2,
+      "target": 3,
+      "observation": {
+        "direct": 3,
+        "learned": 3,
+        "match": 0.944015,
+        "separation": 0.867186,
+        "logit_margin": 6.457163,
+        "reasons": [],
+        "lag": 3,
+        "windows": [
+          {
+            "start": 0,
+            "end": 64,
+            "lag": 3,
+            "match": 0.970594
+          },
+          {
+            "start": 32,
+            "end": 96,
+            "lag": 3,
+            "match": 0.943502
+          },
+          {
+            "start": 64,
+            "end": 128,
+            "lag": 3,
+            "match": 0.848125
+          },
+          {
+            "start": 96,
+            "end": 160,
+            "lag": 3,
+            "match": 0.92055
+          },
+          {
+            "start": 128,
+            "end": 192,
+            "lag": 3,
+            "match": 0.970479
+          },
+          {
+            "start": 160,
+            "end": 224,
+            "lag": 3,
+            "match": 0.990373
+          },
+          {
+            "start": 192,
+            "end": 256,
+            "lag": 3,
+            "match": 0.988868
+          },
+          {
+            "start": 224,
+            "end": 288,
+            "lag": 3,
+            "match": 0.933036
+          },
+          {
+            "start": 256,
+            "end": 320,
+            "lag": 3,
+            "match": 0.976068
+          },
+          {
+            "start": 272,
+            "end": 336,
+            "lag": 3,
+            "match": 0.997686
+          }
+        ]
+      },
+      "decision": {
+        "action": "keep",
+        "delta": 0,
+        "reason": "within-one-frame"
+      }
+    },
+    {
+      "id": 3,
+      "target": 3,
+      "observation": {
+        "direct": -2,
+        "learned": -2,
+        "match": 0.943754,
+        "separation": 0.86633,
+        "logit_margin": 6.450878,
+        "reasons": [],
+        "lag": -2,
+        "windows": [
+          {
+            "start": 0,
+            "end": 64,
+            "lag": -2,
+            "match": 0.970456
+          },
+          {
+            "start": 32,
+            "end": 96,
+            "lag": -2,
+            "match": 0.943519
+          },
+          {
+            "start": 64,
+            "end": 128,
+            "lag": -2,
+            "match": 0.852494
+          },
+          {
+            "start": 96,
+            "end": 160,
+            "lag": -2,
+            "match": 0.919798
+          },
+          {
+            "start": 128,
+            "end": 192,
+            "lag": -2,
+            "match": 0.969557
+          },
+          {
+            "start": 160,
+            "end": 224,
+            "lag": -2,
+            "match": 0.990984
+          },
+          {
+            "start": 192,
+            "end": 256,
+            "lag": -2,
+            "match": 0.988255
+          },
+          {
+            "start": 224,
+            "end": 288,
+            "lag": -2,
+            "match": 0.933256
+          },
+          {
+            "start": 256,
+            "end": 320,
+            "lag": -2,
+            "match": 0.974691
+          },
+          {
+            "start": 272,
+            "end": 336,
+            "lag": -2,
+            "match": 0.997449
+          }
+        ]
+      },
+      "decision": {
+        "action": "propose",
+        "delta": 5,
+        "reason": "picture-early"
+      }
+    }
+  ],
+  "shuffles": [
+    {
+      "id": 0,
+      "trials": 150,
+      "accepted": []
+    },
+    {
+      "id": 3,
+      "trials": 150,
+      "accepted": []
+    }
+  ]
+}

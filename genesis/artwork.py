@@ -5,7 +5,10 @@ training is opt-in from reviewed, synthetic calibration records. Error estimates
 apply to a particular sensing task. No original work or project is ever edited.
 """
 from dataclasses import dataclass
+import hashlib
+import io
 import json
+import re
 from pathlib import Path
 import wave
 
@@ -13,7 +16,7 @@ import numpy as np
 
 from .experience import ExperienceRegistry
 from .nn import TinyNet
-from .util import ContractError, sha256_file
+from .util import ContractError, sha256_bytes, sha256_file
 
 RADIUS = 8
 LAGS = np.arange(-RADIUS, RADIUS+1)
@@ -48,8 +51,12 @@ def watch(rgb):
     """RGB frames of a mesh on the Table reference renderer's black background."""
     if rgb.ndim != 4 or rgb.shape[-1] != 3 or min(rgb.shape[1:3]) < 8 or rgb.dtype != np.uint8:
         raise ValueError("expected RGB24 frames")
+    return _observe_frames(rgb)
+
+
+def _observe_frames(frames):
     rows, old = [], None
-    for frame in rgb:
+    for frame in frames:
         v = frame.astype(np.float32).mean(2)/255
         rows.append([np.sqrt((v > .035).mean()), v.mean(),
                      0. if old is None else np.abs(v-old).mean()])
@@ -57,38 +64,75 @@ def watch(rgb):
     return np.array(rows)
 
 
+def screen_frames(directory, receipt):
+    """Check the exact bytes measured without mapping several hundred MB into memory.
+    Consume the entire iterator before using any accumulated value.
+    """
+    s = receipt["screen"]
+    h, w, count = s["height"], s["width"], s["frames"]
+    size = h*w*3
+    digest = hashlib.sha256()
+    visible = 0
+    with (Path(directory)/"screen.rgb").open("rb") as stream:
+        for _ in range(count):
+            data = stream.read(size)
+            if len(data) != size:
+                raise ContractError("truncated screen")
+            digest.update(data)
+            pixels = np.frombuffer(data, dtype=np.uint8).reshape(h, w, 3)
+            visible += int(pixels.any())
+            yield pixels
+        if stream.read(1) or visible != s["visibleFrames"] or digest.hexdigest() != receipt["media"]["rgb"]:
+            raise ContractError("changed study screen")
+
+
 def read_study(directory: Path):
-    """Load the completed receipt and check all four file bindings. No directory discovery."""
+    """Bind a local study to decoded samples and pixels. Hashes are not authorship signatures."""
     d = Path(directory)
-    r = json.loads((d/"observation.json").read_bytes())
-    if (r.get("schema") != "renat.study/1" or not r["replay"]["reopened"] or
-            not r["replay"]["sameWav"] or r["base"]["workId"] != r["head"]["workId"]):
-        raise ContractError("unverified Table study")
-    if r["change"] and (not r["replay"]["undoRedo"] or r["base"]["hash"] == r["head"]["hash"]):
-        raise ContractError("unverified edit")
-    if not r["change"] and r["base"] != r["head"]:
-        raise ContractError("missing edit")
-    files = {"score": "score.act", "rgb": "screen.rgb", "wav": "master.wav"}
-    if r["change"]:
-        files["edit"] = "edit.act"
-    if any(sha256_file(d/p) != r["media"][k] for k, p in files.items()):
-        raise ContractError("changed study media")
-    s, a = r["screen"], r["sound"]
-    if (s["format"] != "rgb24" or s["visibleFrames"] <= 0 or a["bits"] != 16 or
-            a["channels"] != 2 or a["clipped"] or not np.isfinite(a["batchPeakError"])):
-        raise ContractError("missing or damaged media")
-    with wave.open(str(d/"master.wav"), "rb") as f:
-        if (f.getnchannels() != 2 or f.getsampwidth() != 2 or f.getframerate() != a["sr"] or
-                f.getnframes()*s["fps"] != a["sr"]*s["frames"]):
-            raise ContractError("clock mismatch")
-        x = np.frombuffer(f.readframes(f.getnframes()), dtype="<i2").reshape(-1, 2) / 32767.
-        if len(x) != f.getnframes():
-            raise ContractError("truncated wave")
-    shape = s["frames"], s["height"], s["width"], 3
-    if (d/"screen.rgb").stat().st_size != np.prod(shape):
-        raise ContractError("truncated screen")
-    pixels = np.memmap(d/"screen.rgb", mode="r", dtype=np.uint8, shape=shape)
-    return Trace(listen(x, s["frames"]), watch(pixels)), r
+    try:
+        r = json.loads((d/"observation.json").read_bytes())
+        base, head = r["base"], r["head"]
+        files, replay = r["media"], r["replay"]
+        s, a = r["screen"], r["sound"]
+        if (r["schema"] != "renat.study/1" or r["origin"] != "tool:study" or
+                replay["reopened"] is not True or replay["sameWav"] is not True or
+                not isinstance(r["change"], list) or base["branch"] != head["branch"] or
+                not base["branch"] or base["workId"] != head["workId"] or
+                base["workId"] != "study-"+files["score"][:16] or
+                any(not re.fullmatch("[0-9a-f]{64}", k["hash"]) or
+                    type(k["revision"]) is not int or k["revision"] < 1 for k in (base, head))):
+            raise ContractError("unverified Table study")
+        if r["change"]:
+            if (replay["undoRedo"] is not True or base["hash"] == head["hash"] or
+                    head["revision"] != base["revision"]+1 or
+                    sha256_file(d/"edit.act") != files["edit"]):
+                raise ContractError("unverified edit")
+        elif (base != head or files["edit"] is not None or replay["undoRedo"] is not None or
+              (d/"edit.act").exists()):
+            raise ContractError("missing or unexpected edit")
+        if sha256_file(d/"score.act") != files["score"]:
+            raise ContractError("changed study score")
+        if (any(type(s[k]) is not int or s[k] < 1 for k in ("width", "height", "frames", "fps", "visibleFrames"))
+                or not all(32 <= s[k] <= 1920 for k in ("width", "height"))
+                or s["frames"]*s["height"]*s["width"] > 500_000_000
+                or s["format"] != "rgb24" or a["bits"] != 16 or a["channels"] != 2 or
+                type(a["sr"]) is not int or type(a["clipped"]) is not int or a["clipped"] != 0
+                or type(a["batchPeakError"]) not in (int, float)
+                or not np.isfinite(a["batchPeakError"]) or a["batchPeakError"] < 0):
+            raise ContractError("missing or damaged media")
+        data = (d/"master.wav").read_bytes()
+        if sha256_bytes(data) != files["wav"]:
+            raise ContractError("changed study audio")
+        with wave.open(io.BytesIO(data), "rb") as f:
+            if (f.getnchannels() != 2 or f.getsampwidth() != 2 or f.getframerate() != a["sr"] or
+                    f.getnframes()*s["fps"] != a["sr"]*s["frames"]):
+                raise ContractError("clock mismatch")
+            x = np.frombuffer(f.readframes(f.getnframes()), dtype="<i2").reshape(-1, 2) / 32767.
+            if len(x) != f.getnframes():
+                raise ContractError("truncated wave")
+        return Trace(listen(x, s["frames"]), _observe_frames(screen_frames(d, r))), r
+    except (KeyError, IndexError, TypeError, OSError, EOFError, wave.Error, json.JSONDecodeError) as err:
+        raise ContractError("incomplete Table study") from err
 
 
 def _rise(signal):
@@ -116,11 +160,15 @@ def shifted(trace, frames):
     return Trace(trace.audio, trace.visual[idx])
 
 
-def record_calibration(registry, trace, receipt, family, *, rights):
+def record_calibration(registry, directory, family, *, rights, expected_score):
     """Generate relative timing examples from a known synchronous, purpose-made reference only."""
     if (rights.get("license") != "self-generated" or rights.get("consent") is not True or
             "train" not in rights.get("uses", []) or not family or
-            receipt["origin"] != "tool:study" or receipt["change"]):
+            not isinstance(rights.get("uses"), list)):
+        raise ContractError("self-generated calibration and training consent required")
+    # Never take detached feature arrays or mix the receipt of one work with another work.
+    trace, receipt = read_study(directory)
+    if receipt["change"] or receipt["media"]["score"] != expected_score:
         raise ContractError("expected unedited study")
     rows = np.stack([features(shifted(trace, int(k))) for k in LAGS])
     if np.ptp(trace.visual[:, 0]) < .01 or trace.audio[:, 0].max() < .001:
@@ -144,9 +192,17 @@ def train(registry: ExperienceRegistry, seed=17):
     eligible = set(manifest["records"])
     selected = [r for r in rows if r["hash"] in eligible and r["task"] == SCHEMA and
                 r["origin"] == "simulation" and r["kind"] == "evidence" and
+                r["rights"].get("license") == "self-generated" and
                 "train" in r["rights"].get("uses", []) and r["shifts"] == LAGS.tolist()]
     if not selected:
         raise ContractError("no eligible calibration")
+    for row in selected:
+        for other in rows:
+            if other["split"] == "train":
+                continue
+            if row["family"] == other["family"] or any(
+                    other.get("media", {}).get(k) == row["media"][k] for k in ("score", "wav", "rgb")):
+                raise ContractError("calibration overlaps development or evaluation media")
     count = len(LAGS)
     raw = np.asarray([r["features"] for r in selected])
     if raw.shape != (len(selected), count, count, 6) or not np.isfinite(raw).all():
@@ -168,7 +224,7 @@ def train(registry: ExperienceRegistry, seed=17):
                      weight_bytes=sum(a.nbytes for a in net.p.values()), sha256=net.param_hash())
 
 
-def infer(trace, net):
+def _estimate(trace, net):
     """Report disagreement and weaker alternatives. Confidence is a diagnostic, not a probability."""
     x = features(trace)
     _, z = net.forward(x)
@@ -188,6 +244,33 @@ def infer(trace, net):
     return dict(direct=int(LAGS[i]), learned=int(LAGS[j]), match=round(float(base[i]), 6),
                 separation=round(gap, 6), logit_margin=round(float(margin[j]), 6),
                 reasons=reasons, lag=None if reasons else int(LAGS[j]))
+
+
+def infer(trace, net, *, sections=True):
+    """Veto a global change on contradictory local evidence. End frames are exclusive."""
+    result = _estimate(trace, net)
+    if not sections or result["lag"] is None:
+        return result
+    length = 8*RADIUS
+    n = len(trace.audio)
+    if n < length+length//2:
+        return result
+    offsets = sorted(set(range(0, n-length+1, length//2)) | {n-length})
+    windows = []
+    for start in offsets:
+        stop = start+length
+        part = Trace(trace.audio[start:stop], trace.visual[start:stop])
+        estimate = _estimate(part, net)
+        if estimate["lag"] is not None:
+            windows.append(dict(start=start, end=stop, lag=estimate["lag"], match=estimate["match"]))
+    result["windows"] = windows
+    if any(abs(w["lag"]-result["lag"]) > 1 for w in windows):
+        result["reasons"].append("inconsistent-sections")
+        result["lag"] = None
+    elif len(windows) < 2:
+        result["reasons"].append("insufficient-local-evidence")
+        result["lag"] = None
+    return result
 
 
 def critique(observation, target):
