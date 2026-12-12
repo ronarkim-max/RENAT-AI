@@ -92,7 +92,7 @@ def _kinds(view: dict) -> list[str]:
     return out
 
 
-def digest(view: dict, kinds: bool = False, edge_ids: bool = False) -> str:
+def digest(view: dict, kinds: bool = False, edge_ids: bool = False, by_input: bool = False) -> str:
     h = view["head"]
     lines = [f"work {h['workId']} rev {h['revision']} hash {h['hash'][:12]}"]
     if kinds:
@@ -100,7 +100,12 @@ def digest(view: dict, kinds: bool = False, edge_ids: bool = False) -> str:
     for nid, (kind, params, flags) in _nodes(view).items():
         kv = " ".join(f"{k}={_fmt(v)}" for k, v in params.items())
         lines.append(" ".join(x for x in (f"{nid}={kind}", kv, " ".join(flags)) if x))
-    lines.append(("wires (edge id:from>to) " if edge_ids else "wires ") + " ".join(_edges(view, edge_ids)))
+    if by_input:  # semantic, input-centric: each driven input with its driver (an input takes one wire)
+        e = view["content"]["edges"]
+        es = e.values() if isinstance(e, dict) else e
+        lines.append("inputs (input<-driver) " + " ".join(sorted(f"{x['to']['node']}.{x['to']['port']}<-{x['from']['node']}.{x['from']['port']}" for x in es)))
+    else:
+        lines.append(("wires (edge id:from>to) " if edge_ids else "wires ") + " ".join(_edges(view, edge_ids)))
     iss = view.get("issues") or {}
     errs, warns = iss.get("errors", []), iss.get("warnings", [])
     by = {}

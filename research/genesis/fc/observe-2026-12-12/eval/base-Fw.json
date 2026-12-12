@@ -1,0 +1,263 @@
+{
+ "cond": "F",
+ "rows": [
+  {
+   "id": "w01",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "disconnect",
+     "id": "e43"
+    },
+    {
+     "op": "connect",
+     "edge": {
+      "id": "e43",
+      "from": {
+       "node": "Bs",
+       "port": "out"
+      },
+      "to": {
+       "node": "hue",
+       "port": "in"
+      }
+     }
+    }
+   ],
+   "error": null,
+   "s": 43.61,
+   "prompt_tokens": 9450,
+   "completion_tokens": 49
+  },
+  {
+   "id": "w02",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "disconnect",
+     "id": "e31"
+    },
+    {
+     "op": "connect",
+     "edge": {
+      "id": "e31",
+      "from": {
+       "node": "As",
+       "port": "out"
+      },
+      "to": {
+       "node": "room",
+       "port": "x"
+      }
+     }
+    }
+   ],
+   "error": null,
+   "s": 1.23,
+   "prompt_tokens": 9450,
+   "completion_tokens": 49
+  },
+  {
+   "id": "w03",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "disconnect",
+     "id": "e43"
+    }
+   ],
+   "error": null,
+   "s": 0.57,
+   "prompt_tokens": 9448,
+   "completion_tokens": 16
+  },
+  {
+   "id": "w04",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "disconnect",
+     "id": "e15"
+    },
+    {
+     "op": "connect",
+     "edge": {
+      "id": "e15",
+      "from": {
+       "node": "Cs",
+       "port": "out"
+      },
+      "to": {
+       "node": "lvl",
+       "port": "in"
+      }
+     }
+    }
+   ],
+   "error": null,
+   "s": 1.23,
+   "prompt_tokens": 9448,
+   "completion_tokens": 49
+  },
+  {
+   "id": "w05",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "disconnect",
+     "id": "e29"
+    },
+    {
+     "op": "connect",
+     "edge": {
+      "id": "e29",
+      "from": {
+       "node": "Bs",
+       "port": "out"
+      },
+      "to": {
+       "node": "pzA",
+       "port": "in"
+      }
+     }
+    }
+   ],
+   "error": null,
+   "s": 1.26,
+   "prompt_tokens": 9450,
+   "completion_tokens": 50
+  },
+  {
+   "id": "w06",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "disconnect",
+     "id": "e3"
+    },
+    {
+     "op": "connect",
+     "edge": {
+      "id": "e3",
+      "from": {
+       "node": "drive",
+       "port": "out"
+      },
+      "to": {
+       "node": "Bin",
+       "port": "in"
+      }
+     }
+    }
+   ],
+   "error": null,
+   "s": 1.13,
+   "prompt_tokens": 9450,
+   "completion_tokens": 46
+  },
+  {
+   "id": "w07",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "disconnect",
+     "id": "e48"
+    }
+   ],
+   "error": null,
+   "s": 0.5,
+   "prompt_tokens": 9441,
+   "completion_tokens": 15
+  },
+  {
+   "id": "w08",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "disconnect",
+     "id": "e47"
+    },
+    {
+     "op": "setParam",
+     "node": "lvl",
+     "param": "out_min",
+     "value": 0
+    },
+    {
+     "op": "connect",
+     "edge": {
+      "id": "e47",
+      "from": {
+       "node": "lvl",
+       "port": "out"
+      },
+      "to": {
+       "node": "show",
+       "port": "swell"
+      }
+     }
+    }
+   ],
+   "error": null,
+   "s": 1.6,
+   "prompt_tokens": 9448,
+   "completion_tokens": 68
+  },
+  {
+   "id": "w09",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "disconnect",
+     "id": "e41"
+    },
+    {
+     "op": "connect",
+     "edge": {
+      "id": "e41",
+      "from": {
+       "node": "sr",
+       "port": "out"
+      },
+      "to": {
+       "node": "dl",
+       "port": "in"
+      }
+     }
+    }
+   ],
+   "error": null,
+   "s": 1.24,
+   "prompt_tokens": 9450,
+   "completion_tokens": 49
+  },
+  {
+   "id": "w10",
+   "cond": "F",
+   "ops": [
+    {
+     "op": "disconnect",
+     "id": "e3"
+    },
+    {
+     "op": "connect",
+     "edge": {
+      "id": "e3",
+      "from": {
+       "node": "A",
+       "port": "y"
+      },
+      "to": {
+       "node": "Cin",
+       "port": "in"
+      }
+     }
+    }
+   ],
+   "error": null,
+   "s": 1.17,
+   "prompt_tokens": 9446,
+   "completion_tokens": 48
+  }
+ ]
+}

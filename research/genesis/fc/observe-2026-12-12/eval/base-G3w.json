@@ -1,0 +1,271 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "w01",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "disconnect",
+     "id": "e48"
+    },
+    {
+     "op": "connect",
+     "edge": {
+      "id": "e49",
+      "from": {
+       "node": "Bs",
+       "port": "out"
+      },
+      "to": {
+       "node": "show",
+       "port": "turn"
+      }
+     }
+    }
+   ],
+   "error": null,
+   "s": 10.52,
+   "prompt_tokens": 2233,
+   "completion_tokens": 67
+  },
+  {
+   "id": "w02",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "disconnect",
+     "id": "e31"
+    },
+    {
+     "op": "connect",
+     "edge": {
+      "id": "e31",
+      "from": {
+       "node": "As",
+       "port": "out"
+      },
+      "to": {
+       "node": "room",
+       "port": "x"
+      }
+     }
+    }
+   ],
+   "error": null,
+   "s": 1.42,
+   "prompt_tokens": 2233,
+   "completion_tokens": 67
+  },
+  {
+   "id": "w03",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "disconnect",
+     "id": "e43"
+    }
+   ],
+   "error": null,
+   "s": 0.55,
+   "prompt_tokens": 2231,
+   "completion_tokens": 16
+  },
+  {
+   "id": "w04",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "disconnect",
+     "id": "e6"
+    },
+    {
+     "op": "connect",
+     "edge": {
+      "id": "e6_new",
+      "from": {
+       "node": "C",
+       "port": "y"
+      },
+      "to": {
+       "node": "As",
+       "port": "in"
+      }
+     }
+    }
+   ],
+   "error": null,
+   "s": 1.11,
+   "prompt_tokens": 2231,
+   "completion_tokens": 48
+  },
+  {
+   "id": "w05",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "disconnect",
+     "id": "e32"
+    },
+    {
+     "op": "connect",
+     "edge": {
+      "id": "e32",
+      "from": {
+       "node": "Bs",
+       "port": "out"
+      },
+      "to": {
+       "node": "room",
+       "port": "z"
+      }
+     }
+    }
+   ],
+   "error": null,
+   "s": 1.39,
+   "prompt_tokens": 2233,
+   "completion_tokens": 67
+  },
+  {
+   "id": "w06",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "disconnect",
+     "id": "e19"
+    },
+    {
+     "op": "connect",
+     "edge": {
+      "id": "e19",
+      "from": {
+       "node": "drive",
+       "port": "out"
+      },
+      "to": {
+       "node": "Bin",
+       "port": "in"
+      }
+     }
+    }
+   ],
+   "error": null,
+   "s": 1.44,
+   "prompt_tokens": 2233,
+   "completion_tokens": 68
+  },
+  {
+   "id": "w07",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "disconnect",
+     "id": "e48"
+    },
+    {
+     "op": "connect",
+     "edge": {
+      "id": "e49",
+      "from": {
+       "node": "show",
+       "port": "turn"
+      },
+      "to": {
+       "node": "drive",
+       "port": "out"
+      }
+     }
+    }
+   ],
+   "error": null,
+   "s": 1.31,
+   "prompt_tokens": 2224,
+   "completion_tokens": 67
+  },
+  {
+   "id": "w08",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "disconnect",
+     "id": "e47"
+    },
+    {
+     "op": "connect",
+     "edge": {
+      "id": "e47",
+      "from": {
+       "node": "lvlA",
+       "port": "out"
+      },
+      "to": {
+       "node": "show",
+       "port": "swell"
+      }
+     }
+    }
+   ],
+   "error": null,
+   "s": 1.43,
+   "prompt_tokens": 2231,
+   "completion_tokens": 69
+  },
+  {
+   "id": "w09",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "disconnect",
+     "id": "e41"
+    },
+    {
+     "op": "connect",
+     "edge": {
+      "id": "e41",
+      "from": {
+       "node": "sr",
+       "port": "out"
+      },
+      "to": {
+       "node": "dl",
+       "port": "in"
+      }
+     }
+    }
+   ],
+   "error": null,
+   "s": 1.39,
+   "prompt_tokens": 2233,
+   "completion_tokens": 67
+  },
+  {
+   "id": "w10",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "disconnect",
+     "id": "e2"
+    },
+    {
+     "op": "connect",
+     "edge": {
+      "id": "e2",
+      "from": {
+       "node": "A",
+       "port": "y"
+      },
+      "to": {
+       "node": "Cin",
+       "port": "in"
+      }
+     }
+    }
+   ],
+   "error": null,
+   "s": 1.32,
+   "prompt_tokens": 2229,
+   "completion_tokens": 66
+  }
+ ]
+}

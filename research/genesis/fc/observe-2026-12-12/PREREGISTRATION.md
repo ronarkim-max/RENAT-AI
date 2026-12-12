@@ -49,3 +49,21 @@
 - 작업은 `setParam`, `connect`, `disconnect` 중 하나다(JSON 스키마 anyOf). 입력 하나에는 연결 하나만 들어가며, Table이 `input-occupied`로 강제한다.
 - 판정: Table 수용 + 있어야 할 연결과 없어야 할 연결 검사. 기준은 G와 같다(성공 차 ≤ 2, 토큰 ≤ 1/4).
 - PC 39319/39320(F, G3, 기반).
+
+## 결과 3: 배선 편집, F 대 G3 (`eval/summary-wire.json`) — **G3 기각**
+| | 성공 | Table 수용 | 프롬프트 토큰 | 시간 |
+|---|---|---|---|---|
+| F 전체 content | 6/10 | 8 | 9,448 | 5.35 s |
+| G3 digest + 연결 id | 2/10 | 3 | 2,231 | 2.19 s |
+- 배선 편집은 두 형식 모두에게 어렵다.
+- 공통 실패:
+  - 존재하지 않거나 엉뚱한 연결 id를 지정해 다른 연결을 끊고, 그 결과 `input-occupied`.
+  - 과제의 "room's x position map"을 room.x 입력으로 해석해 `time-domain`. 과제 문구가 모호했다는 점도 기록한다.
+- G3의 연결 목록(`e11:As.out>col.in`)은 **id를 추측하게** 만든다. 이것이 Sculta가 지적한 "ID 추측 대신 의미 선택자"의 문제와 같다.
+
+## G4/F4 (실행 전 등록, 11:25): 의미 기반 배선 참조
+- 작업이 `rewire {input: "col.in", from: "Bs.out"}`와 `unwire {input}`가 된다. RENAT가 현재 view에서 결정론적으로 disconnect/connect로 낮춘다(`obs_edit.lower_semantic`). 입력에는 연결이 하나뿐이므로 모호하지 않다.
+- 관측 형식:
+  - G4: digest가 입력 중심 `col.in<-As.out`(1,904 토큰).
+  - F4: 같은 의미 작업에 전체 content를 준다.
+- 과제는 task3와 같다(`task4/`). 판정 기준도 같다. 추가로 F4 대 F를 보고해 의미 참조 자체의 효과를 본다. PC 4190/4191.

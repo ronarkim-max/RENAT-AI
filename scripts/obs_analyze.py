@@ -14,6 +14,15 @@ tasks = {json.loads(x)["id"]: json.loads(x) for x in open(os.path.join(task_dir,
 res = {}
 for cond, f in (("F", fF), ("G", fG)):
     applied = f + ".applied.json"
+    if os.path.exists(os.path.join(task_dir, "SEMANTIC")):  # lower rewire/unwire against the task's own content
+        content = json.load(open(os.path.join(task_dir, "content.json")))
+        g = json.load(open(f))
+        for r in g["rows"]:
+            if r["ops"]:
+                r["ops_semantic"] = r["ops"]
+                r["ops"] = obs_edit.lower_semantic(r["ops"], content)
+        f = f + ".lowered.json"
+        json.dump(g, open(f, "w"))
     subprocess.run(["node", "scripts/table/apply_ops.ts", base, f, applied], check=True)
     gen = {r["id"]: r for r in json.load(open(f))["rows"]}
     rows = []

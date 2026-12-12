@@ -1,0 +1,10 @@
+{"id": "w01", "instruction": "The drone colour map should follow law B's smoothed output instead of law A's smoothed output.", "wires_present": ["Bs.out>col.in"], "wires_absent": ["As.out>col.in"]}
+{"id": "w02", "instruction": "Let the room's x position map follow law A's smoothed output instead of law C's.", "wires_present": ["As.out>px.in"], "wires_absent": ["Cs.out>px.in"]}
+{"id": "w03", "instruction": "Remove the hue modulation of the sculpture: nothing should drive the hue map's input.", "no_input": ["hue.in"]}
+{"id": "w04", "instruction": "The drone level map should follow law C's smoothed output instead of law B's.", "wires_present": ["Cs.out>lvl.in"], "wires_absent": ["Bs.out>lvl.in"]}
+{"id": "w05", "instruction": "Drive the room's z position map from law B's smoothed output instead of law A's.", "wires_present": ["Bs.out>pz.in"], "wires_absent": ["As.out>pz.in"]}
+{"id": "w06", "instruction": "Feed law B's input range map directly from the slow drive oscillator instead of from law A.", "wires_present": ["drive.out>Bin.in"], "wires_absent": ["A.y>Bin.in"]}
+{"id": "w07", "instruction": "Stop the slow drive oscillator from turning the sculpture.", "no_input": ["show.turn"]}
+{"id": "w08", "instruction": "Let the sculpture's swell follow the drone level map output instead of the bell envelope.", "wires_present": ["lvl.out>show.swell"], "wires_absent": ["benv.out>show.swell"]}
+{"id": "w09", "instruction": "The level detector should listen to the right channel shaper output instead of the drone VCA.", "wires_present": ["sr.out>dl.in"], "wires_absent": ["vca.out>dl.in"]}
+{"id": "w10", "instruction": "Feed law C's input range map from law A instead of law B.", "wires_present": ["A.y>Cin.in"], "wires_absent": ["B.y>Cin.in"]}
