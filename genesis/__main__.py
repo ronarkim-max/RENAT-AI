@@ -239,11 +239,15 @@ def cmd_bench(a) -> dict:
         sp = seq.SeqPlanner(params, cfg, vocab)
         outs = dict(zip([c["brief"] for c in cases], sp.generate_batch([c["brief"] for c in cases])))
         pl = lambda b: plandsl.from_tokens(outs[b])  # noqa: E731
-    elif a.planner == "openai":
+    elif a.planner in ("openai", "cli"):
         from .backends import OpenAICompatBackend, manifest_template
-        be = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, allow_remote=a.allow_remote,
-                                 chat_template_kwargs={"enable_thinking": False} if a.no_think else None,
-                                 max_tokens=a.max_tokens)
+        if a.planner == "cli":  # frontier comparison through a subscription CLI (genesis.frontier)
+            from .frontier import CLIBackend
+            be = CLIBackend(a.cli, a.cli_model, a.cli_effort)
+        else:
+            be = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, allow_remote=a.allow_remote,
+                                     chat_template_kwargs={"enable_thinking": False} if a.no_think else None,
+                                     max_tokens=a.max_tokens)
         be.load()
         be.typed_dag = getattr(a, "typed_dag", False)
         be.typed_cycle = getattr(a, "typed_cycle", False)
@@ -270,10 +274,10 @@ def cmd_bench(a) -> dict:
     rep = {"bench": lock["name"], "grader_sha256": lock["grader_sha256"], "planner": a.planner,
            "summary": bench.summarize(rows), "rows": rows, "wall_s": round(time.perf_counter() - t_bench, 1),
            "grader_exceptions": grader_exceptions}
-    if a.planner == "openai":
+    if a.planner in ("openai", "cli"):
         rep["conditions"] = {"model": a.model, "thinking": not a.no_think, "schema": not a.no_schema,
                              "rules": a.rules, "repair": a.repair, "max_tokens": a.max_tokens}
-        rep["backend"] = {"usage": be.usage, "calls": be.calls, "repair_log": be.repair_log, "typed_log": getattr(be, "typed_log", None), "cps_log": getattr(be, "cps_log", None),
+        rep["backend"] = {"cli_calls": getattr(be, "calls_log", None), "usage": be.usage, "calls": be.calls, "repair_log": be.repair_log, "typed_log": getattr(be, "typed_log", None), "cps_log": getattr(be, "cps_log", None),
                           "latency_ms_p50": sorted(be.latency_ms)[len(be.latency_ms) // 2] if be.latency_ms else None}
     if a.out:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
@@ -297,7 +301,7 @@ def main(argv=None):
     rp = sub.add_parser("replay")
     rp.add_argument("work")
     b = sub.add_parser("bench", help="Creative Bench V2 (execution-graded)")
-    b.add_argument("--planner", default="keyword", choices=["null", "keyword", "reference", "seq", "openai"])
+    b.add_argument("--planner", default="keyword", choices=["null", "keyword", "reference", "seq", "openai", "cli"])
     b.add_argument("--checkpoint")
     b.add_argument("--sha256")
     b.add_argument("--url", default="http://127.0.0.1:8080/v1")
@@ -305,6 +309,9 @@ def main(argv=None):
     b.add_argument("--no-think", action="store_true", help="send chat_template_kwargs.enable_thinking=false")
     b.add_argument("--rules", action="store_true", help="openai planner: append generic plan rules (condition D)")
     b.add_argument("--repair", type=int, default=0, help="openai planner: repairs from IR gate + dry run (condition E)")
+    b.add_argument("--cli", choices=["claude", "codex"], help="frontier CLI backend (subscription auth, no API billing)")
+    b.add_argument("--cli-model")
+    b.add_argument("--cli-effort")
     b.add_argument("--cps", action="store_true", help="openai planner: compact plan surface + GBNF (condition C)")
     b.add_argument("--typed-lite", action="store_true", help="with --typed: stage 2 sees the brief and the node declarations only (Tl)")
     b.add_argument("--typed-cycle", action="store_true", help="with --typed: up to 2 re-decodes with cycle-closing choices removed (Tc)")
@@ -360,6 +367,9 @@ def main(argv=None):
     le.add_argument("--grammar", action="store_true", help="baseline: constrain decoding to the bounded form (llama.cpp GBNF)")
     le.add_argument("--grammar-version", type=int, default=2, choices=[2, 3], help="3 = with frac/sign (adopted by experience)")
     le.add_argument("--repair", type=int, default=0, help="revisions allowed after the first attempt, with the oracle's observation")
+    le.add_argument("--cli", choices=["claude", "codex"], help="frontier CLI backend (subscription auth, no API billing)")
+    le.add_argument("--cli-model")
+    le.add_argument("--cli-effort")
     le.add_argument("--out", required=True)
     oe = sub.add_parser("obs-edit", help="observation-format experiment: Table edits from full content (F) or digest (G)")
     oe.add_argument("--url", default="http://127.0.0.1:8080/v1")
@@ -368,6 +378,9 @@ def main(argv=None):
     oe.add_argument("--cond", required=True, choices=["F", "G"])
     oe.add_argument("--no-think", action="store_true")
     oe.add_argument("--manifest", default="qwen3.8-27b")
+    oe.add_argument("--cli", choices=["claude", "codex"], help="frontier CLI backend (subscription auth, no API billing)")
+    oe.add_argument("--cli-model")
+    oe.add_argument("--cli-effort")
     oe.add_argument("--out", required=True)
     li = sub.add_parser("law-invent", help="TC-01 adopted invention search (v3: Stitch + optional model seeds + optional int8 scorer)")
     li.add_argument("--budget", type=int, default=15000)
@@ -377,6 +390,13 @@ def main(argv=None):
     li.add_argument("--no-stitch", action="store_true")
     li.add_argument("--scorer", action="store_true")
     li.add_argument("--out", required=True)
+    fp = sub.add_parser("frontier-probe", help="which frontier CLIs exist and how they are signed in; --smoke makes one tiny call each")
+    fp.add_argument("--smoke", action="store_true")
+    fp.add_argument("--claude-model", default="opus")
+    fp.add_argument("--codex-model", default="gpt-6.3-astra")
+    fl = sub.add_parser("frontier-launch", help="start a frontier run (bench/law-eval/obs-edit with --cli) detached, so the GPU queue is not blocked")
+    fl.add_argument("--log", required=True)
+    fl.add_argument("rest", nargs=argparse.REMAINDER)
     ls_ = sub.add_parser("law-sample", help="T3 loop: free proposals from training-split prompts (seeds for the invention search)")
     ls_.add_argument("--url", default="http://127.0.0.1:8080/v1")
     ls_.add_argument("--model", default="local")
@@ -525,16 +545,45 @@ def main(argv=None):
     elif a.cmd == "law-eval":
         from . import law_task
         from .backends import OpenAICompatBackend, manifest_template
-        be = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, temperature=0.0, max_tokens=600,
-                                 chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
+        if getattr(a, "cli", None):
+            from .frontier import CLIBackend
+            be = CLIBackend(a.cli, a.cli_model, a.cli_effort)
+        else:
+            be = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, temperature=0.0, max_tokens=600,
+                                     chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
         be.load()
         targets = [json.loads(x) for x in Path(a.targets).read_text("utf-8").splitlines() if x.strip()]
         rep = law_task.run_eval(be, targets, a.n, grammar=a.grammar, version=a.grammar_version, repair=a.repair)
         rep["grammar_constrained"] = a.grammar
         rep["grammar_version"] = a.grammar_version
+        rep["cli_calls"] = getattr(be, "calls_log", None)
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(json.dumps(rep, indent=1, ensure_ascii=False), "utf-8")
         print(json.dumps({k: v for k, v in rep.items() if k != "rows"}))
+    elif a.cmd == "frontier-probe":
+        from . import frontier
+        rep = frontier.probe()
+        if a.smoke:
+            for kind, model in (("claude", a.claude_model), ("codex", a.codex_model)):
+                try:
+                    be = frontier.CLIBackend(kind, model)
+                    be.load()
+                    txt = be.chat([{"role": "system", "content": "Answer with one word."}, {"role": "user", "content": "Reply OK."}])
+                    rep[kind]["smoke"] = {"reply": txt[:40], **be.calls_log[-1]}
+                except Exception as e:  # noqa: BLE001
+                    rep[kind]["smoke"] = f"error: {type(e).__name__}: {str(e)[:300]}"
+        print(json.dumps(rep, indent=1))
+    elif a.cmd == "frontier-launch":
+        import subprocess as sp
+        import sys as _sys
+        rest = [x for x in a.rest if x != "--"]
+        if not rest or rest[0] not in ("bench", "law-eval", "obs-edit") or "--cli" not in rest and "cli" not in rest:
+            raise SystemExit("frontier-launch only starts bench/law-eval/obs-edit runs with a --cli backend")
+        Path(a.log).parent.mkdir(parents=True, exist_ok=True)
+        flags = getattr(sp, "DETACHED_PROCESS", 0) | getattr(sp, "CREATE_NEW_PROCESS_GROUP", 0)
+        with open(a.log, "ab") as lf:
+            p = sp.Popen([_sys.executable, "-m", "genesis", *rest], stdout=lf, stderr=lf, stdin=sp.DEVNULL, creationflags=flags)
+        print(json.dumps({"launched": rest[:2], "pid": p.pid, "log": a.log}))
     elif a.cmd == "law-invent":
         from . import invent_system
         props = invent_system.load_proposals(a.proposals, a.version) if a.proposals else None
@@ -545,8 +594,12 @@ def main(argv=None):
     elif a.cmd == "obs-edit":
         from . import obs_edit
         from .backends import OpenAICompatBackend, manifest_template
-        be = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, temperature=0.0, max_tokens=400,
-                                 chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
+        if getattr(a, "cli", None):
+            from .frontier import CLIBackend
+            be = CLIBackend(a.cli, a.cli_model, a.cli_effort)
+        else:
+            be = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, temperature=0.0, max_tokens=400,
+                                     chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
         be.load()
         rep = obs_edit.generate(be, a.task_dir, a.cond, a.out)
         print(json.dumps({"cond": a.cond, "n": len(rep["rows"]), "errors": sum(r["error"] is not None for r in rep["rows"])}))
