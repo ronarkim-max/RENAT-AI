@@ -281,7 +281,7 @@ def cmd_bench(a) -> dict:
                           "latency_ms_p50": sorted(be.latency_ms)[len(be.latency_ms) // 2] if be.latency_ms else None}
     if a.out:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-        Path(a.out).write_text(json.dumps(rep, indent=1, ensure_ascii=False))
+        Path(a.out).write_text(json.dumps(rep, indent=1, ensure_ascii=False), "utf-8")
     print(json.dumps(rep["summary"], ensure_ascii=False))
     return rep
 
@@ -506,7 +506,7 @@ def main(argv=None):
                    "fixtures": {r["fixture"]: r["passed"] for r in reps}}
         if a.out:
             Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-            Path(a.out).write_text(json.dumps(reps, indent=1, ensure_ascii=False))
+            Path(a.out).write_text(json.dumps(reps, indent=1, ensure_ascii=False), "utf-8")
         print(json.dumps(summary))
     elif a.cmd == "rft-sample":
         from . import rft

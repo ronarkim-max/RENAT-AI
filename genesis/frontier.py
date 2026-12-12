@@ -26,6 +26,7 @@ from pathlib import Path
 from .backends import OpenAICompatBackend, manifest_template
 from .util import ContractError
 
+DENY_TOOLS = "Bash,Edit,Write,Read,Glob,Grep,WebFetch,WebSearch,Task,Agent,NotebookEdit,TodoWrite,MultiEdit,KillShell,BashOutput,ToolSearch,Skill"
 STRIP_ENV = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY", "CODEX_API_KEY")
 
 
@@ -74,19 +75,20 @@ class CLIBackend(OpenAICompatBackend):
             notes.append("gbnf-not-available")
         if body.get("temperature") not in (None, 0, 0.0):
             notes.append("temperature-not-controllable")
-        with tempfile.TemporaryDirectory(prefix="renat-frontier-") as d:
+        with tempfile.TemporaryDirectory(prefix="renat-frontier-", ignore_cleanup_errors=True) as d:
             t0 = time.perf_counter()
             text, usage, meta = (self._claude if self.kind == "claude" else self._codex)(d, system, prompt, schema)
             dt = time.perf_counter() - t0
-        self.calls_log.append({"s": round(dt, 2), "usage": usage, "notes": notes, **meta})
+        self.calls_log.append({"s": round(dt, 2), "usage": usage, "notes": notes, "text_head": text[:300], **meta})
         return {"choices": [{"message": {"content": text}}],
                 "usage": {"prompt_tokens": usage.get("input", 0), "completion_tokens": usage.get("output", 0)}}
 
     def _claude(self, cwd, system, prompt, schema):
         Path(cwd, "system.txt").write_text(system or " ", "utf-8")
         argv = [self.exe, "-p", "--model", self.cli_model, "--output-format", "json", "--system-prompt-file", str(Path(cwd, "system.txt")),
-                "--disallowedTools", "*", "--strict-mcp-config", "--no-session-persistence", "--max-turns", "3"]
-        # (empty-string arguments such as --tools "" do not survive Windows .cmd shims, so tools are denied by rule)
+                "--disallowedTools", DENY_TOOLS, "--strict-mcp-config", "--no-session-persistence", "--max-turns", "3"]
+        # (empty-string arguments such as --tools "" do not survive Windows .cmd shims, so tools are denied by name;
+        #  "*" also removed the structured-output tool, so --json-schema produced prose: first run 0/36, recorded)
         if self.effort:
             argv += ["--effort", self.effort]
         if schema is not None:
@@ -99,6 +101,8 @@ class CLIBackend(OpenAICompatBackend):
         text = out.get("result") or ""
         if schema is not None and out.get("structured_output") is not None:
             text = json.dumps(out["structured_output"])
+        elif schema is not None and "{" in text:  # fall back to the outermost JSON object in the prose
+            text = text[text.find("{"): text.rfind("}") + 1]
         u = out.get("usage") or {}
         usage = {"input": int(u.get("input_tokens", 0)) + int(u.get("cache_read_input_tokens", 0)) + int(u.get("cache_creation_input_tokens", 0)),
                  "output": int(u.get("output_tokens", 0))}
