@@ -34,3 +34,30 @@ Measured on GTX 1660S 6 GB with llama.cpp b12977, greedy, one run per condition.
 - **Lessons and next steps:**
   - Measure the quality of a low-bit format with repeats (seeds or temperature) or paired comparisons, not a single greedy run.
   - These results carry straight over to choosing the 9B quantization. Starting with 9B at Q4_K_M; if needed, measure Q3_K_M (estimated 4.5 GB for 9B) for full GPU offload.
+
+## Paired comparison against same-day OFF (12-12 20:27, 5031: OFF D 0.087, valid 5/36), locked V2 D, bootstrap 10k
+
+| Format | Difference vs OFF | 95% CI |
+|---|---|---|
+
+## Paired comparison against same-day OFF (12-12 20:27, 5031: OFF D 0.087, valid 5/36), locked V2 D, bootstrap 10k
+
+| Format | Difference vs OFF | 95% CI |
+|---|---|---|
+| Q8_0 | -0.014 | [-0.091, +0.056] |
+| Q6_K | +0.072 | [-0.008, +0.171] |
+| Q5_K_M | +0.077 | [-0.031, +0.191] |
+| Q4_K_M | +0.067 | [+0.004, +0.140] |
+| IQ4_XS | +0.004 | [-0.063, +0.072] |
+| Q3_K_M | +0.071 | [+0.018, +0.138] |
+| Q2_K | -0.078 | [-0.165, -0.009] |
+**Final verdict (pre-registered rules):**
+- **Q3_K_M (2.35 GB) is adopted as the low-resource default candidate.**
+  - It is not lower than OFF; it is actually +0.071 [+0.018, +0.138].
+  - Probe v1/v2: 1.00/0.958 vs OFF 4B Q4 0.90/0.92, so no drop.
+  - The T3v3 condition cannot be measured because of F-028. Before using it as an adapter base, regenerate the LoRA (or fix the name mapping).
+- **Q2_K is rejected:** −0.078 [−0.165, −0.009].
+- **Note:** our Q4_K_M (with imatrix) and Q3_K_M were both significantly higher than OFF, the official build that has been in use.
+  - The calibration text matches the task form (curriculum and law tasks), so task-specific imatrix is one candidate explanation.
+  - Another is a difference in the conversion build. Not separated yet; it needs repeats.
+- The operating server is not switched automatically. Q3_K_M is recorded as the default candidate; a switch needs a separate decision, after checking adapter compatibility.
