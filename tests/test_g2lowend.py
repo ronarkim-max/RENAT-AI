@@ -188,6 +188,10 @@ class TestStudio(unittest.TestCase):
             srv = ThreadingHTTPServer(("127.0.0.1", 0), studio.make_handler(st))
             threading.Thread(target=srv.serve_forever, daemon=True).start()
             base = f"http://127.0.0.1:{srv.server_port}"
+            # The owner's live model may be serving on the default port.
+            # Ask our own test server for a missing endpoint instead.
+            local = next(m for m in st.models if m["id"] == "local-llm")
+            local["url"] = base + "/unavailable"
             html = urllib.request.urlopen(base + "/").read().decode()
             tok = re.search(r'const TOKEN = "([^"]+)"', html).group(1)
 
@@ -203,7 +207,7 @@ class TestStudio(unittest.TestCase):
             code, r = post("/api/render", {"plan": p["plan"], "brief": "eco"})
             self.assertEqual(code, 200)
             self.assertTrue((Path(d) / "works" / r["work_id"] / "mix.wav").exists())
-            self.assertEqual(post("/api/model", {"id": "local-llm"})[0], 400)  # no server running → refused, stays offline
+            self.assertEqual(post("/api/model", {"id": "local-llm"})[0], 400)  # unreachable model → stays offline
             self.assertEqual(st.active, "offline-keyword")
             with self.assertRaises(urllib.error.HTTPError):
                 urllib.request.urlopen(urllib.request.Request(base + "/api/status", headers={"Host": "attacker.example"}))

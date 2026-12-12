@@ -125,7 +125,9 @@ def _executor(allow_unisolated: bool):
             argv = [_PY["exe"]] + argv[1:]
             ro.append(Path(_PY["exe"]).parent.parent)
         r = sandbox.run(argv, timeout_s=man["resources"]["wall_s"], cpu_s=max(1, int(man["resources"]["cpu_s"])),
-                        mem_mb=max(man["resources"]["mem_mb"], 256), ro_paths=ro, workdir=wd)
+                        mem_mb=max(man["resources"]["mem_mb"], 256), ro_paths=ro, workdir=wd,
+                        # Keep BLAS scratch inside the isolated host's address-space budget.
+                        extra_env={"OPENBLAS_NUM_THREADS": "1"})
         if r["status"] != "no_isolation":
             return {"status": r["status"], "stderr": r.get("stderr", ""), "isolation": r.get("isolation", "none")}
         if not (allow_unisolated and man["rights"]["trust"] == "first-party"):

@@ -18,7 +18,6 @@ from genesis import approval, bench, corpus, plandsl, planners, sandbox  # noqa:
 from genesis.backends import OpenAICompatBackend, manifest_template  # noqa: E402
 from genesis.compile import compile_plan  # noqa: E402
 from genesis.experience import ExperienceRegistry  # noqa: E402
-from genesis.latent import problem  # noqa: E402
 from genesis.model import ModelManifest  # noqa: E402
 from genesis.util import ContractError  # noqa: E402
 from genesis.world import execute  # noqa: E402
@@ -126,6 +125,7 @@ class TestDSL(unittest.TestCase):
 
     def test_latent_task_generator(self):
         rng = np.random.default_rng(0)
+        from genesis.latent import problem
         p, cot, a = problem(rng, 3)
         self.assertTrue(p.endswith("?d>") and len(cot) == 6 and cot[-1] == a)
 

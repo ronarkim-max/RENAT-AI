@@ -82,13 +82,20 @@ class Human:
 def start(work: Path, create: bool) -> tuple[subprocess.Popen, Table, Human]:
     port = free_port()
     args = ["node", str(TABLE / "src/host/server.ts"), str(work), "--port", str(port)] + (["--create", "fireflies", "--title", "Fireflies"] if create else [])
-    proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-    line = proc.stdout.readline()  # "Renat Table V2 — open <launch link> (work: ...)"
-    m = re.search(r"(http://127\.0\.0\.1:\d+/\?k=[\w-]+)", line)
-    if not m:
-        proc.kill()
-        raise RuntimeError(line + proc.stderr.read())
-    return proc, Table.from_work(work), Human(m.group(1))
+    proc = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                            text=True, encoding="utf-8")
+    try:
+        line = proc.stdout.readline()
+        m = re.search(r"(http://127\.0\.0\.1:\d+/\?k=[\w-]+)", line)
+        if not m:
+            raise RuntimeError("Table did not provide a launch URL")
+        return proc, Table.from_work(work), Human(m.group(1))
+    except BaseException:
+        # The caller cannot clean up a server it never received.
+        if proc.poll() is None:
+            proc.terminate()
+        proc.wait(5)
+        raise
 
 
 def digest(render: dict, node: str) -> str:
