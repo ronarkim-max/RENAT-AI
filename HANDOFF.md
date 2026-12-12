@@ -360,3 +360,18 @@
   2. If 9B is adopted, try perception through the mmproj (vision) path, e.g. spectrogram/frame images of Table renders, alongside sensory understanding.
   3. Distillation from open-weight teachers (not frontier) with diversity conditions.
   4. Retry GPT-6.3 Astra after 12-19 13:00 (nothing locked will be sent; new locked transfers need approval).
+
+### 11-l. Night of 12-12 into 12-13 (user approval 22:32 + intelligence-absorption strategy doc)
+- **percept-eval approved:** added to the live and repo runners (local only; the CLI path was removed). It takes effect after the runner restarts at 3971 self-update.
+- **F-028 root cause:**
+  - b12977 convert_hf_to_gguf fuses attn_qkv+gate and ssm_beta+alpha, but the LoRA converter does not.
+  - Fixed with `scripts/lora_fuse_qwen35.py`, a block LoRA that is numerically exact.
+  - Live load and quality check: jobs 3980–3987.
+- **T3v3b:** keep running (decision). It is already at about half of 100 steps; aborting wastes the time spent, and the T3v3 diversity question is still open. The 9B QLoRA smoke test (3977) follows it.
+- **S-CAUSAL (new):**
+  - Causal maps from Table-rendered single-edit perturbations for A, C-claude and C-renat (177–179 renders each).
+  - The A2 critics' edits barely move the level; only Bin.curve does.
+  - Graph vs map conditions separate causal reasoning from missing information.
+  - **causal-eval subcommand needs approval.** Jobs are staged in jobs-held/4010–4019.
+- **Correction:** the frontier gap is +0.368 [0.165, 0.552], not +0.45. The 9B speed figures were restated with their measurement conditions.
+- **Scheduled check:** 05:45 KST for the overnight results.
