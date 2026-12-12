@@ -23,3 +23,17 @@ Artistic Intelligence(PR #4) §6의 첫 수직 실험을 작게 시작한다. **
 - C-R이 A와 B보다 선호되면 "비평 루프가 작품을 개선할 수 있다는 첫 신호"로 기록한다. 사람 1명, 작품 1개이므로 일반화 주장은 하지 않는다.
 - 자동 지표만 좋아진 것은 성공으로 세지 않는다. C-F와 C-R의 차이는 RENAT 비평 능력과 프런티어의 격차 측정으로 따로 보고한다.
 - 비평 정확성 검사(A1 확장): 의도적 결함 대조와 라벨 교란은 이 파일럿 뒤에 한다.
+
+## Progress, 12-12 16:55 (pilot; recorded as it happened)
+- **C-claude round 3:** sets drive.freq to 0.0167 (one cycle in 60 s) and L/R g2 to 1.6; the commit is valid.
+  - After the edit: LUFS −17.89, stereo correlation 0.956–0.99 (the last window dropped somewhat), brightness 674–757 Hz, level −18.8 to −19.8 dB.
+  - In round 3, Claude again said the round 1–2 edits were "the same as existing values (no-op)". The digest *had* recorded their effects, so this is a perception error.
+- **C-renat round 1 (4B, after the JSON fix):**
+  - The JSON was valid, but it **made up a parameter**: it used `vca.a`, which is an input port name, not a parameter. The Table rejected it with unknown-param, so nothing was applied.
+  - It also called −14.67 LUFS "extremely low". That is fairly loud, so it misread the sensory value.
+  - It judged every observation "intended", which means it found no problems.
+  - This shows a 4B limit at the perception and judgement stage. It matches the frontier comparison finding that the core bottleneck is the neural model.
+- **Protocol deviation, from round 2 for C-renat and round 4 for C-claude, applied identically to both conditions:**
+  1. The ops schema now allows only editable (node, param) pairs that exist in the work (`typed_schema`, the same idea as Bench T). It changes validity only, not quality.
+  2. The history now shows edits the Table rejected as "REJECTED, not applied".
+  - Rounds before the change used the original schema and are kept as they were.

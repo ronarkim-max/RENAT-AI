@@ -24,8 +24,8 @@ NODE = os.environ.get("RENAT_NODE", "node")
 CRITIC_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["critique", "ops"], "properties": {
     "critique": {"type": "array", "maxItems": 6, "items": {"type": "object", "additionalProperties": False,
                  "required": ["window", "observation", "judgement", "reason"],
-                 "properties": {"window": {"type": "string"}, "observation": {"type": "string"},
-                                "judgement": {"enum": ["problem", "intended", "uncertain"]}, "reason": {"type": "string"}}}},
+                 "properties": {"window": {"type": "string", "maxLength": 24}, "observation": {"type": "string", "maxLength": 240},
+                                "judgement": {"enum": ["problem", "intended", "uncertain"]}, "reason": {"type": "string", "maxLength": 240}}}},
     "ops": {"type": "array", "maxItems": 4, "items": {"type": "object", "additionalProperties": False,
             "required": ["op", "node", "param", "value"],
             "properties": {"op": {"enum": ["setParam"]}, "node": {"type": "string"}, "param": {"type": "string"},
@@ -153,12 +153,33 @@ def run(condition: str, base_work: str, out_dir: str, rounds: int = 3, critic=No
 
 
 def critic_messages(intent: str, work_digest: str, sense_text: str, history: list) -> list:
-    hist = "".join(f"\nround {x['round']} edits: {json.dumps(x.get('ops'))}" for x in history)
+    hist = "".join(f"\nround {x['round']} edits: {json.dumps(x.get('ops'))}"
+                   + ("" if (x.get("commit") or {}).get("ok", True) else f" -> REJECTED by the Table ({(x.get('commit') or {}).get('message')}), not applied")
+                   for x in history)
     return [{"role": "system", "content": CRITIC_SYSTEM},
             {"role": "user", "content": f"Intent: {intent}\n\n{sense_text}\n\nThe work:\n{work_digest}{hist}"}]
 
 
-def critique(critic, msgs: list) -> dict:
+def typed_schema(v: dict) -> dict:
+    """CRITIC_SCHEMA whose ops can only name editable (node, param) pairs that exist in the work (typed harness,
+    as T in Bench V2): an invented id becomes unrepresentable instead of a Table rejection. Ranges stay the Table's check."""
+    alts = []
+    for nid, srf in sorted((v.get("surfaces") or {}).items()):
+        ps = sorted({c["id"] for c in srf.get("controls", []) if c.get("editable", True) and not c.get("protected")})
+        if ps:
+            alts.append({"type": "object", "additionalProperties": False, "required": ["op", "node", "param", "value"],
+                         "properties": {"op": {"enum": ["setParam"]}, "node": {"enum": [nid]}, "param": {"enum": ps},
+                                        "value": {"type": ["number", "string", "boolean"]}}})
+    sch = json.loads(json.dumps(CRITIC_SCHEMA))
+    if alts:
+        sch["properties"]["ops"]["items"] = {"anyOf": alts}
+    return sch
+
+
+def critique(critic, msgs, schema: dict | None = None) -> dict:
+    if isinstance(msgs, dict):  # {"messages": [...], "schema": {...}} prepared where the Table runs
+        schema = schema or msgs.get("schema")
+        msgs = msgs["messages"]
     txt = critic.chat(msgs, max_tokens=2000, temperature=0.0,
-                      extra={"response_format": {"type": "json_schema", "json_schema": {"name": "critique", "schema": CRITIC_SCHEMA, "strict": True}}})
+                      extra={"response_format": {"type": "json_schema", "json_schema": {"name": "critique", "schema": schema or CRITIC_SCHEMA, "strict": True}}})
     return json.loads(txt)
