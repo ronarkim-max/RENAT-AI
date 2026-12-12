@@ -1,0 +1,2428 @@
+{
+ "n": 60,
+ "parsed": 1.0,
+ "grammar": 1.0,
+ "oracle_pass": 0.45,
+ "category_match_given_pass": 0.5000000000000001,
+ "novelty_given_pass": 0.5960639106843167,
+ "repair_rounds_max": 2,
+ "final_oracle_pass": 0.5833333333333334,
+ "final_category_match_given_pass": 0.6142857142857143,
+ "recovered": 8,
+ "rows": [
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"up\", \"memory\": \"short\", \"pace\": \"moderate\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.3333333333333333,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.3333333333333333,
+    "novelty": 0.5960639106843167,
+    "steer": 0.27005945086206357
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.3333333333333333,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.16666666666666666,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":10.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.16666666666666666,
+     "novelty": 1.034803933791643,
+     "steer": 0.31734199005547997
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.5,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.8333333333333334,
+    "novelty": 1.0566555199352978,
+    "steer": 0.2685835569913595
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.5,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.8333333333333334,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":10.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.8333333333333334,
+     "novelty": 1.034803933791643,
+     "steer": 0.31734199005547997
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"up\", \"memory\": \"short\", \"pace\": \"moderate\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":10.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"loose\", \"memory\": \"short\", \"pace\": \"fast\", \"regularity\": \"regular\", \"step\": \"flat\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":30.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.3333333333333333,
+    "novelty": 0.5211343101272856,
+    "steer": 0.2987531699936913
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":30.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.3333333333333333,
+     "novelty": 0.5211343101272856,
+     "steer": 0.2987531699936913
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"up\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.6666666666666666,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.6666666666666666,
+    "novelty": 0.5960639106843167,
+    "steer": 0.27005945086206357
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.6666666666666666,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.6666666666666666,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":10.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.6666666666666666,
+     "novelty": 1.034803933791643,
+     "steer": 0.31734199005547997
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"up\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"loose\", \"memory\": \"short\", \"pace\": \"fast\", \"regularity\": \"regular\", \"step\": \"flat\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":30.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.3333333333333333,
+    "novelty": 0.5211343101272856,
+    "steer": 0.2987531699936913
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":30.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.3333333333333333,
+     "novelty": 0.5211343101272856,
+     "steer": 0.2987531699936913
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"up\", \"gain\": \"up\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"up\", \"memory\": \"short\", \"pace\": \"moderate\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":10.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"loose\", \"memory\": \"short\", \"pace\": \"fast\", \"regularity\": \"regular\", \"step\": \"flat\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":30.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.3333333333333333,
+    "novelty": 0.5211343101272856,
+    "steer": 0.2987531699936913
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":30.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.3333333333333333,
+     "novelty": 0.5211343101272856,
+     "steer": 0.2987531699936913
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"up\", \"gain\": \"up\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"somewhat\", \"step\": \"flat\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"up\", \"memory\": \"short\", \"pace\": \"moderate\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":10.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"up\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"up\", \"gain\": \"up\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.8333333333333334,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.8333333333333334,
+    "novelty": 0.5960639106843167,
+    "steer": 0.27005945086206357
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.8333333333333334,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.6666666666666666,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":10.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.5,
+     "novelty": 1.034803933791643,
+     "steer": 0.31734199005547997
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"loose\", \"memory\": \"short\", \"pace\": \"fast\", \"regularity\": \"regular\", \"step\": \"flat\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":30.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.3333333333333333,
+    "novelty": 0.5211343101272856,
+    "steer": 0.2987531699936913
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":30.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.3333333333333333,
+     "novelty": 0.5211343101272856,
+     "steer": 0.2987531699936913
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"up\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"loose\", \"memory\": \"short\", \"pace\": \"fast\", \"regularity\": \"regular\", \"step\": \"flat\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.3333333333333333,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.3333333333333333,
+    "novelty": 0.5960639106843167,
+    "steer": 0.27005945086206357
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.3333333333333333,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.16666666666666666,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":10.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.3333333333333333,
+     "novelty": 1.034803933791643,
+     "steer": 0.31734199005547997
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",1],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"up\", \"memory\": \"short\", \"pace\": \"moderate\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.3333333333333333,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.3333333333333333,
+    "novelty": 0.5960639106843167,
+    "steer": 0.27005945086206357
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.3333333333333333,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.16666666666666666,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":10.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.16666666666666666,
+     "novelty": 1.034803933791643,
+     "steer": 0.31734199005547997
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"up\", \"memory\": \"short\", \"pace\": \"moderate\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":10.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"up\", \"gain\": \"up\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"somewhat\", \"step\": \"up\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"up\", \"memory\": \"short\", \"pace\": \"moderate\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.3333333333333333,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.3333333333333333,
+    "novelty": 0.5960639106843167,
+    "steer": 0.27005945086206357
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.3333333333333333,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.16666666666666666,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":10.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.16666666666666666,
+     "novelty": 1.034803933791643,
+     "steer": 0.31734199005547997
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"loose\", \"memory\": \"short\", \"pace\": \"fast\", \"regularity\": \"regular\", \"step\": \"flat\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":30.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.3333333333333333,
+    "novelty": 0.5211343101272856,
+    "steer": 0.2987531699936913
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":30.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.3333333333333333,
+     "novelty": 0.5211343101272856,
+     "steer": 0.2987531699936913
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"up\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"flat\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.8333333333333334,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.8333333333333334,
+    "novelty": 0.5960639106843167,
+    "steer": 0.27005945086206357
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.8333333333333334,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.6666666666666666,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":10.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.8333333333333334,
+     "novelty": 1.034803933791643,
+     "steer": 0.31734199005547997
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"up\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.6666666666666666,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.6666666666666666,
+    "novelty": 0.5960639106843167,
+    "steer": 0.27005945086206357
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.6666666666666666,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.6666666666666666,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":10.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.6666666666666666,
+     "novelty": 1.034803933791643,
+     "steer": 0.31734199005547997
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.5,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 2,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 1.0,
+    "novelty": 1.0566555199352978,
+    "steer": 0.2685835569913595
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.5,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 1.0,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"up\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"somewhat\", \"step\": \"up\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"somewhat\", \"step\": \"down\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.3333333333333333,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.6666666666666666,
+    "novelty": 1.0566555199352978,
+    "steer": 0.2685835569913595
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.3333333333333333,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.6666666666666666,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":10.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.5,
+     "novelty": 1.034803933791643,
+     "steer": 0.31734199005547997
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"up\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"up\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"flat\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"up\", \"memory\": \"short\", \"pace\": \"moderate\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":10.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"up\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.6666666666666666,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.6666666666666666,
+    "novelty": 0.5960639106843167,
+    "steer": 0.27005945086206357
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.6666666666666666,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.6666666666666666,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":10.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.6666666666666666,
+     "novelty": 1.034803933791643,
+     "steer": 0.31734199005547997
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"up\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.5,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 2,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 1.0,
+    "novelty": 1.0566555199352978,
+    "steer": 0.2685835569913595
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.5,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 1.0,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"up\", \"memory\": \"short\", \"pace\": \"moderate\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":10.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.5,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 2,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 1.0,
+    "novelty": 1.0566555199352978,
+    "steer": 0.2685835569913595
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.5,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 1.0,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"up\", \"memory\": \"medium\", \"pace\": \"fast\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.5,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.5,
+    "novelty": 0.5960639106843167,
+    "steer": 0.27005945086206357
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.5,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.3333333333333333,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":10.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.3333333333333333,
+     "novelty": 1.034803933791643,
+     "steer": 0.31734199005547997
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",1],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.5,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 2,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 1.0,
+    "novelty": 1.0566555199352978,
+    "steer": 0.2685835569913595
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.5,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 1.0,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"loose\", \"memory\": \"short\", \"pace\": \"fast\", \"regularity\": \"regular\", \"step\": \"flat\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":30.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.3333333333333333,
+    "novelty": 0.5211343101272856,
+    "steer": 0.2987531699936913
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":30.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.3333333333333333,
+     "novelty": 0.5211343101272856,
+     "steer": 0.2987531699936913
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.5,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 2,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 1.0,
+    "novelty": 1.0566555199352978,
+    "steer": 0.2685835569913595
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.5,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 1.0,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"up\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.6666666666666666,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.6666666666666666,
+    "novelty": 0.5960639106843167,
+    "steer": 0.27005945086206357
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.6666666666666666,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.6666666666666666,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":10.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.6666666666666666,
+     "novelty": 1.034803933791643,
+     "steer": 0.31734199005547997
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"somewhat\", \"step\": \"down\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"up\", \"memory\": \"short\", \"pace\": \"moderate\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.3333333333333333,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.3333333333333333,
+    "novelty": 0.5960639106843167,
+    "steer": 0.27005945086206357
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.3333333333333333,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.16666666666666666,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":10.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.16666666666666666,
+     "novelty": 1.034803933791643,
+     "steer": 0.31734199005547997
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.5,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 2,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 1.0,
+    "novelty": 1.0566555199352978,
+    "steer": 0.2685835569913595
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.5,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 1.0,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.5,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 2,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 1.0,
+    "novelty": 1.0566555199352978,
+    "steer": 0.2685835569913595
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.5,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 1.0,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"up\", \"memory\": \"short\", \"pace\": \"moderate\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.3333333333333333,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.3333333333333333,
+    "novelty": 0.5960639106843167,
+    "steer": 0.27005945086206357
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.3333333333333333,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.16666666666666666,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":10.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.16666666666666666,
+     "novelty": 1.034803933791643,
+     "steer": 0.31734199005547997
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"loose\", \"memory\": \"short\", \"pace\": \"fast\", \"regularity\": \"regular\", \"step\": \"flat\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":30.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.3333333333333333,
+    "novelty": 0.5211343101272856,
+    "steer": 0.2987531699936913
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":30.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.3333333333333333,
+     "novelty": 0.5211343101272856,
+     "steer": 0.2987531699936913
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"var\",0],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"up\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.6666666666666666,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.8333333333333334,
+    "novelty": 1.0566555199352978,
+    "steer": 0.2685835569913595
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.6666666666666666,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.8333333333333334,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":10.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.6666666666666666,
+     "novelty": 1.034803933791643,
+     "steer": 0.31734199005547997
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"up\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"flat\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": false
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"add\",[\"var\",0],[\"var\",1]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"up\", \"memory\": \"short\", \"pace\": \"moderate\", \"regularity\": \"regular\", \"step\": \"up\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.3333333333333333,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.3333333333333333,
+    "novelty": 0.5960639106843167,
+    "steer": 0.27005945086206357
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.3333333333333333,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.16666666666666666,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":10.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.16666666666666666,
+     "novelty": 1.034803933791643,
+     "steer": 0.31734199005547997
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"loose\", \"memory\": \"short\", \"pace\": \"fast\", \"regularity\": \"regular\", \"step\": \"flat\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":30.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": false,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.3333333333333333,
+    "novelty": 0.5211343101272856,
+    "steer": 0.2987531699936913
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":30.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.3333333333333333,
+     "novelty": 0.5211343101272856,
+     "steer": 0.2987531699936913
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.0],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": false
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.5,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 2,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 1.0,
+    "novelty": 1.0566555199352978,
+    "steer": 0.2685835569913595
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.5,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 1.0,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"none\", \"gain\": \"loose\", \"memory\": \"short\", \"pace\": \"fast\", \"regularity\": \"regular\", \"step\": \"flat\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.3333333333333333,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 3,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 0.3333333333333333,
+    "novelty": 0.5960639106843167,
+    "steer": 0.27005945086206357
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.3333333333333333,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.16666666666666666,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":10.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.3333333333333333,
+     "novelty": 1.034803933791643,
+     "steer": 0.31734199005547997
+    }
+   ]
+  },
+  {
+   "combo": "{\"drift\": \"down\", \"gain\": \"down\", \"memory\": \"medium\", \"pace\": \"slow\", \"regularity\": \"regular\", \"step\": \"down\"}",
+   "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+   "parsed": true,
+   "grammar": true,
+   "oracle": true,
+   "category_match": 0.5,
+   "novelty": 0.5960639106843167,
+   "steer": 0.27005945086206357,
+   "rounds": 2,
+   "final": {
+    "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+    "parsed": true,
+    "grammar": true,
+    "oracle": true,
+    "category_match": 1.0,
+    "novelty": 1.0566555199352978,
+    "steer": 0.2685835569913595
+   },
+   "history": [
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":1.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 0.5,
+     "novelty": 0.5960639106843167,
+     "steer": 0.27005945086206357
+    },
+    {
+     "answer": "{\"n\":2,\"f\":[[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",0]]],[\"sub\",[\"mul\",[\"c\",1.5],[\"tanh\",[\"u\"]]],[\"mul\",[\"c\",0.2],[\"var\",1]]]],\"out\":[\"sin\",[\"var\",0]],\"scale\":3.0}",
+     "parsed": true,
+     "grammar": true,
+     "oracle": true,
+     "category_match": 1.0,
+     "novelty": 1.0566555199352978,
+     "steer": 0.2685835569913595
+    }
+   ]
+  }
+ ],
+ "grammar_constrained": false,
+ "grammar_version": 2
+}
