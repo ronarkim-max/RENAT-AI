@@ -1,0 +1,1022 @@
+[
+  {
+    "meta": {
+      "arch": "genesis-av-composition/0.1",
+      "seed": 17,
+      "data": "1e543409139cb2427c65e257c39ffa5d8b16a11d5b381291927b14d23f16a26e",
+      "recipe": "ordered-panels",
+      "code": "0543ec4cbb217be405f01c62fa0789e8df2e5844206ef9c339a53b8c81c67a11"
+    },
+    "code": {
+      "av_run.py": "13d09761db21b7dba151d88054d3e49d265f211c9f5241b956f1e4302c469593",
+      "nn.py": "74b2104447087515bde105d231d0fcd879be41534fc9fae2502eaee8e7af119f",
+      "av_compose_train.py": "3cb50c78da7548d20e529e95a6990ee45a65290643b4becfd7c7591eaa7d9459",
+      "av_compose.py": "5ba371a84a83e2d199a76158d336ec7a3047fa0aca1fd11a57d386bf02fc9033",
+      "av_latent.py": "f39779da52c6ee652650a7e484134bc7641ce1eb14ab0710022ac4937cdc6986",
+      "av_relation.py": "471bbda89739d2c582a91355f11833fa51a5a9dfbfd24e2a5f45211256aea742",
+      "av_score.py": "34a1c77b9f64a1458f4bbedcf6931ab8cd470eddd4881323c0e7d314672720d6",
+      "av_texture.py": "cb86daa5873b5151f5927e5c563926bb1bfb13b9468ec147cf17cc5f849aee04"
+    },
+    "count": 512,
+    "manifest": {
+      "records": [
+        "d929408456c9d29fd7eb4c3ea521ac84a657a542441be3bfc5baee7c30add11c"
+      ],
+      "excluded": {},
+      "manifest_hash": "e8049f4ccd4827fbaada9794d76ad381a7142016f443dd12c686a3029d9a7b9d",
+      "content_hash": "1e543409139cb2427c65e257c39ffa5d8b16a11d5b381291927b14d23f16a26e"
+    },
+    "steps": 1000,
+    "losses": [
+      [
+        1,
+        1.53259795701834
+      ],
+      [
+        50,
+        1.394746291711613
+      ],
+      [
+        100,
+        1.3835393028860254
+      ],
+      [
+        150,
+        1.3477652890841574
+      ],
+      [
+        200,
+        1.2463661637116563
+      ],
+      [
+        250,
+        0.5788530115685453
+      ],
+      [
+        300,
+        0.1307449002930547
+      ],
+      [
+        350,
+        0.050806686629324666
+      ],
+      [
+        400,
+        0.028710955082342844
+      ],
+      [
+        450,
+        0.021375020530813988
+      ],
+      [
+        500,
+        0.012979683181832022
+      ],
+      [
+        550,
+        0.01122875685113206
+      ],
+      [
+        600,
+        0.00917876586354032
+      ],
+      [
+        650,
+        0.007183717859362208
+      ],
+      [
+        700,
+        0.005127859806652026
+      ],
+      [
+        750,
+        0.004373501427684345
+      ],
+      [
+        800,
+        0.004356486299686552
+      ],
+      [
+        850,
+        0.0032573732748523844
+      ],
+      [
+        900,
+        0.0027522734325844847
+      ],
+      [
+        950,
+        0.0025292242549360073
+      ],
+      [
+        1000,
+        0.0026330037504247754
+      ]
+    ],
+    "initial": [
+      "61045c16f661fa392d129aeda2fc874a63239f3ed73a3a470f67b03f3bf36146",
+      "5cc9c33b33d31304612cd8ddaab4557d6f95c32bc428f8584c1191e9272fd6c9"
+    ],
+    "final": [
+      "d7e9ebbbe81c464acb95369bcf31cb602b7eebd9607de099ed83db6f6785d7e4",
+      "425f3267646ec982766b1d0c4092e2724f39dfe435e52a28b84feda94b784899"
+    ],
+    "checkpoints": {
+      "key": "b6a2c7716d084bfa0571b790fafc7cac6a891e100ef61e77773f95f62d91b787",
+      "mix": "44160471d4e0925e543a1e9f5aedb66e47dcd35221da521797fbf430094f6b61"
+    },
+    "n_params": 888,
+    "param_bytes": 7104,
+    "generate_s": 0.803,
+    "train_s": 1.906,
+    "resume_equal": true,
+    "experience": {
+      "created": "2026-12-12T03:20:43Z",
+      "family": "synthetic-composition-v1",
+      "hash": "d929408456c9d29fd7eb4c3ea521ac84a657a542441be3bfc5baee7c30add11c",
+      "hashes": [
+        "94004e2e7fa337c62389554267287473a16553af2be77ea9063fecdf9f7e266d",
+        "64358f48c3b6a5878443623e500ed4e010c4817e0d9c1164fa72696ace6a0f24",
+        "7d8ae695df02801b538c4affead667b252f3cc01f742cd00856d45b687051967",
+        "476ec089048cf84c3999eeec641adf7a3252c7c718bcd892c543cbb25e634f87"
+      ],
+      "id": "av-composition-0-512",
+      "kind": "evidence",
+      "origin": "simulation",
+      "prev": null,
+      "recipe": "ordered-panels",
+      "rights": {
+        "consent": true,
+        "license": "self-generated",
+        "uses": [
+          "analysis",
+          "train"
+        ]
+      },
+      "seeds": [
+        0,
+        512
+      ],
+      "split": "train",
+      "task": "infer the unheard combinations of each audiovisual score",
+      "verification": {
+        "checks": [
+          "finite",
+          "measured-labels",
+          "distinct-tables"
+        ],
+        "status": "passed"
+      }
+    }
+  },
+  {
+    "meta": {
+      "arch": "genesis-av-composition/0.1",
+      "seed": 29,
+      "data": "1e543409139cb2427c65e257c39ffa5d8b16a11d5b381291927b14d23f16a26e",
+      "recipe": "ordered-panels",
+      "code": "0543ec4cbb217be405f01c62fa0789e8df2e5844206ef9c339a53b8c81c67a11"
+    },
+    "code": {
+      "av_run.py": "13d09761db21b7dba151d88054d3e49d265f211c9f5241b956f1e4302c469593",
+      "nn.py": "74b2104447087515bde105d231d0fcd879be41534fc9fae2502eaee8e7af119f",
+      "av_compose_train.py": "3cb50c78da7548d20e529e95a6990ee45a65290643b4becfd7c7591eaa7d9459",
+      "av_compose.py": "5ba371a84a83e2d199a76158d336ec7a3047fa0aca1fd11a57d386bf02fc9033",
+      "av_latent.py": "f39779da52c6ee652650a7e484134bc7641ce1eb14ab0710022ac4937cdc6986",
+      "av_relation.py": "471bbda89739d2c582a91355f11833fa51a5a9dfbfd24e2a5f45211256aea742",
+      "av_score.py": "34a1c77b9f64a1458f4bbedcf6931ab8cd470eddd4881323c0e7d314672720d6",
+      "av_texture.py": "cb86daa5873b5151f5927e5c563926bb1bfb13b9468ec147cf17cc5f849aee04"
+    },
+    "count": 512,
+    "manifest": {
+      "records": [
+        "a7fa4979d185e87f61a98b391fda78677b458770e9eb515a7b2ce1e360fbe66a"
+      ],
+      "excluded": {},
+      "manifest_hash": "5c0e6efb4c43904ea17f7fe69151b10196f7067fd2ea1c5879eb230c0b9d6ec1",
+      "content_hash": "1e543409139cb2427c65e257c39ffa5d8b16a11d5b381291927b14d23f16a26e"
+    },
+    "steps": 1000,
+    "losses": [
+      [
+        1,
+        1.3939852581674321
+      ],
+      [
+        50,
+        1.3966814718737635
+      ],
+      [
+        100,
+        1.36123069184974
+      ],
+      [
+        150,
+        1.3753861372596252
+      ],
+      [
+        200,
+        1.3820946401596363
+      ],
+      [
+        250,
+        1.3718372539085244
+      ],
+      [
+        300,
+        1.3945686391484644
+      ],
+      [
+        350,
+        1.376058587985922
+      ],
+      [
+        400,
+        1.3778327665460506
+      ],
+      [
+        450,
+        1.3884958516308405
+      ],
+      [
+        500,
+        1.3696474535288177
+      ],
+      [
+        550,
+        1.3736821598538178
+      ],
+      [
+        600,
+        1.373799107926337
+      ],
+      [
+        650,
+        1.3788118099062372
+      ],
+      [
+        700,
+        1.3760224796836886
+      ],
+      [
+        750,
+        1.320165982544457
+      ],
+      [
+        800,
+        1.0057429892470584
+      ],
+      [
+        850,
+        0.6181224124785533
+      ],
+      [
+        900,
+        0.23473985762120078
+      ],
+      [
+        950,
+        0.07824197531529786
+      ],
+      [
+        1000,
+        0.030010750011088674
+      ]
+    ],
+    "initial": [
+      "d8ae53b11da3bc5124b63a8b3ae63cd4853a7e990a10ed0b80481d093d0480cd",
+      "b40655ee47c4d4e24b79817502aae82e409e5e9cc6c02d2268e39f2c3e768d75"
+    ],
+    "final": [
+      "f3b8548674a9da5a08782ee5ae71a639b8bb4dc5cb202b809f14f6b23207d8eb",
+      "cb385879d157c7aabc14b073c23a796a8a01af7022286fb1efe8a06eee5b1a41"
+    ],
+    "checkpoints": {
+      "key": "ffc010e6c3b2d2b12c37a9ce8de0354806b3cad7f3d5e90cca0b86df1684f3e8",
+      "mix": "9ba292f230b2805ad1178fa08c010f7bbf5cd3240b086c5bf301490e1303d2c8"
+    },
+    "n_params": 888,
+    "param_bytes": 7104,
+    "generate_s": 0.745,
+    "train_s": 1.795,
+    "resume_equal": true,
+    "experience": {
+      "created": "2026-12-12T03:21:17Z",
+      "family": "synthetic-composition-v1",
+      "hash": "a7fa4979d185e87f61a98b391fda78677b458770e9eb515a7b2ce1e360fbe66a",
+      "hashes": [
+        "94004e2e7fa337c62389554267287473a16553af2be77ea9063fecdf9f7e266d",
+        "64358f48c3b6a5878443623e500ed4e010c4817e0d9c1164fa72696ace6a0f24",
+        "7d8ae695df02801b538c4affead667b252f3cc01f742cd00856d45b687051967",
+        "476ec089048cf84c3999eeec641adf7a3252c7c718bcd892c543cbb25e634f87"
+      ],
+      "id": "av-composition-0-512",
+      "kind": "evidence",
+      "origin": "simulation",
+      "prev": null,
+      "recipe": "ordered-panels",
+      "rights": {
+        "consent": true,
+        "license": "self-generated",
+        "uses": [
+          "analysis",
+          "train"
+        ]
+      },
+      "seeds": [
+        0,
+        512
+      ],
+      "split": "train",
+      "task": "infer the unheard combinations of each audiovisual score",
+      "verification": {
+        "checks": [
+          "finite",
+          "measured-labels",
+          "distinct-tables"
+        ],
+        "status": "passed"
+      }
+    }
+  },
+  {
+    "meta": {
+      "arch": "genesis-av-composition/0.1",
+      "seed": 41,
+      "data": "1e543409139cb2427c65e257c39ffa5d8b16a11d5b381291927b14d23f16a26e",
+      "recipe": "ordered-panels",
+      "code": "0543ec4cbb217be405f01c62fa0789e8df2e5844206ef9c339a53b8c81c67a11"
+    },
+    "code": {
+      "av_run.py": "13d09761db21b7dba151d88054d3e49d265f211c9f5241b956f1e4302c469593",
+      "nn.py": "74b2104447087515bde105d231d0fcd879be41534fc9fae2502eaee8e7af119f",
+      "av_compose_train.py": "3cb50c78da7548d20e529e95a6990ee45a65290643b4becfd7c7591eaa7d9459",
+      "av_compose.py": "5ba371a84a83e2d199a76158d336ec7a3047fa0aca1fd11a57d386bf02fc9033",
+      "av_latent.py": "f39779da52c6ee652650a7e484134bc7641ce1eb14ab0710022ac4937cdc6986",
+      "av_relation.py": "471bbda89739d2c582a91355f11833fa51a5a9dfbfd24e2a5f45211256aea742",
+      "av_score.py": "34a1c77b9f64a1458f4bbedcf6931ab8cd470eddd4881323c0e7d314672720d6",
+      "av_texture.py": "cb86daa5873b5151f5927e5c563926bb1bfb13b9468ec147cf17cc5f849aee04"
+    },
+    "count": 512,
+    "manifest": {
+      "records": [
+        "61820bf4922d5fa2f8d6d35411c199e0d52e66f0cf429232f467a62b3effb591"
+      ],
+      "excluded": {},
+      "manifest_hash": "100cac5805e8aa38a6b3dab88629a138a788598bcf8d89e82338962e684ed530",
+      "content_hash": "1e543409139cb2427c65e257c39ffa5d8b16a11d5b381291927b14d23f16a26e"
+    },
+    "steps": 1000,
+    "losses": [
+      [
+        1,
+        1.42957003868343
+      ],
+      [
+        50,
+        1.4023835955517867
+      ],
+      [
+        100,
+        1.390682125581212
+      ],
+      [
+        150,
+        1.4016475624952942
+      ],
+      [
+        200,
+        1.3705867151596525
+      ],
+      [
+        250,
+        1.378295764530626
+      ],
+      [
+        300,
+        1.3799892770525624
+      ],
+      [
+        350,
+        1.4012347161741363
+      ],
+      [
+        400,
+        1.38742057823067
+      ],
+      [
+        450,
+        1.3205667428795707
+      ],
+      [
+        500,
+        0.8836326507355741
+      ],
+      [
+        550,
+        0.2775438168785296
+      ],
+      [
+        600,
+        0.08644883202949566
+      ],
+      [
+        650,
+        0.033885680507334856
+      ],
+      [
+        700,
+        0.019339424296855784
+      ],
+      [
+        750,
+        0.016705922231645673
+      ],
+      [
+        800,
+        0.01240097905451076
+      ],
+      [
+        850,
+        0.009151347298307268
+      ],
+      [
+        900,
+        0.006438900326404
+      ],
+      [
+        950,
+        0.006037792309651122
+      ],
+      [
+        1000,
+        0.005038289325887735
+      ]
+    ],
+    "initial": [
+      "6494307dc6ac95ab5ea95afebdcf72b0fcd4b5acca34aa6636b89ea320c0c33d",
+      "df3a5326ef7e12a5470d60375b9fb14901ad736d6ae40011d796cf1ddd540d15"
+    ],
+    "final": [
+      "40ff45389cde8fc273a4b5d3d8bc95cc30f2fbaa3513b2072b98d10b86b2f710",
+      "da974ad2ac99b55300ba8c519cc642b06a274a65ac6b1041ada27b8ea8970ef3"
+    ],
+    "checkpoints": {
+      "key": "30a1f0d8e3d5d51d2264aed94046e6ca4ef3e65362875bcdcc5d0a3206f45da6",
+      "mix": "e69cad77a49392c44cc2fe5a1c8b24db753567472fcf610e01033eed731067c2"
+    },
+    "n_params": 888,
+    "param_bytes": 7104,
+    "generate_s": 0.748,
+    "train_s": 1.746,
+    "resume_equal": true,
+    "experience": {
+      "created": "2026-12-12T03:21:20Z",
+      "family": "synthetic-composition-v1",
+      "hash": "61820bf4922d5fa2f8d6d35411c199e0d52e66f0cf429232f467a62b3effb591",
+      "hashes": [
+        "94004e2e7fa337c62389554267287473a16553af2be77ea9063fecdf9f7e266d",
+        "64358f48c3b6a5878443623e500ed4e010c4817e0d9c1164fa72696ace6a0f24",
+        "7d8ae695df02801b538c4affead667b252f3cc01f742cd00856d45b687051967",
+        "476ec089048cf84c3999eeec641adf7a3252c7c718bcd892c543cbb25e634f87"
+      ],
+      "id": "av-composition-0-512",
+      "kind": "evidence",
+      "origin": "simulation",
+      "prev": null,
+      "recipe": "ordered-panels",
+      "rights": {
+        "consent": true,
+        "license": "self-generated",
+        "uses": [
+          "analysis",
+          "train"
+        ]
+      },
+      "seeds": [
+        0,
+        512
+      ],
+      "split": "train",
+      "task": "infer the unheard combinations of each audiovisual score",
+      "verification": {
+        "checks": [
+          "finite",
+          "measured-labels",
+          "distinct-tables"
+        ],
+        "status": "passed"
+      }
+    }
+  },
+  {
+    "meta": {
+      "arch": "genesis-av-composition-shared/0.1",
+      "seed": 17,
+      "data": "2ee4fe5502d9054ccb9edb3f888ee5d34129fbade69b45f92c1e3555210b18b7",
+      "recipe": "shared-orientation",
+      "code": "3ce39a37055f0dfb0828ac30d141e1632091eff5aed6b262aaf89a3f9f25029f"
+    },
+    "code": {
+      "av_run.py": "13d09761db21b7dba151d88054d3e49d265f211c9f5241b956f1e4302c469593",
+      "nn.py": "74b2104447087515bde105d231d0fcd879be41534fc9fae2502eaee8e7af119f",
+      "av_compose_train.py": "5e7b09e437062c0dffb1ba4bebb4bb9c8e84db7fa5d3b896f709244166f64a2b",
+      "av_compose.py": "4b88c305757d56bef78b90ebb9db9fc397ff7f04ac31f516b55a343ae6d64554",
+      "av_latent.py": "f39779da52c6ee652650a7e484134bc7641ce1eb14ab0710022ac4937cdc6986",
+      "av_relation.py": "471bbda89739d2c582a91355f11833fa51a5a9dfbfd24e2a5f45211256aea742",
+      "av_score.py": "c82ed8ecca579a0b09a68c1254e6bd4fe975ace518e31ac90c1a69423f7564f2",
+      "av_texture.py": "cb86daa5873b5151f5927e5c563926bb1bfb13b9468ec147cf17cc5f849aee04"
+    },
+    "count": 512,
+    "manifest": {
+      "records": [
+        "6bbc185a589d5eaab623d619f312afa728e68922b7144db030ee4ad24f55044d"
+      ],
+      "excluded": {},
+      "manifest_hash": "5008b7cf64890c9ffe078668d4bb130a6c50160c2938198e7a84151214ad3acf",
+      "content_hash": "2ee4fe5502d9054ccb9edb3f888ee5d34129fbade69b45f92c1e3555210b18b7"
+    },
+    "steps": 1000,
+    "losses": [
+      [
+        1,
+        1.5434972095186081
+      ],
+      [
+        50,
+        1.3539257704511638
+      ],
+      [
+        100,
+        1.2026985004975743
+      ],
+      [
+        150,
+        0.6242376160215188
+      ],
+      [
+        200,
+        0.16963524199718674
+      ],
+      [
+        250,
+        0.0660887600970183
+      ],
+      [
+        300,
+        0.03492822999737624
+      ],
+      [
+        350,
+        0.021947697402117012
+      ],
+      [
+        400,
+        0.015029884513374515
+      ],
+      [
+        450,
+        0.012811864372885605
+      ],
+      [
+        500,
+        0.008589955080795677
+      ],
+      [
+        550,
+        0.00769715227293004
+      ],
+      [
+        600,
+        0.006438652240650252
+      ],
+      [
+        650,
+        0.005407353117582566
+      ],
+      [
+        700,
+        0.0038842722675534814
+      ],
+      [
+        750,
+        0.003251367869741538
+      ],
+      [
+        800,
+        0.0033000151251341655
+      ],
+      [
+        850,
+        0.0026002447292166444
+      ],
+      [
+        900,
+        0.0023260962376687564
+      ],
+      [
+        950,
+        0.0019753950212651264
+      ],
+      [
+        1000,
+        0.0020777963047727737
+      ]
+    ],
+    "initial": [
+      "ebb3528ed7a2c1068ca8181782d88b02895e71b276d7db71d4b44da0e63ffe3c",
+      "5cc9c33b33d31304612cd8ddaab4557d6f95c32bc428f8584c1191e9272fd6c9"
+    ],
+    "final": [
+      "0100b42a91b314f9cbe89c1a4577d7ca7cb203b8405c22c0495f8b46f9d18296",
+      "95887829e41c97262ecd5074152be2c86235f652941bfe7cca018c5e37951b4c"
+    ],
+    "checkpoints": {
+      "key": "a27d04222b0d4f838462fc3492e6654a954fc0607ca84fb141627707f45be122",
+      "mix": "91a2023223fef783376489ff2d20abb8daff29176ea9b26d85a9751b1f68d313"
+    },
+    "n_params": 845,
+    "param_bytes": 6760,
+    "generate_s": 0.81,
+    "train_s": 2.125,
+    "resume_equal": true,
+    "experience": {
+      "created": "2026-12-12T03:25:12Z",
+      "family": "synthetic-composition-v1",
+      "hash": "6bbc185a589d5eaab623d619f312afa728e68922b7144db030ee4ad24f55044d",
+      "hashes": [
+        "76c00e1f5c0993eb13f58e685045bb2a55fd0288bacc31e5809325a1d1f7a8e3",
+        "64358f48c3b6a5878443623e500ed4e010c4817e0d9c1164fa72696ace6a0f24",
+        "7d8ae695df02801b538c4affead667b252f3cc01f742cd00856d45b687051967",
+        "476ec089048cf84c3999eeec641adf7a3252c7c718bcd892c543cbb25e634f87"
+      ],
+      "id": "av-composition-0-512",
+      "kind": "evidence",
+      "origin": "simulation",
+      "prev": null,
+      "recipe": "ordered-panels",
+      "rights": {
+        "consent": true,
+        "license": "self-generated",
+        "uses": [
+          "analysis",
+          "train"
+        ]
+      },
+      "seeds": [
+        0,
+        512
+      ],
+      "split": "train",
+      "task": "infer the unheard combinations of each audiovisual score",
+      "verification": {
+        "checks": [
+          "finite",
+          "measured-labels",
+          "distinct-tables"
+        ],
+        "status": "passed"
+      }
+    }
+  },
+  {
+    "meta": {
+      "arch": "genesis-av-composition-shared/0.1",
+      "seed": 29,
+      "data": "2ee4fe5502d9054ccb9edb3f888ee5d34129fbade69b45f92c1e3555210b18b7",
+      "recipe": "shared-orientation",
+      "code": "3ce39a37055f0dfb0828ac30d141e1632091eff5aed6b262aaf89a3f9f25029f"
+    },
+    "code": {
+      "av_run.py": "13d09761db21b7dba151d88054d3e49d265f211c9f5241b956f1e4302c469593",
+      "nn.py": "74b2104447087515bde105d231d0fcd879be41534fc9fae2502eaee8e7af119f",
+      "av_compose_train.py": "5e7b09e437062c0dffb1ba4bebb4bb9c8e84db7fa5d3b896f709244166f64a2b",
+      "av_compose.py": "4b88c305757d56bef78b90ebb9db9fc397ff7f04ac31f516b55a343ae6d64554",
+      "av_latent.py": "f39779da52c6ee652650a7e484134bc7641ce1eb14ab0710022ac4937cdc6986",
+      "av_relation.py": "471bbda89739d2c582a91355f11833fa51a5a9dfbfd24e2a5f45211256aea742",
+      "av_score.py": "c82ed8ecca579a0b09a68c1254e6bd4fe975ace518e31ac90c1a69423f7564f2",
+      "av_texture.py": "cb86daa5873b5151f5927e5c563926bb1bfb13b9468ec147cf17cc5f849aee04"
+    },
+    "count": 512,
+    "manifest": {
+      "records": [
+        "abea524f9a7c01cb1e631661ff29d89ad3d6934c8b64199bd431a1c8f477ce60"
+      ],
+      "excluded": {},
+      "manifest_hash": "dfc7711ace863f29b39d9a1c284cbdeb654f72e8e135943c773963631a539459",
+      "content_hash": "2ee4fe5502d9054ccb9edb3f888ee5d34129fbade69b45f92c1e3555210b18b7"
+    },
+    "steps": 1000,
+    "losses": [
+      [
+        1,
+        1.4272597569244447
+      ],
+      [
+        50,
+        1.3672245425619625
+      ],
+      [
+        100,
+        1.2918549200987108
+      ],
+      [
+        150,
+        0.800230644253307
+      ],
+      [
+        200,
+        0.29928094192479354
+      ],
+      [
+        250,
+        0.10084341018045878
+      ],
+      [
+        300,
+        0.04517399653948542
+      ],
+      [
+        350,
+        0.029745790439727828
+      ],
+      [
+        400,
+        0.018959428375174257
+      ],
+      [
+        450,
+        0.014099856842022826
+      ],
+      [
+        500,
+        0.010627464664313933
+      ],
+      [
+        550,
+        0.008009742793024553
+      ],
+      [
+        600,
+        0.006503072872958024
+      ],
+      [
+        650,
+        0.00529811344762408
+      ],
+      [
+        700,
+        0.004691435435442202
+      ],
+      [
+        750,
+        0.003770695086418698
+      ],
+      [
+        800,
+        0.0032012348481378753
+      ],
+      [
+        850,
+        0.0029534534444561303
+      ],
+      [
+        900,
+        0.0025212394764531246
+      ],
+      [
+        950,
+        0.0023039315258915095
+      ],
+      [
+        1000,
+        0.0021660280704554735
+      ]
+    ],
+    "initial": [
+      "bf1db074bad0ee25f3d0a3556719e0626da43dc2a6b7a1a69338a2da52137d55",
+      "b40655ee47c4d4e24b79817502aae82e409e5e9cc6c02d2268e39f2c3e768d75"
+    ],
+    "final": [
+      "23bf2d407df3803ca59a7b6551632fc26f6dd41da00598ec18794de7bf1c9915",
+      "3482300affefcb07749a4ab09af9299e72a923f2f2fad93de5768241160a1b3e"
+    ],
+    "checkpoints": {
+      "key": "910c0db745e79002aff648867722efe7dd1a65db2b451911e8799faacc08939f",
+      "mix": "795a0bb98c8353965f97fc9dbe3cd8b61fb5933d9716438ed02e63ed6c406060"
+    },
+    "n_params": 845,
+    "param_bytes": 6760,
+    "generate_s": 0.945,
+    "train_s": 2.182,
+    "resume_equal": true,
+    "experience": {
+      "created": "2026-12-12T03:25:16Z",
+      "family": "synthetic-composition-v1",
+      "hash": "abea524f9a7c01cb1e631661ff29d89ad3d6934c8b64199bd431a1c8f477ce60",
+      "hashes": [
+        "76c00e1f5c0993eb13f58e685045bb2a55fd0288bacc31e5809325a1d1f7a8e3",
+        "64358f48c3b6a5878443623e500ed4e010c4817e0d9c1164fa72696ace6a0f24",
+        "7d8ae695df02801b538c4affead667b252f3cc01f742cd00856d45b687051967",
+        "476ec089048cf84c3999eeec641adf7a3252c7c718bcd892c543cbb25e634f87"
+      ],
+      "id": "av-composition-0-512",
+      "kind": "evidence",
+      "origin": "simulation",
+      "prev": null,
+      "recipe": "ordered-panels",
+      "rights": {
+        "consent": true,
+        "license": "self-generated",
+        "uses": [
+          "analysis",
+          "train"
+        ]
+      },
+      "seeds": [
+        0,
+        512
+      ],
+      "split": "train",
+      "task": "infer the unheard combinations of each audiovisual score",
+      "verification": {
+        "checks": [
+          "finite",
+          "measured-labels",
+          "distinct-tables"
+        ],
+        "status": "passed"
+      }
+    }
+  },
+  {
+    "meta": {
+      "arch": "genesis-av-composition-shared/0.1",
+      "seed": 41,
+      "data": "2ee4fe5502d9054ccb9edb3f888ee5d34129fbade69b45f92c1e3555210b18b7",
+      "recipe": "shared-orientation",
+      "code": "3ce39a37055f0dfb0828ac30d141e1632091eff5aed6b262aaf89a3f9f25029f"
+    },
+    "code": {
+      "av_run.py": "13d09761db21b7dba151d88054d3e49d265f211c9f5241b956f1e4302c469593",
+      "nn.py": "74b2104447087515bde105d231d0fcd879be41534fc9fae2502eaee8e7af119f",
+      "av_compose_train.py": "5e7b09e437062c0dffb1ba4bebb4bb9c8e84db7fa5d3b896f709244166f64a2b",
+      "av_compose.py": "4b88c305757d56bef78b90ebb9db9fc397ff7f04ac31f516b55a343ae6d64554",
+      "av_latent.py": "f39779da52c6ee652650a7e484134bc7641ce1eb14ab0710022ac4937cdc6986",
+      "av_relation.py": "471bbda89739d2c582a91355f11833fa51a5a9dfbfd24e2a5f45211256aea742",
+      "av_score.py": "c82ed8ecca579a0b09a68c1254e6bd4fe975ace518e31ac90c1a69423f7564f2",
+      "av_texture.py": "cb86daa5873b5151f5927e5c563926bb1bfb13b9468ec147cf17cc5f849aee04"
+    },
+    "count": 512,
+    "manifest": {
+      "records": [
+        "2272893e557d5ea1b0665a0f7f14d1a5d4cb7cd28e5d948b1e31b96222f83bdd"
+      ],
+      "excluded": {},
+      "manifest_hash": "4df8d134e27942b35770237b4d246aa75b1b8f6cc9d0ab7fc4466781a30d007f",
+      "content_hash": "2ee4fe5502d9054ccb9edb3f888ee5d34129fbade69b45f92c1e3555210b18b7"
+    },
+    "steps": 1000,
+    "losses": [
+      [
+        1,
+        1.437346876575725
+      ],
+      [
+        50,
+        1.3776437465494
+      ],
+      [
+        100,
+        1.270449295449912
+      ],
+      [
+        150,
+        0.8642476272490334
+      ],
+      [
+        200,
+        0.2384228318265412
+      ],
+      [
+        250,
+        0.07376453675539443
+      ],
+      [
+        300,
+        0.03788299160569083
+      ],
+      [
+        350,
+        0.02296100278132658
+      ],
+      [
+        400,
+        0.017215905941801796
+      ],
+      [
+        450,
+        0.012700692090061964
+      ],
+      [
+        500,
+        0.0095123096793845
+      ],
+      [
+        550,
+        0.0075257831891427035
+      ],
+      [
+        600,
+        0.005765805199197033
+      ],
+      [
+        650,
+        0.004935243032811448
+      ],
+      [
+        700,
+        0.004106243100143504
+      ],
+      [
+        750,
+        0.003854405168595269
+      ],
+      [
+        800,
+        0.0033436570972877177
+      ],
+      [
+        850,
+        0.002670033743629154
+      ],
+      [
+        900,
+        0.002176838825429064
+      ],
+      [
+        950,
+        0.002016342325422839
+      ],
+      [
+        1000,
+        0.002109455231635942
+      ]
+    ],
+    "initial": [
+      "03c71bddfd5ef56c6f37c8f64eb93c448d14cbc1d0cb8df5d65071faa5cce274",
+      "df3a5326ef7e12a5470d60375b9fb14901ad736d6ae40011d796cf1ddd540d15"
+    ],
+    "final": [
+      "8268dfd3b0544699b94e66905f4e4beff7eeb75c65c8520e042324d35ad8dbae",
+      "c94f021b5ce90d5dc2eb15b9aa49759476f62e5040c26e48782aec76f74e0ca1"
+    ],
+    "checkpoints": {
+      "key": "13a6c35a6c4352a98fbcb9f5f82cf76a3f086e5a0a652ed1f81b39173dbb14cb",
+      "mix": "23130df63371eefa5368edc0c09db987747894e27eee8fc989432f8fbbf83629"
+    },
+    "n_params": 845,
+    "param_bytes": 6760,
+    "generate_s": 0.883,
+    "train_s": 2.172,
+    "resume_equal": true,
+    "experience": {
+      "created": "2026-12-12T03:25:19Z",
+      "family": "synthetic-composition-v1",
+      "hash": "2272893e557d5ea1b0665a0f7f14d1a5d4cb7cd28e5d948b1e31b96222f83bdd",
+      "hashes": [
+        "76c00e1f5c0993eb13f58e685045bb2a55fd0288bacc31e5809325a1d1f7a8e3",
+        "64358f48c3b6a5878443623e500ed4e010c4817e0d9c1164fa72696ace6a0f24",
+        "7d8ae695df02801b538c4affead667b252f3cc01f742cd00856d45b687051967",
+        "476ec089048cf84c3999eeec641adf7a3252c7c718bcd892c543cbb25e634f87"
+      ],
+      "id": "av-composition-0-512",
+      "kind": "evidence",
+      "origin": "simulation",
+      "prev": null,
+      "recipe": "ordered-panels",
+      "rights": {
+        "consent": true,
+        "license": "self-generated",
+        "uses": [
+          "analysis",
+          "train"
+        ]
+      },
+      "seeds": [
+        0,
+        512
+      ],
+      "split": "train",
+      "task": "infer the unheard combinations of each audiovisual score",
+      "verification": {
+        "checks": [
+          "finite",
+          "measured-labels",
+          "distinct-tables"
+        ],
+        "status": "passed"
+      }
+    }
+  }
+]

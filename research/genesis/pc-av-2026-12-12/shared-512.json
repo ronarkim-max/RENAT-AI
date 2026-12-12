@@ -1,0 +1,767 @@
+{
+  "shared": true,
+  "cost": {
+    "nearest": {
+      "p50_us": 10.7,
+      "p95_us": 24.54,
+      "traced_bytes": 5720
+    },
+    "ridge": {
+      "p50_us": 36.0,
+      "p95_us": 93.82,
+      "traced_bytes": 9664
+    },
+    "raw_rule": {
+      "p50_us": 39.8,
+      "p95_us": 83.02,
+      "traced_bytes": 52024
+    },
+    "neural": {
+      "p50_us": 136.3,
+      "p95_us": 280.56,
+      "traced_bytes": 74240
+    }
+  },
+  "comparisons": [
+    {
+      "first": 2048,
+      "tables": 512,
+      "training_overlap": 0,
+      "packets": 4608,
+      "material": "sine",
+      "family": "cycle",
+      "results": {
+        "nearest": {
+          "packets": 1100,
+          "works": 0,
+          "distinct_answers": 502,
+          "distinct_passing": 0
+        },
+        "ridge": {
+          "packets": 1794,
+          "works": 0,
+          "distinct_answers": 465,
+          "distinct_passing": 0
+        },
+        "raw_rule": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "known_coordinates_and_rule": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "trained_17": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "init_17": {
+          "packets": 1024,
+          "works": 0,
+          "distinct_answers": 140,
+          "distinct_passing": 0
+        },
+        "shuffled_17": {
+          "packets": 1162,
+          "works": 5,
+          "distinct_answers": 401,
+          "distinct_passing": 5
+        },
+        "random_key_17": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "random_mix_17": {
+          "packets": 1024,
+          "works": 0,
+          "distinct_answers": 140,
+          "distinct_passing": 0
+        },
+        "raw_key_17": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "hard_raw_17": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "true_paths_17": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "trained_29": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "init_29": {
+          "packets": 1155,
+          "works": 0,
+          "distinct_answers": 314,
+          "distinct_passing": 0
+        },
+        "shuffled_29": {
+          "packets": 1162,
+          "works": 5,
+          "distinct_answers": 401,
+          "distinct_passing": 5
+        },
+        "random_key_29": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "random_mix_29": {
+          "packets": 1155,
+          "works": 0,
+          "distinct_answers": 314,
+          "distinct_passing": 0
+        },
+        "raw_key_29": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "hard_raw_29": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "true_paths_29": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "trained_41": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "init_41": {
+          "packets": 1128,
+          "works": 1,
+          "distinct_answers": 298,
+          "distinct_passing": 1
+        },
+        "shuffled_41": {
+          "packets": 1162,
+          "works": 5,
+          "distinct_answers": 401,
+          "distinct_passing": 5
+        },
+        "random_key_41": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "random_mix_41": {
+          "packets": 1128,
+          "works": 1,
+          "distinct_answers": 298,
+          "distinct_passing": 1
+        },
+        "raw_key_41": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "hard_raw_41": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "true_paths_41": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        }
+      },
+      "correct_paths": {
+        "raw": 4608,
+        "17": 4608,
+        "29": 4608,
+        "41": 4608
+      },
+      "distinct_triples": 64
+    },
+    {
+      "first": 2048,
+      "tables": 512,
+      "training_overlap": 0,
+      "packets": 4608,
+      "material": "ink",
+      "family": "cycle",
+      "results": {
+        "nearest": {
+          "packets": 1090,
+          "works": 0,
+          "distinct_answers": 504,
+          "distinct_passing": 0
+        },
+        "ridge": {
+          "packets": 1841,
+          "works": 0,
+          "distinct_answers": 470,
+          "distinct_passing": 0
+        },
+        "raw_rule": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "known_coordinates_and_rule": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "trained_17": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "init_17": {
+          "packets": 1024,
+          "works": 0,
+          "distinct_answers": 140,
+          "distinct_passing": 0
+        },
+        "shuffled_17": {
+          "packets": 1162,
+          "works": 5,
+          "distinct_answers": 401,
+          "distinct_passing": 5
+        },
+        "random_key_17": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "random_mix_17": {
+          "packets": 1024,
+          "works": 0,
+          "distinct_answers": 140,
+          "distinct_passing": 0
+        },
+        "raw_key_17": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "hard_raw_17": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "true_paths_17": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "trained_29": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "init_29": {
+          "packets": 1155,
+          "works": 0,
+          "distinct_answers": 314,
+          "distinct_passing": 0
+        },
+        "shuffled_29": {
+          "packets": 1162,
+          "works": 5,
+          "distinct_answers": 401,
+          "distinct_passing": 5
+        },
+        "random_key_29": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "random_mix_29": {
+          "packets": 1155,
+          "works": 0,
+          "distinct_answers": 314,
+          "distinct_passing": 0
+        },
+        "raw_key_29": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "hard_raw_29": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "true_paths_29": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "trained_41": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "init_41": {
+          "packets": 1128,
+          "works": 1,
+          "distinct_answers": 298,
+          "distinct_passing": 1
+        },
+        "shuffled_41": {
+          "packets": 1162,
+          "works": 5,
+          "distinct_answers": 401,
+          "distinct_passing": 5
+        },
+        "random_key_41": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "random_mix_41": {
+          "packets": 1128,
+          "works": 1,
+          "distinct_answers": 298,
+          "distinct_passing": 1
+        },
+        "raw_key_41": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "hard_raw_41": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "true_paths_41": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        }
+      },
+      "correct_paths": {
+        "raw": 4608,
+        "17": 4608,
+        "29": 4608,
+        "41": 4608
+      },
+      "distinct_triples": 64
+    },
+    {
+      "first": 2048,
+      "tables": 512,
+      "training_overlap": 0,
+      "packets": 4608,
+      "material": "stroke",
+      "family": "cycle",
+      "results": {
+        "nearest": {
+          "packets": 1094,
+          "works": 0,
+          "distinct_answers": 505,
+          "distinct_passing": 0
+        },
+        "ridge": {
+          "packets": 1751,
+          "works": 0,
+          "distinct_answers": 488,
+          "distinct_passing": 0
+        },
+        "raw_rule": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "known_coordinates_and_rule": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "trained_17": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "init_17": {
+          "packets": 1024,
+          "works": 0,
+          "distinct_answers": 141,
+          "distinct_passing": 0
+        },
+        "shuffled_17": {
+          "packets": 1162,
+          "works": 5,
+          "distinct_answers": 401,
+          "distinct_passing": 5
+        },
+        "random_key_17": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "random_mix_17": {
+          "packets": 1024,
+          "works": 0,
+          "distinct_answers": 140,
+          "distinct_passing": 0
+        },
+        "raw_key_17": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "hard_raw_17": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "true_paths_17": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "trained_29": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "init_29": {
+          "packets": 1155,
+          "works": 0,
+          "distinct_answers": 314,
+          "distinct_passing": 0
+        },
+        "shuffled_29": {
+          "packets": 1162,
+          "works": 5,
+          "distinct_answers": 401,
+          "distinct_passing": 5
+        },
+        "random_key_29": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "random_mix_29": {
+          "packets": 1155,
+          "works": 0,
+          "distinct_answers": 314,
+          "distinct_passing": 0
+        },
+        "raw_key_29": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "hard_raw_29": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "true_paths_29": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "trained_41": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "init_41": {
+          "packets": 1127,
+          "works": 1,
+          "distinct_answers": 299,
+          "distinct_passing": 1
+        },
+        "shuffled_41": {
+          "packets": 1162,
+          "works": 5,
+          "distinct_answers": 401,
+          "distinct_passing": 5
+        },
+        "random_key_41": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "random_mix_41": {
+          "packets": 1128,
+          "works": 1,
+          "distinct_answers": 298,
+          "distinct_passing": 1
+        },
+        "raw_key_41": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "hard_raw_41": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        },
+        "true_paths_41": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 394,
+          "distinct_passing": 394
+        }
+      },
+      "correct_paths": {
+        "raw": 4608,
+        "17": 4608,
+        "29": 4608,
+        "41": 4608
+      },
+      "distinct_triples": 64
+    },
+    {
+      "first": 2048,
+      "tables": 512,
+      "training_overlap": 0,
+      "packets": 4608,
+      "material": "sine",
+      "family": "xor",
+      "results": {
+        "nearest": {
+          "packets": 893,
+          "works": 0,
+          "distinct_answers": 501,
+          "distinct_passing": 0
+        },
+        "ridge": {
+          "packets": 1629,
+          "works": 0,
+          "distinct_answers": 479,
+          "distinct_passing": 0
+        },
+        "raw_rule": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 375,
+          "distinct_passing": 375
+        },
+        "known_coordinates_and_rule": {
+          "packets": 4608,
+          "works": 512,
+          "distinct_answers": 375,
+          "distinct_passing": 375
+        },
+        "trained_17": {
+          "packets": 3154,
+          "works": 0,
+          "distinct_answers": 389,
+          "distinct_passing": 0
+        },
+        "init_17": {
+          "packets": 1116,
+          "works": 0,
+          "distinct_answers": 145,
+          "distinct_passing": 0
+        },
+        "shuffled_17": {
+          "packets": 1230,
+          "works": 0,
+          "distinct_answers": 411,
+          "distinct_passing": 0
+        },
+        "random_key_17": {
+          "packets": 3154,
+          "works": 0,
+          "distinct_answers": 389,
+          "distinct_passing": 0
+        },
+        "random_mix_17": {
+          "packets": 1116,
+          "works": 0,
+          "distinct_answers": 145,
+          "distinct_passing": 0
+        },
+        "raw_key_17": {
+          "packets": 3154,
+          "works": 0,
+          "distinct_answers": 389,
+          "distinct_passing": 0
+        },
+        "hard_raw_17": {
+          "packets": 3154,
+          "works": 0,
+          "distinct_answers": 389,
+          "distinct_passing": 0
+        },
+        "true_paths_17": {
+          "packets": 3154,
+          "works": 0,
+          "distinct_answers": 389,
+          "distinct_passing": 0
+        },
+        "trained_29": {
+          "packets": 3154,
+          "works": 0,
+          "distinct_answers": 389,
+          "distinct_passing": 0
+        },
+        "init_29": {
+          "packets": 1107,
+          "works": 1,
+          "distinct_answers": 318,
+          "distinct_passing": 1
+        },
+        "shuffled_29": {
+          "packets": 1230,
+          "works": 0,
+          "distinct_answers": 411,
+          "distinct_passing": 0
+        },
+        "random_key_29": {
+          "packets": 3154,
+          "works": 0,
+          "distinct_answers": 389,
+          "distinct_passing": 0
+        },
+        "random_mix_29": {
+          "packets": 1107,
+          "works": 1,
+          "distinct_answers": 318,
+          "distinct_passing": 1
+        },
+        "raw_key_29": {
+          "packets": 3154,
+          "works": 0,
+          "distinct_answers": 389,
+          "distinct_passing": 0
+        },
+        "hard_raw_29": {
+          "packets": 3154,
+          "works": 0,
+          "distinct_answers": 389,
+          "distinct_passing": 0
+        },
+        "true_paths_29": {
+          "packets": 3154,
+          "works": 0,
+          "distinct_answers": 389,
+          "distinct_passing": 0
+        },
+        "trained_41": {
+          "packets": 3154,
+          "works": 0,
+          "distinct_answers": 389,
+          "distinct_passing": 0
+        },
+        "init_41": {
+          "packets": 1020,
+          "works": 0,
+          "distinct_answers": 307,
+          "distinct_passing": 0
+        },
+        "shuffled_41": {
+          "packets": 1230,
+          "works": 0,
+          "distinct_answers": 411,
+          "distinct_passing": 0
+        },
+        "random_key_41": {
+          "packets": 3154,
+          "works": 0,
+          "distinct_answers": 389,
+          "distinct_passing": 0
+        },
+        "random_mix_41": {
+          "packets": 1020,
+          "works": 0,
+          "distinct_answers": 307,
+          "distinct_passing": 0
+        },
+        "raw_key_41": {
+          "packets": 3154,
+          "works": 0,
+          "distinct_answers": 389,
+          "distinct_passing": 0
+        },
+        "hard_raw_41": {
+          "packets": 3154,
+          "works": 0,
+          "distinct_answers": 389,
+          "distinct_passing": 0
+        },
+        "true_paths_41": {
+          "packets": 3154,
+          "works": 0,
+          "distinct_answers": 389,
+          "distinct_passing": 0
+        }
+      },
+      "correct_paths": {
+        "raw": 4608,
+        "17": 4608,
+        "29": 4608,
+        "41": 4608
+      },
+      "distinct_triples": 64
+    }
+  ]
+}
