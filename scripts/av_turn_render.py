@@ -71,7 +71,7 @@ def run(path, first, count, dwell):
     if first < 0 or not 1 <= count <= 256 or first+count >= 100000:
         raise ValueError("invalid development range")
     model, seed = load(path)
-    if model.video.meta["recipe"] not in ("turns", "rates"):
+    if model.video.meta["recipe"] not in ("turns", "rates", "joint"):
         raise ValueError("turn model required")
     rows = [trial(model, first+i, dwell) for i in range(count)]
     return dict(recipe=model.video.meta["recipe"], init=seed, count=count,

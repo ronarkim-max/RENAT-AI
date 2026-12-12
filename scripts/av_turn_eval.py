@@ -49,11 +49,11 @@ def run(paths, count, first, dwells):
     for path in paths:
         model, seed = load(path)
         recipes.add(model.video.meta["recipe"])
-        if recipes - {"turns", "rates"} or len(recipes) != 1 or seed in models:
+        if recipes - {"turns", "rates", "joint"} or len(recipes) != 1 or seed in models:
             raise ValueError("pass distinct turns runs")
         models[seed] = model
     recipe = recipes.pop()
-    linear, quadratic = regressions(recipe == "rates")
+    linear, quadratic = regressions(recipe in ("rates", "joint"))
     report = {}
     for dwell in dwells:
         counters = {}

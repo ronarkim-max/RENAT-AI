@@ -71,7 +71,7 @@ class Pair:
         self.video = TinyNet(0, 4, hidden=16, seed=seed, dim=3 * CONTEXT)
         self.audio = TinyNet(0, 4, hidden=16, seed=seed + 1, dim=4 * CONTEXT)
 
-    def forward(self, video, audio, targets=None):
+    def forward(self, video, audio, targets=None, *, symbol_weight=0.):
         """Lag scores or joint loss and gradients for both encoders."""
         x = windows(video)[:, RADIUS:-RADIUS]
         y = windows(audio)
@@ -99,6 +99,24 @@ class Pair:
         dy = np.zeros_like(za)
         for offset in range(REJECT):
             dy[:, offset:offset + v.shape[1]] += da[:, offset]
+        if symbol_weight:
+            # Auxiliary cross-modal prediction: audio is *absent* from this
+            # prediction branch. For matched pairs only, supervise the four
+            # visual logits with the dominant measured harmonic at that time.
+            # Input index zero in each valid temporal patch is two frames
+            # before its center. The target index already includes RADIUS.
+            keep = np.flatnonzero(targets != REJECT)
+            if not len(keep):
+                raise ValueError("no matched pairs for harmonic prediction")
+            pos = targets[keep, None] + CONTEXT//2 + np.arange(x.shape[1])
+            codes = audio[keep[:, None], pos].argmax(axis=-1)
+            z = zv[keep]
+            z -= z.max(axis=2, keepdims=True)
+            logp = z - np.log(np.exp(z).sum(axis=2, keepdims=True))
+            one_hot = np.eye(4)[codes]
+            weight = symbol_weight / codes.size
+            loss -= weight * (logp * one_hot).sum()
+            dv[keep] += weight * (np.exp(logp) - one_hot)
         return loss, _tower_grad(self.video, x, hv, dv), _tower_grad(self.audio, y, ha, dy)
 
 
