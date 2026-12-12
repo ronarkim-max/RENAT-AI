@@ -14,7 +14,10 @@ def measure(folder, prefix, digest):
         if sha256(raw).hexdigest() != digest[k]:
             raise ValueError("changed waveform")
         v = np.frombuffer(raw,"<f8")
-        if len(v) != 192000 or not np.isfinite(v).all() or abs(v).max() >= 1:
+        # The untouched oscillator can legitimately reach exactly full scale.
+        # Only the final mix was specified to remain strictly below it.
+        if (len(v)!=192000 or not np.isfinite(v).all() or abs(v).max()>1
+                or (k=="mix" and abs(v).max()>=1)):
             raise ValueError("invalid samples")
         out[k] = v
     np.testing.assert_allclose((out["kick"]+out["pad"])*.7,out["mix"],rtol=0,atol=1e-14)
