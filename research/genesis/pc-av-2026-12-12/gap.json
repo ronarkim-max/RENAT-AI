@@ -1,0 +1,103 @@
+{
+  "first": 89000,
+  "count": 256,
+  "dwell": 3,
+  "masked_packets": 6144,
+  "results": {
+    "linear": {
+      "packets": 1941,
+      "clips": 0,
+      "energy_error": 1.054367
+    },
+    "quadratic": {
+      "packets": 4855,
+      "clips": 35,
+      "energy_error": 0.323614
+    },
+    "rates_17": {
+      "packets": 5492,
+      "clips": 38,
+      "energy_error": 0.16405
+    },
+    "rates_17_hidden": {
+      "packets": 5555,
+      "clips": 87,
+      "energy_error": 0.148354
+    },
+    "init_17": {
+      "packets": 2003,
+      "clips": 0,
+      "energy_error": 1.038889
+    },
+    "init_17_hidden": {
+      "packets": 4075,
+      "clips": 6,
+      "energy_error": 0.518362
+    },
+    "rates_29": {
+      "packets": 4701,
+      "clips": 3,
+      "energy_error": 0.364585
+    },
+    "rates_29_hidden": {
+      "packets": 4998,
+      "clips": 31,
+      "energy_error": 0.289169
+    },
+    "init_29": {
+      "packets": 2157,
+      "clips": 0,
+      "energy_error": 1.000281
+    },
+    "init_29_hidden": {
+      "packets": 4089,
+      "clips": 1,
+      "energy_error": 0.516526
+    },
+    "rates_41": {
+      "packets": 5011,
+      "clips": 9,
+      "energy_error": 0.287233
+    },
+    "rates_41_hidden": {
+      "packets": 5244,
+      "clips": 52,
+      "energy_error": 0.227029
+    },
+    "init_41": {
+      "packets": 2123,
+      "clips": 0,
+      "energy_error": 1.009089
+    },
+    "init_41_hidden": {
+      "packets": 4213,
+      "clips": 7,
+      "energy_error": 0.485088
+    },
+    "turns_17": {
+      "packets": 3654,
+      "clips": 0,
+      "energy_error": 0.623393
+    },
+    "turns_17_hidden": {
+      "packets": 4710,
+      "clips": 13,
+      "energy_error": 0.359513
+    },
+    "texture_17": {
+      "packets": 1974,
+      "clips": 0,
+      "energy_error": 1.046158
+    },
+    "texture_17_hidden": {
+      "packets": 4089,
+      "clips": 6,
+      "energy_error": 0.514973
+    },
+    "audio_mode": {
+      "packets": 1583,
+      "clips": 0,
+      "energy_error": 1.145145
+    }
+  }
+}

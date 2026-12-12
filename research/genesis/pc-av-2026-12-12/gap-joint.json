@@ -1,0 +1,128 @@
+{
+  "first": 90000,
+  "count": 256,
+  "dwell": 3,
+  "masked_packets": 6144,
+  "results": {
+    "linear": {
+      "packets": 1970,
+      "clips": 0,
+      "energy_error": 1.046948
+    },
+    "quadratic": {
+      "packets": 4863,
+      "clips": 31,
+      "energy_error": 0.321558
+    },
+    "rates_17": {
+      "packets": 5532,
+      "clips": 39,
+      "energy_error": 0.153971
+    },
+    "rates_17_hidden": {
+      "packets": 5535,
+      "clips": 74,
+      "energy_error": 0.153305
+    },
+    "init_17": {
+      "packets": 1965,
+      "clips": 0,
+      "energy_error": 1.048093
+    },
+    "init_17_hidden": {
+      "packets": 4068,
+      "clips": 3,
+      "energy_error": 0.520272
+    },
+    "rates_29": {
+      "packets": 4678,
+      "clips": 4,
+      "energy_error": 0.370257
+    },
+    "rates_29_hidden": {
+      "packets": 5017,
+      "clips": 16,
+      "energy_error": 0.284418
+    },
+    "init_29": {
+      "packets": 2140,
+      "clips": 0,
+      "energy_error": 1.00416
+    },
+    "init_29_hidden": {
+      "packets": 4030,
+      "clips": 3,
+      "energy_error": 0.531191
+    },
+    "rates_41": {
+      "packets": 5146,
+      "clips": 16,
+      "energy_error": 0.253046
+    },
+    "rates_41_hidden": {
+      "packets": 5206,
+      "clips": 40,
+      "energy_error": 0.236888
+    },
+    "init_41": {
+      "packets": 2105,
+      "clips": 0,
+      "energy_error": 1.013177
+    },
+    "init_41_hidden": {
+      "packets": 4247,
+      "clips": 3,
+      "energy_error": 0.476401
+    },
+    "joint_17_direct": {
+      "packets": 1881,
+      "clips": 0,
+      "energy_error": 1.068369
+    },
+    "joint_17": {
+      "packets": 5470,
+      "clips": 29,
+      "energy_error": 0.169362
+    },
+    "joint_17_hidden": {
+      "packets": 5554,
+      "clips": 77,
+      "energy_error": 0.148338
+    },
+    "joint_29_direct": {
+      "packets": 1940,
+      "clips": 0,
+      "energy_error": 1.054198
+    },
+    "joint_29": {
+      "packets": 5395,
+      "clips": 31,
+      "energy_error": 0.1895
+    },
+    "joint_29_hidden": {
+      "packets": 5143,
+      "clips": 30,
+      "energy_error": 0.252565
+    },
+    "joint_41_direct": {
+      "packets": 2050,
+      "clips": 0,
+      "energy_error": 1.027061
+    },
+    "joint_41": {
+      "packets": 4971,
+      "clips": 18,
+      "energy_error": 0.296239
+    },
+    "joint_41_hidden": {
+      "packets": 5131,
+      "clips": 34,
+      "energy_error": 0.255224
+    },
+    "audio_mode": {
+      "packets": 1624,
+      "clips": 0,
+      "energy_error": 1.13373
+    }
+  }
+}
