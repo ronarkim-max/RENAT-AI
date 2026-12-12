@@ -1,5 +1,8 @@
 # 아키텍처
 
+## 2026-12-12 — 독립 예술 지각·추론 지능 (아키텍처)
+[상세 기술 조사·흡수 계획](research/development-plan/ARTISTIC_PERCEPTION.md). Astra의 공개 시청각 직접 이해·능동적 재관측·장시간 추론·공학 능력을 목표 능력으로만 참조한다. Astra/API/SDK/출력 호출을 제품·학습 의존성으로 도입하지 않는다. 공개된 OmniAgent(ICML/Audio-Guided 별개), WeMM, Qwen Omni, Nemotron Omni, SONIC 및 전문 인코더/통합 연구를 권리·효율·실제 품질에 따라 선별·개조·융합·내재화한다. 기존 Genesis 4계층과 Table ABI의 선택 관측/시간 정렬·binary handle·compact typed return, 불확실성/증거/예산 및 실행 경험에 흡수. 구조화 관측 기준선과 학습된 잠재 융합을 분리 검증; 새 하네스/DB/조직 금지. 독자 가중치·극한 경량화·예술 프론티어 우위 목표 유지. 계획 변경이며 구현/실측/승격 완료 아님.
+
 ## 2026-12-12 — AI-native 표현 및 관측 최적화
 [Sculta 및 다매체 선행 통합 연구](research/development-plan/TECHNOLOGY_PORTFOLIO.md#2026-12-12--ai-native-표현-최적화와-극한-지능시스템-압축-sculta-계열). 기존 정본/Op/ABI에 compact typed action·scope/semantic resolver/관계 표현, constrained decoding, selective context·typed return·delta/digest를 검토한다. 기존 컴파일러/도구/거래/검증기에 흡수하고 새 독립 언어 실행 엔진·정본·agent router를 강제하지 않는다. 기존 raw/새 기능 합성/LCE·보호·회귀 유지. 목표 기반 실행·캐시·적응형 preview는 순수/오프라인·안전 범위에서 기존 Table 실행기에 위임. [Table 정본 기술 조사](https://github.com/ronarkim-max/Renat-table-v2/blob/f38993c031805cd179b55c05be5008a776822b32/docs/TECHNOLOGY_PORTFOLIO.md).
 
