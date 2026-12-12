@@ -396,6 +396,17 @@ def main(argv=None):
     oe.add_argument("--cli-model")
     oe.add_argument("--cli-effort")
     oe.add_argument("--out", required=True)
+    pe = sub.add_parser("percept-eval", help="S-PERCEPT: perception of synthetic clips with known structure (text digest / spectrogram image / both)")
+    pe.add_argument("--url", default="http://127.0.0.1:8080/v1")
+    pe.add_argument("--model", default="local")
+    pe.add_argument("--items", required=True, help="directory written by scripts/percept_build.py")
+    pe.add_argument("--cond", required=True, choices=["text", "image", "both"])
+    pe.add_argument("--no-think", action="store_true")
+    pe.add_argument("--manifest", default="qwen3.8-27b")
+    pe.add_argument("--cli", choices=["claude", "codex"], help="frontier CLI backend (text condition only)")
+    pe.add_argument("--cli-model")
+    pe.add_argument("--cli-effort")
+    pe.add_argument("--out", required=True)
     li = sub.add_parser("law-invent", help="TC-01 adopted invention search (v3: Stitch + optional model seeds + optional int8 scorer)")
     li.add_argument("--budget", type=int, default=15000)
     li.add_argument("--seed", type=int, default=0)
@@ -668,6 +679,20 @@ def main(argv=None):
                                      chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
         be.load()
         rep = obs_edit.generate(be, a.task_dir, a.cond, a.out)
+        print(json.dumps({"cond": a.cond, "n": len(rep["rows"]), "errors": sum(r["error"] is not None for r in rep["rows"])}))
+    elif a.cmd == "percept-eval":
+        from . import percept
+        from .backends import OpenAICompatBackend, manifest_template
+        if getattr(a, "cli", None):
+            if a.cond != "text":
+                raise SystemExit("frontier CLI comparison is text-only")
+            from .frontier import CLIBackend
+            be = CLIBackend(a.cli, a.cli_model, a.cli_effort)
+        else:
+            be = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, temperature=0.0, max_tokens=200,
+                                     chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
+        be.load()
+        rep = percept.run(be, a.items, a.cond, a.out)
         print(json.dumps({"cond": a.cond, "n": len(rep["rows"]), "errors": sum(r["error"] is not None for r in rep["rows"])}))
     elif a.cmd == "law-sample":
         from . import law_task

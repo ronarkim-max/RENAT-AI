@@ -1,0 +1,326 @@
+{
+ "p00": {
+  "pitch": "flat",
+  "brightness": "falling",
+  "level": "flat",
+  "density": "flat",
+  "width": "wide",
+  "section_at": 20.0,
+  "section": "near 20 s"
+ },
+ "p01": {
+  "pitch": "rising",
+  "brightness": "falling",
+  "level": "falling",
+  "density": "falling",
+  "width": "narrow",
+  "section_at": 20.0,
+  "section": "near 20 s"
+ },
+ "p02": {
+  "pitch": "rising",
+  "brightness": "rising",
+  "level": "falling",
+  "density": "flat",
+  "width": "wide",
+  "section_at": null,
+  "section": "none"
+ },
+ "p03": {
+  "pitch": "rising",
+  "brightness": "flat",
+  "level": "rising",
+  "density": "flat",
+  "width": "narrow",
+  "section_at": null,
+  "section": "none"
+ },
+ "p04": {
+  "pitch": "falling",
+  "brightness": "flat",
+  "level": "rising",
+  "density": "rising",
+  "width": "wide",
+  "section_at": 10.0,
+  "section": "near 10 s"
+ },
+ "p05": {
+  "pitch": "rising",
+  "brightness": "flat",
+  "level": "flat",
+  "density": "falling",
+  "width": "narrow",
+  "section_at": 10.0,
+  "section": "near 10 s"
+ },
+ "p06": {
+  "pitch": "rising",
+  "brightness": "flat",
+  "level": "falling",
+  "density": "flat",
+  "width": "narrow",
+  "section_at": null,
+  "section": "none"
+ },
+ "p07": {
+  "pitch": "flat",
+  "brightness": "rising",
+  "level": "rising",
+  "density": "falling",
+  "width": "narrow",
+  "section_at": 20.0,
+  "section": "near 20 s"
+ },
+ "p08": {
+  "pitch": "falling",
+  "brightness": "falling",
+  "level": "falling",
+  "density": "falling",
+  "width": "wide",
+  "section_at": null,
+  "section": "none"
+ },
+ "p09": {
+  "pitch": "flat",
+  "brightness": "flat",
+  "level": "rising",
+  "density": "falling",
+  "width": "wide",
+  "section_at": 20.0,
+  "section": "near 20 s"
+ },
+ "p10": {
+  "pitch": "falling",
+  "brightness": "flat",
+  "level": "flat",
+  "density": "rising",
+  "width": "narrow",
+  "section_at": null,
+  "section": "none"
+ },
+ "p11": {
+  "pitch": "rising",
+  "brightness": "rising",
+  "level": "rising",
+  "density": "flat",
+  "width": "narrow",
+  "section_at": null,
+  "section": "none"
+ },
+ "p12": {
+  "pitch": "falling",
+  "brightness": "rising",
+  "level": "falling",
+  "density": "rising",
+  "width": "wide",
+  "section_at": null,
+  "section": "none"
+ },
+ "p13": {
+  "pitch": "rising",
+  "brightness": "flat",
+  "level": "falling",
+  "density": "falling",
+  "width": "narrow",
+  "section_at": 20.0,
+  "section": "near 20 s"
+ },
+ "p14": {
+  "pitch": "flat",
+  "brightness": "flat",
+  "level": "falling",
+  "density": "rising",
+  "width": "wide",
+  "section_at": 20.0,
+  "section": "near 20 s"
+ },
+ "p15": {
+  "pitch": "flat",
+  "brightness": "flat",
+  "level": "rising",
+  "density": "falling",
+  "width": "narrow",
+  "section_at": null,
+  "section": "none"
+ },
+ "p16": {
+  "pitch": "flat",
+  "brightness": "rising",
+  "level": "falling",
+  "density": "rising",
+  "width": "wide",
+  "section_at": 10.0,
+  "section": "near 10 s"
+ },
+ "p17": {
+  "pitch": "rising",
+  "brightness": "falling",
+  "level": "falling",
+  "density": "falling",
+  "width": "wide",
+  "section_at": 20.0,
+  "section": "near 20 s"
+ },
+ "p18": {
+  "pitch": "falling",
+  "brightness": "falling",
+  "level": "rising",
+  "density": "flat",
+  "width": "wide",
+  "section_at": null,
+  "section": "none"
+ },
+ "p19": {
+  "pitch": "falling",
+  "brightness": "rising",
+  "level": "falling",
+  "density": "flat",
+  "width": "wide",
+  "section_at": 10.0,
+  "section": "near 10 s"
+ },
+ "p20": {
+  "pitch": "flat",
+  "brightness": "rising",
+  "level": "rising",
+  "density": "rising",
+  "width": "wide",
+  "section_at": 20.0,
+  "section": "near 20 s"
+ },
+ "p21": {
+  "pitch": "rising",
+  "brightness": "flat",
+  "level": "rising",
+  "density": "rising",
+  "width": "wide",
+  "section_at": 20.0,
+  "section": "near 20 s"
+ },
+ "p22": {
+  "pitch": "rising",
+  "brightness": "falling",
+  "level": "falling",
+  "density": "flat",
+  "width": "wide",
+  "section_at": 20.0,
+  "section": "near 20 s"
+ },
+ "p23": {
+  "pitch": "rising",
+  "brightness": "falling",
+  "level": "rising",
+  "density": "rising",
+  "width": "wide",
+  "section_at": 10.0,
+  "section": "near 10 s"
+ },
+ "p24": {
+  "pitch": "falling",
+  "brightness": "flat",
+  "level": "rising",
+  "density": "falling",
+  "width": "wide",
+  "section_at": null,
+  "section": "none"
+ },
+ "p25": {
+  "pitch": "rising",
+  "brightness": "rising",
+  "level": "flat",
+  "density": "rising",
+  "width": "narrow",
+  "section_at": 10.0,
+  "section": "near 10 s"
+ },
+ "p26": {
+  "pitch": "rising",
+  "brightness": "rising",
+  "level": "rising",
+  "density": "rising",
+  "width": "wide",
+  "section_at": null,
+  "section": "none"
+ },
+ "p27": {
+  "pitch": "flat",
+  "brightness": "flat",
+  "level": "rising",
+  "density": "falling",
+  "width": "narrow",
+  "section_at": 10.0,
+  "section": "near 10 s"
+ },
+ "p28": {
+  "pitch": "falling",
+  "brightness": "flat",
+  "level": "rising",
+  "density": "falling",
+  "width": "wide",
+  "section_at": null,
+  "section": "none"
+ },
+ "p29": {
+  "pitch": "falling",
+  "brightness": "rising",
+  "level": "rising",
+  "density": "flat",
+  "width": "narrow",
+  "section_at": 20.0,
+  "section": "near 20 s"
+ },
+ "p30": {
+  "pitch": "falling",
+  "brightness": "rising",
+  "level": "falling",
+  "density": "falling",
+  "width": "wide",
+  "section_at": null,
+  "section": "none"
+ },
+ "p31": {
+  "pitch": "flat",
+  "brightness": "falling",
+  "level": "rising",
+  "density": "rising",
+  "width": "narrow",
+  "section_at": null,
+  "section": "none"
+ },
+ "p32": {
+  "pitch": "flat",
+  "brightness": "rising",
+  "level": "rising",
+  "density": "rising",
+  "width": "wide",
+  "section_at": null,
+  "section": "none"
+ },
+ "p33": {
+  "pitch": "flat",
+  "brightness": "flat",
+  "level": "rising",
+  "density": "falling",
+  "width": "wide",
+  "section_at": 10.0,
+  "section": "near 10 s"
+ },
+ "p34": {
+  "pitch": "flat",
+  "brightness": "rising",
+  "level": "falling",
+  "density": "falling",
+  "width": "narrow",
+  "section_at": 10.0,
+  "section": "near 10 s"
+ },
+ "p35": {
+  "pitch": "rising",
+  "brightness": "rising",
+  "level": "flat",
+  "density": "falling",
+  "width": "wide",
+  "section_at": 20.0,
+  "section": "near 20 s"
+ }
+}
