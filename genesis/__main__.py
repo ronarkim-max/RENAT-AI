@@ -612,7 +612,7 @@ def main(argv=None):
         import subprocess as sp
         import sys as _sys
         rest = [x for x in a.rest if x != "--"]
-        if not rest or rest[0] not in ("bench", "law-eval", "obs-edit", "art-loop") or "--cli" not in rest and "cli" not in rest:
+        if not rest or rest[0] not in ("bench", "law-eval", "obs-edit") or "--cli" not in rest and "cli" not in rest:
             raise SystemExit("frontier-launch only starts bench/law-eval/obs-edit runs with a --cli backend")
         Path(a.log).parent.mkdir(parents=True, exist_ok=True)
         flags = getattr(sp, "DETACHED_PROCESS", 0) | getattr(sp, "CREATE_NEW_PROCESS_GROUP", 0)
