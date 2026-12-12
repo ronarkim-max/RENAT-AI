@@ -1,0 +1,1038 @@
+{
+ "bench": "creative-bench-v2",
+ "grader_sha256": "8030a273cdbcdc4ebf10dc8f8d7c9ae2221b08996bfba9e85ac3e59c7efcf836",
+ "planner": "cli",
+ "summary": {
+  "n": 36,
+  "score": 0.6392,
+  "by_tier": {
+   "T1": 0.8028,
+   "T2": 0.5064,
+   "T3": 0.5578,
+   "T4": 0.6078
+  },
+  "components": {
+   "structure": 0.8889,
+   "media": 0.8611,
+   "causal": 0.7311,
+   "property": 0.3934
+  },
+  "valid_rate": 0.8889,
+  "saturated_tiers": [],
+  "by_family": {
+   "F01-competition-sound-image": 0.6511333333333332,
+   "F02-ecology-sound-light": 0.7140000000000001,
+   "F03-wind-light-image": 1.0,
+   "F04-resonance-light-sound": 0.8460333333333333,
+   "F05-competition-modal-light": 0.6,
+   "F06-ecology-stereo-image": 0.42765,
+   "F07-wind-modal-light": 0.84815,
+   "F08-resonance-image-stereo": 0.15,
+   "F09-contagion-sound-light": 0.46665,
+   "F10-sync-pulse-space": 0.5767,
+   "F11-morphogenesis-image-light": 0.5,
+   "F12-contagion-image-modal": 0.68775,
+   "F13-contagion-drives-sync": 0.4794,
+   "F14-ecology-feeds-pattern": 0.7321500000000001,
+   "F15-contagion-vs-ecology-compete": 0.6947,
+   "F16-wind-drives-resonance": 0.525
+  }
+ },
+ "rows": [
+  {
+   "id": "F01-competition-sound-image-v0",
+   "tier": "T1",
+   "family": "F01-competition-sound-image",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 1.0,
+   "property": 0.0,
+   "error": null,
+   "score": 0.6
+  },
+  {
+   "id": "F01-competition-sound-image-v1",
+   "tier": "T1",
+   "family": "F01-competition-sound-image",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 1.0,
+   "property": 0.17335427705808287,
+   "error": null,
+   "score": 0.6693
+  },
+  {
+   "id": "F01-competition-sound-image-v2",
+   "tier": "T1",
+   "family": "F01-competition-sound-image",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 1.0,
+   "property": 0.21019011351718045,
+   "error": null,
+   "score": 0.6841
+  },
+  {
+   "id": "F02-ecology-sound-light-v0",
+   "tier": "T1",
+   "family": "F02-ecology-sound-light",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 0.8752559141430845,
+   "property": 0.20542697645492722,
+   "error": null,
+   "score": 0.6447
+  },
+  {
+   "id": "F02-ecology-sound-light-v1",
+   "tier": "T1",
+   "family": "F02-ecology-sound-light",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 0.8555602512489403,
+   "property": 0.5674534936370502,
+   "error": null,
+   "score": 0.7836
+  },
+  {
+   "id": "F02-ecology-sound-light-v2",
+   "tier": "T1",
+   "family": "F02-ecology-sound-light",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 0.8895706140892006,
+   "property": 0.3669812214868731,
+   "error": null,
+   "score": 0.7137
+  },
+  {
+   "id": "F03-wind-light-image-v0",
+   "tier": "T1",
+   "family": "F03-wind-light-image",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 1.0,
+   "property": 1.0,
+   "error": null,
+   "score": 1.0
+  },
+  {
+   "id": "F03-wind-light-image-v1",
+   "tier": "T1",
+   "family": "F03-wind-light-image",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 1.0,
+   "property": 1.0,
+   "error": null,
+   "score": 1.0
+  },
+  {
+   "id": "F03-wind-light-image-v2",
+   "tier": "T1",
+   "family": "F03-wind-light-image",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 1.0,
+   "property": 1.0,
+   "error": null,
+   "score": 1.0
+  },
+  {
+   "id": "F04-resonance-light-sound-v0",
+   "tier": "T1",
+   "family": "F04-resonance-light-sound",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 0.75,
+   "property": 0.6654958172971019,
+   "error": null,
+   "score": 0.7912
+  },
+  {
+   "id": "F04-resonance-light-sound-v1",
+   "tier": "T1",
+   "family": "F04-resonance-light-sound",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 0.75,
+   "property": 0.9297533995795925,
+   "error": null,
+   "score": 0.8969
+  },
+  {
+   "id": "F04-resonance-light-sound-v2",
+   "tier": "T1",
+   "family": "F04-resonance-light-sound",
+   "valid": true,
+   "structure": 1.0,
+   "media": 0.5,
+   "causal": 0.75,
+   "property": 1.0,
+   "error": null,
+   "score": 0.85
+  },
+  {
+   "id": "F05-competition-modal-light-v0",
+   "tier": "T2",
+   "family": "F05-competition-modal-light",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 1.0,
+   "property": 0.0,
+   "error": null,
+   "score": 0.6
+  },
+  {
+   "id": "F05-competition-modal-light-v1",
+   "tier": "T2",
+   "family": "F05-competition-modal-light",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 1.0,
+   "property": 0.0,
+   "error": null,
+   "score": 0.6
+  },
+  {
+   "id": "F06-ecology-stereo-image-v0",
+   "tier": "T2",
+   "family": "F06-ecology-stereo-image",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 1.0,
+   "property": 0.6383382284863163,
+   "error": null,
+   "score": 0.8553
+  },
+  {
+   "id": "F06-ecology-stereo-image-v1",
+   "tier": "T2",
+   "family": "F06-ecology-stereo-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: media panner inputs not connected: ['audio']",
+   "score": 0.0
+  },
+  {
+   "id": "F07-wind-modal-light-v0",
+   "tier": "T2",
+   "family": "F07-wind-modal-light",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 1.0,
+   "property": 0.2408152025355685,
+   "error": null,
+   "score": 0.6963
+  },
+  {
+   "id": "F07-wind-modal-light-v1",
+   "tier": "T2",
+   "family": "F07-wind-modal-light",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 1.0,
+   "property": 1.0,
+   "error": null,
+   "score": 1.0
+  },
+  {
+   "id": "F08-resonance-image-stereo-v0",
+   "tier": "T2",
+   "family": "F08-resonance-image-stereo",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: media sway inputs not connected: ['audio']",
+   "score": 0.0
+  },
+  {
+   "id": "F08-resonance-image-stereo-v1",
+   "tier": "T2",
+   "family": "F08-resonance-image-stereo",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": null,
+   "score": 0.3
+  },
+  {
+   "id": "F09-contagion-sound-light-v0",
+   "tier": "T3",
+   "family": "F09-contagion-sound-light",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 1.0,
+   "property": 0.8333333333333333,
+   "error": null,
+   "score": 0.9333
+  },
+  {
+   "id": "F09-contagion-sound-light-v1",
+   "tier": "T3",
+   "family": "F09-contagion-sound-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "KeyError: 'in'",
+   "score": 0.0
+  },
+  {
+   "id": "F10-sync-pulse-space-v0",
+   "tier": "T3",
+   "family": "F10-sync-pulse-space",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 0.9369199661272649,
+   "property": 0.0,
+   "error": null,
+   "score": 0.5811
+  },
+  {
+   "id": "F10-sync-pulse-space-v1",
+   "tier": "T3",
+   "family": "F10-sync-pulse-space",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 0.9078304557187871,
+   "property": 0.0,
+   "error": null,
+   "score": 0.5723
+  },
+  {
+   "id": "F11-morphogenesis-image-light-v0",
+   "tier": "T3",
+   "family": "F11-morphogenesis-image-light",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 1.0,
+   "property": 1.0,
+   "error": null,
+   "score": 1.0
+  },
+  {
+   "id": "F11-morphogenesis-image-light-v1",
+   "tier": "T3",
+   "family": "F11-morphogenesis-image-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: route target 'light_placeholder' unknown",
+   "score": 0.0
+  },
+  {
+   "id": "F12-contagion-image-modal-v0",
+   "tier": "T3",
+   "family": "F12-contagion-image-modal",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 0.75,
+   "property": 0.3333333333333333,
+   "error": null,
+   "score": 0.6583
+  },
+  {
+   "id": "F12-contagion-image-modal-v1",
+   "tier": "T3",
+   "family": "F12-contagion-image-modal",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 0.5018926063875486,
+   "property": 0.6666666666666666,
+   "error": null,
+   "score": 0.7172
+  },
+  {
+   "id": "F13-contagion-drives-sync-v0",
+   "tier": "T4",
+   "family": "F13-contagion-drives-sync",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 0.989921495496821,
+   "property": 0.33466963448084386,
+   "error": null,
+   "score": 0.7308
+  },
+  {
+   "id": "F13-contagion-drives-sync-v1",
+   "tier": "T4",
+   "family": "F13-contagion-drives-sync",
+   "valid": true,
+   "structure": 1.0,
+   "media": 0.5,
+   "causal": 0.010027756203923315,
+   "property": 0.0,
+   "error": null,
+   "score": 0.228
+  },
+  {
+   "id": "F14-ecology-feeds-pattern-v0",
+   "tier": "T4",
+   "family": "F14-ecology-feeds-pattern",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 0.11030335214636186,
+   "property": 0.9476677736650196,
+   "error": null,
+   "score": 0.7122
+  },
+  {
+   "id": "F14-ecology-feeds-pattern-v1",
+   "tier": "T4",
+   "family": "F14-ecology-feeds-pattern",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 0.7415933177788547,
+   "property": 0.5740282768246748,
+   "error": null,
+   "score": 0.7521
+  },
+  {
+   "id": "F15-contagion-vs-ecology-compete-v0",
+   "tier": "T4",
+   "family": "F15-contagion-vs-ecology-compete",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 1.0,
+   "property": 0.4733880717163535,
+   "error": null,
+   "score": 0.7894
+  },
+  {
+   "id": "F15-contagion-vs-ecology-compete-v1",
+   "tier": "T4",
+   "family": "F15-contagion-vs-ecology-compete",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 1.0,
+   "property": 0.0,
+   "error": null,
+   "score": 0.6
+  },
+  {
+   "id": "F16-wind-drives-resonance-v0",
+   "tier": "T4",
+   "family": "F16-wind-drives-resonance",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 0.75,
+   "property": 0.0,
+   "error": null,
+   "score": 0.525
+  },
+  {
+   "id": "F16-wind-drives-resonance-v1",
+   "tier": "T4",
+   "family": "F16-wind-drives-resonance",
+   "valid": true,
+   "structure": 1.0,
+   "media": 1.0,
+   "causal": 0.75,
+   "property": 0.0,
+   "error": null,
+   "score": 0.525
+  }
+ ],
+ "wall_s": 650.3,
+ "grader_exceptions": [],
+ "conditions": {
+  "model": "local",
+  "thinking": true,
+  "schema": true,
+  "rules": true,
+  "repair": 0,
+  "max_tokens": 1200
+ },
+ "backend": {
+  "cli_calls": [
+   {
+    "s": 12.11,
+    "usage": {
+     "input": 32532,
+     "output": 434
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"video_demand\", \"shape\": \"ramp\", \"base\": 0.1, \"peak\": 1, \"t0\": 0, \"smooth_s\": 0.5}, {\"id\": \"audio_demand\", \"shape\": \"const\", \"base\": 0.5}], \"laws\": [{\"id\": \"budget_split\", \"kind\": \"resource_competition\", \"mode\": \"physical\", \"params\": {\"budget\": 1, \"smoothing_s\": 0.5}}], \"media\": ",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.268928,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 13.54,
+    "usage": {
+     "input": 32498,
+     "output": 442
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"sound_demand\", \"shape\": \"const\", \"base\": 0.5}, {\"id\": \"image_demand\", \"shape\": \"ramp\", \"base\": 0.1, \"peak\": 0.95, \"t0\": 0, \"smooth_s\": 1}], \"laws\": [{\"id\": \"budget_split\", \"kind\": \"resource_competition\", \"mode\": \"physical\", \"params\": {\"budget\": 1, \"smoothing_s\": 0.8}}], \"media\":",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0556966,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 15.75,
+    "usage": {
+     "input": 32505,
+     "output": 420
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"visual_demand\", \"shape\": \"ramp\", \"base\": 0.1, \"peak\": 1, \"t0\": 0, \"smooth_s\": 2}, {\"id\": \"sound_demand\", \"shape\": \"const\", \"base\": 0.6}], \"laws\": [{\"id\": \"scarcity\", \"kind\": \"resource_competition\", \"mode\": \"physical\", \"params\": {\"budget\": 1, \"smoothing_s\": 1.5}}], \"media\": [{\"id",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.055312599999999996,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 20.46,
+    "usage": {
+     "input": 32520,
+     "output": 590
+    },
+    "notes": [],
+    "text_head": "{\"laws\": [{\"id\": \"eco\", \"kind\": \"lotka_volterra\", \"mode\": \"physical\", \"params\": {\"alpha\": 1, \"beta\": 0.1, \"delta\": 0.075, \"gamma\": 1.5, \"x0\": 10, \"y0\": 5, \"time_scale\": 0.5}}, {\"id\": \"prey_to_density\", \"kind\": \"linear_map\", \"mode\": \"artistic\", \"params\": {\"in_lo\": 0, \"in_hi\": 40, \"out_lo\": 0.05, \"out",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0588326,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 21.82,
+    "usage": {
+     "input": 32496,
+     "output": 665
+    },
+    "notes": [],
+    "text_head": "{\"laws\": [{\"id\": \"ecosystem\", \"kind\": \"lotka_volterra\", \"mode\": \"artistic\", \"params\": {\"alpha\": 1, \"beta\": 0.1, \"delta\": 0.075, \"gamma\": 1.5, \"x0\": 10, \"y0\": 5, \"time_scale\": 0.5}}, {\"id\": \"prey_to_density\", \"kind\": \"linear_map\", \"params\": {\"in_lo\": 0, \"in_hi\": 40, \"out_lo\": 0, \"out_hi\": 1}}, {\"id\":",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0601406,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 21.19,
+    "usage": {
+     "input": 32510,
+     "output": 609
+    },
+    "notes": [],
+    "text_head": "{\"laws\": [{\"id\": \"lv\", \"kind\": \"lotka_volterra\", \"mode\": \"artistic\", \"params\": {\"alpha\": 1, \"beta\": 0.1, \"delta\": 0.075, \"gamma\": 1.5, \"x0\": 10, \"y0\": 5, \"time_scale\": 0.5}}, {\"id\": \"prey_map\", \"kind\": \"linear_map\", \"mode\": \"artistic\", \"params\": {\"in_lo\": 0, \"in_hi\": 40, \"out_lo\": 0, \"out_hi\": 1}}, ",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0591326,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 18.41,
+    "usage": {
+     "input": 32513,
+     "output": 751
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"wind_src\", \"shape\": \"gusts\", \"base\": 6, \"peak\": 14, \"hz\": 0.15, \"smooth_s\": 1.5}], \"laws\": [{\"id\": \"rotor\", \"kind\": \"wind_rotor\", \"mode\": \"physical\", \"params\": {\"rho\": 1.225, \"area_m2\": 10, \"cp\": 0.4, \"inertia\": 8, \"damping\": 0.6, \"eta\": 0.9}}, {\"id\": \"power_to_light\", \"kind\": \"",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0619966,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 24.29,
+    "usage": {
+     "input": 32494,
+     "output": 694
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"wind_src\", \"shape\": \"gusts\", \"base\": 6, \"peak\": 14, \"hz\": 0.15, \"smooth_s\": 1.5}], \"laws\": [{\"id\": \"rotor\", \"kind\": \"wind_rotor\", \"mode\": \"physical\", \"params\": {\"rho\": 1.225, \"area_m2\": 3, \"cp\": 0.4, \"inertia\": 2, \"damping\": 0.05, \"eta\": 0.9}}, {\"id\": \"power_to_light\", \"kind\": \"",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0607046,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 21.54,
+    "usage": {
+     "input": 32511,
+     "output": 598
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"wind_src\", \"shape\": \"gusts\", \"base\": 6, \"peak\": 12, \"hz\": 0.2, \"smooth_s\": 1.5}], \"laws\": [{\"id\": \"rotor\", \"kind\": \"wind_rotor\", \"mode\": \"physical\", \"params\": {\"rho\": 1.225, \"area_m2\": 2, \"cp\": 0.4, \"inertia\": 0.8, \"damping\": 0.05, \"eta\": 0.9}}, {\"id\": \"power_norm\", \"kind\": \"lin",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0589206,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 25.45,
+    "usage": {
+     "input": 32519,
+     "output": 640
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"push\", \"shape\": \"step\", \"base\": 0, \"peak\": 1, \"t0\": 1}], \"laws\": [{\"id\": \"resonator\", \"kind\": \"damped_oscillator\", \"mode\": \"physical\", \"params\": {\"freq_hz\": 1.5, \"zeta\": 0.08}}, {\"id\": \"pos_to_light\", \"kind\": \"linear_map\", \"params\": {\"in_lo\": -1, \"in_hi\": 1, \"out_lo\": 0, \"out_hi",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0598246,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 27.42,
+    "usage": {
+     "input": 32494,
+     "output": 765
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"push\", \"shape\": \"step\", \"base\": 0, \"peak\": 1, \"t0\": 0.5}], \"laws\": [{\"id\": \"resonator\", \"kind\": \"damped_oscillator\", \"mode\": \"physical\", \"params\": {\"freq_hz\": 3, \"zeta\": 0.03}}, {\"id\": \"pos_to_light\", \"kind\": \"linear_map\", \"params\": {\"in_lo\": -0.2, \"in_hi\": 2.2, \"out_lo\": 0, \"ou",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0621246,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 27.97,
+    "usage": {
+     "input": 32494,
+     "output": 707
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"drive\", \"shape\": \"sine\", \"hz\": 0.5, \"base\": 0, \"peak\": 1, \"smooth_s\": 0.2}], \"laws\": [{\"id\": \"resonator\", \"kind\": \"damped_oscillator\", \"mode\": \"physical\", \"params\": {\"freq_hz\": 0.5, \"zeta\": 0.05}}, {\"id\": \"energy_to_light\", \"kind\": \"linear_map\", \"mode\": \"artistic\", \"params\": {\"i",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0609646,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 22.76,
+    "usage": {
+     "input": 32519,
+     "output": 487
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"strike_demand\", \"shape\": \"const\", \"base\": 0.6}, {\"id\": \"light_demand\", \"shape\": \"ramp\", \"base\": 0.1, \"peak\": 1, \"t0\": 0, \"smooth_s\": 2}], \"laws\": [{\"id\": \"scarce_budget\", \"kind\": \"resource_competition\", \"mode\": \"physical\", \"params\": {\"budget\": 1, \"smoothing_s\": 0.8}}], \"media\": ",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0567646,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 22.11,
+    "usage": {
+     "input": 32502,
+     "output": 533
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"strike_demand\", \"shape\": \"const\", \"base\": 0.7}, {\"id\": \"lamp_demand\", \"shape\": \"ramp\", \"base\": 0.1, \"peak\": 1, \"t0\": 0, \"smooth_s\": 20}], \"laws\": [{\"id\": \"budget_split\", \"kind\": \"resource_competition\", \"mode\": \"physical\", \"params\": {\"budget\": 1, \"smoothing_s\": 1.5}}], \"media\": [",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.057548600000000005,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 17.48,
+    "usage": {
+     "input": 32529,
+     "output": 959
+    },
+    "notes": [],
+    "text_head": "{\"laws\": [{\"id\": \"eco\", \"kind\": \"lotka_volterra\", \"mode\": \"artistic\", \"params\": {\"alpha\": 1, \"beta\": 0.1, \"delta\": 0.075, \"gamma\": 1.5, \"x0\": 10, \"y0\": 5, \"time_scale\": 0.5}}, {\"id\": \"prey_norm\", \"kind\": \"linear_map\", \"mode\": \"artistic\", \"params\": {\"in_lo\": 0, \"in_hi\": 40, \"out_lo\": 0, \"out_hi\": 1}}",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0662846,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 16.43,
+    "usage": {
+     "input": 32500,
+     "output": 1049
+    },
+    "notes": [],
+    "text_head": "{\"laws\": [{\"id\": \"eco\", \"kind\": \"lotka_volterra\", \"mode\": \"artistic\", \"params\": {\"alpha\": 1, \"beta\": 0.1, \"delta\": 0.075, \"gamma\": 1.5, \"x0\": 10, \"y0\": 5, \"time_scale\": 0.5}}, {\"id\": \"prey_to_pan\", \"kind\": \"linear_map\", \"params\": {\"in_lo\": 5, \"in_hi\": 40, \"out_lo\": 0, \"out_hi\": 1}}, {\"id\": \"prey_to_",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0678526,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 13.29,
+    "usage": {
+     "input": 32515,
+     "output": 665
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"wind\", \"shape\": \"gusts\", \"base\": 6, \"peak\": 14, \"hz\": 0.1, \"smooth_s\": 1.5}], \"laws\": [{\"id\": \"rotor\", \"kind\": \"wind_rotor\", \"mode\": \"physical\", \"params\": {\"rho\": 1.225, \"area_m2\": 3, \"cp\": 0.4, \"inertia\": 2, \"damping\": 0.5, \"eta\": 0.9}}, {\"id\": \"omega_to_bell\", \"kind\": \"linear_",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0602926,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 13.09,
+    "usage": {
+     "input": 32502,
+     "output": 696
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"wind\", \"shape\": \"gusts\", \"base\": 6, \"peak\": 12, \"hz\": 0.2, \"smooth_s\": 1.5}], \"laws\": [{\"id\": \"rotor\", \"kind\": \"wind_rotor\", \"mode\": \"physical\", \"params\": {\"rho\": 1.225, \"area_m2\": 3, \"cp\": 0.4, \"inertia\": 2, \"damping\": 0.05, \"eta\": 0.9}}, {\"id\": \"omega_to_bells\", \"kind\": \"linea",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.060808600000000004,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 15.45,
+    "usage": {
+     "input": 32502,
+     "output": 963
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"strike\", \"shape\": \"gusts\", \"base\": 0.2, \"peak\": 1, \"hz\": 0.4, \"smooth_s\": 0.05}], \"laws\": [{\"id\": \"resonator\", \"kind\": \"damped_oscillator\", \"mode\": \"physical\", \"params\": {\"freq_hz\": 0.8, \"zeta\": 0.08}}, {\"id\": \"energy_to_burst\", \"kind\": \"linear_map\", \"params\": {\"in_lo\": 0, \"in_h",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0661486,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 16.14,
+    "usage": {
+     "input": 32492,
+     "output": 1017
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"strike\", \"shape\": \"gusts\", \"base\": 0.2, \"peak\": 1, \"hz\": 0.25, \"smooth_s\": 0.05}], \"laws\": [{\"id\": \"resonator\", \"kind\": \"damped_oscillator\", \"mode\": \"physical\", \"params\": {\"freq_hz\": 1.5, \"zeta\": 0.04}}, {\"id\": \"pos_to_unit\", \"kind\": \"linear_map\", \"mode\": \"artistic\", \"params\": {",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0671486,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 11.18,
+    "usage": {
+     "input": 32540,
+     "output": 519
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"contact_src\", \"shape\": \"const\", \"base\": 0.6}], \"laws\": [{\"id\": \"epidemic\", \"kind\": \"sir\", \"mode\": \"physical\", \"params\": {\"beta\": 0.5, \"gamma\": 0.1, \"i0\": 0.01, \"time_scale\": 1}}, {\"id\": \"infected_gain\", \"kind\": \"linear_map\", \"params\": {\"in_lo\": 0, \"in_hi\": 0.5, \"out_lo\": 0, \"out",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0575726,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 10.86,
+    "usage": {
+     "input": 32508,
+     "output": 479
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"contact_src\", \"shape\": \"const\", \"base\": 0.6}], \"laws\": [{\"id\": \"epidemic\", \"kind\": \"sir\", \"mode\": \"physical\", \"params\": {\"beta\": 0.4, \"gamma\": 0.1, \"i0\": 0.01, \"time_scale\": 1}}, {\"id\": \"infected_map\", \"kind\": \"linear_map\", \"params\": {\"in_lo\": 0, \"in_hi\": 0.5, \"out_lo\": 0, \"out_",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0565166,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 12.93,
+    "usage": {
+     "input": 32539,
+     "output": 442
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"coupling_ramp\", \"shape\": \"ramp\", \"base\": 0, \"peak\": 1, \"t0\": 0, \"smooth_s\": 30}], \"laws\": [{\"id\": \"fireflies\", \"kind\": \"kuramoto\", \"mode\": \"artistic\", \"params\": {\"n\": 24, \"freq_mean_hz\": 1, \"freq_spread_hz\": 0.25, \"k_scale\": 2}}], \"media\": [{\"id\": \"firefly_pulses\", \"type\": \"puls",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0560246,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 19.67,
+    "usage": {
+     "input": 32514,
+     "output": 503
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"coupling_ramp\", \"shape\": \"ramp\", \"base\": 0, \"peak\": 1, \"t0\": 0, \"smooth_s\": 60}], \"laws\": [{\"id\": \"fireflies\", \"kind\": \"kuramoto\", \"mode\": \"physical\", \"params\": {\"n\": 64, \"freq_mean_hz\": 1, \"freq_spread_hz\": 0.15, \"k_scale\": 1}}], \"media\": [{\"id\": \"clicks\", \"type\": \"pulse_audio\"",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0570446,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 19.22,
+    "usage": {
+     "input": 32537,
+     "output": 452
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"feed_src\", \"shape\": \"const\", \"base\": 0.037}], \"laws\": [{\"id\": \"rd\", \"kind\": \"gray_scott\", \"mode\": \"physical\", \"params\": {\"size\": 128, \"Du\": 0.16, \"Dv\": 0.08, \"k\": 0.06, \"steps_per_frame\": 8}}, {\"id\": \"cov_map\", \"kind\": \"linear_map\", \"mode\": \"artistic\", \"params\": {\"in_lo\": 0, \"in",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0562086,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 19.98,
+    "usage": {
+     "input": 32508,
+     "output": 588
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"feed_src\", \"shape\": \"const\", \"base\": 0.037}], \"laws\": [{\"id\": \"reaction_diffusion\", \"kind\": \"gray_scott\", \"mode\": \"physical\", \"params\": {\"size\": 128, \"Du\": 0.16, \"Dv\": 0.08, \"k\": 0.06, \"steps_per_frame\": 8}}, {\"id\": \"coverage_to_light\", \"kind\": \"linear_map\", \"mode\": \"artistic\", ",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0586966,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 22.12,
+    "usage": {
+     "input": 32526,
+     "output": 406
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"contact_src\", \"shape\": \"const\", \"base\": 0.6}], \"laws\": [{\"id\": \"rumor\", \"kind\": \"sir\", \"mode\": \"physical\", \"params\": {\"beta\": 0.5, \"gamma\": 0.12, \"i0\": 0.01, \"time_scale\": 1}}], \"media\": [{\"id\": \"carriers\", \"type\": \"particle_video\", \"params\": {}}, {\"id\": \"forgotten_bells\", \"type",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0552006,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 19.03,
+    "usage": {
+     "input": 32501,
+     "output": 598
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"contact_src\", \"shape\": \"const\", \"base\": 0.6}], \"laws\": [{\"id\": \"rumour\", \"kind\": \"sir\", \"mode\": \"physical\", \"params\": {\"beta\": 0.6, \"gamma\": 0.15, \"i0\": 0.01, \"time_scale\": 1}}, {\"id\": \"spreaders_map\", \"kind\": \"linear_map\", \"params\": {\"in_lo\": 0, \"in_hi\": 0.4, \"out_lo\": 0, \"out_",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0588406,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 14.14,
+    "usage": {
+     "input": 32539,
+     "output": 496
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"crowd_contact\", \"shape\": \"const\", \"base\": 0.6}], \"laws\": [{\"id\": \"heat_spread\", \"kind\": \"sir\", \"mode\": \"physical\", \"params\": {\"beta\": 0.6, \"gamma\": 0.15, \"i0\": 0.01, \"time_scale\": 1}}, {\"id\": \"crowd_sync\", \"kind\": \"kuramoto\", \"mode\": \"physical\", \"params\": {\"n\": 32, \"freq_mean_hz",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0571046,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 14.21,
+    "usage": {
+     "input": 32512,
+     "output": 686
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"crowd_contact\", \"shape\": \"const\", \"base\": 0.6}], \"laws\": [{\"id\": \"fever\", \"kind\": \"sir\", \"mode\": \"physical\", \"params\": {\"beta\": 0.5, \"gamma\": 0.1, \"i0\": 0.01, \"time_scale\": 1}}, {\"id\": \"spread_to_coupling\", \"kind\": \"linear_map\", \"params\": {\"in_lo\": 0, \"in_hi\": 1, \"out_lo\": 0, \"o",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.060688599999999995,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 14.96,
+    "usage": {
+     "input": 32526,
+     "output": 791
+    },
+    "notes": [],
+    "text_head": "{\"laws\": [{\"id\": \"eco\", \"kind\": \"lotka_volterra\", \"mode\": \"artistic\", \"params\": {\"alpha\": 1.1, \"beta\": 0.4, \"delta\": 0.1, \"gamma\": 0.4, \"x0\": 10, \"y0\": 10, \"time_scale\": 0.5}}, {\"id\": \"prey_to_feed\", \"kind\": \"linear_map\", \"mode\": \"artistic\", \"params\": {\"in_lo\": 0, \"in_hi\": 30, \"out_lo\": 0.2, \"out_hi",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0629006,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 16.15,
+    "usage": {
+     "input": 32509,
+     "output": 959
+    },
+    "notes": [],
+    "text_head": "{\"laws\": [{\"id\": \"eco\", \"kind\": \"lotka_volterra\", \"mode\": \"physical\", \"params\": {\"alpha\": 1, \"beta\": 0.5, \"delta\": 0.2, \"gamma\": 0.6, \"x0\": 4, \"y0\": 1.5, \"time_scale\": 0.5}}, {\"id\": \"prey_to_feed\", \"kind\": \"linear_map\", \"params\": {\"in_lo\": 0, \"in_hi\": 8, \"out_lo\": 0.02, \"out_hi\": 0.06}}, {\"id\": \"pat",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0661246,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 15.94,
+    "usage": {
+     "input": 32522,
+     "output": 863
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"contact\", \"shape\": \"sine\", \"base\": 0.6, \"peak\": 0.3, \"hz\": 0.02}], \"laws\": [{\"id\": \"epidemic\", \"kind\": \"sir\", \"mode\": \"physical\", \"params\": {\"beta\": 0.5, \"gamma\": 0.1, \"i0\": 0.01, \"time_scale\": 1}}, {\"id\": \"ecosystem\", \"kind\": \"lotka_volterra\", \"mode\": \"physical\", \"params\": {\"al",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.06430860000000001,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 16.95,
+    "usage": {
+     "input": 32506,
+     "output": 862
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"contact\", \"shape\": \"sine\", \"base\": 0.6, \"peak\": 0.3, \"hz\": 0.02, \"smooth_s\": 2}], \"laws\": [{\"id\": \"contagion\", \"kind\": \"sir\", \"mode\": \"physical\", \"params\": {\"beta\": 0.6, \"gamma\": 0.15, \"i0\": 0.01, \"time_scale\": 1}}, {\"id\": \"ecology\", \"kind\": \"lotka_volterra\", \"mode\": \"physical\",",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0641606,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 15.97,
+    "usage": {
+     "input": 32504,
+     "output": 881
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"wind\", \"shape\": \"gusts\", \"base\": 7, \"peak\": 13, \"hz\": 0.15, \"smooth_s\": 1.5}], \"laws\": [{\"id\": \"rotor\", \"kind\": \"wind_rotor\", \"mode\": \"physical\", \"params\": {\"rho\": 1.225, \"area_m2\": 3, \"cp\": 0.4, \"inertia\": 2, \"damping\": 0.05, \"eta\": 0.9}}, {\"id\": \"power_to_force\", \"kind\": \"line",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0645246,
+    "is_error": false,
+    "num_turns": 2
+   },
+   {
+    "s": 15.31,
+    "usage": {
+     "input": 32497,
+     "output": 873
+    },
+    "notes": [],
+    "text_head": "{\"sources\": [{\"id\": \"wind\", \"shape\": \"gusts\", \"base\": 6, \"peak\": 12, \"hz\": 0.15, \"smooth_s\": 1.5}], \"laws\": [{\"id\": \"rotor\", \"kind\": \"wind_rotor\", \"mode\": \"physical\", \"params\": {\"rho\": 1.225, \"area_m2\": 3, \"cp\": 0.4, \"inertia\": 2, \"damping\": 0.05, \"eta\": 0.9}}, {\"id\": \"power_to_force\", \"kind\": \"line",
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.06430860000000001,
+    "is_error": false,
+    "num_turns": 2
+   }
+  ],
+  "usage": {
+   "prompt": 1170435,
+   "completion": 24082
+  },
+  "calls": 36,
+  "repair_log": [],
+  "typed_log": null,
+  "cps_log": null,
+  "latency_ms_p50": 16950.56990001467
+ }
+}
