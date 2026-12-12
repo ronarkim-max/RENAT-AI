@@ -1,0 +1,90 @@
+title "III. A door opens twice"
+clock rate=200 duration=24 audio=48000 frame=24
+# Two streams pass one another, briefly sharing a place every two seconds.
+meter = oscillator(freq=1,shape=square,amp=0.5,offset=0.5)
+one = oscillator(freq=3,shape=square,amp=0.5,offset=0.5)
+two = oscillator(freq=2.5,shape=square,amp=0.5,offset=0.5,phase=0.56)
+red = steps(values="277.1826 - 415.3047 523.2511 - 830.6094 698.4565 - 415.3047 349.2282 - - 277.1826 349.2282 - 523.2511 830.6094 - 1046.5023 - 698.4565 415.3047 523.2511 - 261.6256 - - 311.1270 - 466.1638 391.9954 - - 622.2540 - 466.1638 - - - - 349.2282 - - - 415.3047 - - - 277.1826 415.3047 523.2511 698.4565 - 830.6094 932.3275 698.4565 - 523.2511 - 415.3047 349.2282 - 311.1270 277.1826 - - - - - - - -")
+green = steps(values="138.5913 - - 207.6523 277.1826 - 349.2282 - 415.3047 - 174.6141 - 261.6256 349.2282 - - 415.3047 - 311.1270 - 130.8128 - - 195.9977 233.0819 - 311.1270 391.9954 - - - 155.5635 - - 233.0819 - - 261.6256 - - 138.5913 - 207.6523 - 277.1826 349.2282 - 415.3047 554.3653 - 174.6141 - 155.5635 - 138.5913 - - - - -")
+one -> red.clock
+two -> green.clock
+redFreq = to_audio()
+greenFreq = to_audio()
+red.value -> redFreq
+green.value -> greenFreq
+small = envelope(attack_s=0.009,decay_s=0.33,sustain=0,release_s=0.31)
+wide = envelope(attack_s=0.028,decay_s=0.44,sustain=0.074,release_s=0.48)
+red.gate -> small.gate
+green.gate -> wide.gate
+redAmp = to_audio()
+greenAmp = to_audio()
+small -> redAmp
+wide -> greenAmp
+wood = oscillator(freq=0,shape=triangle,amp=0.4,bandlimit=true)
+metal = oscillator(freq=0,amp=0.36)
+redFreq -> wood.freq_mod
+greenFreq -> metal.freq_mod
+bridge = math(op=mul,b=2.996)
+greenFreq -> bridge.a
+shimmer = oscillator(freq=0,amp=0.105)
+bridge -> shimmer.freq_mod
+duo = mix()
+metal -> duo.in1
+shimmer -> duo.in2
+smallVoice = math(op=mul)
+wideVoice = math(op=mul)
+wood -> smallVoice.a
+redAmp -> smallVoice.b
+duo -> wideVoice.a
+greenAmp -> wideVoice.b
+lead = mix(g1=0.85,g2=0.94)
+smallVoice -> lead.in1
+wideVoice -> lead.in2
+leftGhost = delay(delay_s=0.253,feedback=0.37,mix=1)
+rightGhost = delay(delay_s=0.451,feedback=0.4,mix=1)
+smallVoice -> leftGhost.in
+wideVoice -> rightGhost.in
+# Sustained interval crossing the two rhythms
+marks = steps(values="0.07 0.26 0.27 0.11 0.24 0.28 0.14 0.12 0.18 0.16 0.31 0.25 0.11 0.18 0.3 0.23 0.29 0.22 0.31 0.14 0.12 0.11 0 0")
+meter -> marks.clock
+breath = slew(time_s=0.22,fall_s=0.39)
+marks.value -> breath
+ink = to_audio()
+breath -> ink
+root = oscillator(freq=69.2957,amp=0.34)
+fifth = oscillator(freq=103.8262,amp=0.27)
+interval = mix()
+root -> interval.in1
+fifth -> interval.in2
+veil = math(op=mul)
+ink -> veil.a
+interval -> veil.b
+detour = delay(delay_s=0.031,feedback=0.18,mix=0.51)
+veil -> detour.in
+l = mix(g1=0.8,g2=0.48,g3=0.58,g4=0.21)
+r = mix(g1=0.78,g2=0.52,g3=0.66,g4=0.26)
+lead -> l.in1,r.in1
+leftGhost -> l.in2
+rightGhost -> r.in2
+veil -> l.in3
+detour -> r.in3
+wideVoice -> l.in4
+smallVoice -> r.in4
+spk = audio_out(gain=0.67)
+l -> spk.left
+r -> spk.right
+# Difference turns the folded surface. Its tail follows a different clock.
+cross = math(op=sub)
+small -> cross.a
+wide -> cross.b
+slip = slew(time_s=0.086)
+cross -> slip
+body = sweep_tube(segments=248,sides=9,radius=0,height=2,tube=0.041,turns=0,depth=0.64)
+slip -> body.profile
+drift = oscillator(freq=0.053,phase=0.74,amp=0.122)
+show = mesh_view(scale=1.064,shape="vec3((0.42 + 0.21 * cos(25.1327 * p.z - 0.47 * t) + p.x * 1.2 + 0.118 * s1) * cos(9.42478 * p.z + 0.18 * s2),(0.42 + 0.21 * cos(25.1327 * p.z - 0.47 * t) + p.x + 0.118 * s1) * sin(9.42478 * p.z + 0.18 * s2),1.0 + p.y * (1.0 + 0.6 * s1) + (0.242 + 0.15 * s1) * sin(25.1327 * p.z - 0.47 * t) + 0.21 * cos(3.14159 * p.z + 0.17 * t) + s2 * 0.14 * sin(15.708 * p.z))")
+show.colour = "vec3(0.57 + 0.41 * sin(3.14159 * p.z + t * 0.25) + 0.2 * n.y,0.64 + 0.1 * n.y + 0.14 * cos(15.7 * p.z) + 0.21 * s2,0.41 + 0.16 * n.y - 0.28 * sin(3.14159 * p.z + t * 0.25) + 0.36 * s1)"
+body -> show.mesh
+drift -> show.turn
+breath -> show.s1
+slip -> show.s2
