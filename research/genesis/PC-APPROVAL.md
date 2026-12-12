@@ -10,3 +10,9 @@
 - 기존 G2-lowend 브랜치 및 잠금 평가·실험 기록을 보존하고 최신 main의 본 승인만 반영하여 개발을 이어간다. 강제 push/reset 금지.
 
 승인은 실행 허가이며 모델 다운로드, 설치, 실측, 학습 또는 승격 완료 증거가 아니다.
+
+## 2026-12-12 22:32 — percept-eval (user approval)
+- The genesis subcommand `percept-eval` is added to the runner allowlist.
+- Scope: the pre-registered local synthetic-data evaluation only (S-PERCEPT, `research/genesis/percept-2026-12-12/PREREGISTRATION.md`).
+- Not allowed: external transfer, extra cost, locked-material access, or wider permissions for any other command.
+  - Its `--cli` option (frontier comparison) is out of scope for this approval and will not be used.
