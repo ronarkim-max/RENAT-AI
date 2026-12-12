@@ -154,10 +154,11 @@ def probe() -> dict:
         exe = shutil.which(kind)
         r = {"path": exe}
         if exe:
-            for args in ([exe, "--version"], [exe, "login", "status"] if kind == "codex" else [exe, "--version"]):
+            extra = [[exe, "login", "status"], [exe, "models"]] if kind == "codex" else []
+            for args in [[exe, "--version"], *extra]:
                 try:
                     p = subprocess.run(args, capture_output=True, text=True, timeout=60, env=_env())
-                    r[" ".join(args[1:])] = (p.stdout or p.stderr).strip()[:200]
+                    r[" ".join(args[1:])] = (p.stdout or p.stderr).strip()[:1500]
                 except Exception as e:  # noqa: BLE001
                     r[" ".join(args[1:])] = f"error: {e}"
         out[kind] = r

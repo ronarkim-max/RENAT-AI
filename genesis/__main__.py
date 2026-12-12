@@ -398,6 +398,7 @@ def main(argv=None):
     al.add_argument("--table-dir", help="Renat Table source (sets RENAT_TABLE_DIR)")
     al.add_argument("--ckpt", help="optional Audiobox Aesthetics checkpoint for the sensory digest")
     al.add_argument("--intent", default="")
+    al.add_argument("--intent-file", help="intent text from a file (runner arguments cannot carry spaces)")
     al.add_argument("--url", default="http://127.0.0.1:8080/v1")
     al.add_argument("--model", default="local")
     al.add_argument("--no-think", action="store_true")
@@ -590,7 +591,8 @@ def main(argv=None):
                 critic = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, temperature=0.0, max_tokens=900,
                                              chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
             critic.load()
-        log = art_loop.run(a.condition, a.base, a.out, rounds=a.rounds, critic=critic, intent=a.intent, ckpt=a.ckpt)
+        intent = Path(a.intent_file).read_text("utf-8").strip() if a.intent_file else a.intent
+        log = art_loop.run(a.condition, a.base, a.out, rounds=a.rounds, critic=critic, intent=intent, ckpt=a.ckpt)
         if critic is not None and getattr(critic, "calls_log", None) is not None:
             log["cli_calls"] = critic.calls_log
             Path(a.out, "log.json").write_text(json.dumps(log, indent=1, ensure_ascii=False))
