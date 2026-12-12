@@ -1,5 +1,8 @@
 # 아키텍처
 
+## 2026-12-12 — 조합체적 지능은 실질적 융합이어야 한다
+[공동 기술 흡수 계획](https://github.com/ronarkim-max/Renat-table-v2/blob/main/docs/UNREAL_TECHNOLOGY_ABSORPTION.md). 외부 모델·알고리즘·감각 표현·결정론 커널을 하나의 일관된 Creative World/Intelligence Core/Experience/Adaptive Compute 및 Table 정본에 연결한다. 기존 typed IR/ABI 및 관측·revision·보호 경계를 공유하고 중복 상태/도구 라우팅/모델 상시 적재/형식 변환을 줄인다. 비언어적 잠재 표현 정렬·가중치 내재화는 능력과 비용의 증거에 따라 선택하며 단일 거대 모델 강제/임의 latent 호환 가정 금지. 인간·AI 편집·실행·학습 결과가 같은 의미를 참조해야 한다. 모델 자체/하네스/작품 성과 구분. 이 원칙은 독립 기반 목표 및 외부 흡수 우선 원칙을 동시에 강화한다.
+
 ## 2026-12-12 — AI-native 표현 및 관측 최적화
 [Sculta 및 다매체 선행 통합 연구](research/development-plan/TECHNOLOGY_PORTFOLIO.md#2026-12-12--ai-native-표현-최적화와-극한-지능시스템-압축-sculta-계열). 기존 정본/Op/ABI에 compact typed action·scope/semantic resolver/관계 표현, constrained decoding, selective context·typed return·delta/digest를 검토한다. 기존 컴파일러/도구/거래/검증기에 흡수하고 새 독립 언어 실행 엔진·정본·agent router를 강제하지 않는다. 기존 raw/새 기능 합성/LCE·보호·회귀 유지. 목표 기반 실행·캐시·적응형 preview는 순수/오프라인·안전 범위에서 기존 Table 실행기에 위임. [Table 정본 기술 조사](https://github.com/ronarkim-max/Renat-table-v2/blob/f38993c031805cd179b55c05be5008a776822b32/docs/TECHNOLOGY_PORTFOLIO.md).
 
