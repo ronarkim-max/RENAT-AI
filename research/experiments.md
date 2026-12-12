@@ -38,3 +38,5 @@
 | CPS-C/C2 (12-12) | 간결 계획 표기 영점 사용 | 0/36(D 5/36), 토큰 −38% | 기각. T1b-CPS 학습 등록 |
 | OBS-G (12-12) | Table digest 대 전체 관측, 편집 16개 | 12/16 대 16/16, 토큰 −80% | 기각(타입 누락). G2 대기 |
 | T3V3-RFT (12-12) | T=0.8 자기 제안 거절 샘플링 | 통과 63/400, 정확 일치 1 | 기각. T3v3b(학습량) 등록 |
+| A2-PILOT (12-12) | Sound-grounded self-critique, 3 rounds: A / B / C-renat / C-claude | B objective 0.870→0.884. C-claude r1–r3 all valid; r3 makes the drone LFO cycle once per 60 s and adds stereo send. C-renat r1 rejected (invented param); r2 typed and valid but went louder, 1.4 dB range, mono (objective 0.87→0.36) | In progress. Decision by blind listening only (user) |
+| NEURAL-9B (12-12) | Qwen3.5-9B base vs 4B base/best, local only | Pre-registered. Download in progress; T3v3b (3970–3976) held until the decision | Waiting |
