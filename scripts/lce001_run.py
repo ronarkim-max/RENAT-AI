@@ -184,7 +184,7 @@ def main():
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
         reg.append({"id": f"lce001:{a.label}:{task['id']}:{int(t0)}", "kind": "run", "origin": "model_output", "task": "lce001-synthesis",
                     "family": task["family"], "split": "holdout",
-                    "rights": {"license": "self-generated", "consent": "n/a (generated code)", "uses": ["reference", "analysis"]},
+                    "rights": {"license": "self-generated", "consent": False, "note": "generated code, holdout only", "uses": ["reference", "analysis"]},
                     "verification": {"status": "passed" if verified else "failed", "hidden": hidden, "synth_status": r.status},
                     "payload": {k: row[k] for k in ("model", "attempts", "timings_ms", "tokens", "module_hash", "library")}})
         print(json.dumps({k: row[k] for k in ("task", "status", "independently_verified", "attempts", "wall_s")}), flush=True)

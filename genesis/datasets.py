@@ -41,28 +41,29 @@ def import_tate(csv_path: str | Path, reg, *, source_commit: str, limit: int | N
     csv_path = Path(csv_path)
     with open(csv_path, encoding="utf-8-sig") as fh:
         rows = list(csv.DictReader(fh))
-    kept = 0
+    file_hash = sha256_file(csv_path)
+    selected = []
     for r in rows:
         kinds = classify_medium(r.get("medium", ""))
         if not kinds:
             continue
-        kept += 1
-        if limit and kept > limit:
+        if limit is not None and len(selected) >= limit:
             break
-        reg.append({"id": f"tate-{r['accession_number']}", "kind": "source", "origin": "public_licensed",
+        selected.append({"id": f"tate-{r['accession_number']}", "kind": "source", "origin": "public_licensed",
                     "task": r["title"], "principle": "", "summary": r["medium"], "media_kinds": kinds,
                     "artist": r["artist"], "year": r["year"], "url": r["url"],
                     "family": f"tate-{(r['year'] or '0000')[:3]}0s", "split": "train",
                     "rights": {"license": "CC0-1.0", "consent": True, "uses": ["reference", "analysis", "train", "redistribute"],
                                "note": "Tate collection METADATA is CC0; images are NOT included and not licensed",
-                               "source": f"github.com/tategallery/collection@{source_commit}", "file_sha256": sha256_file(csv_path)},
+                               "source": f"github.com/tategallery/collection@{source_commit}", "file_sha256": file_hash},
                     "verification": {"status": "passed", "by": "source-metadata (publisher states not curatorially complete)"}})
-    return {"rows": len(rows), "kept_time_based": kept}
+    reg.append_many(selected)
+    return {"rows": len(rows), "kept_time_based": len(selected)}
 
 
 def media_cooccurrence(reg) -> dict:
     co, single = {}, {}
-    for r in reg.records():
+    for r in reg.usable_records("analysis"):
         ks = r.get("media_kinds")
         if r["kind"] != "source" or not ks:
             continue
@@ -96,7 +97,9 @@ KIND_MEDIA = {"sound": ["sound", "소리"], "image": ["moving image", "영상"],
 
 def brief_seeds(reg, n: int, seed: int = 0) -> list[dict]:
     rng = random.Random(seed)
-    srcs = [r for r in reg.records() if r["kind"] == "source" and r.get("media_kinds")]
+    srcs = [r for r in reg.usable_records("reference") if r["kind"] == "source" and r.get("media_kinds")]
+    if n and not srcs:
+        raise ContractError("no eligible reference sources")
     out = []
     for i in range(n):
         s = rng.choice(srcs)
@@ -137,7 +140,7 @@ def data_engine(reg, planner, seeds: list[dict], *, author: str, revise_steps: i
                                   brief=s["brief"], family=f"engine-{s['principle']}")
         reg_plan = {"brief": s["brief"], "plan": r["plan"], "inspired_by": s["source_id"]}
         (Path(reg.path).parent / "engine-plans").mkdir(exist_ok=True)
-        (Path(reg.path).parent / "engine-plans" / f"{cid}.json").write_text(json.dumps(reg_plan, ensure_ascii=False))
+        (Path(reg.path).parent / "engine-plans" / f"{cid}.json").write_text(json.dumps(reg_plan, ensure_ascii=False), encoding="utf-8")
         if r["quality"] > q0 + 1e-3:
             stats["revised_better"] += 1
             corpus.add_revision(reg, f"rev-{cid}", parent=rec["id"], failure=f"self-quality {q0:.3f}",
@@ -149,25 +152,59 @@ def data_engine(reg, planner, seeds: list[dict], *, author: str, revise_steps: i
     return stats
 
 
-def export_training_jsonl(reg, out_path: str | Path, locked_briefs: list[str]) -> dict:
-    """Only signed-curated evidence derived from creations, as chat examples (system/user/assistant)."""
+def export_training_jsonl(reg, out_path: str | Path, locked_briefs: list[str], *, trust=None) -> dict:
+    """Check the stored human decision and the actual training bytes before publishing any rows."""
+    from . import approval
     from .backends import SYSTEM
     from .plandsl import leak_check
-    by_hash = {r["hash"]: r for r in reg.records()}
-    rows = []
-    for r in reg.records():
-        if r["kind"] != "evidence" or r["split"] != "train" or not r.get("curation") or "derived_from" not in r:
+    import os
+    import tempfile
+
+    snapshot = reg.verified_records()
+    eligible = set(reg._manifest(snapshot)["records"])
+    by_hash = {r["hash"]: r for r in snapshot}
+    rows, used = [], set()
+    folder = Path(reg.path).parent / "engine-plans"
+    for r in snapshot:
+        if r["kind"] != "evidence" or not r.get("curation"):
             continue
-        src = by_hash.get(r["derived_from"])
-        plan_file = Path(reg.path).parent / "engine-plans" / f"{src['id']}.json" if src else None
-        if not plan_file or not plan_file.exists():
-            continue
-        item = json.loads(plan_file.read_text())
+        src = by_hash.get(r.get("derived_from"))
+        if (r["hash"] not in eligible or r["origin"] != "human" or not src or src["kind"] != "creation"
+                or src["split"] != "dev" or src["verification"]["status"] != "passed"
+                or src["rights"]["consent"] is not True or src["family"] != r["family"]
+                or src["task"] != r["task"] or r["id"] != "curated-" + src["id"]):
+            raise ContractError("ineligible curated evidence")
+        c = r["curation"]
+        if trust is None:
+            trust = approval.load_trust_root()
+        approval.verify_receipt(c, trust, src["hash"], r.get("note", ""), used)
+        used.add(c["nonce"])
+        plan_file = folder / f"{src['id']}.json"
+        if (plan_file.resolve().parent != folder.resolve() or not plan_file.is_file()
+                or plan_file.is_symlink() or folder.is_symlink()):
+            raise ContractError("missing or invalid curated plan file")
+        item = json.loads(plan_file.read_text(encoding="utf-8"))
+        if (not isinstance(item, dict) or "plan" not in item or item.get("brief") != src["task"]
+                or sha256_obj(item["plan"]) != src["plan_hash"]):
+            raise ContractError("plan or brief differs from the approved creation")
         rows.append({"messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": item["brief"]},
                                   {"role": "assistant", "content": json.dumps(item["plan"], ensure_ascii=False)}],
-                     "provenance": {"evidence": r["hash"], "creation": src["hash"], "curator": r["curation"]["by"]}})
+                     "provenance": {"evidence": r["hash"], "creation": src["hash"], "curator": c["by"]}})
     if not rows:
         raise ContractError("no curated examples to export (curation requires a signed human approval)")
     leak_check([x["messages"][1]["content"] for x in rows], locked_briefs)
-    Path(out_path).write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in rows))
-    return {"examples": len(rows), "sha256": sha256_file(out_path)}
+    dest = Path(out_path)
+    if dest.resolve() == reg.path.resolve() or folder.resolve() in dest.resolve().parents:
+        raise ContractError("export would overwrite registry or creation data")
+    with tempfile.NamedTemporaryFile(dir=dest.parent, delete=False) as tmp:
+        path = Path(tmp.name)
+    try:
+        with path.open("w", encoding="utf-8", newline="\n") as f:
+            for row in rows:
+                f.write(json.dumps(row, ensure_ascii=False) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+        path.replace(dest)
+    finally:
+        path.unlink(missing_ok=True)
+    return {"examples": len(rows), "sha256": sha256_file(dest)}

@@ -12,6 +12,7 @@ import csv
 import json
 import random
 import shutil
+import time
 from pathlib import Path
 
 import numpy as np
@@ -95,17 +96,20 @@ def curate_for_training(reg, creation_id: str, *, approval: dict, trust: dict[st
     (genesis.approval.curation_payload) bound to the exact record hash. Nonces are single-use."""
     from . import approval as _approval
     trust = trust if trust is not None else _approval.load_trust_root()
-    recs = reg.records()
+    recs = reg.verified_records()
     src = next((r for r in recs if r["id"] == creation_id), None)
-    if src is None or src["kind"] != "creation" or src["verification"]["status"] != "passed":
+    if (src is None or src["kind"] != "creation" or src["verification"]["status"] != "passed"
+            or src["split"] != "dev" or src["rights"]["consent"] is not True):
         raise ContractError("only verified creations can be curated")
     used = {r.get("curation", {}).get("nonce") for r in recs if r.get("curation")}
+    recorded_at = int(time.time())
     curator = _approval.verify_action(approval, trust, action="curate",
                                       binding={"record_hash": src["hash"], "decision": "approve_train",
                                                "note_sha256": sha256_obj(note)}, used_nonces=used)
     return reg.append({"id": f"curated-{creation_id}", "kind": "evidence", "origin": "human", "task": src["task"],
                        "family": src["family"], "split": "train", "derived_from": src["hash"], "note": note,
-                       "curation": {"by": curator, "nonce": approval["payload"]["nonce"], "signature": approval["signature"]},
+                       "curation": {"by": curator, "nonce": approval["payload"]["nonce"],
+                                    "recorded_at": recorded_at, "payload": approval["payload"], "signature": approval["signature"]},
                        "rights": {"license": "self-generated", "consent": True, "uses": ["reference", "analysis", "train"]},
                        "verification": {"status": "passed", "by": curator}})
 
@@ -142,27 +146,44 @@ def blind_kit(items: dict[str, Path], out_dir: Path, *, seed: int = 0, criteria=
 
 
 def import_ratings(reg, kit_dir: Path, ratings_csv: Path, *, criteria=("coherence", "surprise", "preference")) -> dict:
-    key = json.loads((Path(kit_dir) / "KEY_DO_NOT_SHARE.json").read_text())
-    wins: dict[str, dict[str, float]] = {c: {} for c in criteria}
-    n = 0
-    with open(ratings_csv) as f:
+    kit_dir = Path(kit_dir)
+    key = json.loads((kit_dir / "KEY_DO_NOT_SHARE.json").read_text(encoding="utf8"))
+    digest = sha256_obj(key)
+    for name, entry in key.items():
+        if (Path(name).name != name or sha256_file(kit_dir / "for_raters" / name) != entry["sha256"]):
+            raise ContractError("rating kit no longer matches its key")
+    wins = {c: {} for c in criteria}
+    appearances, batch, seen = {}, [], set()
+    with open(ratings_csv, encoding="utf-8-sig", newline="") as f:
         for row in csv.DictReader(f):
-            if row.get("consent(yes/no)", "").strip().lower() != "yes":
+            if (row.get("consent(yes/no)") or "").strip().lower() != "yes":
                 continue
-            L, R = key[row["left"]]["condition"], key[row["right"]]["condition"]
-            for c in criteria:
-                v = row.get(f"{c}_winner(left/right/tie)", "").strip().lower()
-                for side, cond in (("left", L), ("right", R)):
-                    wins[c].setdefault(cond, 0.0)
-                    wins[c][cond] += 1.0 if v == side else 0.5 if v == "tie" else 0.0
-            n += 1
-            reg.append({"id": f"heval-{Path(kit_dir).name}-{n}", "kind": "human_eval", "origin": "human",
-                        "task": f"{L} vs {R}", "family": f"heval-{Path(kit_dir).name}", "split": "dev", "rater": row.get("rater_id"),
-                        "judgement": {c: row.get(f"{c}_winner(left/right/tie)") for c in criteria},
-                        "rights": {"license": "user-owned", "consent": True, "uses": ["reference", "analysis"]},
-                        "verification": {"status": "passed", "by": "rater-consent"}})
-    return {"ratings": n, "win_rate": {c: {k: round(v / max(1, sum(1 for _ in key) - 1) / max(1, n), 4) for k, v in w.items()}
-                                       for c, w in wins.items()}}
+            left, right = row.get("left"), row.get("right")
+            rater = (row.get("rater_id") or "").strip()
+            if not rater or left not in key or right not in key or left == right:
+                raise ContractError("invalid rating pair or anonymous rater id")
+            vote = {c: (row.get(f"{c}_winner(left/right/tie)") or "").strip().lower() for c in criteria}
+            if any(v not in ("left", "right", "tie") for v in vote.values()):
+                raise ContractError("each consented rating needs a winner or explicit tie")
+            pair = sorted([left, right])
+            rid = "heval-" + sha256_obj([digest, rater, pair])
+            if rid in seen:
+                raise ContractError("duplicate rating for one rater and pair")
+            seen.add(rid)
+            L, R = key[left]["condition"], key[right]["condition"]
+            for side, cond in (("left", L), ("right", R)):
+                appearances[cond] = appearances.get(cond, 0) + 1
+                for c, v in vote.items():
+                    points = .5 if v == "tie" else float(v == side)
+                    wins[c][cond] = wins[c].get(cond, 0.) + points
+            batch.append({"id": rid, "kind": "human_eval", "origin": "human", "task": f"{L} vs {R}",
+                          "family": f"heval-{kit_dir.name}", "split": "dev", "rater": rater,
+                          "kit_hash": digest, "pair": [left, right], "judgement": vote,
+                          "rights": {"license": "user-owned", "consent": True, "uses": ["reference", "analysis"]},
+                          "verification": {"status": "passed", "by": "rater-consent"}})
+    reg.append_many(batch)
+    rates = {c: {k: round(v / appearances[k], 4) for k, v in w.items()} for c, w in wins.items()}
+    return {"ratings": len(batch), "appearances": appearances, "win_rate": rates}
 
 
 def corpus_stats(reg) -> dict:

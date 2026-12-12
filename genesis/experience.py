@@ -8,6 +8,7 @@ same records, so there is no duplicated memory store.
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
 from pathlib import Path
@@ -31,9 +32,40 @@ class ExperienceRegistry:
 
     # ------------------------------------------------------------ write
     def records(self) -> list[dict]:
-        return [json.loads(line) for line in self.path.read_text(encoding="utf-8").splitlines() if line]
+        with self.path.open(encoding="utf-8") as stream:
+            return [json.loads(line) for line in stream if line.strip()]
 
     def append(self, rec: dict) -> dict:
+        return self.append_many([rec])[0]
+
+    def append_many(self, batch: list[dict]) -> list[dict]:
+        """Validate the entire batch before writing. As before, use a single writer per registry."""
+        if not batch:
+            return []
+        existing = self.verified_records()
+        ids = {r["id"] for r in existing}
+        prev = existing[-1]["hash"] if existing else None
+        rows = []
+        for item in batch:
+            rec = self._prepare(item, prev)
+            if rec["id"] in ids:
+                raise ContractError(f"duplicate experience id {rec['id']}")
+            ids.add(rec["id"])
+            rows.append(rec)
+            prev = rec["hash"]
+        data = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows)
+        with self.path.open("a+b") as stream:
+            if stream.tell():
+                stream.seek(-1, 2)
+                if stream.read(1) != b"\n":
+                    data = "\n" + data
+            stream.write(data.encode("utf-8"))
+            stream.flush()
+            os.fsync(stream.fileno())
+        return rows
+
+    @staticmethod
+    def _prepare(rec: dict, prev: str | None) -> dict:
         rec = dict(rec)
         for k in REQUIRED:
             if k not in rec:
@@ -43,62 +75,81 @@ class ExperienceRegistry:
         r = rec["rights"]
         if "license" not in r or "consent" not in r:
             raise ContractError("rights needs license and consent")
-        if "uses" in r and not set(r["uses"]) <= USES:
+        if not isinstance(r["consent"], bool):
+            raise ContractError("rights.consent must be a boolean")
+        if "uses" in r and (not isinstance(r["uses"], list) or not set(r["uses"]) <= USES):
             raise ContractError(f"rights.uses must be subset of {sorted(USES)}")
         if rec["kind"] == "source" and "uses" not in r:
             raise ContractError("source records must declare rights.uses")
         if rec["verification"].get("status") not in ("passed", "failed", "unverified"):
             raise ContractError("verification.status invalid")
-        existing = self.records()
-        if any(x["id"] == rec["id"] for x in existing):
-            raise ContractError(f"duplicate experience id {rec['id']}")
         rec.setdefault("created", time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
-        rec["prev"] = existing[-1]["hash"] if existing else None
+        rec["prev"] = prev
         rec.pop("hash", None)
         rec["hash"] = sha256_obj(rec)
-        with self.path.open("a", encoding="utf-8") as f:
-            f.write(json.dumps(rec, ensure_ascii=False, sort_keys=True) + "\n")
         return rec
 
     def verify(self) -> int:
+        return len(self.verified_records())
+
+    def verified_records(self) -> list[dict]:
+        """The caller consumes exactly the snapshot whose chain was checked."""
+        ids = set()
         prev = None
         recs = self.records()
         for r in recs:
             body = {k: v for k, v in r.items() if k != "hash"}
-            if r["prev"] != prev or sha256_obj(body) != r["hash"]:
+            if ("prev" not in r or r["prev"] != prev or sha256_obj(body) != r.get("hash")
+                    or r["id"] in ids):
                 raise ContractError(f"experience chain broken at {r['id']}")
+            ids.add(r["id"])
             prev = r["hash"]
-        return len(recs)
+        return recs
+
+    def usable_records(self, use: str) -> list[dict]:
+        """Non-training views never include evaluation-only entries."""
+        if use not in ("reference", "analysis"):
+            raise ContractError("expected reference or analysis")
+        return [r for r in self.verified_records()
+                if r["split"] in ("train", "dev") and r["verification"]["status"] == "passed"
+                and r["rights"]["consent"] is True and use in r["rights"].get("uses", [])]
 
     # ------------------------------------------------------------ derived views
     def search(self, query: str, k: int = 5, kinds=("evidence", "wiki", "hypothesis")) -> list[dict]:
         """Lexical retrieval over verified knowledge (search-before-train baseline)."""
         q = _tokens(query)
         scored = []
-        for r in self.records():
+        for r in self.usable_records("reference"):
             if r["kind"] not in kinds:
                 continue
             text = " ".join(str(r.get(f, "")) for f in ("task", "principle", "observation", "summary"))
             s = len(q & _tokens(text))
             if s:
-                scored.append((s, r["verification"]["status"] == "passed", r["id"], r))
-        scored.sort(key=lambda x: (-x[0], not x[1], x[2]))
+                scored.append((s, r["id"], r))
+        scored.sort(key=lambda x: (-x[0], x[1]))
         return [r for *_, r in scored[:k]]
 
     def leak_audit(self) -> dict:
+        return self._audit(self.verified_records())
+
+    @staticmethod
+    def _audit(records):
         fams: dict[str, set] = {}
-        for r in self.records():
+        for r in records:
             fams.setdefault(r["family"], set()).add(r["split"])
         leaks = sorted(f for f, s in fams.items() if "train" in s and s & {"holdout", "locked"})
         return {"families": len(fams), "leaks": leaks}
 
     def training_manifest(self) -> dict:
         """Eligible train records + exclusion reasons. Raises if a family leaks into held-out splits."""
-        audit = self.leak_audit()
+        return self._manifest(self.verified_records())
+
+    def _manifest(self, records: list[dict]) -> dict:
+        audit = self._audit(records)
         if audit["leaks"]:
             raise ContractError(f"family leak train↔holdout: {audit['leaks']}")
         included, content, excluded = [], [], {}
-        for r in self.records():
+        for r in records:
             reason = _ineligible(r)
             if reason:
                 excluded[reason] = excluded.get(reason, 0) + 1
@@ -117,7 +168,7 @@ def _ineligible(r: dict) -> str | None:
         return f"kind_{r['kind']}"
     if r["origin"] in NEVER_TRAIN_ORIGINS:
         return f"origin_{r['origin']}"
-    if not r["rights"].get("consent") or r["rights"].get("license") not in ALLOWED_LICENSES:
+    if r["rights"].get("consent") is not True or r["rights"].get("license") not in ALLOWED_LICENSES:
         return "rights"
     if "uses" in r["rights"] and "train" not in r["rights"]["uses"]:
         return "rights_use_not_train"

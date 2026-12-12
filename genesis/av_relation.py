@@ -14,6 +14,23 @@ ARCH = "genesis-av-relation/0.1"
 INTERVALS = 4
 
 
+def orientation_frames(frames):
+    """Opt-in for grayscale [0,1] scores whose semantics exclude contrast.
+
+    Equalize contrast within each frame, without consulting sound or neighbouring frames.
+    Never use this when exposure encodes the artwork. Decline low-information inputs
+    instead of amplifying a nearly flat frame.
+    """
+    f = np.asarray(frames, dtype=float)
+    if (f.ndim != 3 or not len(f) or min(f.shape[1:]) < 2
+            or not np.isfinite(f).all() or np.min(f) < 0 or np.max(f) > 1):
+        raise ValueError("expected unit-range grayscale video")
+    deviation = f.std(axis=(1, 2), keepdims=True)
+    if np.any(deviation < 1 / 255):
+        raise ValueError("insufficient frame contrast")
+    return (f - f.mean(axis=(1, 2), keepdims=True)) / deviation
+
+
 def log_probs(x):
     z = x - x.max(axis=-1, keepdims=True)
     return z - np.log(np.exp(z).sum(axis=-1, keepdims=True))

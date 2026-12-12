@@ -169,7 +169,8 @@ class TestDatasets(unittest.TestCase):
             pub = approval.keygen(d / "k.pem", "human:alice")
             sig = approval.sign(d / "k.pem", "human:alice", approval.curation_payload(h, "approve_train", ""))
             corpus.curate_for_training(reg, cid, approval=sig, trust={"human:alice": pub["public_key"]})
-            out = datasets.export_training_jsonl(reg, d / "t.jsonl", [c["brief"] for c in CASES])
+            out = datasets.export_training_jsonl(reg, d / "t.jsonl", [c["brief"] for c in CASES],
+                                                  trust={"human:alice": pub["public_key"]})
             self.assertEqual(out["examples"], 1)
             row = json.loads((d / "t.jsonl").read_text().splitlines()[0])
             self.assertEqual([m["role"] for m in row["messages"]], ["system", "user", "assistant"])

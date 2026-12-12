@@ -111,6 +111,25 @@ def curation_payload(record_hash: str, decision: str, note: str, ttl_s: int = 36
 
 def verify_action(approval: dict, trust: dict[str, str], *, action: str, binding: dict, used_nonces: set[str]) -> str:
     """Generic verifier: signature, trust, freshness, nonce, and every binding field must match the payload."""
+    return _check_action(approval, trust, action, binding, used_nonces, int(time.time()))
+
+
+def verify_receipt(receipt: dict, trust: dict[str, str], record_hash: str, note: str, used: set[str]) -> None:
+    """Recheck an already recorded curation, including current trust and original validity window.
+
+    This does not authorize a new action. Local recording time is not a trusted timestamp.
+    """
+    body = receipt.get("payload") or {}
+    when = receipt.get("recorded_at")
+    if (type(when) is not int or when > int(time.time()) or not receipt.get("nonce")
+            or body.get("nonce") != receipt["nonce"]):
+        raise ContractError("incomplete curation receipt: renewed approval required")
+    signed = {"approver_id": receipt["by"], "payload": body, "signature": receipt["signature"]}
+    binding = {"record_hash": record_hash, "decision": "approve_train", "note_sha256": sha256_obj(note)}
+    _check_action(signed, trust, "curate", binding, used, when)
+
+
+def _check_action(approval, trust, action, binding, used_nonces, now):
     aid = approval.get("approver_id")
     if aid not in trust:
         raise ContractError(f"approver {aid!r} not in trust root")
@@ -120,7 +139,6 @@ def verify_action(approval: dict, trust: dict[str, str], *, action: str, binding
         pub.verify(base64.b64decode(approval.get("signature", "")), canonical(body).encode())
     except (InvalidSignature, ValueError) as e:
         raise ContractError("approval signature invalid") from e
-    now = int(time.time())
     bad = [k for k, v in binding.items() if body.get(k) != v]
     if body.get("action") != action:
         bad.append("action")
