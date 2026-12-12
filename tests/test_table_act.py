@@ -41,6 +41,19 @@ class ActEndToEnd(unittest.TestCase):
         cls.srv.terminate()
         cls.srv.wait(10)
 
+    def test_sky_and_negative_ramp(self):
+        """The studio's sky written in Act by the agent; its daylight is a signal the probe reads. A negative ramp
+        (allowed by the grammar; Table's reader refused it before 2026-12-12) now reads: written by an agent it is
+        not a syntax error but a time range, which is the person's, so it waits as a candidate."""
+        t = self.t
+        r = t.act("clock rate=100 duration=2 audio=48000\nform = sweep_tube()\n"
+                  "sky = mesh_view(render=studio, environment=sky, sun_elevation=40, sun_azimuth=-60)\nform -> sky.mesh\n")
+        self.assertTrue(r.get("ok"), r)
+        self.assertRegex(t.probe("sky", "daylight_now", 2), r"^sky\.daylight_now ")
+        ramp = t.act("sky.sun_azimuth @ 0..2 ramp -60..-120")
+        self.assertEqual(ramp.get("code"), "conflict-pending", ramp)
+        self.assertEqual(ramp["reason"]["code"], "forbidden")
+
     def test_films_read_only(self):
         """Films are listed and read by the agent; making one is the person's (the host refuses the agent)."""
         t = self.t
