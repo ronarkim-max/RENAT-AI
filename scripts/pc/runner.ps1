@@ -238,14 +238,15 @@ try {
   $stale = @(Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -and (
       ($_.Name -match '^powershell' -and $_.CommandLine -like "*$Root\runner.ps1*") -or
       ($_.Name -eq 'llama-server.exe' -and $_.ExecutablePath -like "$Root\tools\*") -or
-      ($_.Name -eq 'python.exe' -and $_.CommandLine -match ' -m genesis ') -or
+      ($_.Name -eq 'python.exe' -and $_.CommandLine -match ' -m genesis ' -and $_.CommandLine -notmatch ' --cli ') -or
       ($_.ExecutablePath -like "$Root\tools\train-venv\*") ) })
   foreach ($x in $stale) { try { Stop-Process -Id $x.ProcessId -Force; Log "stopped stale process $($x.ProcessId) $($x.Name)" } catch {} }
 } catch { Log "stale-process check failed: $_" }
 Log "runner started at $Root (pid $PID), models at $Models"
 while (-not (Test-Path (Join-Path $Root "STOP"))) {
   @{ alive = (Get-Date -Format o); pid = $PID; server_running = [bool]($script:Server -and -not $script:Server.HasExited) } | ConvertTo-Json | Set-Content (Join-Path $Res "heartbeat.json")
-  foreach ($f in (Get-ChildItem $Jobs -Filter *.json | Sort-Object Name)) {
+  # one job per pass, re-listed every time: jobs added while the queue runs are seen at the next job (F-024)
+  foreach ($f in (Get-ChildItem $Jobs -Filter *.json | Sort-Object Name | Select-Object -First 1)) {
     $id = $f.BaseName; $t0 = Get-Date
     try {
       $j = Get-Content $f.FullName -Raw | ConvertFrom-Json; $j | Add-Member -NotePropertyName id -NotePropertyValue $id -Force

@@ -108,7 +108,9 @@ class CLIBackend(OpenAICompatBackend):
 
     def _codex(self, cwd, system, prompt, schema):
         full = (f"Instructions (follow exactly):\n{system}\n\n" if system else "") + prompt
-        argv = [self.exe, "exec", "--skip-git-repo-check", "--ephemeral", "--sandbox", "read-only", "--json",
+        # --ignore-user-config: the user's own Codex setup (e.g. an MCP server on localhost used by their parallel
+        # Codex work) must neither be touched nor break the run; ChatGPT sign-in is kept in auth storage.
+        argv = [self.exe, "exec", "--skip-git-repo-check", "--ephemeral", "--ignore-user-config", "--sandbox", "read-only", "--json",
                 "-m", self.cli_model, "-C", cwd, "-o", str(Path(cwd, "last.txt"))]
         if self.effort:
             argv += ["-c", f"model_reasoning_effort={self.effort}"]
