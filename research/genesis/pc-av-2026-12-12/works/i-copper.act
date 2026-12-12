@@ -1,0 +1,101 @@
+title "I. Copper remembers"
+clock rate=200 duration=24 audio=48000 frame=24
+# Six unequal phrases. The fourth entry leaves a pit in the centre.
+pulse = oscillator(freq=2, shape=square, amp=0.5, offset=0.5)
+meter = oscillator(freq=1, shape=square, amp=0.5, offset=0.5)
+line = steps(values="146.832 - - 220 293.665 - - - 146.832 - 220 277.183 - 329.628 - - 195.998 - 293.665 246.942 220 - 110 - - - - - - 138.591 - - 146.832 - - 220 293.665 - 440 - 195.998 164.814 146.832 - - - - -")
+pulse -> line.clock
+strike = envelope(attack_s=0.01, decay_s=0.73, sustain=0.025, release_s=1.28)
+line.gate -> strike.gate
+tune = to_audio()
+line.value -> tune
+v1 = oscillator(freq=0, amp=0.54)
+tune -> v1.freq_mod
+upper = math(op=mul, b=2.0064)
+v2 = oscillator(freq=0, amp=0.24)
+tune -> upper.a
+upper -> v2.freq_mod
+edge = math(op=mul,b=4.112)
+v3 = oscillator(freq=0, amp=0.12)
+tune -> edge.a
+edge -> v3.freq_mod
+brass = mix()
+v1 -> brass.in1
+v2 -> brass.in2
+v3 -> brass.in3
+hand = to_audio()
+strike -> hand
+bell = math(op=mul)
+brass -> bell.a
+hand -> bell.b
+snap = envelope(attack_s=0.005,decay_s=0.18,sustain=0,release_s=0.08)
+line.gate -> snap.gate
+snapA = to_audio()
+snap -> snapA
+rim = math(op=mul,b=7.341)
+tune -> rim.a
+chime = oscillator(freq=0,amp=0.115)
+rim -> chime.freq_mod
+dust = noise(kind=white,amp=0.21,seed=341)
+oxide = filter(type=bandpass,freq=3900,q=1.26)
+dust -> oxide.in
+scratch = mix()
+chime -> scratch.in1
+oxide -> scratch.in2
+contact = math(op=mul)
+snapA -> contact.a
+scratch -> contact.b
+lead = mix()
+bell -> lead.in1
+contact -> lead.in2
+# The light return and a dark, off-centre room
+roomL = delay(delay_s=0.375, max_delay_s=1, feedback=0.46, mix=1)
+roomR = delay(delay_s=0.5625, max_delay_s=1, feedback=0.40, mix=1)
+lead -> roomL.in, roomR.in
+bronze = filter(freq=2150,q=0.58)
+smoke = filter(freq=1640,q=0.65)
+roomL -> bronze.in
+roomR -> smoke.in
+# An independent voice occupies the time between strokes.
+marks = steps(values="0.14 0.28 0.16 0.31 0.18 0.35 0.47 0.24 0.17 0.3 0.43 0.37 0.16 0.21 0.19 0.25 0.26 0.31 0.29 0.33 0.2 0.13 0 0")
+meter -> marks.clock
+breath = slew(time_s=0.29,fall_s=0.45)
+marks.value -> breath
+ink = to_audio()
+breath -> ink
+low = oscillator(freq=73.416,amp=0.44,shape=triangle,bandlimit=true)
+halo = oscillator(freq=220.37,amp=0.22)
+lowPair = mix()
+low -> lowPair.in1
+halo -> lowPair.in2
+veil = math(op=mul)
+lowPair -> veil.a
+ink -> veil.b
+trail = delay(delay_s=0.019, feedback=0.12, mix=0.3)
+veil -> trail.in
+l = mix(g1=0.87,g2=0.45,g3=0.58)
+r = mix(g1=0.75,g2=0.54,g3=0.66)
+lead -> l.in1, r.in1
+bronze -> l.in2
+smoke -> r.in2
+veil -> l.in3
+trail -> r.in3
+spk = audio_out(gain=0.67)
+l -> spk.left
+r -> spk.right
+# The score at rest and the pressure that reaches it in performance
+body = sweep_tube(segments=264,sides=10,radius=0,height=2,tube=0.041,turns=0,depth=0.65)
+stroke = slew(time_s=0.044,fall_s=0.19)
+strike -> stroke
+stroke -> body.profile
+drift = oscillator(freq=0.04166666667,amp=0.112,phase=0.7)
+show = mesh_view(scale=1.105,shape="vec3((0.535 + (0.15 + 0.105 * s1) * cos(21.99115 * p.z + 0.31 * t) + 0.062 * cos(12.56637 * p.z - 0.3 * t) + p.x * (1.0 + 0.66 * s1)) * cos(12.56637 * p.z + 0.045 * sin(28.27433 * p.z + t)),(0.535 + (0.15 + 0.105 * s1) * cos(21.99115 * p.z + 0.31 * t) + 0.062 * cos(12.56637 * p.z - 0.3 * t) + p.x * (1.0 + 0.66 * s1)) * sin(12.56637 * p.z + 0.045 * sin(28.27433 * p.z + t)),1.0 + (0.305 + 0.19 * s1) * sin(21.99115 * p.z + t * 0.31) + 0.156 * sin(9.42478 * p.z - t * 0.56) + p.y * 1.34)")
+body -> show.mesh
+drift -> show.turn
+breath -> show.s1
+stroke -> show.s2
+bloom = math(op=mul,b=0.0095)
+stroke -> bloom.a
+bloom -> show.swell
+show.colour = "vec3(0.69 + 0.35 * sin(6.2832 * p.z + 0.41 * t) - 0.18 * n.y,0.37 + 0.15 * sin(9.4248 * p.z + 0.1 * t) + 0.17 * n.x + 0.25 * s1,0.13 + 0.105 * n.x + (0.12 + 0.12 * s1) * (1.0 - sin(p.z * 6.2832 + 0.41 * t)))"
+show.light = "vec3(0.47,0.65,0.94 + 0.22 * sin(4.1 * p.z + t * 0.25))"
