@@ -1,5 +1,8 @@
 # 학습·기억·독립화
 
+## 2026-12-12 — 외부 지능 선확보·이전·압축 우선
+[현행 지능 흡수 전략](https://github.com/ronarkim-max/RENAT-AI/blob/main/research/development-plan/INTELLIGENCE_ABSORPTION.md)이 이전의 자체 학습 순서보다 우선한다. 공개 사전학습/압축 가중치, 고품질 데이터·학습 체크포인트, 검증된 offline/on-policy KD·로짓/표현 증류·실패 교정·가중치/adapter 융합 및 pruning+KD+quantization 결합 구현을 먼저 활용. 6GB에서는 교사 추론과 학생 학습을 순차 분리하는 적법한 오프라인 자산 활용을 우선 검토한다. 기존 Experience/manifest/권리/검증·가족 분할·망각·계보·rollback 유지. 4B에 고정하지 않고 신경망 능력의 실제 향상과 일반화/복합 창작을 비교. 외부 자료와 실제 Table 경험의 상보성을 검증하며 학습량/문법 적응만으로 성과 주장 금지. 기존 L1~L5 독립화 경로 유지.
+
 ## 2026-12-12 — 검증된 표현·미시 정책 지식 전이
 [외부 조사](research/development-plan/TECHNOLOGY_PORTFOLIO.md#2026-12-12--ai-native-표현-최적화와-극한-지능시스템-압축-sculta-계열). Sculta/Sand3D/LLM4CAD-DSL 등 공개 프로그램과 궤적, Cochlea/typed DSL의 관측·오류/수정, Hullyeah의 INT8 micro-model+오라클 증류 등 이미 결합된 외부 데이터·레시피·가중치/실패를 우선 분석. 표현/시스템 개선을 먼저 하고 실제 잔여 일반화·창작 병목만 학습. 같은 canonical 의미·권리·가족 분할·기존 Experience/FC/TC manifest를 보존; 모델 출력 자동 학습 금지. micro-policy는 결정론 fallback/검증을 유지하고 실제 순이득이 있을 때만. 신경망 자체와 시스템 성능 구분.
 
