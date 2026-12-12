@@ -1,5 +1,7 @@
 # 연구 인덱스
 
+- 2026-12-12 최신 최상위 전략: [지능 최대 흡수·실질 융합·극한 압축](https://github.com/ronarkim-max/RENAT-AI/blob/main/research/development-plan/INTELLIGENCE_ABSORPTION.md) — 외부 압축 모델·학습/증류·가중치/latent 융합·예술 지각·창작/독립 기반·저자원 실행 및 채택/반증 지도. 사용자 승인 방향; 후보 채택/실행 완료 아님. 최신 실측은 개발 브랜치 참조.
+
 - 2026-12-11 현행: [외부 성과·기술 조합 우선, 독립 커뮤니티, 극한 경량화](research/development-plan/TECHNOLOGY_PORTFOLIO.md#현행-최상위-방법론--외부-성과-우선-2026-12-11). [과거 요구 복원](research/decisions.md#d-absorption-2026-12-11--사용자-최신-전략-및-과거-요구-복원). 최신 연구 상태는 실제 실행 브랜치 및 실험 기록을 확인한다. 아래 이전 날짜의 미실행 상태 표시는 역사적 기록으로 최신 실측 결과가 대체할 수 있다.
 
 - TC-01 / TC-001 (2026-12-09): [Transformational Creative Intelligence](research/development-plan/TRANSFORMATIONAL_CREATIVITY.md) — 생성 규칙 발명·평균 회귀 방지·독자 발견 학습·작품 창의성 비교. 사용자 승인 방향, 연구 미실행.
