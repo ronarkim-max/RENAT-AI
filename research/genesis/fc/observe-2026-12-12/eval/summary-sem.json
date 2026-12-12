@@ -1,0 +1,607 @@
+{
+ "summary": {
+  "F": {
+   "success": 1,
+   "accepted": 3,
+   "n": 10,
+   "reject_codes": [
+    "unknown-edge",
+    "unknown-node",
+    "unknown-port"
+   ],
+   "prompt_tokens_mean": 9430.1,
+   "completion_tokens_mean": 29.9,
+   "s_mean": 5.04
+  },
+  "G": {
+   "success": 3,
+   "accepted": 7,
+   "n": 10,
+   "reject_codes": [
+    "time-domain"
+   ],
+   "prompt_tokens_mean": 2051.1,
+   "completion_tokens_mean": 26.3,
+   "s_mean": 1.5
+  },
+  "mcnemar": {
+   "G_only": 2,
+   "F_only": 0,
+   "p": 0.5
+  }
+ },
+ "rows": {
+  "F": [
+   {
+    "id": "w01",
+    "success": false,
+    "accepted": false,
+    "code": "unknown-node",
+    "ops": [
+     {
+      "op": "connect",
+      "edge": {
+       "id": "renat_w1",
+       "from": {
+        "node": "Cs",
+        "port": "out"
+       },
+       "to": {
+        "node": "e43",
+        "port": "from"
+       }
+      }
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "renat_w2",
+       "from": {
+        "node": "hue",
+        "port": "in"
+       },
+       "to": {
+        "node": "e43",
+        "port": "to"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 9432,
+    "completion_tokens": 40,
+    "s": 42.51
+   },
+   {
+    "id": "w02",
+    "success": false,
+    "accepted": false,
+    "code": "unknown-port",
+    "ops": [
+     {
+      "op": "connect",
+      "edge": {
+       "id": "renat_w1",
+       "from": {
+        "node": "As",
+        "port": "output"
+       },
+       "to": {
+        "node": "room",
+        "port": "input_x"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 9432,
+    "completion_tokens": 32,
+    "s": 0.9
+   },
+   {
+    "id": "w03",
+    "success": true,
+    "accepted": true,
+    "code": null,
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e43"
+     }
+    ],
+    "prompt_tokens": 9430,
+    "completion_tokens": 16,
+    "s": 0.63
+   },
+   {
+    "id": "w04",
+    "success": false,
+    "accepted": false,
+    "code": "unknown-node",
+    "ops": [
+     {
+      "op": "connect",
+      "edge": {
+       "id": "renat_w1",
+       "from": {
+        "node": "e6",
+        "port": "output"
+       },
+       "to": {
+        "node": "e15",
+        "port": "input"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 9430,
+    "completion_tokens": 24,
+    "s": 0.87
+   },
+   {
+    "id": "w05",
+    "success": false,
+    "accepted": false,
+    "code": "unknown-node",
+    "ops": [
+     {
+      "op": "connect",
+      "edge": {
+       "id": "renat_w1",
+       "from": {
+        "node": "pzA",
+        "port": "out"
+       },
+       "to": {
+        "node": "e32",
+        "port": "to"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 9432,
+    "completion_tokens": 36,
+    "s": 1.09
+   },
+   {
+    "id": "w06",
+    "success": false,
+    "accepted": false,
+    "code": "unknown-edge",
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e1"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "renat_w1",
+       "from": {
+        "node": "A",
+        "port": "y"
+       },
+       "to": {
+        "node": "Bin",
+        "port": "in"
+       }
+      }
+     },
+     {
+      "op": "disconnect",
+      "id": "e1"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "renat_w2",
+       "from": {
+        "node": "drive",
+        "port": "out"
+       },
+       "to": {
+        "node": "Bin",
+        "port": "in"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 9432,
+    "completion_tokens": 35,
+    "s": 0.92
+   },
+   {
+    "id": "w07",
+    "success": false,
+    "accepted": false,
+    "code": "unknown-edge",
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e48"
+     },
+     {
+      "op": "disconnect",
+      "id": "e48"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "renat_w1",
+       "from": {
+        "node": "drive",
+        "port": "out"
+       },
+       "to": {
+        "node": "show",
+        "port": "turn"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 9423,
+    "completion_tokens": 31,
+    "s": 0.85
+   },
+   {
+    "id": "w08",
+    "success": false,
+    "accepted": false,
+    "code": "unknown-node",
+    "ops": [
+     {
+      "op": "connect",
+      "edge": {
+       "id": "renat_w1",
+       "from": {
+        "node": "benv",
+        "port": "out"
+       },
+       "to": {
+        "node": "e47",
+        "port": "to"
+       }
+      }
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "renat_w2",
+       "from": {
+        "node": "lvl",
+        "port": "out"
+       },
+       "to": {
+        "node": "e47",
+        "port": "to"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 9430,
+    "completion_tokens": 41,
+    "s": 1.25
+   },
+   {
+    "id": "w09",
+    "success": false,
+    "accepted": true,
+    "code": null,
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e41"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "renat_w1",
+       "from": {
+        "node": "vca",
+        "port": "out"
+       },
+       "to": {
+        "node": "dl",
+        "port": "in"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 9432,
+    "completion_tokens": 22,
+    "s": 0.72
+   },
+   {
+    "id": "w10",
+    "success": false,
+    "accepted": true,
+    "code": null,
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e3"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "renat_w1",
+       "from": {
+        "node": "B",
+        "port": "y"
+       },
+       "to": {
+        "node": "Cin",
+        "port": "in"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 9428,
+    "completion_tokens": 22,
+    "s": 0.67
+   }
+  ],
+  "G": [
+   {
+    "id": "w01",
+    "success": false,
+    "accepted": true,
+    "code": null,
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e46"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "renat_w1",
+       "from": {
+        "node": "Cs",
+        "port": "out"
+       },
+       "to": {
+        "node": "show",
+        "port": "hue"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 2053,
+    "completion_tokens": 28,
+    "s": 8.87
+   },
+   {
+    "id": "w02",
+    "success": false,
+    "accepted": false,
+    "code": "time-domain",
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e31"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "renat_w1",
+       "from": {
+        "node": "As",
+        "port": "out"
+       },
+       "to": {
+        "node": "room",
+        "port": "x"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 2053,
+    "completion_tokens": 27,
+    "s": 0.7
+   },
+   {
+    "id": "w03",
+    "success": true,
+    "accepted": true,
+    "code": null,
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e43"
+     }
+    ],
+    "prompt_tokens": 2051,
+    "completion_tokens": 20,
+    "s": 0.57
+   },
+   {
+    "id": "w04",
+    "success": false,
+    "accepted": true,
+    "code": null,
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e15"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "renat_w1",
+       "from": {
+        "node": "Bs",
+        "port": "out"
+       },
+       "to": {
+        "node": "lvl",
+        "port": "in"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 2051,
+    "completion_tokens": 27,
+    "s": 0.68
+   },
+   {
+    "id": "w05",
+    "success": false,
+    "accepted": true,
+    "code": null,
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e32"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "renat_w1",
+       "from": {
+        "node": "pzA",
+        "port": "out"
+       },
+       "to": {
+        "node": "room",
+        "port": "z"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 2053,
+    "completion_tokens": 28,
+    "s": 0.68
+   },
+   {
+    "id": "w06",
+    "success": false,
+    "accepted": true,
+    "code": null,
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e1"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "renat_w1",
+       "from": {
+        "node": "As",
+        "port": "out"
+       },
+       "to": {
+        "node": "Bin",
+        "port": "in"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 2053,
+    "completion_tokens": 27,
+    "s": 0.69
+   },
+   {
+    "id": "w07",
+    "success": true,
+    "accepted": true,
+    "code": null,
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e48"
+     }
+    ],
+    "prompt_tokens": 2044,
+    "completion_tokens": 20,
+    "s": 0.57
+   },
+   {
+    "id": "w08",
+    "success": false,
+    "accepted": false,
+    "code": "time-domain",
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e47"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "renat_w1",
+       "from": {
+        "node": "lvlA",
+        "port": "out"
+       },
+       "to": {
+        "node": "show",
+        "port": "swell"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 2051,
+    "completion_tokens": 29,
+    "s": 0.78
+   },
+   {
+    "id": "w09",
+    "success": false,
+    "accepted": false,
+    "code": "time-domain",
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e16"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "renat_w1",
+       "from": {
+        "node": "vca",
+        "port": "out"
+       },
+       "to": {
+        "node": "lvlA",
+        "port": "in"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 2053,
+    "completion_tokens": 29,
+    "s": 0.76
+   },
+   {
+    "id": "w10",
+    "success": true,
+    "accepted": true,
+    "code": null,
+    "ops": [
+     {
+      "op": "disconnect",
+      "id": "e3"
+     },
+     {
+      "op": "connect",
+      "edge": {
+       "id": "renat_w1",
+       "from": {
+        "node": "A",
+        "port": "y"
+       },
+       "to": {
+        "node": "Cin",
+        "port": "in"
+       }
+      }
+     }
+    ],
+    "prompt_tokens": 2049,
+    "completion_tokens": 28,
+    "s": 0.68
+   }
+  ]
+ }
+}
