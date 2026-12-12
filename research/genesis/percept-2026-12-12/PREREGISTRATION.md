@@ -25,3 +25,12 @@
 - **Text perception problem** if a text model's mean is below the rule baseline (0.667). That means the model reads numbers worse than a simple rule.
   - Next step: put typed trend summaries in the digest itself (a harness), or measure whether training is needed.
 - If neither holds, record it and consider an external audio-understanding model that hears audio directly (audio-language models) as the next absorption candidate.
+
+## Separating input information from capability (added 12-12 22:50, before measurement; user directive)
+- **Information available in an input:** the rule baseline reading the same digest (0.667) and the per-axis availability (the digest has no pitch or section).
+  - Gains or losses on an axis the input cannot carry are not a capability gap; they are an information gap.
+- **Neural capability:**
+  1. Same input, different model (4B-text vs 9B-text).
+  2. Model vs rule on the same input. A model below the rule means a number-reading or reasoning capability gap.
+- **Vision gain:** 9B-image/both minus 9B-text. On axes the digest can carry (level, brightness, density, width), a gain is a capability or representation effect. On pitch and section, it is mostly an information effect. The two are reported separately.
+- Jobs: 3990–3999 (after the runner restarts and loads the approved allowlist).
