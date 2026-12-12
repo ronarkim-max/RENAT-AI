@@ -18,24 +18,24 @@ def load(folder):
     return av_run.load(folder, **SPEC)
 
 
-def example(seed):
-    pixels, mix, stems = scenes.scene(seed)
+def example(seed, kind="modal", sound_fn=None):
+    pixels, mix, stems = scenes.scene(seed, kind)
     if not np.array_equal(stems.sum(0), mix):
         raise ValueError("bad mixture")
     spec = net.stft(mix)
     # Train on the highest energy mixture bins, then predict all bins.
     bins = np.argsort((np.abs(spec)**2).sum(0), kind="stable")[-BINS:]
     x = net.visual(pixels, len(mix))
-    a = net.sound(spec[:, bins])
+    a = net.sound(spec[:, bins]) if sound_fn is None else sound_fn(spec, bins)
     power = np.stack([np.abs(net.stft(s)[:, bins])**2 for s in stems])
     return x, a, power/power.sum()
 
 
-def data(folder, count):
+def data(folder, count, *, sample=example, recipe="ordered-mask", family="synthetic-modal-particles-v1"):
     if not 8 <= count <= scenes.LIMIT-scenes.START:
         raise ValueError("invalid training range")
     for i in range(count):
-        item = example(scenes.START+i)
+        item = sample(scenes.START+i)
         if i == 0:
             arrays = [np.empty((count, *z.shape)) for z in item]
         for arr, z in zip(arrays, item):
@@ -46,7 +46,7 @@ def data(folder, count):
     record = registry.append(dict(
         id=f"av-separate-{scenes.START}-{count}", kind="evidence", origin="simulation",
         task="estimate two ordered waveforms conditioned on two panels",
-        family="synthetic-modal-particles-v1", recipe="ordered-mask", split="train",
+        family=family, recipe=recipe, split="train",
         rights=dict(license="self-generated", consent=True, uses=["analysis", "train"]),
         verification=dict(status="passed", checks=["finite", "mixture-equality", "train-range"]),
         seeds=[scenes.START, scenes.START+count], hashes=[sha256_bytes(z.tobytes()) for z in arrays]))
