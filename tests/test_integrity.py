@@ -68,6 +68,15 @@ class Integrity(unittest.TestCase):
         data.write_text(json.dumps({'plan': plan, 'brief': 'piano'}), encoding='utf8')
         self.assertEqual(datasets.export_training_jsonl(self.reg, out, [], trust=trust)['examples'], 1)
         original = out.read_bytes()
+        registry = self.reg.path.read_bytes()
+        for target, keys in ((out, {}), (data, trust), (self.reg.path, trust)):
+            with self.assertRaises(ContractError):
+                datasets.export_training_jsonl(self.reg, target, [], trust=keys)
+            self.assertEqual(out.read_bytes(), original)
+            self.assertEqual(self.reg.path.read_bytes(), registry)
+        with self.assertRaises(ContractError):
+            datasets.export_training_jsonl(self.reg, out, ["piano"], trust=trust)
+        self.assertEqual(out.read_bytes(), original)
         for body in [{'plan': {'value': 2}, 'brief':'piano'}, {'plan': plan, 'brief':'different'}]:
             with self.subTest(body=body):
                 data.write_text(json.dumps(body), encoding='utf8')
@@ -107,6 +116,41 @@ class Integrity(unittest.TestCase):
         with self.assertRaises(ContractError):
             self.submit(kit, header, rows + rows[:1])
         self.assertEqual(self.reg.records(), [])
+
+    def test_tampered_kit(self):
+        kit, header, rows = self.kit()
+        (kit / 'for_raters' / rows[0][1]).write_bytes(b'changed')
+        with self.assertRaises(ContractError):
+            self.submit(kit, header, rows)
+        self.assertEqual(self.reg.records(), [])
+
+    def test_partial_consent_reimport_and_new_rater(self):
+        kit, header, rows = self.kit()
+        rows[0][-1] = 'no'
+        result = self.submit(kit, header, rows)
+        self.assertEqual(result['ratings'], 2)
+        self.assertEqual(sorted(result['appearances'].values()), [1, 1, 2])
+        before = self.reg.path.read_bytes()
+        with self.assertRaises(ContractError):
+            self.submit(kit, header, rows)
+        self.assertEqual(self.reg.path.read_bytes(), before)
+        for row in rows:
+            row[-2] = 'r2'
+        self.assertEqual(self.submit(kit, header, rows)['ratings'], 2)
+        self.assertEqual(self.reg.verify(), 4)
+
+    def test_import_limit_and_duplicate_batch(self):
+        table = self.d / 'synthetic.csv'
+        with table.open('w', newline='') as f:
+            w = csv.writer(f)
+            w.writerow(['accession_number', 'medium', 'title', 'artist', 'year', 'url'])
+            for i in range(10):
+                w.writerow([i, 'sound', 'note', 'fixture', '1972', ''])
+        self.assertEqual(datasets.import_tate(table, self.reg, source_commit='fixture', limit=0)['kept_time_based'], 0)
+        self.assertEqual(datasets.import_tate(table, self.reg, source_commit='fixture', limit=3)['kept_time_based'], 3)
+        with self.assertRaises(ContractError):
+            datasets.import_tate(table, self.reg, source_commit='fixture')
+        self.assertEqual(self.reg.verify(), 3)
 
     def test_missing_vote(self):
         kit, header, rows = self.kit()

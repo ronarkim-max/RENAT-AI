@@ -7,6 +7,7 @@ same records, so there is no duplicated memory store.
 """
 from __future__ import annotations
 
+import errno
 import json
 import os
 import re
@@ -24,37 +25,80 @@ ALLOWED_LICENSES = {"self-generated", "user-owned", "CC0-1.0", "CC-BY-4.0", "Apa
 REQUIRED = ("id", "kind", "origin", "task", "family", "split", "rights", "verification")
 
 
+def _lock(stream, timeout=10.0):
+    """Serialize cooperating local writers and readers on the registry itself.
+
+    The descriptor is never shared. Closing it (also on a process exit) releases
+    the OS lock. Use this same handle for I/O: Windows byte locks are mandatory.
+    """
+    stream.seek(0)
+    if os.name == "nt":
+        import msvcrt
+        def attempt():
+            msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+    else:
+        import fcntl
+        def attempt():
+            fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    deadline = time.monotonic() + timeout
+    while True:
+        try:
+            attempt()
+            return
+        except OSError as e:
+            if e.errno not in (errno.EACCES, errno.EAGAIN, errno.EDEADLK):
+                raise
+            if time.monotonic() >= deadline:
+                raise ContractError("experience registry is busy") from e
+            time.sleep(.01)
+
+
+def _read_rows(stream):
+    stream.seek(0)
+    return [json.loads(line.decode("utf-8")) for line in stream if line.strip()]
+
+
 class ExperienceRegistry:
     def __init__(self, path: str | Path):
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.touch(exist_ok=True)
+        if not self.path.exists():
+            self.path.touch(exist_ok=True)
 
     # ------------------------------------------------------------ write
     def records(self) -> list[dict]:
-        with self.path.open(encoding="utf-8") as stream:
-            return [json.loads(line) for line in stream if line.strip()]
+        with self.path.open("rb") as stream:
+            _lock(stream)
+            return _read_rows(stream)
 
     def append(self, rec: dict) -> dict:
         return self.append_many([rec])[0]
 
     def append_many(self, batch: list[dict]) -> list[dict]:
-        """Validate the entire batch before writing. As before, use a single writer per registry."""
+        """Validate the whole batch and append it under the same local file lock."""
         if not batch:
             return []
-        existing = self.verified_records()
-        ids = {r["id"] for r in existing}
-        prev = existing[-1]["hash"] if existing else None
-        rows = []
-        for item in batch:
-            rec = self._prepare(item, prev)
-            if rec["id"] in ids:
-                raise ContractError(f"duplicate experience id {rec['id']}")
-            ids.add(rec["id"])
-            rows.append(rec)
-            prev = rec["hash"]
-        data = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows)
         with self.path.open("a+b") as stream:
+            _lock(stream)
+            existing = self._verified(_read_rows(stream))
+            ids = {r["id"] for r in existing}
+            prev = existing[-1]["hash"] if existing else None
+            used = {r["curation"]["nonce"] for r in existing if r.get("curation")}
+            rows = []
+            for item in batch:
+                rec = self._prepare(item, prev)
+                if rec["id"] in ids:
+                    raise ContractError(f"duplicate experience id {rec['id']}")
+                if rec.get("curation"):
+                    nonce = rec["curation"].get("nonce")
+                    if not isinstance(nonce, str) or not nonce or nonce in used:
+                        raise ContractError("missing or repeated curation nonce")
+                    used.add(nonce)
+                ids.add(rec["id"])
+                rows.append(rec)
+                prev = rec["hash"]
+            data = "".join(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n" for r in rows)
+            stream.seek(0, os.SEEK_END)
             if stream.tell():
                 stream.seek(-1, 2)
                 if stream.read(1) != b"\n":
@@ -94,9 +138,12 @@ class ExperienceRegistry:
 
     def verified_records(self) -> list[dict]:
         """The caller consumes exactly the snapshot whose chain was checked."""
+        return self._verified(self.records())
+
+    @staticmethod
+    def _verified(recs):
         ids = set()
         prev = None
-        recs = self.records()
         for r in recs:
             body = {k: v for k, v in r.items() if k != "hash"}
             if ("prev" not in r or r["prev"] != prev or sha256_obj(body) != r.get("hash")
