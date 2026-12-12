@@ -74,3 +74,62 @@ python -m scripts.artwork_review PRESENTATIONS reviewer.zip
 ```
 
 별도 매체 열쇠는 사용자가 보관한다. 배포 폴더와 열쇠를 함께 전달하지 않는다. 각 심사에 다른 불투명 코드를 사용한다. 분석할 때 `corpus.import_ratings`에 `criteria=CRITERIA`, `allow_abstain=True`와 별도 보관한 `expected_key_sha256`를 전한다.
+
+## 마무리 실측 · 관측과 부분 편집
+
+[감사 개요](README.md) · [실행 전 정의](art-sections-plan.md) · [56조건 원자료](art-events.json) · [Salt](salt.json) · [Eclipse](eclipse.json) · [Pigment](pigment.json)
+
+2026-12-12. [AGENTS](https://github.com/ronarkim-max/RENAT-AI/blob/80fde1b/AGENTS.md), [NEXT](https://github.com/ronarkim-max/RENAT-AI/blob/80fde1b/NEXT.md), [기술 포트폴리오](https://github.com/ronarkim-max/RENAT-AI/blob/80fde1b/research/development-plan/TECHNOLOGY_PORTFOLIO.md)는 원격 `main@80fde1b`과 대조했다. 개발팀 `codex/pc-av-1212@9e5b0d4`의 관측 코드를 결합한 뒤 `0ff3c13`에 구간 제안의 성공 조건을 남겼다. 실제 재렌더에는 [Table의 공통 관측 경로](https://github.com/ronarkim-max/Renat-table-v2/commit/299cbb6)를 사용했다. 공개 저장소에는 이 비공개 악보·실험 자료를 싣지 않았다.
+
+### 추가 학습에 앞서 재사용한 것
+
+이전의 학습된 시차 추정과 직접 계산은 같은 장면 네 조건에서 모두 정답이었다. 초기 장면은 악보 두 개에서 파생됐다. 반복 학습으로 독립적인 창작 판단을 입증할 자료가 부족했다. **이번 교정은 새 학습이나 모델 호출 없이 실행했다.**
+
+- 기존 설치 SciPy 1.18.1의 [find_peaks 소스](https://github.com/scipy/scipy/blob/v1.18.1/scipy/signal/_peak_finding.py)와 [일대일 할당](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linear_sum_assignment.html)을 [시청각 교정기](../../genesis/artwork_events.py)에서 실제로 호출했다. [SciPy 배포 조건](https://github.com/scipy/scipy/blob/v1.18.1/LICENSE.txt)을 확인했다. 패키지·소스·가중치를 새로 설치하거나 동봉하지 않았다. 제안 기능을 쓸 때만 불러온다. 첫 호출에는 가져오기 비용이 있어 수백 µs 단위의 반복 측정만으로 실시간 성능을 주장할 수 없다.
+- [event-sync](https://github.com/sufystudios/event-sync)의 화면 사건과 소리의 정렬·출력 재확인, [Synchformer](https://github.com/v-iashin/Synchformer)의 시차 개입, [Sync Toolbox](https://github.com/groupmm/synctoolbox)의 음악 동기화 구현을 비교했다. 외부 코드 전체를 이식하지 않았다. [PE-AV](https://github.com/facebookresearch/perception_models), [CAV-MAE Sync](https://arxiv.org/abs/2505.01237)는 미실행 후보이고, [Synchformer 체크포인트 권리 논의](https://github.com/v-iashin/Synchformer/issues/21)처럼 코드와 체크포인트의 권리를 구별한다. 이 연구들과의 성능 우열은 미측정이다.
+- [기존 작품 지각 코드](../../genesis/art_perception.py)의 표면 마스크·색상 통계를 추출해 같은 RGB 검증 스트림에서만 필요시 계산한다. 시차 판단에는 실제 PCM·픽셀의 관측치와 명시된 의도만 넣었다. 창작자가 지정한 기준이 수축·감광·색 변화일 수 있다. 목표 시차 미지정 시 편집하지 않는다. 원본에 쓰거나 사용자 결정을 학습에 투입하지 않는다.
+- ±8프레임 범위에서 주변의 반복 지지와 일대일 사건 대응을 사용한다. 같은 정도로 가능한 여러 주기, 증거가 너무 적은 경우는 제외한다. 불확실성의 보정 확률이 아니다. 24 fps의 짧은 실험이며 피크 512개를 넘으면 임의 절단하지 않는다. 임계값과 시각 단서 선택에 따른 편향이 남는다. 할당 단계가 더 단순한 매칭에 비해 꼭 필요한지도 별도 입증되지 않았다.
+
+### 기존 두 악보의 56변형 · 제안 단계
+
+기준 화면과 이동된 화면의 공격점이 경계와 충분히 떨어진 경우만 센다. 실제로 파일을 편집한 실험과 분리한다. 동일한 악보를 여러 번 이동했으므로 독립 표본 56개로 해석할 수 없다.
+
+| 판단 | 손상 671개 중 복구 제안 | 맞던 589개 중 불필요한 이동 | 분류 못 한 제안 | 유효한 제안이 있고 잘못된 이동이나 미분류 제안이 없는 조건 |
+|---|---:|---:|---:|---:|
+| 이전 전역 수정 | 458 | 140 | 0 | 0/56 |
+| 이전 구간 검사 후 보류 | 0 | 0 | 0 | 0/56 |
+| 새 국소 사건 대응 | 671 | 0 | 11 | 45/56 |
+
+절단 경계 인접 사건 28개를 분모에서 제외했다. 국소 제안 682개 중 11개가 분류되지 않아 전 조건 성공으로 볼 수 없다. 이전 전역 정책은 해당 시차를 평가 가능한 모든 사건에 대입한 모의 대조다. 국소 방식의 순서 무작위화 300건에서 채택은 0건이었다. 무작위화가 실전의 미지 작품을 대신하지 않는다.
+
+### 새 악보 세 개 · 실제 Act 편집 및 재렌더
+
+[악보](../../scripts/artwork_relief.py)와 [평가](../../scripts/artwork_relief_run.py)를 분리했다. 원본에서 같은 음향 합성과 24 fps, 160×160, 48 kHz, 8초를 사용했다. 첫 4초의 시차만 바꿨다. 제안기에는 절단점·악보·목표 시점표를 주지 않았고, 편집기에는 192프레임 전체를 허용했다. 새 임시 작업에서만 `gesture.values`를 바꿨다. 보호 범위 통과·중복 수정·순서 역전·충돌·다른 원본에는 해당 수정을 거절한다.
+
+| 악보 | 의도한 화면의 시차 | 앞부분에 준 시차 | 실제 수정 수 | 독립 출력 검사 전 → 후 | 전체 WAV와 뒤 96프레임 |
+|---|---:|---:|---:|---:|---|
+| Salt · 수축 | +2 | −4 | 7 | 7/13 → 13/13 | 모두 바이트 일치 |
+| Eclipse · 어두워짐 | −2 | +5 | 6 | 7/12 → 12/12 | 모두 바이트 일치 |
+| Pigment · 상대적 붉은색 증가 | 0 | +4 | 7 | 6/13 → 13/13 | 모두 바이트 일치 |
+
+실제 20개 제스처를 수정했다. 세 작업의 원본 버전, 복원·Undo/Redo, 변경 후 전 악보의 제스처 배열이 별도로 만든 목표와 정확히 일치함을 확인했다. 다시 관측한 상태에서 추가 제안은 없었다. 지각 판정은 별도의 진폭·영상 임계값으로 ±1프레임 이내에 음향과 영상 사건이 있는지 본다. **수정 전 Salt와 Eclipse에서 각각 한 번은 다른 공격점이 그 자리에 있어 통과했다.** 따라서 20/38 → 38/38은 근접도 측정이다. 사건 정체성과 실제 교정 수는 추가로 비교한 악보 배열로 확인했다.
+
+Pigment에서 면적 변화 범위는 0, 프레임 RGB 단순 평균의 변화 범위는 약 0.000114, 색상 대립 신호는 약 0.357이었다. 크기 증가만 보면 고칠 수 없었다. Salt에서도 증가를 기준으로 삼으면 수축 뒤의 복귀를 읽어 한 프레임 늦은 사건을 제안했다. 전문적 표현을 단순한 크기 증가·강한 발음·정시 동기화 하나로 규정하면 틀린다.
+
+### 감각적 판단과 독창성
+
+대표 프레임과 각 8초의 16 kHz 모노 청취본을 확인했다. Salt의 다공성 표면·회전과 수축, Eclipse의 겹친 고리·어두워짐, Pigment의 파랑에서 회색으로 바뀌는 실루엣은 서로 구분된다. 저해상도에서 Salt 외곽이 거칠고 Pigment의 입체감은 약하다. 세 악보 모두 짧은 타격과 잔향 뒤에 간격을 두고 다시 치는 구성이 강하다. 주파수·잔향의 변화를 넘어 긴 형식의 전개, 스테레오 공간의 실제 청취, 미묘한 재질·그림자 전달, 인간의 심미 선호는 확인되지 않았다.
+
+기존 엔진의 음의 크기 변화와 암부·색 필드를 활용할 수 있었고, 최초의 지각 기준이 그중 일부를 못 읽었다. 반대로 [Table 관측기의 형상 고정 결함 및 현재 표면 모델 제약](https://github.com/ronarkim-max/Renat-table-v2/blob/0a59a63/evidence/independent-2026-12-12/creative-integrity.md)은 엔진·관측 쪽 한계다. 새 악보는 감사자가 의도와 표현을 설계했다. 이 결과에서 실증한 범위는 **제한된 리듬 사건에 대한 비파괴적 기술 교정**이다. 독자 신경망의 순기여, 자율 작곡, 미학적 우위와 변혁적 창의성은 각각 미입증이다.
+
+### 검증 경계
+
+별도의 일반 블라인드 키트 시험 선택 과정에서 `test_g1prep` 모듈을 불러오면 `bench.load_v2()`가 자동 실행됐다. 잠금 메타데이터와 사례 파일의 해시를 읽었고 Windows 줄바꿈에 따른 해시 불일치로 문항·정답 파싱 전에 정지했다. 잠금 평가 실행·학습·문항 변경·판정 기준 변경은 없었다. [1be024e](https://github.com/ronarkim-max/RENAT-AI/commit/1be024e)에서 의존 시험 내부로 호출을 옮기고 이후 체크아웃의 LF를 명시했다. 이후 별도 파일 열기 감시를 붙였고 이번 마무리 선택 시험 22개 통과, 잠금·홀드아웃 경로에 대한 열기 시도 0건이었다. 전체 시험이나 외부 감사를 통과했다는 뜻은 아니다.
+
+기존 `artwork_pilot`의 개발용 디렉터리와 기존 설치를 재사용한다. `RENAT_TABLE_DIR`은 위 Table 감사 커밋의 실행 가능한 체크아웃, `RENAT_PYTHON`은 기존 실행 환경이다. 새 결과 경로를 사용한다.
+
+```sh
+python -m scripts.artwork_event_audit PILOT_DIR NEW_EVENTS.json
+python -m scripts.artwork_relief_run NEW_DIR pigment salt eclipse
+python -m pytest -q -p no:cacheprovider tests/test_artwork_events.py tests/test_artwork.py tests/test_artwork_comparison.py tests/test_art_perception.py tests/test_art_order.py
+```

@@ -1,0 +1,361 @@
+{
+  "name": "eclipse",
+  "target": -2,
+  "cue": "darken",
+  "decision": {
+    "audio_events": 12,
+    "image_events": 12,
+    "cue": "darken",
+    "target": -2,
+    "matched": [
+      {
+        "sound": 16,
+        "picture": 21,
+        "support": 4
+      },
+      {
+        "sound": 29,
+        "picture": 34,
+        "support": 5
+      },
+      {
+        "sound": 39,
+        "picture": 44,
+        "support": 6
+      },
+      {
+        "sound": 55,
+        "picture": 60,
+        "support": 6
+      },
+      {
+        "sound": 61,
+        "picture": 66,
+        "support": 5
+      },
+      {
+        "sound": 74,
+        "picture": 79,
+        "support": 4
+      },
+      {
+        "sound": 105,
+        "picture": 103,
+        "support": 4
+      },
+      {
+        "sound": 120,
+        "picture": 118,
+        "support": 5
+      },
+      {
+        "sound": 128,
+        "picture": 126,
+        "support": 6
+      },
+      {
+        "sound": 134,
+        "picture": 132,
+        "support": 6
+      },
+      {
+        "sound": 148,
+        "picture": 146,
+        "support": 5
+      },
+      {
+        "sound": 166,
+        "picture": 164,
+        "support": 4
+      }
+    ],
+    "proposals": [
+      {
+        "sound": 16,
+        "picture": 21,
+        "delta": -7,
+        "support": 4
+      },
+      {
+        "sound": 29,
+        "picture": 34,
+        "delta": -7,
+        "support": 5
+      },
+      {
+        "sound": 39,
+        "picture": 44,
+        "delta": -7,
+        "support": 6
+      },
+      {
+        "sound": 55,
+        "picture": 60,
+        "delta": -7,
+        "support": 6
+      },
+      {
+        "sound": 61,
+        "picture": 66,
+        "delta": -7,
+        "support": 5
+      },
+      {
+        "sound": 74,
+        "picture": 79,
+        "delta": -7,
+        "support": 4
+      }
+    ],
+    "reason": "propose"
+  },
+  "us": 683,
+  "before": {
+    "total": 12,
+    "correct": 7,
+    "correct_early": 1,
+    "correct_late": 6,
+    "aligned": [
+      61,
+      105,
+      120,
+      128,
+      134,
+      148,
+      166
+    ],
+    "attacks": [
+      16,
+      29,
+      39,
+      55,
+      61,
+      74,
+      105,
+      120,
+      128,
+      134,
+      148,
+      166
+    ],
+    "accents": [
+      21,
+      34,
+      44,
+      60,
+      66,
+      79,
+      103,
+      118,
+      126,
+      132,
+      146,
+      164
+    ],
+    "tail": "86ad3fabe37ecc8041982b7c740bb79e36ad17cbb2ef5681034373b8aebf43f7",
+    "wav": "e6d41e940635463ab89f075498fdbb5e323ce39d73aaec5ad17fa04c724de99c",
+    "rgb": "8b1197e52e096da9c1ad4fa25d2f51cd16ef67543986f90dccf099443e9162cc",
+    "head": "84c851ce229f698f5826279d743213a34e4b04f38d335f41b75879f8bd329f73",
+    "sound": {
+      "sr": 48000,
+      "channels": 2,
+      "bits": 16,
+      "engine": "rust",
+      "batchPeakError": 2.3204150045863514e-08,
+      "clipped": 0,
+      "seconds": 8,
+      "integrated_lufs": -17.78,
+      "silent_blocks": 0.039,
+      "sample_peak_dbfs": -5.62,
+      "true_peak_dbtp": -5.62,
+      "samples_at_or_over_full_scale": 0,
+      "dc_offset": [
+        -1.22e-05,
+        -1.66e-05
+      ],
+      "lr_correlation": 0.328
+    },
+    "visible": 192,
+    "ms": {
+      "throughAudio": 1083,
+      "raster": 6742,
+      "total": 8347
+    },
+    "ranges": {
+      "area": 0.050882560985176184,
+      "mean": 0.024650121107697487,
+      "opponent": null
+    }
+  },
+  "default_expansion": {
+    "audio_events": 12,
+    "image_events": 3,
+    "cue": "expand",
+    "target": -2,
+    "matched": [],
+    "proposals": [],
+    "reason": "weak-or-ambiguous"
+  },
+  "formula_lag": -1,
+  "free_intent": "open-intent",
+  "after": {
+    "total": 12,
+    "correct": 12,
+    "correct_early": 6,
+    "correct_late": 6,
+    "aligned": [
+      16,
+      29,
+      39,
+      55,
+      61,
+      74,
+      105,
+      120,
+      128,
+      134,
+      148,
+      166
+    ],
+    "attacks": [
+      16,
+      29,
+      39,
+      55,
+      61,
+      74,
+      105,
+      120,
+      128,
+      134,
+      148,
+      166
+    ],
+    "accents": [
+      14,
+      27,
+      37,
+      53,
+      59,
+      72,
+      103,
+      118,
+      126,
+      132,
+      146,
+      164
+    ],
+    "tail": "86ad3fabe37ecc8041982b7c740bb79e36ad17cbb2ef5681034373b8aebf43f7",
+    "wav": "e6d41e940635463ab89f075498fdbb5e323ce39d73aaec5ad17fa04c724de99c",
+    "rgb": "ba9dfb376f992047084f69f437071787543b3a0df1fc68f6c8bdfd106dd0f55a",
+    "head": "61c9bccfa0d27a1f658c8a69dc6ca28a2100f418b35510badf3573e3e16b1fb1",
+    "sound": {
+      "sr": 48000,
+      "channels": 2,
+      "bits": 16,
+      "engine": "rust",
+      "batchPeakError": 2.3204150045863514e-08,
+      "clipped": 0,
+      "seconds": 8,
+      "integrated_lufs": -17.78,
+      "silent_blocks": 0.039,
+      "sample_peak_dbfs": -5.62,
+      "true_peak_dbtp": -5.62,
+      "samples_at_or_over_full_scale": 0,
+      "dc_offset": [
+        -1.22e-05,
+        -1.66e-05
+      ],
+      "lr_correlation": 0.328
+    },
+    "visible": 192,
+    "ms": {
+      "throughAudio": 1060,
+      "raster": 5347,
+      "total": 6875
+    },
+    "ranges": {
+      "area": 0.05031671218447861,
+      "mean": 0.0246489979326725,
+      "opponent": null
+    }
+  },
+  "remaining": {
+    "audio_events": 12,
+    "image_events": 12,
+    "cue": "darken",
+    "target": -2,
+    "matched": [
+      {
+        "sound": 16,
+        "picture": 14,
+        "support": 4
+      },
+      {
+        "sound": 29,
+        "picture": 27,
+        "support": 5
+      },
+      {
+        "sound": 39,
+        "picture": 37,
+        "support": 6
+      },
+      {
+        "sound": 55,
+        "picture": 53,
+        "support": 7
+      },
+      {
+        "sound": 61,
+        "picture": 59,
+        "support": 7
+      },
+      {
+        "sound": 74,
+        "picture": 72,
+        "support": 7
+      },
+      {
+        "sound": 105,
+        "picture": 103,
+        "support": 7
+      },
+      {
+        "sound": 120,
+        "picture": 118,
+        "support": 7
+      },
+      {
+        "sound": 128,
+        "picture": 126,
+        "support": 7
+      },
+      {
+        "sound": 134,
+        "picture": 132,
+        "support": 6
+      },
+      {
+        "sound": 148,
+        "picture": 146,
+        "support": 5
+      },
+      {
+        "sound": 166,
+        "picture": 164,
+        "support": 4
+      }
+    ],
+    "proposals": [],
+    "reason": "keep"
+  },
+  "checks": {
+    "same_audio": true,
+    "same_tail": true,
+    "same_base": true,
+    "undo": true,
+    "changed": true,
+    "exact_authored_target": true
+  }
+}

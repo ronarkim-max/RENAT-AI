@@ -1,0 +1,491 @@
+{
+  "name": "salt",
+  "target": 2,
+  "cue": "contract",
+  "decision": {
+    "audio_events": 13,
+    "image_events": 13,
+    "cue": "contract",
+    "target": 2,
+    "matched": [
+      {
+        "sound": 14,
+        "picture": 10,
+        "support": 4
+      },
+      {
+        "sound": 23,
+        "picture": 19,
+        "support": 5
+      },
+      {
+        "sound": 36,
+        "picture": 32,
+        "support": 6
+      },
+      {
+        "sound": 43,
+        "picture": 39,
+        "support": 7
+      },
+      {
+        "sound": 55,
+        "picture": 51,
+        "support": 6
+      },
+      {
+        "sound": 70,
+        "picture": 66,
+        "support": 5
+      },
+      {
+        "sound": 80,
+        "picture": 76,
+        "support": 4
+      },
+      {
+        "sound": 106,
+        "picture": 108,
+        "support": 4
+      },
+      {
+        "sound": 113,
+        "picture": 115,
+        "support": 5
+      },
+      {
+        "sound": 125,
+        "picture": 127,
+        "support": 6
+      },
+      {
+        "sound": 146,
+        "picture": 148,
+        "support": 6
+      },
+      {
+        "sound": 155,
+        "picture": 157,
+        "support": 5
+      },
+      {
+        "sound": 169,
+        "picture": 171,
+        "support": 4
+      }
+    ],
+    "proposals": [
+      {
+        "sound": 14,
+        "picture": 10,
+        "delta": 6,
+        "support": 4
+      },
+      {
+        "sound": 23,
+        "picture": 19,
+        "delta": 6,
+        "support": 5
+      },
+      {
+        "sound": 36,
+        "picture": 32,
+        "delta": 6,
+        "support": 6
+      },
+      {
+        "sound": 43,
+        "picture": 39,
+        "delta": 6,
+        "support": 7
+      },
+      {
+        "sound": 55,
+        "picture": 51,
+        "delta": 6,
+        "support": 6
+      },
+      {
+        "sound": 70,
+        "picture": 66,
+        "delta": 6,
+        "support": 5
+      },
+      {
+        "sound": 80,
+        "picture": 76,
+        "delta": 6,
+        "support": 4
+      }
+    ],
+    "reason": "propose"
+  },
+  "us": 2226969,
+  "before": {
+    "total": 13,
+    "correct": 7,
+    "correct_early": 1,
+    "correct_late": 6,
+    "aligned": [
+      36,
+      106,
+      113,
+      125,
+      146,
+      155,
+      169
+    ],
+    "attacks": [
+      14,
+      23,
+      36,
+      43,
+      55,
+      70,
+      80,
+      106,
+      113,
+      125,
+      146,
+      155,
+      169
+    ],
+    "accents": [
+      10,
+      19,
+      32,
+      39,
+      51,
+      66,
+      76,
+      108,
+      115,
+      127,
+      148,
+      157,
+      171
+    ],
+    "tail": "3374c889792758140c7bea078702e271144aab85eeff4848f4cf161b055813a7",
+    "wav": "5f5f499442bae18dfa1f8c3c51b61d8ee302898a02bf9219449157721797a264",
+    "rgb": "bb188b2afd2613111939caabe74bf83100bd88a9df411b9895fc3d963c284804",
+    "head": "53ebe41f00167d3748f221cd76299d360a6078f33541a5955c4adfe7f261bf15",
+    "sound": {
+      "sr": 48000,
+      "channels": 2,
+      "bits": 16,
+      "engine": "rust",
+      "batchPeakError": 2.8915132954665523e-08,
+      "clipped": 0,
+      "seconds": 8,
+      "integrated_lufs": -18.49,
+      "silent_blocks": 0.026,
+      "sample_peak_dbfs": -4.65,
+      "true_peak_dbtp": -4.64,
+      "samples_at_or_over_full_scale": 0,
+      "dc_offset": [
+        3.42e-05,
+        3.36e-05
+      ],
+      "lr_correlation": 0.458
+    },
+    "visible": 192,
+    "ms": {
+      "throughAudio": 2712,
+      "raster": 16036,
+      "total": 19307
+    },
+    "ranges": {
+      "area": 0.14525000247467312,
+      "mean": 0.05760258436203003,
+      "opponent": null
+    }
+  },
+  "default_expansion": {
+    "audio_events": 13,
+    "image_events": 13,
+    "cue": "expand",
+    "target": 2,
+    "matched": [
+      {
+        "sound": 14,
+        "picture": 11,
+        "support": 4
+      },
+      {
+        "sound": 23,
+        "picture": 20,
+        "support": 5
+      },
+      {
+        "sound": 36,
+        "picture": 33,
+        "support": 6
+      },
+      {
+        "sound": 43,
+        "picture": 40,
+        "support": 7
+      },
+      {
+        "sound": 55,
+        "picture": 52,
+        "support": 6
+      },
+      {
+        "sound": 70,
+        "picture": 67,
+        "support": 5
+      },
+      {
+        "sound": 80,
+        "picture": 77,
+        "support": 4
+      },
+      {
+        "sound": 106,
+        "picture": 109,
+        "support": 4
+      },
+      {
+        "sound": 113,
+        "picture": 116,
+        "support": 5
+      },
+      {
+        "sound": 125,
+        "picture": 128,
+        "support": 6
+      },
+      {
+        "sound": 146,
+        "picture": 149,
+        "support": 6
+      },
+      {
+        "sound": 155,
+        "picture": 158,
+        "support": 5
+      },
+      {
+        "sound": 169,
+        "picture": 172,
+        "support": 4
+      }
+    ],
+    "proposals": [
+      {
+        "sound": 14,
+        "picture": 11,
+        "delta": 5,
+        "support": 4
+      },
+      {
+        "sound": 23,
+        "picture": 20,
+        "delta": 5,
+        "support": 5
+      },
+      {
+        "sound": 36,
+        "picture": 33,
+        "delta": 5,
+        "support": 6
+      },
+      {
+        "sound": 43,
+        "picture": 40,
+        "delta": 5,
+        "support": 7
+      },
+      {
+        "sound": 55,
+        "picture": 52,
+        "delta": 5,
+        "support": 6
+      },
+      {
+        "sound": 70,
+        "picture": 67,
+        "delta": 5,
+        "support": 5
+      },
+      {
+        "sound": 80,
+        "picture": 77,
+        "delta": 5,
+        "support": 4
+      }
+    ],
+    "reason": "propose"
+  },
+  "formula_lag": -3,
+  "free_intent": "open-intent",
+  "after": {
+    "total": 13,
+    "correct": 13,
+    "correct_early": 7,
+    "correct_late": 6,
+    "aligned": [
+      14,
+      23,
+      36,
+      43,
+      55,
+      70,
+      80,
+      106,
+      113,
+      125,
+      146,
+      155,
+      169
+    ],
+    "attacks": [
+      14,
+      23,
+      36,
+      43,
+      55,
+      70,
+      80,
+      106,
+      113,
+      125,
+      146,
+      155,
+      169
+    ],
+    "accents": [
+      16,
+      25,
+      38,
+      45,
+      57,
+      72,
+      82,
+      108,
+      115,
+      127,
+      148,
+      157,
+      171
+    ],
+    "tail": "3374c889792758140c7bea078702e271144aab85eeff4848f4cf161b055813a7",
+    "wav": "5f5f499442bae18dfa1f8c3c51b61d8ee302898a02bf9219449157721797a264",
+    "rgb": "c1d86266803a7bfbe7d343f7027e0241bb95ac4aa69e5f1464755a49361dfd73",
+    "head": "3ab9d3fb6059f81e2b5468ba96924bc2e43f584057b1078a22bcd0673a22e908",
+    "sound": {
+      "sr": 48000,
+      "channels": 2,
+      "bits": 16,
+      "engine": "rust",
+      "batchPeakError": 2.8915132954665523e-08,
+      "clipped": 0,
+      "seconds": 8,
+      "integrated_lufs": -18.49,
+      "silent_blocks": 0.026,
+      "sample_peak_dbfs": -4.65,
+      "true_peak_dbtp": -4.64,
+      "samples_at_or_over_full_scale": 0,
+      "dc_offset": [
+        3.42e-05,
+        3.36e-05
+      ],
+      "lr_correlation": 0.458
+    },
+    "visible": 192,
+    "ms": {
+      "throughAudio": 1734,
+      "raster": 15280,
+      "total": 17491
+    },
+    "ranges": {
+      "area": 0.14468077373627167,
+      "mean": 0.05760258436203003,
+      "opponent": null
+    }
+  },
+  "remaining": {
+    "audio_events": 13,
+    "image_events": 13,
+    "cue": "contract",
+    "target": 2,
+    "matched": [
+      {
+        "sound": 14,
+        "picture": 16,
+        "support": 4
+      },
+      {
+        "sound": 23,
+        "picture": 25,
+        "support": 5
+      },
+      {
+        "sound": 36,
+        "picture": 38,
+        "support": 6
+      },
+      {
+        "sound": 43,
+        "picture": 45,
+        "support": 7
+      },
+      {
+        "sound": 55,
+        "picture": 57,
+        "support": 7
+      },
+      {
+        "sound": 70,
+        "picture": 72,
+        "support": 7
+      },
+      {
+        "sound": 80,
+        "picture": 82,
+        "support": 7
+      },
+      {
+        "sound": 106,
+        "picture": 108,
+        "support": 7
+      },
+      {
+        "sound": 113,
+        "picture": 115,
+        "support": 7
+      },
+      {
+        "sound": 125,
+        "picture": 127,
+        "support": 7
+      },
+      {
+        "sound": 146,
+        "picture": 148,
+        "support": 6
+      },
+      {
+        "sound": 155,
+        "picture": 157,
+        "support": 5
+      },
+      {
+        "sound": 169,
+        "picture": 171,
+        "support": 4
+      }
+    ],
+    "proposals": [],
+    "reason": "keep"
+  },
+  "checks": {
+    "same_audio": true,
+    "same_tail": true,
+    "same_base": true,
+    "undo": true,
+    "changed": true,
+    "exact_authored_target": true
+  }
+}

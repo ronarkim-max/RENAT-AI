@@ -28,8 +28,12 @@ class Trace:
     audio: np.ndarray       # RMS and high-frequency transients per displayed frame
     visual: np.ndarray      # area, brightness and optical change per displayed frame
 
+    red_blue: np.ndarray | None = None  # optional observed opponent channel, never a score control
+
     def __post_init__(self):
         n = len(self.audio)
+        if self.red_blue is not None and (self.red_blue.shape != (n,) or not np.isfinite(self.red_blue).all()):
+            raise ValueError("invalid colour observation")
         if (self.audio.shape != (n, 2) or self.visual.shape != (n, 3) or n < 4*RADIUS or
                 not np.isfinite(self.audio).all() or not np.isfinite(self.visual).all()):
             raise ValueError("incomplete or non-finite observation")
@@ -54,9 +58,13 @@ def watch(rgb):
     return _observe_frames(rgb)
 
 
-def _observe_frames(frames):
+def _observe_frames(frames, opponent=None):
     rows, old = [], None
     for frame in frames:
+        if opponent is not None:
+            from .art_perception import surface_colour
+            _, _, _, colour = surface_colour(frame)
+            opponent.append(float((colour[0]-colour[2])/colour.sum()))
         v = frame.astype(np.float32).mean(2)/255
         rows.append([np.sqrt((v > .035).mean()), v.mean(),
                      0. if old is None else np.abs(v-old).mean()])
@@ -86,7 +94,7 @@ def screen_frames(directory, receipt):
             raise ContractError("changed study screen")
 
 
-def read_study(directory: Path):
+def read_study(directory: Path, *, with_colour=False):
     """Bind a local study to decoded samples and pixels. Hashes are not authorship signatures."""
     d = Path(directory)
     try:
@@ -130,7 +138,9 @@ def read_study(directory: Path):
             x = np.frombuffer(f.readframes(f.getnframes()), dtype="<i2").reshape(-1, 2) / 32767.
             if len(x) != f.getnframes():
                 raise ContractError("truncated wave")
-        return Trace(listen(x, s["frames"]), _observe_frames(screen_frames(d, r))), r
+        extras = [] if with_colour else None
+        visual = _observe_frames(screen_frames(d, r), extras)
+        return Trace(listen(x, s["frames"]), visual, np.asarray(extras) if with_colour else None), r
     except (KeyError, IndexError, TypeError, OSError, EOFError, wave.Error, json.JSONDecodeError) as err:
         raise ContractError("incomplete Table study") from err
 
@@ -157,7 +167,7 @@ def features(trace):
 def shifted(trace, frames):
     """Delay or advance an observation with endpoint holds, without wrapping."""
     idx = np.clip(np.arange(len(trace.audio))-frames, 0, len(trace.audio)-1)
-    return Trace(trace.audio, trace.visual[idx])
+    return Trace(trace.audio, trace.visual[idx], None if trace.red_blue is None else trace.red_blue[idx])
 
 
 def record_calibration(registry, directory, family, *, rights, expected_score):

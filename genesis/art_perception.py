@@ -49,6 +49,16 @@ def features(audio, rate, fps):
     return np.concatenate(result)
 
 
+def surface_colour(rgb):
+    """One frame of the same visible-surface measurement used by vision()."""
+    current = rgb[:,:,:3].astype(np.float32)/255
+    y = current[:,:,0]*.2126+current[:,:,1]*.7152+current[:,:,2]*.0722
+    mask = y>.04
+    if not mask.any():
+        raise InsufficientEvidence("no visible surface")
+    return current, y, mask, current[mask].mean(0)
+
+
 def vision(frames):
     if (frames.ndim != 4 or frames.dtype != np.uint8 or frames.shape[-1] not in (3,4)
             or not all(frames.shape) or min(frames.shape[1:3]) < 10):
@@ -61,17 +71,12 @@ def vision(frames):
     prev = None
     grey = np.empty((n,h,w),dtype=np.float32)
     for i,rgb in enumerate(frames):
-        current = rgb[:,:,:3].astype(np.float32)/255
-        y = current[:,:,0]*.2126+current[:,:,1]*.7152+current[:,:,2]*.0722
+        current, y, mask, colours = surface_colour(rgb)
         grey[i] = y
-        mask = y>.04
-        if not mask.any():
-            raise InsufficientEvidence("no visible surface")
         diff = float(np.abs(current-prev).mean()) if prev is not None else 0.
         prev = current
         x = np.arange(w)/w @ mask.mean(0)/mask.mean()
         z = np.arange(h)/h @ mask.mean(1)/mask.mean()
-        colours = current[mask].mean(0)
         grid = np.add.reduceat(np.add.reduceat(y,yy[:-1],axis=0),xx[:-1],axis=1)
         grid = (grid/cells).flatten()
         curves.append([mask.mean(), diff, x, z, *colours, *grid])
