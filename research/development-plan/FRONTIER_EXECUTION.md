@@ -1,5 +1,8 @@
 # FC-02 — Frontier Continuity 실전 연구·운영 프로토콜
 
+## 2026-12-12 — FC-02 실행 전략 재정렬: 외부 지능의 실질 획득
+[지능 흡수 계획](INTELLIGENCE_ABSORPTION.md)을 우선한다. 4B/9B 및 공개 압축 모델·가중치 비교, F-028 실제 호환/양자화, A2/S-PERCEPT와 진행 중 T3v3b·기존 감사 결과 확인. 외부 데이터/가중치·증류/융합/압축의 이미 결합된 구현을 먼저 사용하고 실제 지능의 부족한 부분만 직접 학습. 6GB에 맞춘 순차 오프라인 교사 활용, 강한 기준선·미지 가족·복합 과제 및 전체 자원/망각/권리 검증. 잠금 V2 노출 기록 유지·추가 전송 금지. 기존 FC 절차와 게이트 유지하되 과거 고정 실험 순서 및 자체 학습 우선 해석보다 이 절을 우선. 기존 진행·승인 보존.
+
 ## 2026-12-12 — 표현 병목에 대한 외부 선행 해결책
 [기술 포트폴리오](TECHNOLOGY_PORTFOLIO.md#2026-12-12--ai-native-표현-최적화와-극한-지능시스템-압축-sculta-계열) 및 [Table 공개 기술 조사](https://github.com/ronarkim-max/Renat-table-v2/blob/f38993c031805cd179b55c05be5008a776822b32/docs/TECHNOLOGY_PORTFOLIO.md). Sculta/LLM4CAD/AIDL/HDSL/type-aware decoding + Code Mode/typed return shape 등 이미 연구된 개별·결합 기술을 먼저 흡수. 현재 compile.py/backends.py/table_link.py/기존 Table Op의 작은 변경 및 실제 독립 가족 평가부터. 현재 JSON/rules 대조, 같은 canonical 의미·실행/편집·신규 표현, 유효/전체 품질·토큰/시간/실패·회귀 기록. 충분한 외부 근거가 있는 일반 결론은 재실험하지 않는다. 하네스 효과와 신경망 학습 분리, 구조 오류가 줄어도 미학/원리 이해가 입증된 것은 아님. 공개 데이터/레시피 활용, 기존 FC/TC trajectory/seeded 진행 확인, 새 학습은 남은 병목의 필요 조건. 잠금 평가/권리/비용·P/G 보존.
 
