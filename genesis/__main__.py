@@ -404,6 +404,14 @@ def main(argv=None):
     pe.add_argument("--no-think", action="store_true")
     pe.add_argument("--manifest", default="qwen3.8-27b")
     pe.add_argument("--out", required=True)
+    ce = sub.add_parser("causal-eval", help="S-CAUSAL: pick the edit that causes a wanted change (truth: Table-rendered causal map)")
+    ce.add_argument("--url", default="http://127.0.0.1:8080/v1")
+    ce.add_argument("--model", default="local")
+    ce.add_argument("--items", required=True, help="items.json written by scripts/causal_items.py")
+    ce.add_argument("--cond", required=True, choices=["graph", "map"])
+    ce.add_argument("--no-think", action="store_true")
+    ce.add_argument("--manifest", default="qwen3.8-27b")
+    ce.add_argument("--out", required=True)
     li = sub.add_parser("law-invent", help="TC-01 adopted invention search (v3: Stitch + optional model seeds + optional int8 scorer)")
     li.add_argument("--budget", type=int, default=15000)
     li.add_argument("--seed", type=int, default=0)
@@ -687,6 +695,20 @@ def main(argv=None):
         be.load()
         rep = percept.run(be, a.items, a.cond, a.out)
         print(json.dumps({"cond": a.cond, "n": len(rep["rows"]), "errors": sum(r["error"] is not None for r in rep["rows"])}))
+    elif a.cmd == "causal-eval":
+        from . import causal_eval
+        from .backends import OpenAICompatBackend, manifest_template
+        if not a.url.startswith(("http://127.0.0.1", "http://localhost")):
+            raise SystemExit("causal-eval runs against the local server only")
+        be = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, temperature=0.0, max_tokens=300,
+                                 chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
+        be.load()
+        items = json.loads(Path(a.items).read_text())
+        root = Path(a.items).parent
+        for it in items:
+            it["map_path"] = str(root / it["map_path"])
+        rep = causal_eval.run(be, items, a.cond, a.out)
+        print(json.dumps({k: rep[k] for k in ("cond", "n", "mean_percentile", "top10_rate")}))
     elif a.cmd == "law-sample":
         from . import law_task
         from .backends import OpenAICompatBackend, manifest_template

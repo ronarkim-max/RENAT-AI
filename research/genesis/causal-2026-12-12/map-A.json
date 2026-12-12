@@ -1,0 +1,3556 @@
+{
+ "base": {
+  "level_db": -15.53,
+  "level_slope_db": 0.14,
+  "level_range_db": 0.2,
+  "bright_hz": 417.0,
+  "bright_slope_oct": -0.001,
+  "events_per_s": 0.867,
+  "events_slope": 0.257,
+  "lr_corr": 0.999
+ },
+ "base_lufs": -14.67,
+ "rows": [
+  {
+   "node": "drive",
+   "param": "freq",
+   "from": 0.025,
+   "to": 0.05,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 416.2,
+    "bright_slope_oct": -0.011,
+    "events_per_s": 0.783,
+    "events_slope": -0.043,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "drive",
+   "param": "freq",
+   "from": 0.025,
+   "to": 0.0125,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.58,
+    "level_slope_db": 0.16,
+    "level_range_db": 0.2,
+    "bright_hz": 418.5,
+    "bright_slope_oct": -0.055,
+    "events_per_s": 0.9,
+    "events_slope": 0.114,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "drive",
+   "param": "phase",
+   "from": 0.0,
+   "to": 0.1,
+   "tag": "raise",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.55,
+    "level_slope_db": 0.19,
+    "level_range_db": 0.2,
+    "bright_hz": 420.7,
+    "bright_slope_oct": 0.011,
+    "events_per_s": 0.883,
+    "events_slope": 0.214,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "drive",
+   "param": "smooth_s",
+   "from": 0.005,
+   "to": 0.0025,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "drive",
+   "param": "smooth_s",
+   "from": 0.005,
+   "to": 0.01,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "Bin",
+   "param": "curve",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.89,
+   "sound": {
+    "level_db": -15.82,
+    "level_slope_db": 0.07,
+    "level_range_db": 0.1,
+    "bright_hz": 416.8,
+    "bright_slope_oct": 0.0,
+    "events_per_s": 0.9,
+    "events_slope": -0.371,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "Bin",
+   "param": "curve",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -24.11,
+   "sound": {
+    "level_db": -25.38,
+    "level_slope_db": -2.76,
+    "level_range_db": 4.0,
+    "bright_hz": 418.7,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 1.05,
+    "events_slope": 0.529,
+    "lr_corr": 0.9883
+   },
+   "code": null
+  },
+  {
+   "node": "Cin",
+   "param": "curve",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.2,
+    "bright_slope_oct": 0.001,
+    "events_per_s": 0.817,
+    "events_slope": 0.3,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "Cin",
+   "param": "curve",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.2,
+    "bright_slope_oct": 0.001,
+    "events_per_s": 0.833,
+    "events_slope": 0.571,
+    "lr_corr": 0.9992
+   },
+   "code": null
+  },
+  {
+   "node": "As",
+   "param": "time_s",
+   "from": 0.05,
+   "to": 0.025,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.3,
+    "bright_slope_oct": 0.002,
+    "events_per_s": 1.0,
+    "events_slope": -0.429,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "As",
+   "param": "time_s",
+   "from": 0.05,
+   "to": 0.1,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 416.8,
+    "bright_slope_oct": 0.002,
+    "events_per_s": 0.8,
+    "events_slope": -0.371,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "As",
+   "param": "fall_s",
+   "from": 0.0,
+   "to": 1.0,
+   "tag": "raise",
+   "ok": true,
+   "lufs": -14.68,
+   "sound": {
+    "level_db": -15.55,
+    "level_slope_db": 0.19,
+    "level_range_db": 0.2,
+    "bright_hz": 421.7,
+    "bright_slope_oct": 0.009,
+    "events_per_s": 0.867,
+    "events_slope": -0.571,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "Bs",
+   "param": "time_s",
+   "from": 0.05,
+   "to": 0.025,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.967,
+    "events_slope": 0.143,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "Bs",
+   "param": "time_s",
+   "from": 0.05,
+   "to": 0.1,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": 0.001,
+    "events_per_s": 0.9,
+    "events_slope": -0.029,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "Bs",
+   "param": "fall_s",
+   "from": 0.0,
+   "to": 1.0,
+   "tag": "raise",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": 0.001,
+    "events_per_s": 1.1,
+    "events_slope": -0.571,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "Cs",
+   "param": "time_s",
+   "from": 0.05,
+   "to": 0.025,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.917,
+    "events_slope": 0.3,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "Cs",
+   "param": "time_s",
+   "from": 0.05,
+   "to": 0.1,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.883,
+    "events_slope": 0.214,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "Cs",
+   "param": "fall_s",
+   "from": 0.0,
+   "to": 1.0,
+   "tag": "raise",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.917,
+    "events_slope": 0.443,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "d1",
+   "param": "freq",
+   "from": 55.0,
+   "to": 27.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -15.52,
+   "sound": {
+    "level_db": -15.72,
+    "level_slope_db": 0.07,
+    "level_range_db": 0.1,
+    "bright_hz": 379.7,
+    "bright_slope_oct": 0.001,
+    "events_per_s": 1.433,
+    "events_slope": -0.486,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "d1",
+   "param": "freq",
+   "from": 55.0,
+   "to": 110.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -13.87,
+   "sound": {
+    "level_db": -15.32,
+    "level_slope_db": 0.07,
+    "level_range_db": 0.1,
+    "bright_hz": 432.3,
+    "bright_slope_oct": -0.003,
+    "events_per_s": 0.95,
+    "events_slope": -0.014,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "d1",
+   "param": "phase",
+   "from": 0.0,
+   "to": 0.1,
+   "tag": "raise",
+   "ok": true,
+   "lufs": -14.66,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.7,
+    "bright_slope_oct": -0.004,
+    "events_per_s": 0.767,
+    "events_slope": 0.057,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "d1",
+   "param": "smooth_s",
+   "from": 0.005,
+   "to": 0.0025,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "d1",
+   "param": "smooth_s",
+   "from": 0.005,
+   "to": 0.01,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "d2",
+   "param": "freq",
+   "from": 55.3,
+   "to": 27.65,
+   "tag": "half",
+   "ok": true,
+   "lufs": -15.52,
+   "sound": {
+    "level_db": -15.7,
+    "level_slope_db": 0.09,
+    "level_range_db": 0.2,
+    "bright_hz": 378.2,
+    "bright_slope_oct": 0.003,
+    "events_per_s": 1.35,
+    "events_slope": -0.129,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "d2",
+   "param": "freq",
+   "from": 55.3,
+   "to": 110.6,
+   "tag": "double",
+   "ok": true,
+   "lufs": -13.88,
+   "sound": {
+    "level_db": -15.32,
+    "level_slope_db": 0.07,
+    "level_range_db": 0.1,
+    "bright_hz": 433.5,
+    "bright_slope_oct": 0.002,
+    "events_per_s": 0.95,
+    "events_slope": 0.071,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "d2",
+   "param": "phase",
+   "from": 0.0,
+   "to": 0.1,
+   "tag": "raise",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.55,
+    "level_slope_db": 0.19,
+    "level_range_db": 0.2,
+    "bright_hz": 416.7,
+    "bright_slope_oct": 0.003,
+    "events_per_s": 1.2,
+    "events_slope": -0.057,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "d2",
+   "param": "smooth_s",
+   "from": 0.005,
+   "to": 0.0025,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "d2",
+   "param": "smooth_s",
+   "from": 0.005,
+   "to": 0.01,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "d3",
+   "param": "freq",
+   "from": 82.6,
+   "to": 165.2,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.31,
+   "sound": {
+    "level_db": -15.43,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 427.2,
+    "bright_slope_oct": 0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.343,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "d3",
+   "param": "freq",
+   "from": 82.6,
+   "to": 41.3,
+   "tag": "half",
+   "ok": true,
+   "lufs": -15.08,
+   "sound": {
+    "level_db": -15.63,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 407.8,
+    "bright_slope_oct": -0.002,
+    "events_per_s": 1.217,
+    "events_slope": 0.414,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "d3",
+   "param": "phase",
+   "from": 0.0,
+   "to": 0.1,
+   "tag": "raise",
+   "ok": true,
+   "lufs": -14.66,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 419.0,
+    "bright_slope_oct": 0.003,
+    "events_per_s": 1.15,
+    "events_slope": 0.443,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "d3",
+   "param": "smooth_s",
+   "from": 0.005,
+   "to": 0.0025,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "d3",
+   "param": "smooth_s",
+   "from": 0.005,
+   "to": 0.01,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "dmix",
+   "param": "g1",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -16,
+   "sound": {
+    "level_db": -16.98,
+    "level_slope_db": 0.07,
+    "level_range_db": 0.2,
+    "bright_hz": 416.7,
+    "bright_slope_oct": -0.002,
+    "events_per_s": 0.767,
+    "events_slope": -0.057,
+    "lr_corr": 0.9987
+   },
+   "code": null
+  },
+  {
+   "node": "dmix",
+   "param": "g1",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -11.96,
+   "sound": {
+    "level_db": -12.63,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 419.3,
+    "bright_slope_oct": 0.003,
+    "events_per_s": 0.867,
+    "events_slope": -0.2,
+    "lr_corr": 0.9998
+   },
+   "code": null
+  },
+  {
+   "node": "dmix",
+   "param": "g2",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -16.01,
+   "sound": {
+    "level_db": -16.98,
+    "level_slope_db": 0.07,
+    "level_range_db": 0.2,
+    "bright_hz": 416.8,
+    "bright_slope_oct": -0.002,
+    "events_per_s": 1.083,
+    "events_slope": 0.271,
+    "lr_corr": 0.9987
+   },
+   "code": null
+  },
+  {
+   "node": "dmix",
+   "param": "g2",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -11.95,
+   "sound": {
+    "level_db": -12.63,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 421.3,
+    "bright_slope_oct": 0.001,
+    "events_per_s": 0.7,
+    "events_slope": 0.314,
+    "lr_corr": 0.9998
+   },
+   "code": null
+  },
+  {
+   "node": "dmix",
+   "param": "g3",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -15.42,
+   "sound": {
+    "level_db": -16.18,
+    "level_slope_db": 0.07,
+    "level_range_db": 0.2,
+    "bright_hz": 414.0,
+    "bright_slope_oct": -0.0,
+    "events_per_s": 0.8,
+    "events_slope": -0.343,
+    "lr_corr": 0.9988
+   },
+   "code": null
+  },
+  {
+   "node": "dmix",
+   "param": "g3",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -12.7,
+   "sound": {
+    "level_db": -13.83,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 428.2,
+    "bright_slope_oct": 0.001,
+    "events_per_s": 1.283,
+    "events_slope": -0.186,
+    "lr_corr": 0.9993
+   },
+   "code": null
+  },
+  {
+   "node": "dmix",
+   "param": "g4",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "dmix",
+   "param": "g4",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "dmix",
+   "param": "g5",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "dmix",
+   "param": "g5",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "dmix",
+   "param": "g6",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "dmix",
+   "param": "g6",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "dmix",
+   "param": "g7",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "dmix",
+   "param": "g7",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "dmix",
+   "param": "g8",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "dmix",
+   "param": "g8",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "dmix",
+   "param": "gain",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -20.25,
+   "sound": {
+    "level_db": -21.17,
+    "level_slope_db": 0.26,
+    "level_range_db": 0.3,
+    "bright_hz": 416.2,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 1.067,
+    "events_slope": 0.029,
+    "lr_corr": 0.9963
+   },
+   "code": null
+  },
+  {
+   "node": "dmix",
+   "param": "gain",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -9.84,
+   "sound": {
+    "level_db": -10.68,
+    "level_slope_db": 0.07,
+    "level_range_db": 0.2,
+    "bright_hz": 434.7,
+    "bright_slope_oct": 0.001,
+    "events_per_s": 1.25,
+    "events_slope": 0.214,
+    "lr_corr": 0.9998
+   },
+   "code": null
+  },
+  {
+   "node": "col",
+   "param": "curve",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.96,
+   "sound": {
+    "level_db": -15.83,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 642.2,
+    "bright_slope_oct": -0.0,
+    "events_per_s": 1.083,
+    "events_slope": 0.157,
+    "lr_corr": 0.9988
+   },
+   "code": null
+  },
+  {
+   "node": "col",
+   "param": "curve",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -13.95,
+   "sound": {
+    "level_db": -14.93,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 245.3,
+    "bright_slope_oct": 0.005,
+    "events_per_s": 1.233,
+    "events_slope": 0.371,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "lp",
+   "param": "freq",
+   "from": 300.0,
+   "to": 150.0,
+   "tag": "half",
+   "ok": true,
+   "lufs": -13.95,
+   "sound": {
+    "level_db": -14.93,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 244.8,
+    "bright_slope_oct": 0.009,
+    "events_per_s": 1.083,
+    "events_slope": 0.129,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "lp",
+   "param": "freq",
+   "from": 300.0,
+   "to": 600.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.99,
+   "sound": {
+    "level_db": -15.93,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 714.5,
+    "bright_slope_oct": -0.004,
+    "events_per_s": 1.05,
+    "events_slope": -0.157,
+    "lr_corr": 0.9988
+   },
+   "code": null
+  },
+  {
+   "node": "lp",
+   "param": "q",
+   "from": 3.0,
+   "to": 1.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -15.43,
+   "sound": {
+    "level_db": -16.03,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 379.8,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.817,
+    "events_slope": 0.129,
+    "lr_corr": 0.9988
+   },
+   "code": null
+  },
+  {
+   "node": "lp",
+   "param": "q",
+   "from": 3.0,
+   "to": 6.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -13.59,
+   "sound": {
+    "level_db": -14.83,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 451.8,
+    "bright_slope_oct": 0.0,
+    "events_per_s": 0.983,
+    "events_slope": -0.357,
+    "lr_corr": 0.9992
+   },
+   "code": null
+  },
+  {
+   "node": "lp",
+   "param": "gain_db",
+   "from": 0.0,
+   "to": 9.600000000000001,
+   "tag": "raise",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "lvl",
+   "param": "curve",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.5,
+   "sound": {
+    "level_db": -15.42,
+    "level_slope_db": 0.07,
+    "level_range_db": 0.1,
+    "bright_hz": 417.3,
+    "bright_slope_oct": 0.002,
+    "events_per_s": 0.983,
+    "events_slope": -0.243,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "lvl",
+   "param": "curve",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -15,
+   "sound": {
+    "level_db": -15.92,
+    "level_slope_db": 0.16,
+    "level_range_db": 0.3,
+    "bright_hz": 416.8,
+    "bright_slope_oct": 0.0,
+    "events_per_s": 0.833,
+    "events_slope": -0.514,
+    "lr_corr": 0.9988
+   },
+   "code": null
+  },
+  {
+   "node": "ping",
+   "param": "rate_hz",
+   "from": 0.5,
+   "to": 0.25,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.68,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.2,
+    "bright_slope_oct": 0.003,
+    "events_per_s": 1.017,
+    "events_slope": 0.271,
+    "lr_corr": 0.9998
+   },
+   "code": null
+  },
+  {
+   "node": "ping",
+   "param": "rate_hz",
+   "from": 0.5,
+   "to": 1.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.66,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": 0.001,
+    "events_per_s": 0.967,
+    "events_slope": 0.371,
+    "lr_corr": 0.9982
+   },
+   "code": null
+  },
+  {
+   "node": "ping",
+   "param": "probability",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "ping",
+   "param": "min_gap_s",
+   "from": 0.3,
+   "to": 0.15,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 416.8,
+    "bright_slope_oct": 0.0,
+    "events_per_s": 0.833,
+    "events_slope": -0.057,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "ping",
+   "param": "min_gap_s",
+   "from": 0.3,
+   "to": 0.6,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "ping",
+   "param": "length_s",
+   "from": 0.05,
+   "to": 0.025,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.2,
+    "bright_slope_oct": 0.001,
+    "events_per_s": 0.9,
+    "events_slope": -0.029,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "ping",
+   "param": "length_s",
+   "from": 0.05,
+   "to": 0.1,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.9,
+    "events_slope": -0.0,
+    "lr_corr": 0.9987
+   },
+   "code": null
+  },
+  {
+   "node": "bell",
+   "param": "freq",
+   "from": 0.0,
+   "to": 1.0,
+   "tag": "raise",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": 0.003,
+    "events_per_s": 1.05,
+    "events_slope": -0.043,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "bell",
+   "param": "phase",
+   "from": 0.0,
+   "to": 0.1,
+   "tag": "raise",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.967,
+    "events_slope": 0.343,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "bell",
+   "param": "smooth_s",
+   "from": 0.005,
+   "to": 0.0025,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "bell",
+   "param": "smooth_s",
+   "from": 0.005,
+   "to": 0.01,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "benv",
+   "param": "attack_s",
+   "from": 0.002,
+   "to": 0.001,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "benv",
+   "param": "attack_s",
+   "from": 0.002,
+   "to": 0.004,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "benv",
+   "param": "decay_s",
+   "from": 2.2,
+   "to": 1.1,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.2,
+    "bright_slope_oct": 0.001,
+    "events_per_s": 0.833,
+    "events_slope": 0.457,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "benv",
+   "param": "decay_s",
+   "from": 2.2,
+   "to": 4.4,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.85,
+    "events_slope": -0.043,
+    "lr_corr": 0.9988
+   },
+   "code": null
+  },
+  {
+   "node": "benv",
+   "param": "sustain",
+   "from": 0.0,
+   "to": 0.1,
+   "tag": "raise",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.9,
+    "events_slope": 0.314,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "benv",
+   "param": "release_s",
+   "from": 0.6,
+   "to": 0.3,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.68,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.3,
+    "bright_slope_oct": 0.002,
+    "events_per_s": 1.0,
+    "events_slope": 0.4,
+    "lr_corr": 0.9993
+   },
+   "code": null
+  },
+  {
+   "node": "benv",
+   "param": "release_s",
+   "from": 0.6,
+   "to": 1.2,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.917,
+    "events_slope": 0.043,
+    "lr_corr": 0.9987
+   },
+   "code": null
+  },
+  {
+   "node": "echo",
+   "param": "delay_s",
+   "from": 0.43,
+   "to": 0.215,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.3,
+    "bright_slope_oct": 0.002,
+    "events_per_s": 0.883,
+    "events_slope": -0.386,
+    "lr_corr": 0.9988
+   },
+   "code": null
+  },
+  {
+   "node": "echo",
+   "param": "delay_s",
+   "from": 0.43,
+   "to": 0.86,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 416.8,
+    "bright_slope_oct": 0.0,
+    "events_per_s": 0.85,
+    "events_slope": -0.1,
+    "lr_corr": 0.9988
+   },
+   "code": null
+  },
+  {
+   "node": "echo",
+   "param": "max_delay_s",
+   "from": 2.0,
+   "to": 1.0,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "echo",
+   "param": "max_delay_s",
+   "from": 2.0,
+   "to": 4.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "echo",
+   "param": "feedback",
+   "from": 0.45,
+   "to": 0.225,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.3,
+    "bright_slope_oct": 0.002,
+    "events_per_s": 0.883,
+    "events_slope": 0.243,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "echo",
+   "param": "feedback",
+   "from": 0.45,
+   "to": 0.9,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.66,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 416.8,
+    "bright_slope_oct": 0.0,
+    "events_per_s": 0.767,
+    "events_slope": 0.257,
+    "lr_corr": 0.9978
+   },
+   "code": null
+  },
+  {
+   "node": "echo",
+   "param": "mix",
+   "from": 0.4,
+   "to": 0.2,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.3,
+    "bright_slope_oct": 0.002,
+    "events_per_s": 0.95,
+    "events_slope": -0.071,
+    "lr_corr": 0.9988
+   },
+   "code": null
+  },
+  {
+   "node": "echo",
+   "param": "mix",
+   "from": 0.4,
+   "to": 0.8,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": 0.002,
+    "events_per_s": 0.85,
+    "events_slope": -0.043,
+    "lr_corr": 0.9987
+   },
+   "code": null
+  },
+  {
+   "node": "px",
+   "param": "curve",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.2,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 1.1,
+    "events_slope": 0.571,
+    "lr_corr": 0.9992
+   },
+   "code": null
+  },
+  {
+   "node": "px",
+   "param": "curve",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": 0.001,
+    "events_per_s": 0.867,
+    "events_slope": -0.114,
+    "lr_corr": 0.9992
+   },
+   "code": null
+  },
+  {
+   "node": "pz",
+   "param": "curve",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.2,
+    "bright_slope_oct": 0.001,
+    "events_per_s": 0.95,
+    "events_slope": -0.071,
+    "lr_corr": 0.9997
+   },
+   "code": null
+  },
+  {
+   "node": "pz",
+   "param": "curve",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.2,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.933,
+    "events_slope": 0.257,
+    "lr_corr": 0.9988
+   },
+   "code": null
+  },
+  {
+   "node": "room",
+   "param": "x",
+   "from": 0.0,
+   "to": 200.0,
+   "tag": "raise",
+   "ok": true,
+   "lufs": -14.68,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.3,
+    "bright_slope_oct": 0.002,
+    "events_per_s": 0.833,
+    "events_slope": -0.143,
+    "lr_corr": 1.0
+   },
+   "code": null
+  },
+  {
+   "node": "room",
+   "param": "y",
+   "from": 2.0,
+   "to": 1.0,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.64,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 416.8,
+    "bright_slope_oct": 0.002,
+    "events_per_s": 0.9,
+    "events_slope": 0.343,
+    "lr_corr": 0.9977
+   },
+   "code": null
+  },
+  {
+   "node": "room",
+   "param": "y",
+   "from": 2.0,
+   "to": 4.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.68,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.3,
+    "bright_slope_oct": 0.002,
+    "events_per_s": 0.85,
+    "events_slope": 0.214,
+    "lr_corr": 0.9998
+   },
+   "code": null
+  },
+  {
+   "node": "room",
+   "param": "z",
+   "from": 0.0,
+   "to": 200.0,
+   "tag": "raise",
+   "ok": true,
+   "lufs": -14.68,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.3,
+    "bright_slope_oct": 0.002,
+    "events_per_s": 0.817,
+    "events_slope": 0.271,
+    "lr_corr": 1.0
+   },
+   "code": null
+  },
+  {
+   "node": "room",
+   "param": "glide_s",
+   "from": 0.2,
+   "to": 0.1,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 1.067,
+    "events_slope": 0.229,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "room",
+   "param": "glide_s",
+   "from": 0.2,
+   "to": 0.4,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.2,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 1.083,
+    "events_slope": 0.529,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "room",
+   "param": "speed_ms",
+   "from": 343.0,
+   "to": 171.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.2,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.85,
+    "events_slope": -0.014,
+    "lr_corr": 0.9997
+   },
+   "code": null
+  },
+  {
+   "node": "room",
+   "param": "speed_ms",
+   "from": 343.0,
+   "to": 686.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.55,
+    "level_slope_db": 0.19,
+    "level_range_db": 0.2,
+    "bright_hz": 417.2,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.917,
+    "events_slope": 0.5,
+    "lr_corr": 0.9993
+   },
+   "code": null
+  },
+  {
+   "node": "room",
+   "param": "max_dist_m",
+   "from": 100.0,
+   "to": 50.0,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "room",
+   "param": "max_dist_m",
+   "from": 100.0,
+   "to": 200.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "room",
+   "param": "room_w",
+   "from": 8.0,
+   "to": 4.0,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.2,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.9,
+    "events_slope": -0.486,
+    "lr_corr": 0.9992
+   },
+   "code": null
+  },
+  {
+   "node": "room",
+   "param": "room_w",
+   "from": 8.0,
+   "to": 16.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.767,
+    "events_slope": 0.057,
+    "lr_corr": 0.9998
+   },
+   "code": null
+  },
+  {
+   "node": "room",
+   "param": "room_d",
+   "from": 10.0,
+   "to": 5.0,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 1.033,
+    "events_slope": 0.486,
+    "lr_corr": 0.9992
+   },
+   "code": null
+  },
+  {
+   "node": "room",
+   "param": "room_d",
+   "from": 10.0,
+   "to": 20.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.2,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 1.05,
+    "events_slope": 0.043,
+    "lr_corr": 0.9995
+   },
+   "code": null
+  },
+  {
+   "node": "room",
+   "param": "room_h",
+   "from": 4.0,
+   "to": 2.0,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 1.0,
+    "events_slope": -0.0,
+    "lr_corr": 0.9998
+   },
+   "code": null
+  },
+  {
+   "node": "room",
+   "param": "room_h",
+   "from": 4.0,
+   "to": 8.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.66,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 416.8,
+    "bright_slope_oct": 0.0,
+    "events_per_s": 0.767,
+    "events_slope": 0.057,
+    "lr_corr": 0.997
+   },
+   "code": null
+  },
+  {
+   "node": "room",
+   "param": "absorb",
+   "from": 0.35,
+   "to": 0.175,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 416.8,
+    "bright_slope_oct": 0.0,
+    "events_per_s": 1.05,
+    "events_slope": 0.014,
+    "lr_corr": 0.9982
+   },
+   "code": null
+  },
+  {
+   "node": "room",
+   "param": "absorb",
+   "from": 0.35,
+   "to": 0.7,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.68,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.2,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.086,
+    "lr_corr": 0.9998
+   },
+   "code": null
+  },
+  {
+   "node": "room",
+   "param": "head",
+   "from": 0.0,
+   "to": 0.1,
+   "tag": "raise",
+   "ok": true,
+   "lufs": -14.66,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.2,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.983,
+    "events_slope": 0.214,
+    "lr_corr": 0.9988
+   },
+   "code": null
+  },
+  {
+   "node": "room",
+   "param": "tail",
+   "from": 0.6,
+   "to": 0.3,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.3,
+    "bright_slope_oct": 0.002,
+    "events_per_s": 0.933,
+    "events_slope": 0.486,
+    "lr_corr": 0.9998
+   },
+   "code": null
+  },
+  {
+   "node": "room",
+   "param": "tail",
+   "from": 0.6,
+   "to": 1.2,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.66,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 416.8,
+    "bright_slope_oct": 0.0,
+    "events_per_s": 0.867,
+    "events_slope": -0.2,
+    "lr_corr": 0.9965
+   },
+   "code": null
+  },
+  {
+   "node": "room",
+   "param": "pinna",
+   "from": 0.0,
+   "to": 0.1,
+   "tag": "raise",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.917,
+    "events_slope": 0.471,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "L",
+   "param": "g1",
+   "from": 0.8,
+   "to": 0.4,
+   "tag": "half",
+   "ok": true,
+   "lufs": -16.62,
+   "sound": {
+    "level_db": -17.93,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 415.8,
+    "bright_slope_oct": -0.002,
+    "events_per_s": 0.983,
+    "events_slope": 0.586,
+    "lr_corr": 0.9962
+   },
+   "code": null
+  },
+  {
+   "node": "L",
+   "param": "g1",
+   "from": 0.8,
+   "to": 1.6,
+   "tag": "double",
+   "ok": true,
+   "lufs": -11.62,
+   "sound": {
+    "level_db": -12.82,
+    "level_slope_db": 0.07,
+    "level_range_db": 0.1,
+    "bright_hz": 426.5,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 1.1,
+    "events_slope": -0.0,
+    "lr_corr": 0.9955
+   },
+   "code": null
+  },
+  {
+   "node": "L",
+   "param": "g2",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.68,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.2,
+    "bright_slope_oct": 0.001,
+    "events_per_s": 0.9,
+    "events_slope": 0.2,
+    "lr_corr": 0.9995
+   },
+   "code": null
+  },
+  {
+   "node": "L",
+   "param": "g2",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.65,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 416.8,
+    "bright_slope_oct": 0.0,
+    "events_per_s": 0.867,
+    "events_slope": 0.229,
+    "lr_corr": 0.9967
+   },
+   "code": null
+  },
+  {
+   "node": "L",
+   "param": "g3",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "L",
+   "param": "g3",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "L",
+   "param": "g4",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "L",
+   "param": "g4",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "L",
+   "param": "g5",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "L",
+   "param": "g5",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "L",
+   "param": "g6",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "L",
+   "param": "g6",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "L",
+   "param": "g7",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "L",
+   "param": "g7",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "L",
+   "param": "g8",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "L",
+   "param": "g8",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "L",
+   "param": "gain",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -16.63,
+   "sound": {
+    "level_db": -17.93,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 415.8,
+    "bright_slope_oct": -0.002,
+    "events_per_s": 1.017,
+    "events_slope": 0.271,
+    "lr_corr": 0.9983
+   },
+   "code": null
+  },
+  {
+   "node": "L",
+   "param": "gain",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -11.61,
+   "sound": {
+    "level_db": -12.82,
+    "level_slope_db": 0.07,
+    "level_range_db": 0.1,
+    "bright_hz": 426.5,
+    "bright_slope_oct": -0.003,
+    "events_per_s": 1.133,
+    "events_slope": -0.2,
+    "lr_corr": 0.9948
+   },
+   "code": null
+  },
+  {
+   "node": "R",
+   "param": "g1",
+   "from": 0.8,
+   "to": 0.4,
+   "tag": "half",
+   "ok": true,
+   "lufs": -16.62,
+   "sound": {
+    "level_db": -17.93,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 415.8,
+    "bright_slope_oct": -0.002,
+    "events_per_s": 1.033,
+    "events_slope": -0.029,
+    "lr_corr": 0.9967
+   },
+   "code": null
+  },
+  {
+   "node": "R",
+   "param": "g1",
+   "from": 0.8,
+   "to": 1.6,
+   "tag": "double",
+   "ok": true,
+   "lufs": -11.62,
+   "sound": {
+    "level_db": -12.82,
+    "level_slope_db": 0.07,
+    "level_range_db": 0.1,
+    "bright_hz": 426.5,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 1.35,
+    "events_slope": 0.186,
+    "lr_corr": 0.9952
+   },
+   "code": null
+  },
+  {
+   "node": "R",
+   "param": "g2",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.68,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.2,
+    "bright_slope_oct": 0.003,
+    "events_per_s": 0.967,
+    "events_slope": -0.086,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "R",
+   "param": "g2",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.66,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.933,
+    "events_slope": -0.143,
+    "lr_corr": 0.9973
+   },
+   "code": null
+  },
+  {
+   "node": "R",
+   "param": "g3",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "R",
+   "param": "g3",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "R",
+   "param": "g4",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "R",
+   "param": "g4",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "R",
+   "param": "g5",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "R",
+   "param": "g5",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "R",
+   "param": "g6",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "R",
+   "param": "g6",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "R",
+   "param": "g7",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "R",
+   "param": "g7",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "R",
+   "param": "g8",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "R",
+   "param": "g8",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "R",
+   "param": "gain",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -16.63,
+   "sound": {
+    "level_db": -17.93,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 415.8,
+    "bright_slope_oct": -0.002,
+    "events_per_s": 0.917,
+    "events_slope": 0.357,
+    "lr_corr": 0.9983
+   },
+   "code": null
+  },
+  {
+   "node": "R",
+   "param": "gain",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -11.61,
+   "sound": {
+    "level_db": -12.82,
+    "level_slope_db": 0.07,
+    "level_range_db": 0.1,
+    "bright_hz": 426.7,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 1.05,
+    "events_slope": -0.214,
+    "lr_corr": 0.995
+   },
+   "code": null
+  },
+  {
+   "node": "sl",
+   "param": "drive",
+   "from": 1.1,
+   "to": 0.55,
+   "tag": "half",
+   "ok": true,
+   "lufs": -16.63,
+   "sound": {
+    "level_db": -17.93,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 415.8,
+    "bright_slope_oct": -0.002,
+    "events_per_s": 1.017,
+    "events_slope": 0.271,
+    "lr_corr": 0.9983
+   },
+   "code": null
+  },
+  {
+   "node": "sl",
+   "param": "drive",
+   "from": 1.1,
+   "to": 2.2,
+   "tag": "double",
+   "ok": true,
+   "lufs": -11.61,
+   "sound": {
+    "level_db": -12.82,
+    "level_slope_db": 0.07,
+    "level_range_db": 0.1,
+    "bright_hz": 426.5,
+    "bright_slope_oct": -0.003,
+    "events_per_s": 1.133,
+    "events_slope": -0.2,
+    "lr_corr": 0.9948
+   },
+   "code": null
+  },
+  {
+   "node": "sr",
+   "param": "drive",
+   "from": 1.1,
+   "to": 0.55,
+   "tag": "half",
+   "ok": true,
+   "lufs": -16.63,
+   "sound": {
+    "level_db": -17.93,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 415.8,
+    "bright_slope_oct": -0.002,
+    "events_per_s": 0.917,
+    "events_slope": 0.357,
+    "lr_corr": 0.9983
+   },
+   "code": null
+  },
+  {
+   "node": "sr",
+   "param": "drive",
+   "from": 1.1,
+   "to": 2.2,
+   "tag": "double",
+   "ok": true,
+   "lufs": -11.61,
+   "sound": {
+    "level_db": -12.82,
+    "level_slope_db": 0.07,
+    "level_range_db": 0.1,
+    "bright_hz": 426.7,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 1.05,
+    "events_slope": -0.214,
+    "lr_corr": 0.995
+   },
+   "code": null
+  },
+  {
+   "node": "spk",
+   "param": "gain",
+   "from": 0.7,
+   "to": 0.35,
+   "tag": "half",
+   "ok": true,
+   "lufs": -20.69,
+   "sound": {
+    "level_db": -21.6,
+    "level_slope_db": 0.09,
+    "level_range_db": 0.2,
+    "bright_hz": 419.2,
+    "bright_slope_oct": 0.0,
+    "events_per_s": 1.1,
+    "events_slope": -0.343,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "spk",
+   "param": "gain",
+   "from": 0.7,
+   "to": 1.4,
+   "tag": "double",
+   "ok": true,
+   "lufs": -8.65,
+   "sound": {
+    "level_db": -9.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 420.8,
+    "bright_slope_oct": -0.002,
+    "events_per_s": 1.8,
+    "events_slope": 0.486,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "size",
+   "param": "curve",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "size",
+   "param": "curve",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "hue",
+   "param": "curve",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "hue",
+   "param": "curve",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "form",
+   "param": "radius",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "form",
+   "param": "radius",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "form",
+   "param": "turns",
+   "from": 2.0,
+   "to": 1.0,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "form",
+   "param": "turns",
+   "from": 2.0,
+   "to": 4.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "form",
+   "param": "height",
+   "from": 2.0,
+   "to": 1.0,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "form",
+   "param": "height",
+   "from": 2.0,
+   "to": 4.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "form",
+   "param": "tube",
+   "from": 0.15,
+   "to": 0.075,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "form",
+   "param": "tube",
+   "from": 0.15,
+   "to": 0.3,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "form",
+   "param": "depth",
+   "from": 0.8,
+   "to": 0.4,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "form",
+   "param": "depth",
+   "from": 0.8,
+   "to": 1.6,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "show",
+   "param": "scale",
+   "from": 1.0,
+   "to": 0.5,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "show",
+   "param": "scale",
+   "from": 1.0,
+   "to": 2.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "show",
+   "param": "swell",
+   "from": 0.0,
+   "to": 2.0,
+   "tag": "raise",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "show",
+   "param": "damping",
+   "from": 0.5,
+   "to": 0.25,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "show",
+   "param": "damping",
+   "from": 0.5,
+   "to": 1.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "show",
+   "param": "bounce",
+   "from": 0.5,
+   "to": 0.25,
+   "tag": "half",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "show",
+   "param": "bounce",
+   "from": 0.5,
+   "to": 1.0,
+   "tag": "double",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "show",
+   "param": "friction",
+   "from": 0.0,
+   "to": 0.1,
+   "tag": "raise",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  },
+  {
+   "node": "show",
+   "param": "spacing",
+   "from": 0.0,
+   "to": 1.0,
+   "tag": "raise",
+   "ok": true,
+   "lufs": -14.67,
+   "sound": {
+    "level_db": -15.53,
+    "level_slope_db": 0.14,
+    "level_range_db": 0.2,
+    "bright_hz": 417.0,
+    "bright_slope_oct": -0.001,
+    "events_per_s": 0.867,
+    "events_slope": 0.257,
+    "lr_corr": 0.999
+   },
+   "code": null
+  }
+ ],
+ "n_tasks": 177
+}
