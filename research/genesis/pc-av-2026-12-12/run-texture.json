@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "arch": "genesis-av-local/0.1",
+    "recipe": "texture",
+    "seed": 17,
+    "data": "d396b5e20283a93a15526264ca642e42bb04e3d204fd8c983652737761772b0f",
+    "code": "31444ecb61555a205976be690dade965d0552dce398af318aa3eab90851f45a4"
+  },
+  "code": {
+    "av_pair_train.py": "4d176f8ff0965636a42efac11be9a612cd58239f4ed5d0e6b624b2518e4f8df7",
+    "av_latent.py": "cc0446556e58d256721c5b302bd19c7140d5dc67fe6303ce423f96cdc803191c",
+    "world.py": "d3bb17229d909dfaf88de836b3a583a2b8040f1c56515f9c38acc2cb6c490d4a",
+    "works.py": "f877be0af48400af9dcde090819c8146745a36daf7ae11efbd45587f0b29db2c",
+    "av_texture.py": "5a6fc778132ff9c347fd311b6a6f0fd433378adf73324fd588d271c4cae67f66"
+  },
+  "count": 512,
+  "manifest": {
+    "records": [
+      "13c9e28d0ab89a9700976097514561ed43c3c375c9f6f3be9b4d8e001edc356b"
+    ],
+    "excluded": {},
+    "manifest_hash": "d8a337b5bfeb47e79b0940aa0bb019ea395b4f68bcd02312e353b70d16c3d7e2",
+    "content_hash": "d396b5e20283a93a15526264ca642e42bb04e3d204fd8c983652737761772b0f"
+  },
+  "initial": [
+    "951b7da212bb30a1cfa119634ba5942ee6b2ac49f2b6235f21a0a6ee2a88fae2",
+    "7ce1e94b0c4f856ee6a5280c1e15594a32a8a4ee5b0625d6133d79ce15eb77ab"
+  ],
+  "final": [
+    "cc026bdd157d445973f339292a421c10ad7f19380508d1bacea6ef14a7c2e9d2",
+    "a0eb280add9c738e1d072d13d238c15c45f22218a216fe4e7d998b61bbfbc86e"
+  ],
+  "checkpoints": {
+    "video": "09e1f45b7be9162aa98015bfff2d03fb884d30daa08521f3e4987871913df699",
+    "audio": "3426c01cbc466be48c9fc8950df7d2c647fc954b12491278733dee9af8c0518a"
+  },
+  "steps": 500,
+  "losses": [
+    [
+      1,
+      14.892934210564745
+    ],
+    [
+      50,
+      0.06183011387044943
+    ],
+    [
+      100,
+      0.025687370550918024
+    ],
+    [
+      150,
+      0.007115555778358325
+    ],
+    [
+      200,
+      0.006484685088342018
+    ],
+    [
+      250,
+      0.005212499917303809
+    ],
+    [
+      300,
+      0.002567054962128813
+    ],
+    [
+      350,
+      0.0027126246155947864
+    ],
+    [
+      400,
+      0.003230164312506258
+    ],
+    [
+      450,
+      0.0012055930114859528
+    ],
+    [
+      500,
+      0.000997942698808191
+    ]
+  ],
+  "resume_equal": true,
+  "n_params": 728,
+  "generate_s": 1.981,
+  "train_s": 4.46
+}

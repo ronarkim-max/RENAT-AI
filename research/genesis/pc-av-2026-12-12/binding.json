@@ -1,0 +1,60 @@
+{
+  "first": 80000,
+  "count": 256,
+  "max_rms_gap": 5.551115123125783E-17,
+  "quiet": 256,
+  "texture": {
+    "initial": {
+      "track": 3,
+      "lag_given_track": 0,
+      "joint": 0
+    },
+    "hard": {
+      "track": 2,
+      "lag_given_track": 0,
+      "joint": 0
+    },
+    "texture": {
+      "track": 256,
+      "lag_given_track": 256,
+      "joint": 256
+    },
+    "mixed": {
+      "track": 256,
+      "lag_given_track": 256,
+      "joint": 256
+    },
+    "linear": {
+      "track": 256,
+      "lag_given_track": 256,
+      "joint": 256
+    },
+    "shuffled_visual": {
+      "track": 63,
+      "lag_given_track": 11,
+      "joint": 2
+    }
+  },
+  "irregular": {
+    "initial": {
+      "forced": 1,
+      "exact": 0,
+      "wrong": 0
+    },
+    "hard": {
+      "forced": 256,
+      "exact": 145,
+      "wrong": 0
+    },
+    "texture": {
+      "forced": 127,
+      "exact": 0,
+      "wrong": 0
+    },
+    "mixed": {
+      "forced": 255,
+      "exact": 99,
+      "wrong": 0
+    }
+  }
+}

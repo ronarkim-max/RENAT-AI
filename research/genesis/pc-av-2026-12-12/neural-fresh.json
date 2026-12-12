@@ -1,0 +1,206 @@
+{
+  "recipe": "hard",
+  "seed": 17,
+  "first": 70000,
+  "count": 1000,
+  "encoded": 50,
+  "threshold": 0.6,
+  "margin": 0.2,
+  "result": {
+    "noisy": {
+      "algorithm": {
+        "exact": 384,
+        "abstain": 616
+      },
+      "trained": {
+        "exact": 536,
+        "abstain": 464
+      },
+      "transition": {
+        "exact/exact": 299,
+        "abstain/exact": 237,
+        "abstain/abstain": 379,
+        "exact/abstain": 85
+      },
+      "initial": {
+        "abstain": 1000
+      },
+      "initial_forced": {
+        "wrong": 962,
+        "exact": 38
+      },
+      "irregular": {
+        "exact": 465,
+        "abstain": 535
+      },
+      "irregular_forced": {
+        "exact": 996,
+        "wrong": 4
+      },
+      "regular": {
+        "exact": 478,
+        "abstain": 522
+      },
+      "regular_forced": {
+        "exact": 996,
+        "wrong": 4
+      },
+      "trained_forced": {
+        "exact": 996,
+        "wrong": 4
+      },
+      "no_audio_forced": {
+        "wrong": 1000
+      },
+      "no_audio": {
+        "abstain": 1000
+      },
+      "no_video_forced": {
+        "wrong": 948,
+        "exact": 52
+      },
+      "no_video": {
+        "abstain": 1000
+      },
+      "linear_forced": {
+        "exact": 996,
+        "wrong": 4
+      }
+    },
+    "reversed": {
+      "algorithm": {
+        "abstain": 1000
+      },
+      "trained": {
+        "abstain": 998,
+        "false_match": 2
+      },
+      "transition": {
+        "abstain/abstain": 998,
+        "abstain/false_match": 2
+      },
+      "initial": {
+        "abstain": 1000
+      },
+      "irregular": {
+        "abstain": 998,
+        "false_match": 2
+      },
+      "regular": {
+        "abstain": 998,
+        "false_match": 2
+      }
+    },
+    "decoded": {
+      "algorithm": {
+        "exact": 22,
+        "abstain": 28
+      },
+      "trained": {
+        "exact": 30,
+        "abstain": 20
+      },
+      "transition": {
+        "exact/exact": 15,
+        "abstain/exact": 15,
+        "abstain/abstain": 13,
+        "exact/abstain": 7
+      },
+      "initial": {
+        "abstain": 50
+      },
+      "initial_forced": {
+        "wrong": 50
+      },
+      "irregular": {
+        "exact": 29,
+        "abstain": 21
+      },
+      "irregular_forced": {
+        "exact": 50
+      },
+      "regular": {
+        "exact": 29,
+        "abstain": 21
+      },
+      "regular_forced": {
+        "exact": 50
+      },
+      "trained_forced": {
+        "exact": 50
+      },
+      "no_audio_forced": {
+        "wrong": 50
+      },
+      "no_audio": {
+        "abstain": 50
+      },
+      "no_video_forced": {
+        "wrong": 44,
+        "exact": 6
+      },
+      "no_video": {
+        "abstain": 50
+      },
+      "linear_forced": {
+        "exact": 50
+      }
+    },
+    "independent": {
+      "algorithm": {
+        "abstain": 1000
+      },
+      "trained": {
+        "abstain": 1000
+      },
+      "transition": {
+        "abstain/abstain": 1000
+      },
+      "initial": {
+        "abstain": 1000
+      },
+      "irregular": {
+        "abstain": 1000
+      },
+      "regular": {
+        "abstain": 1000
+      }
+    },
+    "clean": {
+      "algorithm": {
+        "abstain": 999,
+        "false_match": 1
+      },
+      "trained": {
+        "abstain": 998,
+        "false_match": 2
+      },
+      "transition": {
+        "abstain/abstain": 997,
+        "false_match/abstain": 1,
+        "abstain/false_match": 2
+      },
+      "initial": {
+        "abstain": 1000
+      },
+      "irregular": {
+        "abstain": 999,
+        "false_match": 1
+      },
+      "regular": {
+        "abstain": 998,
+        "false_match": 2
+      }
+    }
+  },
+  "ms": {
+    "algorithm": [
+      3.8292,
+      5.6619
+    ],
+    "neural": [
+      3.2353,
+      4.5912
+    ]
+  }
+}

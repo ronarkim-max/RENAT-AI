@@ -1,0 +1,81 @@
+{
+  "first": 50000,
+  "count": 1000,
+  "encoded": 50,
+  "results": {
+    "base": {
+      "noisy": {
+        "abstain": 613,
+        "exact": 387
+      },
+      "reversed": {
+        "abstain": 999,
+        "false_match": 1
+      },
+      "decoded": {
+        "abstain": 29,
+        "exact": 21
+      },
+      "noisy_control": {
+        "abstain": 1000
+      },
+      "clean_control": {
+        "abstain": 1000
+      }
+    },
+    "candidate": {
+      "noisy": {
+        "exact": 485,
+        "abstain": 515
+      },
+      "reversed": {
+        "abstain": 999,
+        "false_match": 1
+      },
+      "decoded": {
+        "exact": 24,
+        "abstain": 26
+      },
+      "noisy_control": {
+        "abstain": 1000
+      },
+      "clean_control": {
+        "abstain": 1000
+      }
+    }
+  },
+  "transitions": {
+    "abstain/exact": 158,
+    "abstain/abstain": 455,
+    "exact/exact": 327,
+    "exact/abstain": 60
+  },
+  "mismatches": [
+    [
+      "candidate",
+      "reversed",
+      50271,
+      null,
+      4,
+      "two_frame"
+    ],
+    [
+      "base",
+      "reversed",
+      50271,
+      null,
+      4,
+      "two_frame"
+    ]
+  ],
+  "ms_p50_p95": {
+    "base": [
+      4.944,
+      9.167
+    ],
+    "candidate": [
+      3.918,
+      7.51
+    ]
+  }
+}
