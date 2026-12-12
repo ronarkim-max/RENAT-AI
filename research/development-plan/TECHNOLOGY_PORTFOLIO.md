@@ -1,5 +1,8 @@
 # 기술 포트폴리오 — 많은 능력, 적은 시스템
 
+## 2026-12-12 — 감각·미학·변혁적 창의성 연구 흡수
+[Artistic Intelligence §4](ARTISTIC_INTELLIGENCE.md#4-기존-성과-흡수-지도)의 공개 원본 및 결합 연구(Audiobox Aesthetics, DOVER, Music Flamingo, ArtEmis, MEMA, QDHF, 복수 선호, POET)를 조사하고 기존 능력과 실질 융합한다. 감각적 직접 관측/비평/편집 효과/다양성/표현 가능성의 실측을 우선. 후보 설치/권리/성능 보장 아님; 외부 모델 상시 종속 없이 자체 지능으로 내재화하며 전체 비용 및 미학적 획일화 반증.
+
 ## 2026-12-12 — AI-native 표현 최적화와 극한 지능·시스템 압축 (Sculta 계열)
 
 [Table 공동 공개 기술 지도](https://github.com/ronarkim-max/Renat-table-v2/blob/f38993c031805cd179b55c05be5008a776822b32/docs/TECHNOLOGY_PORTFOLIO.md)에 3D·DSP·영상·도구/컴파일러 원본, 구현 원리, 선행 결합, 재사용/권리 경계 및 Table 적용 지점을 상세히 기록했다. AI는 이 목록을 실제로 조사·흡수하고 현재 개발의 병목을 해결하라. 2026-12-12 공개 문서/논문 조회 및 원격 구현 비교. 기술 채택, 코드 구현, 독립 실측 또는 신규 비용 승인 아님.
