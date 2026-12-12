@@ -14,6 +14,7 @@ from genesis.compile import compile_plan, media_kinds
 from genesis.experience import ExperienceRegistry
 from genesis.nn import TinyNet
 from genesis.util import sha256_bytes, sha256_obj
+from scripts import av_texture
 from scripts.av_timing_dev import accents
 
 
@@ -52,7 +53,12 @@ def manifest_data(folder, count, recipe):
     if not 16 <= count <= 4096:
         raise ValueError("development run size outside bounds")
     start = 100000
-    data = tuple(np.stack(a) for a in zip(*(simulation(i, recipe != "irregular") for i in range(start, start+count))))
+    def example(i):
+        if recipe == "texture" or (recipe in ("mixed", "replay") and i % 2):
+            return av_texture.example(i)
+        return simulation(i, recipe != "irregular")
+
+    data = tuple(np.stack(a) for a in zip(*(example(i) for i in range(start, start + count))))
     v, a, labels = data
     if (not all(np.isfinite(x).all() for x in data) or np.any(v.std(1)[:, 0] <= 0)
             or np.any(a.std((1, 2)) <= 0) or not np.all((labels > 0) & (labels < net.REJECT-1))):
@@ -74,14 +80,21 @@ def manifest_data(folder, count, recipe):
 def update(pair, data, seed, recipe):
     v, a, labels = data
     rng = np.random.default_rng([seed, pair.video.step])
-    idx = rng.choice(len(labels), size=16, replace=False)
+    if recipe in ("mixed", "replay"):
+        # Alternate homogeneous batches so all negatives are from the same family.
+        if len(labels) < 32:
+            raise ValueError("need at least 16 examples per family")
+        family = pair.video.step % 2 if recipe == "mixed" else int(pair.video.step % 5 == 4)
+        idx = rng.choice(np.arange(family, len(labels), 2), size=16, replace=False)
+    else:
+        idx = rng.choice(len(labels), size=16, replace=False)
     # One quarter mismatched across works, preserving both marginal streams.
     src = idx.copy()
     src[:4] = np.roll(src[:4], 1)
     y = labels[idx].copy()
     y[:4] = net.REJECT
     sound = a[src]
-    if recipe == "hard":
+    if recipe in ("hard", "texture", "mixed", "replay"):
         # Same work, opposite time direction. Flip BOTH subframe and frame axes.
         sound[:2] = a[idx[:2], ::-1, ::-1]
     loss, gv, ga = pair.forward(v[idx], sound, y)
@@ -103,6 +116,8 @@ def train(folder, count, steps, seed, recipe):
     pair = net.Pair(seed)
     initial = hashes(pair)
     modules = [Path(__file__), Path(net.__file__), Path(world.__file__), Path(works.__file__)]
+    if recipe in ("mixed", "replay", "texture"):
+        modules.append(Path(av_texture.__file__))
     code = {p.name: sha256_bytes(p.read_bytes()) for p in modules}
     meta = dict(arch=net.ARCH, recipe=recipe, seed=seed, data=manifest["content_hash"], code=sha256_obj(code))
     started_train = perf_counter()
@@ -139,7 +154,7 @@ if __name__ == "__main__":
     parser.add_argument("--count", type=int, default=512)
     parser.add_argument("--steps", type=int, default=500)
     parser.add_argument("--seed", type=int, default=17)
-    parser.add_argument("--recipe", choices=["irregular", "regular", "hard"], default="irregular")
+    parser.add_argument("--recipe", choices=["irregular", "regular", "hard", "texture", "mixed", "replay"], default="irregular")
     args = parser.parse_args()
     print(json.dumps(train(args.folder, args.count, args.steps, args.seed, args.recipe)))
 
