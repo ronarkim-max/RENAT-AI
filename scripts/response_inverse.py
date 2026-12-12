@@ -29,8 +29,12 @@ def propose(obs, target, trained):
     axis = (np.arange(80)+.5)/80
     q = np.stack(np.meshgrid(axis,axis,indexing="ij"),axis=-1).reshape(-1,2)
     responses = {key:response.baseline(key,x,y,q) for key in ("quadratic","rbf")}
-    estimates = np.stack([net.predict(x,y,q) for net in trained.values()])
-    responses["ensemble"] = estimates.mean(0)
+    if trained:
+        estimates = np.stack([net.predict(x,y,q) for net in trained.values()])
+        responses["ensemble"] = estimates.mean(0)
+    else:
+        responses["bilinear"] = response.baseline("bilinear",x,y,q)
+        estimates = np.stack(list(responses.values()))
     results = {}
     for name,pred in responses.items():
         valid = (pred[:,1] > 0) & (pred[:,1] < 1)
@@ -48,5 +52,7 @@ if __name__ == "__main__":
     request=json.load(sys.stdin)
     if set(request) != {"observations","target"}:
         raise ValueError("expected measurements only")
-    result = propose(request["observations"],np.asarray(request["target"]),replay.models(Path(sys.argv[1])))
+    simple = len(sys.argv)>2 and sys.argv[2]=="simple"
+    result = propose(request["observations"],np.asarray(request["target"]),
+                     {} if simple else replay.models(Path(sys.argv[1])))
     print(json.dumps(result,allow_nan=False))

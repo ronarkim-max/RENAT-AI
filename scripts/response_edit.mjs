@@ -9,6 +9,7 @@ import { fresh, hash, observe, origin, save, table, trials, unchanged, value } f
 const { Session } = await table('src/host/session.ts')
 const { lowerAct } = await table('src/core/act.ts')
 const contexts = [null,[1.25,.19,220.73],[1.75,.22,222.18],[2.67,.10,221.51],[3.5,.08,223.24]]
+for (let i=1;i<=12;i++) contexts.push([1.07+.211*i,.075+.013*((5*i)%12),220.41+.251*((7*i)%12)])
 const spec = trials.sidechain
 const db = x => 20*Math.log10(x)
 
@@ -54,7 +55,8 @@ function patch(session, token, label, ops) {
   return result.head
 }
 
-async function run(root,weights,index) {
+async function run(root,weights,index,arm) {
+  assert.ok(['original','learned','simple'].includes(arm))
   assert.ok(Number.isInteger(index) && index>=0 && index<contexts.length)
   const fixture = fresh(root,'sidechain')
   const context = contexts[index]
@@ -74,7 +76,7 @@ async function run(root,weights,index) {
     const input = {observations:first.data.concat(more.data),target}
     const start = performance.now()
     const candidates = JSON.parse(execFileSync(process.env.RENAT_PYTHON,
-      ['-m','scripts.response_inverse',weights],{cwd:fileURLToPath(new URL('../',import.meta.url)),
+      ['-m','scripts.response_inverse',weights,arm],{cwd:fileURLToPath(new URL('../',import.meta.url)),
       encoding:'utf8',input:JSON.stringify(input),windowsHide:true,shell:false,timeout:30000}))
     const inferMs = performance.now()-start
     const firsts = Object.values(candidates)
@@ -85,8 +87,26 @@ async function run(root,weights,index) {
       c.actual = cost(match.measured,target)
     }
     const checked = grid.data.map(r=>({...r,...cost(r.measured,target)}))
-    const choice = checked.reduce((a,b)=>b.cost < a.cost ? b : a)
-    const result = {context,index,origin,token,base:fixture.base,original:before.pad,
+    const initial = checked.reduce((a,b)=>b.cost < a.cost ? b : a)
+    let choice = initial
+    let recovery = null
+    if (arm !== 'original' && initial.cost>1) {
+      const known = input.observations.map(r=>({...r,...cost(r.measured,target)}))
+      choice = known.reduce((a,b)=>b.cost < a.cost ? b : a, initial)
+      if(choice.cost>1) {
+        const t0 = performance.now()
+        const correction = JSON.parse(execFileSync(process.env.RENAT_PYTHON,
+          ['-m','scripts.response_refine'],{cwd:fileURLToPath(new URL('../',import.meta.url)),
+            encoding:'utf8',input:JSON.stringify({observations:[...known,...checked],target}),
+            windowsHide:true,shell:false,timeout:30000}))
+        const infer_ms = performance.now()-t0
+        const newGrid = await observe(session,token,spec,correction.grid[0],correction.grid[1])
+        const data = newGrid.data.map(r=>({...r,...cost(r.measured,target)}))
+        recovery = {correction,data,infer_ms,observation_ms:newGrid.ms}
+        choice = data.reduce((a,b)=>b.cost < a.cost ? b : a,choice)
+      }
+    }
+    const result = {context,index,arm,initial,recovery,origin,token,base:fixture.base,original:before.pad,
       target,candidates,checked,choice,seen:input.observations,
       observation_ms:first.ms+more.ms,confirmation_ms:grid.ms,infer_ms:inferMs,
       before:before.digests,pre_peak:before.mix[1],applied_in_trial:false}
@@ -139,6 +159,6 @@ async function run(root,weights,index) {
   } finally { session.close() }
 }
 
-const [root,weights,index] = process.argv.slice(2)
-const r = await run(resolve(root),resolve(weights),Number(index))
-console.log(JSON.stringify({index, choice:r.choice.cost, ok:r.applied_in_trial,stale:r.stale}))
+const [root,weights,index,arm="original"] = process.argv.slice(2)
+const r = await run(resolve(root),resolve(weights),Number(index),arm)
+console.log(JSON.stringify({index,arm, start:r.initial.cost, extra:!!r.recovery, choice:r.choice.cost, ok:r.applied_in_trial,stale:r.stale}))
