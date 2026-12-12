@@ -21,6 +21,8 @@ $AllowedUrlPrefixes = @(
   "https://github.com/microsoft/diskspd/releases/download/",
   "https://github.com/Edge0-AI/Edge0/releases/download/",
   "https://huggingface.co/Qwen/", "https://huggingface.co/nvidia/", "https://huggingface.co/google/",
+  # user approval 2026-12-12 15:03 KST: CC-BY-4.0 aesthetic predictor for perception experiments (A1/A2)
+  "https://huggingface.co/facebook/audiobox-aesthetics/",
   "https://huggingface.co/ggml-org/", "https://huggingface.co/Edge0/", "https://huggingface.co/api/models/"
 )
 $AllowedJsonPrefixes = @(
@@ -224,7 +226,7 @@ function Wait-Proc($p, $timeoutS) {
 
 function Job-Genesis($a) {
   $repo = Inside-Root "renat-ai"; $sub = "$($a.subcommand)"
-  if (@("bench", "pc-plan", "grade", "rft-sample", "rft-select", "rft-eval", "law-eval", "replay-gen", "law-sample", "obs-edit", "frontier-probe", "frontier-launch") -notcontains $sub) { throw "genesis subcommand not allowlisted: $sub" }
+  if (@("bench", "pc-plan", "grade", "rft-sample", "rft-select", "rft-eval", "law-eval", "replay-gen", "law-sample", "obs-edit", "frontier-probe", "frontier-launch", "art-loop") -notcontains $sub) { throw "genesis subcommand not allowlisted: $sub" }
   $argv = @("-m", "genesis", $sub); if ($a.args) { Check-Args @($a.args); $argv += @($a.args) }
   $outF = Join-Path $Res "$($a.id).stdout.txt"; $errF = Join-Path $Res "$($a.id).stderr.txt"
   $p = Start-Process -FilePath "python" -ArgumentList $argv -WorkingDirectory $repo -NoNewWindow -PassThru -RedirectStandardOutput $outF -RedirectStandardError $errF
