@@ -115,12 +115,18 @@ def curate_for_training(reg, creation_id: str, *, approval: dict, trust: dict[st
 
 
 # ------------------------------------------------------------------ blind human evaluation kit
-def blind_kit(items: dict[str, Path], out_dir: Path, *, seed: int = 0, criteria=("coherence", "surprise", "preference")) -> dict:
+def blind_kit(items: dict[str, Path], out_dir: Path, *, seed: int = 0, criteria=("coherence", "surprise", "preference"),
+              allow_abstain=False) -> dict:
     """items: {condition_id: media file}. Writes anonymized copies + all pairs sheet; the key goes in a
     separate file that must NOT be given to raters. Returns the key hash for the registry."""
     out_dir = Path(out_dir)
     rater = out_dir / "for_raters"
-    rater.mkdir(parents=True, exist_ok=True)
+    if len(items) < 2 or any(not isinstance(k, str) or not k.strip() for k in items):
+        raise ContractError("at least two distinct named conditions required")
+    if (out_dir / "KEY_DO_NOT_SHARE.json").exists():
+        raise ContractError("a comparison kit may not overwrite an existing key")
+    rater.mkdir(parents=True, exist_ok=False)
+    options = "left/right/tie/skip" if allow_abstain else "left/right/tie"
     rng = random.Random(seed)
     ids = list(items)
     codes = rng.sample(range(100, 999), len(ids))
@@ -128,43 +134,64 @@ def blind_kit(items: dict[str, Path], out_dir: Path, *, seed: int = 0, criteria=
     for cid, code in zip(ids, codes):
         src = Path(items[cid])
         name = f"{code}{src.suffix}"
-        shutil.copy(src, rater / name)
+        shutil.copyfile(src, rater / name)
         key[name] = {"condition": cid, "sha256": sha256_file(src)}
     names = sorted(key)
     pairs = [(a, b) if rng.random() < 0.5 else (b, a) for i, a in enumerate(names) for b in names[i + 1:]]
     rng.shuffle(pairs)
     with open(rater / "pairs.csv", "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["pair", "left", "right", *[f"{c}_winner(left/right/tie)" for c in criteria], "rater_id", "consent(yes/no)"])
+        w.writerow(["pair", "left", "right", *[f"{c}_winner({options})" for c in criteria], "rater_id", "consent(yes/no)"])
         for i, (a, b) in enumerate(pairs):
             w.writerow([i, a, b] + [""] * (len(criteria) + 2))
-    (out_dir / "KEY_DO_NOT_SHARE.json").write_text(json.dumps(key, indent=1))
+    with (out_dir / "KEY_DO_NOT_SHARE.json").open("x", encoding="utf8") as f:
+        json.dump(key, f, indent=1, ensure_ascii=False)
     (rater / "INSTRUCTIONS.txt").write_text(
-        "Open each pair, judge left vs right for every criterion (left/right/tie). Do not look up file origins.\n"
+        f"Open each pair and judge each criterion ({options}). Do not look up file origins.\n"
+        + ("Use skip when unable to judge. A tie means judged equally.\n" if allow_abstain else "") +
         "Write your anonymous rater id and consent (yes) to allow storing your ratings for RENAT research.\n")
     return {"n_items": len(ids), "n_pairs": len(pairs), "key_sha256": sha256_obj(key), "criteria": list(criteria)}
 
 
-def import_ratings(reg, kit_dir: Path, ratings_csv: Path, *, criteria=("coherence", "surprise", "preference")) -> dict:
+def import_ratings(reg, kit_dir: Path, ratings_csv: Path, *, criteria=("coherence", "surprise", "preference"),
+                   allow_abstain=False, expected_key_sha256=None) -> dict:
+    """Pass the separately recorded key hash to bind media to condition labels.
+    Missing votes remain errors. Only an explicit skip in the optional protocol abstains.
+    """
     kit_dir = Path(kit_dir)
     key = json.loads((kit_dir / "KEY_DO_NOT_SHARE.json").read_text(encoding="utf8"))
     digest = sha256_obj(key)
+    if expected_key_sha256 is not None and digest != expected_key_sha256:
+        raise ContractError("unexpected rating key")
+    conditions = [v.get("condition") for v in key.values()]
+    if (len(key) < 2 or any(not isinstance(k, str) or not k.strip() for k in conditions)
+            or len(set(conditions)) != len(key)):
+        raise ContractError("invalid or duplicate rating condition")
+    options = "left/right/tie/skip" if allow_abstain else "left/right/tie"
     for name, entry in key.items():
         if (Path(name).name != name or sha256_file(kit_dir / "for_raters" / name) != entry["sha256"]):
             raise ContractError("rating kit no longer matches its key")
     wins = {c: {} for c in criteria}
+    counted = {c: {} for c in criteria}
     appearances, batch, seen = {}, [], set()
     with open(ratings_csv, encoding="utf-8-sig", newline="") as f:
-        for row in csv.DictReader(f):
+        reader = csv.DictReader(f)
+        fields = reader.fieldnames or []
+        required = ["left", "right", "rater_id", "consent(yes/no)", *[f"{c}_winner({options})" for c in criteria]]
+        if len(set(fields)) != len(fields) or not set(required) <= set(fields):
+            raise ContractError("missing or duplicate rating columns")
+        for row in reader:
             if (row.get("consent(yes/no)") or "").strip().lower() != "yes":
                 continue
             left, right = row.get("left"), row.get("right")
             rater = (row.get("rater_id") or "").strip()
             if not rater or left not in key or right not in key or left == right:
                 raise ContractError("invalid rating pair or anonymous rater id")
-            vote = {c: (row.get(f"{c}_winner(left/right/tie)") or "").strip().lower() for c in criteria}
-            if any(v not in ("left", "right", "tie") for v in vote.values()):
-                raise ContractError("each consented rating needs a winner or explicit tie")
+            vote = {c: (row.get(f"{c}_winner({options})") or "").strip().lower() for c in criteria}
+            if any(v not in options.split("/") for v in vote.values()):
+                raise ContractError("invalid rating or missing judgment")
+            if allow_abstain and not any(v != "skip" for v in vote.values()):
+                continue
             pair = sorted([left, right])
             rid = "heval-" + sha256_obj([digest, rater, pair])
             if rid in seen:
@@ -174,16 +201,22 @@ def import_ratings(reg, kit_dir: Path, ratings_csv: Path, *, criteria=("coherenc
             for side, cond in (("left", L), ("right", R)):
                 appearances[cond] = appearances.get(cond, 0) + 1
                 for c, v in vote.items():
+                    if v == "skip":
+                        continue
+                    counted[c][cond] = counted[c].get(cond, 0) + 1
                     points = .5 if v == "tie" else float(v == side)
                     wins[c][cond] = wins[c].get(cond, 0.) + points
             batch.append({"id": rid, "kind": "human_eval", "origin": "human", "task": f"{L} vs {R}",
                           "family": f"heval-{kit_dir.name}", "split": "dev", "rater": rater,
                           "kit_hash": digest, "pair": [left, right], "judgement": vote,
-                          "rights": {"license": "user-owned", "consent": True, "uses": ["reference", "analysis"]},
+                          "rights": {"license": "user-owned", "consent": True, "uses": ["analysis"] if allow_abstain else ["reference", "analysis"]},
                           "verification": {"status": "passed", "by": "rater-consent"}})
     reg.append_many(batch)
-    rates = {c: {k: round(v / appearances[k], 4) for k, v in w.items()} for c, w in wins.items()}
-    return {"ratings": len(batch), "appearances": appearances, "win_rate": rates}
+    rates = {c: {k: round(v / counted[c][k], 4) for k, v in w.items()} for c, w in wins.items()}
+    result = {"ratings": len(batch), "appearances": appearances, "win_rate": rates}
+    if allow_abstain:
+        result["counted"] = counted
+    return result
 
 
 def corpus_stats(reg) -> dict:
