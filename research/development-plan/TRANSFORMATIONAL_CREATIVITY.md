@@ -1,5 +1,8 @@
 # TC-01 — Transformational Creative Intelligence
 
+## 2026-12-12 — TC-01 지능 흡수와 법칙 발명의 전이
+[지능 흡수 전략](INTELLIGENCE_ABSORPTION.md)의 외부 창의성/프로그램 발견/학습 지도 적용. 기존 Stitch/seed 탐색·T3 결과 및 다양성/목표/피드백 실패를 보존. DreamCoder/Stitch/QD/OpenEvolve 등 이미 결합된 구현과 외부 추론/학습 성과를 기존 환경에서 활용하고 실제 발명 능력의 신경망 내재화를 검증. 통과율만 올리거나 동일 법칙의 변형 반복으로 성공 주장 금지. 미지 가족·창작 의도·복합 표현·인간 작품 평가 분리. 신규 엔진/고비용 연구 강제 없음.
+
 ## 2026-12-12 — 표현 진화·미시 정책과 기존 탐색 결합
 [Sculta 계열/Hullyeah 등 기술 조사](TECHNOLOGY_PORTFOLIO.md#2026-12-12--ai-native-표현-최적화와-극한-지능시스템-압축-sculta-계열). 짧은 생성 규칙·의미 참조·계층적 표현·procedural compression·공개 오라클 증류 micro-policy를 기존 TC-01/QD/library/법칙 문법/Creative World에 필요한 경우만 흡수한다. Hullyeah의 원본 train/test scripts·오라클/INT8 레시피·실패 비교를 우선 조사, TC 후보 선택/실패 수정의 실제 순이득이 있어야 채택. 기존 학습/탐색/평가 및 독립 새 연산자·인간 미학 검증 유지. 고정 문법으로 새로운 표현을 막지 않는다. 신경망 독립/창의성 목표를 미시 정책이나 엔진 우위로 대체하지 않음.
 
