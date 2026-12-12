@@ -54,6 +54,10 @@ def manifest_data(folder, count, recipe):
         raise ValueError("development run size outside bounds")
     start = 100000
     def example(i):
+        if recipe == "rates":
+            return av_texture.example(i, turns=True, dwell=(1, 2, 4)[(i-start) % 3])
+        if recipe == "turns":
+            return av_texture.example(i, turns=True)
         if recipe == "texture" or (recipe in ("mixed", "replay") and i % 2):
             return av_texture.example(i)
         return simulation(i, recipe != "irregular")
@@ -94,7 +98,7 @@ def update(pair, data, seed, recipe):
     y = labels[idx].copy()
     y[:4] = net.REJECT
     sound = a[src]
-    if recipe in ("hard", "texture", "mixed", "replay"):
+    if recipe in ("hard", "texture", "mixed", "replay", "turns", "rates"):
         # Same work, opposite time direction. Flip BOTH subframe and frame axes.
         sound[:2] = a[idx[:2], ::-1, ::-1]
     loss, gv, ga = pair.forward(v[idx], sound, y)
@@ -116,7 +120,7 @@ def train(folder, count, steps, seed, recipe):
     pair = net.Pair(seed)
     initial = hashes(pair)
     modules = [Path(__file__), Path(net.__file__), Path(world.__file__), Path(works.__file__)]
-    if recipe in ("mixed", "replay", "texture"):
+    if recipe in ("mixed", "replay", "texture", "turns", "rates"):
         modules.append(Path(av_texture.__file__))
     code = {p.name: sha256_bytes(p.read_bytes()) for p in modules}
     meta = dict(arch=net.ARCH, recipe=recipe, seed=seed, data=manifest["content_hash"], code=sha256_obj(code))
@@ -154,7 +158,7 @@ if __name__ == "__main__":
     parser.add_argument("--count", type=int, default=512)
     parser.add_argument("--steps", type=int, default=500)
     parser.add_argument("--seed", type=int, default=17)
-    parser.add_argument("--recipe", choices=["irregular", "regular", "hard", "texture", "mixed", "replay"], default="irregular")
+    parser.add_argument("--recipe", choices=["irregular", "regular", "hard", "texture", "mixed", "replay", "turns", "rates"], default="irregular")
     args = parser.parse_args()
     print(json.dumps(train(args.folder, args.count, args.steps, args.seed, args.recipe)))
 

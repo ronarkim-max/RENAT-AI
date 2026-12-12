@@ -14,17 +14,32 @@ SAMPLES = SR // FPS
 N = 144
 
 
-def render(seed, *, variants=1):
+def render(seed, *, variants=1, turns=False, dwell=2, synchronous=False):
     rng = np.random.default_rng(seed)
     lag = int(rng.integers(-7, 8))
-    choices = []
-    while len(choices) < N + 2 * RADIUS:
-        choice = int(rng.integers(4))
-        if not choices or choice != choices[-1]:
-            choices.extend([choice] * int(rng.integers(3, 11)))
-    sequence = np.asarray(choices)
-    v = sequence[RADIUS:RADIUS + N]
-    a = sequence[RADIUS-lag:RADIUS-lag+N]
+    if synchronous:
+        lag = 0
+    if turns:
+        # No fixed direction tells us what we will hear. An interval in
+        # orientation space selects each harmonic, including unison (hold).
+        if dwell not in (1, 2, 3, 4):
+            raise ValueError("unsupported dwell")
+        size = N + 2*RADIUS
+        offset = int(rng.integers(dwell))
+        steps = rng.integers(4, size=size // dwell + 4)
+        directions = np.repeat(steps[1:], dwell)[offset:offset+size]
+        changes = np.repeat(np.diff(steps) % 4, dwell)[offset:offset+size]
+        v = directions[RADIUS:RADIUS + N]
+        a = changes[RADIUS-lag:RADIUS-lag+N]
+    else:
+        choices = []
+        while len(choices) < N + 2 * RADIUS:
+            choice = int(rng.integers(4))
+            if not choices or choice != choices[-1]:
+                choices.extend([choice] * int(rng.integers(3, 11)))
+        sequence = np.asarray(choices)
+        v = sequence[RADIUS:RADIUS + N]
+        a = sequence[RADIUS-lag:RADIUS-lag+N]
     # Integer grating cycles keep spatial mean and variance constant.
     q = int(rng.integers(2, 6))
     y, x = np.indices((24, 24))
@@ -63,7 +78,7 @@ def features(frames, pcm):
     return visual, bands / np.maximum(bands.sum(axis=1, keepdims=True), 1e-10)
 
 
-def example(seed):
-    f, pcm, lag = render(seed)
+def example(seed, *, turns=False, dwell=2):
+    f, pcm, lag = render(seed, turns=turns, dwell=dwell)
     return *features(f, pcm[0]), lag + RADIUS
 
