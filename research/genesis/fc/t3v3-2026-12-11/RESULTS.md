@@ -67,3 +67,21 @@
   - T3: 통과 법칙 1개.
 - T3v3의 사전등록 판정(통과율)은 그대로 두되, 이 한계를 함께 적는다. 이후 모든 법칙 평가는 "서로 다른 통과 법칙 수"와 "목표별 범주 일치"를 필수로 보고한다.
 - T3 결과 문서(`t3-law-2026-12-11/RESULTS.md`)에도 같은 정정을 붙인다.
+
+## T3v3b result (12-13 02:36, same 60 items, same combos in pairs)
+| | T3v3 (same-day re-measure 12-12) | **T3v3b (+800 rows, 1 epoch)** |
+|---|---|---|
+| Oracle pass | 0.60 | **0.85** (McNemar 5 vs 20, p=0.004) |
+| Category match given pass | 0.352 | 0.444 |
+| Overall category match (pass × match, per case) | 0.211 | **0.378** (paired +0.167 [0.078, 0.256]) |
+| Forgetting probe v1 / v2 | 0.975 / 0.942 | 0.975 / 0.950 |
+| **Distinct passing laws** | **11** | **6** (most common answer 22/60) |
+
+- **Pre-registered rule met:** pass up, overall category match up, no forgetting. So "more training raises goal-conditioned alignment" is confirmed.
+- **But diversity collapsed:** 11 → 6 distinct passing laws. It concentrates on one formula family (`c·tanh(...)`).
+  - This repeats the S1/S2 mode collapse. More passes alongside less invention diversity suggests it learned to converge on high-scoring templates.
+  - In TC-01 terms this is not progress toward transformational creativity.
+- **Decision:**
+  - T3v3b is adopted only for its gain in **goal alignment**. As a law-invention model it is a **conditional pick**, judged together with the Stitch + seeded-search system's diversity.
+  - Stop here with more same-format self SFT on 4B (minimize repetition).
+  - The next lever is not more data volume but learning objectives and sources that preserve diversity: on-policy distillation from an open teacher, diversity rewards/filters, and the existing MAP-Elites/Stitch search.

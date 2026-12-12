@@ -39,3 +39,12 @@ Paired bootstrap on T (10k resamples, per-case difference):
 - **Server run (ctx 16k):** the 9B didn't fit entirely in 6 GB and the server's auto-fit offloaded only some layers. In this state the 9B is 14.6 tok/s (server log). The 4B server tok/s was not measured under the same conditions.
 - **Whole-task wall time (locked V2 T, 36 cases, same harness):** 4B base 456 s vs 9B 1743 s → **3.8×**. This includes the generation-length difference: the 9B produces more valid plans and more output.
 - Choosing ctx or KV quantization so that the 9B fits entirely is still to be done (likely ctx 8k or KV q8).
+
+## 9B QLoRA feasibility smoke test (3977, 12-13 02:44–03:07)
+- Setup: 16 sequences, seq 1024, rank 8, NF4, fp16 compute, torch reference linear-attention kernel (fla not supported).
+- **VRAM peak 8,046 MiB on a 6,144 MiB GPU.** The overflow spills into Windows shared memory (system RAM). After load it already uses 7,602 MiB.
+- **Speed:** 350–380 s per optimizer step (4 sequences), about 90 s per sequence. Loss 1.02 → 0.96 (4 steps), so it does learn.
+- Extrapolated: 800 rows × 1 epoch ≈ **20 hours**, vs about 5.5 h for the 4B. Shared-memory thrashing also slows other work on the PC.
+- **Verdict: 9B task adapters on this GPU are rejected as impractical** (it works, but the cost isn't worth it).
+  - 9B on this PC is used as a **teacher and offline generator**: inference only, then distilled into 4B after oracle filtering.
+  - Direct 9B adaptation is postponed until a 24 GB-class GPU is available (no purchase approval requested).
