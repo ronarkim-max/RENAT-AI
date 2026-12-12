@@ -1,5 +1,8 @@
 # 기술 포트폴리오 — 많은 능력, 적은 시스템
 
+## 2026-12-12 — Unreal 생태계 기술 흡수 및 단일 RENAT
+[Table 공동 흡수 지도](https://github.com/ronarkim-max/Renat-table-v2/blob/main/docs/UNREAL_TECHNOLOGY_ABSORPTION.md)에 공개 원리·독립 구현·실제 결합 후보를 모았다. AI는 기존 Table 능력의 typed 표현·감각 관측·시간/공간·물리 관계·절차적 문법 및 경량 실행 계획을 활용한다. 동일한 전문 기능을 AI 저장소에서 재구현하지 않는다. 외부 신경망/기술의 단순 나열이 아닌 능력/표현의 실질 융합·내재화가 목표. 권리·자원·실제 작품과 미지 과제 검증 유지. 신규 설치/전체 구현/연구 재개 지시 아님.
+
 ## 2026-12-12 — 병목 재정렬: 외부 성과 흡수와 잔여 연구
 
 12-11 최상위 방법론의 실행 보강. 실제 활성 AI 브랜치에 오래된 AGENTS.md가 남아 있었고, 일부 연구에서 공개 논문의 발상만 활용한 자체 소형 모델 반복 학습이 관찰됐다. 로컬 세션의 실제 지침 참조 여부나 모든 지연의 원인은 확인하지 못했다. [융합 실험](https://github.com/ronarkim-max/RENAT-AI/blob/51c2f4948111061d2940fd2d6376266db91da13f/research/genesis/pc-av-2026-12-12/fusion.md)과 [독립 감사](https://github.com/ronarkim-max/RENAT-AI/blob/66b769cd8658bc746f2860e82d73979453c00176/research/audit-2026-12-12/README.md)의 한계는 기술 선택을 재검토할 근거다. 아래는 활성 연구의 선택 지도이며 신규 의무 실험/설치/학습 목록이 아니다.
