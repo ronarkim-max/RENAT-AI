@@ -1,5 +1,8 @@
 # 현재 작업 — 2026-12-11 (외부 성과 우선 개편)
 
+## 2026-12-12 — 외부 성과 흡수 우선 재정렬 (최신 사용자 지시)
+[AGENTS](AGENTS.md)와 [병목별 적용 지도](research/development-plan/TECHNOLOGY_PORTFOLIO.md#2026-12-12--병목-재정렬-외부-성과-흡수와-잔여-연구)를 우선한다. 진행 중인 유효 연구를 보존하되 반복 자체 학습/구현의 다음 안전한 경계에서 공개 통합 구현·가중치·데이터·레시피 등으로 대체·가속할 수 있는지 판단하고 실제 흡수/융합으로 전환한다. 모델 크기 자체보다 실제 창작 지능·품질 대비 총자원·일반화·독자성. Claude/Codex의 활성 브랜치에서 오래된 Clean Start 지침을 사용하지 않는다. 별도 시스템/고정 연구 목록/새 승인 없음. 기존 지각 [PR #2](https://github.com/ronarkim-max/RENAT-AI/pull/2), 예술 판단 [PR #4](https://github.com/ronarkim-max/RENAT-AI/pull/4)는 목표 및 참고 자료이며 방법은 근거로 선택한다.
+
 ## 2026-12-12 — Sculta 계열 및 다매체 AI-native 효율 연구 반영
 [외부 기술 조사·구체적 적용](research/development-plan/TECHNOLOGY_PORTFOLIO.md#2026-12-12--ai-native-표현-최적화와-극한-지능시스템-압축-sculta-계열)와 [Table 공개 기술 포트폴리오](https://github.com/ronarkim-max/Renat-table-v2/blob/f38993c031805cd179b55c05be5008a776822b32/docs/TECHNOLOGY_PORTFOLIO.md)를 확인하고 나열된 각 프로젝트·논문·선행 결합의 원본/소스/공개 데이터·학습 레시피·벤치·실패·권리를 더 깊게 조사하라. 현재 진행/완료/로컬 작업 확인, 기존 compiler/ABI/API에서 표현·참조·부분 관측/반환 타입의 작은 개선을 우선 검토하고 실제 병목에 필요한 기술만 통합. 기존 external-first 원칙, 가중치/시스템 구분, 극한 경량화/독자 AI/특화 프론티어 목표 유지. 공개 미시 정책 증류 및 기존 탐색/실행/학습 결합 사례는 실제 잔여 필요성·자원/권리 근거가 있을 때만 적용. 기술 목록 전체 구현/설치 지시 아님. 잠금 평가, 공통 계약, 현행 승인 불변.
 
