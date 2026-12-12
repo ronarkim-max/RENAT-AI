@@ -7,7 +7,7 @@ from time import perf_counter
 
 import numpy as np
 
-from genesis import art_perception as eyes
+from genesis import art_order, art_perception as eyes
 
 
 def read(p):
@@ -39,7 +39,27 @@ def observe(src):
     return meta,audio,frames,d,req
 
 
-def run(src,dest,detail=None):
+def witnesses(original, coarse, req, directory):
+    def check(ok, message):
+        if not ok:
+            raise ValueError(message)
+    w = read(directory/"odd.json")
+    times = np.asarray(req["times"])
+    check(times.shape==(64,) and np.isfinite(times).all() and times.min()>=0 and times.max()<24
+          and np.all(np.diff(times)>0) and np.array_equal(times*16 % 16, np.arange(64)%16),
+          "invalid schedule")
+    check(w["stamp"] == original["stamp"] and w["camera"] == original["frames"]["camera"]
+          and w["times"] == req["times"][1::2] and w["frames"]==32
+          and req["hash"]==w["stamp"]["hash"] and req["revision"]==w["stamp"]["revision"],
+          "witness not tied to the original request")
+    odd = load(directory/"odd.rgba",w["hash"],np.uint8,(32,100,160,4))
+    x = np.empty((64,100,160,4),np.uint8)
+    x[::2] = coarse[(times[::2]*8).astype(int)]
+    x[1::2] = odd
+    return x
+
+
+def run(src,dest,detail=None,witness=None):
     start = perf_counter()
     meta,audio,frames,d,req = observe(src)
     if detail is None:
@@ -47,6 +67,8 @@ def run(src,dest,detail=None):
         write(dest/"request.json",req)
         print(req["selected"],d["timing"])
         return
+    if witness is None:
+        raise ValueError("a separate interstitial witness is required for detailed observations")
     fine = read(detail/"detail.json")
     if (req!=read(dest/"request.json") or req["times"]!=fine["times"]
             or fine["camera"]!={**meta["frames"]["camera"],"width":384,"height":240}
@@ -54,9 +76,11 @@ def run(src,dest,detail=None):
             or meta["stamp"]!=fine["stamp"]):
         raise ValueError("detail not tied to request")
     zoom = load(detail/"detail.rgba",fine["hash"],np.uint8,(64,240,384,4))
+    reference = witnesses(meta,frames,req,witness)
     checked = eyes.confirm(d,frames,zoom)
     notes = {k:v.tolist() if isinstance(v,np.ndarray) else v for k,v in d.items()}
     try:
+        binding = art_order.verify(reference,zoom)
         plans = eyes.alternatives(d,checked,audio,meta["quality"])
         opposition = eyes.voice(d,checked,intent="fracture").tolist()
     except eyes.InsufficientEvidence as e:
@@ -65,7 +89,7 @@ def run(src,dest,detail=None):
     for p in plans:
         p.update(base=meta["token"],lead=meta["digests"]["lead"],original=meta["digests"])
         write(dest/(p["arm"]+".json"),p)
-    record = dict(observations=notes,detail=checked,opposition=opposition,
+    record = dict(observations=notes,temporal_binding=binding,detail=checked,opposition=opposition,
                   comparisons=plans,processing_s=round(perf_counter()-start,5))
     write(dest/"critique.json",record)
     print(checked,plans[1]["levels"])
@@ -76,4 +100,5 @@ if __name__=="__main__":
     p.add_argument("src",type=Path)
     p.add_argument("dest",type=Path)
     p.add_argument("--detail",type=Path)
+    p.add_argument("--witness",type=Path)
     run(**vars(p.parse_args()))
