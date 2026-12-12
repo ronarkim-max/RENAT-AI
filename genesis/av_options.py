@@ -13,7 +13,7 @@ ARCH = "genesis-av-options/0.1"
 PERMS = np.array(list(permutations(range(4))))
 
 
-def retrieve(visual, heard):
+def retrieve_codes(visual, heard):
     """Three acoustic symbols per question from the measured support only."""
     if (visual.ndim != 4 or visual.shape[1:] != (16, 2, 4)
             or heard.shape != (len(visual), 7, 4) or not len(visual)
@@ -22,6 +22,11 @@ def retrieve(visual, heard):
         raise ValueError("bad observed signals")
     indices = PATHS[path_scores(normalize(visual)[0]).argmax(-1)]
     codes = heard.argmax(-1)[np.arange(len(visual))[:, None, None], indices]
+    return codes
+
+
+def retrieve(visual, heard):
+    codes = retrieve_codes(visual, heard)
     return np.eye(4)[codes].reshape(len(codes), 9, 12)
 
 
@@ -60,6 +65,76 @@ class Options:
             raise ValueError("bad gradient")
         self.heads.adam_step(grad, lr=.008)
         return loss
+
+
+def compile_choices(model: Options) -> bytes:
+    """Snapshot four top-1 choices per discrete (left, centre, right) input.
+
+    This is only the four-head, pointwise inference path. Keep the parent for
+    logits, training or continuous inputs. Recompile after changing weights.
+    """
+    triples = np.indices((4, 4, 4)).reshape(3, 64).T
+    x = np.eye(4)[triples].reshape(64, 1, 12)
+    scores = model.forward(np.repeat(x, 9, axis=1))
+    if not np.isfinite(scores).all():
+        raise ValueError("non-finite predictions")
+    ordered = np.sort(scores, axis=-1)
+    if np.any(ordered[..., -1] - ordered[..., -2] <= 1e-10):
+        raise ValueError("uncertain top-1 ordering")
+    choice = scores.argmax(-1)
+    if not (choice == choice[..., :1]).all():
+        raise ValueError("position-dependent prediction")
+    return (choice[..., 0] @ np.array([1, 4, 16, 64])).astype(np.uint8).tobytes()
+
+
+def predict_codes(book: bytes, codes: np.ndarray) -> np.ndarray:
+    """Look up measured integer triples from retrieve_codes, never round to a class."""
+    if (not isinstance(book, bytes) or len(book) != 64 or codes.ndim != 3 or not len(codes)
+            or codes.shape[1:] != (9, 3) or codes.dtype.kind not in "iu"
+            or np.any(codes < 0) or np.any(codes >= 4)):
+        raise ValueError("invalid table or measured codes")
+    keys = codes[..., 0] * 16 + codes[..., 1] * 4 + codes[..., 2]
+    packed = np.frombuffer(book, dtype=np.uint8)[keys]
+    return (packed[:, None, :] >> np.array([0, 2, 4, 6], dtype=np.uint8)[None, :, None]) & 3
+
+
+class TimbreNames(NamedTuple):
+    """Per-work bijection. Use only where the *set* of rules is label-exchangeable."""
+    renamed: np.ndarray
+    original: np.ndarray
+
+    def encode(self, labels):
+        return self._map(labels, self.renamed)
+
+    def decode(self, labels):
+        return self._map(labels, self.original)
+
+    @staticmethod
+    def _map(labels, table):
+        if (labels.ndim != 3 or len(labels) != len(table) or labels.dtype.kind not in "iu"
+                or np.any(labels < 0) or np.any(labels >= 4)):
+            raise ValueError("expected batched timbre codes")
+        return table[np.arange(len(table))[:, None, None], labels]
+
+
+def timbre_names(codes: np.ndarray) -> TimbreNames:
+    """Name timbres by first occurrence in measured context, centre first.
+
+    No target or query audio is used. Unheard codes keep relative index order.
+    An optional training and inference transform, not a compatible change to the
+    interpretation of an existing weight file. Never use it for ordered values.
+    """
+    if (codes.ndim != 3 or not len(codes) or codes.shape[1:] != (9, 3)
+            or codes.dtype.kind not in "iu" or np.any(codes < 0) or np.any(codes >= 4)):
+        raise ValueError("invalid measured codes")
+    if not (codes[:, :, 1] == codes[:, :1, 1]).all():
+        raise ValueError("expected one shared centre per work")
+    ordered = codes[:, :, [1, 0, 2]].reshape(len(codes), -1)
+    all_codes = np.broadcast_to(np.arange(4), (len(codes), 4))
+    present = np.concatenate((ordered, all_codes), axis=1)
+    first = (present[..., None] == np.arange(4)).argmax(1)
+    original = first.argsort(1)
+    return TimbreNames(original.argsort(1), original)
 
 
 class Completion(NamedTuple):
