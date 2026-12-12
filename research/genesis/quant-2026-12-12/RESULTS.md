@@ -1,0 +1,36 @@
+# Quantization Pareto results (preliminary, 12-12 18:20)
+
+Measured on GTX 1660S 6 GB with llama.cpp b12977, greedy, one run per condition. Full log: `results/39419-41xx-*`.
+
+| Format | Size (GB) | pp512 tok/s | tg128 tok/s | ppl-dev | Locked V2 D score | D valid rate | probe v1 | probe v2 |
+|---|---|---|---|---|---|---|---|---|
+| Q8_0 | 4.61 | 261 | 48.7 | 1.994 ± .026 | 0.073 | 0.167 | 0.925 | 0.942 |
+| Q6_K | 3.56 | 277 | 57.9 | 1.980 ± .025 | 0.158 | 0.250 | 0.975 | 0.958 |
+| Q5_K_M | 3.18 | 272 | 66.2 | 1.952 ± .024 | 0.164 | 0.278 | 0.925 | 0.942 |
+| Q4_K_M (ours, imatrix) | 2.82 | 274 | 71.3 | 1.961 ± .025 | 0.154 | 0.278 | 0.900 | 0.917 |
+| IQ4_XS | 2.62 | 272 | 74.2 | 2.025 ± .027 | 0.091 | 0.194 | 1.000 | 0.942 |
+| Q3_K_M | 2.35 | 272 | 64.2 | 1.932 ± .023 | 0.158 | 0.278 | 1.000 | 0.958 |
+| IQ3_XXS | 1.95 | — | — | — | — | — | — | — |
+| Q2_K | 2.02 | 251 | 68.1 | 1.901 ± .022 | **0.008** | 0.028 | 0.775 | 0.858 |
+| Official Q4_K_M (OFF, in production) | 3.03 | 272 | 69.1 | 2.036 ± .027 | same-day 5031 pending | | | |
+
+## Interpretation (preliminary)
+- **ppl-dev cannot tell the formats apart.**
+  - Every format sits around 1.90–2.04, and Q2_K comes out lowest.
+  - The dev text (curriculum and law-task style) is so formulaic that perplexity is a poor quality proxy here.
+  - Do not use ppl to judge.
+- **Locked V2 D varies widely from run to run.**
+  - Q8_0 (closest to F16) scored lowest among the usable formats at 0.073, while Q3_K_M scored 0.158.
+  - A single greedy run on 36 cases cannot resolve differences of about 0.08.
+  - Only Q2_K is a clear collapse: 0.008, valid 1/36, probe v1 −0.15.
+- **Speed:** generation is fastest at Q4_K_M/IQ4_XS (71–74 tok/s). Q8_0 is slow (48.7) because of memory bandwidth.
+- **IQ3_XXS:** the quantize output file has an invalid header (`invalid magic`), so it was not measured. Needs a re-quantize.
+- **T3v3 adapter survival:** cannot be measured. The adapter has tensor-name compatibility issues with our conversion (F-028).
+
+## Verdict (per the pre-registration; final after the same-day OFF D comparison)
+- **Candidate:** Q3_K_M (2.35 GB). It is 22% smaller than OFF, with probe v1/v2 drops ≤ 0 and D not lower (0.158 vs Q4 runs 0.15).
+  - The paired comparison against same-day OFF D (5031) and the T3v3 condition are still missing, so it is not adopted yet.
+- **Rejected:** Q2_K (collapse).
+- **Lessons and next steps:**
+  - Measure the quality of a low-bit format with repeats (seeds or temperature) or paired comparisons, not a single greedy run.
+  - These results carry straight over to choosing the 9B quantization. Starting with 9B at Q4_K_M; if needed, measure Q3_K_M (estimated 4.5 GB for 9B) for full GPU offload.
