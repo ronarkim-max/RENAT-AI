@@ -1,0 +1,7618 @@
+{
+  "scope": "development only. No preference, professional or originality ratings.",
+  "scenes": [
+    {
+      "index": 0,
+      "family": "prism",
+      "target_frames": 0,
+      "source_lag": 5,
+      "arms": {
+        "A": {
+          "head": {
+            "workId": "study-e83a4e246825b240",
+            "branch": "main",
+            "revision": 1,
+            "hash": "3613db9797764bd0812442fb0ce070b0cff1474085201b9e4a1e85ef498fcd23"
+          },
+          "base": {
+            "workId": "study-e83a4e246825b240",
+            "branch": "main",
+            "revision": 1,
+            "hash": "3613db9797764bd0812442fb0ce070b0cff1474085201b9e4a1e85ef498fcd23"
+          },
+          "media": {
+            "score": "e83a4e246825b240532ef2ff270a145f5e6ad3d00aa15590dd05f62bffe77c82",
+            "edit": null,
+            "wav": "c625bf0a2d7f46f2f20ad9fa763045a2c5d395ea78d45232776f5f7029107918",
+            "rgb": "bd625767f618d0a40ff328c6da7a5f9fcc4e103b064b6d616306cccd4b03b3e1"
+          },
+          "sound": {
+            "sr": 48000,
+            "channels": 2,
+            "bits": 16,
+            "engine": "rust",
+            "batchPeakError": 2.9050623684412358e-08,
+            "clipped": 0,
+            "seconds": 16,
+            "integrated_lufs": -18.85,
+            "silent_blocks": 0,
+            "sample_peak_dbfs": -5.65,
+            "true_peak_dbtp": -5.65,
+            "samples_at_or_over_full_scale": 0,
+            "dc_offset": [
+              1.03e-06,
+              1.03e-06
+            ],
+            "lr_correlation": 0.469
+          },
+          "screen": {
+            "view": "eye",
+            "width": 160,
+            "height": 160,
+            "frames": 384,
+            "fps": 24,
+            "format": "rgb24",
+            "visibleFrames": 384,
+            "camera": [
+              0.6,
+              0.5
+            ]
+          },
+          "ms": {
+            "throughAudio": 6617,
+            "raster": 5252,
+            "total": 12580
+          },
+          "replay": {
+            "reopened": true,
+            "sameWav": true,
+            "undoRedo": null
+          },
+          "change": [],
+          "sensed": {
+            "direct": 5,
+            "learned": 5,
+            "match": 0.93264,
+            "separation": 0.691673,
+            "logit_margin": 6.344809,
+            "reasons": [],
+            "lag": 5
+          },
+          "events": {
+            "total": 27,
+            "paired": 2,
+            "anchors": [
+              [
+                135,
+                135,
+                135
+              ],
+              [
+                247,
+                247,
+                247
+              ]
+            ],
+            "sound_edges": [
+              18,
+              30,
+              38,
+              55,
+              62,
+              77,
+              90,
+              102,
+              103,
+              118,
+              130,
+              135,
+              143,
+              166,
+              182,
+              198,
+              207,
+              218,
+              242,
+              247,
+              258,
+              266,
+              279,
+              288,
+              303,
+              322,
+              329,
+              341
+            ],
+            "picture_edges": [
+              23,
+              35,
+              43,
+              60,
+              67,
+              82,
+              95,
+              107,
+              123,
+              135,
+              140,
+              148,
+              171,
+              187,
+              203,
+              212,
+              223,
+              247,
+              252,
+              263,
+              271,
+              284,
+              293,
+              308,
+              327,
+              334,
+              346
+            ]
+          }
+        },
+        "B": {
+          "head": {
+            "workId": "study-e83a4e246825b240",
+            "branch": "main",
+            "revision": 2,
+            "hash": "9543def46bf975d6fe1181270b0561cd52383f78b8a5b96d6c3cda9c37e68963"
+          },
+          "base": {
+            "workId": "study-e83a4e246825b240",
+            "branch": "main",
+            "revision": 1,
+            "hash": "3613db9797764bd0812442fb0ce070b0cff1474085201b9e4a1e85ef498fcd23"
+          },
+          "media": {
+            "score": "e83a4e246825b240532ef2ff270a145f5e6ad3d00aa15590dd05f62bffe77c82",
+            "edit": "b76ffdb12251237730667366203bdd1afa05ad16573ea426d66e7d9c433ca46b",
+            "wav": "50101bec54d76c96dc915807cf4faacd6bc3f434f6030e9dfd7e5c92285487e5",
+            "rgb": "bd625767f618d0a40ff328c6da7a5f9fcc4e103b064b6d616306cccd4b03b3e1"
+          },
+          "sound": {
+            "sr": 48000,
+            "channels": 2,
+            "bits": 16,
+            "engine": "rust",
+            "batchPeakError": 2.9790809263907647e-08,
+            "clipped": 0,
+            "seconds": 16,
+            "integrated_lufs": -16,
+            "silent_blocks": 0,
+            "sample_peak_dbfs": -2.8,
+            "true_peak_dbtp": -2.8,
+            "samples_at_or_over_full_scale": 0,
+            "dc_offset": [
+              1.43e-06,
+              1.43e-06
+            ],
+            "lr_correlation": 0.469
+          },
+          "screen": {
+            "view": "eye",
+            "width": 160,
+            "height": 160,
+            "frames": 384,
+            "fps": 24,
+            "format": "rgb24",
+            "visibleFrames": 384,
+            "camera": [
+              0.6,
+              0.5
+            ]
+          },
+          "ms": {
+            "throughAudio": 7177,
+            "raster": 5245,
+            "total": 13192
+          },
+          "replay": {
+            "reopened": true,
+            "sameWav": true,
+            "undoRedo": true
+          },
+          "change": [
+            {
+              "op": "setParam",
+              "node": "house",
+              "param": "gain",
+              "value": 0.833011986
+            }
+          ],
+          "sensed": {
+            "direct": 5,
+            "learned": 5,
+            "match": 0.93264,
+            "separation": 0.691673,
+            "logit_margin": 6.332229,
+            "reasons": [],
+            "lag": 5
+          },
+          "events": {
+            "total": 27,
+            "paired": 2,
+            "anchors": [
+              [
+                135,
+                135,
+                135
+              ],
+              [
+                247,
+                247,
+                247
+              ]
+            ],
+            "sound_edges": [
+              18,
+              30,
+              38,
+              55,
+              62,
+              77,
+              90,
+              102,
+              103,
+              118,
+              130,
+              135,
+              143,
+              166,
+              182,
+              198,
+              207,
+              218,
+              242,
+              247,
+              258,
+              266,
+              279,
+              288,
+              303,
+              322,
+              329,
+              341
+            ],
+            "picture_edges": [
+              23,
+              35,
+              43,
+              60,
+              67,
+              82,
+              95,
+              107,
+              123,
+              135,
+              140,
+              148,
+              171,
+              187,
+              203,
+              212,
+              223,
+              247,
+              252,
+              263,
+              271,
+              284,
+              293,
+              308,
+              327,
+              334,
+              346
+            ]
+          }
+        },
+        "C": {
+          "head": {
+            "workId": "study-e83a4e246825b240",
+            "branch": "main",
+            "revision": 2,
+            "hash": "bd3ad84eaa86e8895bc25c878c40303dee4816b2498870aeb1f3cc888f8f065f"
+          },
+          "base": {
+            "workId": "study-e83a4e246825b240",
+            "branch": "main",
+            "revision": 1,
+            "hash": "3613db9797764bd0812442fb0ce070b0cff1474085201b9e4a1e85ef498fcd23"
+          },
+          "media": {
+            "score": "e83a4e246825b240532ef2ff270a145f5e6ad3d00aa15590dd05f62bffe77c82",
+            "edit": "6d3aa9b309fc3387e2407b36f9ab54e71291f281dbf1bb45637f824e2f730998",
+            "wav": "50101bec54d76c96dc915807cf4faacd6bc3f434f6030e9dfd7e5c92285487e5",
+            "rgb": "1962ae33adae0cab10264c1c8cd4bcf7acee7681599d4a6a7c62eac2652ea099"
+          },
+          "sound": {
+            "sr": 48000,
+            "channels": 2,
+            "bits": 16,
+            "engine": "rust",
+            "batchPeakError": 2.9790809263907647e-08,
+            "clipped": 0,
+            "seconds": 16,
+            "integrated_lufs": -16,
+            "silent_blocks": 0,
+            "sample_peak_dbfs": -2.8,
+            "true_peak_dbtp": -2.8,
+            "samples_at_or_over_full_scale": 0,
+            "dc_offset": [
+              1.43e-06,
+              1.43e-06
+            ],
+            "lr_correlation": 0.469
+          },
+          "screen": {
+            "view": "eye",
+            "width": 160,
+            "height": 160,
+            "frames": 384,
+            "fps": 24,
+            "format": "rgb24",
+            "visibleFrames": 384,
+            "camera": [
+              0.6,
+              0.5
+            ]
+          },
+          "ms": {
+            "throughAudio": 8738,
+            "raster": 5773,
+            "total": 15236
+          },
+          "replay": {
+            "reopened": true,
+            "sameWav": true,
+            "undoRedo": true
+          },
+          "change": [
+            {
+              "op": "setParam",
+              "node": "house",
+              "param": "gain",
+              "value": 0.833011986
+            },
+            {
+              "op": "setParam",
+              "node": "lag",
+              "param": "delay_s",
+              "value": 0.125
+            }
+          ],
+          "sensed": {
+            "direct": 0,
+            "learned": 0,
+            "match": 0.932775,
+            "separation": 0.814548,
+            "logit_margin": 6.335487,
+            "reasons": [],
+            "lag": 0
+          },
+          "events": {
+            "total": 27,
+            "paired": 27,
+            "anchors": [
+              [
+                18,
+                18,
+                18
+              ],
+              [
+                30,
+                30,
+                30
+              ],
+              [
+                38,
+                38,
+                38
+              ],
+              [
+                55,
+                55,
+                55
+              ],
+              [
+                62,
+                62,
+                62
+              ],
+              [
+                77,
+                77,
+                77
+              ],
+              [
+                90,
+                90,
+                90
+              ],
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                118,
+                118,
+                118
+              ],
+              [
+                130,
+                130,
+                130
+              ],
+              [
+                135,
+                135,
+                135
+              ],
+              [
+                143,
+                143,
+                143
+              ],
+              [
+                166,
+                166,
+                166
+              ],
+              [
+                182,
+                182,
+                182
+              ],
+              [
+                198,
+                198,
+                198
+              ],
+              [
+                207,
+                207,
+                207
+              ],
+              [
+                218,
+                218,
+                218
+              ],
+              [
+                242,
+                242,
+                242
+              ],
+              [
+                247,
+                247,
+                247
+              ],
+              [
+                258,
+                258,
+                258
+              ],
+              [
+                266,
+                266,
+                266
+              ],
+              [
+                279,
+                279,
+                279
+              ],
+              [
+                288,
+                288,
+                288
+              ],
+              [
+                303,
+                303,
+                303
+              ],
+              [
+                322,
+                322,
+                322
+              ],
+              [
+                329,
+                329,
+                329
+              ],
+              [
+                341,
+                341,
+                341
+              ]
+            ],
+            "sound_edges": [
+              18,
+              30,
+              38,
+              55,
+              62,
+              77,
+              90,
+              102,
+              103,
+              118,
+              130,
+              135,
+              143,
+              166,
+              182,
+              198,
+              207,
+              218,
+              242,
+              247,
+              258,
+              266,
+              279,
+              288,
+              303,
+              322,
+              329,
+              341
+            ],
+            "picture_edges": [
+              18,
+              30,
+              38,
+              55,
+              62,
+              77,
+              90,
+              102,
+              118,
+              130,
+              135,
+              143,
+              166,
+              182,
+              198,
+              207,
+              218,
+              242,
+              247,
+              258,
+              266,
+              279,
+              288,
+              303,
+              322,
+              329,
+              341
+            ]
+          }
+        },
+        "D": {
+          "head": {
+            "workId": "study-e83a4e246825b240",
+            "branch": "main",
+            "revision": 2,
+            "hash": "3285e9aa3d1f499c0f92a06ca6ff6d6c1670543aee6a39c045731bd52ab78670"
+          },
+          "base": {
+            "workId": "study-e83a4e246825b240",
+            "branch": "main",
+            "revision": 1,
+            "hash": "3613db9797764bd0812442fb0ce070b0cff1474085201b9e4a1e85ef498fcd23"
+          },
+          "media": {
+            "score": "e83a4e246825b240532ef2ff270a145f5e6ad3d00aa15590dd05f62bffe77c82",
+            "edit": "6c51e6b3756b008fd2d1357c22f9cf381380afa44eb0b4e43c09441bb61cf537",
+            "wav": "adb574c57b79a53deca6f35ef3ab5ad2179c9c72968f3a207b5c903562d8e554",
+            "rgb": "7562c988f29cff531f069baa9ba776c78fb730d9b55d2bba834b2fed16fc17de"
+          },
+          "sound": {
+            "sr": 48000,
+            "channels": 2,
+            "bits": 16,
+            "engine": "rust",
+            "batchPeakError": 2.9793506106656764e-08,
+            "clipped": 0,
+            "seconds": 16,
+            "integrated_lufs": -15.6,
+            "silent_blocks": 0,
+            "sample_peak_dbfs": -2.61,
+            "true_peak_dbtp": -2.6,
+            "samples_at_or_over_full_scale": 0,
+            "dc_offset": [
+              1.53e-06,
+              1.53e-06
+            ],
+            "lr_correlation": 0.515
+          },
+          "screen": {
+            "view": "eye",
+            "width": 160,
+            "height": 160,
+            "frames": 384,
+            "fps": 24,
+            "format": "rgb24",
+            "visibleFrames": 384,
+            "camera": [
+              0.6,
+              0.5
+            ]
+          },
+          "ms": {
+            "throughAudio": 7168,
+            "raster": 5466,
+            "total": 13510
+          },
+          "replay": {
+            "reopened": true,
+            "sameWav": true,
+            "undoRedo": true
+          },
+          "change": [
+            {
+              "op": "pinModule",
+              "pin": {
+                "id": "renat.prim.to_control",
+                "version": "0.1.1",
+                "hash": "37d39c4864bf6a55c18ef0dee5628099407e7fc3b1353f0132cbaa90f5901bfe",
+                "runtime": "native"
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "listen",
+                "module": "37d39c4864bf6a55c18ef0dee5628099407e7fc3b1353f0132cbaa90f5901bfe",
+                "label": "listen",
+                "params": {
+                  "mode": "rms"
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 0,
+                  "y": 74
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "memory",
+                "module": "022ceecabfaf6aae598f68b565ec13978b1084325f5a1520c6b340be723c5603",
+                "label": "memory",
+                "params": {
+                  "time_s": 0.055,
+                  "fall_s": 0.21
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 248,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "op": "pinModule",
+              "pin": {
+                "id": "renat.prim.map_range",
+                "version": "0.1.0",
+                "hash": "1b4cbd5afea2f4931465b737d0ac7c6517e84ceed9eec37380d13f275002e5d9",
+                "runtime": "native"
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "relief",
+                "module": "1b4cbd5afea2f4931465b737d0ac7c6517e84ceed9eec37380d13f275002e5d9",
+                "label": "relief",
+                "params": {
+                  "in_min": 0,
+                  "in_max": 0.28,
+                  "out_min": 0,
+                  "out_max": 0.047
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 496,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "rebound",
+                "module": "1b4cbd5afea2f4931465b737d0ac7c6517e84ceed9eec37380d13f275002e5d9",
+                "label": "rebound",
+                "params": {
+                  "in_min": 0,
+                  "in_max": 0.047,
+                  "out_min": 0,
+                  "out_max": 0.36
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 0,
+                  "y": 148
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "trace",
+                "module": "c252d3b376db1629d713dea85d291a9843163becb02275c4b0de0226dcd7e8c6",
+                "label": "trace",
+                "params": {
+                  "delay_s": 0.25,
+                  "feedback": 0.18,
+                  "mix": 1,
+                  "max_delay_s": 0.6
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 248,
+                  "y": 74
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "returnGain",
+                "module": "71db64c4290498c0adae82007ae299d8871bb5f0fb43f10bf5b56ea5f2bea7dc",
+                "label": "returnGain",
+                "params": {},
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 496,
+                  "y": 74
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "answer",
+                "module": "c252d3b376db1629d713dea85d291a9843163becb02275c4b0de0226dcd7e8c6",
+                "label": "answer",
+                "params": {
+                  "delay_s": 0.25,
+                  "feedback": 0.1,
+                  "mix": 1,
+                  "max_delay_s": 0.4
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 0,
+                  "y": 0
+                },
+                "domain": "audio"
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "roomTone",
+                "module": "96617338a2192179bd66f59a506cd52d8f8262fab0db9a05a34c2be355305a0c",
+                "label": "roomTone",
+                "params": {
+                  "op": "mul"
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 744,
+                  "y": 0
+                },
+                "domain": "audio"
+              }
+            },
+            {
+              "op": "setParam",
+              "node": "house",
+              "param": "gain",
+              "value": 0.833011986
+            },
+            {
+              "op": "setParam",
+              "node": "lag",
+              "param": "delay_s",
+              "value": 0.125
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_bell_out_listen_in",
+                "from": {
+                  "node": "bell",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "listen",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_listen_out_memory_in",
+                "from": {
+                  "node": "listen",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "memory",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_memory_out_relief_in",
+                "from": {
+                  "node": "memory",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "relief",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_relief_out_eye_swell",
+                "from": {
+                  "node": "relief",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "eye",
+                  "port": "swell"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_rebound_out_trace_in",
+                "from": {
+                  "node": "rebound",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "trace",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_trace_out_returnGain_in",
+                "from": {
+                  "node": "trace",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "returnGain",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_bell_out_answer_in",
+                "from": {
+                  "node": "bell",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "answer",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_returnGain_out_roomTone_b",
+                "from": {
+                  "node": "returnGain",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "roomTone",
+                  "port": "b"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_answer_out_roomTone_a",
+                "from": {
+                  "node": "answer",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "roomTone",
+                  "port": "a"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_roomTone_out_glassL_in5",
+                "from": {
+                  "node": "roomTone",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "glassL",
+                  "port": "in5"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_roomTone_out_glassR_in5",
+                "from": {
+                  "node": "roomTone",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "glassR",
+                  "port": "in5"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_eye_swell_now_rebound_in",
+                "from": {
+                  "node": "eye",
+                  "port": "swell_now"
+                },
+                "to": {
+                  "node": "rebound",
+                  "port": "in"
+                }
+              }
+            }
+          ],
+          "sensed": {
+            "direct": 0,
+            "learned": 0,
+            "match": 0.917927,
+            "separation": 0.814066,
+            "logit_margin": 6.25093,
+            "reasons": [],
+            "lag": 0
+          },
+          "events": {
+            "total": 27,
+            "paired": 27,
+            "anchors": [
+              [
+                18,
+                18,
+                18
+              ],
+              [
+                30,
+                30,
+                30
+              ],
+              [
+                38,
+                38,
+                38
+              ],
+              [
+                55,
+                55,
+                55
+              ],
+              [
+                62,
+                62,
+                62
+              ],
+              [
+                77,
+                77,
+                77
+              ],
+              [
+                90,
+                90,
+                90
+              ],
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                118,
+                118,
+                118
+              ],
+              [
+                130,
+                130,
+                130
+              ],
+              [
+                135,
+                135,
+                135
+              ],
+              [
+                143,
+                143,
+                143
+              ],
+              [
+                166,
+                166,
+                166
+              ],
+              [
+                182,
+                182,
+                182
+              ],
+              [
+                198,
+                198,
+                198
+              ],
+              [
+                207,
+                207,
+                207
+              ],
+              [
+                218,
+                218,
+                218
+              ],
+              [
+                242,
+                242,
+                242
+              ],
+              [
+                247,
+                247,
+                247
+              ],
+              [
+                258,
+                258,
+                258
+              ],
+              [
+                266,
+                266,
+                266
+              ],
+              [
+                279,
+                279,
+                279
+              ],
+              [
+                288,
+                288,
+                288
+              ],
+              [
+                303,
+                303,
+                303
+              ],
+              [
+                322,
+                322,
+                322
+              ],
+              [
+                329,
+                329,
+                329
+              ],
+              [
+                341,
+                341,
+                341
+              ]
+            ],
+            "sound_edges": [
+              18,
+              30,
+              38,
+              55,
+              62,
+              77,
+              90,
+              102,
+              103,
+              118,
+              130,
+              135,
+              143,
+              166,
+              182,
+              198,
+              207,
+              218,
+              224,
+              242,
+              247,
+              258,
+              266,
+              279,
+              288,
+              303,
+              322,
+              329,
+              341,
+              347
+            ],
+            "picture_edges": [
+              18,
+              30,
+              38,
+              55,
+              62,
+              77,
+              90,
+              102,
+              118,
+              130,
+              135,
+              143,
+              166,
+              182,
+              198,
+              207,
+              218,
+              242,
+              247,
+              258,
+              266,
+              279,
+              288,
+              303,
+              322,
+              329,
+              341
+            ]
+          }
+        },
+        "cut": {
+          "head": {
+            "workId": "study-e83a4e246825b240",
+            "branch": "main",
+            "revision": 2,
+            "hash": "1d2e3505e0010cd7e5e8c98c2670f6faef368d9d4b3117d04f6d8cfadc7d764d"
+          },
+          "base": {
+            "workId": "study-e83a4e246825b240",
+            "branch": "main",
+            "revision": 1,
+            "hash": "3613db9797764bd0812442fb0ce070b0cff1474085201b9e4a1e85ef498fcd23"
+          },
+          "media": {
+            "score": "e83a4e246825b240532ef2ff270a145f5e6ad3d00aa15590dd05f62bffe77c82",
+            "edit": "9d71edb12c48909788e9e0005c96a65dde5972cb782bbafe544cc08dae653a21",
+            "wav": "50101bec54d76c96dc915807cf4faacd6bc3f434f6030e9dfd7e5c92285487e5",
+            "rgb": "7562c988f29cff531f069baa9ba776c78fb730d9b55d2bba834b2fed16fc17de"
+          },
+          "sound": {
+            "sr": 48000,
+            "channels": 2,
+            "bits": 16,
+            "engine": "rust",
+            "batchPeakError": 2.9790809263907647e-08,
+            "clipped": 0,
+            "seconds": 16,
+            "integrated_lufs": -16,
+            "silent_blocks": 0,
+            "sample_peak_dbfs": -2.8,
+            "true_peak_dbtp": -2.8,
+            "samples_at_or_over_full_scale": 0,
+            "dc_offset": [
+              1.43e-06,
+              1.43e-06
+            ],
+            "lr_correlation": 0.469
+          },
+          "screen": {
+            "view": "eye",
+            "width": 160,
+            "height": 160,
+            "frames": 384,
+            "fps": 24,
+            "format": "rgb24",
+            "visibleFrames": 384,
+            "camera": [
+              0.6,
+              0.5
+            ]
+          },
+          "ms": {
+            "throughAudio": 7023,
+            "raster": 5472,
+            "total": 13349
+          },
+          "replay": {
+            "reopened": true,
+            "sameWav": true,
+            "undoRedo": true
+          },
+          "change": [
+            {
+              "op": "pinModule",
+              "pin": {
+                "id": "renat.prim.to_control",
+                "version": "0.1.1",
+                "hash": "37d39c4864bf6a55c18ef0dee5628099407e7fc3b1353f0132cbaa90f5901bfe",
+                "runtime": "native"
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "listen",
+                "module": "37d39c4864bf6a55c18ef0dee5628099407e7fc3b1353f0132cbaa90f5901bfe",
+                "label": "listen",
+                "params": {
+                  "mode": "rms"
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 0,
+                  "y": 74
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "memory",
+                "module": "022ceecabfaf6aae598f68b565ec13978b1084325f5a1520c6b340be723c5603",
+                "label": "memory",
+                "params": {
+                  "time_s": 0.055,
+                  "fall_s": 0.21
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 248,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "op": "pinModule",
+              "pin": {
+                "id": "renat.prim.map_range",
+                "version": "0.1.0",
+                "hash": "1b4cbd5afea2f4931465b737d0ac7c6517e84ceed9eec37380d13f275002e5d9",
+                "runtime": "native"
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "relief",
+                "module": "1b4cbd5afea2f4931465b737d0ac7c6517e84ceed9eec37380d13f275002e5d9",
+                "label": "relief",
+                "params": {
+                  "in_min": 0,
+                  "in_max": 0.28,
+                  "out_min": 0,
+                  "out_max": 0.047
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 496,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "rebound",
+                "module": "1b4cbd5afea2f4931465b737d0ac7c6517e84ceed9eec37380d13f275002e5d9",
+                "label": "rebound",
+                "params": {
+                  "in_min": 0,
+                  "in_max": 0.047,
+                  "out_min": 0,
+                  "out_max": 0.36
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 0,
+                  "y": 148
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "trace",
+                "module": "c252d3b376db1629d713dea85d291a9843163becb02275c4b0de0226dcd7e8c6",
+                "label": "trace",
+                "params": {
+                  "delay_s": 0.25,
+                  "feedback": 0.18,
+                  "mix": 1,
+                  "max_delay_s": 0.6
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 248,
+                  "y": 74
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "returnGain",
+                "module": "71db64c4290498c0adae82007ae299d8871bb5f0fb43f10bf5b56ea5f2bea7dc",
+                "label": "returnGain",
+                "params": {},
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 496,
+                  "y": 74
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "answer",
+                "module": "c252d3b376db1629d713dea85d291a9843163becb02275c4b0de0226dcd7e8c6",
+                "label": "answer",
+                "params": {
+                  "delay_s": 0.25,
+                  "feedback": 0.1,
+                  "mix": 1,
+                  "max_delay_s": 0.4
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 0,
+                  "y": 0
+                },
+                "domain": "audio"
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "roomTone",
+                "module": "96617338a2192179bd66f59a506cd52d8f8262fab0db9a05a34c2be355305a0c",
+                "label": "roomTone",
+                "params": {
+                  "op": "mul"
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 744,
+                  "y": 0
+                },
+                "domain": "audio"
+              }
+            },
+            {
+              "op": "setParam",
+              "node": "house",
+              "param": "gain",
+              "value": 0.833011986
+            },
+            {
+              "op": "setParam",
+              "node": "lag",
+              "param": "delay_s",
+              "value": 0.125
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_bell_out_listen_in",
+                "from": {
+                  "node": "bell",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "listen",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_listen_out_memory_in",
+                "from": {
+                  "node": "listen",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "memory",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_memory_out_relief_in",
+                "from": {
+                  "node": "memory",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "relief",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_relief_out_eye_swell",
+                "from": {
+                  "node": "relief",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "eye",
+                  "port": "swell"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_rebound_out_trace_in",
+                "from": {
+                  "node": "rebound",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "trace",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_trace_out_returnGain_in",
+                "from": {
+                  "node": "trace",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "returnGain",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_bell_out_answer_in",
+                "from": {
+                  "node": "bell",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "answer",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_returnGain_out_roomTone_b",
+                "from": {
+                  "node": "returnGain",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "roomTone",
+                  "port": "b"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_answer_out_roomTone_a",
+                "from": {
+                  "node": "answer",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "roomTone",
+                  "port": "a"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_roomTone_out_glassL_in5",
+                "from": {
+                  "node": "roomTone",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "glassL",
+                  "port": "in5"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_roomTone_out_glassR_in5",
+                "from": {
+                  "node": "roomTone",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "glassR",
+                  "port": "in5"
+                }
+              }
+            }
+          ],
+          "sensed": {
+            "direct": 0,
+            "learned": 0,
+            "match": 0.928882,
+            "separation": 0.821631,
+            "logit_margin": 6.260737,
+            "reasons": [],
+            "lag": 0
+          },
+          "events": {
+            "total": 27,
+            "paired": 27,
+            "anchors": [
+              [
+                18,
+                18,
+                18
+              ],
+              [
+                30,
+                30,
+                30
+              ],
+              [
+                38,
+                38,
+                38
+              ],
+              [
+                55,
+                55,
+                55
+              ],
+              [
+                62,
+                62,
+                62
+              ],
+              [
+                77,
+                77,
+                77
+              ],
+              [
+                90,
+                90,
+                90
+              ],
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                118,
+                118,
+                118
+              ],
+              [
+                130,
+                130,
+                130
+              ],
+              [
+                135,
+                135,
+                135
+              ],
+              [
+                143,
+                143,
+                143
+              ],
+              [
+                166,
+                166,
+                166
+              ],
+              [
+                182,
+                182,
+                182
+              ],
+              [
+                198,
+                198,
+                198
+              ],
+              [
+                207,
+                207,
+                207
+              ],
+              [
+                218,
+                218,
+                218
+              ],
+              [
+                242,
+                242,
+                242
+              ],
+              [
+                247,
+                247,
+                247
+              ],
+              [
+                258,
+                258,
+                258
+              ],
+              [
+                266,
+                266,
+                266
+              ],
+              [
+                279,
+                279,
+                279
+              ],
+              [
+                288,
+                288,
+                288
+              ],
+              [
+                303,
+                303,
+                303
+              ],
+              [
+                322,
+                322,
+                322
+              ],
+              [
+                329,
+                329,
+                329
+              ],
+              [
+                341,
+                341,
+                341
+              ]
+            ],
+            "sound_edges": [
+              18,
+              30,
+              38,
+              55,
+              62,
+              77,
+              90,
+              102,
+              103,
+              118,
+              130,
+              135,
+              143,
+              166,
+              182,
+              198,
+              207,
+              218,
+              242,
+              247,
+              258,
+              266,
+              279,
+              288,
+              303,
+              322,
+              329,
+              341
+            ],
+            "picture_edges": [
+              18,
+              30,
+              38,
+              55,
+              62,
+              77,
+              90,
+              102,
+              118,
+              130,
+              135,
+              143,
+              166,
+              182,
+              198,
+              207,
+              218,
+              242,
+              247,
+              258,
+              266,
+              279,
+              288,
+              303,
+              322,
+              329,
+              341
+            ]
+          }
+        }
+      },
+      "errors": {},
+      "decision_ms": 1.0432,
+      "timing": {
+        "direct": 5,
+        "learned": 5,
+        "match": 0.93264,
+        "separation": 0.691673,
+        "logit_margin": 6.344809,
+        "reasons": [],
+        "lag": 5
+      },
+      "critique": {
+        "action": "propose",
+        "delta": -5,
+        "reason": "picture-late"
+      },
+      "initial": {
+        "direct": 5,
+        "learned": 3,
+        "match": 0.93264,
+        "separation": 0.691673,
+        "logit_margin": -0.170286,
+        "reasons": [
+          "no-consensus"
+        ],
+        "lag": null
+      },
+      "trained": [
+        {
+          "direct": 5,
+          "learned": 5,
+          "match": 0.93264,
+          "separation": 0.691673,
+          "logit_margin": 6.344809,
+          "reasons": [],
+          "lag": 5
+        },
+        {
+          "direct": 5,
+          "learned": 5,
+          "match": 0.93264,
+          "separation": 0.691673,
+          "logit_margin": 7.456822,
+          "reasons": [],
+          "lag": 5
+        },
+        {
+          "direct": 5,
+          "learned": 5,
+          "match": 0.93264,
+          "separation": 0.691673,
+          "logit_margin": 6.552491,
+          "reasons": [],
+          "lag": 5
+        }
+      ],
+      "controls": {
+        "silent": {
+          "direct": -8,
+          "learned": -8,
+          "match": 0.0,
+          "separation": 0.0,
+          "logit_margin": -6.783263,
+          "reasons": [
+            "no-audio",
+            "weak-or-ambiguous",
+            "no-consensus"
+          ],
+          "lag": null
+        },
+        "still": {
+          "direct": -8,
+          "learned": -8,
+          "match": 0.0,
+          "separation": 0.0,
+          "logit_margin": -6.783263,
+          "reasons": [
+            "no-visible-pulse",
+            "weak-or-ambiguous",
+            "no-consensus"
+          ],
+          "lag": null
+        },
+        "scrambled": {
+          "direct": 3,
+          "learned": 3,
+          "match": 0.261867,
+          "separation": 0.011176,
+          "logit_margin": -2.273341,
+          "reasons": [
+            "weak-or-ambiguous",
+            "no-consensus"
+          ],
+          "lag": null
+        },
+        "no_intent": {
+          "action": "abstain",
+          "delta": 0,
+          "reason": "open-intent"
+        },
+        "opposite_intent": {
+          "action": "propose",
+          "delta": -2,
+          "reason": "picture-late"
+        }
+      },
+      "checks": {
+        "level_only_preserved_pixels": true,
+        "timing_preserved_audio": true,
+        "shape_changed_pixels": true,
+        "disconnect_preserved_pixels": true,
+        "disconnect_changed_sound": true,
+        "disconnect_restored_sound": true
+      }
+    },
+    {
+      "index": 1,
+      "family": "prism",
+      "target_frames": 0,
+      "source_lag": -3,
+      "arms": {
+        "A": {
+          "head": {
+            "workId": "study-6b216561d6943e15",
+            "branch": "main",
+            "revision": 1,
+            "hash": "b76f36c11680a7e79ab543b6ef786e2906db940ef5437c3edc3127cf3b8e39f9"
+          },
+          "base": {
+            "workId": "study-6b216561d6943e15",
+            "branch": "main",
+            "revision": 1,
+            "hash": "b76f36c11680a7e79ab543b6ef786e2906db940ef5437c3edc3127cf3b8e39f9"
+          },
+          "media": {
+            "score": "6b216561d6943e15b2ef64e9b8e10538d139ee7e5926a3fa9cd10eed340c96e3",
+            "edit": null,
+            "wav": "c625bf0a2d7f46f2f20ad9fa763045a2c5d395ea78d45232776f5f7029107918",
+            "rgb": "21e9ca6e294ae13f9f859b14ab6fa23932d0a2d856bfbca730b295745a6a6941"
+          },
+          "sound": {
+            "sr": 48000,
+            "channels": 2,
+            "bits": 16,
+            "engine": "rust",
+            "batchPeakError": 2.9050623684412358e-08,
+            "clipped": 0,
+            "seconds": 16,
+            "integrated_lufs": -18.85,
+            "silent_blocks": 0,
+            "sample_peak_dbfs": -5.65,
+            "true_peak_dbtp": -5.65,
+            "samples_at_or_over_full_scale": 0,
+            "dc_offset": [
+              1.03e-06,
+              1.03e-06
+            ],
+            "lr_correlation": 0.469
+          },
+          "screen": {
+            "view": "eye",
+            "width": 160,
+            "height": 160,
+            "frames": 384,
+            "fps": 24,
+            "format": "rgb24",
+            "visibleFrames": 384,
+            "camera": [
+              0.6,
+              0.5
+            ]
+          },
+          "ms": {
+            "throughAudio": 7167,
+            "raster": 5382,
+            "total": 13251
+          },
+          "replay": {
+            "reopened": true,
+            "sameWav": true,
+            "undoRedo": null
+          },
+          "change": [],
+          "sensed": {
+            "direct": -3,
+            "learned": -3,
+            "match": 0.932654,
+            "separation": 0.813733,
+            "logit_margin": 6.348654,
+            "reasons": [],
+            "lag": -3
+          },
+          "events": {
+            "total": 27,
+            "paired": 0,
+            "anchors": [],
+            "sound_edges": [
+              18,
+              30,
+              38,
+              55,
+              62,
+              77,
+              90,
+              102,
+              103,
+              118,
+              130,
+              135,
+              143,
+              166,
+              182,
+              198,
+              207,
+              218,
+              242,
+              247,
+              258,
+              266,
+              279,
+              288,
+              303,
+              322,
+              329,
+              341
+            ],
+            "picture_edges": [
+              15,
+              27,
+              35,
+              52,
+              59,
+              74,
+              87,
+              99,
+              115,
+              127,
+              132,
+              140,
+              163,
+              179,
+              195,
+              204,
+              215,
+              239,
+              244,
+              255,
+              263,
+              276,
+              285,
+              300,
+              319,
+              326,
+              338
+            ]
+          }
+        },
+        "B": {
+          "head": {
+            "workId": "study-6b216561d6943e15",
+            "branch": "main",
+            "revision": 2,
+            "hash": "c21399e3afead266c3ffbfae803f1c08efe9942e87ad1ce4d1e9b4ae6fbc77f3"
+          },
+          "base": {
+            "workId": "study-6b216561d6943e15",
+            "branch": "main",
+            "revision": 1,
+            "hash": "b76f36c11680a7e79ab543b6ef786e2906db940ef5437c3edc3127cf3b8e39f9"
+          },
+          "media": {
+            "score": "6b216561d6943e15b2ef64e9b8e10538d139ee7e5926a3fa9cd10eed340c96e3",
+            "edit": "b76ffdb12251237730667366203bdd1afa05ad16573ea426d66e7d9c433ca46b",
+            "wav": "50101bec54d76c96dc915807cf4faacd6bc3f434f6030e9dfd7e5c92285487e5",
+            "rgb": "21e9ca6e294ae13f9f859b14ab6fa23932d0a2d856bfbca730b295745a6a6941"
+          },
+          "sound": {
+            "sr": 48000,
+            "channels": 2,
+            "bits": 16,
+            "engine": "rust",
+            "batchPeakError": 2.9790809263907647e-08,
+            "clipped": 0,
+            "seconds": 16,
+            "integrated_lufs": -16,
+            "silent_blocks": 0,
+            "sample_peak_dbfs": -2.8,
+            "true_peak_dbtp": -2.8,
+            "samples_at_or_over_full_scale": 0,
+            "dc_offset": [
+              1.43e-06,
+              1.43e-06
+            ],
+            "lr_correlation": 0.469
+          },
+          "screen": {
+            "view": "eye",
+            "width": 160,
+            "height": 160,
+            "frames": 384,
+            "fps": 24,
+            "format": "rgb24",
+            "visibleFrames": 384,
+            "camera": [
+              0.6,
+              0.5
+            ]
+          },
+          "ms": {
+            "throughAudio": 6719,
+            "raster": 5581,
+            "total": 13195
+          },
+          "replay": {
+            "reopened": true,
+            "sameWav": true,
+            "undoRedo": true
+          },
+          "change": [
+            {
+              "op": "setParam",
+              "node": "house",
+              "param": "gain",
+              "value": 0.833011986
+            }
+          ],
+          "sensed": {
+            "direct": -3,
+            "learned": -3,
+            "match": 0.932654,
+            "separation": 0.813733,
+            "logit_margin": 6.336325,
+            "reasons": [],
+            "lag": -3
+          },
+          "events": {
+            "total": 27,
+            "paired": 0,
+            "anchors": [],
+            "sound_edges": [
+              18,
+              30,
+              38,
+              55,
+              62,
+              77,
+              90,
+              102,
+              103,
+              118,
+              130,
+              135,
+              143,
+              166,
+              182,
+              198,
+              207,
+              218,
+              242,
+              247,
+              258,
+              266,
+              279,
+              288,
+              303,
+              322,
+              329,
+              341
+            ],
+            "picture_edges": [
+              15,
+              27,
+              35,
+              52,
+              59,
+              74,
+              87,
+              99,
+              115,
+              127,
+              132,
+              140,
+              163,
+              179,
+              195,
+              204,
+              215,
+              239,
+              244,
+              255,
+              263,
+              276,
+              285,
+              300,
+              319,
+              326,
+              338
+            ]
+          }
+        },
+        "C": {
+          "head": {
+            "workId": "study-6b216561d6943e15",
+            "branch": "main",
+            "revision": 2,
+            "hash": "37587bfac3c894731fdc4bd5f378c1c206c5c499aabc8d139f5354962c3de3e1"
+          },
+          "base": {
+            "workId": "study-6b216561d6943e15",
+            "branch": "main",
+            "revision": 1,
+            "hash": "b76f36c11680a7e79ab543b6ef786e2906db940ef5437c3edc3127cf3b8e39f9"
+          },
+          "media": {
+            "score": "6b216561d6943e15b2ef64e9b8e10538d139ee7e5926a3fa9cd10eed340c96e3",
+            "edit": "2a5808c152ebe487fed905afc8a768e235f4a6a4eda1a07efd4ef7c76e67f964",
+            "wav": "50101bec54d76c96dc915807cf4faacd6bc3f434f6030e9dfd7e5c92285487e5",
+            "rgb": "1962ae33adae0cab10264c1c8cd4bcf7acee7681599d4a6a7c62eac2652ea099"
+          },
+          "sound": {
+            "sr": 48000,
+            "channels": 2,
+            "bits": 16,
+            "engine": "rust",
+            "batchPeakError": 2.9790809263907647e-08,
+            "clipped": 0,
+            "seconds": 16,
+            "integrated_lufs": -16,
+            "silent_blocks": 0,
+            "sample_peak_dbfs": -2.8,
+            "true_peak_dbtp": -2.8,
+            "samples_at_or_over_full_scale": 0,
+            "dc_offset": [
+              1.43e-06,
+              1.43e-06
+            ],
+            "lr_correlation": 0.469
+          },
+          "screen": {
+            "view": "eye",
+            "width": 160,
+            "height": 160,
+            "frames": 384,
+            "fps": 24,
+            "format": "rgb24",
+            "visibleFrames": 384,
+            "camera": [
+              0.6,
+              0.5
+            ]
+          },
+          "ms": {
+            "throughAudio": 6895,
+            "raster": 5286,
+            "total": 12943
+          },
+          "replay": {
+            "reopened": true,
+            "sameWav": true,
+            "undoRedo": true
+          },
+          "change": [
+            {
+              "op": "setParam",
+              "node": "house",
+              "param": "gain",
+              "value": 0.833011986
+            },
+            {
+              "op": "setParam",
+              "node": "lag",
+              "param": "delay_s",
+              "value": 0.458333333333
+            }
+          ],
+          "sensed": {
+            "direct": 0,
+            "learned": 0,
+            "match": 0.932775,
+            "separation": 0.814548,
+            "logit_margin": 6.335487,
+            "reasons": [],
+            "lag": 0
+          },
+          "events": {
+            "total": 27,
+            "paired": 27,
+            "anchors": [
+              [
+                18,
+                18,
+                18
+              ],
+              [
+                30,
+                30,
+                30
+              ],
+              [
+                38,
+                38,
+                38
+              ],
+              [
+                55,
+                55,
+                55
+              ],
+              [
+                62,
+                62,
+                62
+              ],
+              [
+                77,
+                77,
+                77
+              ],
+              [
+                90,
+                90,
+                90
+              ],
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                118,
+                118,
+                118
+              ],
+              [
+                130,
+                130,
+                130
+              ],
+              [
+                135,
+                135,
+                135
+              ],
+              [
+                143,
+                143,
+                143
+              ],
+              [
+                166,
+                166,
+                166
+              ],
+              [
+                182,
+                182,
+                182
+              ],
+              [
+                198,
+                198,
+                198
+              ],
+              [
+                207,
+                207,
+                207
+              ],
+              [
+                218,
+                218,
+                218
+              ],
+              [
+                242,
+                242,
+                242
+              ],
+              [
+                247,
+                247,
+                247
+              ],
+              [
+                258,
+                258,
+                258
+              ],
+              [
+                266,
+                266,
+                266
+              ],
+              [
+                279,
+                279,
+                279
+              ],
+              [
+                288,
+                288,
+                288
+              ],
+              [
+                303,
+                303,
+                303
+              ],
+              [
+                322,
+                322,
+                322
+              ],
+              [
+                329,
+                329,
+                329
+              ],
+              [
+                341,
+                341,
+                341
+              ]
+            ],
+            "sound_edges": [
+              18,
+              30,
+              38,
+              55,
+              62,
+              77,
+              90,
+              102,
+              103,
+              118,
+              130,
+              135,
+              143,
+              166,
+              182,
+              198,
+              207,
+              218,
+              242,
+              247,
+              258,
+              266,
+              279,
+              288,
+              303,
+              322,
+              329,
+              341
+            ],
+            "picture_edges": [
+              18,
+              30,
+              38,
+              55,
+              62,
+              77,
+              90,
+              102,
+              118,
+              130,
+              135,
+              143,
+              166,
+              182,
+              198,
+              207,
+              218,
+              242,
+              247,
+              258,
+              266,
+              279,
+              288,
+              303,
+              322,
+              329,
+              341
+            ]
+          }
+        },
+        "D": {
+          "head": {
+            "workId": "study-6b216561d6943e15",
+            "branch": "main",
+            "revision": 2,
+            "hash": "2e79ed078a708a8406254f5deb1b3172f1cd8dda65ec6bc9bce1d166932c1a4a"
+          },
+          "base": {
+            "workId": "study-6b216561d6943e15",
+            "branch": "main",
+            "revision": 1,
+            "hash": "b76f36c11680a7e79ab543b6ef786e2906db940ef5437c3edc3127cf3b8e39f9"
+          },
+          "media": {
+            "score": "6b216561d6943e15b2ef64e9b8e10538d139ee7e5926a3fa9cd10eed340c96e3",
+            "edit": "a4f8821c28e36b03156433193ef2ecde43d98de57ab137c982b5c3b3df8b9cc1",
+            "wav": "adb574c57b79a53deca6f35ef3ab5ad2179c9c72968f3a207b5c903562d8e554",
+            "rgb": "7562c988f29cff531f069baa9ba776c78fb730d9b55d2bba834b2fed16fc17de"
+          },
+          "sound": {
+            "sr": 48000,
+            "channels": 2,
+            "bits": 16,
+            "engine": "rust",
+            "batchPeakError": 2.9793506106656764e-08,
+            "clipped": 0,
+            "seconds": 16,
+            "integrated_lufs": -15.6,
+            "silent_blocks": 0,
+            "sample_peak_dbfs": -2.61,
+            "true_peak_dbtp": -2.6,
+            "samples_at_or_over_full_scale": 0,
+            "dc_offset": [
+              1.53e-06,
+              1.53e-06
+            ],
+            "lr_correlation": 0.515
+          },
+          "screen": {
+            "view": "eye",
+            "width": 160,
+            "height": 160,
+            "frames": 384,
+            "fps": 24,
+            "format": "rgb24",
+            "visibleFrames": 384,
+            "camera": [
+              0.6,
+              0.5
+            ]
+          },
+          "ms": {
+            "throughAudio": 6399,
+            "raster": 5313,
+            "total": 12508
+          },
+          "replay": {
+            "reopened": true,
+            "sameWav": true,
+            "undoRedo": true
+          },
+          "change": [
+            {
+              "op": "pinModule",
+              "pin": {
+                "id": "renat.prim.to_control",
+                "version": "0.1.1",
+                "hash": "37d39c4864bf6a55c18ef0dee5628099407e7fc3b1353f0132cbaa90f5901bfe",
+                "runtime": "native"
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "listen",
+                "module": "37d39c4864bf6a55c18ef0dee5628099407e7fc3b1353f0132cbaa90f5901bfe",
+                "label": "listen",
+                "params": {
+                  "mode": "rms"
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 0,
+                  "y": 74
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "memory",
+                "module": "022ceecabfaf6aae598f68b565ec13978b1084325f5a1520c6b340be723c5603",
+                "label": "memory",
+                "params": {
+                  "time_s": 0.055,
+                  "fall_s": 0.21
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 248,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "op": "pinModule",
+              "pin": {
+                "id": "renat.prim.map_range",
+                "version": "0.1.0",
+                "hash": "1b4cbd5afea2f4931465b737d0ac7c6517e84ceed9eec37380d13f275002e5d9",
+                "runtime": "native"
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "relief",
+                "module": "1b4cbd5afea2f4931465b737d0ac7c6517e84ceed9eec37380d13f275002e5d9",
+                "label": "relief",
+                "params": {
+                  "in_min": 0,
+                  "in_max": 0.28,
+                  "out_min": 0,
+                  "out_max": 0.047
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 496,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "rebound",
+                "module": "1b4cbd5afea2f4931465b737d0ac7c6517e84ceed9eec37380d13f275002e5d9",
+                "label": "rebound",
+                "params": {
+                  "in_min": 0,
+                  "in_max": 0.047,
+                  "out_min": 0,
+                  "out_max": 0.36
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 0,
+                  "y": 148
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "trace",
+                "module": "c252d3b376db1629d713dea85d291a9843163becb02275c4b0de0226dcd7e8c6",
+                "label": "trace",
+                "params": {
+                  "delay_s": 0.25,
+                  "feedback": 0.18,
+                  "mix": 1,
+                  "max_delay_s": 0.6
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 248,
+                  "y": 74
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "returnGain",
+                "module": "71db64c4290498c0adae82007ae299d8871bb5f0fb43f10bf5b56ea5f2bea7dc",
+                "label": "returnGain",
+                "params": {},
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 496,
+                  "y": 74
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "answer",
+                "module": "c252d3b376db1629d713dea85d291a9843163becb02275c4b0de0226dcd7e8c6",
+                "label": "answer",
+                "params": {
+                  "delay_s": 0.25,
+                  "feedback": 0.1,
+                  "mix": 1,
+                  "max_delay_s": 0.4
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 0,
+                  "y": 0
+                },
+                "domain": "audio"
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "roomTone",
+                "module": "96617338a2192179bd66f59a506cd52d8f8262fab0db9a05a34c2be355305a0c",
+                "label": "roomTone",
+                "params": {
+                  "op": "mul"
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 744,
+                  "y": 0
+                },
+                "domain": "audio"
+              }
+            },
+            {
+              "op": "setParam",
+              "node": "house",
+              "param": "gain",
+              "value": 0.833011986
+            },
+            {
+              "op": "setParam",
+              "node": "lag",
+              "param": "delay_s",
+              "value": 0.458333333333
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_bell_out_listen_in",
+                "from": {
+                  "node": "bell",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "listen",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_listen_out_memory_in",
+                "from": {
+                  "node": "listen",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "memory",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_memory_out_relief_in",
+                "from": {
+                  "node": "memory",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "relief",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_relief_out_eye_swell",
+                "from": {
+                  "node": "relief",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "eye",
+                  "port": "swell"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_rebound_out_trace_in",
+                "from": {
+                  "node": "rebound",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "trace",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_trace_out_returnGain_in",
+                "from": {
+                  "node": "trace",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "returnGain",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_bell_out_answer_in",
+                "from": {
+                  "node": "bell",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "answer",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_returnGain_out_roomTone_b",
+                "from": {
+                  "node": "returnGain",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "roomTone",
+                  "port": "b"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_answer_out_roomTone_a",
+                "from": {
+                  "node": "answer",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "roomTone",
+                  "port": "a"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_roomTone_out_glassL_in5",
+                "from": {
+                  "node": "roomTone",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "glassL",
+                  "port": "in5"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_roomTone_out_glassR_in5",
+                "from": {
+                  "node": "roomTone",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "glassR",
+                  "port": "in5"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_eye_swell_now_rebound_in",
+                "from": {
+                  "node": "eye",
+                  "port": "swell_now"
+                },
+                "to": {
+                  "node": "rebound",
+                  "port": "in"
+                }
+              }
+            }
+          ],
+          "sensed": {
+            "direct": 0,
+            "learned": 0,
+            "match": 0.917927,
+            "separation": 0.814066,
+            "logit_margin": 6.25093,
+            "reasons": [],
+            "lag": 0
+          },
+          "events": {
+            "total": 27,
+            "paired": 27,
+            "anchors": [
+              [
+                18,
+                18,
+                18
+              ],
+              [
+                30,
+                30,
+                30
+              ],
+              [
+                38,
+                38,
+                38
+              ],
+              [
+                55,
+                55,
+                55
+              ],
+              [
+                62,
+                62,
+                62
+              ],
+              [
+                77,
+                77,
+                77
+              ],
+              [
+                90,
+                90,
+                90
+              ],
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                118,
+                118,
+                118
+              ],
+              [
+                130,
+                130,
+                130
+              ],
+              [
+                135,
+                135,
+                135
+              ],
+              [
+                143,
+                143,
+                143
+              ],
+              [
+                166,
+                166,
+                166
+              ],
+              [
+                182,
+                182,
+                182
+              ],
+              [
+                198,
+                198,
+                198
+              ],
+              [
+                207,
+                207,
+                207
+              ],
+              [
+                218,
+                218,
+                218
+              ],
+              [
+                242,
+                242,
+                242
+              ],
+              [
+                247,
+                247,
+                247
+              ],
+              [
+                258,
+                258,
+                258
+              ],
+              [
+                266,
+                266,
+                266
+              ],
+              [
+                279,
+                279,
+                279
+              ],
+              [
+                288,
+                288,
+                288
+              ],
+              [
+                303,
+                303,
+                303
+              ],
+              [
+                322,
+                322,
+                322
+              ],
+              [
+                329,
+                329,
+                329
+              ],
+              [
+                341,
+                341,
+                341
+              ]
+            ],
+            "sound_edges": [
+              18,
+              30,
+              38,
+              55,
+              62,
+              77,
+              90,
+              102,
+              103,
+              118,
+              130,
+              135,
+              143,
+              166,
+              182,
+              198,
+              207,
+              218,
+              224,
+              242,
+              247,
+              258,
+              266,
+              279,
+              288,
+              303,
+              322,
+              329,
+              341,
+              347
+            ],
+            "picture_edges": [
+              18,
+              30,
+              38,
+              55,
+              62,
+              77,
+              90,
+              102,
+              118,
+              130,
+              135,
+              143,
+              166,
+              182,
+              198,
+              207,
+              218,
+              242,
+              247,
+              258,
+              266,
+              279,
+              288,
+              303,
+              322,
+              329,
+              341
+            ]
+          }
+        },
+        "cut": {
+          "head": {
+            "workId": "study-6b216561d6943e15",
+            "branch": "main",
+            "revision": 2,
+            "hash": "e220ba555c57a36772d2f246afa3953c0d6e3f25f05fcf8655ee11a63a0f9f81"
+          },
+          "base": {
+            "workId": "study-6b216561d6943e15",
+            "branch": "main",
+            "revision": 1,
+            "hash": "b76f36c11680a7e79ab543b6ef786e2906db940ef5437c3edc3127cf3b8e39f9"
+          },
+          "media": {
+            "score": "6b216561d6943e15b2ef64e9b8e10538d139ee7e5926a3fa9cd10eed340c96e3",
+            "edit": "216dfe2224da686e6f1bca1c6c36f1249f14b0c4424f6f00373749931650034f",
+            "wav": "50101bec54d76c96dc915807cf4faacd6bc3f434f6030e9dfd7e5c92285487e5",
+            "rgb": "7562c988f29cff531f069baa9ba776c78fb730d9b55d2bba834b2fed16fc17de"
+          },
+          "sound": {
+            "sr": 48000,
+            "channels": 2,
+            "bits": 16,
+            "engine": "rust",
+            "batchPeakError": 2.9790809263907647e-08,
+            "clipped": 0,
+            "seconds": 16,
+            "integrated_lufs": -16,
+            "silent_blocks": 0,
+            "sample_peak_dbfs": -2.8,
+            "true_peak_dbtp": -2.8,
+            "samples_at_or_over_full_scale": 0,
+            "dc_offset": [
+              1.43e-06,
+              1.43e-06
+            ],
+            "lr_correlation": 0.469
+          },
+          "screen": {
+            "view": "eye",
+            "width": 160,
+            "height": 160,
+            "frames": 384,
+            "fps": 24,
+            "format": "rgb24",
+            "visibleFrames": 384,
+            "camera": [
+              0.6,
+              0.5
+            ]
+          },
+          "ms": {
+            "throughAudio": 6314,
+            "raster": 4844,
+            "total": 11861
+          },
+          "replay": {
+            "reopened": true,
+            "sameWav": true,
+            "undoRedo": true
+          },
+          "change": [
+            {
+              "op": "pinModule",
+              "pin": {
+                "id": "renat.prim.to_control",
+                "version": "0.1.1",
+                "hash": "37d39c4864bf6a55c18ef0dee5628099407e7fc3b1353f0132cbaa90f5901bfe",
+                "runtime": "native"
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "listen",
+                "module": "37d39c4864bf6a55c18ef0dee5628099407e7fc3b1353f0132cbaa90f5901bfe",
+                "label": "listen",
+                "params": {
+                  "mode": "rms"
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 0,
+                  "y": 74
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "memory",
+                "module": "022ceecabfaf6aae598f68b565ec13978b1084325f5a1520c6b340be723c5603",
+                "label": "memory",
+                "params": {
+                  "time_s": 0.055,
+                  "fall_s": 0.21
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 248,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "op": "pinModule",
+              "pin": {
+                "id": "renat.prim.map_range",
+                "version": "0.1.0",
+                "hash": "1b4cbd5afea2f4931465b737d0ac7c6517e84ceed9eec37380d13f275002e5d9",
+                "runtime": "native"
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "relief",
+                "module": "1b4cbd5afea2f4931465b737d0ac7c6517e84ceed9eec37380d13f275002e5d9",
+                "label": "relief",
+                "params": {
+                  "in_min": 0,
+                  "in_max": 0.28,
+                  "out_min": 0,
+                  "out_max": 0.047
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 496,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "rebound",
+                "module": "1b4cbd5afea2f4931465b737d0ac7c6517e84ceed9eec37380d13f275002e5d9",
+                "label": "rebound",
+                "params": {
+                  "in_min": 0,
+                  "in_max": 0.047,
+                  "out_min": 0,
+                  "out_max": 0.36
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 0,
+                  "y": 148
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "trace",
+                "module": "c252d3b376db1629d713dea85d291a9843163becb02275c4b0de0226dcd7e8c6",
+                "label": "trace",
+                "params": {
+                  "delay_s": 0.25,
+                  "feedback": 0.18,
+                  "mix": 1,
+                  "max_delay_s": 0.6
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 248,
+                  "y": 74
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "returnGain",
+                "module": "71db64c4290498c0adae82007ae299d8871bb5f0fb43f10bf5b56ea5f2bea7dc",
+                "label": "returnGain",
+                "params": {},
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 496,
+                  "y": 74
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "answer",
+                "module": "c252d3b376db1629d713dea85d291a9843163becb02275c4b0de0226dcd7e8c6",
+                "label": "answer",
+                "params": {
+                  "delay_s": 0.25,
+                  "feedback": 0.1,
+                  "mix": 1,
+                  "max_delay_s": 0.4
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 0,
+                  "y": 0
+                },
+                "domain": "audio"
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "roomTone",
+                "module": "96617338a2192179bd66f59a506cd52d8f8262fab0db9a05a34c2be355305a0c",
+                "label": "roomTone",
+                "params": {
+                  "op": "mul"
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 744,
+                  "y": 0
+                },
+                "domain": "audio"
+              }
+            },
+            {
+              "op": "setParam",
+              "node": "house",
+              "param": "gain",
+              "value": 0.833011986
+            },
+            {
+              "op": "setParam",
+              "node": "lag",
+              "param": "delay_s",
+              "value": 0.458333333333
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_bell_out_listen_in",
+                "from": {
+                  "node": "bell",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "listen",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_listen_out_memory_in",
+                "from": {
+                  "node": "listen",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "memory",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_memory_out_relief_in",
+                "from": {
+                  "node": "memory",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "relief",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_relief_out_eye_swell",
+                "from": {
+                  "node": "relief",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "eye",
+                  "port": "swell"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_rebound_out_trace_in",
+                "from": {
+                  "node": "rebound",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "trace",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_trace_out_returnGain_in",
+                "from": {
+                  "node": "trace",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "returnGain",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_bell_out_answer_in",
+                "from": {
+                  "node": "bell",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "answer",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_returnGain_out_roomTone_b",
+                "from": {
+                  "node": "returnGain",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "roomTone",
+                  "port": "b"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_answer_out_roomTone_a",
+                "from": {
+                  "node": "answer",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "roomTone",
+                  "port": "a"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_roomTone_out_glassL_in5",
+                "from": {
+                  "node": "roomTone",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "glassL",
+                  "port": "in5"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_roomTone_out_glassR_in5",
+                "from": {
+                  "node": "roomTone",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "glassR",
+                  "port": "in5"
+                }
+              }
+            }
+          ],
+          "sensed": {
+            "direct": 0,
+            "learned": 0,
+            "match": 0.928882,
+            "separation": 0.821631,
+            "logit_margin": 6.260737,
+            "reasons": [],
+            "lag": 0
+          },
+          "events": {
+            "total": 27,
+            "paired": 27,
+            "anchors": [
+              [
+                18,
+                18,
+                18
+              ],
+              [
+                30,
+                30,
+                30
+              ],
+              [
+                38,
+                38,
+                38
+              ],
+              [
+                55,
+                55,
+                55
+              ],
+              [
+                62,
+                62,
+                62
+              ],
+              [
+                77,
+                77,
+                77
+              ],
+              [
+                90,
+                90,
+                90
+              ],
+              [
+                102,
+                102,
+                102
+              ],
+              [
+                118,
+                118,
+                118
+              ],
+              [
+                130,
+                130,
+                130
+              ],
+              [
+                135,
+                135,
+                135
+              ],
+              [
+                143,
+                143,
+                143
+              ],
+              [
+                166,
+                166,
+                166
+              ],
+              [
+                182,
+                182,
+                182
+              ],
+              [
+                198,
+                198,
+                198
+              ],
+              [
+                207,
+                207,
+                207
+              ],
+              [
+                218,
+                218,
+                218
+              ],
+              [
+                242,
+                242,
+                242
+              ],
+              [
+                247,
+                247,
+                247
+              ],
+              [
+                258,
+                258,
+                258
+              ],
+              [
+                266,
+                266,
+                266
+              ],
+              [
+                279,
+                279,
+                279
+              ],
+              [
+                288,
+                288,
+                288
+              ],
+              [
+                303,
+                303,
+                303
+              ],
+              [
+                322,
+                322,
+                322
+              ],
+              [
+                329,
+                329,
+                329
+              ],
+              [
+                341,
+                341,
+                341
+              ]
+            ],
+            "sound_edges": [
+              18,
+              30,
+              38,
+              55,
+              62,
+              77,
+              90,
+              102,
+              103,
+              118,
+              130,
+              135,
+              143,
+              166,
+              182,
+              198,
+              207,
+              218,
+              242,
+              247,
+              258,
+              266,
+              279,
+              288,
+              303,
+              322,
+              329,
+              341
+            ],
+            "picture_edges": [
+              18,
+              30,
+              38,
+              55,
+              62,
+              77,
+              90,
+              102,
+              118,
+              130,
+              135,
+              143,
+              166,
+              182,
+              198,
+              207,
+              218,
+              242,
+              247,
+              258,
+              266,
+              279,
+              288,
+              303,
+              322,
+              329,
+              341
+            ]
+          }
+        }
+      },
+      "errors": {},
+      "decision_ms": 0.6899,
+      "timing": {
+        "direct": -3,
+        "learned": -3,
+        "match": 0.932654,
+        "separation": 0.813733,
+        "logit_margin": 6.348654,
+        "reasons": [],
+        "lag": -3
+      },
+      "critique": {
+        "action": "propose",
+        "delta": 3,
+        "reason": "picture-early"
+      },
+      "initial": {
+        "direct": -3,
+        "learned": -5,
+        "match": 0.932654,
+        "separation": 0.813733,
+        "logit_margin": -0.168845,
+        "reasons": [
+          "no-consensus"
+        ],
+        "lag": null
+      },
+      "trained": [
+        {
+          "direct": -3,
+          "learned": -3,
+          "match": 0.932654,
+          "separation": 0.813733,
+          "logit_margin": 6.348654,
+          "reasons": [],
+          "lag": -3
+        },
+        {
+          "direct": -3,
+          "learned": -3,
+          "match": 0.932654,
+          "separation": 0.813733,
+          "logit_margin": 7.454789,
+          "reasons": [],
+          "lag": -3
+        },
+        {
+          "direct": -3,
+          "learned": -3,
+          "match": 0.932654,
+          "separation": 0.813733,
+          "logit_margin": 6.557426,
+          "reasons": [],
+          "lag": -3
+        }
+      ],
+      "controls": {
+        "silent": {
+          "direct": -8,
+          "learned": -8,
+          "match": 0.0,
+          "separation": 0.0,
+          "logit_margin": -6.783263,
+          "reasons": [
+            "no-audio",
+            "weak-or-ambiguous",
+            "no-consensus"
+          ],
+          "lag": null
+        },
+        "still": {
+          "direct": -8,
+          "learned": -8,
+          "match": 0.0,
+          "separation": 0.0,
+          "logit_margin": -6.783263,
+          "reasons": [
+            "no-visible-pulse",
+            "weak-or-ambiguous",
+            "no-consensus"
+          ],
+          "lag": null
+        },
+        "scrambled": {
+          "direct": -4,
+          "learned": 3,
+          "match": 0.252459,
+          "separation": 0.020132,
+          "logit_margin": -2.852612,
+          "reasons": [
+            "weak-or-ambiguous",
+            "no-consensus"
+          ],
+          "lag": null
+        },
+        "no_intent": {
+          "action": "abstain",
+          "delta": 0,
+          "reason": "open-intent"
+        },
+        "opposite_intent": {
+          "action": "propose",
+          "delta": 6,
+          "reason": "picture-early"
+        }
+      },
+      "checks": {
+        "level_only_preserved_pixels": true,
+        "timing_preserved_audio": true,
+        "shape_changed_pixels": true,
+        "disconnect_preserved_pixels": true,
+        "disconnect_changed_sound": true,
+        "disconnect_restored_sound": true
+      }
+    },
+    {
+      "index": 2,
+      "family": "tideline",
+      "target_frames": 3,
+      "source_lag": 3,
+      "arms": {
+        "A": {
+          "head": {
+            "workId": "study-b21320dde1fae63c",
+            "branch": "main",
+            "revision": 1,
+            "hash": "8fc995daa7b12e9e0a3ac59426d9fccdda84f3dca08a340dcf56f11db41e4fe0"
+          },
+          "base": {
+            "workId": "study-b21320dde1fae63c",
+            "branch": "main",
+            "revision": 1,
+            "hash": "8fc995daa7b12e9e0a3ac59426d9fccdda84f3dca08a340dcf56f11db41e4fe0"
+          },
+          "media": {
+            "score": "b21320dde1fae63c8f56e63d50457777efe5ac0642811faeabf54aa6a70b729b",
+            "edit": null,
+            "wav": "bd4c4d253d80947e834c8f303500b5e89e7a490af5af313d6cc42f8ddf96d4aa",
+            "rgb": "752123e80120f4b6b278c055c3f73abb14b3fd1a34977dce881a436ba3e08fdb"
+          },
+          "sound": {
+            "sr": 48000,
+            "channels": 2,
+            "bits": 16,
+            "engine": "rust",
+            "batchPeakError": 1.4901130884759084e-08,
+            "clipped": 0,
+            "seconds": 14,
+            "integrated_lufs": -20.94,
+            "silent_blocks": 0,
+            "sample_peak_dbfs": -7.47,
+            "true_peak_dbtp": -7.44,
+            "samples_at_or_over_full_scale": 0,
+            "dc_offset": [
+              1.34e-05,
+              1.37e-05
+            ],
+            "lr_correlation": 0.745
+          },
+          "screen": {
+            "view": "eye",
+            "width": 160,
+            "height": 160,
+            "frames": 336,
+            "fps": 24,
+            "format": "rgb24",
+            "visibleFrames": 336,
+            "camera": [
+              0.6,
+              0.5
+            ]
+          },
+          "ms": {
+            "throughAudio": 4885,
+            "raster": 3641,
+            "total": 9119
+          },
+          "replay": {
+            "reopened": true,
+            "sameWav": true,
+            "undoRedo": null
+          },
+          "change": [],
+          "sensed": {
+            "direct": 3,
+            "learned": 3,
+            "match": 0.944015,
+            "separation": 0.867186,
+            "logit_margin": 6.457163,
+            "reasons": [],
+            "lag": 3
+          },
+          "events": {
+            "total": 19,
+            "paired": 18,
+            "anchors": [
+              [
+                21,
+                21,
+                24
+              ],
+              [
+                43,
+                43,
+                46
+              ],
+              [
+                56,
+                56,
+                59
+              ],
+              [
+                65,
+                65,
+                68
+              ],
+              [
+                83,
+                83,
+                86
+              ],
+              [
+                109,
+                109,
+                112
+              ],
+              [
+                132,
+                132,
+                135
+              ],
+              [
+                144,
+                144,
+                147
+              ],
+              [
+                157,
+                157,
+                160
+              ],
+              [
+                179,
+                179,
+                182
+              ],
+              [
+                192,
+                192,
+                195
+              ],
+              [
+                202,
+                202,
+                205
+              ],
+              [
+                217,
+                217,
+                220
+              ],
+              [
+                232,
+                232,
+                235
+              ],
+              [
+                255,
+                254,
+                258
+              ],
+              [
+                262,
+                262,
+                265
+              ],
+              [
+                276,
+                276,
+                279
+              ],
+              [
+                295,
+                295,
+                298
+              ]
+            ],
+            "sound_edges": [
+              7,
+              21,
+              43,
+              56,
+              65,
+              83,
+              106,
+              109,
+              132,
+              144,
+              157,
+              179,
+              192,
+              202,
+              217,
+              232,
+              254,
+              255,
+              262,
+              276,
+              295
+            ],
+            "picture_edges": [
+              24,
+              46,
+              59,
+              68,
+              86,
+              112,
+              119,
+              135,
+              147,
+              160,
+              182,
+              195,
+              205,
+              220,
+              235,
+              258,
+              265,
+              279,
+              298
+            ]
+          }
+        },
+        "B": {
+          "head": {
+            "workId": "study-b21320dde1fae63c",
+            "branch": "main",
+            "revision": 2,
+            "hash": "440575123d398e9493239477960c0dc515be14167c2e8617ba07660622aa640d"
+          },
+          "base": {
+            "workId": "study-b21320dde1fae63c",
+            "branch": "main",
+            "revision": 1,
+            "hash": "8fc995daa7b12e9e0a3ac59426d9fccdda84f3dca08a340dcf56f11db41e4fe0"
+          },
+          "media": {
+            "score": "b21320dde1fae63c8f56e63d50457777efe5ac0642811faeabf54aa6a70b729b",
+            "edit": "1df845ef9d1d194edc838170b4bc0bc718c118ba6037f25d6bddd4212eef8824",
+            "wav": "ffa578e2ce0d9e4914c76409152ca758663372fac0e22b3d1c13701a7a053df7",
+            "rgb": "752123e80120f4b6b278c055c3f73abb14b3fd1a34977dce881a436ba3e08fdb"
+          },
+          "sound": {
+            "sr": 48000,
+            "channels": 2,
+            "bits": 16,
+            "engine": "rust",
+            "batchPeakError": 2.9789824940174015e-08,
+            "clipped": 0,
+            "seconds": 14,
+            "integrated_lufs": -16,
+            "silent_blocks": 0,
+            "sample_peak_dbfs": -2.53,
+            "true_peak_dbtp": -2.5,
+            "samples_at_or_over_full_scale": 0,
+            "dc_offset": [
+              2.37e-05,
+              2.43e-05
+            ],
+            "lr_correlation": 0.745
+          },
+          "screen": {
+            "view": "eye",
+            "width": 160,
+            "height": 160,
+            "frames": 336,
+            "fps": 24,
+            "format": "rgb24",
+            "visibleFrames": 336,
+            "camera": [
+              0.6,
+              0.5
+            ]
+          },
+          "ms": {
+            "throughAudio": 4870,
+            "raster": 3346,
+            "total": 8713
+          },
+          "replay": {
+            "reopened": true,
+            "sameWav": true,
+            "undoRedo": true
+          },
+          "change": [
+            {
+              "op": "setParam",
+              "node": "house",
+              "param": "gain",
+              "value": 1.059622692
+            }
+          ],
+          "sensed": {
+            "direct": 3,
+            "learned": 3,
+            "match": 0.944016,
+            "separation": 0.867188,
+            "logit_margin": 6.447215,
+            "reasons": [],
+            "lag": 3
+          },
+          "events": {
+            "total": 19,
+            "paired": 18,
+            "anchors": [
+              [
+                21,
+                21,
+                24
+              ],
+              [
+                43,
+                43,
+                46
+              ],
+              [
+                56,
+                56,
+                59
+              ],
+              [
+                65,
+                65,
+                68
+              ],
+              [
+                83,
+                83,
+                86
+              ],
+              [
+                109,
+                109,
+                112
+              ],
+              [
+                132,
+                132,
+                135
+              ],
+              [
+                144,
+                144,
+                147
+              ],
+              [
+                157,
+                157,
+                160
+              ],
+              [
+                179,
+                179,
+                182
+              ],
+              [
+                192,
+                192,
+                195
+              ],
+              [
+                202,
+                202,
+                205
+              ],
+              [
+                217,
+                217,
+                220
+              ],
+              [
+                232,
+                232,
+                235
+              ],
+              [
+                255,
+                254,
+                258
+              ],
+              [
+                262,
+                262,
+                265
+              ],
+              [
+                276,
+                276,
+                279
+              ],
+              [
+                295,
+                295,
+                298
+              ]
+            ],
+            "sound_edges": [
+              7,
+              21,
+              43,
+              56,
+              65,
+              83,
+              106,
+              109,
+              132,
+              144,
+              157,
+              179,
+              192,
+              202,
+              217,
+              232,
+              254,
+              255,
+              262,
+              276,
+              295
+            ],
+            "picture_edges": [
+              24,
+              46,
+              59,
+              68,
+              86,
+              112,
+              119,
+              135,
+              147,
+              160,
+              182,
+              195,
+              205,
+              220,
+              235,
+              258,
+              265,
+              279,
+              298
+            ]
+          }
+        },
+        "C": {
+          "head": {
+            "workId": "study-b21320dde1fae63c",
+            "branch": "main",
+            "revision": 2,
+            "hash": "440575123d398e9493239477960c0dc515be14167c2e8617ba07660622aa640d"
+          },
+          "base": {
+            "workId": "study-b21320dde1fae63c",
+            "branch": "main",
+            "revision": 1,
+            "hash": "8fc995daa7b12e9e0a3ac59426d9fccdda84f3dca08a340dcf56f11db41e4fe0"
+          },
+          "media": {
+            "score": "b21320dde1fae63c8f56e63d50457777efe5ac0642811faeabf54aa6a70b729b",
+            "edit": "1df845ef9d1d194edc838170b4bc0bc718c118ba6037f25d6bddd4212eef8824",
+            "wav": "ffa578e2ce0d9e4914c76409152ca758663372fac0e22b3d1c13701a7a053df7",
+            "rgb": "752123e80120f4b6b278c055c3f73abb14b3fd1a34977dce881a436ba3e08fdb"
+          },
+          "sound": {
+            "sr": 48000,
+            "channels": 2,
+            "bits": 16,
+            "engine": "rust",
+            "batchPeakError": 2.9789824940174015e-08,
+            "clipped": 0,
+            "seconds": 14,
+            "integrated_lufs": -16,
+            "silent_blocks": 0,
+            "sample_peak_dbfs": -2.53,
+            "true_peak_dbtp": -2.5,
+            "samples_at_or_over_full_scale": 0,
+            "dc_offset": [
+              2.37e-05,
+              2.43e-05
+            ],
+            "lr_correlation": 0.745
+          },
+          "screen": {
+            "view": "eye",
+            "width": 160,
+            "height": 160,
+            "frames": 336,
+            "fps": 24,
+            "format": "rgb24",
+            "visibleFrames": 336,
+            "camera": [
+              0.6,
+              0.5
+            ]
+          },
+          "ms": {
+            "throughAudio": 4826,
+            "raster": 3454,
+            "total": 8807
+          },
+          "replay": {
+            "reopened": true,
+            "sameWav": true,
+            "undoRedo": true
+          },
+          "change": [
+            {
+              "op": "setParam",
+              "node": "house",
+              "param": "gain",
+              "value": 1.059622692
+            }
+          ],
+          "sensed": {
+            "direct": 3,
+            "learned": 3,
+            "match": 0.944016,
+            "separation": 0.867188,
+            "logit_margin": 6.447215,
+            "reasons": [],
+            "lag": 3
+          },
+          "events": {
+            "total": 19,
+            "paired": 18,
+            "anchors": [
+              [
+                21,
+                21,
+                24
+              ],
+              [
+                43,
+                43,
+                46
+              ],
+              [
+                56,
+                56,
+                59
+              ],
+              [
+                65,
+                65,
+                68
+              ],
+              [
+                83,
+                83,
+                86
+              ],
+              [
+                109,
+                109,
+                112
+              ],
+              [
+                132,
+                132,
+                135
+              ],
+              [
+                144,
+                144,
+                147
+              ],
+              [
+                157,
+                157,
+                160
+              ],
+              [
+                179,
+                179,
+                182
+              ],
+              [
+                192,
+                192,
+                195
+              ],
+              [
+                202,
+                202,
+                205
+              ],
+              [
+                217,
+                217,
+                220
+              ],
+              [
+                232,
+                232,
+                235
+              ],
+              [
+                255,
+                254,
+                258
+              ],
+              [
+                262,
+                262,
+                265
+              ],
+              [
+                276,
+                276,
+                279
+              ],
+              [
+                295,
+                295,
+                298
+              ]
+            ],
+            "sound_edges": [
+              7,
+              21,
+              43,
+              56,
+              65,
+              83,
+              106,
+              109,
+              132,
+              144,
+              157,
+              179,
+              192,
+              202,
+              217,
+              232,
+              254,
+              255,
+              262,
+              276,
+              295
+            ],
+            "picture_edges": [
+              24,
+              46,
+              59,
+              68,
+              86,
+              112,
+              119,
+              135,
+              147,
+              160,
+              182,
+              195,
+              205,
+              220,
+              235,
+              258,
+              265,
+              279,
+              298
+            ]
+          }
+        },
+        "D": {
+          "head": {
+            "workId": "study-b21320dde1fae63c",
+            "branch": "main",
+            "revision": 2,
+            "hash": "521acb7e612535526bf5a63f940b89e7bb64f06548e605f8f000cec7863a19cf"
+          },
+          "base": {
+            "workId": "study-b21320dde1fae63c",
+            "branch": "main",
+            "revision": 1,
+            "hash": "8fc995daa7b12e9e0a3ac59426d9fccdda84f3dca08a340dcf56f11db41e4fe0"
+          },
+          "media": {
+            "score": "b21320dde1fae63c8f56e63d50457777efe5ac0642811faeabf54aa6a70b729b",
+            "edit": "73eced63637d5551e118517e12a9167caec2fdbd6f8e320ae8c0fff4f993996f",
+            "wav": "3fc8de5de0a14a5112f9e98b29bd8e7eff140c84ab86ebbaa5b5810403176cef",
+            "rgb": "99fdf25c84cbe521e3d319733de7e378d90f1524a3420a08c81e415d7a40a65e"
+          },
+          "sound": {
+            "sr": 48000,
+            "channels": 2,
+            "bits": 16,
+            "engine": "rust",
+            "batchPeakError": 2.9798901013400325e-08,
+            "clipped": 0,
+            "seconds": 14,
+            "integrated_lufs": -15.83,
+            "silent_blocks": 0,
+            "sample_peak_dbfs": -2.53,
+            "true_peak_dbtp": -2.52,
+            "samples_at_or_over_full_scale": 0,
+            "dc_offset": [
+              1.71e-05,
+              1.76e-05
+            ],
+            "lr_correlation": 0.756
+          },
+          "screen": {
+            "view": "eye",
+            "width": 160,
+            "height": 160,
+            "frames": 336,
+            "fps": 24,
+            "format": "rgb24",
+            "visibleFrames": 336,
+            "camera": [
+              0.6,
+              0.5
+            ]
+          },
+          "ms": {
+            "throughAudio": 5118,
+            "raster": 3182,
+            "total": 8901
+          },
+          "replay": {
+            "reopened": true,
+            "sameWav": true,
+            "undoRedo": true
+          },
+          "change": [
+            {
+              "op": "pinModule",
+              "pin": {
+                "id": "renat.prim.to_control",
+                "version": "0.1.1",
+                "hash": "37d39c4864bf6a55c18ef0dee5628099407e7fc3b1353f0132cbaa90f5901bfe",
+                "runtime": "native"
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "listen",
+                "module": "37d39c4864bf6a55c18ef0dee5628099407e7fc3b1353f0132cbaa90f5901bfe",
+                "label": "listen",
+                "params": {
+                  "mode": "rms"
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 0,
+                  "y": 74
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "memory",
+                "module": "022ceecabfaf6aae598f68b565ec13978b1084325f5a1520c6b340be723c5603",
+                "label": "memory",
+                "params": {
+                  "time_s": 0.055,
+                  "fall_s": 0.21
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 248,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "op": "pinModule",
+              "pin": {
+                "id": "renat.prim.map_range",
+                "version": "0.1.0",
+                "hash": "1b4cbd5afea2f4931465b737d0ac7c6517e84ceed9eec37380d13f275002e5d9",
+                "runtime": "native"
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "relief",
+                "module": "1b4cbd5afea2f4931465b737d0ac7c6517e84ceed9eec37380d13f275002e5d9",
+                "label": "relief",
+                "params": {
+                  "in_min": 0,
+                  "in_max": 0.28,
+                  "out_min": 0,
+                  "out_max": 0.047
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 496,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "rebound",
+                "module": "1b4cbd5afea2f4931465b737d0ac7c6517e84ceed9eec37380d13f275002e5d9",
+                "label": "rebound",
+                "params": {
+                  "in_min": 0,
+                  "in_max": 0.047,
+                  "out_min": 0,
+                  "out_max": 0.36
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 0,
+                  "y": 148
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "trace",
+                "module": "c252d3b376db1629d713dea85d291a9843163becb02275c4b0de0226dcd7e8c6",
+                "label": "trace",
+                "params": {
+                  "delay_s": 0.25,
+                  "feedback": 0.18,
+                  "mix": 1,
+                  "max_delay_s": 0.6
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 248,
+                  "y": 74
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "returnGain",
+                "module": "71db64c4290498c0adae82007ae299d8871bb5f0fb43f10bf5b56ea5f2bea7dc",
+                "label": "returnGain",
+                "params": {},
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 496,
+                  "y": 74
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "answer",
+                "module": "c252d3b376db1629d713dea85d291a9843163becb02275c4b0de0226dcd7e8c6",
+                "label": "answer",
+                "params": {
+                  "delay_s": 0.25,
+                  "feedback": 0.1,
+                  "mix": 1,
+                  "max_delay_s": 0.4
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 0,
+                  "y": 0
+                },
+                "domain": "audio"
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "roomTone",
+                "module": "96617338a2192179bd66f59a506cd52d8f8262fab0db9a05a34c2be355305a0c",
+                "label": "roomTone",
+                "params": {
+                  "op": "mul"
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 744,
+                  "y": 0
+                },
+                "domain": "audio"
+              }
+            },
+            {
+              "op": "setParam",
+              "node": "house",
+              "param": "gain",
+              "value": 1.059622692
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_bell_out_listen_in",
+                "from": {
+                  "node": "bell",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "listen",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_listen_out_memory_in",
+                "from": {
+                  "node": "listen",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "memory",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_memory_out_relief_in",
+                "from": {
+                  "node": "memory",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "relief",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_relief_out_eye_swell",
+                "from": {
+                  "node": "relief",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "eye",
+                  "port": "swell"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_rebound_out_trace_in",
+                "from": {
+                  "node": "rebound",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "trace",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_trace_out_returnGain_in",
+                "from": {
+                  "node": "trace",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "returnGain",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_bell_out_answer_in",
+                "from": {
+                  "node": "bell",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "answer",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_returnGain_out_roomTone_b",
+                "from": {
+                  "node": "returnGain",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "roomTone",
+                  "port": "b"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_answer_out_roomTone_a",
+                "from": {
+                  "node": "answer",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "roomTone",
+                  "port": "a"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_roomTone_out_glassL_in5",
+                "from": {
+                  "node": "roomTone",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "glassL",
+                  "port": "in5"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_roomTone_out_glassR_in5",
+                "from": {
+                  "node": "roomTone",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "glassR",
+                  "port": "in5"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_eye_swell_now_rebound_in",
+                "from": {
+                  "node": "eye",
+                  "port": "swell_now"
+                },
+                "to": {
+                  "node": "rebound",
+                  "port": "in"
+                }
+              }
+            }
+          ],
+          "sensed": {
+            "direct": 3,
+            "learned": 3,
+            "match": 0.939351,
+            "separation": 0.857371,
+            "logit_margin": 6.420592,
+            "reasons": [],
+            "lag": 3
+          },
+          "events": {
+            "total": 19,
+            "paired": 18,
+            "anchors": [
+              [
+                21,
+                21,
+                24
+              ],
+              [
+                43,
+                43,
+                46
+              ],
+              [
+                56,
+                56,
+                59
+              ],
+              [
+                83,
+                83,
+                86
+              ],
+              [
+                109,
+                109,
+                112
+              ],
+              [
+                116,
+                116,
+                119
+              ],
+              [
+                132,
+                132,
+                135
+              ],
+              [
+                144,
+                144,
+                147
+              ],
+              [
+                157,
+                157,
+                160
+              ],
+              [
+                179,
+                179,
+                182
+              ],
+              [
+                192,
+                192,
+                195
+              ],
+              [
+                202,
+                202,
+                205
+              ],
+              [
+                217,
+                217,
+                220
+              ],
+              [
+                232,
+                232,
+                235
+              ],
+              [
+                255,
+                254,
+                258
+              ],
+              [
+                262,
+                262,
+                265
+              ],
+              [
+                276,
+                276,
+                279
+              ],
+              [
+                295,
+                295,
+                298
+              ]
+            ],
+            "sound_edges": [
+              7,
+              21,
+              43,
+              56,
+              83,
+              106,
+              109,
+              116,
+              132,
+              144,
+              157,
+              179,
+              192,
+              202,
+              217,
+              232,
+              254,
+              255,
+              262,
+              276,
+              295
+            ],
+            "picture_edges": [
+              24,
+              46,
+              59,
+              68,
+              86,
+              112,
+              119,
+              135,
+              147,
+              160,
+              182,
+              195,
+              205,
+              220,
+              235,
+              258,
+              265,
+              279,
+              298
+            ]
+          }
+        },
+        "cut": {
+          "head": {
+            "workId": "study-b21320dde1fae63c",
+            "branch": "main",
+            "revision": 2,
+            "hash": "f81b100df6cdcb34fa489b2cde11b044089a27f343d16a47f25d9f02a7e7eb81"
+          },
+          "base": {
+            "workId": "study-b21320dde1fae63c",
+            "branch": "main",
+            "revision": 1,
+            "hash": "8fc995daa7b12e9e0a3ac59426d9fccdda84f3dca08a340dcf56f11db41e4fe0"
+          },
+          "media": {
+            "score": "b21320dde1fae63c8f56e63d50457777efe5ac0642811faeabf54aa6a70b729b",
+            "edit": "fcd34b83e21b7dc9cb6070ea4151b4b405f7776fe8823c5e3c329b444cbd8f51",
+            "wav": "ffa578e2ce0d9e4914c76409152ca758663372fac0e22b3d1c13701a7a053df7",
+            "rgb": "99fdf25c84cbe521e3d319733de7e378d90f1524a3420a08c81e415d7a40a65e"
+          },
+          "sound": {
+            "sr": 48000,
+            "channels": 2,
+            "bits": 16,
+            "engine": "rust",
+            "batchPeakError": 2.9789824940174015e-08,
+            "clipped": 0,
+            "seconds": 14,
+            "integrated_lufs": -16,
+            "silent_blocks": 0,
+            "sample_peak_dbfs": -2.53,
+            "true_peak_dbtp": -2.5,
+            "samples_at_or_over_full_scale": 0,
+            "dc_offset": [
+              2.37e-05,
+              2.43e-05
+            ],
+            "lr_correlation": 0.745
+          },
+          "screen": {
+            "view": "eye",
+            "width": 160,
+            "height": 160,
+            "frames": 336,
+            "fps": 24,
+            "format": "rgb24",
+            "visibleFrames": 336,
+            "camera": [
+              0.6,
+              0.5
+            ]
+          },
+          "ms": {
+            "throughAudio": 5346,
+            "raster": 3204,
+            "total": 9346
+          },
+          "replay": {
+            "reopened": true,
+            "sameWav": true,
+            "undoRedo": true
+          },
+          "change": [
+            {
+              "op": "pinModule",
+              "pin": {
+                "id": "renat.prim.to_control",
+                "version": "0.1.1",
+                "hash": "37d39c4864bf6a55c18ef0dee5628099407e7fc3b1353f0132cbaa90f5901bfe",
+                "runtime": "native"
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "listen",
+                "module": "37d39c4864bf6a55c18ef0dee5628099407e7fc3b1353f0132cbaa90f5901bfe",
+                "label": "listen",
+                "params": {
+                  "mode": "rms"
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 0,
+                  "y": 74
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "memory",
+                "module": "022ceecabfaf6aae598f68b565ec13978b1084325f5a1520c6b340be723c5603",
+                "label": "memory",
+                "params": {
+                  "time_s": 0.055,
+                  "fall_s": 0.21
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 248,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "op": "pinModule",
+              "pin": {
+                "id": "renat.prim.map_range",
+                "version": "0.1.0",
+                "hash": "1b4cbd5afea2f4931465b737d0ac7c6517e84ceed9eec37380d13f275002e5d9",
+                "runtime": "native"
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "relief",
+                "module": "1b4cbd5afea2f4931465b737d0ac7c6517e84ceed9eec37380d13f275002e5d9",
+                "label": "relief",
+                "params": {
+                  "in_min": 0,
+                  "in_max": 0.28,
+                  "out_min": 0,
+                  "out_max": 0.047
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 496,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "rebound",
+                "module": "1b4cbd5afea2f4931465b737d0ac7c6517e84ceed9eec37380d13f275002e5d9",
+                "label": "rebound",
+                "params": {
+                  "in_min": 0,
+                  "in_max": 0.047,
+                  "out_min": 0,
+                  "out_max": 0.36
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 0,
+                  "y": 148
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "trace",
+                "module": "c252d3b376db1629d713dea85d291a9843163becb02275c4b0de0226dcd7e8c6",
+                "label": "trace",
+                "params": {
+                  "delay_s": 0.25,
+                  "feedback": 0.18,
+                  "mix": 1,
+                  "max_delay_s": 0.6
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 248,
+                  "y": 74
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "returnGain",
+                "module": "71db64c4290498c0adae82007ae299d8871bb5f0fb43f10bf5b56ea5f2bea7dc",
+                "label": "returnGain",
+                "params": {},
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 496,
+                  "y": 74
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "answer",
+                "module": "c252d3b376db1629d713dea85d291a9843163becb02275c4b0de0226dcd7e8c6",
+                "label": "answer",
+                "params": {
+                  "delay_s": 0.25,
+                  "feedback": 0.1,
+                  "mix": 1,
+                  "max_delay_s": 0.4
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 0,
+                  "y": 0
+                },
+                "domain": "audio"
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "roomTone",
+                "module": "96617338a2192179bd66f59a506cd52d8f8262fab0db9a05a34c2be355305a0c",
+                "label": "roomTone",
+                "params": {
+                  "op": "mul"
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 744,
+                  "y": 0
+                },
+                "domain": "audio"
+              }
+            },
+            {
+              "op": "setParam",
+              "node": "house",
+              "param": "gain",
+              "value": 1.059622692
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_bell_out_listen_in",
+                "from": {
+                  "node": "bell",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "listen",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_listen_out_memory_in",
+                "from": {
+                  "node": "listen",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "memory",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_memory_out_relief_in",
+                "from": {
+                  "node": "memory",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "relief",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_relief_out_eye_swell",
+                "from": {
+                  "node": "relief",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "eye",
+                  "port": "swell"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_rebound_out_trace_in",
+                "from": {
+                  "node": "rebound",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "trace",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_trace_out_returnGain_in",
+                "from": {
+                  "node": "trace",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "returnGain",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_bell_out_answer_in",
+                "from": {
+                  "node": "bell",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "answer",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_returnGain_out_roomTone_b",
+                "from": {
+                  "node": "returnGain",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "roomTone",
+                  "port": "b"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_answer_out_roomTone_a",
+                "from": {
+                  "node": "answer",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "roomTone",
+                  "port": "a"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_roomTone_out_glassL_in5",
+                "from": {
+                  "node": "roomTone",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "glassL",
+                  "port": "in5"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_roomTone_out_glassR_in5",
+                "from": {
+                  "node": "roomTone",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "glassR",
+                  "port": "in5"
+                }
+              }
+            }
+          ],
+          "sensed": {
+            "direct": 3,
+            "learned": 3,
+            "match": 0.939247,
+            "separation": 0.862934,
+            "logit_margin": 6.41125,
+            "reasons": [],
+            "lag": 3
+          },
+          "events": {
+            "total": 19,
+            "paired": 18,
+            "anchors": [
+              [
+                21,
+                21,
+                24
+              ],
+              [
+                43,
+                43,
+                46
+              ],
+              [
+                56,
+                56,
+                59
+              ],
+              [
+                65,
+                65,
+                68
+              ],
+              [
+                83,
+                83,
+                86
+              ],
+              [
+                109,
+                109,
+                112
+              ],
+              [
+                132,
+                132,
+                135
+              ],
+              [
+                144,
+                144,
+                147
+              ],
+              [
+                157,
+                157,
+                160
+              ],
+              [
+                179,
+                179,
+                182
+              ],
+              [
+                192,
+                192,
+                195
+              ],
+              [
+                202,
+                202,
+                205
+              ],
+              [
+                217,
+                217,
+                220
+              ],
+              [
+                232,
+                232,
+                235
+              ],
+              [
+                255,
+                254,
+                258
+              ],
+              [
+                262,
+                262,
+                265
+              ],
+              [
+                276,
+                276,
+                279
+              ],
+              [
+                295,
+                295,
+                298
+              ]
+            ],
+            "sound_edges": [
+              7,
+              21,
+              43,
+              56,
+              65,
+              83,
+              106,
+              109,
+              132,
+              144,
+              157,
+              179,
+              192,
+              202,
+              217,
+              232,
+              254,
+              255,
+              262,
+              276,
+              295
+            ],
+            "picture_edges": [
+              24,
+              46,
+              59,
+              68,
+              86,
+              112,
+              119,
+              135,
+              147,
+              160,
+              182,
+              195,
+              205,
+              220,
+              235,
+              258,
+              265,
+              279,
+              298
+            ]
+          }
+        }
+      },
+      "errors": {},
+      "decision_ms": 0.927,
+      "timing": {
+        "direct": 3,
+        "learned": 3,
+        "match": 0.944015,
+        "separation": 0.867186,
+        "logit_margin": 6.457163,
+        "reasons": [],
+        "lag": 3
+      },
+      "critique": {
+        "action": "keep",
+        "delta": 0,
+        "reason": "within-one-frame"
+      },
+      "initial": {
+        "direct": 3,
+        "learned": 1,
+        "match": 0.944015,
+        "separation": 0.867186,
+        "logit_margin": -0.110699,
+        "reasons": [
+          "no-consensus"
+        ],
+        "lag": null
+      },
+      "trained": [
+        {
+          "direct": 3,
+          "learned": 3,
+          "match": 0.944015,
+          "separation": 0.867186,
+          "logit_margin": 6.457163,
+          "reasons": [],
+          "lag": 3
+        },
+        {
+          "direct": 3,
+          "learned": 3,
+          "match": 0.944015,
+          "separation": 0.867186,
+          "logit_margin": 7.498993,
+          "reasons": [],
+          "lag": 3
+        },
+        {
+          "direct": 3,
+          "learned": 3,
+          "match": 0.944015,
+          "separation": 0.867186,
+          "logit_margin": 6.677029,
+          "reasons": [],
+          "lag": 3
+        }
+      ],
+      "controls": {
+        "silent": {
+          "direct": -8,
+          "learned": -8,
+          "match": 0.0,
+          "separation": 0.0,
+          "logit_margin": -6.783263,
+          "reasons": [
+            "no-audio",
+            "weak-or-ambiguous",
+            "no-consensus"
+          ],
+          "lag": null
+        },
+        "still": {
+          "direct": -8,
+          "learned": -8,
+          "match": 0.0,
+          "separation": 0.0,
+          "logit_margin": -6.783263,
+          "reasons": [
+            "no-visible-pulse",
+            "weak-or-ambiguous",
+            "no-consensus"
+          ],
+          "lag": null
+        },
+        "scrambled": {
+          "direct": 0,
+          "learned": 0,
+          "match": 0.224371,
+          "separation": 0.021229,
+          "logit_margin": -3.221092,
+          "reasons": [
+            "weak-or-ambiguous",
+            "no-consensus"
+          ],
+          "lag": null
+        },
+        "no_intent": {
+          "action": "abstain",
+          "delta": 0,
+          "reason": "open-intent"
+        },
+        "opposite_intent": {
+          "action": "propose",
+          "delta": -3,
+          "reason": "picture-late"
+        }
+      },
+      "checks": {
+        "level_only_preserved_pixels": true,
+        "timing_preserved_audio": true,
+        "shape_changed_pixels": true,
+        "disconnect_preserved_pixels": true,
+        "disconnect_changed_sound": true,
+        "disconnect_restored_sound": true
+      }
+    },
+    {
+      "index": 3,
+      "family": "tideline",
+      "target_frames": 3,
+      "source_lag": -2,
+      "arms": {
+        "A": {
+          "head": {
+            "workId": "study-4177db339a5811f6",
+            "branch": "main",
+            "revision": 1,
+            "hash": "9b4a40c8dbe0676ca6df008dc308b8f76168f072a74fdfb61e93f5f7fd685ca1"
+          },
+          "base": {
+            "workId": "study-4177db339a5811f6",
+            "branch": "main",
+            "revision": 1,
+            "hash": "9b4a40c8dbe0676ca6df008dc308b8f76168f072a74fdfb61e93f5f7fd685ca1"
+          },
+          "media": {
+            "score": "4177db339a5811f6630842568285dd2d072125245b2e65ad32b7387a2fdfb2c3",
+            "edit": null,
+            "wav": "bd4c4d253d80947e834c8f303500b5e89e7a490af5af313d6cc42f8ddf96d4aa",
+            "rgb": "186b1d9ee56ce7aebabf960d2c8d245422589602dea16d481e72ddae52ad7817"
+          },
+          "sound": {
+            "sr": 48000,
+            "channels": 2,
+            "bits": 16,
+            "engine": "rust",
+            "batchPeakError": 1.4901130884759084e-08,
+            "clipped": 0,
+            "seconds": 14,
+            "integrated_lufs": -20.94,
+            "silent_blocks": 0,
+            "sample_peak_dbfs": -7.47,
+            "true_peak_dbtp": -7.44,
+            "samples_at_or_over_full_scale": 0,
+            "dc_offset": [
+              1.34e-05,
+              1.37e-05
+            ],
+            "lr_correlation": 0.745
+          },
+          "screen": {
+            "view": "eye",
+            "width": 160,
+            "height": 160,
+            "frames": 336,
+            "fps": 24,
+            "format": "rgb24",
+            "visibleFrames": 336,
+            "camera": [
+              0.6,
+              0.5
+            ]
+          },
+          "ms": {
+            "throughAudio": 5451,
+            "raster": 3343,
+            "total": 9276
+          },
+          "replay": {
+            "reopened": true,
+            "sameWav": true,
+            "undoRedo": null
+          },
+          "change": [],
+          "sensed": {
+            "direct": -2,
+            "learned": -2,
+            "match": 0.943754,
+            "separation": 0.86633,
+            "logit_margin": 6.450878,
+            "reasons": [],
+            "lag": -2
+          },
+          "events": {
+            "total": 19,
+            "paired": 0,
+            "anchors": [],
+            "sound_edges": [
+              7,
+              21,
+              43,
+              56,
+              65,
+              83,
+              106,
+              109,
+              132,
+              144,
+              157,
+              179,
+              192,
+              202,
+              217,
+              232,
+              254,
+              255,
+              262,
+              276,
+              295
+            ],
+            "picture_edges": [
+              19,
+              41,
+              54,
+              63,
+              81,
+              107,
+              114,
+              130,
+              142,
+              155,
+              177,
+              190,
+              200,
+              215,
+              230,
+              253,
+              260,
+              274,
+              293
+            ]
+          }
+        },
+        "B": {
+          "head": {
+            "workId": "study-4177db339a5811f6",
+            "branch": "main",
+            "revision": 2,
+            "hash": "4ff296fe81480486128fe98fc7e73ca9279134a60c7f12a144b04a7c8b1d262c"
+          },
+          "base": {
+            "workId": "study-4177db339a5811f6",
+            "branch": "main",
+            "revision": 1,
+            "hash": "9b4a40c8dbe0676ca6df008dc308b8f76168f072a74fdfb61e93f5f7fd685ca1"
+          },
+          "media": {
+            "score": "4177db339a5811f6630842568285dd2d072125245b2e65ad32b7387a2fdfb2c3",
+            "edit": "1df845ef9d1d194edc838170b4bc0bc718c118ba6037f25d6bddd4212eef8824",
+            "wav": "ffa578e2ce0d9e4914c76409152ca758663372fac0e22b3d1c13701a7a053df7",
+            "rgb": "186b1d9ee56ce7aebabf960d2c8d245422589602dea16d481e72ddae52ad7817"
+          },
+          "sound": {
+            "sr": 48000,
+            "channels": 2,
+            "bits": 16,
+            "engine": "rust",
+            "batchPeakError": 2.9789824940174015e-08,
+            "clipped": 0,
+            "seconds": 14,
+            "integrated_lufs": -16,
+            "silent_blocks": 0,
+            "sample_peak_dbfs": -2.53,
+            "true_peak_dbtp": -2.5,
+            "samples_at_or_over_full_scale": 0,
+            "dc_offset": [
+              2.37e-05,
+              2.43e-05
+            ],
+            "lr_correlation": 0.745
+          },
+          "screen": {
+            "view": "eye",
+            "width": 160,
+            "height": 160,
+            "frames": 336,
+            "fps": 24,
+            "format": "rgb24",
+            "visibleFrames": 336,
+            "camera": [
+              0.6,
+              0.5
+            ]
+          },
+          "ms": {
+            "throughAudio": 4914,
+            "raster": 3278,
+            "total": 8697
+          },
+          "replay": {
+            "reopened": true,
+            "sameWav": true,
+            "undoRedo": true
+          },
+          "change": [
+            {
+              "op": "setParam",
+              "node": "house",
+              "param": "gain",
+              "value": 1.059622692
+            }
+          ],
+          "sensed": {
+            "direct": -2,
+            "learned": -2,
+            "match": 0.943755,
+            "separation": 0.866331,
+            "logit_margin": 6.440862,
+            "reasons": [],
+            "lag": -2
+          },
+          "events": {
+            "total": 19,
+            "paired": 0,
+            "anchors": [],
+            "sound_edges": [
+              7,
+              21,
+              43,
+              56,
+              65,
+              83,
+              106,
+              109,
+              132,
+              144,
+              157,
+              179,
+              192,
+              202,
+              217,
+              232,
+              254,
+              255,
+              262,
+              276,
+              295
+            ],
+            "picture_edges": [
+              19,
+              41,
+              54,
+              63,
+              81,
+              107,
+              114,
+              130,
+              142,
+              155,
+              177,
+              190,
+              200,
+              215,
+              230,
+              253,
+              260,
+              274,
+              293
+            ]
+          }
+        },
+        "C": {
+          "head": {
+            "workId": "study-4177db339a5811f6",
+            "branch": "main",
+            "revision": 2,
+            "hash": "d1f1b0287c0a70ca7735bfb39da1053ba97b1fc9290266fe3bfdf9cb2bff32d3"
+          },
+          "base": {
+            "workId": "study-4177db339a5811f6",
+            "branch": "main",
+            "revision": 1,
+            "hash": "9b4a40c8dbe0676ca6df008dc308b8f76168f072a74fdfb61e93f5f7fd685ca1"
+          },
+          "media": {
+            "score": "4177db339a5811f6630842568285dd2d072125245b2e65ad32b7387a2fdfb2c3",
+            "edit": "d4de253d5cf9dbd5ac7448de0c9220335624972a71fe999d9dddb2928df2f258",
+            "wav": "ffa578e2ce0d9e4914c76409152ca758663372fac0e22b3d1c13701a7a053df7",
+            "rgb": "752123e80120f4b6b278c055c3f73abb14b3fd1a34977dce881a436ba3e08fdb"
+          },
+          "sound": {
+            "sr": 48000,
+            "channels": 2,
+            "bits": 16,
+            "engine": "rust",
+            "batchPeakError": 2.9789824940174015e-08,
+            "clipped": 0,
+            "seconds": 14,
+            "integrated_lufs": -16,
+            "silent_blocks": 0,
+            "sample_peak_dbfs": -2.53,
+            "true_peak_dbtp": -2.5,
+            "samples_at_or_over_full_scale": 0,
+            "dc_offset": [
+              2.37e-05,
+              2.43e-05
+            ],
+            "lr_correlation": 0.745
+          },
+          "screen": {
+            "view": "eye",
+            "width": 160,
+            "height": 160,
+            "frames": 336,
+            "fps": 24,
+            "format": "rgb24",
+            "visibleFrames": 336,
+            "camera": [
+              0.6,
+              0.5
+            ]
+          },
+          "ms": {
+            "throughAudio": 4897,
+            "raster": 3340,
+            "total": 8740
+          },
+          "replay": {
+            "reopened": true,
+            "sameWav": true,
+            "undoRedo": true
+          },
+          "change": [
+            {
+              "op": "setParam",
+              "node": "house",
+              "param": "gain",
+              "value": 1.059622692
+            },
+            {
+              "op": "setParam",
+              "node": "lag",
+              "param": "delay_s",
+              "value": 0.541666666667
+            }
+          ],
+          "sensed": {
+            "direct": 3,
+            "learned": 3,
+            "match": 0.944016,
+            "separation": 0.867188,
+            "logit_margin": 6.447215,
+            "reasons": [],
+            "lag": 3
+          },
+          "events": {
+            "total": 19,
+            "paired": 18,
+            "anchors": [
+              [
+                21,
+                21,
+                24
+              ],
+              [
+                43,
+                43,
+                46
+              ],
+              [
+                56,
+                56,
+                59
+              ],
+              [
+                65,
+                65,
+                68
+              ],
+              [
+                83,
+                83,
+                86
+              ],
+              [
+                109,
+                109,
+                112
+              ],
+              [
+                132,
+                132,
+                135
+              ],
+              [
+                144,
+                144,
+                147
+              ],
+              [
+                157,
+                157,
+                160
+              ],
+              [
+                179,
+                179,
+                182
+              ],
+              [
+                192,
+                192,
+                195
+              ],
+              [
+                202,
+                202,
+                205
+              ],
+              [
+                217,
+                217,
+                220
+              ],
+              [
+                232,
+                232,
+                235
+              ],
+              [
+                255,
+                254,
+                258
+              ],
+              [
+                262,
+                262,
+                265
+              ],
+              [
+                276,
+                276,
+                279
+              ],
+              [
+                295,
+                295,
+                298
+              ]
+            ],
+            "sound_edges": [
+              7,
+              21,
+              43,
+              56,
+              65,
+              83,
+              106,
+              109,
+              132,
+              144,
+              157,
+              179,
+              192,
+              202,
+              217,
+              232,
+              254,
+              255,
+              262,
+              276,
+              295
+            ],
+            "picture_edges": [
+              24,
+              46,
+              59,
+              68,
+              86,
+              112,
+              119,
+              135,
+              147,
+              160,
+              182,
+              195,
+              205,
+              220,
+              235,
+              258,
+              265,
+              279,
+              298
+            ]
+          }
+        },
+        "D": {
+          "head": {
+            "workId": "study-4177db339a5811f6",
+            "branch": "main",
+            "revision": 2,
+            "hash": "d54f54e86cd02f2373d40e3224dfa126ee54c3ab7379046e6c8a1131e63cfa73"
+          },
+          "base": {
+            "workId": "study-4177db339a5811f6",
+            "branch": "main",
+            "revision": 1,
+            "hash": "9b4a40c8dbe0676ca6df008dc308b8f76168f072a74fdfb61e93f5f7fd685ca1"
+          },
+          "media": {
+            "score": "4177db339a5811f6630842568285dd2d072125245b2e65ad32b7387a2fdfb2c3",
+            "edit": "fe044a3131053c226999b666f135aa401bc5986c48227126cdadd2c0d94027a5",
+            "wav": "3fc8de5de0a14a5112f9e98b29bd8e7eff140c84ab86ebbaa5b5810403176cef",
+            "rgb": "99fdf25c84cbe521e3d319733de7e378d90f1524a3420a08c81e415d7a40a65e"
+          },
+          "sound": {
+            "sr": 48000,
+            "channels": 2,
+            "bits": 16,
+            "engine": "rust",
+            "batchPeakError": 2.9798901013400325e-08,
+            "clipped": 0,
+            "seconds": 14,
+            "integrated_lufs": -15.83,
+            "silent_blocks": 0,
+            "sample_peak_dbfs": -2.53,
+            "true_peak_dbtp": -2.52,
+            "samples_at_or_over_full_scale": 0,
+            "dc_offset": [
+              1.71e-05,
+              1.76e-05
+            ],
+            "lr_correlation": 0.756
+          },
+          "screen": {
+            "view": "eye",
+            "width": 160,
+            "height": 160,
+            "frames": 336,
+            "fps": 24,
+            "format": "rgb24",
+            "visibleFrames": 336,
+            "camera": [
+              0.6,
+              0.5
+            ]
+          },
+          "ms": {
+            "throughAudio": 5383,
+            "raster": 3409,
+            "total": 9486
+          },
+          "replay": {
+            "reopened": true,
+            "sameWav": true,
+            "undoRedo": true
+          },
+          "change": [
+            {
+              "op": "pinModule",
+              "pin": {
+                "id": "renat.prim.to_control",
+                "version": "0.1.1",
+                "hash": "37d39c4864bf6a55c18ef0dee5628099407e7fc3b1353f0132cbaa90f5901bfe",
+                "runtime": "native"
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "listen",
+                "module": "37d39c4864bf6a55c18ef0dee5628099407e7fc3b1353f0132cbaa90f5901bfe",
+                "label": "listen",
+                "params": {
+                  "mode": "rms"
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 0,
+                  "y": 74
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "memory",
+                "module": "022ceecabfaf6aae598f68b565ec13978b1084325f5a1520c6b340be723c5603",
+                "label": "memory",
+                "params": {
+                  "time_s": 0.055,
+                  "fall_s": 0.21
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 248,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "op": "pinModule",
+              "pin": {
+                "id": "renat.prim.map_range",
+                "version": "0.1.0",
+                "hash": "1b4cbd5afea2f4931465b737d0ac7c6517e84ceed9eec37380d13f275002e5d9",
+                "runtime": "native"
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "relief",
+                "module": "1b4cbd5afea2f4931465b737d0ac7c6517e84ceed9eec37380d13f275002e5d9",
+                "label": "relief",
+                "params": {
+                  "in_min": 0,
+                  "in_max": 0.28,
+                  "out_min": 0,
+                  "out_max": 0.047
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 496,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "rebound",
+                "module": "1b4cbd5afea2f4931465b737d0ac7c6517e84ceed9eec37380d13f275002e5d9",
+                "label": "rebound",
+                "params": {
+                  "in_min": 0,
+                  "in_max": 0.047,
+                  "out_min": 0,
+                  "out_max": 0.36
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 0,
+                  "y": 148
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "trace",
+                "module": "c252d3b376db1629d713dea85d291a9843163becb02275c4b0de0226dcd7e8c6",
+                "label": "trace",
+                "params": {
+                  "delay_s": 0.25,
+                  "feedback": 0.18,
+                  "mix": 1,
+                  "max_delay_s": 0.6
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 248,
+                  "y": 74
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "returnGain",
+                "module": "71db64c4290498c0adae82007ae299d8871bb5f0fb43f10bf5b56ea5f2bea7dc",
+                "label": "returnGain",
+                "params": {},
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 496,
+                  "y": 74
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "answer",
+                "module": "c252d3b376db1629d713dea85d291a9843163becb02275c4b0de0226dcd7e8c6",
+                "label": "answer",
+                "params": {
+                  "delay_s": 0.25,
+                  "feedback": 0.1,
+                  "mix": 1,
+                  "max_delay_s": 0.4
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 0,
+                  "y": 0
+                },
+                "domain": "audio"
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "roomTone",
+                "module": "96617338a2192179bd66f59a506cd52d8f8262fab0db9a05a34c2be355305a0c",
+                "label": "roomTone",
+                "params": {
+                  "op": "mul"
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 744,
+                  "y": 0
+                },
+                "domain": "audio"
+              }
+            },
+            {
+              "op": "setParam",
+              "node": "house",
+              "param": "gain",
+              "value": 1.059622692
+            },
+            {
+              "op": "setParam",
+              "node": "lag",
+              "param": "delay_s",
+              "value": 0.541666666667
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_bell_out_listen_in",
+                "from": {
+                  "node": "bell",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "listen",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_listen_out_memory_in",
+                "from": {
+                  "node": "listen",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "memory",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_memory_out_relief_in",
+                "from": {
+                  "node": "memory",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "relief",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_relief_out_eye_swell",
+                "from": {
+                  "node": "relief",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "eye",
+                  "port": "swell"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_rebound_out_trace_in",
+                "from": {
+                  "node": "rebound",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "trace",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_trace_out_returnGain_in",
+                "from": {
+                  "node": "trace",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "returnGain",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_bell_out_answer_in",
+                "from": {
+                  "node": "bell",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "answer",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_returnGain_out_roomTone_b",
+                "from": {
+                  "node": "returnGain",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "roomTone",
+                  "port": "b"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_answer_out_roomTone_a",
+                "from": {
+                  "node": "answer",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "roomTone",
+                  "port": "a"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_roomTone_out_glassL_in5",
+                "from": {
+                  "node": "roomTone",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "glassL",
+                  "port": "in5"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_roomTone_out_glassR_in5",
+                "from": {
+                  "node": "roomTone",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "glassR",
+                  "port": "in5"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_eye_swell_now_rebound_in",
+                "from": {
+                  "node": "eye",
+                  "port": "swell_now"
+                },
+                "to": {
+                  "node": "rebound",
+                  "port": "in"
+                }
+              }
+            }
+          ],
+          "sensed": {
+            "direct": 3,
+            "learned": 3,
+            "match": 0.939351,
+            "separation": 0.857371,
+            "logit_margin": 6.420592,
+            "reasons": [],
+            "lag": 3
+          },
+          "events": {
+            "total": 19,
+            "paired": 18,
+            "anchors": [
+              [
+                21,
+                21,
+                24
+              ],
+              [
+                43,
+                43,
+                46
+              ],
+              [
+                56,
+                56,
+                59
+              ],
+              [
+                83,
+                83,
+                86
+              ],
+              [
+                109,
+                109,
+                112
+              ],
+              [
+                116,
+                116,
+                119
+              ],
+              [
+                132,
+                132,
+                135
+              ],
+              [
+                144,
+                144,
+                147
+              ],
+              [
+                157,
+                157,
+                160
+              ],
+              [
+                179,
+                179,
+                182
+              ],
+              [
+                192,
+                192,
+                195
+              ],
+              [
+                202,
+                202,
+                205
+              ],
+              [
+                217,
+                217,
+                220
+              ],
+              [
+                232,
+                232,
+                235
+              ],
+              [
+                255,
+                254,
+                258
+              ],
+              [
+                262,
+                262,
+                265
+              ],
+              [
+                276,
+                276,
+                279
+              ],
+              [
+                295,
+                295,
+                298
+              ]
+            ],
+            "sound_edges": [
+              7,
+              21,
+              43,
+              56,
+              83,
+              106,
+              109,
+              116,
+              132,
+              144,
+              157,
+              179,
+              192,
+              202,
+              217,
+              232,
+              254,
+              255,
+              262,
+              276,
+              295
+            ],
+            "picture_edges": [
+              24,
+              46,
+              59,
+              68,
+              86,
+              112,
+              119,
+              135,
+              147,
+              160,
+              182,
+              195,
+              205,
+              220,
+              235,
+              258,
+              265,
+              279,
+              298
+            ]
+          }
+        },
+        "cut": {
+          "head": {
+            "workId": "study-4177db339a5811f6",
+            "branch": "main",
+            "revision": 2,
+            "hash": "93728a6fedc50101549fd3307f1ddad89f2234c6d1ff7533f38e33c085f58862"
+          },
+          "base": {
+            "workId": "study-4177db339a5811f6",
+            "branch": "main",
+            "revision": 1,
+            "hash": "9b4a40c8dbe0676ca6df008dc308b8f76168f072a74fdfb61e93f5f7fd685ca1"
+          },
+          "media": {
+            "score": "4177db339a5811f6630842568285dd2d072125245b2e65ad32b7387a2fdfb2c3",
+            "edit": "32100afd435dfc4cca1d3d20cdff94f3ee7684cecc49be29ffa1f9d9abffe3ee",
+            "wav": "ffa578e2ce0d9e4914c76409152ca758663372fac0e22b3d1c13701a7a053df7",
+            "rgb": "99fdf25c84cbe521e3d319733de7e378d90f1524a3420a08c81e415d7a40a65e"
+          },
+          "sound": {
+            "sr": 48000,
+            "channels": 2,
+            "bits": 16,
+            "engine": "rust",
+            "batchPeakError": 2.9789824940174015e-08,
+            "clipped": 0,
+            "seconds": 14,
+            "integrated_lufs": -16,
+            "silent_blocks": 0,
+            "sample_peak_dbfs": -2.53,
+            "true_peak_dbtp": -2.5,
+            "samples_at_or_over_full_scale": 0,
+            "dc_offset": [
+              2.37e-05,
+              2.43e-05
+            ],
+            "lr_correlation": 0.745
+          },
+          "screen": {
+            "view": "eye",
+            "width": 160,
+            "height": 160,
+            "frames": 336,
+            "fps": 24,
+            "format": "rgb24",
+            "visibleFrames": 336,
+            "camera": [
+              0.6,
+              0.5
+            ]
+          },
+          "ms": {
+            "throughAudio": 5729,
+            "raster": 3463,
+            "total": 9855
+          },
+          "replay": {
+            "reopened": true,
+            "sameWav": true,
+            "undoRedo": true
+          },
+          "change": [
+            {
+              "op": "pinModule",
+              "pin": {
+                "id": "renat.prim.to_control",
+                "version": "0.1.1",
+                "hash": "37d39c4864bf6a55c18ef0dee5628099407e7fc3b1353f0132cbaa90f5901bfe",
+                "runtime": "native"
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "listen",
+                "module": "37d39c4864bf6a55c18ef0dee5628099407e7fc3b1353f0132cbaa90f5901bfe",
+                "label": "listen",
+                "params": {
+                  "mode": "rms"
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 0,
+                  "y": 74
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "memory",
+                "module": "022ceecabfaf6aae598f68b565ec13978b1084325f5a1520c6b340be723c5603",
+                "label": "memory",
+                "params": {
+                  "time_s": 0.055,
+                  "fall_s": 0.21
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 248,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "op": "pinModule",
+              "pin": {
+                "id": "renat.prim.map_range",
+                "version": "0.1.0",
+                "hash": "1b4cbd5afea2f4931465b737d0ac7c6517e84ceed9eec37380d13f275002e5d9",
+                "runtime": "native"
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "relief",
+                "module": "1b4cbd5afea2f4931465b737d0ac7c6517e84ceed9eec37380d13f275002e5d9",
+                "label": "relief",
+                "params": {
+                  "in_min": 0,
+                  "in_max": 0.28,
+                  "out_min": 0,
+                  "out_max": 0.047
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 496,
+                  "y": 0
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "rebound",
+                "module": "1b4cbd5afea2f4931465b737d0ac7c6517e84ceed9eec37380d13f275002e5d9",
+                "label": "rebound",
+                "params": {
+                  "in_min": 0,
+                  "in_max": 0.047,
+                  "out_min": 0,
+                  "out_max": 0.36
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 0,
+                  "y": 148
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "trace",
+                "module": "c252d3b376db1629d713dea85d291a9843163becb02275c4b0de0226dcd7e8c6",
+                "label": "trace",
+                "params": {
+                  "delay_s": 0.25,
+                  "feedback": 0.18,
+                  "mix": 1,
+                  "max_delay_s": 0.6
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 248,
+                  "y": 74
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "returnGain",
+                "module": "71db64c4290498c0adae82007ae299d8871bb5f0fb43f10bf5b56ea5f2bea7dc",
+                "label": "returnGain",
+                "params": {},
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 496,
+                  "y": 74
+                }
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "answer",
+                "module": "c252d3b376db1629d713dea85d291a9843163becb02275c4b0de0226dcd7e8c6",
+                "label": "answer",
+                "params": {
+                  "delay_s": 0.25,
+                  "feedback": 0.1,
+                  "mix": 1,
+                  "max_delay_s": 0.4
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 0,
+                  "y": 0
+                },
+                "domain": "audio"
+              }
+            },
+            {
+              "op": "addNode",
+              "node": {
+                "id": "roomTone",
+                "module": "96617338a2192179bd66f59a506cd52d8f8262fab0db9a05a34c2be355305a0c",
+                "label": "roomTone",
+                "params": {
+                  "op": "mul"
+                },
+                "seed": 0,
+                "protected": [],
+                "state": null,
+                "at": {
+                  "x": 744,
+                  "y": 0
+                },
+                "domain": "audio"
+              }
+            },
+            {
+              "op": "setParam",
+              "node": "house",
+              "param": "gain",
+              "value": 1.059622692
+            },
+            {
+              "op": "setParam",
+              "node": "lag",
+              "param": "delay_s",
+              "value": 0.541666666667
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_bell_out_listen_in",
+                "from": {
+                  "node": "bell",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "listen",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_listen_out_memory_in",
+                "from": {
+                  "node": "listen",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "memory",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_memory_out_relief_in",
+                "from": {
+                  "node": "memory",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "relief",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_relief_out_eye_swell",
+                "from": {
+                  "node": "relief",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "eye",
+                  "port": "swell"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_rebound_out_trace_in",
+                "from": {
+                  "node": "rebound",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "trace",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_trace_out_returnGain_in",
+                "from": {
+                  "node": "trace",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "returnGain",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_bell_out_answer_in",
+                "from": {
+                  "node": "bell",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "answer",
+                  "port": "in"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_returnGain_out_roomTone_b",
+                "from": {
+                  "node": "returnGain",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "roomTone",
+                  "port": "b"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_answer_out_roomTone_a",
+                "from": {
+                  "node": "answer",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "roomTone",
+                  "port": "a"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_roomTone_out_glassL_in5",
+                "from": {
+                  "node": "roomTone",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "glassL",
+                  "port": "in5"
+                }
+              }
+            },
+            {
+              "op": "connect",
+              "edge": {
+                "id": "e_roomTone_out_glassR_in5",
+                "from": {
+                  "node": "roomTone",
+                  "port": "out"
+                },
+                "to": {
+                  "node": "glassR",
+                  "port": "in5"
+                }
+              }
+            }
+          ],
+          "sensed": {
+            "direct": 3,
+            "learned": 3,
+            "match": 0.939247,
+            "separation": 0.862934,
+            "logit_margin": 6.41125,
+            "reasons": [],
+            "lag": 3
+          },
+          "events": {
+            "total": 19,
+            "paired": 18,
+            "anchors": [
+              [
+                21,
+                21,
+                24
+              ],
+              [
+                43,
+                43,
+                46
+              ],
+              [
+                56,
+                56,
+                59
+              ],
+              [
+                65,
+                65,
+                68
+              ],
+              [
+                83,
+                83,
+                86
+              ],
+              [
+                109,
+                109,
+                112
+              ],
+              [
+                132,
+                132,
+                135
+              ],
+              [
+                144,
+                144,
+                147
+              ],
+              [
+                157,
+                157,
+                160
+              ],
+              [
+                179,
+                179,
+                182
+              ],
+              [
+                192,
+                192,
+                195
+              ],
+              [
+                202,
+                202,
+                205
+              ],
+              [
+                217,
+                217,
+                220
+              ],
+              [
+                232,
+                232,
+                235
+              ],
+              [
+                255,
+                254,
+                258
+              ],
+              [
+                262,
+                262,
+                265
+              ],
+              [
+                276,
+                276,
+                279
+              ],
+              [
+                295,
+                295,
+                298
+              ]
+            ],
+            "sound_edges": [
+              7,
+              21,
+              43,
+              56,
+              65,
+              83,
+              106,
+              109,
+              132,
+              144,
+              157,
+              179,
+              192,
+              202,
+              217,
+              232,
+              254,
+              255,
+              262,
+              276,
+              295
+            ],
+            "picture_edges": [
+              24,
+              46,
+              59,
+              68,
+              86,
+              112,
+              119,
+              135,
+              147,
+              160,
+              182,
+              195,
+              205,
+              220,
+              235,
+              258,
+              265,
+              279,
+              298
+            ]
+          }
+        }
+      },
+      "errors": {},
+      "decision_ms": 0.7761,
+      "timing": {
+        "direct": -2,
+        "learned": -2,
+        "match": 0.943754,
+        "separation": 0.86633,
+        "logit_margin": 6.450878,
+        "reasons": [],
+        "lag": -2
+      },
+      "critique": {
+        "action": "propose",
+        "delta": 5,
+        "reason": "picture-early"
+      },
+      "initial": {
+        "direct": -2,
+        "learned": -6,
+        "match": 0.943754,
+        "separation": 0.86633,
+        "logit_margin": -0.110283,
+        "reasons": [
+          "no-consensus"
+        ],
+        "lag": null
+      },
+      "trained": [
+        {
+          "direct": -2,
+          "learned": -2,
+          "match": 0.943754,
+          "separation": 0.86633,
+          "logit_margin": 6.450878,
+          "reasons": [],
+          "lag": -2
+        },
+        {
+          "direct": -2,
+          "learned": -2,
+          "match": 0.943754,
+          "separation": 0.86633,
+          "logit_margin": 7.48999,
+          "reasons": [],
+          "lag": -2
+        },
+        {
+          "direct": -2,
+          "learned": -2,
+          "match": 0.943754,
+          "separation": 0.86633,
+          "logit_margin": 6.671664,
+          "reasons": [],
+          "lag": -2
+        }
+      ],
+      "controls": {
+        "silent": {
+          "direct": -8,
+          "learned": -8,
+          "match": 0.0,
+          "separation": 0.0,
+          "logit_margin": -6.783263,
+          "reasons": [
+            "no-audio",
+            "weak-or-ambiguous",
+            "no-consensus"
+          ],
+          "lag": null
+        },
+        "still": {
+          "direct": -8,
+          "learned": -8,
+          "match": 0.0,
+          "separation": 0.0,
+          "logit_margin": -6.783263,
+          "reasons": [
+            "no-visible-pulse",
+            "weak-or-ambiguous",
+            "no-consensus"
+          ],
+          "lag": null
+        },
+        "scrambled": {
+          "direct": -2,
+          "learned": -2,
+          "match": 0.233957,
+          "separation": 0.010375,
+          "logit_margin": -3.021894,
+          "reasons": [
+            "weak-or-ambiguous",
+            "no-consensus"
+          ],
+          "lag": null
+        },
+        "no_intent": {
+          "action": "abstain",
+          "delta": 0,
+          "reason": "open-intent"
+        },
+        "opposite_intent": {
+          "action": "propose",
+          "delta": 2,
+          "reason": "picture-early"
+        }
+      },
+      "checks": {
+        "level_only_preserved_pixels": true,
+        "timing_preserved_audio": true,
+        "shape_changed_pixels": true,
+        "disconnect_preserved_pixels": true,
+        "disconnect_changed_sound": true,
+        "disconnect_restored_sound": true
+      }
+    }
+  ],
+  "calibration": {
+    "head": {
+      "workId": "study-4ee87e6a45ceab23",
+      "branch": "main",
+      "revision": 1,
+      "hash": "f7f15d1045eb74741b42c9580b74b6c3a6a047c358ceecd143586d1bf21ca25f"
+    },
+    "base": {
+      "workId": "study-4ee87e6a45ceab23",
+      "branch": "main",
+      "revision": 1,
+      "hash": "f7f15d1045eb74741b42c9580b74b6c3a6a047c358ceecd143586d1bf21ca25f"
+    },
+    "media": {
+      "score": "4ee87e6a45ceab2357c98f54540f35985dad635954d8db169ffef0214a9d8bf2",
+      "edit": null,
+      "wav": "5fc62b8b17f7455241cd38e8b85939b31e3eb873a35451a50487b891510ef71c",
+      "rgb": "40dc6cb2ba028d46761a29e8330242cd1a96b1a53715e1e940807bd0f3176956"
+    },
+    "sound": {
+      "sr": 48000,
+      "channels": 2,
+      "bits": 16,
+      "engine": "rust",
+      "batchPeakError": 1.4893917432701187e-08,
+      "clipped": 0,
+      "seconds": 7,
+      "integrated_lufs": -19.15,
+      "silent_blocks": 0.06,
+      "sample_peak_dbfs": -10.1,
+      "true_peak_dbtp": -10.1,
+      "samples_at_or_over_full_scale": 0,
+      "dc_offset": [
+        -1.4e-06,
+        -1.4e-06
+      ],
+      "lr_correlation": 1
+    },
+    "screen": {
+      "view": "eye",
+      "width": 160,
+      "height": 160,
+      "frames": 168,
+      "fps": 24,
+      "format": "rgb24",
+      "visibleFrames": 168,
+      "camera": [
+        0.6,
+        0.5
+      ]
+    },
+    "ms": {
+      "throughAudio": 2897,
+      "raster": 406,
+      "total": 3527
+    },
+    "replay": {
+      "reopened": true,
+      "sameWav": true,
+      "undoRedo": null
+    },
+    "change": []
+  },
+  "models": [
+    {
+      "seed": 17,
+      "inputs": [
+        "88c027da8c664d1fedef29e941b00aa3a79d71e7d1654e827281ec1822fed8af"
+      ],
+      "families": [
+        "reference"
+      ],
+      "loss": [
+        1.0150120541846956,
+        0.0018881432427275812
+      ],
+      "parameters": 83,
+      "weight_bytes": 664,
+      "sha256": "d6d31dfc4fa03f405695e59123d470b2968846b372c83a5ffa3a69fcc561e032"
+    },
+    {
+      "seed": 47,
+      "inputs": [
+        "88c027da8c664d1fedef29e941b00aa3a79d71e7d1654e827281ec1822fed8af"
+      ],
+      "families": [
+        "reference"
+      ],
+      "loss": [
+        0.5141374057581799,
+        0.0009190213022309477
+      ],
+      "parameters": 83,
+      "weight_bytes": 664,
+      "sha256": "e1453d18e46e41c76ddcac822a2a399b4acc24dbef9422ecea254cf9392ad69f"
+    },
+    {
+      "seed": 97,
+      "inputs": [
+        "88c027da8c664d1fedef29e941b00aa3a79d71e7d1654e827281ec1822fed8af"
+      ],
+      "families": [
+        "reference"
+      ],
+      "loss": [
+        1.0964912834772964,
+        0.0018850429685907124
+      ],
+      "parameters": 83,
+      "weight_bytes": 664,
+      "sha256": "c39eb00f01b3c6a03781e120ea3dfb6e7ffd106beec14aa4515079e0783be75d"
+    }
+  ],
+  "calibration_seconds": 4.1742,
+  "entries": 21,
+  "manifest": {
+    "records": [
+      "88c027da8c664d1fedef29e941b00aa3a79d71e7d1654e827281ec1822fed8af"
+    ],
+    "excluded": {
+      "not_train_split": 20
+    },
+    "manifest_hash": "c8e5afd698fb3d7d2c4e03fc8f847e76a9798be307f4c7d13ed26b1c57f94aa6",
+    "content_hash": "6c537050256efb9ee41aecbbb163d752f882caeda4702fa92bdc069b4e5976f0"
+  },
+  "families": {
+    "families": 3,
+    "leaks": []
+  },
+  "seconds": 237.5109,
+  "registry_file": "d33c477f6849de6bd2b27a7a3503020ddd15fc6b909867ba8768cc5c61d00a21"
+}
