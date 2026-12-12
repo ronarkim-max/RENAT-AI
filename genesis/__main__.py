@@ -390,6 +390,21 @@ def main(argv=None):
     li.add_argument("--no-stitch", action="store_true")
     li.add_argument("--scorer", action="store_true")
     li.add_argument("--out", required=True)
+    al = sub.add_parser("art-loop", help="A2 pilot: critique->edit loop on a real Table work (conditions A, B, C)")
+    al.add_argument("--condition", required=True, choices=["A", "B", "C"])
+    al.add_argument("--base", required=True, help="Table work directory to copy")
+    al.add_argument("--out", required=True)
+    al.add_argument("--rounds", type=int, default=3)
+    al.add_argument("--table-dir", help="Renat Table source (sets RENAT_TABLE_DIR)")
+    al.add_argument("--ckpt", help="optional Audiobox Aesthetics checkpoint for the sensory digest")
+    al.add_argument("--intent", default="")
+    al.add_argument("--url", default="http://127.0.0.1:8080/v1")
+    al.add_argument("--model", default="local")
+    al.add_argument("--no-think", action="store_true")
+    al.add_argument("--manifest", default="qwen3.8-27b")
+    al.add_argument("--cli", choices=["claude", "codex"])
+    al.add_argument("--cli-model")
+    al.add_argument("--cli-effort")
     fp = sub.add_parser("frontier-probe", help="which frontier CLIs exist and how they are signed in; --smoke makes one tiny call each")
     fp.add_argument("--smoke", action="store_true")
     fp.add_argument("--claude-model", default="opus")
@@ -560,6 +575,26 @@ def main(argv=None):
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(json.dumps(rep, indent=1, ensure_ascii=False), "utf-8")
         print(json.dumps({k: v for k, v in rep.items() if k != "rows"}))
+    elif a.cmd == "art-loop":
+        import os as _os
+        from . import art_loop
+        if a.table_dir:
+            _os.environ["RENAT_TABLE_DIR"] = a.table_dir
+        critic = None
+        if a.condition == "C":
+            if a.cli:
+                from .frontier import CLIBackend
+                critic = CLIBackend(a.cli, a.cli_model, a.cli_effort)
+            else:
+                from .backends import OpenAICompatBackend, manifest_template
+                critic = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, temperature=0.0, max_tokens=900,
+                                             chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
+            critic.load()
+        log = art_loop.run(a.condition, a.base, a.out, rounds=a.rounds, critic=critic, intent=a.intent, ckpt=a.ckpt)
+        if critic is not None and getattr(critic, "calls_log", None) is not None:
+            log["cli_calls"] = critic.calls_log
+            Path(a.out, "log.json").write_text(json.dumps(log, indent=1, ensure_ascii=False))
+        print(json.dumps({"condition": a.condition, "rounds": len(log["rounds"]) - 1}))
     elif a.cmd == "frontier-probe":
         from . import frontier
         rep = frontier.probe()
@@ -577,7 +612,7 @@ def main(argv=None):
         import subprocess as sp
         import sys as _sys
         rest = [x for x in a.rest if x != "--"]
-        if not rest or rest[0] not in ("bench", "law-eval", "obs-edit") or "--cli" not in rest and "cli" not in rest:
+        if not rest or rest[0] not in ("bench", "law-eval", "obs-edit", "art-loop") or "--cli" not in rest and "cli" not in rest:
             raise SystemExit("frontier-launch only starts bench/law-eval/obs-edit runs with a --cli backend")
         Path(a.log).parent.mkdir(parents=True, exist_ok=True)
         flags = getattr(sp, "DETACHED_PROCESS", 0) | getattr(sp, "CREATE_NEW_PROCESS_GROUP", 0)
