@@ -579,7 +579,7 @@ def main(argv=None):
         import os as _os
         from . import art_loop
         if a.table_dir:
-            _os.environ["RENAT_TABLE_DIR"] = a.table_dir
+            _os.environ["RENAT_TABLE_DIR"] = _os.path.abspath(a.table_dir)
         critic = None
         if a.condition == "C":
             if a.cli:
@@ -612,7 +612,8 @@ def main(argv=None):
         import subprocess as sp
         import sys as _sys
         rest = [x for x in a.rest if x != "--"]
-        if not rest or rest[0] not in ("bench", "law-eval", "obs-edit", "art-loop")  # art-loop approved 12-12 15:03 or "--cli" not in rest and "cli" not in rest:
+        # art-loop approved by the user 12-12 15:03
+        if not rest or rest[0] not in ("bench", "law-eval", "obs-edit", "art-loop") or "--cli" not in rest and "cli" not in rest:
             raise SystemExit("frontier-launch only starts bench/law-eval/obs-edit runs with a --cli backend")
         Path(a.log).parent.mkdir(parents=True, exist_ok=True)
         flags = getattr(sp, "DETACHED_PROCESS", 0) | getattr(sp, "CREATE_NEW_PROCESS_GROUP", 0)

@@ -4,8 +4,9 @@
  *   RENAT_TABLE_DIR=... node scripts/table/render_wav.ts <work_dir> <out.wav> [ops.json]
  */
 import { readFileSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
-const { Session } = await import(join(process.env.RENAT_TABLE_DIR!, 'src/host/session.ts'))
+import { join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+const { Session } = await import(pathToFileURL(resolve(join(process.env.RENAT_TABLE_DIR!, 'src/host/session.ts'))).href)
 const [dir, out, opsPath] = process.argv.slice(2)
 const s = Session.open(dir)
 let commit: any = null
