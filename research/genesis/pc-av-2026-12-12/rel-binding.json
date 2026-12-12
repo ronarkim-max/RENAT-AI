@@ -1,0 +1,210 @@
+{
+  "3": {
+    "first": 93000,
+    "count": 256,
+    "dwell": 3,
+    "results": {
+      "relation_17": {
+        "track": 256,
+        "lag_given_track": 256,
+        "joint": 256
+      },
+      "relation_17_shuffled": {
+        "track": 68,
+        "lag_given_track": 12,
+        "joint": 5
+      },
+      "init_17": {
+        "track": 73,
+        "lag_given_track": 24,
+        "joint": 9
+      },
+      "relation_29": {
+        "track": 256,
+        "lag_given_track": 256,
+        "joint": 256
+      },
+      "relation_29_shuffled": {
+        "track": 71,
+        "lag_given_track": 20,
+        "joint": 4
+      },
+      "init_29": {
+        "track": 58,
+        "lag_given_track": 32,
+        "joint": 7
+      },
+      "relation_41": {
+        "track": 256,
+        "lag_given_track": 256,
+        "joint": 256
+      },
+      "relation_41_shuffled": {
+        "track": 61,
+        "lag_given_track": 17,
+        "joint": 3
+      },
+      "init_41": {
+        "track": 56,
+        "lag_given_track": 11,
+        "joint": 3
+      }
+    }
+  },
+  "1": {
+    "first": 93000,
+    "count": 256,
+    "dwell": 1,
+    "results": {
+      "relation_17": {
+        "track": 256,
+        "lag_given_track": 256,
+        "joint": 256
+      },
+      "relation_17_shuffled": {
+        "track": 67,
+        "lag_given_track": 16,
+        "joint": 4
+      },
+      "init_17": {
+        "track": 74,
+        "lag_given_track": 23,
+        "joint": 6
+      },
+      "relation_29": {
+        "track": 256,
+        "lag_given_track": 256,
+        "joint": 256
+      },
+      "relation_29_shuffled": {
+        "track": 68,
+        "lag_given_track": 21,
+        "joint": 3
+      },
+      "init_29": {
+        "track": 60,
+        "lag_given_track": 15,
+        "joint": 2
+      },
+      "relation_41": {
+        "track": 256,
+        "lag_given_track": 256,
+        "joint": 256
+      },
+      "relation_41_shuffled": {
+        "track": 66,
+        "lag_given_track": 18,
+        "joint": 4
+      },
+      "init_41": {
+        "track": 68,
+        "lag_given_track": 10,
+        "joint": 0
+      }
+    }
+  },
+  "2": {
+    "first": 93000,
+    "count": 256,
+    "dwell": 2,
+    "results": {
+      "relation_17": {
+        "track": 256,
+        "lag_given_track": 256,
+        "joint": 256
+      },
+      "relation_17_shuffled": {
+        "track": 53,
+        "lag_given_track": 19,
+        "joint": 2
+      },
+      "init_17": {
+        "track": 60,
+        "lag_given_track": 30,
+        "joint": 10
+      },
+      "relation_29": {
+        "track": 256,
+        "lag_given_track": 256,
+        "joint": 256
+      },
+      "relation_29_shuffled": {
+        "track": 51,
+        "lag_given_track": 20,
+        "joint": 5
+      },
+      "init_29": {
+        "track": 53,
+        "lag_given_track": 27,
+        "joint": 4
+      },
+      "relation_41": {
+        "track": 256,
+        "lag_given_track": 256,
+        "joint": 256
+      },
+      "relation_41_shuffled": {
+        "track": 57,
+        "lag_given_track": 17,
+        "joint": 5
+      },
+      "init_41": {
+        "track": 71,
+        "lag_given_track": 14,
+        "joint": 4
+      }
+    }
+  },
+  "4": {
+    "first": 93000,
+    "count": 256,
+    "dwell": 4,
+    "results": {
+      "relation_17": {
+        "track": 256,
+        "lag_given_track": 256,
+        "joint": 256
+      },
+      "relation_17_shuffled": {
+        "track": 73,
+        "lag_given_track": 17,
+        "joint": 8
+      },
+      "init_17": {
+        "track": 70,
+        "lag_given_track": 37,
+        "joint": 10
+      },
+      "relation_29": {
+        "track": 256,
+        "lag_given_track": 256,
+        "joint": 256
+      },
+      "relation_29_shuffled": {
+        "track": 73,
+        "lag_given_track": 17,
+        "joint": 9
+      },
+      "init_29": {
+        "track": 52,
+        "lag_given_track": 41,
+        "joint": 9
+      },
+      "relation_41": {
+        "track": 256,
+        "lag_given_track": 256,
+        "joint": 256
+      },
+      "relation_41_shuffled": {
+        "track": 67,
+        "lag_given_track": 17,
+        "joint": 9
+      },
+      "init_41": {
+        "track": 54,
+        "lag_given_track": 22,
+        "joint": 3
+      }
+    }
+  }
+}

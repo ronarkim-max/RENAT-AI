@@ -1,0 +1,32 @@
+{
+  "iterations": 100,
+  "warmup": 10,
+  "memory_iterations": 10,
+  "result": {
+    "relation": {
+      "p50_us": 390.8,
+      "p95_us": 593.69,
+      "peak_traced_bytes": 354264
+    },
+    "quadratic": {
+      "p50_us": 268.9,
+      "p95_us": 455.57,
+      "peak_traced_bytes": 289744
+    },
+    "direct": {
+      "p50_us": 126.8,
+      "p95_us": 266.06,
+      "peak_traced_bytes": 72297
+    },
+    "relation_binding": {
+      "p50_us": 512.55,
+      "p95_us": 816.12,
+      "peak_traced_bytes": 354408
+    },
+    "contrastive_binding": {
+      "p50_us": 342.55,
+      "p95_us": 632.66,
+      "peak_traced_bytes": 287849
+    }
+  }
+}

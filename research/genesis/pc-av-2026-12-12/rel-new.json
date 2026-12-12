@@ -1,0 +1,578 @@
+{
+  "3": {
+    "first": 92000,
+    "count": 256,
+    "dwell": 3,
+    "masked_packets": 6144,
+    "distinct_targets": 256,
+    "results": {
+      "linear": {
+        "symbols": 1540,
+        "packets": 1540,
+        "clips": 0,
+        "intervals": 67,
+        "energy_error": 1.158185,
+        "distinct_answers": 247,
+        "distinct_passing": 0
+      },
+      "quadratic": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_17_video": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_17_context": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_17_shuffled": {
+        "symbols": 1507,
+        "packets": 1507,
+        "clips": 0,
+        "intervals": 0,
+        "energy_error": 1.164054,
+        "distinct_answers": 256,
+        "distinct_passing": 0
+      },
+      "init_17_video": {
+        "symbols": 1470,
+        "packets": 1470,
+        "clips": 0,
+        "intervals": 0,
+        "energy_error": 1.171754,
+        "distinct_answers": 255,
+        "distinct_passing": 0
+      },
+      "relation_29_video": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_29_context": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_29_shuffled": {
+        "symbols": 1507,
+        "packets": 1507,
+        "clips": 0,
+        "intervals": 0,
+        "energy_error": 1.164054,
+        "distinct_answers": 256,
+        "distinct_passing": 0
+      },
+      "init_29_video": {
+        "symbols": 1504,
+        "packets": 1504,
+        "clips": 0,
+        "intervals": 0,
+        "energy_error": 1.163005,
+        "distinct_answers": 254,
+        "distinct_passing": 0
+      },
+      "relation_41_video": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_41_context": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_41_shuffled": {
+        "symbols": 1507,
+        "packets": 1507,
+        "clips": 0,
+        "intervals": 0,
+        "energy_error": 1.164054,
+        "distinct_answers": 256,
+        "distinct_passing": 0
+      },
+      "init_41_video": {
+        "symbols": 1540,
+        "packets": 1540,
+        "clips": 0,
+        "intervals": 0,
+        "energy_error": 1.158095,
+        "distinct_answers": 255,
+        "distinct_passing": 0
+      },
+      "known_rule": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      }
+    }
+  },
+  "1": {
+    "first": 92000,
+    "count": 256,
+    "dwell": 1,
+    "masked_packets": 6144,
+    "distinct_targets": 256,
+    "results": {
+      "linear": {
+        "symbols": 1526,
+        "packets": 1526,
+        "clips": 0,
+        "intervals": 67,
+        "energy_error": 1.161458,
+        "distinct_answers": 256,
+        "distinct_passing": 0
+      },
+      "quadratic": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_17_video": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_17_context": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_17_shuffled": {
+        "symbols": 1452,
+        "packets": 1452,
+        "clips": 0,
+        "intervals": 256,
+        "energy_error": 1.177724,
+        "distinct_answers": 256,
+        "distinct_passing": 0
+      },
+      "init_17_video": {
+        "symbols": 1399,
+        "packets": 1399,
+        "clips": 0,
+        "intervals": 256,
+        "energy_error": 1.187761,
+        "distinct_answers": 256,
+        "distinct_passing": 0
+      },
+      "relation_29_video": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_29_context": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_29_shuffled": {
+        "symbols": 1452,
+        "packets": 1452,
+        "clips": 0,
+        "intervals": 256,
+        "energy_error": 1.177724,
+        "distinct_answers": 256,
+        "distinct_passing": 0
+      },
+      "init_29_video": {
+        "symbols": 1560,
+        "packets": 1560,
+        "clips": 0,
+        "intervals": 0,
+        "energy_error": 1.150194,
+        "distinct_answers": 256,
+        "distinct_passing": 0
+      },
+      "relation_41_video": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_41_context": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_41_shuffled": {
+        "symbols": 1452,
+        "packets": 1452,
+        "clips": 0,
+        "intervals": 256,
+        "energy_error": 1.177724,
+        "distinct_answers": 256,
+        "distinct_passing": 0
+      },
+      "init_41_video": {
+        "symbols": 1801,
+        "packets": 1801,
+        "clips": 0,
+        "intervals": 256,
+        "energy_error": 1.090778,
+        "distinct_answers": 256,
+        "distinct_passing": 0
+      },
+      "known_rule": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      }
+    }
+  },
+  "2": {
+    "first": 92000,
+    "count": 256,
+    "dwell": 2,
+    "masked_packets": 6144,
+    "distinct_targets": 256,
+    "results": {
+      "linear": {
+        "symbols": 1440,
+        "packets": 1440,
+        "clips": 0,
+        "intervals": 85,
+        "energy_error": 1.182945,
+        "distinct_answers": 256,
+        "distinct_passing": 0
+      },
+      "quadratic": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_17_video": {
+        "symbols": 6128,
+        "packets": 6128,
+        "clips": 255,
+        "intervals": 255,
+        "energy_error": 0.004011,
+        "distinct_answers": 256,
+        "distinct_passing": 255
+      },
+      "relation_17_context": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_17_shuffled": {
+        "symbols": 1508,
+        "packets": 1508,
+        "clips": 0,
+        "intervals": 0,
+        "energy_error": 1.163518,
+        "distinct_answers": 256,
+        "distinct_passing": 0
+      },
+      "init_17_video": {
+        "symbols": 1447,
+        "packets": 1447,
+        "clips": 0,
+        "intervals": 0,
+        "energy_error": 1.177094,
+        "distinct_answers": 256,
+        "distinct_passing": 0
+      },
+      "relation_29_video": {
+        "symbols": 6128,
+        "packets": 6128,
+        "clips": 255,
+        "intervals": 255,
+        "energy_error": 0.004011,
+        "distinct_answers": 256,
+        "distinct_passing": 255
+      },
+      "relation_29_context": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_29_shuffled": {
+        "symbols": 1508,
+        "packets": 1508,
+        "clips": 0,
+        "intervals": 0,
+        "energy_error": 1.163518,
+        "distinct_answers": 256,
+        "distinct_passing": 0
+      },
+      "init_29_video": {
+        "symbols": 1449,
+        "packets": 1449,
+        "clips": 0,
+        "intervals": 0,
+        "energy_error": 1.17692,
+        "distinct_answers": 256,
+        "distinct_passing": 0
+      },
+      "relation_41_video": {
+        "symbols": 6113,
+        "packets": 6113,
+        "clips": 254,
+        "intervals": 254,
+        "energy_error": 0.007774,
+        "distinct_answers": 256,
+        "distinct_passing": 254
+      },
+      "relation_41_context": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_41_shuffled": {
+        "symbols": 1508,
+        "packets": 1508,
+        "clips": 0,
+        "intervals": 0,
+        "energy_error": 1.163518,
+        "distinct_answers": 256,
+        "distinct_passing": 0
+      },
+      "init_41_video": {
+        "symbols": 1630,
+        "packets": 1630,
+        "clips": 0,
+        "intervals": 0,
+        "energy_error": 1.134541,
+        "distinct_answers": 256,
+        "distinct_passing": 0
+      },
+      "known_rule": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      }
+    }
+  },
+  "4": {
+    "first": 92000,
+    "count": 256,
+    "dwell": 4,
+    "masked_packets": 6144,
+    "distinct_targets": 256,
+    "results": {
+      "linear": {
+        "symbols": 1637,
+        "packets": 1637,
+        "clips": 0,
+        "intervals": 121,
+        "energy_error": 1.134143,
+        "distinct_answers": 226,
+        "distinct_passing": 0
+      },
+      "quadratic": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_17_video": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_17_context": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_17_shuffled": {
+        "symbols": 1518,
+        "packets": 1518,
+        "clips": 0,
+        "intervals": 0,
+        "energy_error": 1.161675,
+        "distinct_answers": 256,
+        "distinct_passing": 0
+      },
+      "init_17_video": {
+        "symbols": 1555,
+        "packets": 1555,
+        "clips": 0,
+        "intervals": 0,
+        "energy_error": 1.150897,
+        "distinct_answers": 252,
+        "distinct_passing": 0
+      },
+      "relation_29_video": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_29_context": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_29_shuffled": {
+        "symbols": 1518,
+        "packets": 1518,
+        "clips": 0,
+        "intervals": 0,
+        "energy_error": 1.161675,
+        "distinct_answers": 256,
+        "distinct_passing": 0
+      },
+      "init_29_video": {
+        "symbols": 1417,
+        "packets": 1417,
+        "clips": 0,
+        "intervals": 0,
+        "energy_error": 1.184561,
+        "distinct_answers": 249,
+        "distinct_passing": 0
+      },
+      "relation_41_video": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_41_context": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      },
+      "relation_41_shuffled": {
+        "symbols": 1518,
+        "packets": 1518,
+        "clips": 0,
+        "intervals": 0,
+        "energy_error": 1.161675,
+        "distinct_answers": 256,
+        "distinct_passing": 0
+      },
+      "init_41_video": {
+        "symbols": 1595,
+        "packets": 1595,
+        "clips": 0,
+        "intervals": 0,
+        "energy_error": 1.144585,
+        "distinct_answers": 255,
+        "distinct_passing": 0
+      },
+      "known_rule": {
+        "symbols": 6144,
+        "packets": 6144,
+        "clips": 256,
+        "intervals": 256,
+        "energy_error": 0.0,
+        "distinct_answers": 256,
+        "distinct_passing": 256
+      }
+    }
+  }
+}

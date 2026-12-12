@@ -1,0 +1,416 @@
+[
+  {
+    "meta": {
+      "arch": "genesis-av-relation/0.1",
+      "seed": 17,
+      "data": "40f837100149483b8f4cdcd49dab99c62fdc5f19429088900792c1086c6b6202",
+      "recipe": "latent-interval-offset",
+      "code": "8155a26d70599496d3d0c943ebbb0ee1a092901ac315dd95315350e3dc92966d"
+    },
+    "code": {
+      "av_relation_train.py": "45ce85386ad3715e5e70d60f0d588adc20918254cd7be7591c54862eda995561",
+      "av_relation.py": "ff9cab42019a8d91b1cf6e574dade9b5f25ad571d648712fb19bc8b2259633ec",
+      "av_latent.py": "f39779da52c6ee652650a7e484134bc7641ce1eb14ab0710022ac4937cdc6986",
+      "nn.py": "74b2104447087515bde105d231d0fcd879be41534fc9fae2502eaee8e7af119f",
+      "av_pair_train.py": "768cfbd5381e2a38481142a2d3ce1ce13fdd86a57ea17cc04e55f6adb0aec633",
+      "av_texture.py": "59421db65024cdb7ab3e582e6ee976b8de95b2ba961580fbfd90fb07919b886a"
+    },
+    "count": 512,
+    "manifest": {
+      "records": [
+        "e99ec46c73532c4eaca421f7df30a4f2bd58dcc2aa44bea97f1d58737d49ab5b"
+      ],
+      "excluded": {},
+      "manifest_hash": "daf7dc62fd658bf6d54f09a6fbdfbff810038ea8508bc37cf046d1acc88523ba",
+      "content_hash": "40f837100149483b8f4cdcd49dab99c62fdc5f19429088900792c1086c6b6202"
+    },
+    "steps": 500,
+    "losses": [
+      [
+        1,
+        1.4514193801632833,
+        1.3865500915102111
+      ],
+      [
+        50,
+        1.3703970208516758,
+        1.3253103465617015
+      ],
+      [
+        100,
+        0.3007976484369537,
+        0.14285044070036026
+      ],
+      [
+        150,
+        0.075321167551864,
+        0.04927514290897572
+      ],
+      [
+        200,
+        0.04849964123863015,
+        0.04400785902141039
+      ],
+      [
+        250,
+        0.044516786507084995,
+        0.1256463955897698
+      ],
+      [
+        300,
+        0.041094154649716705,
+        0.06124134327513692
+      ],
+      [
+        350,
+        0.03826783991720175,
+        0.018138706532541342
+      ],
+      [
+        400,
+        0.037366650086158255,
+        0.011081594835777912
+      ],
+      [
+        450,
+        0.03675621539611559,
+        0.012336071755782049
+      ],
+      [
+        500,
+        0.03664640105024359,
+        0.003938438138993378
+      ]
+    ],
+    "initial": [
+      "a422785177aab11952afbafc93988ee99504b466a16fcbb4e926605c5a967b66",
+      "5388ade129ce120219397ddfa0c034decccc848d70c62df0c6b0b9107affab34"
+    ],
+    "final": [
+      "12654e7898ffc313ae98e02de897d6ac7a2ec1faad3b83e71f2fad48333c9ecd",
+      "7f15992100c4bd5cbf5dd4eebed700b1cd15a33c6d05cfecce82552728c5ea33"
+    ],
+    "checkpoints": {
+      "symbol": "2bd27a70153967bb0b369a78a132530e54a5709842eed79cf46e11077e9d870a",
+      "clock": "86014c327ed6c2108364f6e1d66cbf40aa672c27ca466d5fe2a9a3bec9aeabe0"
+    },
+    "n_params": 397,
+    "param_bytes": 3176,
+    "generate_s": 2.564,
+    "train_s": 3.288,
+    "resume_equal": true,
+    "experience": {
+      "created": "2026-12-12T02:53:30Z",
+      "family": "synthetic-av-v1",
+      "hash": "e99ec46c73532c4eaca421f7df30a4f2bd58dcc2aa44bea97f1d58737d49ab5b",
+      "hashes": [
+        "2efb07de2a068a4f112f6832c9fe9d797449f34b7fd1d052d8c4338d85a61cc1",
+        "d98eaffb69cd5a2be58e756d212442faff541b6c96361424fac8db6144a874be",
+        "7d761a42aaeaf819b91cf263ecb99a175507650d92b7ed38a34cb14fc6192d97"
+      ],
+      "id": "av-simulation-100000-512",
+      "kind": "evidence",
+      "origin": "simulation",
+      "prev": null,
+      "recipe": "rates",
+      "rights": {
+        "consent": true,
+        "license": "self-generated",
+        "uses": [
+          "analysis",
+          "train"
+        ]
+      },
+      "seeds": [
+        100000,
+        100512
+      ],
+      "split": "train",
+      "task": "estimate audio offset from rendered accents",
+      "verification": {
+        "checks": [
+          "finite",
+          "nonconstant",
+          "interior-offset"
+        ],
+        "status": "passed"
+      }
+    }
+  },
+  {
+    "meta": {
+      "arch": "genesis-av-relation/0.1",
+      "seed": 29,
+      "data": "40f837100149483b8f4cdcd49dab99c62fdc5f19429088900792c1086c6b6202",
+      "recipe": "latent-interval-offset",
+      "code": "8155a26d70599496d3d0c943ebbb0ee1a092901ac315dd95315350e3dc92966d"
+    },
+    "code": {
+      "av_relation_train.py": "45ce85386ad3715e5e70d60f0d588adc20918254cd7be7591c54862eda995561",
+      "av_relation.py": "ff9cab42019a8d91b1cf6e574dade9b5f25ad571d648712fb19bc8b2259633ec",
+      "av_latent.py": "f39779da52c6ee652650a7e484134bc7641ce1eb14ab0710022ac4937cdc6986",
+      "nn.py": "74b2104447087515bde105d231d0fcd879be41534fc9fae2502eaee8e7af119f",
+      "av_pair_train.py": "768cfbd5381e2a38481142a2d3ce1ce13fdd86a57ea17cc04e55f6adb0aec633",
+      "av_texture.py": "59421db65024cdb7ab3e582e6ee976b8de95b2ba961580fbfd90fb07919b886a"
+    },
+    "count": 512,
+    "manifest": {
+      "records": [
+        "2a2300bf105e3f55ecf42e701027ebe7d9c86abbf399c4302d6d831eafd49fca"
+      ],
+      "excluded": {},
+      "manifest_hash": "113e2bc7295a8665b9091e33dd25f07a89e37c10e1678512dbfaaacdbdeae866",
+      "content_hash": "40f837100149483b8f4cdcd49dab99c62fdc5f19429088900792c1086c6b6202"
+    },
+    "steps": 500,
+    "losses": [
+      [
+        1,
+        1.4799537437131678,
+        1.3919493029543657
+      ],
+      [
+        50,
+        1.3491612873278933,
+        1.0655191981017453
+      ],
+      [
+        100,
+        0.2884705947840258,
+        0.29189352207313746
+      ],
+      [
+        150,
+        0.07180349182772779,
+        0.01872803168010701
+      ],
+      [
+        200,
+        0.052514726136220255,
+        0.03891970877191861
+      ],
+      [
+        250,
+        0.04485526617032321,
+        0.01600446977001478
+      ],
+      [
+        300,
+        0.04065704823113874,
+        0.02110807061364825
+      ],
+      [
+        350,
+        0.04051082216323875,
+        0.012809272495900713
+      ],
+      [
+        400,
+        0.038020473872872974,
+        0.006112330567131554
+      ],
+      [
+        450,
+        0.0375124538055074,
+        0.00537369648056651
+      ],
+      [
+        500,
+        0.03661869492715943,
+        0.004518396125488129
+      ]
+    ],
+    "initial": [
+      "2dd7fabbd899e940e819d2297c85bf0496759a07e64523aa89cb80200af1c4b6",
+      "d9c18457137ee97c5788be0e3582dd67ff4b97b284c3bb948a7552dfde1c1d84"
+    ],
+    "final": [
+      "987e5324b325a6d83c1e5653674769568436c13501e0559b710adf85a448932b",
+      "2b5053d289529e022d903386505e9927fbecfb6227ce22d4e1b108b56855aaf7"
+    ],
+    "checkpoints": {
+      "symbol": "b883c632d4d37a1e6956d5349942e3dae5b7005551ae96b8f94a94f3cbba006a",
+      "clock": "8fcbc9ca05cdb7d186cad1dc90fe80c995506b3184044bd258f8e3e00e0bdc42"
+    },
+    "n_params": 397,
+    "param_bytes": 3176,
+    "generate_s": 2.033,
+    "train_s": 3.358,
+    "resume_equal": true,
+    "experience": {
+      "created": "2026-12-12T02:53:36Z",
+      "family": "synthetic-av-v1",
+      "hash": "2a2300bf105e3f55ecf42e701027ebe7d9c86abbf399c4302d6d831eafd49fca",
+      "hashes": [
+        "2efb07de2a068a4f112f6832c9fe9d797449f34b7fd1d052d8c4338d85a61cc1",
+        "d98eaffb69cd5a2be58e756d212442faff541b6c96361424fac8db6144a874be",
+        "7d761a42aaeaf819b91cf263ecb99a175507650d92b7ed38a34cb14fc6192d97"
+      ],
+      "id": "av-simulation-100000-512",
+      "kind": "evidence",
+      "origin": "simulation",
+      "prev": null,
+      "recipe": "rates",
+      "rights": {
+        "consent": true,
+        "license": "self-generated",
+        "uses": [
+          "analysis",
+          "train"
+        ]
+      },
+      "seeds": [
+        100000,
+        100512
+      ],
+      "split": "train",
+      "task": "estimate audio offset from rendered accents",
+      "verification": {
+        "checks": [
+          "finite",
+          "nonconstant",
+          "interior-offset"
+        ],
+        "status": "passed"
+      }
+    }
+  },
+  {
+    "meta": {
+      "arch": "genesis-av-relation/0.1",
+      "seed": 41,
+      "data": "40f837100149483b8f4cdcd49dab99c62fdc5f19429088900792c1086c6b6202",
+      "recipe": "latent-interval-offset",
+      "code": "8155a26d70599496d3d0c943ebbb0ee1a092901ac315dd95315350e3dc92966d"
+    },
+    "code": {
+      "av_relation_train.py": "45ce85386ad3715e5e70d60f0d588adc20918254cd7be7591c54862eda995561",
+      "av_relation.py": "ff9cab42019a8d91b1cf6e574dade9b5f25ad571d648712fb19bc8b2259633ec",
+      "av_latent.py": "f39779da52c6ee652650a7e484134bc7641ce1eb14ab0710022ac4937cdc6986",
+      "nn.py": "74b2104447087515bde105d231d0fcd879be41534fc9fae2502eaee8e7af119f",
+      "av_pair_train.py": "768cfbd5381e2a38481142a2d3ce1ce13fdd86a57ea17cc04e55f6adb0aec633",
+      "av_texture.py": "59421db65024cdb7ab3e582e6ee976b8de95b2ba961580fbfd90fb07919b886a"
+    },
+    "count": 512,
+    "manifest": {
+      "records": [
+        "c440133f8fa9180cd40a6d5bed95ea441087e453dfecf862f085b2b110ae3460"
+      ],
+      "excluded": {},
+      "manifest_hash": "5cd8195df32a31ed91ea17e85b4396cf2637d2e18d5a88453c43f8518e574788",
+      "content_hash": "40f837100149483b8f4cdcd49dab99c62fdc5f19429088900792c1086c6b6202"
+    },
+    "steps": 500,
+    "losses": [
+      [
+        1,
+        1.4837495935788005,
+        1.3920902696710111
+      ],
+      [
+        50,
+        1.3763315195554109,
+        1.3645938121471701
+      ],
+      [
+        100,
+        0.4046735154174666,
+        0.22634272436060413
+      ],
+      [
+        150,
+        0.08878714265909468,
+        0.04777001936782162
+      ],
+      [
+        200,
+        0.05684563218186589,
+        0.03023195724072354
+      ],
+      [
+        250,
+        0.04357022838794342,
+        0.021430373899443106
+      ],
+      [
+        300,
+        0.04185635397319198,
+        0.00673158866160995
+      ],
+      [
+        350,
+        0.03964226805044047,
+        0.003630265538592887
+      ],
+      [
+        400,
+        0.03760558999797917,
+        0.05055435028687247
+      ],
+      [
+        450,
+        0.0369365077434888,
+        0.00686170590762116
+      ],
+      [
+        500,
+        0.03674278898480879,
+        0.006433903470792791
+      ]
+    ],
+    "initial": [
+      "9b91dcde32967636ad61f112dd34ed1a9f305adb07ebeabc9cbdc5f956ceb543",
+      "eb683106fce7d2ff8fa14e9f9d7aacb3c3b591e749a06fc60b5937f5564713f3"
+    ],
+    "final": [
+      "b7f8d6c7053f67a9feeaf42776a1b3c8881616b5f1ee0a55cf20cac6f9cd1a55",
+      "b688d89ffeb577b74434e55d9076cee51431eb526cfba10df416d684f1ed0996"
+    ],
+    "checkpoints": {
+      "symbol": "70a371c6ba2425539c263851068715252f2418814efd2f34a863936e69465170",
+      "clock": "80e312fc1a4a76089b4b17ed224e753162d28c930d43878d20570958a65669f9"
+    },
+    "n_params": 397,
+    "param_bytes": 3176,
+    "generate_s": 2.233,
+    "train_s": 3.446,
+    "resume_equal": true,
+    "experience": {
+      "created": "2026-12-12T02:53:42Z",
+      "family": "synthetic-av-v1",
+      "hash": "c440133f8fa9180cd40a6d5bed95ea441087e453dfecf862f085b2b110ae3460",
+      "hashes": [
+        "2efb07de2a068a4f112f6832c9fe9d797449f34b7fd1d052d8c4338d85a61cc1",
+        "d98eaffb69cd5a2be58e756d212442faff541b6c96361424fac8db6144a874be",
+        "7d761a42aaeaf819b91cf263ecb99a175507650d92b7ed38a34cb14fc6192d97"
+      ],
+      "id": "av-simulation-100000-512",
+      "kind": "evidence",
+      "origin": "simulation",
+      "prev": null,
+      "recipe": "rates",
+      "rights": {
+        "consent": true,
+        "license": "self-generated",
+        "uses": [
+          "analysis",
+          "train"
+        ]
+      },
+      "seeds": [
+        100000,
+        100512
+      ],
+      "split": "train",
+      "task": "estimate audio offset from rendered accents",
+      "verification": {
+        "checks": [
+          "finite",
+          "nonconstant",
+          "interior-offset"
+        ],
+        "status": "passed"
+      }
+    }
+  }
+]

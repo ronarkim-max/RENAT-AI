@@ -96,7 +96,9 @@ try {
   }
   const probe = await session.probe('spk', 'out_left', 6)
   assert.ok(probe.ok, JSON.stringify(probe))
-  const score = renderAct(session.store.current.content, session.store.registry)
+  // The graph printer omits title and clock. Carry both into a fresh import.
+  const graph = renderAct(session.store.current.content, session.store.registry)
+  const score = header.slice(0, 2).concat(graph).join('\n')
   assert.ok(session.undo(origin).ok)
   assert.equal(session.store.current.head.hash, start.hash)
   assert.deepEqual(await audio(), original)
@@ -107,13 +109,19 @@ try {
   session = Session.open(dir)
   assert.equal(session.store.current.head.hash, end.hash)
   assert.deepEqual(await audio(), rendered)
+  session.close()
+  const fresh = resolve('reprint')
+  mkdirSync(fresh)
+  session = Session.create(fresh, 'interval_reprint')
+  commit('reprint', score)
+  assert.deepEqual(await audio(), rendered)
   write('before.f64le', original)
   write('after.f64le', rendered)
   write('score.act', score)
   write('change.act', patch)
   console.log(JSON.stringify({ origin, from, to, touched, outside,
     revision: end.revision, edits: patch.split('\n').length,
-    undo: true, redo: true, reopened: true, probe: probe.line }))
+    undo: true, redo: true, reopened: true, act_reimport: true, probe: probe.line }))
 } finally {
   session.close()
 }
