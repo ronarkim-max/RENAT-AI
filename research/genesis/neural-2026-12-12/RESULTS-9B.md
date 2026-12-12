@@ -33,3 +33,9 @@ Paired bootstrap on T (10k resamples, per-case difference):
     - If it doesn't fit, distill 9B outputs, filtered by an oracle with a diversity condition, into 4B.
   - Choose after the T3v3b result; avoid repeat training.
   - In parallel, S-PERCEPT (approval pending) measures how much the 9B vision path helps sensory understanding.
+
+## Speed comparison conditions (added 12-13 00:15, to keep different aggregations from being mixed)
+- **llama-bench tg128 (same tool, full GPU offload):** 4B Q4_K_M (ours) 71.3 tok/s, 9B Q4_K_M 37.4 tok/s → **1.9×**.
+- **Server run (ctx 16k):** the 9B didn't fit entirely in 6 GB and the server's auto-fit offloaded only some layers. In this state the 9B is 14.6 tok/s (server log). The 4B server tok/s was not measured under the same conditions.
+- **Whole-task wall time (locked V2 T, 36 cases, same harness):** 4B base 456 s vs 9B 1743 s → **3.8×**. This includes the generation-length difference: the 9B produces more valid plans and more output.
+- Choosing ctx or KV quantization so that the 9B fits entirely is still to be done (likely ctx 8k or KV q8).
