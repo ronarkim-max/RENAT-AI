@@ -32,3 +32,23 @@
 - map ≈ random as well: the model can't use the evidence either. A capability gap.
 - 9B − 4B (same input): the neural-capability difference.
 - Rank correlation with the A2 blind listening result: is a good causal edit also a good piece? (creative judgement, separate)
+
+## Effect of the A2 critics' edits according to the map (map-A, single edit; recorded 12-13 01:00)
+| Edit (perturbation) | level range Δ | level Δ | brightness Δ |
+|---|---|---|---|
+| drive.freq 0.025→0.05 | +0.00 | +0.00 | -0.8 |
+| drive.freq 0.025→0.0125 | +0.00 | -0.05 | +1.5 |
+| Bin.curve 1.0→0.5 | -0.10 | -0.29 | -0.2 |
+| Bin.curve 1.0→2.0 | +3.80 | -9.85 | +1.7 |
+| As.time_s 0.05→0.025 | +0.00 | +0.00 | +0.3 |
+| As.time_s 0.05→0.1 | +0.00 | +0.00 | -0.2 |
+| Bs.time_s 0.05→0.025 | +0.00 | +0.00 | +0.0 |
+| Bs.time_s 0.05→0.1 | +0.00 | +0.00 | +0.0 |
+| Cs.time_s 0.05→0.025 | +0.00 | +0.00 | +0.0 |
+| Cs.time_s 0.05→0.1 | +0.00 | +0.00 | +0.0 |
+| d1.freq 55.0→27.5 | -0.10 | -0.19 | -37.3 |
+| d1.freq 55.0→110.0 | -0.10 | +0.21 | +15.3 |
+| benv.decay_s 2.2→1.1 | +0.00 | +0.00 | +0.2 |
+| benv.decay_s 2.2→4.4 | +0.00 | +0.00 | +0.0 |
+
+- The slew times, LFO frequency and bell decay that the critics touched barely move the level range. The only structural route is Bin.curve (the shape of the second law's input). The one-edit, 4-target set repeats the same structure across 3 works, so it is effectively about 4 independent questions (12 items). This limitation is fixed now.
