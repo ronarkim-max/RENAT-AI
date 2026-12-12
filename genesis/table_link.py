@@ -105,6 +105,31 @@ class Table:
         from urllib.parse import quote
         return self._text(f"/api/probe?node={quote(node)}" + (f"&port={quote(port)}" if port else "") + f"&segs={int(segs)}").strip()
 
+    def _bytes(self, path: str, timeout: float = 300) -> tuple[bytes, dict]:
+        req = urllib.request.Request(self.url + path, headers={"x-renat-token": self.token})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                from urllib.parse import unquote
+                axes = r.headers.get("x-renat-axes")
+                return r.read(), (json.loads(unquote(axes)) if axes else {})
+        except urllib.error.HTTPError as e:
+            raise ContractError((e.read() or b"").decode("utf-8", "replace"))
+
+    def look(self, node: str, port: str | None = None, start: float | None = None, end: float | None = None) -> tuple[bytes, dict]:
+        """The sense itself, not a summary: a PNG of one output's waveform and log-frequency spectrogram over
+        [start, end) s, and its axes. A critic that has not looked or listened says so (ARTISTIC_INTELLIGENCE)."""
+        return self._bytes("/api/look" + self._range(node, port, start, end))
+
+    def listen(self, node: str, port: str | None = None, start: float | None = None, end: float | None = None) -> tuple[bytes, dict]:
+        """The same range as a WAV (32-bit float, mono) and its axes."""
+        return self._bytes("/api/listen" + self._range(node, port, start, end))
+
+    @staticmethod
+    def _range(node: str, port: str | None, start: float | None, end: float | None) -> str:
+        from urllib.parse import quote
+        q = f"?node={quote(node)}" + (f"&port={quote(port)}" if port else "")
+        return q + (f"&from={start}" if start is not None else "") + (f"&to={end}" if end is not None else "")
+
     def faust_check(self, code: str) -> dict:
         """Compile a Faust program in Table (nothing changes): inputs, outputs, controls (k1..k4 order) or the message."""
         return self._req("/api/faust/check", {"code": code})
