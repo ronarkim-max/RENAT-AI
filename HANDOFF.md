@@ -333,3 +333,30 @@
     - 궤적 S2의 통과 27/60은 서로 다른 첫 답 4개로 이루어진 모드 붕괴다.
     - law-eval에 `distinct_passing`을 필수 지표로 추가했다.
   - **배선 편집:** G3(연결 id)는 기각했다. 의미 기반 rewire(G4/F4)를 PC 39415–39417에 넣었다.
+
+### 11-k. 12-12 afternoon (user directive 16:07: the core bottleneck is the neural network itself; absorb external weights/data/recipes)
+- **Basis:**
+  - Locked V2: Opus 5.5 0.639 vs RENAT best 0.271 (frontier-2026-12-12/RESULTS.md).
+  - The Codex audit found that 4B self-training stayed near the random-reassignment expectation.
+  - A2 C-renat failed to link perception → cause → edit (F-029).
+- **Exposure and scoring (checked and preserved):**
+  - The 36 locked V2 briefs went to Anthropic twice (EXPOSED.md). No further transfer.
+  - The 12-09 vs 12-11 base D difference (0.1335 vs 0.0866) was caused by the server settings changing three cases' outputs. Paired comparisons all use same-day baselines.
+  - The audit's corpus vote fix exists only on the audit branch and does not affect these experiments.
+- **Plan:** `research/genesis/neural-2026-12-12/PLAN.md`; pre-registration `PREREG-9B.md` (adoption and T3v3b-cancellation rules fixed before measurement).
+- **Execution:**
+  - Qwen3.5-9B HF (Apache-2.0): shards 1, 2 and 4 match sha256. Shard 3 was a size-correct sha mismatch, renamed `.bad` and re-downloading.
+  - Prepared chain 39419-4999..5044: mmproj → F16 → Q8_0 → imatrix → Q4_K_M → speed/ppl → 9B evaluation → same-day 4B base/best evaluation.
+  - T3v3b (3970–3976) moved to jobs-held (waiting on the 9B decision).
+- **A2 pilot:**
+  - All 3 rounds done for A, B, C-renat and C-claude.
+  - Blind listening page published (artifact "A2 블라인드 청취"); key sealed in `art-2026-12-12/blind/`. **Waiting for the user's listening results.**
+- **New failures:**
+  - F-028: the t3v3 LoRA won't load onto our own conversion GGUF, so every quant law-eval failed.
+  - F-029: the 4B critic invented a parameter and misread the sensory values.
+  - F-030: fetch_finalize couldn't read ExitCode. Patched in the repo copy; the live runner is not updated yet and needs self_update.
+- **Next:**
+  1. Run the 9B chain and apply the pre-registered verdict.
+  2. If 9B is adopted, try perception through the mmproj (vision) path, e.g. spectrogram/frame images of Table renders, alongside sensory understanding.
+  3. Distillation from open-weight teachers (not frontier) with diversity conditions.
+  4. Retry GPT-6.3 Astra after 12-19 13:00 (nothing locked will be sent; new locked transfers need approval).
