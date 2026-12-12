@@ -1,0 +1,988 @@
+{
+ "bench": "creative-bench-v2",
+ "grader_sha256": "8030a273cdbcdc4ebf10dc8f8d7c9ae2221b08996bfba9e85ac3e59c7efcf836",
+ "planner": "cli",
+ "summary": {
+  "n": 36,
+  "score": 0.0,
+  "by_tier": {
+   "T1": 0.0,
+   "T2": 0.0,
+   "T3": 0.0,
+   "T4": 0.0
+  },
+  "components": {
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0
+  },
+  "valid_rate": 0.0,
+  "saturated_tiers": [],
+  "by_family": {
+   "F01-competition-sound-image": 0.0,
+   "F02-ecology-sound-light": 0.0,
+   "F03-wind-light-image": 0.0,
+   "F04-resonance-light-sound": 0.0,
+   "F05-competition-modal-light": 0.0,
+   "F06-ecology-stereo-image": 0.0,
+   "F07-wind-modal-light": 0.0,
+   "F08-resonance-image-stereo": 0.0,
+   "F09-contagion-sound-light": 0.0,
+   "F10-sync-pulse-space": 0.0,
+   "F11-morphogenesis-image-light": 0.0,
+   "F12-contagion-image-modal": 0.0,
+   "F13-contagion-drives-sync": 0.0,
+   "F14-ecology-feeds-pattern": 0.0,
+   "F15-contagion-vs-ecology-compete": 0.0,
+   "F16-wind-drives-resonance": 0.0
+  }
+ },
+ "rows": [
+  {
+   "id": "F01-competition-sound-image-v0",
+   "tier": "T1",
+   "family": "F01-competition-sound-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F01-competition-sound-image-v1",
+   "tier": "T1",
+   "family": "F01-competition-sound-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F01-competition-sound-image-v2",
+   "tier": "T1",
+   "family": "F01-competition-sound-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F02-ecology-sound-light-v0",
+   "tier": "T1",
+   "family": "F02-ecology-sound-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F02-ecology-sound-light-v1",
+   "tier": "T1",
+   "family": "F02-ecology-sound-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F02-ecology-sound-light-v2",
+   "tier": "T1",
+   "family": "F02-ecology-sound-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: PermissionError: [WinError 32] 다른 프로세스가 파일을 사용 중이기 때문에 프로세스가 액세스 할 수 없습니다: 'C:\\\\Users\\\\User\\\\AppData\\\\Local\\\\Temp\\\\renat-frontier-y1_yj2os'",
+   "score": 0.0
+  },
+  {
+   "id": "F03-wind-light-image-v0",
+   "tier": "T1",
+   "family": "F03-wind-light-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F03-wind-light-image-v1",
+   "tier": "T1",
+   "family": "F03-wind-light-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F03-wind-light-image-v2",
+   "tier": "T1",
+   "family": "F03-wind-light-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F04-resonance-light-sound-v0",
+   "tier": "T1",
+   "family": "F04-resonance-light-sound",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F04-resonance-light-sound-v1",
+   "tier": "T1",
+   "family": "F04-resonance-light-sound",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F04-resonance-light-sound-v2",
+   "tier": "T1",
+   "family": "F04-resonance-light-sound",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F05-competition-modal-light-v0",
+   "tier": "T2",
+   "family": "F05-competition-modal-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F05-competition-modal-light-v1",
+   "tier": "T2",
+   "family": "F05-competition-modal-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F06-ecology-stereo-image-v0",
+   "tier": "T2",
+   "family": "F06-ecology-stereo-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F06-ecology-stereo-image-v1",
+   "tier": "T2",
+   "family": "F06-ecology-stereo-image",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F07-wind-modal-light-v0",
+   "tier": "T2",
+   "family": "F07-wind-modal-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F07-wind-modal-light-v1",
+   "tier": "T2",
+   "family": "F07-wind-modal-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F08-resonance-image-stereo-v0",
+   "tier": "T2",
+   "family": "F08-resonance-image-stereo",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F08-resonance-image-stereo-v1",
+   "tier": "T2",
+   "family": "F08-resonance-image-stereo",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F09-contagion-sound-light-v0",
+   "tier": "T3",
+   "family": "F09-contagion-sound-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F09-contagion-sound-light-v1",
+   "tier": "T3",
+   "family": "F09-contagion-sound-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F10-sync-pulse-space-v0",
+   "tier": "T3",
+   "family": "F10-sync-pulse-space",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F10-sync-pulse-space-v1",
+   "tier": "T3",
+   "family": "F10-sync-pulse-space",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F11-morphogenesis-image-light-v0",
+   "tier": "T3",
+   "family": "F11-morphogenesis-image-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F11-morphogenesis-image-light-v1",
+   "tier": "T3",
+   "family": "F11-morphogenesis-image-light",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F12-contagion-image-modal-v0",
+   "tier": "T3",
+   "family": "F12-contagion-image-modal",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F12-contagion-image-modal-v1",
+   "tier": "T3",
+   "family": "F12-contagion-image-modal",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F13-contagion-drives-sync-v0",
+   "tier": "T4",
+   "family": "F13-contagion-drives-sync",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F13-contagion-drives-sync-v1",
+   "tier": "T4",
+   "family": "F13-contagion-drives-sync",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F14-ecology-feeds-pattern-v0",
+   "tier": "T4",
+   "family": "F14-ecology-feeds-pattern",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F14-ecology-feeds-pattern-v1",
+   "tier": "T4",
+   "family": "F14-ecology-feeds-pattern",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F15-contagion-vs-ecology-compete-v0",
+   "tier": "T4",
+   "family": "F15-contagion-vs-ecology-compete",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F15-contagion-vs-ecology-compete-v1",
+   "tier": "T4",
+   "family": "F15-contagion-vs-ecology-compete",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F16-wind-drives-resonance-v0",
+   "tier": "T4",
+   "family": "F16-wind-drives-resonance",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  },
+  {
+   "id": "F16-wind-drives-resonance-v1",
+   "tier": "T4",
+   "family": "F16-wind-drives-resonance",
+   "valid": false,
+   "structure": 0.0,
+   "media": 0.0,
+   "causal": 0.0,
+   "property": 0.0,
+   "error": "planner: ContractError: model output is not JSON: Expecting value: line 1 column 1 (char 0)",
+   "score": 0.0
+  }
+ ],
+ "wall_s": 1025.1,
+ "grader_exceptions": [],
+ "conditions": {
+  "model": "local",
+  "thinking": true,
+  "schema": true,
+  "rules": true,
+  "repair": 0,
+  "max_tokens": 1200
+ },
+ "backend": {
+  "cli_calls": [
+   {
+    "s": 25.19,
+    "usage": {
+     "input": 23223,
+     "output": 1534
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.1009764,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 26.62,
+    "usage": {
+     "input": 22960,
+     "output": 1358
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.080548,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 29.51,
+    "usage": {
+     "input": 23200,
+     "output": 1581
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0868734,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 27.68,
+    "usage": {
+     "input": 23653,
+     "output": 1882
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0945128,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 33.85,
+    "usage": {
+     "input": 23846,
+     "output": 1968
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0967472,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 60.71,
+    "usage": {
+     "input": 23984,
+     "output": 2169
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.1025186,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 28.54,
+    "usage": {
+     "input": 23799,
+     "output": 2061
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0990502,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 31.44,
+    "usage": {
+     "input": 23917,
+     "output": 2124
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.10170660000000001,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 32.18,
+    "usage": {
+     "input": 24217,
+     "output": 2221
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.10420580000000002,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 25.8,
+    "usage": {
+     "input": 23552,
+     "output": 1874
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.094005,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 26.38,
+    "usage": {
+     "input": 23334,
+     "output": 1664
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.08909840000000001,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 28.38,
+    "usage": {
+     "input": 23303,
+     "output": 1589
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.08730360000000001,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 23.69,
+    "usage": {
+     "input": 22996,
+     "output": 1367
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0808912,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 33.55,
+    "usage": {
+     "input": 24548,
+     "output": 2536
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.11270140000000001,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 36.03,
+    "usage": {
+     "input": 24667,
+     "output": 2526
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.11209620000000001,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 27.61,
+    "usage": {
+     "input": 24062,
+     "output": 2243
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.104412,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 24.04,
+    "usage": {
+     "input": 23781,
+     "output": 1998
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0972484,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 24.32,
+    "usage": {
+     "input": 23941,
+     "output": 2045
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0983608,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 30.08,
+    "usage": {
+     "input": 24447,
+     "output": 2455
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.10995360000000001,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 24.13,
+    "usage": {
+     "input": 23635,
+     "output": 1861
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.094643,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 24.44,
+    "usage": {
+     "input": 23590,
+     "output": 1925
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0954382,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 23.53,
+    "usage": {
+     "input": 23465,
+     "output": 1779
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0923918,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 22.35,
+    "usage": {
+     "input": 23282,
+     "output": 1648
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0884794,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 23.61,
+    "usage": {
+     "input": 23318,
+     "output": 1529
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.08605979999999999,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 21.43,
+    "usage": {
+     "input": 23101,
+     "output": 1371
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.08138999999999999,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 22.38,
+    "usage": {
+     "input": 23344,
+     "output": 1626
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.08859,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 26.89,
+    "usage": {
+     "input": 23695,
+     "output": 2015
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0977272,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 26.85,
+    "usage": {
+     "input": 24008,
+     "output": 2248
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.1043686,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 25.1,
+    "usage": {
+     "input": 23693,
+     "output": 1940
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.0962346,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 30.15,
+    "usage": {
+     "input": 24329,
+     "output": 2489
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.11078160000000001,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 27.31,
+    "usage": {
+     "input": 23984,
+     "output": 2241
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.1036232,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 31.11,
+    "usage": {
+     "input": 24729,
+     "output": 2843
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.1200554,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 26.93,
+    "usage": {
+     "input": 24160,
+     "output": 2473
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.10953080000000001,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 31.64,
+    "usage": {
+     "input": 24828,
+     "output": 2954
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.1226852,
+    "is_error": true,
+    "num_turns": 4
+   },
+   {
+    "s": 26.91,
+    "usage": {
+     "input": 24008,
+     "output": 2268
+    },
+    "notes": [],
+    "model_reported": [
+     "claude-opus-5-5"
+    ],
+    "api_equiv_usd": 0.10437080000000001,
+    "is_error": true,
+    "num_turns": 4
+   }
+  ],
+  "usage": {
+   "prompt": 832599,
+   "completion": 70405
+  },
+  "calls": 35,
+  "repair_log": [],
+  "typed_log": null,
+  "cps_log": null,
+  "latency_ms_p50": 26915.37729999982
+ }
+}
