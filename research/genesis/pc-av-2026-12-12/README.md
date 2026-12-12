@@ -81,3 +81,7 @@ python -m pytest -q tests/test_av_latent.py
 ## 11. 주파수별 학습과 훈련 구성
 
 [구조와 자료 조건을 분리한 열두 모델 비교](fusion.md). 같은 음높이에서 개선됐으나 일반 장면의 손실이 남았다.
+
+## 12. Table 3D와 48kHz 환경으로 전이
+
+[120개 독립 작품의 분리 전이 실험](table-transfer.md). 선율의 주파수 배정이 바뀌면 밝기 방식에도 미달했다.
