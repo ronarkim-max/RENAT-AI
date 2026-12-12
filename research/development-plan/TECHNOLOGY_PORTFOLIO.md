@@ -1,5 +1,8 @@
 # 기술 포트폴리오 — 많은 능력, 적은 시스템
 
+## 2026-12-12 — 지능 최대 흡수의 현행 기술 지도
+[지능 흡수·융합·극한 압축](INTELLIGENCE_ABSORPTION.md)에 강한 사전학습/압축 모델, TRL GKD/MiniLLM/GOLD, ModelOpt/Minitron, OpenThoughts/NeMo, mergekit/PEFT, C2C, Olmicro 및 직접 감각·발명·추론 효율 후보와 실제 결합 구현을 정리했다. 기존 포트폴리오를 보존하고 이 계획으로 연구 자원 배분을 강화한다. 동일 자원 지능 및 실제 창작 우위에 필요한 부분만 채택. 후보 라이선스/버전/실측 및 공개 데이터·출력 학습 권리를 확인하며 중복 엔진/모델 조직 금지.
+
 ## 2026-12-12 — Unreal 생태계 기술 흡수 및 단일 RENAT
 [Table 공동 흡수 지도](https://github.com/ronarkim-max/Renat-table-v2/blob/main/docs/UNREAL_TECHNOLOGY_ABSORPTION.md)에 공개 원리·독립 구현·실제 결합 후보를 모았다. AI는 기존 Table 능력의 typed 표현·감각 관측·시간/공간·물리 관계·절차적 문법 및 경량 실행 계획을 활용한다. 동일한 전문 기능을 AI 저장소에서 재구현하지 않는다. 외부 신경망/기술의 단순 나열이 아닌 능력/표현의 실질 융합·내재화가 목표. 권리·자원·실제 작품과 미지 과제 검증 유지. 신규 설치/전체 구현/연구 재개 지시 아님.
 
