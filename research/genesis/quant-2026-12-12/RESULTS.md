@@ -83,3 +83,13 @@ Measured on GTX 1660S 6 GB with llama.cpp b12977, greedy, one run per condition.
 - **Next (in progress, 4021a–c):**
   - The "MIX8" recipe: attention and linear-attention projections in Q8_0, FFN in Q3_K/Q4_K (absorbing the OFF recipe).
   - Measure its size, adapter survival, base D and speed.
+
+## MIX8 result (12-13 07:41–08:01): attention precision alone does not explain it
+| Base | Size | law (t3v3-fused) pass / distinct | base D (valid) | 
+|---|---|---|---|
+| MIX8-Q3_K_M (attention/linear-attention Q8_0, FFN Q3_K, our imatrix) | 3.08 GB | 0.117 / 3 | 0.135 (9/36) |
+| MIX8-Q4_K_M (same, FFN Q4_K) | 3.39 GB | 0.00 / 0 | 0.090 (6/36) |
+
+- Raising the attention precision to Q8_0 like OFF did not bring the adapter effect back. MIX8 is also no smaller than OFF, so it is rejected.
+- The main remaining difference is **our imatrix (task-like calibration text)**. Q8_0 hardly uses an imatrix, and it works.
+- Next (4024a–d): uniform Q4_K_M/Q3_K_M **without an imatrix**; law (adapter) + base D.
