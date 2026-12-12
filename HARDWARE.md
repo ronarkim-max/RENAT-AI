@@ -1,5 +1,8 @@
 # 하드웨어 및 계산 전략
 
+## 2026-12-12 — 지능 이전과 극한 압축의 자원 운영
+[현행 지능 흡수 전략](https://github.com/ronarkim-max/RENAT-AI/blob/main/research/development-plan/INTELLIGENCE_ABSORPTION.md). 현재 GTX1660 SUPER 6GB/RAM16GB에서는 이미 압축된 가중치/기존 QLoRA와 순차 교사→학생 학습, CPU/디스크 적법한 재사용, 실제 커널 지원·스모크·기회비용 우선. 9B 및 온라인 KD/구조 압축은 VRAM·옵티마이저·활성화·KV/SSM·wall time까지 확인해 판단. FP8/NVFP4 등 최신 하드웨어 결과 외삽 금지. Q3_K_M 후보는 어댑터 실제 호환·회귀/권리 및 별도 운영 승격 결정 전 자동 변경 금지. 24GB급 후보는 장래 실현 범위이며 구매 승인 아님. 동일 총자원 품질 및 동일 품질 자원 비용 Pareto로 판단.
+
 ## 2026-12-12 — 신경망과 인터페이스·실행의 동시 압축
 [6축 효율 및 외부 선행 조합](research/development-plan/TECHNOLOGY_PORTFOLIO.md#2026-12-12--ai-native-표현-최적화와-극한-지능시스템-압축-sculta-계열). 가중치/구조·표현 토큰·컨텍스트/관측·프로그램/커널·절차적 작품 데이터·계산 재사용을 함께 최적화한다. Hullyeah INT8 micro-model+오라클의 저자원 결합은 후보 점수/탐색에 특화된 사례이지 범용 지능 압축 증거 아님. 동일 품질/기능·자원 조건에서 전체 작업의 입력/출력/추론 토큰, 도구/실행/수정/학습 비용, raw/설치 크기·VRAM/RAM·wall/전력/RT 지표를 분리. 기존 6GB→24GB→2028·권리·예산, 역사적 Pareto 초월 및 독자 기반 목표 유지. 외부 성능 배수 곱셈 금지.
 
