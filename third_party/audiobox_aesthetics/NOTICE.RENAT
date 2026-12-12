@@ -1,0 +1,5 @@
+Vendored from facebookresearch/audiobox-aesthetics (pip audiobox_aesthetics 0.0.4), (c) Meta Platforms, Inc.
+Licensed CC-BY 4.0 (LICENSE here); portions from microsoft/unilm under MIT.
+Modification by RENAT AI (2026-12-12): infer.py imports torchaudio lazily so 16 kHz tensors can be scored without it.
+Weights (checkpoint.pt, CC-BY 4.0) are NOT stored in this repository; they are loaded from the models folder.
+Use in RENAT: a measurement instrument for perception/critique experiments, not a product dependency.
