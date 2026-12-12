@@ -403,9 +403,6 @@ def main(argv=None):
     pe.add_argument("--cond", required=True, choices=["text", "image", "both"])
     pe.add_argument("--no-think", action="store_true")
     pe.add_argument("--manifest", default="qwen3.8-27b")
-    pe.add_argument("--cli", choices=["claude", "codex"], help="frontier CLI backend (text condition only)")
-    pe.add_argument("--cli-model")
-    pe.add_argument("--cli-effort")
     pe.add_argument("--out", required=True)
     li = sub.add_parser("law-invent", help="TC-01 adopted invention search (v3: Stitch + optional model seeds + optional int8 scorer)")
     li.add_argument("--budget", type=int, default=15000)
@@ -683,14 +680,10 @@ def main(argv=None):
     elif a.cmd == "percept-eval":
         from . import percept
         from .backends import OpenAICompatBackend, manifest_template
-        if getattr(a, "cli", None):
-            if a.cond != "text":
-                raise SystemExit("frontier CLI comparison is text-only")
-            from .frontier import CLIBackend
-            be = CLIBackend(a.cli, a.cli_model, a.cli_effort)
-        else:
-            be = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, temperature=0.0, max_tokens=200,
-                                     chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
+        if not a.url.startswith(("http://127.0.0.1", "http://localhost")):  # approval 12-12 22:32: local only
+            raise SystemExit("percept-eval runs against the local server only")
+        be = OpenAICompatBackend(manifest_template(a.manifest), a.url, a.model, temperature=0.0, max_tokens=200,
+                                 chat_template_kwargs={"enable_thinking": False} if a.no_think else None)
         be.load()
         rep = percept.run(be, a.items, a.cond, a.out)
         print(json.dumps({"cond": a.cond, "n": len(rep["rows"]), "errors": sum(r["error"] is not None for r in rep["rows"])}))
