@@ -46,18 +46,22 @@ def render(seed, *, variants=1, turns=False, dwell=2, synchronous=False):
     fields = np.stack([x, x+y, y, x-y])
     phase = rng.uniform(-np.pi, np.pi) + rng.uniform(-.35, .35)*np.arange(N)
     f = .5 + .45*np.cos(fields[v]*(2*np.pi*q/24) + phase[:, None, None])
+    tones = tone_bank(int(rng.integers(8, 14)) * FPS)
+    pcm = [tones[(a+i) % 4].ravel() for i in range(variants)]
+    return f.astype(np.float32), pcm, lag
+
+
+def tone_bank(pitch):
     # Common fundamental plus a different upper partial. Short tapers at
     # both ends of each packet suppress discontinuities. Equalise power.
     t = np.arange(SAMPLES) / SR
-    pitch = int(rng.integers(8, 14)) * FPS
     h = np.array([2, 4, 7, 11])[:, None]
     tones = (.55*np.sin(2*np.pi*pitch*t) + np.sin(2*np.pi*h*pitch*t))
     ramp = np.sin(np.linspace(0, np.pi/2, 12))**2
     tones[:, :12] *= ramp
     tones[:, -12:] *= ramp[::-1]
     tones *= .20 / np.sqrt((tones**2).mean(1, keepdims=True))
-    pcm = [tones[(a+i) % 4].ravel() for i in range(variants)]
-    return f.astype(np.float32), pcm, lag
+    return tones
 
 
 def visual_features(frames):
