@@ -221,6 +221,8 @@ def run_eval(backend, targets: list[dict], n: int, seed: int = 0, grammar: bool 
             "oracle_pass": len(passed) / k,
             "category_match_given_pass": float(np.mean([r["category_match"] for r in passed])) if passed else None,
             "novelty_given_pass": float(np.mean([r["novelty"] for r in passed])) if passed else None,
+            "distinct_answers": len({r.get("answer") for r in rows}),  # diversity (12-12 correction: passes can be one law)
+            "distinct_passing": len({r.get("answer") for r in rows if r.get("oracle")}),
             "repair_rounds_max": repair,
             "final_oracle_pass": len(fpass) / k if repair else None,
             "final_category_match_given_pass": float(np.mean([f["category_match"] for f in fpass])) if (repair and fpass) else None,
