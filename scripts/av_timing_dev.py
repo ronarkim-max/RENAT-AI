@@ -61,18 +61,26 @@ def corrected_copy(plan, observation):
     return candidate
 
 
+def noisy_accents(seed, *, control=False):
+    """Return a fresh plan and its injected frame offset (None for independent events)."""
+    rng = np.random.default_rng(seed)
+    lag = int(rng.integers(-7, 8))
+    if control:
+        lag = None
+    plan = accents(seed, lag)
+    for src in plan["sources"][:2]:
+        values = np.asarray(src["values"])
+        src["values"] = (values * .75 + rng.uniform(0, .18, len(values))).tolist()
+    plan["media"][0]["params"]["grain_rate_max"] = 100
+    plan["media"][2]["params"].update(spawn_max=18, life_frames=8)
+    return plan, lag
+
+
 def stress(first=100):
     """Wider lag range, lower event density and independent backgrounds."""
     counts = Counter()
     for seed in range(first, first + 100):
-        rng = np.random.default_rng(seed)
-        lag = int(rng.integers(-7, 8))
-        plan = accents(seed, lag)
-        for src in plan["sources"][:2]:
-            values = np.asarray(src["values"])
-            src["values"] = (values * .75 + rng.uniform(0, .18, len(values))).tolist()
-        plan["media"][0]["params"]["grain_rate_max"] = 100
-        plan["media"][2]["params"].update(spawn_max=18, life_frames=8)
+        plan, lag = noisy_accents(seed)
         doc = compile_plan(plan, seed=seed, duration_s=6)
         res = world.execute(doc)
         audio = works._mix(res, media_kinds(plan), doc["edges"])

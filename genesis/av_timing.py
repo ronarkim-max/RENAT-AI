@@ -8,7 +8,7 @@ from __future__ import annotations
 import numpy as np
 
 
-def _match(sound, picture, radius):
+def _match(sound, picture, radius, *, minimum=.70):
     # Compare equal lengths at every lag. Centre locally so a constant floor
     # cannot manufacture a match. Count distinct peaks, not just active bins.
     x = picture[radius:-radius]
@@ -26,7 +26,7 @@ def _match(sound, picture, radius):
     peak = scores[best]
     rival = max(v for i, v in enumerate(scores) if abs(i - best) > 1)
     info = dict(correlation=round(peak, 5), margin=round(peak - rival, 5))
-    if peak < .70:
+    if peak < minimum:
         return info, "weak"
     if peak - rival < .12:
         return info, "ambiguous"
@@ -40,6 +40,38 @@ def _match(sound, picture, radius):
         return info, "sparse_pairs"
     info["lag_frames"] = best - radius
     return info, "matched"
+
+
+def _rms(audio, n, fps, sr):
+    # Integer boundaries stop 22050/24 rounding error accumulating over time.
+    edges = np.arange(n + 1) * sr // fps
+    # Limit the PCM scratch buffer to 32 bins, including stereo.
+    rms = np.empty(n)
+    scratch = np.empty(((32 * sr + fps - 1) // fps, *audio.shape[1:]), dtype=np.float64)
+    for i in range(0, n, 32):
+        spans = edges[i:i + 33]
+        block = audio[spans[0]:spans[-1]]
+        power = np.square(block, dtype=np.float64, out=scratch[:len(block)])
+        sums = np.add.reduceat(power, spans[:-1] - spans[0], axis=0)
+        if audio.ndim == 2:
+            sums = sums.mean(axis=1)
+        rms[i:i + 32] = np.sqrt(sums / np.diff(spans))
+    if not np.isfinite(rms).all():
+        raise ValueError("non-finite audio")
+    return rms
+
+
+def _accent_energy(audio, n, fps, sr, rms):
+    """Match two-frame visual rises with overlapping local audio activity."""
+    if sr >= 4 * fps:
+        # Average short RMS estimates so isolated loud grains have less
+        # influence. Each window is centred on the original frame interval.
+        fine = _rms(audio, 4 * n, 4 * fps, sr)
+        windows = np.lib.stride_tricks.sliding_window_view(np.pad(fine, 2, mode="edge"), 8)
+        rms = windows[::4].mean(axis=1)
+    width = min(n, 2 * (fps // 3) + 1)
+    floor = np.convolve(rms, np.ones(width) / width, mode="same")
+    return np.maximum(0, rms - floor)
 
 
 def observe(frames, audio, fps: int, sr: int, *, radius: int = 8) -> dict:
@@ -60,21 +92,7 @@ def observe(frames, audio, fps: int, sr: int, *, radius: int = 8) -> dict:
     result = dict(frames_used=n, fps=fps, lag_frames=None, lag_ms=None)
     if n < 2 * radius + 12:
         return dict(result, status="short")
-    # Integer boundaries stop 22050/24 rounding error accumulating over time.
-    edges = np.arange(n + 1) * sr // fps
-    # Limit the PCM scratch buffer to 32 video frames, including stereo.
-    rms = np.empty(n)
-    scratch = np.empty(((32 * sr + fps - 1) // fps, *audio.shape[1:]), dtype=np.float64)
-    for i in range(0, n, 32):
-        spans = edges[i:i + 33]
-        block = audio[spans[0]:spans[-1]]
-        power = np.square(block, dtype=np.float64, out=scratch[:len(block)])
-        sums = np.add.reduceat(power, spans[:-1] - spans[0], axis=0)
-        if audio.ndim == 2:
-            sums = sums.mean(axis=1)
-        rms[i:i + 32] = np.sqrt(sums / np.diff(spans))
-    if not np.isfinite(rms).all():
-        raise ValueError("non-finite audio")
+    rms = _rms(audio, n, fps, sr)
     sound = np.maximum(0, np.diff(rms))
     if sound.max() < 1e-4:
         return dict(result, status="quiet")
@@ -84,11 +102,9 @@ def observe(frames, audio, fps: int, sr: int, *, radius: int = 8) -> dict:
     picture = np.maximum(0, np.diff(level))
     for mode in ("brightness", "two_frame", "motion"):
         if mode == "two_frame":
-            # Compare longer visual rises with audio above its local floor.
-            width = min(n, 2 * (fps // 3) + 1)
-            floor = np.convolve(rms, np.ones(width) / width, mode="same")
-            info, status = _match(np.maximum(0, rms - floor)[2:],
-                                  np.maximum(0, level[2:] - level[:-2]), radius)
+            energy = _accent_energy(audio, n, fps, sr, rms)
+            # Overlapping windows make accidental matches easier.
+            info, status = _match(energy[2:], np.maximum(0, level[2:] - level[:-2]), radius, minimum=.75)
         else:
             if mode == "motion":
                 # One frame of scratch space. Detect motion at constant mean luma.

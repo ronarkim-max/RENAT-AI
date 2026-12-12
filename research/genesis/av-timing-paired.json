@@ -1,0 +1,106 @@
+{
+    "first": 20000,
+    "count": 1000,
+    "encoded": 50,
+    "results": {
+        "base": {
+            "noisy": {
+                "exact": 144,
+                "abstain": 856
+            },
+            "reversed": {
+                "abstain": 1000
+            },
+            "decoded": {
+                "exact": 5,
+                "abstain": 45
+            },
+            "noisy_control": {
+                "abstain": 1000
+            },
+            "clean_control": {
+                "abstain": 997,
+                "false_match": 3
+            }
+        },
+        "candidate": {
+            "noisy": {
+                "exact": 337,
+                "abstain": 663
+            },
+            "reversed": {
+                "abstain": 999,
+                "false_match": 1
+            },
+            "decoded": {
+                "exact": 25,
+                "abstain": 25
+            },
+            "noisy_control": {
+                "abstain": 1000
+            },
+            "clean_control": {
+                "abstain": 999,
+                "false_match": 1
+            }
+        }
+    },
+    "transitions": {
+        "exact/exact": 135,
+        "abstain/abstain": 654,
+        "abstain/exact": 202,
+        "exact/abstain": 9
+    },
+    "mismatches": [
+        [
+            "candidate",
+            "reversed",
+            20322,
+            null,
+            0,
+            "two_frame"
+        ],
+        [
+            "candidate",
+            "clean_control",
+            24353,
+            null,
+            0,
+            "brightness"
+        ],
+        [
+            "base",
+            "clean_control",
+            24353,
+            null,
+            0,
+            "brightness"
+        ],
+        [
+            "base",
+            "clean_control",
+            24828,
+            null,
+            0,
+            "two_frame"
+        ],
+        [
+            "base",
+            "clean_control",
+            24914,
+            null,
+            -1,
+            "two_frame"
+        ]
+    ],
+    "ms_p50_p95": {
+        "base": [
+            2.625,
+            3.161
+        ],
+        "candidate": [
+            3.136,
+            3.864
+        ]
+    }
+}

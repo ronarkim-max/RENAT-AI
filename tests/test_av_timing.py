@@ -8,8 +8,8 @@ from pathlib import Path
 import numpy as np
 
 from genesis import works
-from genesis.av_timing import observe
-from scripts.av_timing_dev import accents, corrected_copy, decode
+from genesis.av_timing import _rms as av_rms, observe
+from scripts.av_timing_dev import accents, corrected_copy, decode, noisy_accents
 
 
 class Timing(unittest.TestCase):
@@ -57,6 +57,22 @@ class Timing(unittest.TestCase):
         ]:
             r = observe(v[:, None, None], a, 24, 24)
             self.assertEqual((r["status"], r["lag_frames"]), (reason, None))
+
+    def test_subframe_energy_at_fractional_rate(self):
+        # Each sample belongs to exactly one quarter-frame bin.
+        pcm = np.random.default_rng(12).normal(size=(22050, 2)).astype(np.float32)
+        rms = av_rms(pcm, 96, 96, 22050)
+        expected = [np.sqrt(np.mean(pcm[i*22050//96:(i+1)*22050//96].astype(float)**2))
+                    for i in range(96)]
+        np.testing.assert_allclose(rms, expected, rtol=1e-12)
+
+    def test_noisy_render(self):
+        plan, lag = noisy_accents(101)
+        with tempfile.TemporaryDirectory() as td:
+            case = dict(id="noisy", brief="paired accents", seed=101, duration_s=6)
+            r = works.render_plan(plan, case, Path(td), probe_timing=True)
+        self.assertEqual(r["av_timing"]["mode"], "two_frame")
+        self.assertEqual(r["av_timing"]["lag_frames"], lag)
 
     def test_invalid(self):
         for v, a, fps in [(self.frames, self.v, 0), (self.v, self.v, 24),
