@@ -30,29 +30,39 @@ REVISIONS = [
 ]
 
 
-def _mix(res, kinds):
-    a = [res["outputs"][f"{m}.audio"] for m, k in kinds.items() if k == "sound" and f"{m}.audio" in res["outputs"]]
-    if not a:
+def _mix(res, kinds, edges):
+    """Mix terminal sound outputs once. Preserve the stereo field and use one peak gain."""
+    routed = {edge["from"] for edge in edges if edge["to"].endswith(".audio")}
+    tracks = [res["outputs"][f"{m}.audio"] for m, kind in kinds.items()
+              if kind == "sound" and f"{m}.audio" not in routed]
+    if not tracks:
         return None
-    a = [x.mean(1) if x.ndim == 2 else x for x in a]
-    n = min(len(x) for x in a)
-    y = sum(x[:n] for x in a) / len(a)
+    n = min(map(len, tracks))
+    stereo = any(x.ndim == 2 for x in tracks)
+    # Centre mono stems at equal power when the output bus is stereo.
+    y = sum(x[:n, None] * (2 ** -0.5) if stereo and x.ndim == 1 else x[:n]
+            for x in tracks) / len(tracks)
     return (y / max(1e-9, np.abs(y).max()) * 0.9).astype(np.float32)
 
 
-def render_plan(plan, case, out: Path) -> dict:
+def render_plan(plan, case, out: Path, *, probe_timing: bool = False) -> dict:
     doc = compile_plan(plan, work_id=case["id"], intent=case["brief"], seed=case["seed"], duration_s=case["duration_s"])
     res = world.execute(doc)
     arts = world.render_artifacts(res, doc, out)
     kinds = media_kinds(plan)
     frames = next((res["outputs"][f"{m}.frames"] for m, k in kinds.items() if k == "image"), None)
-    audio = _mix(res, kinds)
+    audio = _mix(res, kinds, doc["edges"])
     if frames is not None:
         h = world.render_mp4(frames, audio, int(doc["world"]["clock"]["frame_rate"]), int(doc["world"]["clock"]["sample_rate"]),
                              out / "work.mp4")
         if h:
             arts["work.mp4"] = h
-    return {"doc": doc, "artifacts": arts}
+    result = {"doc": doc, "artifacts": arts}
+    if probe_timing and frames is not None and audio is not None:
+        from .av_timing import observe
+        clock = doc["world"]["clock"]
+        result["av_timing"] = observe(frames, audio, clock["frame_rate"], clock["sample_rate"])
+    return result
 
 
 def produce(out_dir: Path) -> dict:
