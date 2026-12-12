@@ -138,6 +138,7 @@ function Job-FetchAsync($a) {
   if ($a.min_free_gb -and $free -lt [double]$a.min_free_gb) { throw "not enough free space: $([math]::Round($free,1)) GB" }
   $cerr = Join-Path $Res "$($a.id).curl.txt"
   $cp = Start-Process -FilePath "curl.exe" -ArgumentList @("-sS", "-L", "--fail", "--retry", "5", "--retry-delay", "5", "-C", "-", "-o", "`"$dest`"", "`"$url`"") -NoNewWindow -PassThru -RedirectStandardError $cerr
+  $null = $cp.Handle  # keep the handle so ExitCode is readable after exit (F-030)
   $script:Async[$a.name] = @{ proc = $cp; dest = $dest; url = $url; started = (Get-Date) }
   return @{ started = $true; pid = $cp.Id; dest = $dest }
 }
@@ -145,7 +146,7 @@ function Job-FetchFinalize($a) {
   $e = $script:Async[$a.name]; if (-not $e) { throw "no async download named $($a.name)" }
   $dest = $e.dest; $bytes = 0; if (Test-Path $dest) { $bytes = (Get-Item $dest).Length }
   if (-not $e.proc.HasExited) { return @{ done = $false; bytes = $bytes; seconds = [math]::Round(((Get-Date) - $e.started).TotalSeconds) } }
-  if ($e.proc.ExitCode -ne 0) { throw "curl exit $($e.proc.ExitCode)" }
+  if ($null -ne $e.proc.ExitCode -and $e.proc.ExitCode -ne 0) { throw "curl exit $($e.proc.ExitCode)" }  # null exit code: the sha256 check below decides
   $hash = (Get-FileHash -Algorithm SHA256 -Path $dest).Hash.ToLower()
   if ($a.sha256 -and $hash -ne "$($a.sha256)".ToLower()) { throw "sha256 mismatch: $hash" }
   return @{ done = $true; bytes = $bytes; sha256 = $hash; seconds = [math]::Round(((Get-Date) - $e.started).TotalSeconds); path = $dest }
