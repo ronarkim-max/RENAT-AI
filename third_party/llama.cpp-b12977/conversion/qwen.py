@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import os
+import sys
+
 import json
 
 from pathlib import Path
@@ -13,9 +16,14 @@ if TYPE_CHECKING:
 
 from .base import LazyTorchTensor, ModelBase, ModelType, TextModel, get_model_architecture, gguf, jinja_str_or_json, logger
 
+# RENAT patch (F-028), see README.RENAT.txt
+_RENAT_NO_SHARED_MERGE = os.environ.get("RENAT_NO_SHARED_MERGE") == "1" or any("no-shared-merge" in a for a in sys.argv)
+
 
 @ModelBase.register("QWenLMHeadModel")
 @ModelBase.example("Qwen/Qwen-7B")
+
+
 class QwenModel(TextModel):
     model_arch = gguf.MODEL_ARCH.QWEN
 
@@ -524,7 +532,9 @@ class _LinearAttentionVReorderBase(Qwen3NextModel):
     # caches one half of a merged weight until the other half arrives, then yields [a | b]
     def _merge_shared_input(self, new_name: str, data: Tensor, bid: int | None) -> Iterable[tuple[str, Tensor]]:
         # a pre-quantized checkpoint carries per-tensor scales, which one merged weight cannot hold
-        if not self._SHARED_INPUT_MERGES or bid is None or self.hparams.get("quantization_config") or self._fp8_e4m3_preserved or self.hadamard_folded_names() or hasattr(data, "get_lora_A_B"):
+        # RENAT patch (F-028): RENAT_NO_SHARED_MERGE=1, or an output path containing "no-shared-merge", keeps the unfused layout so LoRA adapters converted by
+        # convert_lora_to_gguf (which never merges) apply to this base unchanged.
+        if _RENAT_NO_SHARED_MERGE or not self._SHARED_INPUT_MERGES or bid is None or self.hparams.get("quantization_config") or self._fp8_e4m3_preserved or self.hadamard_folded_names() or hasattr(data, "get_lora_A_B"):
             yield (new_name, data)
             return
 
