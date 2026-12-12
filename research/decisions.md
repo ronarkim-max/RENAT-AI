@@ -1,5 +1,8 @@
 # 의사결정
 
+## D-INTELLIGENCE-ABSORPTION-2026-12-12 — 사용자 최신 전략 승인
+[지능 최대 흡수·실질 융합·극한 압축](development-plan/INTELLIGENCE_ABSORPTION.md)을 정본으로 채택. Table 외부 기술 흡수와 GPU 직접 공유 사례, AI 4B/9B·프론티어·양자화·모드 붕괴·지각 실패의 실제 결과에 근거. AI는 외부 지능과 이미 압축/학습/결합된 자산의 적극적 획득 및 실제 능력 이전·융합·압축을 우선하며 불필요한 자체 반복 연구를 줄인다. 기존 ICP/Genesis/FC/TC/독립 기반/공동 계약·권리·승인·잠금 및 실험 기록은 유지. 이전 계획 중 작은 기반 고정·자체 반복 학습 우선·표현 하네스만의 개선을 지능 발전으로 간주하는 해석은 이 결정으로 대체. 문서 승인이지 신규 설치·비용·외부 전송·코드 병합·학습/승격 완료 아님.
+
 ## 2026-12-12 — Sculta 및 다매체 표현·실행 초경량화
 사용자 요청. [AI 기술 포트폴리오](development-plan/TECHNOLOGY_PORTFOLIO.md#2026-12-12--ai-native-표현-최적화와-극한-지능시스템-압축-sculta-계열)와 [Table 공개 기술 조사](https://github.com/ronarkim-max/Renat-table-v2/blob/f38993c031805cd179b55c05be5008a776822b32/docs/TECHNOLOGY_PORTFOLIO.md)를 기존 전략에 통합한다. AI-friendly DSL/semantic references/typed decoding/선택적 컨텍스트·관측/목표 실행·캐시/절차 데이터 및 micro-model+검증된 커널의 선행 결합 연구·구현을 우선 흡수. 기존 신경망 압축·독자 기반/프론티어 목표와 실제 전문 작품·인간 편집 보존. 기존 컴파일러/IR/Experience/공통 계약 위에 필요한 잔여 개선만 수행. 문서 변경이며 기술 채택/코드/실측/신규 비용 승인 아님.
 
