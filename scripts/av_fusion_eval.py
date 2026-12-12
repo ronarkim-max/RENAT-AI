@@ -37,8 +37,12 @@ def one(seed, kind, models, *, codec=False):
     if codec:
         with TemporaryDirectory() as tmp:
             panels, mix = dev.decode(panels, mix, Path(tmp)/"readback.mp4")
+    return measure(seed, panels, mix, refs, models)
+
+
+def measure(seed, panels, mix, refs, models, *, sr=scenes.SR, fps=scenes.FPS, extra=False):
     spec = base.stft(mix)
-    x = base.visual(panels, len(mix))
+    x = base.visual(panels, len(mix), sr=sr, fps=fps)
     a = net.envelopes(spec)
     data = {"mix": dev.scores(np.stack([mix, mix]), refs).round(7).tolist()}
     residual = 0.
@@ -52,6 +56,10 @@ def one(seed, kind, models, *, codec=False):
 
     score("motion", dev.prior(x, spec, "motion"))
     score("tuned", dev.direct(x, a[:, :-1], "brightness", 1, 12, .75))
+    if extra:
+        score("brightness", dev.prior(x, spec, "brightness"))
+        score("correlation", dev.direct(x, a[:, :-1]))
+        score("reference", dev.reference_mask(refs))
     energy = (np.abs(spec)**2).sum(0)
     for name, model in models.items():
         fused = name.startswith("fusion")
@@ -69,7 +77,8 @@ def summarize(rows):
     m = {key: np.asarray([r["metrics"][key] for r in rows]) for key in rows[0]["metrics"]}
     delta = {key: (v[:, 0]-m["mix"][:, 0]).mean(1) for key, v in m.items()}
     out = {}
-    for key in ("tuned", "motion", *RECIPES, "disabled"):
+    more = [k for k in ("brightness", "correlation", "reference") if k in m]
+    for key in ("tuned", "motion", *more, *RECIPES, "disabled"):
         keys = [key] if key in m else [f"{key}-{i}" for i in INITS]
         # Average initializations within a scene. They are not independent works.
         delta[key] = np.mean([delta[k] for k in keys], axis=0)
