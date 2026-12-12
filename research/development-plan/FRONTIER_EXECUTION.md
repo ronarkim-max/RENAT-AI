@@ -1,5 +1,8 @@
 # FC-02 — Frontier Continuity 실전 연구·운영 프로토콜
 
+## 2026-12-12 — 독립 예술 지각·추론 지능 (후속 실행)
+[상세 기술 조사·흡수 계획](ARTISTIC_PERCEPTION.md). Astra의 공개 시청각 직접 이해·능동적 재관측·장시간 추론·공학 능력을 목표 능력으로만 참조한다. Astra/API/SDK/출력 호출을 제품·학습 의존성으로 도입하지 않는다. 공개된 OmniAgent(ICML/Audio-Guided 별개), WeMM, Qwen Omni, Nemotron Omni, SONIC 및 전문 인코더/통합 연구를 권리·효율·실제 품질에 따라 선별·개조·융합·내재화한다. 먼저 실제 개발 HEAD/dirty/실험 확인, 기존 FC-02/TC-01과 Sculta 작업 중복 제거. 균일/능동 관측·구조/latent·모델/시스템/작품·시간/VRAM을 분리 측정, 권리 확인 전 학습 금지. 현재 승인 범위 내 최소 통합만 실행. 독자 가중치·극한 경량화·예술 프론티어 우위 목표 유지. 계획 변경이며 구현/실측/승격 완료 아님.
+
 ## 2026-12-12 — 표현 병목에 대한 외부 선행 해결책
 [기술 포트폴리오](TECHNOLOGY_PORTFOLIO.md#2026-12-12--ai-native-표현-최적화와-극한-지능시스템-압축-sculta-계열) 및 [Table 공개 기술 조사](https://github.com/ronarkim-max/Renat-table-v2/blob/f38993c031805cd179b55c05be5008a776822b32/docs/TECHNOLOGY_PORTFOLIO.md). Sculta/LLM4CAD/AIDL/HDSL/type-aware decoding + Code Mode/typed return shape 등 이미 연구된 개별·결합 기술을 먼저 흡수. 현재 compile.py/backends.py/table_link.py/기존 Table Op의 작은 변경 및 실제 독립 가족 평가부터. 현재 JSON/rules 대조, 같은 canonical 의미·실행/편집·신규 표현, 유효/전체 품질·토큰/시간/실패·회귀 기록. 충분한 외부 근거가 있는 일반 결론은 재실험하지 않는다. 하네스 효과와 신경망 학습 분리, 구조 오류가 줄어도 미학/원리 이해가 입증된 것은 아님. 공개 데이터/레시피 활용, 기존 FC/TC trajectory/seeded 진행 확인, 새 학습은 남은 병목의 필요 조건. 잠금 평가/권리/비용·P/G 보존.
 
