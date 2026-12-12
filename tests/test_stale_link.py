@@ -40,11 +40,22 @@ class ConcurrentEdit(unittest.TestCase):
                 self.assertEqual(client.work()["content"]["clock"]["duration_s"], 14)
                 stale = client.command(clock(16), "separate plan", expected=view["head"])
                 self.assertEqual(stale.get("code"), "conflict-pending", stale)
+                self.assertTrue(client.act("osc = oscillator(freq=112, amp=0.5)")["ok"])
+                for i, mode in enumerate(("act", "probe", "render")):
+                    with self.subTest(observation=mode):
+                        view_only = Table.from_work(Path(d))
+                        if mode == "act":
+                            self.assertIn("osc", view_only.act_view())
+                        elif mode == "probe":
+                            self.assertIn("rms", view_only.probe("osc", "out"))
+                        else:
+                            self.assertIn("osc", view_only.render()["nodes"])
+                        self.assertTrue(editor.command(clock(20+i), "human change")["ok"])
+                        stale = view_only.command(clock(30+i), "old measurement")
+                        self.assertEqual(stale["reason"]["code"], "stale")
+                        self.assertEqual(client.work()["content"]["clock"]["duration_s"], 20+i)
             finally:
-                proc.terminate()
-                proc.wait(timeout=10)
-                proc.stdout.close()
-                proc.stderr.close()
+                helper.stop(proc)
 
 
 class LocalOnly(unittest.TestCase):

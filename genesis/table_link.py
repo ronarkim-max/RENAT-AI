@@ -50,23 +50,37 @@ class Table:
         info = json.loads((Path(work_dir) / SESSION_FILE).read_text(encoding="utf-8"))
         return cls(info["url"], info["token"])
 
-    def _req(self, path: str, body: dict | None = None, timeout: float = 120) -> dict:
+    def _request(self, path, body, timeout, *, text=False, observe=False):
         data = None if body is None else json.dumps(body).encode()
         headers = {"content-type": "application/json", "x-renat-token": self.token}
-        req = urllib.request.Request(self.url + path, data=data, headers=headers, method="GET" if body is None else "POST")
+        req = urllib.request.Request(self.url + path, data=data, headers=headers, method="GET" if data is None else "POST")
         try:
             with self._local.open(req, timeout=timeout) as r:
-                return json.loads(r.read())
-        except urllib.error.HTTPError as e:  # 409 etc. carry a JSON reason
-            return json.loads(e.read() or b"{}") | {"http_status": e.code}
+                raw = r.read()
+                rev = r.headers.get("X-Renat-Revision")
+                digest = r.headers.get("X-Renat-Hash")
+        except urllib.error.HTTPError as e:
+            with e:
+                raw = e.read()
+                return raw.decode("utf-8") if text else json.loads(raw or b"{}") | {"http_status": e.code}
+        value = raw.decode("utf-8") if text else json.loads(raw)
+        if observe:
+            if rev is None and digest is None:
+                # Older Table: never attach a head fetched AFTER a view to that view.
+                # Pin a head then re-read, so an intervening edit can only be refused.
+                self.work()
+                return self._request(path, None, timeout, text=text)
+            if (not re.fullmatch(r"[0-9]{1,16}", rev or "")
+                    or not re.fullmatch(r"[0-9a-f]{64}", digest or "")):
+                raise ContractError("invalid Table observation revision")
+            self._observed = {"revision": int(rev), "hash": digest}
+        return value
+
+    def _req(self, path: str, body: dict | None = None, timeout: float = 120) -> dict:
+        return self._request(path, body, timeout)
 
     def _text(self, path: str, timeout: float = 120) -> str:
-        req = urllib.request.Request(self.url + path, headers={"x-renat-token": self.token})
-        try:
-            with self._local.open(req, timeout=timeout) as r:
-                return r.read().decode("utf-8")
-        except urllib.error.HTTPError as e:
-            return (e.read() or b"").decode("utf-8")
+        return self._request(path, None, timeout, text=True)
 
     def work(self) -> dict:
         view = self._req("/api/work")
@@ -93,10 +107,7 @@ class Table:
         """The work (or `around` some nodes within `depth` connections) as Act text."""
         from urllib.parse import quote
         q = f"?around={quote(','.join(around))}&depth={int(depth)}" if around else ""
-        # The text endpoint has no hash. Read the base first so a concurrent edit
-        # can only cause a stale refusal, never an unobserved overwrite.
-        self.work()
-        return self._text("/api/act" + q)
+        return self._request("/api/act" + q, None, 120, text=True, observe=True)
 
     def act_spec(self, module: str | None = None) -> str:
         """Lazy help: the statements and module names, or one module's ports and values."""
@@ -131,7 +142,9 @@ class Table:
     def probe(self, node: str, port: str | None = None, segs: int = 8) -> str:
         """One output as one line: level, peak, pitch, brightness per stretch, onsets (only its upstream renders)."""
         from urllib.parse import quote
-        return self._text(f"/api/probe?node={quote(node)}" + (f"&port={quote(port)}" if port else "") + f"&segs={int(segs)}").strip()
+        path = f"/api/probe?node={quote(node)}" + (f"&port={quote(port)}" if port else "") + f"&segs={int(segs)}"
+        # A measurement may be part of an older plan. Do not advance an existing edit basis.
+        return self._request(path, None, 120, text=True, observe=self._observed is None).strip()
 
     def faust_check(self, code: str) -> dict:
         """Compile a Faust program in Table (nothing changes): inputs, outputs, controls (k1..k4 order) or the message."""
@@ -146,7 +159,7 @@ class Table:
         return (table_digest.delta(since, v) if since else table_digest.digest(v, kinds=True, edge_ids=True)), v
 
     def render(self) -> dict:
-        return self._req("/api/render")
+        return self._request("/api/render", None, 120, observe=self._observed is None)
 
     def proposals(self) -> list:
         return self._req("/api/proposals")
