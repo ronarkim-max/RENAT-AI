@@ -19,24 +19,30 @@ def log_probs(x):
     return z - np.log(np.exp(z).sum(axis=-1, keepdims=True))
 
 
-def observations(video):
-    """Return shared pair inputs and local changes in the temporal variogram."""
+def clock_inputs(video):
+    """Temporal variogram and scale normalization before any pair evaluation."""
     if (video.ndim != 3 or video.shape[-1] != 3 or video.shape[1] <= 2*RADIUS
             or not np.isfinite(video).all() or np.any(video < 0)):
         raise ValueError("expected nonnegative batched directional energies")
     z = video / np.maximum(video.mean((1, 2), keepdims=True), 1e-7) - 1
     n = z.shape[1]
     center = z[:, RADIUS:-RADIUS]
-    pairs, differences = [], [np.zeros(len(video))]
+    differences = [np.zeros(len(video))]
     for d in range(1, INTERVALS + 2):
         earlier = z[:, RADIUS-d:n-RADIUS-d]
         differences.append(((center - earlier)**2).mean(axis=(1, 2)))
-        if d <= INTERVALS:
-            pairs.append(np.concatenate([earlier, center], axis=-1))
     energy = np.stack(differences, axis=1)
     energy = energy / np.maximum(energy.max(1, keepdims=True), 1e-7)
     slope = np.diff(energy, axis=1)
     info = np.stack([slope[:, :-1], slope[:, 1:], energy[:, 1:-1]], axis=2)
+    return z, info
+
+
+def observations(video):
+    z, info = clock_inputs(video)
+    center = z[:, RADIUS:-RADIUS]
+    pairs = [np.concatenate([z[:, RADIUS-d:z.shape[1]-RADIUS-d], center], axis=-1)
+             for d in range(1, INTERVALS+1)]
     return np.stack(pairs, axis=1), info
 
 

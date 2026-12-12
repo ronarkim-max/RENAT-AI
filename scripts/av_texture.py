@@ -60,25 +60,38 @@ def render(seed, *, variants=1, turns=False, dwell=2, synchronous=False):
     return f.astype(np.float32), pcm, lag
 
 
-def features(frames, pcm):
-    """Three directional gradient energies and four harmonic energy fractions."""
+def visual_features(frames):
+    """Three directional gradient energies. No sound is needed."""
     f = np.asarray(frames, dtype=float)
-    sound = np.asarray(pcm, dtype=float)
-    if (f.ndim != 3 or min(f.shape[1:]) < 2 or sound.ndim != 1
-            or len(sound) != len(f)*SAMPLES or not np.isfinite(f).all() or not np.isfinite(sound).all()):
-        raise ValueError("expected paired grayscale and mono 24 fps/12 kHz streams")
-    visual = np.column_stack([np.mean(d*d, axis=(1, 2)) for d in (
+    if f.ndim != 3 or not len(f) or min(f.shape[1:]) < 2 or not np.isfinite(f).all():
+        raise ValueError("expected grayscale frames")
+    return np.column_stack([np.mean(d*d, axis=(1, 2)) for d in (
         np.diff(f, axis=1), np.diff(f, axis=2), f[:, 1:, 1:] - f[:, :-1, :-1])])
+
+
+def harmonic_features(pcm):
+    """Measure only the supplied 12 kHz packets, one row per frame."""
+    sound = np.asarray(pcm, dtype=float)
+    if (sound.ndim != 1 or not len(sound) or len(sound) % SAMPLES
+            or not np.isfinite(sound).all()):
+        raise ValueError("expected complete mono packets")
     windows = sound.reshape(-1, SAMPLES) * np.hanning(SAMPLES)
     power = np.abs(np.fft.rfft(windows, axis=1))**2
     # Locate the lower partial from the waveform, never from renderer metadata.
     base = 8 + np.argmax(power[:, 8:14], axis=1)
     bins = base[:, None, None]*np.array([2, 4, 7, 11])[None, :, None] + np.arange(-1, 2)
     bands = power[np.arange(len(power))[:, None, None], bins].sum(axis=2)
-    return visual, bands / np.maximum(bands.sum(axis=1, keepdims=True), 1e-10)
+    return bands / np.maximum(bands.sum(axis=1, keepdims=True), 1e-10)
+
+
+def features(frames, pcm):
+    """Three directional gradient energies and four harmonic energy fractions."""
+    visual = visual_features(frames)
+    if np.size(pcm) != len(visual) * SAMPLES:
+        raise ValueError("expected paired grayscale and mono 24 fps/12 kHz streams")
+    return visual, harmonic_features(pcm)
 
 
 def example(seed, *, turns=False, dwell=2):
     f, pcm, lag = render(seed, turns=turns, dwell=dwell)
     return *features(f, pcm[0]), lag + RADIUS
-
