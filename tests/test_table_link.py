@@ -38,6 +38,16 @@ class TableEndToEnd(unittest.TestCase):
         mod.TABLE = TABLE.resolve()
         ev = mod.main(None)
         self.assertTrue(ev["passed"], ev["steps"])
+        # Mutation checks on a real successful run. These regressions used to pass.
+        steps = ev["steps"]
+        for i, change in [(4, {"ok": [True, False]}), (5, {"allowed": False}),
+                          (5, {"reason": "stale"}), (5, {"agent_apply": 200}),
+                          (6, {"kept_params": {"coupling": 4, "sharpness": 6, "threshold": .6}}),
+                          (6, {"cases": {}}), (7, {"head_equal": False}), (8, {"restored_v1": False})]:
+            with self.subTest(index=i, change=change):
+                self.assertFalse(mod.passed(steps[:i] + [steps[i] | change] + steps[i + 1:]))
+        for i in range(len(steps)):
+            self.assertFalse(mod.passed(steps[:i] + steps[i + 1:]))
 
 
 if __name__ == "__main__":

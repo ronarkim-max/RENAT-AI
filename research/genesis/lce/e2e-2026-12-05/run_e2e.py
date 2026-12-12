@@ -13,7 +13,6 @@ from __future__ import annotations
 import hashlib
 import json
 import os
-import shutil
 import socket
 import subprocess
 import sys
@@ -52,7 +51,7 @@ class Human:
         import http.cookiejar
         self.base = launch.split("/?k=")[0]
         self.jar = http.cookiejar.CookieJar()
-        self.op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.jar))
+        self.op = urllib.request.build_opener(urllib.request.ProxyHandler({}), urllib.request.HTTPCookieProcessor(self.jar))
         self.op.open(launch, timeout=10).read()
 
     def post(self, path: str, body: dict) -> dict:
@@ -92,21 +91,67 @@ def start(work: Path, create: bool) -> tuple[subprocess.Popen, Table, Human]:
         return proc, Table.from_work(work), Human(m.group(1))
     except BaseException:
         # The caller cannot clean up a server it never received.
-        if proc.poll() is None:
-            proc.terminate()
-        proc.wait(5)
+        stop(proc)
         raise
+
+
+def stop(proc):
+    if proc.poll() is None:
+        proc.terminate()
+    try:
+        proc.communicate(timeout=5)
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        proc.communicate()
+
+
+def passed(steps: list[dict]) -> bool:
+    """Fail closed on absent steps and distinguish protection from a stale command."""
+    if len(steps) != 9:
+        return False
+    pulse, search, validation, apply, edits, coedit, replace, reopen, undo = steps
+    cases = {"bounded", "strong_coupling_syncs", "no_coupling_stays_incoherent", "resume"}
+
+    def validated(row, required):
+        outcomes = row.get("cases") or {}
+        return (row.get("status") == "validated" and required <= outcomes.keys()
+                and all(value is True for value in outcomes.values()))
+
+    return (pulse.get("ok") is True and pulse.get("revision") == 1 and search.get("found") == 0
+            and validated(validation, cases) and validation.get("error") is None
+            and apply.get("ok") is True and apply.get("node") == "swarm" and apply.get("status") == "ok"
+            and apply.get("revision") == 2
+            and len(edits.get("ok") or []) == 2 and all(x is True for x in edits["ok"])
+            and 0 <= edits.get("order_last_k0", 2) < edits.get("order_last_k4", -1) <= 1
+            and coedit.get("protection_set") is True and coedit.get("denied") == "conflict-pending"
+            and coedit.get("reason") == "protected" and coedit.get("allowed") is True
+            and coedit.get("agent_claiming_human") == coedit.get("agent_apply") == 403
+            and validated(replace, cases | {"synced_swarm_lights_together"}) and replace.get("ok") is True
+            and replace.get("kept_params") == {"coupling": 4, "sharpness": 12, "threshold": .6}
+            and replace.get("kept_protection") == ["coupling"] and replace.get("edges_kept") == ["pulse->swarm"]
+            and replace.get("outputs") == ["flash", "lit", "order"]
+            and reopen.get("head_equal") is True and reopen.get("outputs_identical") is True
+            and undo.get("ok") is True and undo.get("restored_v1") is True and undo.get("outputs") == ["flash", "order"])
 
 
 def digest(render: dict, node: str) -> str:
     outs = render["nodes"][node]["outputs"]
-    return hashlib.sha256(json.dumps({k: [v.get("lo"), v.get("hi")] for k, v in sorted(outs.items())}).encode()).hexdigest()
+    return hashlib.sha256(json.dumps(outs, sort_keys=True, allow_nan=False).encode()).hexdigest()
 
 
 def main(out: str | None) -> dict:
+    with tempfile.TemporaryDirectory(prefix="renat-e2e-") as d:
+        ev = _run(Path(d) / "work")
+    ev["work_dir_removed"] = not Path(d).exists()
+    ev["passed"] = passed(ev["steps"]) and ev["work_dir_removed"]
+    if out:
+        Path(out).write_text(json.dumps(ev, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return ev
+
+
+def _run(work: Path) -> dict:
     ev: dict = {"idea": IDEA, "follow_up": FOLLOW_UP, "origin": ORIGIN, "steps": [], "table": str(TABLE)}
     step = lambda name, **kw: ev["steps"].append({"step": name, **kw}) or print(name, json.dumps(kw, ensure_ascii=False)[:300])
-    work = Path(tempfile.mkdtemp(prefix="renat-e2e-")) / "work"
     proc, t, human = start(work, create=True)
     try:
         # the human starts from something of their own: a slow pulse they will use as a drive
@@ -150,11 +195,14 @@ def main(out: str | None) -> dict:
         coh = t.render()["nodes"]["swarm"]["outputs"]["order"]["last"]
         step("human edits coupling", ok=[r.get("ok"), r2.get("ok")], order_last_k0=incoh, order_last_k4=coh)
         # human protects coupling; AI suggestion on it is refused, on another param accepted
-        human.command([{"op": "setProtected", "node": "swarm", "params": ["coupling"]}], "protect coupling")
+        protected = human.command([{"op": "setProtected", "node": "swarm", "params": ["coupling"]}], "protect coupling")
+        _, view = t.observe()  # both suggestions are based on the protected revision
+        v1 = view["content"]["nodes"]["swarm"]["module"]
         spoof = t._req("/api/commit", {"commandId": "spoof-1", "expectedRevision": 0, "expectedHash": "x", "origin": "human", "label": "x", "ops": []})
         denied = t.command([{"op": "setParam", "node": "swarm", "param": "coupling", "value": 1.0}], "AI tweak", origin="ai:renat-genesis")
         allowed = t.command([{"op": "setParam", "node": "swarm", "param": "sharpness", "value": 12}], "sharper flashes (AI suggestion)", origin="ai:renat-genesis")
-        step("AI co-edit under protection", denied=denied.get("code"), allowed=allowed.get("ok"), agent_claiming_human=spoof.get("http_status"),
+        step("AI co-edit under protection", protection_set=protected.get("ok"), denied=denied.get("code"),
+             reason=denied.get("reason", {}).get("code"), allowed=allowed.get("ok"), agent_claiming_human=spoof.get("http_status"),
              agent_apply=t._req(f"/api/proposals/{p['id']}/apply", {"expected": {}}).get("http_status"))
 
         # follow-up request → incremental module change (new version replaces the node, keeps params/edges)
@@ -169,14 +217,14 @@ def main(out: str | None) -> dict:
         w2 = t.work()
         n = w2["content"]["nodes"]["swarm"]
         step("follow-up v2 replaces module in place", status=p2["status"], ok=a2.get("ok"), wall_ms=round((time.perf_counter() - t2) * 1000),
+             cases={c["id"]: c["ok"] for c in p2["evidence"]["conformance"]["cases"]},
              kept_params={k: n["params"][k] for k in ("coupling", "sharpness", "threshold")}, kept_protection=n["protected"],
              edges_kept=sorted(e["from"]["node"] + "->" + e["to"]["node"] for e in w2["content"]["edges"].values()),
              outputs=sorted(rr2["nodes"]["swarm"]["outputs"]), lit_last=rr2["nodes"]["swarm"]["outputs"]["lit"]["last"])
         before_close = digest(rr2, "swarm")
         head_before = w2["head"]
     finally:
-        proc.terminate()
-        proc.wait(5)
+        stop(proc)
 
     # AI disconnected; nothing staged; reopen the saved work in a new host process
     proc, t, human = start(work, create=False)
@@ -187,16 +235,11 @@ def main(out: str | None) -> dict:
              outputs_identical=digest(rr3, "swarm") == before_close, modules_in_work=len(list((work / "modules").iterdir())))
         undo = human.post("/api/undo", {})
         rr4 = t.render()
+        restored = t.work()["content"]["nodes"]["swarm"]["module"]
         step("undo the follow-up after reopen restores v1", ok=undo.get("ok"), outputs=sorted(rr4["nodes"]["swarm"]["outputs"]),
-             module=t.work()["content"]["nodes"]["swarm"]["module"][:12])
+             module=restored[:12], restored_v1=restored == v1)
     finally:
-        proc.terminate()
-        proc.wait(5)
-    ev["work_dir_removed"] = True
-    shutil.rmtree(work.parent, ignore_errors=True)
-    ev["passed"] = all(s.get("ok", True) not in (False, None) for s in ev["steps"]) and ev["steps"][-2]["outputs_identical"] and ev["steps"][-2]["head_equal"]
-    if out:
-        Path(out).write_text(json.dumps(ev, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        stop(proc)
     return ev
 
 

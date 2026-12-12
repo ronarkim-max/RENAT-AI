@@ -28,11 +28,12 @@ class ActPolicy(unittest.TestCase):
 class ActEndToEnd(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.dir = tempfile.mkdtemp(prefix="genesis-act-")
+        cls.temp = tempfile.TemporaryDirectory(prefix="genesis-act-")
+        cls.dir = cls.temp.name
         work = os.path.join(cls.dir, "w")
-        make = ("import { WorkStore } from '%s/src/core/store.ts'; WorkStore.create(process.argv[1], 'act', 'Act link').close()" % TABLE.resolve().as_posix())
+        make = ("import { WorkStore } from '%s/src/core/store.ts'; WorkStore.create(process.argv[1], 'act', 'Act link').close()" % TABLE.resolve().as_uri())
         subprocess.run(["node", "--input-type=module", "-e", make, work], check=True)
-        cls.srv = subprocess.Popen(["node", str(TABLE / "src/host/server.ts"), work, "--port", "0"], stdout=subprocess.PIPE, text=True)
+        cls.srv = subprocess.Popen(["node", str(TABLE / "src/host/server.ts"), work, "--port", "0"], stdout=subprocess.PIPE, text=True, encoding="utf-8")
         cls.srv.stdout.readline()
         cls.t = Table.from_work(work)
 
@@ -40,6 +41,8 @@ class ActEndToEnd(unittest.TestCase):
     def tearDownClass(cls):
         cls.srv.terminate()
         cls.srv.wait(10)
+        cls.srv.stdout.close()
+        cls.temp.cleanup()
 
     def test_write_read_measure(self):
         t = self.t

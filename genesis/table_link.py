@@ -21,6 +21,7 @@ A `faust` node runs a Faust program (V2-IMPL-24); `faust_check()` compiles one w
 from __future__ import annotations
 
 import json
+import re
 import urllib.request
 from pathlib import Path
 
@@ -30,11 +31,19 @@ from .util import ContractError
 SESSION_FILE = ".table-session.json"
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise ContractError("unexpected redirect from Table")
+
+
 class Table:
     def __init__(self, url: str, token: str):
-        if not url.startswith(("http://127.0.0.1:", "http://localhost:")):
+        origin = re.fullmatch(r"http://(?:127\.0\.0\.1|localhost):([0-9]{1,5})/?", url)
+        if not origin or not 0 < int(origin[1]) <= 65535:
             raise ContractError("Table link is local-only")
         self.url, self.token = url.rstrip("/"), token
+        self._local = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect())
+        self._observed: dict | None = None
 
     @classmethod
     def from_work(cls, work_dir: str | Path) -> "Table":
@@ -46,7 +55,7 @@ class Table:
         headers = {"content-type": "application/json", "x-renat-token": self.token}
         req = urllib.request.Request(self.url + path, data=data, headers=headers, method="GET" if body is None else "POST")
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            with self._local.open(req, timeout=timeout) as r:
                 return json.loads(r.read())
         except urllib.error.HTTPError as e:  # 409 etc. carry a JSON reason
             return json.loads(e.read() or b"{}") | {"http_status": e.code}
@@ -54,19 +63,39 @@ class Table:
     def _text(self, path: str, timeout: float = 120) -> str:
         req = urllib.request.Request(self.url + path, headers={"x-renat-token": self.token})
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            with self._local.open(req, timeout=timeout) as r:
                 return r.read().decode("utf-8")
         except urllib.error.HTTPError as e:
             return (e.read() or b"").decode("utf-8")
 
     def work(self) -> dict:
-        return self._req("/api/work")
+        view = self._req("/api/work")
+        self._observed = dict(view["head"])
+        return view
+
+    def _basis(self, expected: dict | None) -> dict:
+        # Never silently refresh a decision onto edits the caller has not seen.
+        # For concurrent plans on one client, explicitly pass each view's head.
+        if expected is not None:
+            return expected
+        if self._observed is None:
+            return self.work()["head"]
+        return self._observed
+
+    def _submit(self, path, body, *, dry=False, timeout=120):
+        result = self._req(path, body, timeout=timeout)
+        if not dry and result.get("ok") and result.get("head") and not result.get("reused"):
+            self._observed = dict(result["head"])
+        return result
 
     # ---------------------------------------------------------------- Act (short text over the same graph)
     def act_view(self, around: list[str] | None = None, depth: int = 1) -> str:
         """The work (or `around` some nodes within `depth` connections) as Act text."""
         from urllib.parse import quote
         q = f"?around={quote(','.join(around))}&depth={int(depth)}" if around else ""
+        # The text endpoint has no hash. Read the base first so a concurrent edit
+        # can only cause a stale refusal, never an unobserved overwrite.
+        self.work()
         return self._text("/api/act" + q)
 
     def act_spec(self, module: str | None = None) -> str:
@@ -79,13 +108,14 @@ class Table:
         return self._text("/api/act/grammar")
 
     def act(self, text: str, origin: str = "ai:renat-genesis", dry: bool = False, probe: list[str] | None = None,
-            replace: bool = False, around: list[str] | None = None, depth: int = 1, command_id: str | None = None) -> dict:
+            replace: bool = False, around: list[str] | None = None, depth: int = 1, command_id: str | None = None,
+            *, expected: dict | None = None) -> dict:
         """Apply Act lines as one revision (the same rules as `command`: protection → a waiting candidate).
         dry=True measures without changing the work; probe=["node.port"] returns those outputs' one-line digests."""
         import uuid
         if not origin.startswith(("ai:", "tool:")):
             raise ContractError("RENAT AI commands carry an ai:/tool: origin")
-        head = self.work()["head"]
+        head = self._basis(expected)
         body = {"text": text, "origin": origin, "expected": {"revision": head["revision"], "hash": head["hash"]},
                 "commandId": command_id or f"genesis-act-{uuid.uuid4().hex[:12]}"}
         if dry:
@@ -96,7 +126,7 @@ class Table:
             body["replace"] = True
             if around:
                 body["around"], body["depth"] = list(around), int(depth)
-        return self._req("/api/act", body, timeout=600)
+        return self._submit("/api/act", body, dry=dry, timeout=600)
 
     def probe(self, node: str, port: str | None = None, segs: int = 8) -> str:
         """One output as one line: level, peak, pitch, brightness per stretch, onsets (only its upstream renders)."""
@@ -121,14 +151,17 @@ class Table:
     def proposals(self) -> list:
         return self._req("/api/proposals")
 
-    def command(self, ops: list, label: str, origin: str = "ai:renat-genesis", command_id: str | None = None) -> dict:
+    def command(self, ops: list, label: str, origin: str = "ai:renat-genesis", command_id: str | None = None,
+            *, expected: dict | None = None) -> dict:
         """An ordinary typed command (e.g. a parameter suggestion). Table checks revision, protection, ranges.
+        Defaults to the last observed or successfully committed revision. Use expected=view["head"]
+        when interleaving multiple plans. A conflict stays pending until the work is observed again.
         The agent token can only act as `ai:`/`tool:` — Table refuses an agent that claims to be human."""
         import uuid
         if not origin.startswith(("ai:", "tool:")):
             raise ContractError("RENAT AI commands carry an ai:/tool: origin")
-        head = self.work()["head"]
-        return self._req("/api/commit", {"commandId": command_id or f"genesis-{uuid.uuid4().hex[:12]}", "expectedRevision": head["revision"],
+        head = self._basis(expected)
+        return self._submit("/api/commit", {"commandId": command_id or f"genesis-{uuid.uuid4().hex[:12]}", "expectedRevision": head["revision"],
                                          "expectedHash": head["hash"], "origin": origin, "label": label, "ops": ops})
 
     def propose(self, module_dir: str | Path, intent: str, origin: str = "ai:renat-genesis",
