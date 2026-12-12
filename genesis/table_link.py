@@ -10,7 +10,9 @@ Act (Table V2 V2-IMPL-22, 2026-12-12): the same work graph as short text — rea
 lines that Table lowers to its typed commands and commits as one revision (`act`, strict: any error applies
 nothing), measure a change before making it (`act(..., dry=True, probe=[...])`). `act_grammar()` is a GBNF
 for constrained decoding (module names → their value names and kinds); `probe()` reads one output as one line.
-A `faust` node runs a Faust program (V2-IMPL-24); `faust_check()` compiles one without changing anything.
+A `faust` node runs a Faust program (V2-IMPL-24), its libraries included (physical models, filters, reverbs:
+Table links the math they call); wire its controls by name (`x -> body.freq`). `faust_check()` compiles one
+without changing anything.
 
     python -m genesis table inspect --work DIR
     python -m genesis table propose MODULE_DIR --work DIR --intent TEXT [--origin ai:renat-genesis] [--suggest FILE.json]
