@@ -262,9 +262,23 @@ def cmd_bench(a) -> dict:
         """bench.run per case, but a grader exception on one case (locked-grader robustness gap, e.g.
         'object too deep' in envelopes) is recorded as an invalid 0-score row instead of aborting the run."""
         out = []
+
+        def budgeted(brief):  # harness compute budget (12-12): a plan whose gray_scott grid would take hours or
+            plan = planner(brief)  # exhaust RAM (size^2 x steps x frames) is refused before the grader executes it
+            for lw in (plan or {}).get("laws", []):
+                if lw.get("kind") == "gray_scott":
+                    pr = lw.get("params") or {}
+                    try:
+                        n, st = float(pr.get("size", 64)), float(pr.get("steps_per_frame", 12))
+                    except (TypeError, ValueError):
+                        continue
+                    if n * n * st * 300 > 4e9 or n * n * 300 * 4 > 1.5e9:
+                        from .util import ContractError
+                        raise ContractError(f"compute budget: gray_scott size {n:g} x steps {st:g} exceeds the harness budget")
+            return plan
         for c in cs:
             try:
-                out += bench.run(planner, [c])
+                out += bench.run(budgeted, [c])
             except Exception as e:  # noqa: BLE001
                 row = dict(bench.grade(c, None), error=f"grader: {type(e).__name__}: {e}"[:300])
                 grader_exceptions.append(c["id"])
