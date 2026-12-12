@@ -43,3 +43,11 @@
   - 12-11 이후 모든 비교(T, Tc, Tl, CPS, 프런티어 대비 RENAT 수치)는 같은 12-11 설정의 기준선(`base-D-r4`, 같은 날 r5·r6도 동일)과 짝을 지었다. 짝비교 결론은 유지된다.
   - **절대 수치를 날짜가 다른 실행끼리 비교하면 ±0.05 규모의 설정 효과가 섞인다.** 앞으로 보고서에 서버 인자와 llama.cpp 빌드를 함께 적는다.
 - 독립 감사(`audit/independent-20261212`)의 재계산과도 맞다. S2 첫 답의 목표 일치율 .225는 무작위 재배정 기댓값 .224와 같고, T3 첫 답은 .111 대 .056이다. 이 숫자들은 "통과 수 증가 ≠ 지시 이해"라는 우리 정정과 일치한다.
+
+## Correction (12-13 00:10): gap aggregation
+- **The "+0.45 (95% CI 0.26–0.61)" reported above is wrong.** Recomputed from the original files with the same definition:
+  - Files: `eval/claude-opus-D.json`, and same-day T1c+T `research/genesis/neural-2026-12-12/eval/4b-t1c-DT.json`, score 0.2709, the same as at the time.
+  - Paired per-case mean difference: **+0.368**. Bootstrap with resampling by family (16 families): **[0.165, 0.552]**.
+  - Mean of the per-family differences: +0.342 [0.144, 0.531].
+- Most likely cause: the earlier figure was computed against T1c's D condition (no typed harness) rather than T1c+T. The calculation script was not kept, so this cannot be confirmed.
+- The original text above is kept unchanged. The conclusion (the gap is driven by the neural model) holds, but the size is +0.37.
