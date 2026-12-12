@@ -139,6 +139,13 @@ class CLIBackend(OpenAICompatBackend):
 def probe() -> dict:
     """Which CLIs exist and how they are signed in (no secrets are read or printed)."""
     out = {"stripped_env_present": {k: (k in os.environ) for k in STRIP_ENV}}
+    node = shutil.which("node")  # also: can this PC render Table works itself (art loop)?
+    out["node"] = {"path": node}
+    if node:
+        try:
+            out["node"]["version"] = subprocess.run([node, "--version"], capture_output=True, text=True, timeout=30).stdout.strip()
+        except Exception as e:  # noqa: BLE001
+            out["node"]["version"] = f"error: {e}"
     for kind in ("claude", "codex"):
         exe = shutil.which(kind)
         r = {"path": exe}
