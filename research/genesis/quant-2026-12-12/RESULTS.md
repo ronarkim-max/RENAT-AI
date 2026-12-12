@@ -61,3 +61,25 @@ Measured on GTX 1660S 6 GB with llama.cpp b12977, greedy, one run per condition.
   - The calibration text matches the task form (curriculum and law tasks), so task-specific imatrix is one candidate explanation.
   - Another is a difference in the conversion build. Not separated yet; it needs repeats.
 - The operating server is not switched automatically. Q3_K_M is recorded as the default candidate; a switch needs a separate decision, after checking adapter compatibility.
+
+## Correction: adapter survival (12-13 06:35) — "Q3_K_M as default candidate" is withdrawn
+| Base | Adapter | law-eval v3 pass / distinct passing |
+|---|---|---|
+| Official Q4_K_M (OFF) | t3v3 (original) | 0.60 / 11 |
+| **Ours Q8_0 (fused)** | **t3v3-fused** | **0.867 / 15** |
+| Ours Q4_K_M (imatrix, fused) | t3v3-fused | 0.00 / 0 |
+| Ours Q3_K_M (imatrix, fused) | t3v3-fused | 0.00 / 0 |
+| Ours Q3_K_M (imatrix, **unfused**, no-shared-merge) | t3v3 (original) | 0.00 / 0 |
+
+- **The F-028 fix is verified:** the fused adapter works on Q8_0, actually above OFF at 0.867 / 15 distinct.
+- **The cause of the 0 is low-bit quantization of the attention/linear-attention projections, not fusion.** The unfused Q3 also gives 0.
+- **Comparing tensor types:**
+  - OFF keeps all attention and linear-attention projections in **Q8_0** (attn_q/k/v/output, attn_qkv/gate, ssm_alpha/beta, ssm_out) and lowers only the FFN to Q4_K. That is the dynamic mixed-precision recipe from outside.
+  - Ours brought those projections down to Q3_K/Q4_K too. The base model's D actually rose, but the adapter effect (the trained gating) disappeared.
+- **Conclusion:**
+  - An imatrix whose calibration is close to the task form can raise the base model's score while breaking compatibility with adapters.
+  - The quantization verdict must include **adapter survival** as a condition.
+  - Q3_K_M (uniform) is withdrawn as an operating candidate.
+- **Next (in progress, 4021a–c):**
+  - The "MIX8" recipe: attention and linear-attention projections in Q8_0, FFN in Q3_K/Q4_K (absorbing the OFF recipe).
+  - Measure its size, adapter survival, base D and speed.
