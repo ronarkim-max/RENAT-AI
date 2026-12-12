@@ -130,6 +130,16 @@ class Table:
         q = f"?node={quote(node)}" + (f"&port={quote(port)}" if port else "")
         return q + (f"&from={start}" if start is not None else "") + (f"&to={end}" if end is not None else "")
 
+    def films(self) -> list[dict]:
+        """The work's films, newest first: revision, hash, `current` (of the work as it is now), size, frames.
+        Films are made by the person at the workspace; one revision gives the same film every time."""
+        return self._req("/api/films")
+
+    def film_file(self, film_id: str, name: str = "film.mp4") -> bytes:
+        """One file of a film: film.mp4, sound.wav, film.json or a frame (frame-00042.png), to look at or listen to."""
+        from urllib.parse import quote
+        return self._bytes(f"/api/films/{quote(film_id)}/{quote(name)}")[0]
+
     def faust_check(self, code: str) -> dict:
         """Compile a Faust program in Table (nothing changes): inputs, outputs, controls (k1..k4 order) or the message."""
         return self._req("/api/faust/check", {"code": code})

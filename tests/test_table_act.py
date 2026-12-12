@@ -41,6 +41,16 @@ class ActEndToEnd(unittest.TestCase):
         cls.srv.terminate()
         cls.srv.wait(10)
 
+    def test_films_read_only(self):
+        """Films are listed and read by the agent; making one is the person's (the host refuses the agent)."""
+        t = self.t
+        self.assertEqual(t.films(), [])
+        head = t.work()["head"]
+        r = t._req("/api/film", {"node": "x", "fps": 10, "width": 16, "height": 16, "revision": head["revision"], "hash": head["hash"]})
+        self.assertEqual(r.get("http_status"), 403, r)
+        with self.assertRaises(ContractError):
+            t.film_file("nope", "film.mp4")
+
     def test_write_read_measure(self):
         t = self.t
         self.assertIn("faust", t.act_spec())
