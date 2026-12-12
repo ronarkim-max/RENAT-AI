@@ -1,0 +1,142 @@
+{
+  "seed": 17,
+  "first": 768,
+  "count": 256,
+  "material": "sine",
+  "groups": 1536,
+  "first_quartet": 768,
+  "last_quartet": 1023,
+  "results": {
+    "0": {
+      "cycle0": {
+        "correct": 256,
+        "reads": 333
+      },
+      "cycle1": {
+        "correct": 256,
+        "reads": 345
+      },
+      "cycle2": {
+        "correct": 256,
+        "reads": 346
+      },
+      "xor": {
+        "correct": 256,
+        "reads": 512
+      },
+      "bounded": {
+        "contradiction": 116,
+        "reads": 256,
+        "wrong": 140
+      },
+      "one_change": {
+        "wrong": 233,
+        "reads": 328,
+        "contradiction": 23
+      },
+      "independent": {
+        "wrong": 166,
+        "reads": 306,
+        "contradiction": 90
+      }
+    },
+    "1": {
+      "cycle0": {
+        "correct": 256,
+        "reads": 589
+      },
+      "cycle1": {
+        "correct": 256,
+        "reads": 601
+      },
+      "cycle2": {
+        "correct": 256,
+        "reads": 602
+      },
+      "xor": {
+        "correct": 256,
+        "reads": 768
+      },
+      "bounded": {
+        "contradiction": 175,
+        "reads": 396,
+        "wrong": 81
+      },
+      "one_change": {
+        "wrong": 193,
+        "reads": 561,
+        "contradiction": 63
+      },
+      "independent": {
+        "contradiction": 216,
+        "reads": 472,
+        "wrong": 40
+      }
+    },
+    "3": {
+      "cycle0": {
+        "correct": 256,
+        "reads": 1101
+      },
+      "cycle1": {
+        "correct": 256,
+        "reads": 1113
+      },
+      "cycle2": {
+        "correct": 256,
+        "reads": 1114
+      },
+      "xor": {
+        "correct": 256,
+        "reads": 1280
+      },
+      "bounded": {
+        "contradiction": 226,
+        "reads": 527,
+        "wrong": 30
+      },
+      "one_change": {
+        "contradiction": 123,
+        "reads": 915,
+        "wrong": 133
+      },
+      "independent": {
+        "contradiction": 255,
+        "reads": 523,
+        "wrong": 1
+      }
+    },
+    "5": {
+      "cycle0": {
+        "correct": 256,
+        "reads": 1613
+      },
+      "cycle1": {
+        "correct": 256,
+        "reads": 1625
+      },
+      "cycle2": {
+        "correct": 256,
+        "reads": 1626
+      },
+      "xor": {
+        "correct": 256,
+        "reads": 1792
+      },
+      "bounded": {
+        "contradiction": 243,
+        "reads": 577,
+        "wrong": 13
+      },
+      "one_change": {
+        "contradiction": 180,
+        "reads": 1148,
+        "wrong": 76
+      },
+      "independent": {
+        "contradiction": 256,
+        "reads": 525
+      }
+    }
+  }
+}

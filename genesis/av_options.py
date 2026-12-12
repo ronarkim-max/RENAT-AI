@@ -73,7 +73,8 @@ def resolve(candidates, read, *, budget, order=None):
 
     Only unqueried answers are predictions. -1 marks a queried position.
     """
-    if (candidates.shape != (4, 9) or candidates.dtype.kind not in "iu"
+    if (candidates.ndim != 2 or not 1 <= len(candidates) <= 8 or candidates.shape[1] != 9
+            or candidates.dtype.kind not in "iu"
             or np.any(candidates < 0) or np.any(candidates >= 4)
             or not isinstance(budget, int) or not 0 <= budget < 9):
         raise ValueError("invalid options")

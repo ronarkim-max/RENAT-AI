@@ -49,16 +49,20 @@ def render(item, material="sine"):
         raise ValueError("invalid quartet")
     index, tables = catalogue()[item]
     frames, _, coords = score.render(index, material)
-    rng = np.random.default_rng([92209, item])
-    tones = sensory.tone_bank(int(rng.integers(8, 14)) * sensory.FPS)
     truth = tables[:, coords[:, 0], coords[:, 1]]
-    gains = rng.uniform(.6, 1.2, size=(16, 1))
-    noise = rng.normal(0, .004, size=(16, sensory.SAMPLES))
-    audio = tones[truth]*gains + noise
+    audio = synthesize(item, truth)
     if (not (audio[:, :7] == audio[0, :7]).all()
             or len({row.tobytes() for row in truth[:, 7:]}) != 4):
         raise ValueError("counterfactual support leaked")
     return frames, audio, truth
+
+
+def synthesize(item, truth):
+    rng = np.random.default_rng([92209, item])
+    tones = sensory.tone_bank(int(rng.integers(8, 14)) * sensory.FPS)
+    gains = rng.uniform(.6, 1.2, size=(16, 1))
+    noise = rng.normal(0, .004, size=(16, sensory.SAMPLES))
+    return tones[truth]*gains + noise
 
 
 def context(frames, heard):
@@ -67,7 +71,7 @@ def context(frames, heard):
 
 
 def labels(audio, truth):
-    measured = sensory.harmonic_features(audio[:, 7:].ravel()).argmax(-1).reshape(4, 9)
+    measured = sensory.harmonic_features(audio[:, 7:].ravel()).argmax(-1).reshape(len(truth), 9)
     if not np.array_equal(measured, truth[:, 7:]):
         raise ValueError("failed label measurement")
     return measured

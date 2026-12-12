@@ -1,0 +1,1047 @@
+[
+  {
+    "meta": {
+      "arch": "genesis-av-options/0.1",
+      "seed": 17,
+      "data": "937dd07a1637edd6c9c454207a99980a7e05fb7f0ffc245d49563f6238c5f1a0",
+      "recipe": "pit",
+      "code": "c2f6fc1695ea963a7e004160d97c1f880e83cb28977c29c16109191360a718b7"
+    },
+    "code": {
+      "av_run.py": "13d09761db21b7dba151d88054d3e49d265f211c9f5241b956f1e4302c469593",
+      "nn.py": "74b2104447087515bde105d231d0fcd879be41534fc9fae2502eaee8e7af119f",
+      "av_options_train.py": "6a88db979d271bc2856f4cc674d4bca8e55efa3da09b63e75cfbd313ff8b22e7",
+      "av_options.py": "4f2918f0323056b58c98d592d1a0d831c1ab9d649ad4da589fa74ac8c6b99775",
+      "av_latent.py": "f39779da52c6ee652650a7e484134bc7641ce1eb14ab0710022ac4937cdc6986",
+      "av_compose.py": "4b88c305757d56bef78b90ebb9db9fc397ff7f04ac31f516b55a343ae6d64554",
+      "av_relation.py": "471bbda89739d2c582a91355f11833fa51a5a9dfbfd24e2a5f45211256aea742",
+      "av_quartet.py": "444688742ac372987140023f5236d165083a41346f547ee8bce763d913cdeab8",
+      "av_score.py": "c82ed8ecca579a0b09a68c1254e6bd4fe975ace518e31ac90c1a69423f7564f2",
+      "av_texture.py": "cb86daa5873b5151f5927e5c563926bb1bfb13b9468ec147cf17cc5f849aee04"
+    },
+    "count": 512,
+    "manifest": {
+      "records": [
+        "7e4efa110ea4716d3d71ec7b8a678ac4d3b672531a48f2919d26a5841a8c8f94"
+      ],
+      "excluded": {},
+      "manifest_hash": "579d71559420bdf8f63b2a7b61233d831189d01e572edd1aa3e53c687528d60e",
+      "content_hash": "937dd07a1637edd6c9c454207a99980a7e05fb7f0ffc245d49563f6238c5f1a0"
+    },
+    "steps": 1500,
+    "losses": [
+      [
+        1,
+        1.402981294753354
+      ],
+      [
+        50,
+        1.2626929466594812
+      ],
+      [
+        100,
+        1.0582221777156222
+      ],
+      [
+        150,
+        0.6569925153199008
+      ],
+      [
+        200,
+        0.44810589768986886
+      ],
+      [
+        250,
+        0.3216607053469864
+      ],
+      [
+        300,
+        0.14829916713569039
+      ],
+      [
+        350,
+        0.05625464960275248
+      ],
+      [
+        400,
+        0.03174997216927687
+      ],
+      [
+        450,
+        0.018738176638955897
+      ],
+      [
+        500,
+        0.013999791095904213
+      ],
+      [
+        550,
+        0.011233249325510711
+      ],
+      [
+        600,
+        0.009328001556954188
+      ],
+      [
+        650,
+        0.007160674169185017
+      ],
+      [
+        700,
+        0.005940898520365461
+      ],
+      [
+        750,
+        0.0055222293466874045
+      ],
+      [
+        800,
+        0.003928313807798663
+      ],
+      [
+        850,
+        0.0036556284977340703
+      ],
+      [
+        900,
+        0.0032056813540976828
+      ],
+      [
+        950,
+        0.0027549383550718736
+      ],
+      [
+        1000,
+        0.002580761304370455
+      ],
+      [
+        1050,
+        0.002384609494741655
+      ],
+      [
+        1100,
+        0.0022305644181675865
+      ],
+      [
+        1150,
+        0.0020716561923097222
+      ],
+      [
+        1200,
+        0.001972074739921086
+      ],
+      [
+        1250,
+        0.0016335968335597464
+      ],
+      [
+        1300,
+        0.0014720586183449502
+      ],
+      [
+        1350,
+        0.00150442408207073
+      ],
+      [
+        1400,
+        0.0011342784115318523
+      ],
+      [
+        1450,
+        0.001267823743589695
+      ],
+      [
+        1500,
+        0.001129668027420108
+      ]
+    ],
+    "initial": [
+      "e639adca7eb88784f0d06d7c22ceeb373850d5c6ee4bb637cae69acd11858151"
+    ],
+    "final": [
+      "565d7327b5f32e83c62867b1a1e7f998e142a1af520fb16a8f22ae6e3843d34c"
+    ],
+    "checkpoints": {
+      "heads": "cd4e4b413dde48c9885c67da4fe4a7e7cba5f38a3970cc7b5fa22fc02a6b4a04"
+    },
+    "n_params": 1872,
+    "param_bytes": 14976,
+    "generate_s": 1.72,
+    "train_s": 0.907,
+    "resume_equal": true,
+    "experience": {
+      "created": "2026-12-12T03:29:42Z",
+      "family": "synthetic-counterfactual-v1",
+      "hash": "7e4efa110ea4716d3d71ec7b8a678ac4d3b672531a48f2919d26a5841a8c8f94",
+      "hashes": [
+        "d40006b6fc592e2c67d9d499dc9881ba607b7c274cbdbace90870cd56b8cb202",
+        "63cf5f2b52d8d872b1b32eb2852bba0de1e0455c93ede8cb0de51d3aefe6b2a2",
+        "27cdb5ca59d1baf4c5bbe1ddfbad0d6b9f841502bcf3ba520b6694719522bde7"
+      ],
+      "id": "av-options-0-512",
+      "kind": "evidence",
+      "origin": "simulation",
+      "prev": null,
+      "recipe": "quartets",
+      "rights": {
+        "consent": true,
+        "license": "self-generated",
+        "uses": [
+          "analysis",
+          "train"
+        ]
+      },
+      "seeds": [
+        0,
+        512
+      ],
+      "split": "train",
+      "task": "infer a set of completions for common audiovisual support",
+      "verification": {
+        "checks": [
+          "identical-support",
+          "different-completions",
+          "measured-labels",
+          "disjoint-tables"
+        ],
+        "status": "passed"
+      }
+    }
+  },
+  {
+    "meta": {
+      "arch": "genesis-av-options/0.1",
+      "seed": 29,
+      "data": "937dd07a1637edd6c9c454207a99980a7e05fb7f0ffc245d49563f6238c5f1a0",
+      "recipe": "pit",
+      "code": "c2f6fc1695ea963a7e004160d97c1f880e83cb28977c29c16109191360a718b7"
+    },
+    "code": {
+      "av_run.py": "13d09761db21b7dba151d88054d3e49d265f211c9f5241b956f1e4302c469593",
+      "nn.py": "74b2104447087515bde105d231d0fcd879be41534fc9fae2502eaee8e7af119f",
+      "av_options_train.py": "6a88db979d271bc2856f4cc674d4bca8e55efa3da09b63e75cfbd313ff8b22e7",
+      "av_options.py": "4f2918f0323056b58c98d592d1a0d831c1ab9d649ad4da589fa74ac8c6b99775",
+      "av_latent.py": "f39779da52c6ee652650a7e484134bc7641ce1eb14ab0710022ac4937cdc6986",
+      "av_compose.py": "4b88c305757d56bef78b90ebb9db9fc397ff7f04ac31f516b55a343ae6d64554",
+      "av_relation.py": "471bbda89739d2c582a91355f11833fa51a5a9dfbfd24e2a5f45211256aea742",
+      "av_quartet.py": "444688742ac372987140023f5236d165083a41346f547ee8bce763d913cdeab8",
+      "av_score.py": "c82ed8ecca579a0b09a68c1254e6bd4fe975ace518e31ac90c1a69423f7564f2",
+      "av_texture.py": "cb86daa5873b5151f5927e5c563926bb1bfb13b9468ec147cf17cc5f849aee04"
+    },
+    "count": 512,
+    "manifest": {
+      "records": [
+        "636069f6471b3bdafe43bbd407a5d78463304c9e9131a4511758a1032fe43dfe"
+      ],
+      "excluded": {},
+      "manifest_hash": "cd66ab985a2b08decb3e518e81f75ad47df7aecab75b1d4477b08c0f614b039f",
+      "content_hash": "937dd07a1637edd6c9c454207a99980a7e05fb7f0ffc245d49563f6238c5f1a0"
+    },
+    "steps": 1500,
+    "losses": [
+      [
+        1,
+        1.3694500164536576
+      ],
+      [
+        50,
+        1.3357964883593583
+      ],
+      [
+        100,
+        1.1276855228086113
+      ],
+      [
+        150,
+        0.6994919798340181
+      ],
+      [
+        200,
+        0.4726904701871264
+      ],
+      [
+        250,
+        0.19821642995777566
+      ],
+      [
+        300,
+        0.1012027072520062
+      ],
+      [
+        350,
+        0.048781547249404006
+      ],
+      [
+        400,
+        0.029283504113738406
+      ],
+      [
+        450,
+        0.019393476489748967
+      ],
+      [
+        500,
+        0.011893214730892394
+      ],
+      [
+        550,
+        0.010324189822929826
+      ],
+      [
+        600,
+        0.008955875161780381
+      ],
+      [
+        650,
+        0.006309069365212464
+      ],
+      [
+        700,
+        0.005522471012024862
+      ],
+      [
+        750,
+        0.00464612266101698
+      ],
+      [
+        800,
+        0.0038350214260753357
+      ],
+      [
+        850,
+        0.003739592498942537
+      ],
+      [
+        900,
+        0.003594925289781179
+      ],
+      [
+        950,
+        0.0030402404292782436
+      ],
+      [
+        1000,
+        0.002403992415223088
+      ],
+      [
+        1050,
+        0.0022265603921619087
+      ],
+      [
+        1100,
+        0.0020601372732792687
+      ],
+      [
+        1150,
+        0.001911972218799409
+      ],
+      [
+        1200,
+        0.0018333548009133102
+      ],
+      [
+        1250,
+        0.0016250130433030062
+      ],
+      [
+        1300,
+        0.001481243111407383
+      ],
+      [
+        1350,
+        0.0013006768499521737
+      ],
+      [
+        1400,
+        0.0011540218334004618
+      ],
+      [
+        1450,
+        0.0012811331494540653
+      ],
+      [
+        1500,
+        0.0011399352279422442
+      ]
+    ],
+    "initial": [
+      "960244fa0811d32dd432315e386a361699da03619bf4673a6f974b358aa70931"
+    ],
+    "final": [
+      "c4d932e886ca7143648a2c501b05760e6146f2b76532aaaff3558e58d1d53271"
+    ],
+    "checkpoints": {
+      "heads": "44b9f56233cf4e3c6258c43480a2e26dccbead956fd87e9a875c9a1be746f2bd"
+    },
+    "n_params": 1872,
+    "param_bytes": 14976,
+    "generate_s": 1.508,
+    "train_s": 0.78,
+    "resume_equal": true,
+    "experience": {
+      "created": "2026-12-12T03:29:45Z",
+      "family": "synthetic-counterfactual-v1",
+      "hash": "636069f6471b3bdafe43bbd407a5d78463304c9e9131a4511758a1032fe43dfe",
+      "hashes": [
+        "d40006b6fc592e2c67d9d499dc9881ba607b7c274cbdbace90870cd56b8cb202",
+        "63cf5f2b52d8d872b1b32eb2852bba0de1e0455c93ede8cb0de51d3aefe6b2a2",
+        "27cdb5ca59d1baf4c5bbe1ddfbad0d6b9f841502bcf3ba520b6694719522bde7"
+      ],
+      "id": "av-options-0-512",
+      "kind": "evidence",
+      "origin": "simulation",
+      "prev": null,
+      "recipe": "quartets",
+      "rights": {
+        "consent": true,
+        "license": "self-generated",
+        "uses": [
+          "analysis",
+          "train"
+        ]
+      },
+      "seeds": [
+        0,
+        512
+      ],
+      "split": "train",
+      "task": "infer a set of completions for common audiovisual support",
+      "verification": {
+        "checks": [
+          "identical-support",
+          "different-completions",
+          "measured-labels",
+          "disjoint-tables"
+        ],
+        "status": "passed"
+      }
+    }
+  },
+  {
+    "meta": {
+      "arch": "genesis-av-options/0.1",
+      "seed": 41,
+      "data": "937dd07a1637edd6c9c454207a99980a7e05fb7f0ffc245d49563f6238c5f1a0",
+      "recipe": "pit",
+      "code": "c2f6fc1695ea963a7e004160d97c1f880e83cb28977c29c16109191360a718b7"
+    },
+    "code": {
+      "av_run.py": "13d09761db21b7dba151d88054d3e49d265f211c9f5241b956f1e4302c469593",
+      "nn.py": "74b2104447087515bde105d231d0fcd879be41534fc9fae2502eaee8e7af119f",
+      "av_options_train.py": "6a88db979d271bc2856f4cc674d4bca8e55efa3da09b63e75cfbd313ff8b22e7",
+      "av_options.py": "4f2918f0323056b58c98d592d1a0d831c1ab9d649ad4da589fa74ac8c6b99775",
+      "av_latent.py": "f39779da52c6ee652650a7e484134bc7641ce1eb14ab0710022ac4937cdc6986",
+      "av_compose.py": "4b88c305757d56bef78b90ebb9db9fc397ff7f04ac31f516b55a343ae6d64554",
+      "av_relation.py": "471bbda89739d2c582a91355f11833fa51a5a9dfbfd24e2a5f45211256aea742",
+      "av_quartet.py": "444688742ac372987140023f5236d165083a41346f547ee8bce763d913cdeab8",
+      "av_score.py": "c82ed8ecca579a0b09a68c1254e6bd4fe975ace518e31ac90c1a69423f7564f2",
+      "av_texture.py": "cb86daa5873b5151f5927e5c563926bb1bfb13b9468ec147cf17cc5f849aee04"
+    },
+    "count": 512,
+    "manifest": {
+      "records": [
+        "c65c1dd19c998bbc7fbda431ee39b26d48401a67eb4b4131f497a1bb0a09591f"
+      ],
+      "excluded": {},
+      "manifest_hash": "513a699a3f2341c311c22baf7744c68eed760a19e42a81ce7cc4c561ca8fe73a",
+      "content_hash": "937dd07a1637edd6c9c454207a99980a7e05fb7f0ffc245d49563f6238c5f1a0"
+    },
+    "steps": 1500,
+    "losses": [
+      [
+        1,
+        1.3932508580375726
+      ],
+      [
+        50,
+        1.1283740279190024
+      ],
+      [
+        100,
+        1.01240203038493
+      ],
+      [
+        150,
+        0.679617366044893
+      ],
+      [
+        200,
+        0.6402618644146845
+      ],
+      [
+        250,
+        0.39071001518556514
+      ],
+      [
+        300,
+        0.24058140449559287
+      ],
+      [
+        350,
+        0.07510890345484171
+      ],
+      [
+        400,
+        0.041587272065131214
+      ],
+      [
+        450,
+        0.025502485331052458
+      ],
+      [
+        500,
+        0.01572845175028684
+      ],
+      [
+        550,
+        0.0118229794727348
+      ],
+      [
+        600,
+        0.00940594072589251
+      ],
+      [
+        650,
+        0.00810277232431402
+      ],
+      [
+        700,
+        0.007196604381200122
+      ],
+      [
+        750,
+        0.005615663836013138
+      ],
+      [
+        800,
+        0.005614285264807024
+      ],
+      [
+        850,
+        0.0046436444343326885
+      ],
+      [
+        900,
+        0.004095182732825331
+      ],
+      [
+        950,
+        0.0032946578847759377
+      ],
+      [
+        1000,
+        0.0030059409823512168
+      ],
+      [
+        1050,
+        0.002854802595930025
+      ],
+      [
+        1100,
+        0.0025438736099237568
+      ],
+      [
+        1150,
+        0.0022719684767740747
+      ],
+      [
+        1200,
+        0.0020226688273377222
+      ],
+      [
+        1250,
+        0.0021194731364164118
+      ],
+      [
+        1300,
+        0.0018078308752018687
+      ],
+      [
+        1350,
+        0.0015611712689575982
+      ],
+      [
+        1400,
+        0.0014520752847092893
+      ],
+      [
+        1450,
+        0.0013338188592118966
+      ],
+      [
+        1500,
+        0.0012415203178769692
+      ]
+    ],
+    "initial": [
+      "db379df33b71aac4d5c4bc949c83bb49fb269a5d10b218a018d9c4a307cecb26"
+    ],
+    "final": [
+      "afcbe94f9de08614b45ef200bf123a8085a5f8d4b405444914d11e5dad7d35c5"
+    ],
+    "checkpoints": {
+      "heads": "ff4b1e216b74c7ebb9020a9ee51ad02e41f5e160048bb1d04dfc50629bdbfb09"
+    },
+    "n_params": 1872,
+    "param_bytes": 14976,
+    "generate_s": 1.421,
+    "train_s": 0.814,
+    "resume_equal": true,
+    "experience": {
+      "created": "2026-12-12T03:29:47Z",
+      "family": "synthetic-counterfactual-v1",
+      "hash": "c65c1dd19c998bbc7fbda431ee39b26d48401a67eb4b4131f497a1bb0a09591f",
+      "hashes": [
+        "d40006b6fc592e2c67d9d499dc9881ba607b7c274cbdbace90870cd56b8cb202",
+        "63cf5f2b52d8d872b1b32eb2852bba0de1e0455c93ede8cb0de51d3aefe6b2a2",
+        "27cdb5ca59d1baf4c5bbe1ddfbad0d6b9f841502bcf3ba520b6694719522bde7"
+      ],
+      "id": "av-options-0-512",
+      "kind": "evidence",
+      "origin": "simulation",
+      "prev": null,
+      "recipe": "quartets",
+      "rights": {
+        "consent": true,
+        "license": "self-generated",
+        "uses": [
+          "analysis",
+          "train"
+        ]
+      },
+      "seeds": [
+        0,
+        512
+      ],
+      "split": "train",
+      "task": "infer a set of completions for common audiovisual support",
+      "verification": {
+        "checks": [
+          "identical-support",
+          "different-completions",
+          "measured-labels",
+          "disjoint-tables"
+        ],
+        "status": "passed"
+      }
+    }
+  },
+  {
+    "meta": {
+      "arch": "genesis-av-options/0.1",
+      "seed": 17,
+      "data": "937dd07a1637edd6c9c454207a99980a7e05fb7f0ffc245d49563f6238c5f1a0",
+      "recipe": "named",
+      "code": "c2f6fc1695ea963a7e004160d97c1f880e83cb28977c29c16109191360a718b7"
+    },
+    "code": {
+      "av_run.py": "13d09761db21b7dba151d88054d3e49d265f211c9f5241b956f1e4302c469593",
+      "nn.py": "74b2104447087515bde105d231d0fcd879be41534fc9fae2502eaee8e7af119f",
+      "av_options_train.py": "6a88db979d271bc2856f4cc674d4bca8e55efa3da09b63e75cfbd313ff8b22e7",
+      "av_options.py": "4f2918f0323056b58c98d592d1a0d831c1ab9d649ad4da589fa74ac8c6b99775",
+      "av_latent.py": "f39779da52c6ee652650a7e484134bc7641ce1eb14ab0710022ac4937cdc6986",
+      "av_compose.py": "4b88c305757d56bef78b90ebb9db9fc397ff7f04ac31f516b55a343ae6d64554",
+      "av_relation.py": "471bbda89739d2c582a91355f11833fa51a5a9dfbfd24e2a5f45211256aea742",
+      "av_quartet.py": "444688742ac372987140023f5236d165083a41346f547ee8bce763d913cdeab8",
+      "av_score.py": "c82ed8ecca579a0b09a68c1254e6bd4fe975ace518e31ac90c1a69423f7564f2",
+      "av_texture.py": "cb86daa5873b5151f5927e5c563926bb1bfb13b9468ec147cf17cc5f849aee04"
+    },
+    "count": 512,
+    "manifest": {
+      "records": [
+        "881a25564acbb023b3726d4497eb8c5397669512e1ed4faffa56cce0036bd735"
+      ],
+      "excluded": {},
+      "manifest_hash": "c17b49351449046e2237d6359efe4cb6216312ee682d90c2ce756e685c1a0150",
+      "content_hash": "937dd07a1637edd6c9c454207a99980a7e05fb7f0ffc245d49563f6238c5f1a0"
+    },
+    "steps": 1500,
+    "losses": [
+      [
+        1,
+        1.441842663843153
+      ],
+      [
+        50,
+        1.2883012861127954
+      ],
+      [
+        100,
+        0.9826108507110278
+      ],
+      [
+        150,
+        0.5281540696468281
+      ],
+      [
+        200,
+        0.2413352991223718
+      ],
+      [
+        250,
+        0.10187809267798868
+      ],
+      [
+        300,
+        0.04810069708802915
+      ],
+      [
+        350,
+        0.02803281488394998
+      ],
+      [
+        400,
+        0.017404781293454668
+      ],
+      [
+        450,
+        0.012042508428777084
+      ],
+      [
+        500,
+        0.009399614904770152
+      ],
+      [
+        550,
+        0.007779847365487754
+      ],
+      [
+        600,
+        0.006743192713933193
+      ],
+      [
+        650,
+        0.00522191859756298
+      ],
+      [
+        700,
+        0.004478958196225695
+      ],
+      [
+        750,
+        0.0035694799229889474
+      ],
+      [
+        800,
+        0.002880852318670005
+      ],
+      [
+        850,
+        0.002752859147931349
+      ],
+      [
+        900,
+        0.002452435320001204
+      ],
+      [
+        950,
+        0.0022324277182002973
+      ],
+      [
+        1000,
+        0.0019548201315998876
+      ],
+      [
+        1050,
+        0.0018661189393790166
+      ],
+      [
+        1100,
+        0.0016650414744666902
+      ],
+      [
+        1150,
+        0.0015456748464523305
+      ],
+      [
+        1200,
+        0.0015758148761272264
+      ],
+      [
+        1250,
+        0.0013400148403279074
+      ],
+      [
+        1300,
+        0.0011322225078972557
+      ],
+      [
+        1350,
+        0.0011480339956619558
+      ],
+      [
+        1400,
+        0.0009149637828448366
+      ],
+      [
+        1450,
+        0.0009943392394286548
+      ],
+      [
+        1500,
+        0.0008668172671120264
+      ]
+    ],
+    "initial": [
+      "e639adca7eb88784f0d06d7c22ceeb373850d5c6ee4bb637cae69acd11858151"
+    ],
+    "final": [
+      "a5e9cf3aab9636413caf829364f5777332b579482ddf5e06b26170142db3b2b2"
+    ],
+    "checkpoints": {
+      "heads": "f69d3e5957adca8aeceedc30aae7197fc2deee6bb7779759201b756b8dd20430"
+    },
+    "n_params": 1872,
+    "param_bytes": 14976,
+    "generate_s": 1.441,
+    "train_s": 0.625,
+    "resume_equal": true,
+    "experience": {
+      "created": "2026-12-12T03:29:50Z",
+      "family": "synthetic-counterfactual-v1",
+      "hash": "881a25564acbb023b3726d4497eb8c5397669512e1ed4faffa56cce0036bd735",
+      "hashes": [
+        "d40006b6fc592e2c67d9d499dc9881ba607b7c274cbdbace90870cd56b8cb202",
+        "63cf5f2b52d8d872b1b32eb2852bba0de1e0455c93ede8cb0de51d3aefe6b2a2",
+        "27cdb5ca59d1baf4c5bbe1ddfbad0d6b9f841502bcf3ba520b6694719522bde7"
+      ],
+      "id": "av-options-0-512",
+      "kind": "evidence",
+      "origin": "simulation",
+      "prev": null,
+      "recipe": "quartets",
+      "rights": {
+        "consent": true,
+        "license": "self-generated",
+        "uses": [
+          "analysis",
+          "train"
+        ]
+      },
+      "seeds": [
+        0,
+        512
+      ],
+      "split": "train",
+      "task": "infer a set of completions for common audiovisual support",
+      "verification": {
+        "checks": [
+          "identical-support",
+          "different-completions",
+          "measured-labels",
+          "disjoint-tables"
+        ],
+        "status": "passed"
+      }
+    }
+  },
+  {
+    "meta": {
+      "arch": "genesis-av-options/0.1",
+      "seed": 17,
+      "data": "937dd07a1637edd6c9c454207a99980a7e05fb7f0ffc245d49563f6238c5f1a0",
+      "recipe": "shuffled",
+      "code": "c2f6fc1695ea963a7e004160d97c1f880e83cb28977c29c16109191360a718b7"
+    },
+    "code": {
+      "av_run.py": "13d09761db21b7dba151d88054d3e49d265f211c9f5241b956f1e4302c469593",
+      "nn.py": "74b2104447087515bde105d231d0fcd879be41534fc9fae2502eaee8e7af119f",
+      "av_options_train.py": "6a88db979d271bc2856f4cc674d4bca8e55efa3da09b63e75cfbd313ff8b22e7",
+      "av_options.py": "4f2918f0323056b58c98d592d1a0d831c1ab9d649ad4da589fa74ac8c6b99775",
+      "av_latent.py": "f39779da52c6ee652650a7e484134bc7641ce1eb14ab0710022ac4937cdc6986",
+      "av_compose.py": "4b88c305757d56bef78b90ebb9db9fc397ff7f04ac31f516b55a343ae6d64554",
+      "av_relation.py": "471bbda89739d2c582a91355f11833fa51a5a9dfbfd24e2a5f45211256aea742",
+      "av_quartet.py": "444688742ac372987140023f5236d165083a41346f547ee8bce763d913cdeab8",
+      "av_score.py": "c82ed8ecca579a0b09a68c1254e6bd4fe975ace518e31ac90c1a69423f7564f2",
+      "av_texture.py": "cb86daa5873b5151f5927e5c563926bb1bfb13b9468ec147cf17cc5f849aee04"
+    },
+    "count": 512,
+    "manifest": {
+      "records": [
+        "cf50c6e76f75f1c409c3d1e0f1b615f87a0617e5789de202ecbbdfbfd7907238"
+      ],
+      "excluded": {},
+      "manifest_hash": "b5dc42515655ada47207f6ce86fb5bf1b550e5f154b619180955d601fb60980c",
+      "content_hash": "937dd07a1637edd6c9c454207a99980a7e05fb7f0ffc245d49563f6238c5f1a0"
+    },
+    "steps": 1500,
+    "losses": [
+      [
+        1,
+        1.4626278383335247
+      ],
+      [
+        50,
+        1.3100683794759902
+      ],
+      [
+        100,
+        1.1491151705211584
+      ],
+      [
+        150,
+        0.8454245809117242
+      ],
+      [
+        200,
+        0.7202240668500353
+      ],
+      [
+        250,
+        0.675075174902385
+      ],
+      [
+        300,
+        0.6275694398084999
+      ],
+      [
+        350,
+        0.647752179802399
+      ],
+      [
+        400,
+        0.5859547366812706
+      ],
+      [
+        450,
+        0.5910374502021233
+      ],
+      [
+        500,
+        0.5399819014845423
+      ],
+      [
+        550,
+        0.5971692642133044
+      ],
+      [
+        600,
+        0.5497885132339808
+      ],
+      [
+        650,
+        0.46147901293764143
+      ],
+      [
+        700,
+        0.5317434691907111
+      ],
+      [
+        750,
+        0.6248612241285855
+      ],
+      [
+        800,
+        0.55307761739841
+      ],
+      [
+        850,
+        0.5522440375556238
+      ],
+      [
+        900,
+        0.5502877924652174
+      ],
+      [
+        950,
+        0.5766889700482652
+      ],
+      [
+        1000,
+        0.5511438024741234
+      ],
+      [
+        1050,
+        0.56395408743789
+      ],
+      [
+        1100,
+        0.5392318927252205
+      ],
+      [
+        1150,
+        0.5128125347501098
+      ],
+      [
+        1200,
+        0.5103915767203017
+      ],
+      [
+        1250,
+        0.504982509262291
+      ],
+      [
+        1300,
+        0.625735489701876
+      ],
+      [
+        1350,
+        0.5416375526312193
+      ],
+      [
+        1400,
+        0.5808551710878044
+      ],
+      [
+        1450,
+        0.5517754961400916
+      ],
+      [
+        1500,
+        0.5453426813260153
+      ]
+    ],
+    "initial": [
+      "e639adca7eb88784f0d06d7c22ceeb373850d5c6ee4bb637cae69acd11858151"
+    ],
+    "final": [
+      "d82394e9043ca4f82734af8579f266a0a7ff95acb01c146694dfb08fa5d97edc"
+    ],
+    "checkpoints": {
+      "heads": "2028477b7b38dac147d8d24f7095cb22a31699229440892c5c5957e4418bb873"
+    },
+    "n_params": 1872,
+    "param_bytes": 14976,
+    "generate_s": 1.374,
+    "train_s": 0.644,
+    "resume_equal": true,
+    "experience": {
+      "created": "2026-12-12T03:29:52Z",
+      "family": "synthetic-counterfactual-v1",
+      "hash": "cf50c6e76f75f1c409c3d1e0f1b615f87a0617e5789de202ecbbdfbfd7907238",
+      "hashes": [
+        "d40006b6fc592e2c67d9d499dc9881ba607b7c274cbdbace90870cd56b8cb202",
+        "63cf5f2b52d8d872b1b32eb2852bba0de1e0455c93ede8cb0de51d3aefe6b2a2",
+        "27cdb5ca59d1baf4c5bbe1ddfbad0d6b9f841502bcf3ba520b6694719522bde7"
+      ],
+      "id": "av-options-0-512",
+      "kind": "evidence",
+      "origin": "simulation",
+      "prev": null,
+      "recipe": "quartets",
+      "rights": {
+        "consent": true,
+        "license": "self-generated",
+        "uses": [
+          "analysis",
+          "train"
+        ]
+      },
+      "seeds": [
+        0,
+        512
+      ],
+      "split": "train",
+      "task": "infer a set of completions for common audiovisual support",
+      "verification": {
+        "checks": [
+          "identical-support",
+          "different-completions",
+          "measured-labels",
+          "disjoint-tables"
+        ],
+        "status": "passed"
+      }
+    }
+  }
+]
