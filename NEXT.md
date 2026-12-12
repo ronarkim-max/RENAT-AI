@@ -1,5 +1,8 @@
 # 현재 작업 — 2026-12-11 (외부 성과 우선 개편)
 
+## 2026-12-12 — 지능 발전 전략 재설계 (최신 사용자 지시)
+[지능 최대 흡수·융합·극한 압축](https://github.com/ronarkim-max/RENAT-AI/blob/main/research/development-plan/INTELLIGENCE_ABSORPTION.md) 및 [AGENTS](AGENTS.md)를 우선한다. 최신 개발 HEAD/로컬 queue를 확인하고 9B·Q3·F-028·A2·T3v3b·S-PERCEPT 및 기존 Codex 감사 결과를 보존한다. 외부의 이미 학습/압축된 지능과 강한 공개 통합 레시피를 우선 실제 활용하고, 반복 자체 학습은 다음 안전한 경계에서 필요성과 기회비용을 검토한다. 신경망 자체 능력의 실제 향상, 감각→인과→창작, 발명·일반화 및 전체 자원 Pareto를 중심으로 기술을 선별한다. 문서·조사만으로 완료하지 않는다. 신규 비용/권한/설치/외부 전송/운영 승격 승인 아님.
+
 ## 2026-12-12 — 실질 융합 우선 및 Unreal 기술 흡수
 [공동 기술 지도](https://github.com/ronarkim-max/Renat-table-v2/blob/main/docs/UNREAL_TECHNOLOGY_ABSORPTION.md)와 [AGENTS](AGENTS.md)의 단일 RENAT 통합 원칙을 적용한다. 외부 모델·연구·코드·가중치의 허용된 흡수/내재화와 공통 표현·관측·실행의 연결을 우선한다. 실제 Table의 capability를 활용하고 별도 엔진/상태/라우터를 만들지 않는다. 외부 기술 나열이 아니라 미지 창작 능력·전문 품질·총자원 및 신경망 자체 향상으로 판단한다. 중단된 연구 재개/새 설치/비용/가중치 변경 명령 아님.
 
