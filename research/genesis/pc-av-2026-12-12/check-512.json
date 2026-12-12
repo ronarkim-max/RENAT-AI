@@ -1,0 +1,1484 @@
+{
+  "first": 96000,
+  "count": 512,
+  "budget": 6,
+  "minimum": 4,
+  "runs": [
+    {
+      "seed": 17,
+      "length": 64,
+      "results": {
+        "matched": {
+          "confidence": {
+            "reads": 16,
+            "max_reads": 1,
+            "video": 496,
+            "correct": 503,
+            "checked": 16,
+            "wrong": 9
+          },
+          "random": {
+            "reads": 2335,
+            "max_reads": 6,
+            "verified": 428,
+            "correct": 428,
+            "ambiguous": 84,
+            "abstain": 84
+          },
+          "diverse": {
+            "reads": 2048,
+            "max_reads": 4,
+            "verified": 512,
+            "correct": 512
+          }
+        },
+        "independent": {
+          "confidence": {
+            "reads": 19,
+            "max_reads": 3,
+            "video": 496,
+            "false_accept": 508,
+            "checked": 12,
+            "conflict": 4,
+            "abstain": 4
+          },
+          "random": {
+            "reads": 910,
+            "max_reads": 6,
+            "contradicted": 504,
+            "abstain": 504,
+            "verified": 8,
+            "false_accept": 8
+          },
+          "diverse": {
+            "reads": 997,
+            "max_reads": 4,
+            "contradicted": 499,
+            "abstain": 499,
+            "verified": 13,
+            "false_accept": 13
+          }
+        },
+        "reversed": {
+          "confidence": {
+            "reads": 19,
+            "max_reads": 2,
+            "video": 496,
+            "false_accept": 506,
+            "conflict": 6,
+            "abstain": 6,
+            "checked": 10
+          },
+          "random": {
+            "reads": 898,
+            "max_reads": 6,
+            "contradicted": 500,
+            "abstain": 500,
+            "verified": 12,
+            "false_accept": 12
+          },
+          "diverse": {
+            "reads": 1031,
+            "max_reads": 5,
+            "contradicted": 507,
+            "abstain": 507,
+            "verified": 5,
+            "false_accept": 5
+          }
+        },
+        "rotated": {
+          "confidence": {
+            "reads": 22,
+            "max_reads": 3,
+            "video": 496,
+            "false_accept": 502,
+            "conflict": 10,
+            "abstain": 10,
+            "checked": 6
+          },
+          "random": {
+            "reads": 727,
+            "max_reads": 4,
+            "contradicted": 512,
+            "abstain": 512
+          },
+          "diverse": {
+            "reads": 886,
+            "max_reads": 4,
+            "contradicted": 510,
+            "abstain": 510,
+            "verified": 2,
+            "false_accept": 2
+          }
+        }
+      },
+      "first_false_accepts": [
+        {
+          "seed": 96017,
+          "group": "independent",
+          "reads": [
+            9,
+            18,
+            13,
+            44
+          ],
+          "dwell": 2
+        },
+        {
+          "seed": 96099,
+          "group": "independent",
+          "reads": [
+            11,
+            18,
+            49,
+            8
+          ],
+          "dwell": 4
+        },
+        {
+          "seed": 96110,
+          "group": "independent",
+          "reads": [
+            10,
+            45,
+            50,
+            8
+          ],
+          "dwell": 3
+        },
+        {
+          "seed": 96190,
+          "group": "independent",
+          "reads": [
+            10,
+            15,
+            47,
+            12
+          ],
+          "dwell": 3
+        },
+        {
+          "seed": 96203,
+          "group": "independent",
+          "reads": [
+            11,
+            18,
+            45,
+            52
+          ],
+          "dwell": 4
+        },
+        {
+          "seed": 96204,
+          "group": "reversed",
+          "reads": [
+            9,
+            13,
+            17,
+            44
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96218,
+          "group": "independent",
+          "reads": [
+            8,
+            15,
+            44,
+            48
+          ],
+          "dwell": 3
+        },
+        {
+          "seed": 96229,
+          "group": "reversed",
+          "reads": [
+            14,
+            9,
+            18,
+            44
+          ],
+          "dwell": 2
+        },
+        {
+          "seed": 96237,
+          "group": "independent",
+          "reads": [
+            13,
+            8,
+            17,
+            44
+          ],
+          "dwell": 2
+        },
+        {
+          "seed": 96264,
+          "group": "independent",
+          "reads": [
+            45,
+            9,
+            14,
+            50
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96264,
+          "group": "rotated",
+          "reads": [
+            45,
+            8,
+            12,
+            17
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96285,
+          "group": "independent",
+          "reads": [
+            12,
+            17,
+            47,
+            51
+          ],
+          "dwell": 2
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "length": 48,
+      "results": {
+        "matched": {
+          "confidence": {
+            "reads": 39,
+            "max_reads": 2,
+            "video": 478,
+            "correct": 497,
+            "checked": 33,
+            "wrong": 14,
+            "uncertain": 1,
+            "abstain": 1
+          },
+          "random": {
+            "reads": 2297,
+            "max_reads": 6,
+            "verified": 449,
+            "correct": 449,
+            "ambiguous": 63,
+            "abstain": 63
+          },
+          "diverse": {
+            "reads": 2104,
+            "max_reads": 6,
+            "verified": 484,
+            "correct": 484,
+            "ambiguous": 28,
+            "abstain": 28
+          }
+        },
+        "independent": {
+          "confidence": {
+            "reads": 37,
+            "max_reads": 2,
+            "video": 478,
+            "false_accept": 501,
+            "conflict": 11,
+            "abstain": 11,
+            "checked": 23
+          },
+          "random": {
+            "reads": 930,
+            "max_reads": 5,
+            "contradicted": 501,
+            "abstain": 501,
+            "verified": 11,
+            "false_accept": 11
+          },
+          "diverse": {
+            "reads": 1014,
+            "max_reads": 5,
+            "contradicted": 500,
+            "abstain": 500,
+            "verified": 12,
+            "false_accept": 12
+          }
+        },
+        "reversed": {
+          "confidence": {
+            "reads": 41,
+            "max_reads": 2,
+            "video": 478,
+            "false_accept": 497,
+            "conflict": 15,
+            "abstain": 15,
+            "checked": 19
+          },
+          "random": {
+            "reads": 1001,
+            "max_reads": 6,
+            "contradicted": 483,
+            "abstain": 499,
+            "ambiguous": 16,
+            "verified": 13,
+            "false_accept": 13
+          },
+          "diverse": {
+            "reads": 1132,
+            "max_reads": 6,
+            "contradicted": 484,
+            "abstain": 499,
+            "ambiguous": 15,
+            "verified": 13,
+            "false_accept": 13
+          }
+        },
+        "rotated": {
+          "confidence": {
+            "reads": 38,
+            "max_reads": 2,
+            "video": 478,
+            "false_accept": 490,
+            "conflict": 22,
+            "abstain": 22,
+            "checked": 12
+          },
+          "random": {
+            "reads": 742,
+            "max_reads": 5,
+            "verified": 1,
+            "false_accept": 1,
+            "contradicted": 511,
+            "abstain": 511
+          },
+          "diverse": {
+            "reads": 854,
+            "max_reads": 4,
+            "contradicted": 512,
+            "abstain": 512
+          }
+        }
+      },
+      "first_false_accepts": [
+        {
+          "seed": 96010,
+          "group": "reversed",
+          "reads": [
+            11,
+            39,
+            8,
+            36
+          ],
+          "dwell": 3
+        },
+        {
+          "seed": 96015,
+          "group": "reversed",
+          "reads": [
+            9,
+            36,
+            39,
+            11
+          ],
+          "dwell": 4
+        },
+        {
+          "seed": 96092,
+          "group": "independent",
+          "reads": [
+            39,
+            9,
+            36,
+            11
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96121,
+          "group": "reversed",
+          "reads": [
+            11,
+            36,
+            39,
+            8
+          ],
+          "dwell": 2
+        },
+        {
+          "seed": 96136,
+          "group": "independent",
+          "reads": [
+            39,
+            8,
+            37,
+            11
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96169,
+          "group": "reversed",
+          "reads": [
+            9,
+            38,
+            11,
+            36
+          ],
+          "dwell": 2
+        },
+        {
+          "seed": 96176,
+          "group": "reversed",
+          "reads": [
+            36,
+            9,
+            39,
+            11
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96180,
+          "group": "reversed",
+          "reads": [
+            36,
+            9,
+            10,
+            37
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96204,
+          "group": "reversed",
+          "reads": [
+            8,
+            36,
+            10,
+            39
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96212,
+          "group": "reversed",
+          "reads": [
+            38,
+            9,
+            11,
+            37
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96229,
+          "group": "reversed",
+          "reads": [
+            8,
+            37,
+            11,
+            39
+          ],
+          "dwell": 2
+        },
+        {
+          "seed": 96244,
+          "group": "independent",
+          "reads": [
+            36,
+            8,
+            38,
+            11
+          ],
+          "dwell": 1
+        }
+      ]
+    },
+    {
+      "seed": 29,
+      "length": 64,
+      "results": {
+        "matched": {
+          "confidence": {
+            "reads": 13,
+            "max_reads": 1,
+            "video": 499,
+            "correct": 503,
+            "checked": 13,
+            "wrong": 9
+          },
+          "random": {
+            "reads": 2335,
+            "max_reads": 6,
+            "verified": 428,
+            "correct": 428,
+            "ambiguous": 84,
+            "abstain": 84
+          },
+          "diverse": {
+            "reads": 2048,
+            "max_reads": 4,
+            "verified": 512,
+            "correct": 512
+          }
+        },
+        "independent": {
+          "confidence": {
+            "reads": 14,
+            "max_reads": 2,
+            "video": 499,
+            "false_accept": 507,
+            "checked": 8,
+            "conflict": 5,
+            "abstain": 5
+          },
+          "random": {
+            "reads": 910,
+            "max_reads": 6,
+            "contradicted": 504,
+            "abstain": 504,
+            "verified": 8,
+            "false_accept": 8
+          },
+          "diverse": {
+            "reads": 997,
+            "max_reads": 4,
+            "contradicted": 499,
+            "abstain": 499,
+            "verified": 13,
+            "false_accept": 13
+          }
+        },
+        "reversed": {
+          "confidence": {
+            "reads": 15,
+            "max_reads": 2,
+            "video": 499,
+            "false_accept": 508,
+            "checked": 9,
+            "conflict": 4,
+            "abstain": 4
+          },
+          "random": {
+            "reads": 898,
+            "max_reads": 6,
+            "contradicted": 500,
+            "abstain": 500,
+            "verified": 12,
+            "false_accept": 12
+          },
+          "diverse": {
+            "reads": 1031,
+            "max_reads": 5,
+            "contradicted": 507,
+            "abstain": 507,
+            "verified": 5,
+            "false_accept": 5
+          }
+        },
+        "rotated": {
+          "confidence": {
+            "reads": 15,
+            "max_reads": 2,
+            "video": 499,
+            "false_accept": 506,
+            "conflict": 6,
+            "abstain": 6,
+            "checked": 7
+          },
+          "random": {
+            "reads": 727,
+            "max_reads": 4,
+            "contradicted": 512,
+            "abstain": 512
+          },
+          "diverse": {
+            "reads": 886,
+            "max_reads": 4,
+            "contradicted": 510,
+            "abstain": 510,
+            "verified": 2,
+            "false_accept": 2
+          }
+        }
+      },
+      "first_false_accepts": [
+        {
+          "seed": 96017,
+          "group": "independent",
+          "reads": [
+            9,
+            18,
+            13,
+            44
+          ],
+          "dwell": 2
+        },
+        {
+          "seed": 96099,
+          "group": "independent",
+          "reads": [
+            11,
+            18,
+            49,
+            8
+          ],
+          "dwell": 4
+        },
+        {
+          "seed": 96110,
+          "group": "independent",
+          "reads": [
+            10,
+            45,
+            50,
+            8
+          ],
+          "dwell": 3
+        },
+        {
+          "seed": 96190,
+          "group": "independent",
+          "reads": [
+            10,
+            15,
+            47,
+            12
+          ],
+          "dwell": 3
+        },
+        {
+          "seed": 96203,
+          "group": "independent",
+          "reads": [
+            11,
+            18,
+            45,
+            52
+          ],
+          "dwell": 4
+        },
+        {
+          "seed": 96204,
+          "group": "reversed",
+          "reads": [
+            9,
+            13,
+            17,
+            44
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96218,
+          "group": "independent",
+          "reads": [
+            8,
+            15,
+            44,
+            48
+          ],
+          "dwell": 3
+        },
+        {
+          "seed": 96229,
+          "group": "reversed",
+          "reads": [
+            14,
+            9,
+            18,
+            44
+          ],
+          "dwell": 2
+        },
+        {
+          "seed": 96237,
+          "group": "independent",
+          "reads": [
+            13,
+            8,
+            17,
+            44
+          ],
+          "dwell": 2
+        },
+        {
+          "seed": 96264,
+          "group": "independent",
+          "reads": [
+            45,
+            9,
+            14,
+            50
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96264,
+          "group": "rotated",
+          "reads": [
+            45,
+            8,
+            12,
+            17
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96285,
+          "group": "independent",
+          "reads": [
+            12,
+            17,
+            47,
+            51
+          ],
+          "dwell": 2
+        }
+      ]
+    },
+    {
+      "seed": 29,
+      "length": 48,
+      "results": {
+        "matched": {
+          "confidence": {
+            "reads": 43,
+            "max_reads": 2,
+            "video": 474,
+            "correct": 498,
+            "checked": 37,
+            "wrong": 13,
+            "uncertain": 1,
+            "abstain": 1
+          },
+          "random": {
+            "reads": 2297,
+            "max_reads": 6,
+            "verified": 449,
+            "correct": 449,
+            "ambiguous": 63,
+            "abstain": 63
+          },
+          "diverse": {
+            "reads": 2104,
+            "max_reads": 6,
+            "verified": 484,
+            "correct": 484,
+            "ambiguous": 28,
+            "abstain": 28
+          }
+        },
+        "independent": {
+          "confidence": {
+            "reads": 40,
+            "max_reads": 2,
+            "video": 474,
+            "false_accept": 500,
+            "conflict": 12,
+            "abstain": 12,
+            "checked": 26
+          },
+          "random": {
+            "reads": 930,
+            "max_reads": 5,
+            "contradicted": 501,
+            "abstain": 501,
+            "verified": 11,
+            "false_accept": 11
+          },
+          "diverse": {
+            "reads": 1011,
+            "max_reads": 4,
+            "contradicted": 500,
+            "abstain": 500,
+            "verified": 12,
+            "false_accept": 12
+          }
+        },
+        "reversed": {
+          "confidence": {
+            "reads": 48,
+            "max_reads": 3,
+            "video": 474,
+            "false_accept": 494,
+            "conflict": 18,
+            "abstain": 18,
+            "checked": 20
+          },
+          "random": {
+            "reads": 1001,
+            "max_reads": 6,
+            "contradicted": 483,
+            "abstain": 499,
+            "ambiguous": 16,
+            "verified": 13,
+            "false_accept": 13
+          },
+          "diverse": {
+            "reads": 1131,
+            "max_reads": 6,
+            "contradicted": 484,
+            "abstain": 499,
+            "ambiguous": 15,
+            "verified": 13,
+            "false_accept": 13
+          }
+        },
+        "rotated": {
+          "confidence": {
+            "reads": 44,
+            "max_reads": 3,
+            "video": 474,
+            "false_accept": 482,
+            "conflict": 30,
+            "abstain": 30,
+            "checked": 8
+          },
+          "random": {
+            "reads": 742,
+            "max_reads": 5,
+            "verified": 1,
+            "false_accept": 1,
+            "contradicted": 511,
+            "abstain": 511
+          },
+          "diverse": {
+            "reads": 853,
+            "max_reads": 4,
+            "contradicted": 512,
+            "abstain": 512
+          }
+        }
+      },
+      "first_false_accepts": [
+        {
+          "seed": 96010,
+          "group": "reversed",
+          "reads": [
+            11,
+            39,
+            8,
+            36
+          ],
+          "dwell": 3
+        },
+        {
+          "seed": 96015,
+          "group": "reversed",
+          "reads": [
+            9,
+            36,
+            39,
+            11
+          ],
+          "dwell": 4
+        },
+        {
+          "seed": 96092,
+          "group": "independent",
+          "reads": [
+            39,
+            9,
+            36,
+            11
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96121,
+          "group": "reversed",
+          "reads": [
+            11,
+            36,
+            39,
+            8
+          ],
+          "dwell": 2
+        },
+        {
+          "seed": 96136,
+          "group": "independent",
+          "reads": [
+            39,
+            8,
+            37,
+            11
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96169,
+          "group": "reversed",
+          "reads": [
+            9,
+            38,
+            11,
+            36
+          ],
+          "dwell": 2
+        },
+        {
+          "seed": 96176,
+          "group": "reversed",
+          "reads": [
+            36,
+            9,
+            39,
+            11
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96180,
+          "group": "reversed",
+          "reads": [
+            36,
+            9,
+            10,
+            37
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96204,
+          "group": "reversed",
+          "reads": [
+            8,
+            36,
+            10,
+            39
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96212,
+          "group": "reversed",
+          "reads": [
+            38,
+            9,
+            11,
+            37
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96229,
+          "group": "reversed",
+          "reads": [
+            8,
+            37,
+            11,
+            39
+          ],
+          "dwell": 2
+        },
+        {
+          "seed": 96244,
+          "group": "independent",
+          "reads": [
+            36,
+            8,
+            38,
+            11
+          ],
+          "dwell": 1
+        }
+      ]
+    },
+    {
+      "seed": 41,
+      "length": 64,
+      "results": {
+        "matched": {
+          "confidence": {
+            "reads": 11,
+            "max_reads": 1,
+            "video": 501,
+            "correct": 500,
+            "checked": 11,
+            "wrong": 12
+          },
+          "random": {
+            "reads": 2335,
+            "max_reads": 6,
+            "verified": 428,
+            "correct": 428,
+            "ambiguous": 84,
+            "abstain": 84
+          },
+          "diverse": {
+            "reads": 2048,
+            "max_reads": 4,
+            "verified": 512,
+            "correct": 512
+          }
+        },
+        "independent": {
+          "confidence": {
+            "reads": 13,
+            "max_reads": 2,
+            "video": 501,
+            "false_accept": 508,
+            "checked": 7,
+            "conflict": 4,
+            "abstain": 4
+          },
+          "random": {
+            "reads": 910,
+            "max_reads": 6,
+            "contradicted": 504,
+            "abstain": 504,
+            "verified": 8,
+            "false_accept": 8
+          },
+          "diverse": {
+            "reads": 997,
+            "max_reads": 4,
+            "contradicted": 499,
+            "abstain": 499,
+            "verified": 13,
+            "false_accept": 13
+          }
+        },
+        "reversed": {
+          "confidence": {
+            "reads": 13,
+            "max_reads": 2,
+            "video": 501,
+            "false_accept": 507,
+            "checked": 6,
+            "conflict": 5,
+            "abstain": 5
+          },
+          "random": {
+            "reads": 898,
+            "max_reads": 6,
+            "contradicted": 500,
+            "abstain": 500,
+            "verified": 12,
+            "false_accept": 12
+          },
+          "diverse": {
+            "reads": 1032,
+            "max_reads": 5,
+            "contradicted": 507,
+            "abstain": 507,
+            "verified": 5,
+            "false_accept": 5
+          }
+        },
+        "rotated": {
+          "confidence": {
+            "reads": 13,
+            "max_reads": 3,
+            "video": 501,
+            "false_accept": 507,
+            "conflict": 5,
+            "abstain": 5,
+            "checked": 6
+          },
+          "random": {
+            "reads": 727,
+            "max_reads": 4,
+            "contradicted": 512,
+            "abstain": 512
+          },
+          "diverse": {
+            "reads": 886,
+            "max_reads": 4,
+            "contradicted": 510,
+            "abstain": 510,
+            "verified": 2,
+            "false_accept": 2
+          }
+        }
+      },
+      "first_false_accepts": [
+        {
+          "seed": 96017,
+          "group": "independent",
+          "reads": [
+            9,
+            18,
+            13,
+            44
+          ],
+          "dwell": 2
+        },
+        {
+          "seed": 96099,
+          "group": "independent",
+          "reads": [
+            11,
+            18,
+            49,
+            8
+          ],
+          "dwell": 4
+        },
+        {
+          "seed": 96110,
+          "group": "independent",
+          "reads": [
+            10,
+            45,
+            50,
+            8
+          ],
+          "dwell": 3
+        },
+        {
+          "seed": 96190,
+          "group": "independent",
+          "reads": [
+            10,
+            15,
+            47,
+            12
+          ],
+          "dwell": 3
+        },
+        {
+          "seed": 96203,
+          "group": "independent",
+          "reads": [
+            11,
+            18,
+            45,
+            52
+          ],
+          "dwell": 4
+        },
+        {
+          "seed": 96204,
+          "group": "reversed",
+          "reads": [
+            9,
+            13,
+            17,
+            44
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96218,
+          "group": "independent",
+          "reads": [
+            8,
+            15,
+            44,
+            48
+          ],
+          "dwell": 3
+        },
+        {
+          "seed": 96229,
+          "group": "reversed",
+          "reads": [
+            14,
+            9,
+            18,
+            44
+          ],
+          "dwell": 2
+        },
+        {
+          "seed": 96237,
+          "group": "independent",
+          "reads": [
+            13,
+            8,
+            17,
+            44
+          ],
+          "dwell": 2
+        },
+        {
+          "seed": 96264,
+          "group": "independent",
+          "reads": [
+            45,
+            9,
+            14,
+            50
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96264,
+          "group": "rotated",
+          "reads": [
+            45,
+            8,
+            12,
+            17
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96285,
+          "group": "independent",
+          "reads": [
+            12,
+            17,
+            47,
+            51
+          ],
+          "dwell": 2
+        }
+      ]
+    },
+    {
+      "seed": 41,
+      "length": 48,
+      "results": {
+        "matched": {
+          "confidence": {
+            "reads": 42,
+            "max_reads": 2,
+            "video": 475,
+            "correct": 495,
+            "checked": 36,
+            "wrong": 16,
+            "uncertain": 1,
+            "abstain": 1
+          },
+          "random": {
+            "reads": 2297,
+            "max_reads": 6,
+            "verified": 449,
+            "correct": 449,
+            "ambiguous": 63,
+            "abstain": 63
+          },
+          "diverse": {
+            "reads": 2104,
+            "max_reads": 6,
+            "verified": 484,
+            "correct": 484,
+            "ambiguous": 28,
+            "abstain": 28
+          }
+        },
+        "independent": {
+          "confidence": {
+            "reads": 43,
+            "max_reads": 2,
+            "video": 475,
+            "false_accept": 497,
+            "conflict": 15,
+            "abstain": 15,
+            "checked": 22
+          },
+          "random": {
+            "reads": 930,
+            "max_reads": 5,
+            "contradicted": 501,
+            "abstain": 501,
+            "verified": 11,
+            "false_accept": 11
+          },
+          "diverse": {
+            "reads": 1011,
+            "max_reads": 4,
+            "contradicted": 500,
+            "abstain": 500,
+            "verified": 12,
+            "false_accept": 12
+          }
+        },
+        "reversed": {
+          "confidence": {
+            "reads": 43,
+            "max_reads": 2,
+            "video": 475,
+            "false_accept": 496,
+            "conflict": 16,
+            "abstain": 16,
+            "checked": 21
+          },
+          "random": {
+            "reads": 1001,
+            "max_reads": 6,
+            "contradicted": 483,
+            "abstain": 499,
+            "ambiguous": 16,
+            "verified": 13,
+            "false_accept": 13
+          },
+          "diverse": {
+            "reads": 1132,
+            "max_reads": 6,
+            "contradicted": 484,
+            "abstain": 499,
+            "ambiguous": 15,
+            "verified": 13,
+            "false_accept": 13
+          }
+        },
+        "rotated": {
+          "confidence": {
+            "reads": 46,
+            "max_reads": 3,
+            "video": 475,
+            "false_accept": 486,
+            "conflict": 26,
+            "abstain": 26,
+            "checked": 11
+          },
+          "random": {
+            "reads": 742,
+            "max_reads": 5,
+            "verified": 1,
+            "false_accept": 1,
+            "contradicted": 511,
+            "abstain": 511
+          },
+          "diverse": {
+            "reads": 853,
+            "max_reads": 4,
+            "contradicted": 512,
+            "abstain": 512
+          }
+        }
+      },
+      "first_false_accepts": [
+        {
+          "seed": 96010,
+          "group": "reversed",
+          "reads": [
+            11,
+            39,
+            8,
+            36
+          ],
+          "dwell": 3
+        },
+        {
+          "seed": 96015,
+          "group": "reversed",
+          "reads": [
+            9,
+            36,
+            39,
+            11
+          ],
+          "dwell": 4
+        },
+        {
+          "seed": 96092,
+          "group": "independent",
+          "reads": [
+            39,
+            9,
+            36,
+            11
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96121,
+          "group": "reversed",
+          "reads": [
+            11,
+            36,
+            39,
+            8
+          ],
+          "dwell": 2
+        },
+        {
+          "seed": 96136,
+          "group": "independent",
+          "reads": [
+            39,
+            8,
+            37,
+            11
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96169,
+          "group": "reversed",
+          "reads": [
+            9,
+            38,
+            11,
+            36
+          ],
+          "dwell": 2
+        },
+        {
+          "seed": 96176,
+          "group": "reversed",
+          "reads": [
+            36,
+            9,
+            39,
+            11
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96180,
+          "group": "reversed",
+          "reads": [
+            36,
+            9,
+            10,
+            37
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96204,
+          "group": "reversed",
+          "reads": [
+            8,
+            36,
+            10,
+            39
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96212,
+          "group": "reversed",
+          "reads": [
+            38,
+            9,
+            11,
+            37
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96229,
+          "group": "reversed",
+          "reads": [
+            8,
+            37,
+            11,
+            39
+          ],
+          "dwell": 2
+        },
+        {
+          "seed": 96244,
+          "group": "independent",
+          "reads": [
+            36,
+            8,
+            38,
+            11
+          ],
+          "dwell": 1
+        }
+      ]
+    }
+  ]
+}

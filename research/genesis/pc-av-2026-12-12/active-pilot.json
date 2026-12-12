@@ -1,0 +1,409 @@
+{
+  "threshold": 0.8,
+  "results": [
+    {
+      "first": 94500,
+      "count": 128,
+      "length": 144,
+      "seed": 17,
+      "results": {
+        "sparse": {
+          "reads": 0,
+          "queried_clips": 0,
+          "max_reads": 0,
+          "correct": 128,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 3072,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 128
+        },
+        "random_1": {
+          "reads": 1,
+          "queried_clips": 1,
+          "max_reads": 1,
+          "correct": 127,
+          "wrong": 0,
+          "abstain": 1,
+          "correct_packets": 3048,
+          "fixed": 0,
+          "lost": 1,
+          "distinct_passing": 127
+        },
+        "information_1": {
+          "reads": 1,
+          "queried_clips": 1,
+          "max_reads": 1,
+          "correct": 128,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 3072,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 128
+        },
+        "random_3": {
+          "reads": 2,
+          "queried_clips": 1,
+          "max_reads": 2,
+          "correct": 128,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 3072,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 128
+        },
+        "information_3": {
+          "reads": 1,
+          "queried_clips": 1,
+          "max_reads": 1,
+          "correct": 128,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 3072,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 128
+        },
+        "dense": {
+          "reads": 13312,
+          "queried_clips": 128,
+          "max_reads": 104,
+          "correct": 128,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 3072,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 128
+        }
+      },
+      "first_failures": []
+    },
+    {
+      "first": 94500,
+      "count": 128,
+      "length": 64,
+      "seed": 17,
+      "results": {
+        "sparse": {
+          "reads": 0,
+          "queried_clips": 0,
+          "max_reads": 0,
+          "correct": 123,
+          "wrong": 5,
+          "abstain": 0,
+          "correct_packets": 2986,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 123
+        },
+        "random_1": {
+          "reads": 4,
+          "queried_clips": 4,
+          "max_reads": 1,
+          "correct": 122,
+          "wrong": 3,
+          "abstain": 3,
+          "correct_packets": 2947,
+          "fixed": 1,
+          "lost": 2,
+          "distinct_passing": 122
+        },
+        "information_1": {
+          "reads": 4,
+          "queried_clips": 4,
+          "max_reads": 1,
+          "correct": 125,
+          "wrong": 3,
+          "abstain": 0,
+          "correct_packets": 3019,
+          "fixed": 2,
+          "lost": 0,
+          "distinct_passing": 125
+        },
+        "random_3": {
+          "reads": 9,
+          "queried_clips": 4,
+          "max_reads": 3,
+          "correct": 123,
+          "wrong": 3,
+          "abstain": 2,
+          "correct_packets": 2971,
+          "fixed": 2,
+          "lost": 2,
+          "distinct_passing": 123
+        },
+        "information_3": {
+          "reads": 4,
+          "queried_clips": 4,
+          "max_reads": 1,
+          "correct": 125,
+          "wrong": 3,
+          "abstain": 0,
+          "correct_packets": 3019,
+          "fixed": 2,
+          "lost": 0,
+          "distinct_passing": 125
+        },
+        "dense": {
+          "reads": 3072,
+          "queried_clips": 128,
+          "max_reads": 24,
+          "correct": 128,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 3072,
+          "fixed": 5,
+          "lost": 0,
+          "distinct_passing": 128
+        }
+      },
+      "first_failures": [
+        {
+          "seed": 94537,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.82554,
+          "status": "video",
+          "reads": [],
+          "correct": 2
+        },
+        {
+          "seed": 94597,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.82419,
+          "status": "video",
+          "reads": [],
+          "correct": 7
+        },
+        {
+          "seed": 94621,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.98305,
+          "status": "video",
+          "reads": [],
+          "correct": 10
+        }
+      ]
+    },
+    {
+      "first": 94500,
+      "count": 128,
+      "length": 48,
+      "seed": 17,
+      "results": {
+        "sparse": {
+          "reads": 0,
+          "queried_clips": 0,
+          "max_reads": 0,
+          "correct": 121,
+          "wrong": 7,
+          "abstain": 0,
+          "correct_packets": 2985,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 121
+        },
+        "random_1": {
+          "reads": 16,
+          "queried_clips": 16,
+          "max_reads": 1,
+          "correct": 115,
+          "wrong": 3,
+          "abstain": 10,
+          "correct_packets": 2787,
+          "fixed": 1,
+          "lost": 7,
+          "distinct_passing": 115
+        },
+        "information_1": {
+          "reads": 16,
+          "queried_clips": 16,
+          "max_reads": 1,
+          "correct": 121,
+          "wrong": 3,
+          "abstain": 4,
+          "correct_packets": 2931,
+          "fixed": 1,
+          "lost": 1,
+          "distinct_passing": 121
+        },
+        "random_3": {
+          "reads": 33,
+          "queried_clips": 16,
+          "max_reads": 3,
+          "correct": 118,
+          "wrong": 3,
+          "abstain": 7,
+          "correct_packets": 2859,
+          "fixed": 1,
+          "lost": 4,
+          "distinct_passing": 118
+        },
+        "information_3": {
+          "reads": 20,
+          "queried_clips": 16,
+          "max_reads": 2,
+          "correct": 123,
+          "wrong": 3,
+          "abstain": 2,
+          "correct_packets": 2979,
+          "fixed": 3,
+          "lost": 1,
+          "distinct_passing": 123
+        },
+        "dense": {
+          "reads": 1024,
+          "queried_clips": 128,
+          "max_reads": 8,
+          "correct": 128,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 3072,
+          "fixed": 7,
+          "lost": 0,
+          "distinct_passing": 128
+        }
+      },
+      "first_failures": [
+        {
+          "seed": 94515,
+          "dwell": 4,
+          "picked": 4,
+          "confidence": 0.59736,
+          "status": "uncertain",
+          "reads": [
+            11,
+            39
+          ],
+          "correct": 24
+        },
+        {
+          "seed": 94518,
+          "dwell": 3,
+          "picked": 3,
+          "confidence": 0.71195,
+          "status": "uncertain",
+          "reads": [
+            8,
+            39
+          ],
+          "correct": 24
+        },
+        {
+          "seed": 94521,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.97048,
+          "status": "video",
+          "reads": [],
+          "correct": 9
+        },
+        {
+          "seed": 94601,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.98345,
+          "status": "video",
+          "reads": [],
+          "correct": 8
+        },
+        {
+          "seed": 94621,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.89009,
+          "status": "video",
+          "reads": [],
+          "correct": 10
+        }
+      ]
+    }
+  ],
+  "cost_seed": 17,
+  "cost": {
+    "144": {
+      "all_video": {
+        "p50_us": 487.4,
+        "p95_us": 859.91,
+        "traced_median_bytes": 354296,
+        "traced_max_bytes": 354296
+      },
+      "sparse": {
+        "p50_us": 181.9,
+        "p95_us": 501.34,
+        "traced_median_bytes": 25288,
+        "traced_max_bytes": 25288
+      },
+      "information_3": {
+        "p50_us": 186.85,
+        "p95_us": 386.63,
+        "traced_median_bytes": 25420,
+        "traced_max_bytes": 305340
+      },
+      "dense": {
+        "p50_us": 1073.15,
+        "p95_us": 1557.24,
+        "traced_median_bytes": 1477560,
+        "traced_max_bytes": 1477560
+      }
+    },
+    "64": {
+      "all_video": {
+        "p50_us": 195.4,
+        "p95_us": 348.42,
+        "traced_median_bytes": 158712,
+        "traced_max_bytes": 158712
+      },
+      "sparse": {
+        "p50_us": 109.8,
+        "p95_us": 258.18,
+        "traced_median_bytes": 23368,
+        "traced_max_bytes": 23368
+      },
+      "information_3": {
+        "p50_us": 123.05,
+        "p95_us": 282.81,
+        "traced_median_bytes": 23500,
+        "traced_max_bytes": 82620
+      },
+      "dense": {
+        "p50_us": 374.4,
+        "p95_us": 666.63,
+        "traced_median_bytes": 344120,
+        "traced_max_bytes": 344120
+      }
+    },
+    "48": {
+      "all_video": {
+        "p50_us": 255.0,
+        "p95_us": 376.36,
+        "traced_median_bytes": 106488,
+        "traced_max_bytes": 106488
+      },
+      "sparse": {
+        "p50_us": 169.65,
+        "p95_us": 305.53,
+        "traced_median_bytes": 22984,
+        "traced_max_bytes": 22984
+      },
+      "information_3": {
+        "p50_us": 182.7,
+        "p95_us": 512.1,
+        "traced_median_bytes": 23116,
+        "traced_max_bytes": 29884
+      },
+      "dense": {
+        "p50_us": 416.05,
+        "p95_us": 626.48,
+        "traced_median_bytes": 117432,
+        "traced_max_bytes": 117432
+      }
+    }
+  }
+}

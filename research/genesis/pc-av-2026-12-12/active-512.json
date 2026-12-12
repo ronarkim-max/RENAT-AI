@@ -1,0 +1,1217 @@
+{
+  "threshold": 0.8,
+  "results": [
+    {
+      "first": 95000,
+      "count": 512,
+      "length": 144,
+      "seed": 17,
+      "results": {
+        "sparse": {
+          "reads": 0,
+          "queried_clips": 0,
+          "max_reads": 0,
+          "correct": 512,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 12288,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 512
+        },
+        "random_1": {
+          "reads": 2,
+          "queried_clips": 2,
+          "max_reads": 1,
+          "correct": 512,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 12288,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 512
+        },
+        "information_1": {
+          "reads": 2,
+          "queried_clips": 2,
+          "max_reads": 1,
+          "correct": 512,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 12288,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 512
+        },
+        "random_3": {
+          "reads": 2,
+          "queried_clips": 2,
+          "max_reads": 1,
+          "correct": 512,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 12288,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 512
+        },
+        "information_3": {
+          "reads": 2,
+          "queried_clips": 2,
+          "max_reads": 1,
+          "correct": 512,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 12288,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 512
+        },
+        "dense": {
+          "reads": 53248,
+          "queried_clips": 512,
+          "max_reads": 104,
+          "correct": 512,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 12288,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 512
+        }
+      },
+      "first_failures": []
+    },
+    {
+      "first": 95000,
+      "count": 512,
+      "length": 64,
+      "seed": 17,
+      "results": {
+        "sparse": {
+          "reads": 0,
+          "queried_clips": 0,
+          "max_reads": 0,
+          "correct": 504,
+          "wrong": 8,
+          "abstain": 0,
+          "correct_packets": 12172,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 504
+        },
+        "random_1": {
+          "reads": 21,
+          "queried_clips": 21,
+          "max_reads": 1,
+          "correct": 501,
+          "wrong": 2,
+          "abstain": 9,
+          "correct_packets": 12036,
+          "fixed": 4,
+          "lost": 7,
+          "distinct_passing": 501
+        },
+        "information_1": {
+          "reads": 21,
+          "queried_clips": 21,
+          "max_reads": 1,
+          "correct": 510,
+          "wrong": 2,
+          "abstain": 0,
+          "correct_packets": 12252,
+          "fixed": 6,
+          "lost": 0,
+          "distinct_passing": 510
+        },
+        "random_3": {
+          "reads": 35,
+          "queried_clips": 21,
+          "max_reads": 3,
+          "correct": 508,
+          "wrong": 2,
+          "abstain": 2,
+          "correct_packets": 12204,
+          "fixed": 6,
+          "lost": 2,
+          "distinct_passing": 508
+        },
+        "information_3": {
+          "reads": 21,
+          "queried_clips": 21,
+          "max_reads": 1,
+          "correct": 510,
+          "wrong": 2,
+          "abstain": 0,
+          "correct_packets": 12252,
+          "fixed": 6,
+          "lost": 0,
+          "distinct_passing": 510
+        },
+        "dense": {
+          "reads": 12288,
+          "queried_clips": 512,
+          "max_reads": 24,
+          "correct": 512,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 12288,
+          "fixed": 8,
+          "lost": 0,
+          "distinct_passing": 512
+        }
+      },
+      "first_failures": [
+        {
+          "seed": 95069,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.82468,
+          "status": "video",
+          "reads": [],
+          "correct": 5
+        },
+        {
+          "seed": 95449,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.87686,
+          "status": "video",
+          "reads": [],
+          "correct": 7
+        }
+      ]
+    },
+    {
+      "first": 95000,
+      "count": 512,
+      "length": 48,
+      "seed": 17,
+      "results": {
+        "sparse": {
+          "reads": 0,
+          "queried_clips": 0,
+          "max_reads": 0,
+          "correct": 492,
+          "wrong": 20,
+          "abstain": 0,
+          "correct_packets": 12030,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 492
+        },
+        "random_1": {
+          "reads": 38,
+          "queried_clips": 38,
+          "max_reads": 1,
+          "correct": 481,
+          "wrong": 5,
+          "abstain": 26,
+          "correct_packets": 11580,
+          "fixed": 8,
+          "lost": 19,
+          "distinct_passing": 481
+        },
+        "information_1": {
+          "reads": 37,
+          "queried_clips": 37,
+          "max_reads": 1,
+          "correct": 500,
+          "wrong": 5,
+          "abstain": 7,
+          "correct_packets": 12036,
+          "fixed": 13,
+          "lost": 5,
+          "distinct_passing": 500
+        },
+        "random_3": {
+          "reads": 82,
+          "queried_clips": 38,
+          "max_reads": 3,
+          "correct": 492,
+          "wrong": 5,
+          "abstain": 15,
+          "correct_packets": 11844,
+          "fixed": 10,
+          "lost": 10,
+          "distinct_passing": 492
+        },
+        "information_3": {
+          "reads": 42,
+          "queried_clips": 37,
+          "max_reads": 2,
+          "correct": 501,
+          "wrong": 5,
+          "abstain": 6,
+          "correct_packets": 12060,
+          "fixed": 14,
+          "lost": 5,
+          "distinct_passing": 501
+        },
+        "dense": {
+          "reads": 4096,
+          "queried_clips": 512,
+          "max_reads": 8,
+          "correct": 501,
+          "wrong": 11,
+          "abstain": 0,
+          "correct_packets": 12213,
+          "fixed": 19,
+          "lost": 10,
+          "distinct_passing": 501
+        }
+      },
+      "first_failures": [
+        {
+          "seed": 95053,
+          "dwell": 2,
+          "picked": 2,
+          "confidence": 0.73438,
+          "status": "uncertain",
+          "reads": [
+            36
+          ],
+          "correct": 24
+        },
+        {
+          "seed": 95062,
+          "dwell": 3,
+          "picked": 3,
+          "confidence": 0.70989,
+          "status": "uncertain",
+          "reads": [
+            39,
+            11
+          ],
+          "correct": 24
+        },
+        {
+          "seed": 95067,
+          "dwell": 4,
+          "picked": 4,
+          "confidence": 0.66507,
+          "status": "uncertain",
+          "reads": [
+            39,
+            38
+          ],
+          "correct": 24
+        },
+        {
+          "seed": 95079,
+          "dwell": 4,
+          "picked": 4,
+          "confidence": 0.5935,
+          "status": "uncertain",
+          "reads": [
+            11,
+            39
+          ],
+          "correct": 24
+        },
+        {
+          "seed": 95111,
+          "dwell": 4,
+          "picked": 4,
+          "confidence": 0.78944,
+          "status": "uncertain",
+          "reads": [],
+          "correct": 24
+        },
+        {
+          "seed": 95139,
+          "dwell": 4,
+          "picked": 4,
+          "confidence": 0.78651,
+          "status": "uncertain",
+          "reads": [
+            11,
+            39
+          ],
+          "correct": 24
+        },
+        {
+          "seed": 95253,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.883,
+          "status": "video",
+          "reads": [],
+          "correct": 5
+        },
+        {
+          "seed": 95261,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.88883,
+          "status": "video",
+          "reads": [],
+          "correct": 6
+        },
+        {
+          "seed": 95449,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.93068,
+          "status": "video",
+          "reads": [],
+          "correct": 7
+        },
+        {
+          "seed": 95461,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.81997,
+          "status": "video",
+          "reads": [],
+          "correct": 10
+        },
+        {
+          "seed": 95496,
+          "dwell": 1,
+          "picked": 2,
+          "confidence": 0.82057,
+          "status": "video",
+          "reads": [],
+          "correct": 8
+        }
+      ]
+    },
+    {
+      "first": 95000,
+      "count": 512,
+      "length": 144,
+      "seed": 29,
+      "results": {
+        "sparse": {
+          "reads": 0,
+          "queried_clips": 0,
+          "max_reads": 0,
+          "correct": 512,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 12288,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 512
+        },
+        "random_1": {
+          "reads": 2,
+          "queried_clips": 2,
+          "max_reads": 1,
+          "correct": 512,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 12288,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 512
+        },
+        "information_1": {
+          "reads": 2,
+          "queried_clips": 2,
+          "max_reads": 1,
+          "correct": 512,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 12288,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 512
+        },
+        "random_3": {
+          "reads": 2,
+          "queried_clips": 2,
+          "max_reads": 1,
+          "correct": 512,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 12288,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 512
+        },
+        "information_3": {
+          "reads": 2,
+          "queried_clips": 2,
+          "max_reads": 1,
+          "correct": 512,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 12288,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 512
+        },
+        "dense": {
+          "reads": 53248,
+          "queried_clips": 512,
+          "max_reads": 104,
+          "correct": 512,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 12288,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 512
+        }
+      },
+      "first_failures": []
+    },
+    {
+      "first": 95000,
+      "count": 512,
+      "length": 64,
+      "seed": 29,
+      "results": {
+        "sparse": {
+          "reads": 0,
+          "queried_clips": 0,
+          "max_reads": 0,
+          "correct": 504,
+          "wrong": 8,
+          "abstain": 0,
+          "correct_packets": 12171,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 504
+        },
+        "random_1": {
+          "reads": 17,
+          "queried_clips": 17,
+          "max_reads": 1,
+          "correct": 502,
+          "wrong": 3,
+          "abstain": 7,
+          "correct_packets": 12070,
+          "fixed": 3,
+          "lost": 5,
+          "distinct_passing": 502
+        },
+        "information_1": {
+          "reads": 17,
+          "queried_clips": 17,
+          "max_reads": 1,
+          "correct": 509,
+          "wrong": 3,
+          "abstain": 0,
+          "correct_packets": 12238,
+          "fixed": 5,
+          "lost": 0,
+          "distinct_passing": 509
+        },
+        "random_3": {
+          "reads": 27,
+          "queried_clips": 17,
+          "max_reads": 3,
+          "correct": 508,
+          "wrong": 3,
+          "abstain": 1,
+          "correct_packets": 12214,
+          "fixed": 5,
+          "lost": 1,
+          "distinct_passing": 508
+        },
+        "information_3": {
+          "reads": 17,
+          "queried_clips": 17,
+          "max_reads": 1,
+          "correct": 509,
+          "wrong": 3,
+          "abstain": 0,
+          "correct_packets": 12238,
+          "fixed": 5,
+          "lost": 0,
+          "distinct_passing": 509
+        },
+        "dense": {
+          "reads": 12288,
+          "queried_clips": 512,
+          "max_reads": 24,
+          "correct": 512,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 12288,
+          "fixed": 8,
+          "lost": 0,
+          "distinct_passing": 512
+        }
+      },
+      "first_failures": [
+        {
+          "seed": 95069,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.80248,
+          "status": "video",
+          "reads": [],
+          "correct": 5
+        },
+        {
+          "seed": 95341,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.81782,
+          "status": "video",
+          "reads": [],
+          "correct": 10
+        },
+        {
+          "seed": 95449,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.86177,
+          "status": "video",
+          "reads": [],
+          "correct": 7
+        }
+      ]
+    },
+    {
+      "first": 95000,
+      "count": 512,
+      "length": 48,
+      "seed": 29,
+      "results": {
+        "sparse": {
+          "reads": 0,
+          "queried_clips": 0,
+          "max_reads": 0,
+          "correct": 493,
+          "wrong": 19,
+          "abstain": 0,
+          "correct_packets": 12038,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 493
+        },
+        "random_1": {
+          "reads": 35,
+          "queried_clips": 35,
+          "max_reads": 1,
+          "correct": 486,
+          "wrong": 5,
+          "abstain": 21,
+          "correct_packets": 11711,
+          "fixed": 10,
+          "lost": 17,
+          "distinct_passing": 486
+        },
+        "information_1": {
+          "reads": 35,
+          "queried_clips": 35,
+          "max_reads": 1,
+          "correct": 503,
+          "wrong": 5,
+          "abstain": 4,
+          "correct_packets": 12119,
+          "fixed": 13,
+          "lost": 3,
+          "distinct_passing": 503
+        },
+        "random_3": {
+          "reads": 70,
+          "queried_clips": 35,
+          "max_reads": 3,
+          "correct": 494,
+          "wrong": 5,
+          "abstain": 13,
+          "correct_packets": 11903,
+          "fixed": 11,
+          "lost": 10,
+          "distinct_passing": 494
+        },
+        "information_3": {
+          "reads": 38,
+          "queried_clips": 35,
+          "max_reads": 3,
+          "correct": 503,
+          "wrong": 5,
+          "abstain": 4,
+          "correct_packets": 12119,
+          "fixed": 13,
+          "lost": 3,
+          "distinct_passing": 503
+        },
+        "dense": {
+          "reads": 4096,
+          "queried_clips": 512,
+          "max_reads": 8,
+          "correct": 504,
+          "wrong": 8,
+          "abstain": 0,
+          "correct_packets": 12218,
+          "fixed": 18,
+          "lost": 7,
+          "distinct_passing": 504
+        }
+      },
+      "first_failures": [
+        {
+          "seed": 95053,
+          "dwell": 2,
+          "picked": 2,
+          "confidence": 0.71391,
+          "status": "uncertain",
+          "reads": [
+            36
+          ],
+          "correct": 24
+        },
+        {
+          "seed": 95062,
+          "dwell": 3,
+          "picked": 3,
+          "confidence": 0.61951,
+          "status": "uncertain",
+          "reads": [
+            39,
+            38,
+            36
+          ],
+          "correct": 24
+        },
+        {
+          "seed": 95067,
+          "dwell": 4,
+          "picked": 4,
+          "confidence": 0.74236,
+          "status": "uncertain",
+          "reads": [
+            39
+          ],
+          "correct": 24
+        },
+        {
+          "seed": 95079,
+          "dwell": 4,
+          "picked": 4,
+          "confidence": 0.68481,
+          "status": "uncertain",
+          "reads": [
+            39,
+            11
+          ],
+          "correct": 24
+        },
+        {
+          "seed": 95162,
+          "dwell": 3,
+          "picked": 4,
+          "confidence": 0.80634,
+          "status": "video",
+          "reads": [],
+          "correct": 19
+        },
+        {
+          "seed": 95253,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.88751,
+          "status": "video",
+          "reads": [],
+          "correct": 5
+        },
+        {
+          "seed": 95261,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.85614,
+          "status": "video",
+          "reads": [],
+          "correct": 6
+        },
+        {
+          "seed": 95449,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.91295,
+          "status": "video",
+          "reads": [],
+          "correct": 7
+        },
+        {
+          "seed": 95461,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.84728,
+          "status": "video",
+          "reads": [],
+          "correct": 10
+        }
+      ]
+    },
+    {
+      "first": 95000,
+      "count": 512,
+      "length": 144,
+      "seed": 41,
+      "results": {
+        "sparse": {
+          "reads": 0,
+          "queried_clips": 0,
+          "max_reads": 0,
+          "correct": 512,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 12288,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 512
+        },
+        "random_1": {
+          "reads": 2,
+          "queried_clips": 2,
+          "max_reads": 1,
+          "correct": 512,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 12288,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 512
+        },
+        "information_1": {
+          "reads": 2,
+          "queried_clips": 2,
+          "max_reads": 1,
+          "correct": 512,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 12288,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 512
+        },
+        "random_3": {
+          "reads": 2,
+          "queried_clips": 2,
+          "max_reads": 1,
+          "correct": 512,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 12288,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 512
+        },
+        "information_3": {
+          "reads": 2,
+          "queried_clips": 2,
+          "max_reads": 1,
+          "correct": 512,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 12288,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 512
+        },
+        "dense": {
+          "reads": 53248,
+          "queried_clips": 512,
+          "max_reads": 104,
+          "correct": 512,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 12288,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 512
+        }
+      },
+      "first_failures": []
+    },
+    {
+      "first": 95000,
+      "count": 512,
+      "length": 64,
+      "seed": 41,
+      "results": {
+        "sparse": {
+          "reads": 0,
+          "queried_clips": 0,
+          "max_reads": 0,
+          "correct": 502,
+          "wrong": 10,
+          "abstain": 0,
+          "correct_packets": 12136,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 502
+        },
+        "random_1": {
+          "reads": 22,
+          "queried_clips": 22,
+          "max_reads": 1,
+          "correct": 500,
+          "wrong": 3,
+          "abstain": 9,
+          "correct_packets": 12022,
+          "fixed": 5,
+          "lost": 7,
+          "distinct_passing": 500
+        },
+        "information_1": {
+          "reads": 22,
+          "queried_clips": 22,
+          "max_reads": 1,
+          "correct": 509,
+          "wrong": 3,
+          "abstain": 0,
+          "correct_packets": 12238,
+          "fixed": 7,
+          "lost": 0,
+          "distinct_passing": 509
+        },
+        "random_3": {
+          "reads": 36,
+          "queried_clips": 22,
+          "max_reads": 3,
+          "correct": 506,
+          "wrong": 3,
+          "abstain": 3,
+          "correct_packets": 12166,
+          "fixed": 7,
+          "lost": 3,
+          "distinct_passing": 506
+        },
+        "information_3": {
+          "reads": 22,
+          "queried_clips": 22,
+          "max_reads": 1,
+          "correct": 509,
+          "wrong": 3,
+          "abstain": 0,
+          "correct_packets": 12238,
+          "fixed": 7,
+          "lost": 0,
+          "distinct_passing": 509
+        },
+        "dense": {
+          "reads": 12288,
+          "queried_clips": 512,
+          "max_reads": 24,
+          "correct": 512,
+          "wrong": 0,
+          "abstain": 0,
+          "correct_packets": 12288,
+          "fixed": 10,
+          "lost": 0,
+          "distinct_passing": 512
+        }
+      },
+      "first_failures": [
+        {
+          "seed": 95069,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.86268,
+          "status": "video",
+          "reads": [],
+          "correct": 5
+        },
+        {
+          "seed": 95341,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.8492,
+          "status": "video",
+          "reads": [],
+          "correct": 10
+        },
+        {
+          "seed": 95449,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.90278,
+          "status": "video",
+          "reads": [],
+          "correct": 7
+        }
+      ]
+    },
+    {
+      "first": 95000,
+      "count": 512,
+      "length": 48,
+      "seed": 41,
+      "results": {
+        "sparse": {
+          "reads": 0,
+          "queried_clips": 0,
+          "max_reads": 0,
+          "correct": 490,
+          "wrong": 22,
+          "abstain": 0,
+          "correct_packets": 11995,
+          "fixed": 0,
+          "lost": 0,
+          "distinct_passing": 490
+        },
+        "random_1": {
+          "reads": 33,
+          "queried_clips": 33,
+          "max_reads": 1,
+          "correct": 483,
+          "wrong": 8,
+          "abstain": 21,
+          "correct_packets": 11660,
+          "fixed": 7,
+          "lost": 14,
+          "distinct_passing": 483
+        },
+        "information_1": {
+          "reads": 33,
+          "queried_clips": 33,
+          "max_reads": 1,
+          "correct": 500,
+          "wrong": 8,
+          "abstain": 4,
+          "correct_packets": 12068,
+          "fixed": 13,
+          "lost": 3,
+          "distinct_passing": 500
+        },
+        "random_3": {
+          "reads": 68,
+          "queried_clips": 33,
+          "max_reads": 3,
+          "correct": 491,
+          "wrong": 8,
+          "abstain": 13,
+          "correct_packets": 11852,
+          "fixed": 11,
+          "lost": 10,
+          "distinct_passing": 491
+        },
+        "information_3": {
+          "reads": 36,
+          "queried_clips": 33,
+          "max_reads": 3,
+          "correct": 500,
+          "wrong": 8,
+          "abstain": 4,
+          "correct_packets": 12068,
+          "fixed": 13,
+          "lost": 3,
+          "distinct_passing": 500
+        },
+        "dense": {
+          "reads": 4096,
+          "queried_clips": 512,
+          "max_reads": 8,
+          "correct": 505,
+          "wrong": 7,
+          "abstain": 0,
+          "correct_packets": 12235,
+          "fixed": 21,
+          "lost": 6,
+          "distinct_passing": 505
+        }
+      },
+      "first_failures": [
+        {
+          "seed": 95053,
+          "dwell": 2,
+          "picked": 2,
+          "confidence": 0.69936,
+          "status": "uncertain",
+          "reads": [
+            36
+          ],
+          "correct": 24
+        },
+        {
+          "seed": 95062,
+          "dwell": 3,
+          "picked": 3,
+          "confidence": 0.61338,
+          "status": "uncertain",
+          "reads": [
+            39,
+            11,
+            37
+          ],
+          "correct": 24
+        },
+        {
+          "seed": 95067,
+          "dwell": 4,
+          "picked": 4,
+          "confidence": 0.74884,
+          "status": "uncertain",
+          "reads": [
+            39
+          ],
+          "correct": 24
+        },
+        {
+          "seed": 95079,
+          "dwell": 4,
+          "picked": 4,
+          "confidence": 0.68977,
+          "status": "uncertain",
+          "reads": [
+            11,
+            39
+          ],
+          "correct": 24
+        },
+        {
+          "seed": 95162,
+          "dwell": 3,
+          "picked": 4,
+          "confidence": 0.81305,
+          "status": "video",
+          "reads": [],
+          "correct": 19
+        },
+        {
+          "seed": 95253,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.91487,
+          "status": "video",
+          "reads": [],
+          "correct": 5
+        },
+        {
+          "seed": 95261,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.90854,
+          "status": "video",
+          "reads": [],
+          "correct": 6
+        },
+        {
+          "seed": 95329,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.82866,
+          "status": "video",
+          "reads": [],
+          "correct": 7
+        },
+        {
+          "seed": 95388,
+          "dwell": 1,
+          "picked": 4,
+          "confidence": 0.86726,
+          "status": "video",
+          "reads": [],
+          "correct": 6
+        },
+        {
+          "seed": 95449,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.93963,
+          "status": "video",
+          "reads": [],
+          "correct": 7
+        },
+        {
+          "seed": 95461,
+          "dwell": 2,
+          "picked": 4,
+          "confidence": 0.87281,
+          "status": "video",
+          "reads": [],
+          "correct": 10
+        },
+        {
+          "seed": 95496,
+          "dwell": 1,
+          "picked": 2,
+          "confidence": 0.8199,
+          "status": "video",
+          "reads": [],
+          "correct": 8
+        }
+      ]
+    }
+  ],
+  "cost_seed": 17,
+  "cost": {
+    "144": {
+      "all_video": {
+        "p50_us": 402.2,
+        "p95_us": 679.95,
+        "traced_median_bytes": 354296,
+        "traced_max_bytes": 354296
+      },
+      "sparse": {
+        "p50_us": 139.7,
+        "p95_us": 306.15,
+        "traced_median_bytes": 25288,
+        "traced_max_bytes": 25288
+      },
+      "information_3": {
+        "p50_us": 163.95,
+        "p95_us": 373.35,
+        "traced_median_bytes": 25420,
+        "traced_max_bytes": 305340
+      },
+      "dense": {
+        "p50_us": 942.45,
+        "p95_us": 1537.8,
+        "traced_median_bytes": 1477560,
+        "traced_max_bytes": 1477560
+      }
+    },
+    "64": {
+      "all_video": {
+        "p50_us": 312.9,
+        "p95_us": 633.74,
+        "traced_median_bytes": 158712,
+        "traced_max_bytes": 158712
+      },
+      "sparse": {
+        "p50_us": 186.2,
+        "p95_us": 572.07,
+        "traced_median_bytes": 23368,
+        "traced_max_bytes": 23368
+      },
+      "information_3": {
+        "p50_us": 207.15,
+        "p95_us": 458.27,
+        "traced_median_bytes": 23500,
+        "traced_max_bytes": 82620
+      },
+      "dense": {
+        "p50_us": 619.8,
+        "p95_us": 1752.16,
+        "traced_median_bytes": 344120,
+        "traced_max_bytes": 344120
+      }
+    },
+    "48": {
+      "all_video": {
+        "p50_us": 176.5,
+        "p95_us": 392.37,
+        "traced_median_bytes": 106488,
+        "traced_max_bytes": 106488
+      },
+      "sparse": {
+        "p50_us": 115.4,
+        "p95_us": 228.52,
+        "traced_median_bytes": 22984,
+        "traced_max_bytes": 22984
+      },
+      "information_3": {
+        "p50_us": 129.45,
+        "p95_us": 337.01,
+        "traced_median_bytes": 23116,
+        "traced_max_bytes": 29884
+      },
+      "dense": {
+        "p50_us": 301.1,
+        "p95_us": 542.98,
+        "traced_median_bytes": 117432,
+        "traced_max_bytes": 117432
+      }
+    }
+  }
+}

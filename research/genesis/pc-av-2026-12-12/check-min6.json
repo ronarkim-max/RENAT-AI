@@ -1,0 +1,410 @@
+{
+  "first": 96000,
+  "count": 512,
+  "budget": 8,
+  "minimum": 6,
+  "runs": [
+    {
+      "seed": 17,
+      "length": 64,
+      "results": {
+        "matched": {
+          "confidence": {
+            "reads": 16,
+            "max_reads": 1,
+            "video": 496,
+            "correct": 503,
+            "checked": 16,
+            "wrong": 9
+          },
+          "random": {
+            "reads": 3213,
+            "max_reads": 8,
+            "verified": 470,
+            "correct": 470,
+            "ambiguous": 42,
+            "abstain": 42
+          },
+          "diverse": {
+            "reads": 3072,
+            "max_reads": 6,
+            "verified": 512,
+            "correct": 512
+          }
+        },
+        "independent": {
+          "confidence": {
+            "reads": 19,
+            "max_reads": 3,
+            "video": 496,
+            "false_accept": 508,
+            "checked": 12,
+            "conflict": 4,
+            "abstain": 4
+          },
+          "random": {
+            "reads": 920,
+            "max_reads": 6,
+            "contradicted": 512,
+            "abstain": 512
+          },
+          "diverse": {
+            "reads": 1013,
+            "max_reads": 6,
+            "contradicted": 512,
+            "abstain": 512
+          }
+        },
+        "reversed": {
+          "confidence": {
+            "reads": 19,
+            "max_reads": 2,
+            "video": 496,
+            "false_accept": 506,
+            "conflict": 6,
+            "abstain": 6,
+            "checked": 10
+          },
+          "random": {
+            "reads": 912,
+            "max_reads": 6,
+            "contradicted": 508,
+            "abstain": 508,
+            "verified": 4,
+            "false_accept": 4
+          },
+          "diverse": {
+            "reads": 1040,
+            "max_reads": 6,
+            "contradicted": 510,
+            "abstain": 510,
+            "verified": 2,
+            "false_accept": 2
+          }
+        },
+        "rotated": {
+          "confidence": {
+            "reads": 22,
+            "max_reads": 3,
+            "video": 496,
+            "false_accept": 502,
+            "conflict": 10,
+            "abstain": 10,
+            "checked": 6
+          },
+          "random": {
+            "reads": 727,
+            "max_reads": 4,
+            "contradicted": 512,
+            "abstain": 512
+          },
+          "diverse": {
+            "reads": 889,
+            "max_reads": 6,
+            "contradicted": 512,
+            "abstain": 512
+          }
+        }
+      },
+      "first_false_accepts": [
+        {
+          "seed": 96471,
+          "group": "reversed",
+          "reads": [
+            11,
+            15,
+            19,
+            44,
+            48,
+            52
+          ],
+          "dwell": 4
+        },
+        {
+          "seed": 96482,
+          "group": "reversed",
+          "reads": [
+            10,
+            14,
+            18,
+            44,
+            48,
+            52
+          ],
+          "dwell": 3
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "length": 48,
+      "results": {
+        "matched": {
+          "confidence": {
+            "reads": 39,
+            "max_reads": 2,
+            "video": 478,
+            "correct": 497,
+            "checked": 33,
+            "wrong": 14,
+            "uncertain": 1,
+            "abstain": 1
+          },
+          "random": {
+            "reads": 3177,
+            "max_reads": 8,
+            "verified": 484,
+            "correct": 484,
+            "ambiguous": 28,
+            "abstain": 28
+          },
+          "diverse": {
+            "reads": 3128,
+            "max_reads": 8,
+            "verified": 484,
+            "correct": 484,
+            "ambiguous": 28,
+            "abstain": 28
+          }
+        },
+        "independent": {
+          "confidence": {
+            "reads": 37,
+            "max_reads": 2,
+            "video": 478,
+            "false_accept": 501,
+            "conflict": 11,
+            "abstain": 11,
+            "checked": 23
+          },
+          "random": {
+            "reads": 945,
+            "max_reads": 6,
+            "contradicted": 508,
+            "abstain": 508,
+            "verified": 4,
+            "false_accept": 4
+          },
+          "diverse": {
+            "reads": 1032,
+            "max_reads": 6,
+            "contradicted": 507,
+            "abstain": 507,
+            "verified": 5,
+            "false_accept": 5
+          }
+        },
+        "reversed": {
+          "confidence": {
+            "reads": 41,
+            "max_reads": 2,
+            "video": 478,
+            "false_accept": 497,
+            "conflict": 15,
+            "abstain": 15,
+            "checked": 19
+          },
+          "random": {
+            "reads": 1053,
+            "max_reads": 8,
+            "contradicted": 488,
+            "abstain": 503,
+            "ambiguous": 15,
+            "verified": 9,
+            "false_accept": 9
+          },
+          "diverse": {
+            "reads": 1188,
+            "max_reads": 8,
+            "contradicted": 486,
+            "abstain": 501,
+            "ambiguous": 15,
+            "verified": 11,
+            "false_accept": 11
+          }
+        },
+        "rotated": {
+          "confidence": {
+            "reads": 38,
+            "max_reads": 2,
+            "video": 478,
+            "false_accept": 490,
+            "conflict": 22,
+            "abstain": 22,
+            "checked": 12
+          },
+          "random": {
+            "reads": 743,
+            "max_reads": 5,
+            "contradicted": 512,
+            "abstain": 512
+          },
+          "diverse": {
+            "reads": 854,
+            "max_reads": 4,
+            "contradicted": 512,
+            "abstain": 512
+          }
+        }
+      },
+      "first_false_accepts": [
+        {
+          "seed": 96010,
+          "group": "reversed",
+          "reads": [
+            11,
+            39,
+            8,
+            36,
+            9,
+            10
+          ],
+          "dwell": 3
+        },
+        {
+          "seed": 96015,
+          "group": "reversed",
+          "reads": [
+            9,
+            36,
+            39,
+            11,
+            8,
+            10
+          ],
+          "dwell": 4
+        },
+        {
+          "seed": 96121,
+          "group": "reversed",
+          "reads": [
+            11,
+            36,
+            39,
+            8,
+            9,
+            10
+          ],
+          "dwell": 2
+        },
+        {
+          "seed": 96169,
+          "group": "reversed",
+          "reads": [
+            9,
+            38,
+            11,
+            36,
+            8,
+            10
+          ],
+          "dwell": 2
+        },
+        {
+          "seed": 96176,
+          "group": "reversed",
+          "reads": [
+            36,
+            9,
+            39,
+            11,
+            8,
+            10
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96204,
+          "group": "reversed",
+          "reads": [
+            8,
+            36,
+            10,
+            39,
+            9,
+            11
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96212,
+          "group": "reversed",
+          "reads": [
+            38,
+            9,
+            11,
+            37,
+            8,
+            10
+          ],
+          "dwell": 1
+        },
+        {
+          "seed": 96229,
+          "group": "reversed",
+          "reads": [
+            8,
+            37,
+            11,
+            39,
+            9,
+            10
+          ],
+          "dwell": 2
+        },
+        {
+          "seed": 96267,
+          "group": "independent",
+          "reads": [
+            10,
+            36,
+            39,
+            8,
+            9,
+            11
+          ],
+          "dwell": 4
+        },
+        {
+          "seed": 96273,
+          "group": "reversed",
+          "reads": [
+            11,
+            38,
+            8,
+            36,
+            9,
+            10
+          ],
+          "dwell": 2
+        },
+        {
+          "seed": 96310,
+          "group": "independent",
+          "reads": [
+            8,
+            37,
+            39,
+            11,
+            9,
+            10
+          ],
+          "dwell": 3
+        },
+        {
+          "seed": 96366,
+          "group": "independent",
+          "reads": [
+            9,
+            10,
+            36,
+            39,
+            8,
+            11
+          ],
+          "dwell": 3
+        }
+      ]
+    }
+  ]
+}

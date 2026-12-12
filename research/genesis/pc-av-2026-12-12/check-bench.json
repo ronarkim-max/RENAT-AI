@@ -1,0 +1,218 @@
+{
+  "seed": 17,
+  "audit": [
+    {
+      "seed": 97219,
+      "dwell": 4,
+      "group": "matched",
+      "same_visible_pcm": true,
+      "checks": {
+        "8": {
+          "status": "ambiguous",
+          "intervals": [
+            3,
+            4
+          ],
+          "reads": [
+            11,
+            4,
+            45,
+            36,
+            40,
+            7,
+            9,
+            38
+          ]
+        },
+        "20": {
+          "status": "ambiguous",
+          "intervals": [
+            3,
+            4
+          ],
+          "reads": [
+            11,
+            4,
+            45,
+            36,
+            40,
+            7,
+            9,
+            38,
+            42,
+            47,
+            5,
+            6,
+            8,
+            10,
+            37,
+            39,
+            41,
+            43,
+            44,
+            46
+          ]
+        }
+      }
+    },
+    {
+      "seed": 97227,
+      "dwell": 4,
+      "group": "matched",
+      "same_visible_pcm": true,
+      "checks": {
+        "8": {
+          "status": "verified",
+          "intervals": [
+            4
+          ],
+          "reads": [
+            7,
+            11,
+            36,
+            40,
+            44,
+            4,
+            47,
+            9
+          ]
+        },
+        "20": {
+          "status": "verified",
+          "intervals": [
+            4
+          ],
+          "reads": [
+            7,
+            11,
+            36,
+            40,
+            44,
+            4,
+            47,
+            9,
+            38,
+            42,
+            5,
+            6,
+            8,
+            10,
+            37,
+            39,
+            41,
+            43,
+            45,
+            46
+          ]
+        }
+      }
+    },
+    {
+      "seed": 97227,
+      "dwell": 4,
+      "group": "reversed",
+      "same_visible_pcm": true,
+      "checks": {
+        "8": {
+          "status": "verified",
+          "intervals": [
+            4
+          ],
+          "reads": [
+            7,
+            11,
+            36,
+            40,
+            44,
+            4,
+            47,
+            9
+          ]
+        },
+        "20": {
+          "status": "verified",
+          "intervals": [
+            4
+          ],
+          "reads": [
+            7,
+            11,
+            36,
+            40,
+            44,
+            4,
+            47,
+            9,
+            38,
+            42,
+            5,
+            6,
+            8,
+            10,
+            37,
+            39,
+            41,
+            43,
+            45,
+            46
+          ]
+        }
+      }
+    }
+  ],
+  "iterations": 128,
+  "costs": {
+    "48": {
+      "confidence": {
+        "p50_us": 90.35,
+        "p95_us": 316.49,
+        "traced_median_bytes": 23148,
+        "traced_max_bytes": 29916
+      },
+      "random": {
+        "p50_us": 673.4,
+        "p95_us": 1157.11,
+        "traced_median_bytes": 147544,
+        "traced_max_bytes": 147568
+      },
+      "diverse": {
+        "p50_us": 1381.2,
+        "p95_us": 2224.76,
+        "traced_median_bytes": 147544,
+        "traced_max_bytes": 147544
+      },
+      "batch": {
+        "p50_us": 416.6,
+        "p95_us": 655.0,
+        "traced_median_bytes": 283768,
+        "traced_max_bytes": 283792
+      }
+    },
+    "64": {
+      "confidence": {
+        "p50_us": 99.0,
+        "p95_us": 273.31,
+        "traced_median_bytes": 23532,
+        "traced_max_bytes": 82652
+      },
+      "random": {
+        "p50_us": 809.15,
+        "p95_us": 1361.69,
+        "traced_median_bytes": 200280,
+        "traced_max_bytes": 200304
+      },
+      "diverse": {
+        "p50_us": 1372.05,
+        "p95_us": 2350.58,
+        "traced_median_bytes": 200280,
+        "traced_max_bytes": 200280
+      },
+      "batch": {
+        "p50_us": 484.35,
+        "p95_us": 754.49,
+        "traced_median_bytes": 509376,
+        "traced_max_bytes": 509400
+      }
+    }
+  }
+}
