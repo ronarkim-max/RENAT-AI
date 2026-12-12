@@ -22,10 +22,11 @@ from genesis.model import ModelManifest  # noqa: E402
 from genesis.util import ContractError  # noqa: E402
 from genesis.world import execute  # noqa: E402
 
-CASES, REFS, LOCK = bench.load_v2()
+# Never load sealed inputs just to collect unrelated contract tests.
 
 
 def _ref(fam_prefix):
+    CASES, REFS, _ = bench.load_v2()
     c = next(c for c in CASES if c["id"].startswith(fam_prefix))
     return c, copy.deepcopy(REFS[c["id"]])
 
@@ -82,6 +83,7 @@ class TestWorldPrinciples(unittest.TestCase):
 
 class TestBenchV2(unittest.TestCase):
     def test_lock_intact_and_tamper_detected(self):
+        CASES, _, LOCK = bench.load_v2()
         self.assertEqual(len(CASES), LOCK["n"])
         with tempfile.TemporaryDirectory() as d:
             bench.lock_v2("agent:test", root=Path(d))
@@ -91,6 +93,7 @@ class TestBenchV2(unittest.TestCase):
                 bench.load_v2(root=Path(d))
 
     def test_reference_beats_null_and_invalid_scores_zero(self):
+        CASES, REFS, _ = bench.load_v2()
         sub = [c for c in CASES if c["id"].endswith("v0")][:4]
         ref = bench.summarize(bench.run(lambda b: REFS[next(c["id"] for c in sub if c["brief"] == b)], sub))["score"]
         null = bench.summarize(bench.run(planners.null_planner, sub))["score"]
@@ -115,6 +118,7 @@ class TestBenchV2(unittest.TestCase):
 
 class TestDSL(unittest.TestCase):
     def test_round_trip_and_leak_check(self):
+        CASES, _, _ = bench.load_v2()
         for _, p in plandsl.training_pairs(50, seed=3):
             self.assertEqual(plandsl.from_tokens(plandsl.to_tokens(p)), plandsl.from_tokens(plandsl.to_tokens(plandsl.from_tokens(plandsl.to_tokens(p)))))
             compile_plan(plandsl.from_tokens(plandsl.to_tokens(p)))

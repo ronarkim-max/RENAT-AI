@@ -21,7 +21,7 @@ from genesis import analyze, approval, bench, compute, corpus, datasets, ir, pla
 from genesis.experience import ExperienceRegistry  # noqa: E402
 from genesis.util import ContractError  # noqa: E402
 
-CASES, REFS, _ = bench.load_v2()
+# Never load sealed inputs just to collect unrelated contract tests.
 
 
 class TestLowEndPlanner(unittest.TestCase):
@@ -74,6 +74,7 @@ class TestTrustRoot(unittest.TestCase):
 
 class TestSignedCuration(unittest.TestCase):
     def test_binding_and_replay(self):
+        CASES, REFS, _ = bench.load_v2()
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
             reg = ExperienceRegistry(d / "e.jsonl")
@@ -130,6 +131,7 @@ class TestUCR(unittest.TestCase):
 
 class TestSelfAnalysis(unittest.TestCase):
     def test_dead_law_detected_and_revised(self):
+        CASES, REFS, _ = bench.load_v2()
         c, p = next((c, copy.deepcopy(REFS[c["id"]])) for c in CASES if c["id"].startswith("F02"))
         p["sources"] = [{"id": "k", "shape": "sine", "base": 0.0, "peak": 1.0, "hz": 0.5}]
         p["routes"] = [["k.out", "snd.density"], ["k.out", "lamp.intensity"]]
@@ -148,6 +150,7 @@ class TestSelfAnalysis(unittest.TestCase):
 
 class TestDatasets(unittest.TestCase):
     def test_medium_and_import_and_export_gate(self):
+        CASES, _, _ = bench.load_v2()
         self.assertEqual(datasets.classify_medium("Watercolour on paper"), [])
         self.assertEqual(sorted(datasets.classify_medium("Video, projection, colour and sound")), ["image", "sound"])
         with tempfile.TemporaryDirectory() as d:
@@ -176,6 +179,7 @@ class TestDatasets(unittest.TestCase):
             self.assertEqual([m["role"] for m in row["messages"]], ["system", "user", "assistant"])
 
     def test_principle_library_does_not_leak(self):
+        CASES, _, _ = bench.load_v2()
         from genesis.plandsl import leak_check
         leak_check([t for v in datasets.PRINCIPLES.values() for t in v], [c["brief"] for c in CASES])
 
