@@ -1,0 +1,1890 @@
+{
+  "1_2": {
+    "keys": [
+      18,
+      39,
+      56,
+      13
+    ],
+    "n": 243,
+    "novel": 132,
+    "raw": {
+      "contexts": 60,
+      "unseen_works": 132,
+      "seeds": {
+        "17": {
+          "neural": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 96,
+              "available": 434
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 0,
+              "available": 191
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 132,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "98b6c985f58c792a8b75cd343a04dd1bbe9f4e03001bcb5d606e594e4eb7d61e"
+        },
+        "29": {
+          "neural": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 80,
+              "available": 423
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 0,
+              "available": 244
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 132,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "c314c3818e3cd657b78419c6016abca806680d93a3aee7f64ddaf19c315c5a35"
+        },
+        "41": {
+          "neural": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 103,
+              "available": 454
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 0,
+              "available": 231
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 132,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "7e4cbfbe4e619eeb7553edd9b7c4c1e598243d149e0dc9f33fe3d3b73510ea93"
+        }
+      }
+    },
+    "renamed": {
+      "contexts": 16,
+      "unseen_works": 0,
+      "seeds": {
+        "17": {
+          "neural": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "weight_sha256": "dbe4775cdd3683da621f4aa983a242728e98e80131bce0dbb84dcfe6760c803f"
+        },
+        "29": {
+          "neural": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "weight_sha256": "a0b917e13645971295052e82c14b18c4805165c2cf7d93d12823c1e1add08935"
+        },
+        "41": {
+          "neural": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "weight_sha256": "813bac615e47cce98e48c2fd9f9f6696d138328d09120a6c98439c50bb194a94"
+        }
+      }
+    }
+  },
+  "1_3": {
+    "keys": [
+      19,
+      36,
+      57,
+      14
+    ],
+    "n": 254,
+    "novel": 132,
+    "raw": {
+      "contexts": 60,
+      "unseen_works": 132,
+      "seeds": {
+        "17": {
+          "neural": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 0,
+              "available": 215
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 132,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "ac1b07b61dc08df2c83a8abff9181b39c6378c5d33bceb90a9813a922f2b04e7"
+        },
+        "29": {
+          "neural": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 104,
+              "available": 445
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 0,
+              "available": 299
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 132,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "bbacd2bf075b8d15722e9b53b8feda470926edcf7741f27348e2cb0e812130f4"
+        },
+        "41": {
+          "neural": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 62,
+              "available": 360
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 0,
+              "available": 281
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 132,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "8087373b26c78ded85f0e41327a8d4926722fe205924a2e9ca2c2e36fb8939ea"
+        }
+      }
+    },
+    "renamed": {
+      "contexts": 16,
+      "unseen_works": 0,
+      "seeds": {
+        "17": {
+          "neural": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "weight_sha256": "62ffacebd3e61ae5d3a1967ff888d8451bf1ea0ffd329a73c14d3c5fd072ff9c"
+        },
+        "29": {
+          "neural": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "weight_sha256": "f2edfd53272f345f0f51ffb2130545f570ba69ae657d7e49d1f5cfdb6d0f71c1"
+        },
+        "41": {
+          "neural": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "weight_sha256": "0df8636a74b851229e5e592d9562188f6c3caa2b7fb332714a236f68a37f8145"
+        }
+      }
+    }
+  },
+  "2_1": {
+    "keys": [
+      33,
+      54,
+      11,
+      28
+    ],
+    "n": 259,
+    "novel": 125,
+    "raw": {
+      "contexts": 60,
+      "unseen_works": 125,
+      "seeds": {
+        "17": {
+          "neural": {
+            "familiar": {
+              "works": 131,
+              "withheld": 0,
+              "complete": 122,
+              "available": 506
+            },
+            "contains_removed": {
+              "works": 125,
+              "withheld": 0,
+              "complete": 0,
+              "available": 247
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 131,
+              "withheld": 0,
+              "complete": 131,
+              "available": 524
+            },
+            "contains_removed": {
+              "works": 125,
+              "withheld": 125,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "e5c98dded7391abac9005a69fcbd4e9fa0c812c465798aa46ea20b790515b1f8"
+        },
+        "29": {
+          "neural": {
+            "familiar": {
+              "works": 131,
+              "withheld": 0,
+              "complete": 120,
+              "available": 502
+            },
+            "contains_removed": {
+              "works": 125,
+              "withheld": 0,
+              "complete": 0,
+              "available": 163
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 131,
+              "withheld": 0,
+              "complete": 131,
+              "available": 524
+            },
+            "contains_removed": {
+              "works": 125,
+              "withheld": 125,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "c754d96323d7d1c52728f8b2c444099290a45ccfe8c20ebb946c365e371de5a5"
+        },
+        "41": {
+          "neural": {
+            "familiar": {
+              "works": 131,
+              "withheld": 0,
+              "complete": 87,
+              "available": 431
+            },
+            "contains_removed": {
+              "works": 125,
+              "withheld": 0,
+              "complete": 0,
+              "available": 134
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 131,
+              "withheld": 0,
+              "complete": 131,
+              "available": 524
+            },
+            "contains_removed": {
+              "works": 125,
+              "withheld": 125,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "2144d8bbaa77bc1b2757181c20794c4b970319c307a729c346f90d4c75d616ee"
+        }
+      }
+    },
+    "renamed": {
+      "contexts": 16,
+      "unseen_works": 0,
+      "seeds": {
+        "17": {
+          "neural": {
+            "familiar": {
+              "works": 131,
+              "withheld": 0,
+              "complete": 131,
+              "available": 524
+            },
+            "contains_removed": {
+              "works": 125,
+              "withheld": 0,
+              "complete": 125,
+              "available": 500
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 131,
+              "withheld": 0,
+              "complete": 131,
+              "available": 524
+            },
+            "contains_removed": {
+              "works": 125,
+              "withheld": 0,
+              "complete": 125,
+              "available": 500
+            }
+          },
+          "weight_sha256": "6196bb1f62a52f93371ea650e7bc9182ac2a62d474a7fbe80e84c1b8b7d4622c"
+        },
+        "29": {
+          "neural": {
+            "familiar": {
+              "works": 131,
+              "withheld": 0,
+              "complete": 131,
+              "available": 524
+            },
+            "contains_removed": {
+              "works": 125,
+              "withheld": 0,
+              "complete": 125,
+              "available": 500
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 131,
+              "withheld": 0,
+              "complete": 131,
+              "available": 524
+            },
+            "contains_removed": {
+              "works": 125,
+              "withheld": 0,
+              "complete": 125,
+              "available": 500
+            }
+          },
+          "weight_sha256": "c1bc88341a4f5929b0eb6c3e7a478e9b81e05ef4b7d4ad267bb330d42ab8eadf"
+        },
+        "41": {
+          "neural": {
+            "familiar": {
+              "works": 131,
+              "withheld": 0,
+              "complete": 131,
+              "available": 524
+            },
+            "contains_removed": {
+              "works": 125,
+              "withheld": 0,
+              "complete": 125,
+              "available": 500
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 131,
+              "withheld": 0,
+              "complete": 131,
+              "available": 524
+            },
+            "contains_removed": {
+              "works": 125,
+              "withheld": 0,
+              "complete": 125,
+              "available": 500
+            }
+          },
+          "weight_sha256": "dca25c2aef41af32fde7f1fe745ef231443d6635167152b3662aab033f93ae46"
+        }
+      }
+    }
+  },
+  "2_3": {
+    "keys": [
+      35,
+      52,
+      9,
+      30
+    ],
+    "n": 256,
+    "novel": 124,
+    "raw": {
+      "contexts": 60,
+      "unseen_works": 124,
+      "seeds": {
+        "17": {
+          "neural": {
+            "familiar": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 113,
+              "available": 490
+            },
+            "contains_removed": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 4,
+              "available": 215
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            },
+            "contains_removed": {
+              "works": 124,
+              "withheld": 124,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "da03a107220fc6c8199f491433e3209a051ccc7b28760952e74f40d2d3b600ae"
+        },
+        "29": {
+          "neural": {
+            "familiar": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            },
+            "contains_removed": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 30,
+              "available": 299
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            },
+            "contains_removed": {
+              "works": 124,
+              "withheld": 124,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "530936157e1d35a2dfd5027efda181a7cfe529546c2ce8fda068f74abd4e1cf6"
+        },
+        "41": {
+          "neural": {
+            "familiar": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 124,
+              "available": 512
+            },
+            "contains_removed": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 0,
+              "available": 169
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            },
+            "contains_removed": {
+              "works": 124,
+              "withheld": 124,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "c92d597969b26c4f13986b17d65626d7d2d73778b646cda8d11b937a431cc63c"
+        }
+      }
+    },
+    "renamed": {
+      "contexts": 16,
+      "unseen_works": 0,
+      "seeds": {
+        "17": {
+          "neural": {
+            "familiar": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            },
+            "contains_removed": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            },
+            "contains_removed": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            }
+          },
+          "weight_sha256": "895da2376b3b16deb7257fb6681cae7767749d5fd6b8fb3793fc8a74b00d387c"
+        },
+        "29": {
+          "neural": {
+            "familiar": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 120,
+              "available": 504
+            },
+            "contains_removed": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 95,
+              "available": 438
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            },
+            "contains_removed": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            }
+          },
+          "weight_sha256": "02c90fc1ce612ceb474b36bb5f0ff8dffa65527afaa96f88ade555fbdc44e5b8"
+        },
+        "41": {
+          "neural": {
+            "familiar": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 120,
+              "available": 504
+            },
+            "contains_removed": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 95,
+              "available": 438
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            },
+            "contains_removed": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            }
+          },
+          "weight_sha256": "3615b22bd13840a3915da418678bd4dfa03288d6e0b19c9695ccaaa5ebe88969"
+        }
+      }
+    }
+  },
+  "3_1": {
+    "keys": [
+      49,
+      6,
+      27,
+      44
+    ],
+    "n": 247,
+    "novel": 133,
+    "raw": {
+      "contexts": 60,
+      "unseen_works": 133,
+      "seeds": {
+        "17": {
+          "neural": {
+            "familiar": {
+              "works": 123,
+              "withheld": 0,
+              "complete": 118,
+              "available": 482
+            },
+            "contains_removed": {
+              "works": 133,
+              "withheld": 0,
+              "complete": 0,
+              "available": 283
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 123,
+              "withheld": 0,
+              "complete": 123,
+              "available": 492
+            },
+            "contains_removed": {
+              "works": 133,
+              "withheld": 133,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "02a6fee536600df21a05aae76282738de150e68ae167e63bc3b22fc5bce4f692"
+        },
+        "29": {
+          "neural": {
+            "familiar": {
+              "works": 123,
+              "withheld": 0,
+              "complete": 104,
+              "available": 454
+            },
+            "contains_removed": {
+              "works": 133,
+              "withheld": 0,
+              "complete": 0,
+              "available": 223
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 123,
+              "withheld": 0,
+              "complete": 123,
+              "available": 492
+            },
+            "contains_removed": {
+              "works": 133,
+              "withheld": 133,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "c8dcaf8a119fabbfaa2a5499583f1d454c38b7fc227693553e90fa26a48c2dba"
+        },
+        "41": {
+          "neural": {
+            "familiar": {
+              "works": 123,
+              "withheld": 0,
+              "complete": 79,
+              "available": 384
+            },
+            "contains_removed": {
+              "works": 133,
+              "withheld": 0,
+              "complete": 0,
+              "available": 148
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 123,
+              "withheld": 0,
+              "complete": 123,
+              "available": 492
+            },
+            "contains_removed": {
+              "works": 133,
+              "withheld": 133,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "07eb291b375905a09c9957e9985cf65e8a2fa53b123cea9a87328869364fcd6c"
+        }
+      }
+    },
+    "renamed": {
+      "contexts": 16,
+      "unseen_works": 0,
+      "seeds": {
+        "17": {
+          "neural": {
+            "familiar": {
+              "works": 123,
+              "withheld": 0,
+              "complete": 108,
+              "available": 462
+            },
+            "contains_removed": {
+              "works": 133,
+              "withheld": 0,
+              "complete": 107,
+              "available": 480
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 123,
+              "withheld": 0,
+              "complete": 123,
+              "available": 492
+            },
+            "contains_removed": {
+              "works": 133,
+              "withheld": 0,
+              "complete": 133,
+              "available": 532
+            }
+          },
+          "weight_sha256": "cbb83417074dccb74ec8ed41ec498fdecd7725c6fb636afb49bf899ba905f99e"
+        },
+        "29": {
+          "neural": {
+            "familiar": {
+              "works": 123,
+              "withheld": 0,
+              "complete": 108,
+              "available": 462
+            },
+            "contains_removed": {
+              "works": 133,
+              "withheld": 0,
+              "complete": 107,
+              "available": 480
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 123,
+              "withheld": 0,
+              "complete": 123,
+              "available": 492
+            },
+            "contains_removed": {
+              "works": 133,
+              "withheld": 0,
+              "complete": 133,
+              "available": 532
+            }
+          },
+          "weight_sha256": "1805b7fdec3a545fdb621d55bb013c067de6eef69871812afde09da26ac97676"
+        },
+        "41": {
+          "neural": {
+            "familiar": {
+              "works": 123,
+              "withheld": 0,
+              "complete": 108,
+              "available": 462
+            },
+            "contains_removed": {
+              "works": 133,
+              "withheld": 0,
+              "complete": 107,
+              "available": 480
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 123,
+              "withheld": 0,
+              "complete": 123,
+              "available": 492
+            },
+            "contains_removed": {
+              "works": 133,
+              "withheld": 0,
+              "complete": 133,
+              "available": 532
+            }
+          },
+          "weight_sha256": "6ccafb01347d4d877df3b2cb966962cedadd856ad86adb8e0b8f24f898af4ce1"
+        }
+      }
+    }
+  },
+  "3_2": {
+    "keys": [
+      50,
+      7,
+      24,
+      45
+    ],
+    "n": 242,
+    "novel": 134,
+    "raw": {
+      "contexts": 60,
+      "unseen_works": 134,
+      "seeds": {
+        "17": {
+          "neural": {
+            "familiar": {
+              "works": 122,
+              "withheld": 0,
+              "complete": 109,
+              "available": 462
+            },
+            "contains_removed": {
+              "works": 134,
+              "withheld": 0,
+              "complete": 0,
+              "available": 261
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 122,
+              "withheld": 0,
+              "complete": 122,
+              "available": 488
+            },
+            "contains_removed": {
+              "works": 134,
+              "withheld": 134,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "58a4b3617a5ac158abdd6e5cb863b5d829821418bba3708d54fc907aa1008584"
+        },
+        "29": {
+          "neural": {
+            "familiar": {
+              "works": 122,
+              "withheld": 0,
+              "complete": 110,
+              "available": 464
+            },
+            "contains_removed": {
+              "works": 134,
+              "withheld": 0,
+              "complete": 0,
+              "available": 218
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 122,
+              "withheld": 0,
+              "complete": 122,
+              "available": 488
+            },
+            "contains_removed": {
+              "works": 134,
+              "withheld": 134,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "93d6ab5124ec984f9e417bae7b923c74dceba89e05dd898c0733a056004149eb"
+        },
+        "41": {
+          "neural": {
+            "familiar": {
+              "works": 122,
+              "withheld": 0,
+              "complete": 61,
+              "available": 385
+            },
+            "contains_removed": {
+              "works": 134,
+              "withheld": 0,
+              "complete": 0,
+              "available": 160
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 122,
+              "withheld": 0,
+              "complete": 122,
+              "available": 488
+            },
+            "contains_removed": {
+              "works": 134,
+              "withheld": 134,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "1589dbd8409f65de260cc3e595272c7320dea502d9b3be97572984c860e8856e"
+        }
+      }
+    },
+    "renamed": {
+      "contexts": 16,
+      "unseen_works": 0,
+      "seeds": {
+        "17": {
+          "neural": {
+            "familiar": {
+              "works": 122,
+              "withheld": 0,
+              "complete": 108,
+              "available": 460
+            },
+            "contains_removed": {
+              "works": 134,
+              "withheld": 0,
+              "complete": 107,
+              "available": 482
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 122,
+              "withheld": 0,
+              "complete": 122,
+              "available": 488
+            },
+            "contains_removed": {
+              "works": 134,
+              "withheld": 0,
+              "complete": 134,
+              "available": 536
+            }
+          },
+          "weight_sha256": "99bc26fc271bf1587e8b04b6f2593a3f1bbd7948590a8cbaa7b1c2b24f46442e"
+        },
+        "29": {
+          "neural": {
+            "familiar": {
+              "works": 122,
+              "withheld": 0,
+              "complete": 108,
+              "available": 460
+            },
+            "contains_removed": {
+              "works": 134,
+              "withheld": 0,
+              "complete": 107,
+              "available": 482
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 122,
+              "withheld": 0,
+              "complete": 122,
+              "available": 488
+            },
+            "contains_removed": {
+              "works": 134,
+              "withheld": 0,
+              "complete": 134,
+              "available": 536
+            }
+          },
+          "weight_sha256": "15ad63a73270532924eaacebab54a05dc427dcc52b006b82011bc6adb63ea075"
+        },
+        "41": {
+          "neural": {
+            "familiar": {
+              "works": 122,
+              "withheld": 0,
+              "complete": 122,
+              "available": 488
+            },
+            "contains_removed": {
+              "works": 134,
+              "withheld": 0,
+              "complete": 134,
+              "available": 536
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 122,
+              "withheld": 0,
+              "complete": 122,
+              "available": 488
+            },
+            "contains_removed": {
+              "works": 134,
+              "withheld": 0,
+              "complete": 134,
+              "available": 536
+            }
+          },
+          "weight_sha256": "7c7f7378cd5a4f5713e3b00839f9279916f64d2bdb447e3515ee1cb6f472e834"
+        }
+      }
+    }
+  },
+  "same": {
+    "keys": [
+      0,
+      21,
+      42,
+      63
+    ],
+    "n": 425,
+    "novel": 60,
+    "raw": {
+      "contexts": 60,
+      "unseen_works": 60,
+      "seeds": {
+        "17": {
+          "neural": {
+            "familiar": {
+              "works": 196,
+              "withheld": 0,
+              "complete": 196,
+              "available": 784
+            },
+            "contains_removed": {
+              "works": 60,
+              "withheld": 0,
+              "complete": 0,
+              "available": 21
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 196,
+              "withheld": 0,
+              "complete": 196,
+              "available": 784
+            },
+            "contains_removed": {
+              "works": 60,
+              "withheld": 60,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "8071b322f34f5c965f6ab0a8c81e7eae6b96fe8dfb3678e114bba6e8e6a8808b"
+        },
+        "29": {
+          "neural": {
+            "familiar": {
+              "works": 196,
+              "withheld": 0,
+              "complete": 196,
+              "available": 784
+            },
+            "contains_removed": {
+              "works": 60,
+              "withheld": 0,
+              "complete": 10,
+              "available": 101
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 196,
+              "withheld": 0,
+              "complete": 196,
+              "available": 784
+            },
+            "contains_removed": {
+              "works": 60,
+              "withheld": 60,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "ac180787ca99e3619a91ddd5ba4a5df298bd325d895a6da6aba6e5962a595a5b"
+        },
+        "41": {
+          "neural": {
+            "familiar": {
+              "works": 196,
+              "withheld": 0,
+              "complete": 196,
+              "available": 784
+            },
+            "contains_removed": {
+              "works": 60,
+              "withheld": 0,
+              "complete": 0,
+              "available": 92
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 196,
+              "withheld": 0,
+              "complete": 196,
+              "available": 784
+            },
+            "contains_removed": {
+              "works": 60,
+              "withheld": 60,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "d8379d2b592daaa9f5e4ffadcc96a34f5533520007e16575b755e3a602d8a467"
+        }
+      }
+    },
+    "renamed": {
+      "contexts": 15,
+      "unseen_works": 60,
+      "seeds": {
+        "17": {
+          "neural": {
+            "familiar": {
+              "works": 196,
+              "withheld": 0,
+              "complete": 196,
+              "available": 784
+            },
+            "contains_removed": {
+              "works": 60,
+              "withheld": 0,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 196,
+              "withheld": 0,
+              "complete": 196,
+              "available": 784
+            },
+            "contains_removed": {
+              "works": 60,
+              "withheld": 60,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "3eb6f65296c9b6c311eb15570a5f8dbd3203aed07d9163f99a33023d35e3d406"
+        },
+        "29": {
+          "neural": {
+            "familiar": {
+              "works": 196,
+              "withheld": 0,
+              "complete": 196,
+              "available": 784
+            },
+            "contains_removed": {
+              "works": 60,
+              "withheld": 0,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 196,
+              "withheld": 0,
+              "complete": 196,
+              "available": 784
+            },
+            "contains_removed": {
+              "works": 60,
+              "withheld": 60,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "df0d708f4166e7632c517a2ea0d8a7fa6b15dfa5f8392a455aa4a7feca852b66"
+        },
+        "41": {
+          "neural": {
+            "familiar": {
+              "works": 196,
+              "withheld": 0,
+              "complete": 196,
+              "available": 784
+            },
+            "contains_removed": {
+              "works": 60,
+              "withheld": 0,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 196,
+              "withheld": 0,
+              "complete": 196,
+              "available": 784
+            },
+            "contains_removed": {
+              "works": 60,
+              "withheld": 60,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "a14cf0c00cdb5e0d0c2f061a417250938e69d08fcb32fd792daaeaaef4e4795f"
+        }
+      }
+    }
+  },
+  "left_equal": {
+    "keys": [
+      1,
+      2,
+      3,
+      20,
+      22,
+      23,
+      40,
+      41,
+      43,
+      60,
+      61,
+      62
+    ],
+    "n": 281,
+    "novel": 119,
+    "raw": {
+      "contexts": 48,
+      "unseen_works": 119,
+      "seeds": {
+        "17": {
+          "neural": {
+            "familiar": {
+              "works": 137,
+              "withheld": 0,
+              "complete": 137,
+              "available": 548
+            },
+            "contains_removed": {
+              "works": 119,
+              "withheld": 0,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 137,
+              "withheld": 0,
+              "complete": 137,
+              "available": 548
+            },
+            "contains_removed": {
+              "works": 119,
+              "withheld": 119,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "a7ae7d3a8025532e4718d7bd2b051f0b45e6762f43df58410e90f110071196a3"
+        },
+        "29": {
+          "neural": {
+            "familiar": {
+              "works": 137,
+              "withheld": 0,
+              "complete": 137,
+              "available": 548
+            },
+            "contains_removed": {
+              "works": 119,
+              "withheld": 0,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 137,
+              "withheld": 0,
+              "complete": 137,
+              "available": 548
+            },
+            "contains_removed": {
+              "works": 119,
+              "withheld": 119,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "e184a7ce5065a6d26cc71910907396390133947d0b8032977a5d7c0a33b941bd"
+        },
+        "41": {
+          "neural": {
+            "familiar": {
+              "works": 137,
+              "withheld": 0,
+              "complete": 137,
+              "available": 548
+            },
+            "contains_removed": {
+              "works": 119,
+              "withheld": 0,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 137,
+              "withheld": 0,
+              "complete": 137,
+              "available": 548
+            },
+            "contains_removed": {
+              "works": 119,
+              "withheld": 119,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "fa44a76b85a638a615b44d5ee649703636917ad56112ef195af27991b873b3d4"
+        }
+      }
+    },
+    "renamed": {
+      "contexts": 12,
+      "unseen_works": 119,
+      "seeds": {
+        "17": {
+          "neural": {
+            "familiar": {
+              "works": 137,
+              "withheld": 0,
+              "complete": 137,
+              "available": 548
+            },
+            "contains_removed": {
+              "works": 119,
+              "withheld": 0,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 137,
+              "withheld": 0,
+              "complete": 137,
+              "available": 548
+            },
+            "contains_removed": {
+              "works": 119,
+              "withheld": 119,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "a1faca3bd3fba7015984ffc8f17e1a970599b05ee66efb3659405c19bd91fb46"
+        },
+        "29": {
+          "neural": {
+            "familiar": {
+              "works": 137,
+              "withheld": 0,
+              "complete": 137,
+              "available": 548
+            },
+            "contains_removed": {
+              "works": 119,
+              "withheld": 0,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 137,
+              "withheld": 0,
+              "complete": 137,
+              "available": 548
+            },
+            "contains_removed": {
+              "works": 119,
+              "withheld": 119,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "116de8005492b931f1adf2610a3297d825e5602515c1742383b4724183dc0421"
+        },
+        "41": {
+          "neural": {
+            "familiar": {
+              "works": 137,
+              "withheld": 0,
+              "complete": 137,
+              "available": 548
+            },
+            "contains_removed": {
+              "works": 119,
+              "withheld": 0,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 137,
+              "withheld": 0,
+              "complete": 137,
+              "available": 548
+            },
+            "contains_removed": {
+              "works": 119,
+              "withheld": 119,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "af46b2c37c8c282560974bb6d22529b8f04c569bdd2355ef202b9fc902a6b1dc"
+        }
+      }
+    }
+  },
+  "right_equal": {
+    "keys": [
+      5,
+      10,
+      15,
+      16,
+      26,
+      31,
+      32,
+      37,
+      47,
+      48,
+      53,
+      58
+    ],
+    "n": 305,
+    "novel": 122,
+    "raw": {
+      "contexts": 48,
+      "unseen_works": 122,
+      "seeds": {
+        "17": {
+          "neural": {
+            "familiar": {
+              "works": 134,
+              "withheld": 0,
+              "complete": 134,
+              "available": 536
+            },
+            "contains_removed": {
+              "works": 122,
+              "withheld": 0,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 134,
+              "withheld": 0,
+              "complete": 134,
+              "available": 536
+            },
+            "contains_removed": {
+              "works": 122,
+              "withheld": 122,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "036f42e9a248a7e04203b98e13186ffaee44dd668ff336fdaf4d2bf460c652bc"
+        },
+        "29": {
+          "neural": {
+            "familiar": {
+              "works": 134,
+              "withheld": 0,
+              "complete": 134,
+              "available": 536
+            },
+            "contains_removed": {
+              "works": 122,
+              "withheld": 0,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 134,
+              "withheld": 0,
+              "complete": 134,
+              "available": 536
+            },
+            "contains_removed": {
+              "works": 122,
+              "withheld": 122,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "f65532873478ac7507fff189217806c48ca46ac2be89377a3ca13562fc50b343"
+        },
+        "41": {
+          "neural": {
+            "familiar": {
+              "works": 134,
+              "withheld": 0,
+              "complete": 134,
+              "available": 536
+            },
+            "contains_removed": {
+              "works": 122,
+              "withheld": 0,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 134,
+              "withheld": 0,
+              "complete": 134,
+              "available": 536
+            },
+            "contains_removed": {
+              "works": 122,
+              "withheld": 122,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "40f0b58bf23e9a28a4ef03c06e65aeacc982662881fcdc9a542b720c01996fa4"
+        }
+      }
+    },
+    "renamed": {
+      "contexts": 12,
+      "unseen_works": 122,
+      "seeds": {
+        "17": {
+          "neural": {
+            "familiar": {
+              "works": 134,
+              "withheld": 0,
+              "complete": 134,
+              "available": 536
+            },
+            "contains_removed": {
+              "works": 122,
+              "withheld": 0,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 134,
+              "withheld": 0,
+              "complete": 134,
+              "available": 536
+            },
+            "contains_removed": {
+              "works": 122,
+              "withheld": 122,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "0f6904565e7070b7826201a38cd13d4af7d3d1d15d6ed6690ab1f0a6dd04d73e"
+        },
+        "29": {
+          "neural": {
+            "familiar": {
+              "works": 134,
+              "withheld": 0,
+              "complete": 134,
+              "available": 536
+            },
+            "contains_removed": {
+              "works": 122,
+              "withheld": 0,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 134,
+              "withheld": 0,
+              "complete": 134,
+              "available": 536
+            },
+            "contains_removed": {
+              "works": 122,
+              "withheld": 122,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "9850c8d88f19821bca5dcf87664ca526a8450b933e43568f638e569c9ff9ab2c"
+        },
+        "41": {
+          "neural": {
+            "familiar": {
+              "works": 134,
+              "withheld": 0,
+              "complete": 134,
+              "available": 536
+            },
+            "contains_removed": {
+              "works": 122,
+              "withheld": 0,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "lookup": {
+            "familiar": {
+              "works": 134,
+              "withheld": 0,
+              "complete": 134,
+              "available": 536
+            },
+            "contains_removed": {
+              "works": 122,
+              "withheld": 122,
+              "complete": 0,
+              "available": 0
+            }
+          },
+          "weight_sha256": "4e71611c61b6f55612a12ab3eaa904f5ba0ab27daca6eb73c77a6dc7c3db98b0"
+        }
+      }
+    }
+  }
+}

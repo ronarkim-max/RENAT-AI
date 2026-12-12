@@ -1,0 +1,1028 @@
+{
+  "train": 512,
+  "distinct_inputs": 64,
+  "removed": [
+    18,
+    39,
+    56,
+    13
+  ],
+  "reduced": 243,
+  "starts": [
+    1152,
+    1408
+  ],
+  "count_per_block": 128,
+  "steps": 1500,
+  "batch": 16,
+  "runs": {
+    "17": {
+      "lookup": {
+        "16": {
+          "contexts": 48,
+          "visits": 8,
+          "fit_ns": 2415800,
+          "sine": {
+            "familiar": {
+              "works": 124,
+              "withheld": 90,
+              "complete": 33,
+              "available": 134
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 95,
+              "complete": 25,
+              "available": 124
+            }
+          },
+          "stroke": {
+            "familiar": {
+              "works": 124,
+              "withheld": 90,
+              "complete": 33,
+              "available": 134
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 95,
+              "complete": 25,
+              "available": 124
+            }
+          }
+        },
+        "32": {
+          "contexts": 59,
+          "visits": 7,
+          "fit_ns": 5277400,
+          "sine": {
+            "familiar": {
+              "works": 124,
+              "withheld": 35,
+              "complete": 82,
+              "available": 342
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 35,
+              "complete": 79,
+              "available": 352
+            }
+          },
+          "stroke": {
+            "familiar": {
+              "works": 124,
+              "withheld": 35,
+              "complete": 82,
+              "available": 342
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 35,
+              "complete": 79,
+              "available": 352
+            }
+          }
+        },
+        "64": {
+          "contexts": 64,
+          "visits": 5,
+          "fit_ns": 7675300,
+          "sine": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "stroke": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          }
+        },
+        "128": {
+          "contexts": 64,
+          "visits": 5,
+          "fit_ns": 15034200,
+          "sine": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "stroke": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          }
+        },
+        "512": {
+          "contexts": 64,
+          "visits": 5,
+          "fit_ns": 72109400,
+          "sine": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "stroke": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          }
+        }
+      },
+      "neural": {
+        "full": {
+          "contexts": 64,
+          "train_ns": 744673600,
+          "weight_sha256": "565d7327b5f32e83c62867b1a1e7f998e142a1af520fb16a8f22ae6e3843d34c",
+          "sine": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "active": {
+            "groups": {
+              "cycle0": {
+                "reads": 327,
+                "correct": 256
+              },
+              "cycle1": {
+                "reads": 341,
+                "correct": 256
+              },
+              "cycle2": {
+                "reads": 356,
+                "correct": 256
+              },
+              "xor": {
+                "reads": 512,
+                "correct": 256
+              },
+              "bounded": {
+                "reads": 256,
+                "wrong": 135,
+                "contradiction": 121
+              },
+              "one_change": {
+                "reads": 328,
+                "wrong": 236,
+                "contradiction": 20
+              },
+              "independent": {
+                "reads": 322,
+                "contradiction": 104,
+                "wrong": 152
+              }
+            },
+            "counterexamples": {
+              "undetected_single_edits": 1977,
+              "correct_originals": 256
+            }
+          },
+          "budget_two": {
+            "correct": 1024,
+            "wrong": 0,
+            "abstain": 0,
+            "reads": 1536,
+            "predicted": 7680,
+            "packet_hits": 7680,
+            "max_reads": 2,
+            "distinct_passing": 899
+          },
+          "cost": {
+            "parameters": 1872,
+            "bytes": 14976,
+            "packed_bytes": 64,
+            "packed_sha256": "0d42c4f578628100a66581c2e4e270c0974c753bc444b3f4e4b85a6627f689b6",
+            "top1_equal": true,
+            "median_per_batch": {
+              "1": {
+                "dense_ns": 16200,
+                "packed_ns": 19400
+              },
+              "128": {
+                "dense_ns": 1019400,
+                "packed_ns": 37200
+              }
+            }
+          },
+          "stroke": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          }
+        },
+        "without_four": {
+          "contexts": 60,
+          "train_ns": 722729700,
+          "weight_sha256": "98b6c985f58c792a8b75cd343a04dd1bbe9f4e03001bcb5d606e594e4eb7d61e",
+          "sine": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 96,
+              "available": 434
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 0,
+              "available": 191
+            }
+          },
+          "stroke": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 96,
+              "available": 434
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 0,
+              "available": 191
+            }
+          }
+        },
+        "same_count": {
+          "contexts": 64,
+          "train_ns": 694102400,
+          "weight_sha256": "e6ea20353242aff2482f91ff0dedab32dfe3a5b5a273a3999c576408e38e2d42",
+          "sine": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "stroke": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          }
+        }
+      }
+    },
+    "29": {
+      "lookup": {
+        "16": {
+          "contexts": 48,
+          "visits": 8,
+          "fit_ns": 2665900,
+          "sine": {
+            "familiar": {
+              "works": 124,
+              "withheld": 90,
+              "complete": 34,
+              "available": 136
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 95,
+              "complete": 36,
+              "available": 146
+            }
+          },
+          "stroke": {
+            "familiar": {
+              "works": 124,
+              "withheld": 90,
+              "complete": 34,
+              "available": 136
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 95,
+              "complete": 36,
+              "available": 146
+            }
+          }
+        },
+        "32": {
+          "contexts": 59,
+          "visits": 7,
+          "fit_ns": 4386400,
+          "sine": {
+            "familiar": {
+              "works": 124,
+              "withheld": 35,
+              "complete": 89,
+              "available": 356
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 35,
+              "complete": 96,
+              "available": 386
+            }
+          },
+          "stroke": {
+            "familiar": {
+              "works": 124,
+              "withheld": 35,
+              "complete": 89,
+              "available": 356
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 35,
+              "complete": 96,
+              "available": 386
+            }
+          }
+        },
+        "64": {
+          "contexts": 64,
+          "visits": 5,
+          "fit_ns": 9666200,
+          "sine": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "stroke": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          }
+        },
+        "128": {
+          "contexts": 64,
+          "visits": 5,
+          "fit_ns": 14183500,
+          "sine": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "stroke": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          }
+        },
+        "512": {
+          "contexts": 64,
+          "visits": 5,
+          "fit_ns": 67385700,
+          "sine": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "stroke": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          }
+        }
+      },
+      "neural": {
+        "full": {
+          "contexts": 64,
+          "train_ns": 730018800,
+          "weight_sha256": "c4d932e886ca7143648a2c501b05760e6146f2b76532aaaff3558e58d1d53271",
+          "sine": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "active": {
+            "groups": {
+              "cycle0": {
+                "reads": 327,
+                "correct": 256
+              },
+              "cycle1": {
+                "reads": 341,
+                "correct": 256
+              },
+              "cycle2": {
+                "reads": 356,
+                "correct": 256
+              },
+              "xor": {
+                "reads": 512,
+                "correct": 256
+              },
+              "bounded": {
+                "reads": 256,
+                "wrong": 135,
+                "contradiction": 121
+              },
+              "one_change": {
+                "reads": 328,
+                "wrong": 236,
+                "contradiction": 20
+              },
+              "independent": {
+                "reads": 322,
+                "contradiction": 104,
+                "wrong": 152
+              }
+            },
+            "counterexamples": {
+              "undetected_single_edits": 1977,
+              "correct_originals": 256
+            }
+          },
+          "budget_two": {
+            "correct": 1024,
+            "wrong": 0,
+            "abstain": 0,
+            "reads": 1536,
+            "predicted": 7680,
+            "packet_hits": 7680,
+            "max_reads": 2,
+            "distinct_passing": 899
+          },
+          "cost": {
+            "parameters": 1872,
+            "bytes": 14976,
+            "packed_bytes": 64,
+            "packed_sha256": "b916a79f1070a199a444de8c52226debe6e3bd42d9b99abcdc0554f54864dabf",
+            "top1_equal": true,
+            "median_per_batch": {
+              "1": {
+                "dense_ns": 16100,
+                "packed_ns": 11100
+              },
+              "128": {
+                "dense_ns": 1440500,
+                "packed_ns": 26000
+              }
+            }
+          },
+          "stroke": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          }
+        },
+        "without_four": {
+          "contexts": 60,
+          "train_ns": 708958400,
+          "weight_sha256": "c314c3818e3cd657b78419c6016abca806680d93a3aee7f64ddaf19c315c5a35",
+          "sine": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 80,
+              "available": 423
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 0,
+              "available": 244
+            }
+          },
+          "stroke": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 80,
+              "available": 423
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 0,
+              "available": 244
+            }
+          }
+        },
+        "same_count": {
+          "contexts": 64,
+          "train_ns": 746651600,
+          "weight_sha256": "8980c0890ec40c80f3b4917e203ba1e645a8017f23f2c62c2224e8d511596a2f",
+          "sine": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "stroke": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          }
+        }
+      }
+    },
+    "41": {
+      "lookup": {
+        "16": {
+          "contexts": 48,
+          "visits": 8,
+          "fit_ns": 2845300,
+          "sine": {
+            "familiar": {
+              "works": 124,
+              "withheld": 90,
+              "complete": 29,
+              "available": 126
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 95,
+              "complete": 26,
+              "available": 126
+            }
+          },
+          "stroke": {
+            "familiar": {
+              "works": 124,
+              "withheld": 90,
+              "complete": 29,
+              "available": 126
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 95,
+              "complete": 26,
+              "available": 126
+            }
+          }
+        },
+        "32": {
+          "contexts": 59,
+          "visits": 7,
+          "fit_ns": 4560400,
+          "sine": {
+            "familiar": {
+              "works": 124,
+              "withheld": 35,
+              "complete": 82,
+              "available": 342
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 35,
+              "complete": 80,
+              "available": 354
+            }
+          },
+          "stroke": {
+            "familiar": {
+              "works": 124,
+              "withheld": 35,
+              "complete": 82,
+              "available": 342
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 35,
+              "complete": 80,
+              "available": 354
+            }
+          }
+        },
+        "64": {
+          "contexts": 64,
+          "visits": 5,
+          "fit_ns": 7852700,
+          "sine": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "stroke": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          }
+        },
+        "128": {
+          "contexts": 64,
+          "visits": 5,
+          "fit_ns": 16551400,
+          "sine": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "stroke": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          }
+        },
+        "512": {
+          "contexts": 64,
+          "visits": 5,
+          "fit_ns": 64422900,
+          "sine": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "stroke": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          }
+        }
+      },
+      "neural": {
+        "full": {
+          "contexts": 64,
+          "train_ns": 726399200,
+          "weight_sha256": "afcbe94f9de08614b45ef200bf123a8085a5f8d4b405444914d11e5dad7d35c5",
+          "sine": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "active": {
+            "groups": {
+              "cycle0": {
+                "reads": 327,
+                "correct": 256
+              },
+              "cycle1": {
+                "reads": 341,
+                "correct": 256
+              },
+              "cycle2": {
+                "reads": 356,
+                "correct": 256
+              },
+              "xor": {
+                "reads": 512,
+                "correct": 256
+              },
+              "bounded": {
+                "reads": 256,
+                "wrong": 135,
+                "contradiction": 121
+              },
+              "one_change": {
+                "reads": 328,
+                "wrong": 236,
+                "contradiction": 20
+              },
+              "independent": {
+                "reads": 322,
+                "contradiction": 104,
+                "wrong": 152
+              }
+            },
+            "counterexamples": {
+              "undetected_single_edits": 1977,
+              "correct_originals": 256
+            }
+          },
+          "budget_two": {
+            "correct": 1024,
+            "wrong": 0,
+            "abstain": 0,
+            "reads": 1536,
+            "predicted": 7680,
+            "packet_hits": 7680,
+            "max_reads": 2,
+            "distinct_passing": 899
+          },
+          "cost": {
+            "parameters": 1872,
+            "bytes": 14976,
+            "packed_bytes": 64,
+            "packed_sha256": "a04d0948d4bcba0c668a412599d2bcb015a5111bf9a71573c816ff807dc98e51",
+            "top1_equal": true,
+            "median_per_batch": {
+              "1": {
+                "dense_ns": 16900,
+                "packed_ns": 11800
+              },
+              "128": {
+                "dense_ns": 1314100,
+                "packed_ns": 24200
+              }
+            }
+          },
+          "stroke": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          }
+        },
+        "without_four": {
+          "contexts": 60,
+          "train_ns": 735143400,
+          "weight_sha256": "7e4cbfbe4e619eeb7553edd9b7c4c1e598243d149e0dc9f33fe3d3b73510ea93",
+          "sine": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 103,
+              "available": 454
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 0,
+              "available": 231
+            }
+          },
+          "stroke": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 103,
+              "available": 454
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 0,
+              "available": 231
+            }
+          }
+        },
+        "same_count": {
+          "contexts": 64,
+          "train_ns": 727170900,
+          "weight_sha256": "aa292015fcf019ab54caa320835f83c6a610a02413a744eeb3b2be279a88810b",
+          "sine": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          },
+          "stroke": {
+            "familiar": {
+              "works": 124,
+              "withheld": 0,
+              "complete": 124,
+              "available": 496
+            },
+            "contains_removed": {
+              "works": 132,
+              "withheld": 0,
+              "complete": 132,
+              "available": 528
+            }
+          }
+        }
+      }
+    }
+  }
+}

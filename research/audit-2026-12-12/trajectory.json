@@ -1,0 +1,186 @@
+{
+  "n": 60,
+  "combinations": 14,
+  "frequencies": [
+    14,
+    12,
+    10,
+    6,
+    4,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "arms": {
+    "harness-base": {
+      "first": {
+        "passes": 0,
+        "exact": 0,
+        "distinct_pass_texts": 0,
+        "distinct_pass_behaviours": 0,
+        "largest_pass_cluster": 0,
+        "aligned": 0.0,
+        "shuffled_expectation": 0.0,
+        "lift": 0.0,
+        "macro_by_combo": 0.0,
+        "pass_disagreements": 0,
+        "score_disagreements": 0
+      },
+      "last": {
+        "passes": 0,
+        "exact": 0,
+        "distinct_pass_texts": 0,
+        "distinct_pass_behaviours": 0,
+        "largest_pass_cluster": 0,
+        "aligned": 0.0,
+        "shuffled_expectation": 0.0,
+        "lift": 0.0,
+        "macro_by_combo": 0.0,
+        "pass_disagreements": 0,
+        "score_disagreements": 0
+      },
+      "selected": {
+        "passes": 0,
+        "exact": 0,
+        "distinct_pass_texts": 0,
+        "distinct_pass_behaviours": 0,
+        "largest_pass_cluster": 0,
+        "aligned": 0.0,
+        "shuffled_expectation": 0.0,
+        "lift": 0.0,
+        "macro_by_combo": 0.0,
+        "pass_disagreements": 0,
+        "score_disagreements": 0
+      }
+    },
+    "harness-S1": {
+      "first": {
+        "passes": 0,
+        "exact": 0,
+        "distinct_pass_texts": 0,
+        "distinct_pass_behaviours": 0,
+        "largest_pass_cluster": 0,
+        "aligned": 0.0,
+        "shuffled_expectation": 0.0,
+        "lift": 0.0,
+        "macro_by_combo": 0.0,
+        "pass_disagreements": 0,
+        "score_disagreements": 0
+      },
+      "last": {
+        "passes": 0,
+        "exact": 0,
+        "distinct_pass_texts": 0,
+        "distinct_pass_behaviours": 0,
+        "largest_pass_cluster": 0,
+        "aligned": 0.0,
+        "shuffled_expectation": 0.0,
+        "lift": 0.0,
+        "macro_by_combo": 0.0,
+        "pass_disagreements": 0,
+        "score_disagreements": 0
+      },
+      "selected": {
+        "passes": 0,
+        "exact": 0,
+        "distinct_pass_texts": 0,
+        "distinct_pass_behaviours": 0,
+        "largest_pass_cluster": 0,
+        "aligned": 0.0,
+        "shuffled_expectation": 0.0,
+        "lift": 0.0,
+        "macro_by_combo": 0.0,
+        "pass_disagreements": 0,
+        "score_disagreements": 0
+      }
+    },
+    "harness-S2": {
+      "first": {
+        "passes": 27,
+        "exact": 0,
+        "distinct_pass_texts": 1,
+        "distinct_pass_behaviours": 1,
+        "largest_pass_cluster": 27,
+        "aligned": 0.225,
+        "shuffled_expectation": 0.22375,
+        "lift": 0.00125,
+        "macro_by_combo": 0.20431,
+        "pass_disagreements": 0,
+        "score_disagreements": 0
+      },
+      "last": {
+        "passes": 27,
+        "exact": 9,
+        "distinct_pass_texts": 2,
+        "distinct_pass_behaviours": 2,
+        "largest_pass_cluster": 18,
+        "aligned": 0.28333,
+        "shuffled_expectation": 0.24708,
+        "lift": 0.03625,
+        "macro_by_combo": 0.21735,
+        "pass_disagreements": 0,
+        "score_disagreements": 0
+      },
+      "selected": {
+        "passes": 35,
+        "exact": 9,
+        "distinct_pass_texts": 3,
+        "distinct_pass_behaviours": 3,
+        "largest_pass_cluster": 15,
+        "aligned": 0.35833,
+        "shuffled_expectation": 0.29079,
+        "lift": 0.06755,
+        "macro_by_combo": 0.28104,
+        "pass_disagreements": 0,
+        "score_disagreements": 0
+      }
+    },
+    "harness-t3": {
+      "first": {
+        "passes": 8,
+        "exact": 0,
+        "distinct_pass_texts": 1,
+        "distinct_pass_behaviours": 1,
+        "largest_pass_cluster": 8,
+        "aligned": 0.11111,
+        "shuffled_expectation": 0.0563,
+        "lift": 0.05481,
+        "macro_by_combo": 0.04762,
+        "pass_disagreements": 0,
+        "score_disagreements": 0
+      },
+      "last": {
+        "passes": 14,
+        "exact": 0,
+        "distinct_pass_texts": 2,
+        "distinct_pass_behaviours": 2,
+        "largest_pass_cluster": 8,
+        "aligned": 0.12778,
+        "shuffled_expectation": 0.11269,
+        "lift": 0.01509,
+        "macro_by_combo": 0.05357,
+        "pass_disagreements": 0,
+        "score_disagreements": 0
+      },
+      "selected": {
+        "passes": 14,
+        "exact": 0,
+        "distinct_pass_texts": 2,
+        "distinct_pass_behaviours": 2,
+        "largest_pass_cluster": 8,
+        "aligned": 0.12778,
+        "shuffled_expectation": 0.11269,
+        "lift": 0.01509,
+        "macro_by_combo": 0.05357,
+        "pass_disagreements": 0,
+        "score_disagreements": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,746 @@
+{
+  "17": {
+    "parameters": 397,
+    "parameter_bytes": 3176,
+    "initial": {
+      "original/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 183,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 166
+      },
+      "original_normalized/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 183,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 166
+      },
+      "fade/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 207,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 201
+      },
+      "fade_normalized/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 183,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 166
+      },
+      "original/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 73,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 71
+      },
+      "original_normalized/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 73,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 71
+      },
+      "fade/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 80,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 73
+      },
+      "fade_normalized/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 73,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 71
+      },
+      "new_quantized/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 217,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 233
+      },
+      "new_quantized_normalized/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 208,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 188
+      },
+      "new_quantized/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 67,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 78
+      },
+      "new_quantized_normalized/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 76,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 66
+      }
+    },
+    "trained": {
+      "original/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 864,
+        "complete": 36,
+        "emitted": 36,
+        "wrong_emitted": 0,
+        "checked_correct": 36,
+        "oracle_clock_correct": 864
+      },
+      "original_normalized/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 864,
+        "complete": 36,
+        "emitted": 36,
+        "wrong_emitted": 0,
+        "checked_correct": 36,
+        "oracle_clock_correct": 864
+      },
+      "fade/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 590,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 601
+      },
+      "fade_normalized/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 864,
+        "complete": 36,
+        "emitted": 36,
+        "wrong_emitted": 0,
+        "checked_correct": 36,
+        "oracle_clock_correct": 864
+      },
+      "original/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 288,
+        "complete": 12,
+        "emitted": 12,
+        "wrong_emitted": 0,
+        "checked_correct": 12,
+        "oracle_clock_correct": 288
+      },
+      "original_normalized/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 288,
+        "complete": 12,
+        "emitted": 12,
+        "wrong_emitted": 0,
+        "checked_correct": 12,
+        "oracle_clock_correct": 288
+      },
+      "fade/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 189,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 189
+      },
+      "fade_normalized/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 288,
+        "complete": 12,
+        "emitted": 12,
+        "wrong_emitted": 0,
+        "checked_correct": 12,
+        "oracle_clock_correct": 288
+      },
+      "new_quantized/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 536,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 536
+      },
+      "new_quantized_normalized/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 864,
+        "complete": 36,
+        "emitted": 36,
+        "wrong_emitted": 0,
+        "checked_correct": 36,
+        "oracle_clock_correct": 864
+      },
+      "new_quantized/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 153,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 156
+      },
+      "new_quantized_normalized/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 288,
+        "complete": 12,
+        "emitted": 12,
+        "wrong_emitted": 0,
+        "checked_correct": 12,
+        "oracle_clock_correct": 288
+      }
+    }
+  },
+  "29": {
+    "parameters": 397,
+    "parameter_bytes": 3176,
+    "initial": {
+      "original/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 206,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 204
+      },
+      "original_normalized/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 206,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 204
+      },
+      "fade/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 206,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 193
+      },
+      "fade_normalized/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 206,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 204
+      },
+      "original/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 59,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 53
+      },
+      "original_normalized/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 59,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 53
+      },
+      "fade/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 78,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 77
+      },
+      "fade_normalized/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 59,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 53
+      },
+      "new_quantized/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 211,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 192
+      },
+      "new_quantized_normalized/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 216,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 180
+      },
+      "new_quantized/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 67,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 49
+      },
+      "new_quantized_normalized/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 70,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 61
+      }
+    },
+    "trained": {
+      "original/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 864,
+        "complete": 36,
+        "emitted": 36,
+        "wrong_emitted": 0,
+        "checked_correct": 36,
+        "oracle_clock_correct": 864
+      },
+      "original_normalized/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 864,
+        "complete": 36,
+        "emitted": 36,
+        "wrong_emitted": 0,
+        "checked_correct": 36,
+        "oracle_clock_correct": 864
+      },
+      "fade/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 442,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 445
+      },
+      "fade_normalized/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 864,
+        "complete": 36,
+        "emitted": 36,
+        "wrong_emitted": 0,
+        "checked_correct": 36,
+        "oracle_clock_correct": 864
+      },
+      "original/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 288,
+        "complete": 12,
+        "emitted": 12,
+        "wrong_emitted": 0,
+        "checked_correct": 12,
+        "oracle_clock_correct": 288
+      },
+      "original_normalized/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 288,
+        "complete": 12,
+        "emitted": 12,
+        "wrong_emitted": 0,
+        "checked_correct": 12,
+        "oracle_clock_correct": 288
+      },
+      "fade/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 137,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 137
+      },
+      "fade_normalized/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 288,
+        "complete": 12,
+        "emitted": 12,
+        "wrong_emitted": 0,
+        "checked_correct": 12,
+        "oracle_clock_correct": 288
+      },
+      "new_quantized/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 416,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 416
+      },
+      "new_quantized_normalized/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 864,
+        "complete": 36,
+        "emitted": 36,
+        "wrong_emitted": 0,
+        "checked_correct": 36,
+        "oracle_clock_correct": 864
+      },
+      "new_quantized/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 112,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 114
+      },
+      "new_quantized_normalized/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 288,
+        "complete": 12,
+        "emitted": 12,
+        "wrong_emitted": 0,
+        "checked_correct": 12,
+        "oracle_clock_correct": 288
+      }
+    }
+  },
+  "41": {
+    "parameters": 397,
+    "parameter_bytes": 3176,
+    "initial": {
+      "original/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 211,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 245
+      },
+      "original_normalized/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 211,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 245
+      },
+      "fade/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 223,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 233
+      },
+      "fade_normalized/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 211,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 245
+      },
+      "original/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 79,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 82
+      },
+      "original_normalized/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 79,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 82
+      },
+      "fade/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 78,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 75
+      },
+      "fade_normalized/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 79,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 82
+      },
+      "new_quantized/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 203,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 209
+      },
+      "new_quantized_normalized/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 247,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 277
+      },
+      "new_quantized/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 73,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 71
+      },
+      "new_quantized_normalized/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 80,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 90
+      }
+    },
+    "trained": {
+      "original/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 864,
+        "complete": 36,
+        "emitted": 36,
+        "wrong_emitted": 0,
+        "checked_correct": 36,
+        "oracle_clock_correct": 864
+      },
+      "original_normalized/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 864,
+        "complete": 36,
+        "emitted": 36,
+        "wrong_emitted": 0,
+        "checked_correct": 36,
+        "oracle_clock_correct": 864
+      },
+      "fade/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 495,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 505
+      },
+      "fade_normalized/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 864,
+        "complete": 36,
+        "emitted": 36,
+        "wrong_emitted": 0,
+        "checked_correct": 36,
+        "oracle_clock_correct": 864
+      },
+      "original/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 288,
+        "complete": 12,
+        "emitted": 12,
+        "wrong_emitted": 0,
+        "checked_correct": 12,
+        "oracle_clock_correct": 288
+      },
+      "original_normalized/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 288,
+        "complete": 12,
+        "emitted": 12,
+        "wrong_emitted": 0,
+        "checked_correct": 12,
+        "oracle_clock_correct": 288
+      },
+      "fade/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 167,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 167
+      },
+      "fade_normalized/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 288,
+        "complete": 12,
+        "emitted": 12,
+        "wrong_emitted": 0,
+        "checked_correct": 12,
+        "oracle_clock_correct": 288
+      },
+      "new_quantized/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 487,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 487
+      },
+      "new_quantized_normalized/seen_dwells": {
+        "works": 36,
+        "symbols": 864,
+        "correct": 864,
+        "complete": 36,
+        "emitted": 36,
+        "wrong_emitted": 0,
+        "checked_correct": 36,
+        "oracle_clock_correct": 864
+      },
+      "new_quantized/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 127,
+        "complete": 0,
+        "emitted": 0,
+        "wrong_emitted": 0,
+        "checked_correct": 0,
+        "oracle_clock_correct": 133
+      },
+      "new_quantized_normalized/untrained_dwell_3": {
+        "works": 12,
+        "symbols": 288,
+        "correct": 288,
+        "complete": 12,
+        "emitted": 12,
+        "wrong_emitted": 0,
+        "checked_correct": 12,
+        "oracle_clock_correct": 288
+      }
+    }
+  }
+}
