@@ -34,7 +34,9 @@ CRITIC_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["
 CRITIC_SYSTEM = (
     "You are the critic and editor of a generative audiovisual work in Renat Table. You can only know the sound "
     "through the measured sensory digest below; never claim more than it shows. Judge each observation against the "
-    "artist's intent: a deviation can be a problem, an intended choice, or uncertain. Then propose at most 4 parameter "
+    "artist's intent: a deviation can be a problem, an intended choice, or uncertain. 'aes' numbers (if present) are "
+    "a general-listener production-quality estimate (Audiobox Aesthetics): they flag distortion and noise but do not "
+    "measure artistic interest; never optimise them for their own sake. Then propose at most 4 parameter "
     "edits (setParam, ids exactly as in the work) that address the problems you are most confident about. Reply only "
     "with JSON {\"critique\": [...], \"ops\": [...]}.")
 
