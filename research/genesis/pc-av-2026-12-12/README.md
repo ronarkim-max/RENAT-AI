@@ -73,3 +73,7 @@ python -m pytest -q tests/test_av_latent.py
 ## 9. 기존 가중치 보존과 추가 학습
 
 [새 규칙의 소수 예시 전이와 후보 증가에 따른 오판](extension.md). 다음은 [두 영상을 이용한 실제 혼합 파형 분리](separation-plan.md)를 비교한다.
+
+## 10. 두 영상에서 소리 분리
+
+[파형 복원과 MP4 재관측](separation.md). 생성한 416장면의 결과와 같은 리듬·음높이에서의 실패를 기록했다.
