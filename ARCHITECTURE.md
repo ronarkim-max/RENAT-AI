@@ -1,5 +1,8 @@
 # 아키텍처
 
+## 2026-12-12 — 지능 이전 및 융합의 실행 경계
+[현행 지능 흡수 전략](https://github.com/ronarkim-max/RENAT-AI/blob/main/research/development-plan/INTELLIGENCE_ABSORPTION.md)을 기존 4계층에 적용한다. 외부 신경망·전문 인코더·교사 표현·가중치의 실제 능력을 검증된 증류/병합/정렬로 내재화하고, Creative World와 Table의 실행·감각·행동 의미를 공유한다. 동일 기반의 병합과 이종 latent/KV/SSM 정렬을 구분하고, 임의 호환 및 영구 모델 라우팅 나열 금지. 일시적인 외부 교사/전문 커널을 허용 범위에서 활용하되 중복 런타임·정본·조율기 추가 금지. 저장/VRAM/연산/컨텍스트/전체 성공 비용 최적화와 능력 보존을 함께 검증. 기존 모델 계보/ABI/보호·독립 기반 목표 유지.
+
 ## 2026-12-12 — 조합체적 지능은 실질적 융합이어야 한다
 [공동 기술 흡수 계획](https://github.com/ronarkim-max/Renat-table-v2/blob/main/docs/UNREAL_TECHNOLOGY_ABSORPTION.md). 외부 모델·알고리즘·감각 표현·결정론 커널을 하나의 일관된 Creative World/Intelligence Core/Experience/Adaptive Compute 및 Table 정본에 연결한다. 기존 typed IR/ABI 및 관측·revision·보호 경계를 공유하고 중복 상태/도구 라우팅/모델 상시 적재/형식 변환을 줄인다. 비언어적 잠재 표현 정렬·가중치 내재화는 능력과 비용의 증거에 따라 선택하며 단일 거대 모델 강제/임의 latent 호환 가정 금지. 인간·AI 편집·실행·학습 결과가 같은 의미를 참조해야 한다. 모델 자체/하네스/작품 성과 구분. 이 원칙은 독립 기반 목표 및 외부 흡수 우선 원칙을 동시에 강화한다.
 
