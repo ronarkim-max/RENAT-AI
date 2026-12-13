@@ -75,6 +75,7 @@ def run_work(seed, m, norm, rbudget, rng):
         pb = M.predict(m, norm, [(seed, g, [], None)])[0]
         for name, (feat, sign, cons) in TARGETS.items():
             fi = FI[feat]
+            bl = M.label(base)  # model space (level clipped, brightness in octaves)
             log, R_ops, R_y = [], [], []
             for rd in range(3):
                 C = [rand_ops(ctrls, rng) for _ in range(3000)]
@@ -82,22 +83,22 @@ def run_work(seed, m, norm, rbudget, rng):
                     okl = [e for e in log if e["ok"]] or log
                     bo = max(okl, key=lambda e: e["gain"])["ops"]
                     C += [local_ops(bo, ctrls, rng) for _ in range(1000)]
-                P = M.predict(m, norm, [(seed, g, ops, None) for ops in C]) - pb + np.array([base[f] for f in M.FEATS])
+                P = M.predict(m, norm, [(seed, g, ops, None) for ops in C]) - pb + bl
                 if len(R_ops) >= 4:  # residual correction from this work's own renders (GNN prior + trees)
                     from sklearn.ensemble import ExtraTreesRegressor
                     Xr = np.stack([M.bag_vec(g, o) for o in R_ops])
-                    Pr = M.predict(m, norm, [(seed, g, o, None) for o in R_ops]) - pb + np.array([base[f] for f in M.FEATS])
+                    Pr = M.predict(m, norm, [(seed, g, o, None) for o in R_ops]) - pb + bl
                     et = ExtraTreesRegressor(n_estimators=200, min_samples_leaf=2, random_state=0).fit(Xr, np.stack(R_y) - Pr)
                     P = P + et.predict(np.stack([M.bag_vec(g, o) for o in C]))
                 ok = np.ones(len(C), bool)
                 for c, lim in cons.items():
-                    ok &= np.abs(P[:, FI[c]] - base[c]) <= lim
-                score = np.where(ok, sign * (P[:, fi] - base[feat]), -np.inf)
+                    ok &= np.abs(P[:, FI[c]] - bl[FI[c]]) <= lim
+                score = np.where(ok, sign * (P[:, fi] - bl[fi]), -np.inf)
                 for i in np.argsort(-score)[:4]:
                     s, _ = D.render(w, C[i])
                     gn, okc = gain(s, base, feat, sign, cons)
                     log.append({"round": rd, "ops": C[i], "pred": round(float(score[i]), 4), "gain": round(gn, 4), "ok": okc})
-                    R_ops.append(C[i]); R_y.append(np.array([s[f] for f in M.FEATS]))
+                    R_ops.append(C[i]); R_y.append(M.label(s))
             okl = [e for e in log if e["ok"]]
             rnd = [gain(r["sound"], base, feat, sign, cons) for r in out["random"]]
             rnd12 = [x for x, okc in rnd[:12] if okc]

@@ -41,11 +41,12 @@ def plan_one(m, norm, seed, g, ctrls, base, intent, rng, n=3000, kmax=3):
     feat, sign, cons, _, _ = INTENTS[intent]
     C = [PL.rand_ops(ctrls, rng, kmax) for _ in range(n)]
     pb = M.predict(m, norm, [(seed, g, [], None)])[0]
-    P = M.predict(m, norm, [(seed, g, o, None) for o in C]) - pb + np.array([base[f] for f in M.FEATS])
+    bl = M.label(base)  # model space (level clipped, brightness in octaves)
+    P = M.predict(m, norm, [(seed, g, o, None) for o in C]) - pb + bl
     ok = np.ones(len(C), bool)
     for c, lim in cons.items():
-        ok &= np.abs(P[:, FI[c]] - base[c]) <= lim * 0.8  # margin
-    score = np.where(ok, sign * (P[:, FI[feat]] - base[feat]), -np.inf)
+        ok &= np.abs(P[:, FI[c]] - bl[FI[c]]) <= lim * 0.8  # margin
+    score = np.where(ok, sign * (P[:, FI[feat]] - bl[FI[feat]]), -np.inf)
     return [C[i] for i in np.argsort(-score)[:2]]
 
 

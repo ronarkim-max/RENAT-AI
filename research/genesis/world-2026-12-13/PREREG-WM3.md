@@ -1,0 +1,36 @@
+# WM-3 pre-registration: internalizing world-model planning into the RENAT policy network (12-13 18:00, before measurement)
+
+## Why
+- User directive (12-13 17:24): do not settle for permanently patching a weak network with external algorithms. Internalize what the world model and search find (knowledge, judgement, causality) into the network itself.
+- External evidence:
+  - Expert iteration / AlphaZero-style search distillation (search = policy improvement, SFT = distillation).
+  - MCTS + ORPO internalization in creative generation (2025).
+  - Amortized synthesis through a differentiable surrogate (NeurIPS 2021) as the follow-up variant.
+
+## Procedure (`scripts/wm3_build.py`)
+1. **Teacher data:**
+   - On fresh procedural works (seeds 5000–5399, disjoint from WM-2 training and test), the WM-2 graph world model plans an edit for each of 6 natural-language intents: more / less level movement, brighter / darker, wider, rising brightness, each with a level constraint.
+   - Up to 2 candidates of ≤ 3 parameters per intent. **Each is verified with one real Table render.**
+   - Only verified successes become SFT rows: (work digest + intent → ops).
+   - Success = constraint met and gain ≥ threshold: level movement 1 dB, brightness 150 Hz, width 0.02, rising brightness 0.1 oct.
+2. **Student:** QLoRA on Qwen3.5-4B starting from the base (to avoid mixing with T1c alignment), with the 3761 recipe.
+3. **Test:**
+   - 30 unseen works (seeds 6000–6029) × 6 intents = 180 items.
+   - The policy answers one shot through the allowlisted `obs-edit` subcommand (condition G, digest).
+   - Each answer is scored by one Table render.
+
+## Comparisons (same items)
+- Base 4B (same prompt).
+- Student (WM-3).
+- Planner itself (GNN, one render).
+- Random single edit.
+
+## Verdict (fixed now)
+- **Internalization confirmed:** student success rate ≥ 2× base **and** ≥ 70% of the planner's success rate, with paired McNemar p < 0.05 against base.
+- **Partial:** student beats base (p < 0.05) but is < 70% of the planner.
+- **Rejected:** student ≤ base.
+
+## Integrity
+- No locked evaluation material is used.
+- Teacher labels are verified by the Table only.
+- The student's weights are RENAT-trained; the planner is RENAT's own GNN.

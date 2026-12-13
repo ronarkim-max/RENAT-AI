@@ -110,12 +110,26 @@ def load(path):
     return rows
 
 
+def label(sound):
+    """Model space: level clipped at -80 dB (silent works otherwise give -240 outliers), brightness in octaves (log2 Hz)."""
+    y = [sound[f] for f in FEATS]
+    y[FEATS.index("level_db")] = max(y[FEATS.index("level_db")], -80.0)
+    y[FEATS.index("bright_hz")] = math.log2(max(y[FEATS.index("bright_hz")], 20.0))
+    return np.array(y, dtype=np.float32)
+
+
+def unlabel(y):
+    y = np.array(y, dtype=np.float64).copy()
+    y[..., FEATS.index("bright_hz")] = 2.0 ** y[..., FEATS.index("bright_hz")]
+    return y
+
+
 def samples(rows):
     S = []
     for r in rows:
         for x in r["renders"]:
             if "sound" in x:
-                S.append((r["seed"], r["graph"], x["ops"], np.array([x["sound"][f] for f in FEATS], dtype=np.float32)))
+                S.append((r["seed"], r["graph"], x["ops"], label(x["sound"])))
     return S
 
 
@@ -145,16 +159,31 @@ def train(path, out, cut=1480, epochs=300, seed=0):
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, epochs)
     ym, ys = torch.tensor(norm["ym"]), torch.tensor(norm["ys"])
     # pre-collate batches once (CPU)
-    bs = 64
+    # batches are whole works (base + its edits) so an auxiliary loss can target the causal deltas f(G')-f(G) directly
+    works = {}
+    for i, sm in enumerate(S):
+        works.setdefault(sm[0], []).append(i)
+    wk = list(works)
+    bw = 16
     for ep in range(epochs):
-        perm = np.random.permutation(len(S))
+        perm = np.random.permutation(len(wk))
         tot = 0.0
         model.train()
-        for i in range(0, len(S), bs):
-            items = [S[j] for j in perm[i:i + bs]]
+        for i in range(0, len(wk), bw):
+            idx = [j for w_ in perm[i:i + bw] for j in works[wk[w_]]]
+            items = [S[j] for j in idx]
             X, E, o, b, nb = collate(items, norm)
             y = (torch.tensor(np.stack([it[3] for it in items])) - ym) / ys
-            loss = nn.functional.smooth_l1_loss(model(X, E, o, b, nb), y)
+            p = model(X, E, o, b, nb)
+            loss = nn.functional.smooth_l1_loss(p, y)
+            base_pos = {}
+            for k_, it in enumerate(items):
+                if not it[2]:
+                    base_pos[it[0]] = k_
+            pa = [k_ for k_, it in enumerate(items) if it[2] and it[0] in base_pos]
+            if pa:
+                pb_ = [base_pos[items[k_][0]] for k_ in pa]
+                loss = loss + DELTA_W * nn.functional.smooth_l1_loss(p[pa] - p[pb_], y[pa] - y[pb_])
             opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(model.parameters(), 1.0); opt.step()
             tot += loss.item() * len(items)
         sched.step()
@@ -180,7 +209,8 @@ def predict(m, norm, items):
     return np.concatenate(P)
 
 
-THR = {"level_db": 0.5, "level_range_db": 0.3, "bright_hz": 50.0, "events_per_s": 0.1, "lr_corr": 0.005, "level_slope_db": 0.3, "bright_slope_oct": 0.05}
+DELTA_W = 2.0  # weight of the causal-delta loss (prereg: model G)
+THR = {"level_db": 0.5, "level_range_db": 0.3, "bright_hz": 0.05, "events_per_s": 0.1, "lr_corr": 0.005, "level_slope_db": 0.3, "bright_slope_oct": 0.05}
 
 
 def r2(p, y):
