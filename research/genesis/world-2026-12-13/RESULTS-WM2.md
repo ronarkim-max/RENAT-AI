@@ -37,3 +37,22 @@ Data:
 - Cause and next step (WM-2b, pre-registered, data collection in progress):
   - Width, level movement and slow trends depend on the dynamics of modulation chains, and global summary labels supervise them too weakly.
   - **Use the per-node output signals that one Table render returns (`render_nodes.ts`) as dense supervision.**
+
+## WM-2b: dense node-level supervision ablation (12-13 23:00, same 600 works / split / 150 epochs / seed)
+
+| | level R² | level-range R² | brightness R² | Δ sign: level / range / brightness / events |
+|---|---|---|---|---|
+| G (no node loss) | −0.001 | −0.035 | 0.640 | 0.718 / 0.600 / 0.667 / 0.550 |
+| G+N (node loss) | 0.084 | 0.191 | 0.592 | **0.795** / 0.525 / 0.642 / 0.556 |
+
+- **Pre-registered verdict: rejected.**
+  - Δ sign improved on 2 of 4 features (level, events); 3 were required.
+  - Mean absolute R² is lower because of a brightness-slope outlier.
+- Absolute R² for level and level range did improve (+0.09 / +0.23), so node supervision carries signal about levels.
+- Lesson:
+  - A single global readout and a node loss are not enough at this scale (600 works).
+  - Next candidates: (a) sign / ranking loss over pairs instead of regression; (b) node signals as temporal sequences (windowed features) instead of scalars; (c) more works.
+- Opportunity-cost judgement:
+  - The cross-work world model (WM-2 line) has not reached a leap.
+  - The **per-work map + active search (WM-1b, a confirmed leap)** is the immediately usable causal engine, and Gemma-4-E4B (causal graph 0.985) reaches that layer through intent.
+  - The next cycle's priority moves to fusion and connection.
