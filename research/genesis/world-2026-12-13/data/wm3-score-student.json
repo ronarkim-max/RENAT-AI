@@ -1,0 +1,9 @@
+{
+ "out/student/w{seed}.json": {
+  "n": 180,
+  "valid": 180,
+  "success": 3,
+  "success_rate": 0.017,
+  "mean_norm_gain": -0.391
+ }
+}

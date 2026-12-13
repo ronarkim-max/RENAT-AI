@@ -1,0 +1,30 @@
+{
+ "planner": {
+  "n": 180,
+  "valid": 180,
+  "success": 20,
+  "success_rate": 0.111,
+  "mean_norm_gain": 1.016
+ },
+ "random": {
+  "n": 180,
+  "valid": 180,
+  "success": 4,
+  "success_rate": 0.022,
+  "mean_norm_gain": -0.592
+ },
+ "out/qwen4b/w{seed}.json": {
+  "n": 180,
+  "valid": 180,
+  "success": 1,
+  "success_rate": 0.006,
+  "mean_norm_gain": 0.274
+ },
+ "out/gemma4/w{seed}.json": {
+  "n": 180,
+  "valid": 180,
+  "success": 3,
+  "success_rate": 0.017,
+  "mean_norm_gain": -0.127
+ }
+}
