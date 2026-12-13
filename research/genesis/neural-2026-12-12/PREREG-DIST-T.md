@@ -27,3 +27,10 @@
 - **Harness internalization confirmed:** S-9T or S-4T beats T1c on D by ≥ +0.05 with a CI that excludes 0.
 - **If neither holds:** record that small-scale distillation (≤168 examples) gives no gain. Next candidates are larger scale (more dev cases, k=8) or another teacher (a stronger open model).
 - Report D, T, valid rate and quality-given-valid separately.
+
+## Execution note (12-13 10:50, before training)
+- 9B sampling 4023 stopped at the runner's 2 h limit: 183 rows (45 complete cases).
+- Partial comparison on those 45 cases:
+  - 9B+T: valid 78/180, 51 samples ≥ 0.5, across 22 cases, mean 0.264.
+  - 4B+T: valid 62/180, 33 samples ≥ 0.5, across 18 cases, mean 0.180.
+- The remaining 39 cases are being sampled in two parts (4041–4042), each under the limit. Data selection and training follow the original rules once all 84 cases are in (no protocol change).
