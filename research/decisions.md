@@ -98,3 +98,5 @@ GPT(Paseo) 총괄·Claude Code 개발 체제 전환을 위해 [HANDOFF.md](../HA
 - 전송한 세트는 EXPOSED.md에 기록하고, 오염된 것으로 간주한다. 승격 판정은 sealed P1만 쓴다.
 - Codex 허용량은 사용자의 Codex 병렬 작업과 공유되므로 작게 시작한다. 실행은 GPU 대기열과 분리한다(detached).
 - 설계: RENAT-AI `research/genesis/frontier-2026-12-12/PLAN.md`.
+| 12-13 | Table causal editing moves from LLM reasoning to world model + active search (WM-1b adopted) | Measured 6–68× over single edit, 9/12 over equal-budget random; LLM limited to stating intent |
+| 12-13 | Stop law-SFT / diversity investment against the 60 law targets | ENS: search-only passes 0.96 with 48 distinct laws; model seeds add no gain |

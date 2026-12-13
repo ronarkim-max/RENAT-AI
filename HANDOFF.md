@@ -387,3 +387,16 @@
   - `scripts/pc/adapter_tools.py` pyscript (merge→quantize, TIES/DARE adapter merging).
   - causal-eval.
   - Policy: whether non-commercial perception assets (Music Flamingo, MuQ, SongEval) may be used for research evaluation and teacher roles only.
+
+## 11-n. 12-13 afternoon: leap exploration results (genesis/integration-01)
+- **WM-1/1b/1c (world model): adopted** (research/genesis/world-2026-12-13/RESULTS.md).
+  - Single-edit map + additive prior + active search with real renders.
+  - Beats LLM / single-edit reasoning by 6–68×; beats equal-budget random render search on 9/12 targets.
+  - R² 0.87–0.95.
+  - Limits: C-renat 1/4; musical quality not judged.
+  - Next: connect intent → feature target → planner → Table ops (art-loop fusion).
+- **VS-1 rejected** (0.85×, F-031).
+- **ENS rejected:** search-only already passes 0.96 of the 60 law targets. Stop law-SFT investment; a harder target set is needed.
+- **DIST-T:** selection done (9B+T 51, 4B+T 41 → both trimmed to 41).
+  - PC queue: 4090–4093 (training and conversion), then 4100–4129 (locked V2 D/T, same-day T1c, rft-eval, probe2).
+- Approvals still pending: HF downloads (Bolt / gemma-4 audio / 9B UD), adapter_tools.py, causal-eval, non-commercial research assets, A2 blind listening.
