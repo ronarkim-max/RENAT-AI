@@ -21,3 +21,18 @@ Paired comparison, family-cluster bootstrap (`scripts/cond_compare.py`). T1c / S
   - Gemma-4-E4B becomes the leading RENAT base candidate (sequential absorption).
   - Required before the switch: T repeat run (variance), Gemma trainability (QLoRA in 6 GB / LoRA conversion), and redoing the existing adapter assets (T3v3b alignment, etc.).
   - It joins WM-3 as a zero-shot comparison condition too.
+
+## Additional (12-13 19:55)
+- Gemma T second run 0.4711. Identical, because greedy decoding is deterministic: reproducible, but no variance information.
+- **S-CAUSAL (structure-only causal inference):**
+
+  | Model | graph | map |
+  |---|---|---|
+  | 4B | 0.562 | 0.831 |
+  | 9B | 0.841 | 0.851 |
+  | **Gemma-4-E4B** | **0.985 (top10 12/12)** | 0.817 |
+
+  - Gemma chooses the right cause from structure alone.
+  - Caveat: 12 items, effectively about 4 independent questions.
+- Gemma trainability: HF weights `google/gemma-4-E4B-it` are a single 16.0 GB BF16 file (Apache-2.0, not gated).
+  - **The download was blocked by auto mode as outside the approved scope.** It needs separate user approval.
