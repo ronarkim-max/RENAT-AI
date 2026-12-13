@@ -77,16 +77,18 @@ def train(model_dir, out, a, b):
                 base, _ = D.render(w, [])
                 rows = []
                 # render-verified search pool: 24 random <=3-parameter edits shared by all intents + 2 GNN picks per intent
-                pool = []
-                for _ in range(24):
-                    ops = PL.rand_ops(ctrls, rng, 3)
-                    s, _ = D.render(w, ops)
-                    pool.append((ops, s, "random"))
+                rops = [PL.rand_ops(ctrls, rng, 3) for _ in range(24)]
+                gops = {intent: plan_one(m, norm, seed, g, ctrls, base, intent, rng, n=1000) for intent in INTENTS}
+                flat = rops + [o for intent in INTENTS for o in gops[intent]]
+                sounds = D.render_many(w, flat)
+                pool = [(o, s_, "random") for o, s_ in zip(rops, sounds[:24]) if s_]
+                k = 24
+                gs = {}
                 for intent in INTENTS:
-                    cand = list(pool)
-                    for ops in plan_one(m, norm, seed, g, ctrls, base, intent, rng):
-                        s, _ = D.render(w, ops)
-                        cand.append((ops, s, "gnn"))
+                    gs[intent] = [(o, s_, "gnn") for o, s_ in zip(gops[intent], sounds[k:k + len(gops[intent])]) if s_]
+                    k += len(gops[intent])
+                for intent in INTENTS:
+                    cand = pool + gs[intent]
                     judged = [(judge(s, base, intent), ops, src) for ops, s, src in cand]
                     best = max(judged, key=lambda t: (t[0][2], t[0][1], t[0][0]))
                     (gn, okc, succ), ops, src = best

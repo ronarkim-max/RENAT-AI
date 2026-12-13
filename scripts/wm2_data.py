@@ -83,6 +83,30 @@ def render(base, ops):
         shutil.rmtree(d, ignore_errors=True)
 
 
+def render_many(base, ops_list):
+    """All variants of one work in ONE Node process (scripts/table/render_batch.ts): same audio, no per-render start-up."""
+    d = tempfile.mkdtemp(prefix="wm2b-")
+    try:
+        items = [{"out": str(Path(d) / f"v{i}.wav"), "ops": ops} for i, ops in enumerate(ops_list)]
+        Path(d, "batch.json").write_text(json.dumps(items))
+        p = subprocess.run([NODE, "scripts/table/render_batch.ts", base, str(Path(d, "batch.json"))], capture_output=True, text=True,
+                           env=os.environ, timeout=1800)
+        res = {}
+        for line in p.stdout.splitlines():
+            try:
+                r = json.loads(line)
+                res[r["out"]] = r
+            except ValueError:
+                pass
+        out = []
+        for it in items:
+            r = res.get(it["out"])
+            out.append(summary(it["out"]) if r and r.get("ok") else None)
+        return out
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def job(args):
     seed, edits = args
     d = tempfile.mkdtemp(prefix="wm2w-")
@@ -95,18 +119,15 @@ def job(args):
         g = graph_of(v)
         ctrls = editable(art_loop._numeric_controls(v), g)
         rng = np.random.default_rng(seed + 7)
-        rows = []
+        opsl = []
         for e in range(edits + 1):
             ops = []
             if e and ctrls:
                 nid, pid, v0, lo, hi = ctrls[rng.integers(len(ctrls))]
                 nv = float(np.clip(v0 * 2 ** rng.uniform(-2, 2), lo, hi)) if v0 > 0 else float(rng.uniform(lo, min(hi, lo + max(1.0, (hi - lo) * 0.25))))
                 ops = [{"op": "setParam", "node": nid, "param": pid, "value": round(nv, 6)}]
-            try:
-                s, lufs = render(w, ops)
-                rows.append({"ops": ops, "sound": s, "lufs": lufs})
-            except Exception as ex:  # noqa: BLE001
-                rows.append({"ops": ops, "error": str(ex)[-200:]})
+            opsl.append(ops)
+        rows = [({"ops": o, "sound": s, "lufs": None} if s else {"ops": o, "error": "render failed"}) for o, s in zip(opsl, render_many(w, opsl))]
         return {"seed": seed, "ok": True, "graph": g, "renders": rows}
     finally:
         shutil.rmtree(d, ignore_errors=True)
