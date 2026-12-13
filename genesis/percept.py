@@ -35,6 +35,11 @@ def messages(item: dict, cond: str, root: Path) -> list[dict]:
     if cond in ("image", "both"):
         b64 = base64.b64encode((root / item["image"]).read_bytes()).decode()
         parts.append({"type": "image_url", "image_url": {"url": f"data:image/png;base64,{b64}"}})
+    if cond in ("audio", "audio+text"):  # the model hears the clip itself (audio-capable mmproj, e.g. Gemma-4-E4B)
+        if cond == "audio+text":
+            parts.insert(0, {"type": "text", "text": item["digest"]})
+        b64 = base64.b64encode((root / item.get("audio", item["id"] + ".wav")).read_bytes()).decode()
+        parts.append({"type": "input_audio", "input_audio": {"data": b64, "format": "wav"}})
     parts.append({"type": "text", "text": "Answer for this sound."})
     content = parts if cond != "text" else "\n\n".join(p["text"] for p in parts)
     return [{"role": "system", "content": SYSTEM}, {"role": "user", "content": content}]

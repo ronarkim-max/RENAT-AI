@@ -401,7 +401,7 @@ def main(argv=None):
     pe.add_argument("--url", default="http://127.0.0.1:8080/v1")
     pe.add_argument("--model", default="local")
     pe.add_argument("--items", required=True, help="directory written by scripts/percept_build.py")
-    pe.add_argument("--cond", required=True, choices=["text", "image", "both"])
+    pe.add_argument("--cond", required=True, choices=["text", "image", "both", "audio", "audio+text"])
     pe.add_argument("--no-think", action="store_true")
     pe.add_argument("--manifest", default="qwen3.8-27b")
     pe.add_argument("--out", required=True)

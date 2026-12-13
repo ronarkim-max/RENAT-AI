@@ -34,3 +34,8 @@
   2. Model vs rule on the same input. A model below the rule means a number-reading or reasoning capability gap.
 - **Vision gain:** 9B-image/both minus 9B-text. On axes the digest can carry (level, brightness, density, width), a gain is a capability or representation effect. On pitch and section, it is mostly an information effect. The two are reported separately.
 - Jobs: 3990–3999 (after the runner restarts and loads the approved allowlist).
+
+## Addendum: direct audio hearing (12-13 18:10, before measurement; HF download approved 12-13 17:24)
+- Model: Gemma-4-E4B-it Q4_0 + mmproj Q8_0 (Apache-2.0, audio and vision). Conditions: text, audio, audio+text (same 36 items, greedy).
+- **Audio absorption adopted:** gemma-audio is ≥ 0.15 above gemma-text on pitch and section, and its mean is ≥ the rule baseline 0.667. It then becomes the A2/WM critic's perception input.
+- Otherwise: input-information vs capability is recorded per axis.
