@@ -400,3 +400,17 @@
 - **DIST-T:** selection done (9B+T 51, 4B+T 41 → both trimmed to 41).
   - PC queue: 4090–4093 (training and conversion), then 4100–4129 (locked V2 D/T, same-day T1c, rft-eval, probe2).
 - Approvals still pending: HF downloads (Bolt / gemma-4 audio / 9B UD), adapter_tools.py, causal-eval, non-commercial research assets, A2 blind listening.
+
+## 11-o. 12-13 17:24–23:20: aggressive absorption cycle (genesis/integration-01)
+- Approvals applied: HF downloads 3 (all received, sha verified), adapter_tools.py, causal-eval (runner md5 9538cdf1). Non-commercial assets: research / evaluation only.
+- **Gemma-4-E4B (Apache-2.0) base, untrained:**
+  - Locked V2 T 0.471 vs T1c 0.271 (+0.200 [0.082, 0.328], valid 29 vs 14, p = 0.0003); S-CAUSAL graph 0.985; general_v2 0.933.
+  - Audio hearing is at chance (0.315). Bolt E4B and 9B IQ3_XXS not adopted.
+  - The Gemma HF weights (16 GB) download was **blocked by auto mode → needs user approval.**
+- DIST-T: teacher absorption confirmed (S-9T vs S-4T D +0.087); vs T1c not significant.
+- S-CAUSAL: 4B graph 0.56 → map 0.83; 9B 0.84; Gemma 0.985.
+- render_fast.ts (identical audio, 7.5×), render_batch.ts, render_nodes.ts (every node's output from one render).
+- WM-1 replication 9/12 + WM-1c confirmed.
+- WM-2 (cross-work GNN, 2,115 works) not confirmed as a leap (brightness 5/8 wins with no map). WM-2b node supervision rejected (2/4).
+- WM-3 (internalization) rejected: student 1.7% vs planner 11.1% (F-032 provenance-gate re-run included).
+- Next: Gemma base switch (pending approval), WM-3 rationale distillation, a world-model tool layer, cross-work world model with sign/ranking loss and temporal node signals.
