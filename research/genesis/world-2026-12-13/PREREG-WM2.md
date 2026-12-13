@@ -53,3 +53,12 @@
 - `scripts/table/render_fast.ts` skips render_wav.ts's second loudness pass. The audio is byte-identical (verified with cmp), and a render is **7.5× faster** (5.8 s → 0.77 s for a 15 s work).
 - Because data became cheap, **seeds 2000–3999 are added to training**. The test split (1480–1599) is unchanged.
 - The final model is trained on seeds < 1480 plus 2000–3999.
+
+## WM-2b addendum (12-13 21:30, before measurement): dense node-level supervision
+- Finding: one Table render returns every node's output signal (Session engine `render(...).nodes`; Table's own `sensitivity` tool uses the same path).
+- `scripts/table/render_nodes.ts` records each node's Table `signalFeatures` (rms dB, crossings, pitch, mean) for the same procedural works (seeds 1000–1599, same split) → `var/wm2n.jsonl`.
+- Ablation (same data, epochs and seed): G (global + delta loss) vs G+N (plus per-node loss, NODE_W = 1).
+- Verdict:
+  - Dense supervision adopted if G+N beats G on test Δ sign accuracy for ≥ 3 of the 4 main features and on mean absolute R².
+  - Otherwise rejected (kept as a record).
+- Background: dense intermediate supervision (as in physics simulators learning per-particle states) — the hypothesis is compositional generalization.

@@ -79,8 +79,9 @@ class GNN(nn.Module):
         self.rounds = rounds
         self.att = nn.Linear(h, 1)
         self.head = nn.Sequential(nn.Linear(2 * h, h), nn.GELU(), nn.Linear(h, nout))
+        self.node_head = nn.Sequential(nn.Linear(h, h), nn.GELU(), nn.Linear(h, len(NODE_FEATS)))  # WM-2b dense supervision
 
-    def forward(self, X, E, out_idx, batch, nb):
+    def forward(self, X, E, out_idx, batch, nb, nodes=False):
         hN = self.inp(X)
         src, dst, port, sp = E[:, 0], E[:, 1], E[:, 2], E[:, 3]
         et = self.port(port) + self.srcp(sp)
@@ -94,7 +95,8 @@ class GNN(nn.Module):
         a = torch.exp(a - a.max())
         den = torch.zeros(nb).index_add_(0, batch, a) + 1e-9
         pooled = torch.zeros(nb, hN.shape[1]).index_add_(0, batch, hN * a[:, None]) / den[:, None]
-        return self.head(torch.cat([pooled, hN[out_idx]], 1))
+        y = self.head(torch.cat([pooled, hN[out_idx]], 1))
+        return (y, self.node_head(hN)) if nodes else y
 
 
 def load(path):
@@ -124,19 +126,39 @@ def unlabel(y):
     return y
 
 
+NODE_FEATS = ["rms_db", "log_cross", "has_pitch", "log_pitch", "mean"]
+
+
+def node_targets(g, node_feats):
+    """Per-node targets in graph_tensors' node order (sorted ids); main output port = '.out' else the first port."""
+    ids = sorted(g["nodes"])
+    T = np.zeros((len(ids), len(NODE_FEATS)), dtype=np.float32); M = np.zeros(len(ids), dtype=np.float32)
+    if not node_feats:
+        return T, M
+    for i, nid in enumerate(ids):
+        k = f"{nid}.out" if f"{nid}.out" in node_feats else next((x for x in node_feats if x.startswith(nid + ".")), None)
+        if k is None:
+            continue
+        f = node_feats[k]
+        T[i] = [max(f["rms_db"], -80.0) / 20.0, math.log1p(max(f["crossings_hz"], 0.0)), 1.0 if f["pitch_hz"] else 0.0,
+                math.log2(f["pitch_hz"]) - 8 if f["pitch_hz"] else 0.0, max(min(f["mean"], 5.0), -5.0)]
+        M[i] = 1.0
+    return T, M
+
+
 def samples(rows):
     S = []
     for r in rows:
         for x in r["renders"]:
             if "sound" in x:
-                S.append((r["seed"], r["graph"], x["ops"], label(x["sound"])))
+                S.append((r["seed"], r["graph"], x["ops"], label(x["sound"]), x.get("nodes")))
     return S
 
 
 def collate(items, norm):
     Xs, Es, outs, bat = [], [], [], []
     off = 0
-    for b, (_, g, ops, _) in enumerate(items):
+    for b, (_, g, ops, *_) in enumerate(items):
         X, E, o = graph_tensors(g, ops)
         Xs.append((X - norm["xm"]) / norm["xs"]); E = E.copy(); E[:, :2] += off; Es.append(E); outs.append(o + off); bat += [b] * len(X); off += len(X)
     return (torch.tensor(np.concatenate(Xs), dtype=torch.float32), torch.tensor(np.concatenate(Es)), torch.tensor(outs),
@@ -151,7 +173,7 @@ def train(path, out, cut=1480, epochs=300, seed=0):
     torch.manual_seed(seed); np.random.seed(seed)
     tr, te = split(load(path), cut)
     S = samples(tr)
-    Xall = np.concatenate([graph_tensors(g, ops)[0] for _, g, ops, _ in S[:2000]])
+    Xall = np.concatenate([graph_tensors(g, ops)[0] for _, g, ops, *_ in S[:2000]])
     Y = np.stack([s[3] for s in S])
     norm = {"xm": Xall.mean(0), "xs": Xall.std(0) + 1e-6, "ym": Y.mean(0), "ys": Y.std(0) + 1e-6}
     model = GNN(Xall.shape[1])
@@ -174,8 +196,14 @@ def train(path, out, cut=1480, epochs=300, seed=0):
             items = [S[j] for j in idx]
             X, E, o, b, nb = collate(items, norm)
             y = (torch.tensor(np.stack([it[3] for it in items])) - ym) / ys
-            p = model(X, E, o, b, nb)
-            loss = nn.functional.smooth_l1_loss(p, y)
+            if NODE_W > 0:
+                p, pn = model(X, E, o, b, nb, nodes=True)
+                TM = [node_targets(it[1], it[4] if len(it) > 4 else None) for it in items]
+                Tn = torch.tensor(np.concatenate([t for t, _ in TM])); Mn = torch.tensor(np.concatenate([m_ for _, m_ in TM]))
+                nl = (nn.functional.smooth_l1_loss(pn, Tn, reduction="none").mean(1) * Mn).sum() / (Mn.sum() + 1e-6)
+            else:
+                p = model(X, E, o, b, nb); nl = 0.0
+            loss = nn.functional.smooth_l1_loss(p, y) + NODE_W * nl
             base_pos = {}
             for k_, it in enumerate(items):
                 if not it[2]:
@@ -209,6 +237,7 @@ def predict(m, norm, items):
     return np.concatenate(P)
 
 
+NODE_W = 0.0  # WM-2b: weight of the per-node dense-supervision loss (0 = WM-2 model)
 DELTA_W = 2.0  # weight of the causal-delta loss (prereg: model G)
 THR = {"level_db": 0.5, "level_range_db": 0.3, "bright_hz": 0.05, "events_per_s": 0.1, "lr_corr": 0.005, "level_slope_db": 0.3, "bright_slope_oct": 0.05}
 
@@ -237,7 +266,7 @@ def evaluate(path, out, cut=1480):
     ytr, yte = np.stack([s[3] for s in Str]), np.stack([s[3] for s in Ste])
     m, norm = load_model(out)
     preds = {"gnn": predict(m, norm, Ste)}
-    Btr, Bte = np.stack([bag_vec(g, ops) for _, g, ops, _ in Str]), np.stack([bag_vec(g, ops) for _, g, ops, _ in Ste])
+    Btr, Bte = np.stack([bag_vec(g, ops) for _, g, ops, *_ in Str]), np.stack([bag_vec(g, ops) for _, g, ops, *_ in Ste])
     mu, sd = ytr.mean(0), ytr.std(0) + 1e-9
     et = ExtraTreesRegressor(n_estimators=300, min_samples_leaf=2, n_jobs=2, random_state=0).fit(Btr, (ytr - mu) / sd)
     preds["bag_extratrees"] = et.predict(Bte) * sd + mu
@@ -246,7 +275,7 @@ def evaluate(path, out, cut=1480):
     preds["mean"] = np.tile(mu, (len(Ste), 1))
     # edit deltas: pairs (base, edited) within a test work
     base_ix = {}
-    for i, (seed, _, ops, _) in enumerate(Ste):
+    for i, (seed, _, ops, *_) in enumerate(Ste):
         if not ops:
             base_ix[seed] = i
     pairs = [(base_ix[s[0]], i) for i, s in enumerate(Ste) if s[2] and s[0] in base_ix]
