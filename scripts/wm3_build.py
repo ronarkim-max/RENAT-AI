@@ -76,13 +76,22 @@ def train(model_dir, out, a, b):
                 w, g, ctrls, dig = work_and_digest(seed, d)
                 base, _ = D.render(w, [])
                 rows = []
+                # render-verified search pool: 24 random <=3-parameter edits shared by all intents + 2 GNN picks per intent
+                pool = []
+                for _ in range(24):
+                    ops = PL.rand_ops(ctrls, rng, 3)
+                    s, _ = D.render(w, ops)
+                    pool.append((ops, s, "random"))
                 for intent in INTENTS:
+                    cand = list(pool)
                     for ops in plan_one(m, norm, seed, g, ctrls, base, intent, rng):
                         s, _ = D.render(w, ops)
-                        gn, okc, succ = judge(s, base, intent)
-                        rows.append({"intent": intent, "ops": ops, "gain": gn, "ok": okc, "success": succ})
-                        if succ:
-                            break
+                        cand.append((ops, s, "gnn"))
+                    judged = [(judge(s, base, intent), ops, src) for ops, s, src in cand]
+                    best = max(judged, key=lambda t: (t[0][2], t[0][1], t[0][0]))
+                    (gn, okc, succ), ops, src = best
+                    rows.append({"intent": intent, "ops": ops, "gain": gn, "ok": okc, "success": succ, "source": src,
+                                 "gnn_success": any(j[2] for j, _, sr in judged if sr == "gnn")})
                 f.write(json.dumps({"seed": seed, "digest": dig, "base": base, "rows": rows}) + "\n"); f.flush()
                 print(seed, sum(r["success"] for r in rows), flush=True)
             finally:
