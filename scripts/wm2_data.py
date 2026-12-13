@@ -72,8 +72,13 @@ def render(base, ops):
     try:
         w = str(Path(d) / "w")
         shutil.copytree(base, w)
-        r = art_loop.render(w, str(Path(d) / "r.wav"), ops)
-        return summary(str(Path(d) / "r.wav")), (r.get("loudness") or {}).get("integrated_lufs")
+        wav = str(Path(d) / "r.wav")
+        args = [w, wav]
+        if ops:
+            Path(wav + ".ops.json").write_text(json.dumps(ops))
+            args.append(wav + ".ops.json")
+        art_loop._node("scripts/table/render_fast.ts", *args)  # same audio as render_wav.ts, without the 2nd loudness pass (7.5x faster)
+        return summary(wav), None
     finally:
         shutil.rmtree(d, ignore_errors=True)
 

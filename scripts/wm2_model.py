@@ -211,7 +211,7 @@ def evaluate(path, out, cut=1480):
     mu, sd = ytr.mean(0), ytr.std(0) + 1e-9
     et = ExtraTreesRegressor(n_estimators=300, min_samples_leaf=2, n_jobs=2, random_state=0).fit(Btr, (ytr - mu) / sd)
     preds["bag_extratrees"] = et.predict(Bte) * sd + mu
-    mlp = make_pipeline(StandardScaler(), MLPRegressor((256, 256), alpha=1e-3, max_iter=600, random_state=0)).fit(Btr, (ytr - mu) / sd)
+    mlp = make_pipeline(StandardScaler(), MLPRegressor(hidden_layer_sizes=(256, 256), alpha=1e-3, max_iter=600, random_state=0)).fit(Btr, (ytr - mu) / sd)
     preds["bag_mlp"] = mlp.predict(Bte) * sd + mu
     preds["mean"] = np.tile(mu, (len(Ste), 1))
     # edit deltas: pairs (base, edited) within a test work

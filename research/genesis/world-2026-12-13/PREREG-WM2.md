@@ -48,3 +48,8 @@
 - Renders always come from Table, so there is no duplicate engine.
 - G is RENAT's own initialized weights (L4–L5 lineage).
 - Next step if confirmed: distill the planner's verified (intent, work) → ops decisions into the RENAT policy model (expert iteration; cf. AlphaZero-style search distillation and MCTS + ORPO internalization in creative generation).
+
+## Amendment (12-13 18:05, before any fit on the test split)
+- `scripts/table/render_fast.ts` skips render_wav.ts's second loudness pass. The audio is byte-identical (verified with cmp), and a render is **7.5× faster** (5.8 s → 0.77 s for a 15 s work).
+- Because data became cheap, **seeds 2000–3999 are added to training**. The test split (1480–1599) is unchanged.
+- The final model is trained on seeds < 1480 plus 2000–3999.
