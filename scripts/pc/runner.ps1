@@ -23,7 +23,9 @@ $AllowedUrlPrefixes = @(
   "https://huggingface.co/Qwen/", "https://huggingface.co/nvidia/", "https://huggingface.co/google/",
   # user approval 2026-12-12 15:03 KST: CC-BY-4.0 aesthetic predictor for perception experiments (A1/A2)
   "https://huggingface.co/facebook/audiobox-aesthetics/",
-  "https://huggingface.co/ggml-org/", "https://huggingface.co/Edge0/", "https://huggingface.co/api/models/"
+  "https://huggingface.co/ggml-org/", "https://huggingface.co/Edge0/", "https://huggingface.co/api/models/",
+  # user approval 2026-12-13 17:24 KST: Qwen3.5-9B UD-IQ3_XXS quant (Nemotron Bolt + DFlash and gemma-4-E4B audio use nvidia/ and ggml-org/)
+  "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/"
 )
 $AllowedJsonPrefixes = @(
   "https://api.github.com/repos/ggml-org/llama.cpp/releases", "https://api.github.com/repos/microsoft/diskspd/releases",
@@ -111,7 +113,9 @@ function Job-TrainEnv($a) {
   return @{ exit = $code; tail = (Get-Content $outF -Tail 10) -join "`n"; err = (Get-Content $errF -Tail 10 -ErrorAction SilentlyContinue) -join "`n"; freeze = $freeze }
 }
 $AllowedPyScripts = @("scripts/pc/qlora_train.py", "scripts/pc/train_env_check.py", "third_party/llama.cpp-b12977/convert_lora_to_gguf.py",
-  "third_party/llama.cpp-b12977/convert_hf_to_gguf.py")
+  "third_party/llama.cpp-b12977/convert_hf_to_gguf.py",
+  # user approval 2026-12-13 17:24 KST: offline CPU adapter merge (merge-base / merge-adapters)
+  "scripts/pc/adapter_tools.py")
 function Job-PyScript($a) {
   $rel = "$($a.script)"; if ($AllowedPyScripts -notcontains $rel) { throw "script not allowlisted: $rel" }
   $repo = Inside-Root "renat-ai"; $py = Join-Path (Inside-Root "tools\train-venv") "Scripts\python.exe"
@@ -227,7 +231,7 @@ function Wait-Proc($p, $timeoutS) {
 
 function Job-Genesis($a) {
   $repo = Inside-Root "renat-ai"; $sub = "$($a.subcommand)"
-  if (@("bench", "pc-plan", "grade", "rft-sample", "rft-select", "rft-eval", "law-eval", "replay-gen", "law-sample", "obs-edit", "frontier-probe", "frontier-launch", "art-loop", "percept-eval") -notcontains $sub) { throw "genesis subcommand not allowlisted: $sub" }
+  if (@("bench", "pc-plan", "grade", "rft-sample", "rft-select", "rft-eval", "law-eval", "replay-gen", "law-sample", "obs-edit", "frontier-probe", "frontier-launch", "art-loop", "percept-eval", "causal-eval") -notcontains $sub) { throw "genesis subcommand not allowlisted: $sub" }
   $argv = @("-m", "genesis", $sub); if ($a.args) { Check-Args @($a.args); $argv += @($a.args) }
   $outF = Join-Path $Res "$($a.id).stdout.txt"; $errF = Join-Path $Res "$($a.id).stderr.txt"
   $p = Start-Process -FilePath "python" -ArgumentList $argv -WorkingDirectory $repo -NoNewWindow -PassThru -RedirectStandardOutput $outF -RedirectStandardError $errF

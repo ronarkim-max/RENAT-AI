@@ -16,3 +16,9 @@
 - Scope: the pre-registered local synthetic-data evaluation only (S-PERCEPT, `research/genesis/percept-2026-12-12/PREREGISTRATION.md`).
 - Not allowed: external transfer, extra cost, locked-material access, or wider permissions for any other command.
   - Its `--cli` option (frontier comparison) is out of scope for this approval and will not be used.
+
+## 2026-12-13 17:24 KST user approval
+- HF downloads: `nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB` (+DFlash drafter), `ggml-org/gemma-4-E4B-it-GGUF` (audio mmproj), `unsloth/Qwen3.5-9B-GGUF` (UD-IQ3_XXS). URL prefix added: `huggingface.co/unsloth/Qwen3.5-9B-GGUF/`.
+- Pyscript `scripts/pc/adapter_tools.py` (offline CPU merge, local only).
+- Genesis subcommand `causal-eval` (local only).
+- Non-commercial assets (Music Flamingo, MuQ, SongEval): **only** for independent research and evaluation the licence allows. Distillation, feature transfer or derived training into commercialisable RENAT only where those rights are clearly confirmed.
