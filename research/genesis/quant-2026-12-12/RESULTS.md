@@ -106,3 +106,13 @@ Measured on GTX 1660S 6 GB with llama.cpp b12977, greedy, one run per condition.
   - If that also gives 0, the cause narrows to the fused conversion + low-bit FFN interaction, or a conversion difference from OFF.
   - Operating rule until then: **adapter bases are OFF (unfused, original adapters) or our Q8_0 (fused adapters)**.
 - The imatrix rescued the base itself at low bits: with an imatrix, Q3 base D is 0.158; without one it is 0.
+
+## OFF-equivalent recipe (12-13 11:12): unfused + attention/linear-attention Q8_0 + FFN Q4_K + no imatrix
+- t3v3 (original adapter) law: **0.183 / 5 distinct.**
+  - Better than the fused MIX8-noimx (0.067), but well short of OFF's 0.60 / 11.
+- Interpretation: the adapter effect fades sharply at low bits in our conversion line. Fusion makes it worse, but even after removing fusion, imatrix and attention precision as causes, it still falls short of OFF.
+  - The remaining difference is OFF's own production pipeline (calibration, conversion version). Not reproduced.
+- **Conclusion and operating rule:** low-bit quantization while keeping a 16-bit adapter applied at run time is fragile.
+  - **Adapter use is limited to Q8_0 (fused adapter, 0.867 / 15) or OFF + original adapter.**
+  - The low-bit path switches to the standard **merge → quantize** practice: fold the adapter into the f16 base, then quantize with imatrix. That needs the `adapter_tools.py` approval.
+  - Next candidate: quantization-aware adapters (QA-LoRA/LoftQ family).
