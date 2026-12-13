@@ -375,3 +375,15 @@
   - **causal-eval subcommand needs approval.** Jobs are staged in jobs-held/4010–4019.
 - **Correction:** the frontier gap is +0.368 [0.165, 0.552], not +0.45. The 9B speed figures were restated with their measurement conditions.
 - **Scheduled check:** 05:45 KST for the overnight results.
+
+### 11-m. 12-13 large-scale absorption round (user directive 11:08)
+- Survey and selection: `research/genesis/absorb-2026-12-13/SURVEY-AND-SELECTION.md` (about 50 searches/reads; separates permissive and non-commercial rights).
+- **Running now (existing approvals):**
+  - DIST-T: remaining 9B teacher samples (4061a–c).
+  - ENS: law-invention ensemble seeds, T3v3b and 9B proposals (4070–4079), then law-invent in the cloud (PREREG-ENS).
+- **Quantization:** our low-bit conversions lose the adapter effect (OFF-equivalent recipe: 0.183 vs OFF 0.60). Adapters are limited to Q8_0 or OFF.
+- **Waiting for approval:**
+  - Downloads: Bolt E4B + DFlash, Gemma-4-E4B + audio mmproj, Qwen3.5-9B UD-IQ3_XXS.
+  - `scripts/pc/adapter_tools.py` pyscript (merge→quantize, TIES/DARE adapter merging).
+  - causal-eval.
+  - Policy: whether non-commercial perception assets (Music Flamingo, MuQ, SongEval) may be used for research evaluation and teacher roles only.
