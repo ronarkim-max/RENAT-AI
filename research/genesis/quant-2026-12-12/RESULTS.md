@@ -93,3 +93,16 @@ Measured on GTX 1660S 6 GB with llama.cpp b12977, greedy, one run per condition.
 - Raising the attention precision to Q8_0 like OFF did not bring the adapter effect back. MIX8 is also no smaller than OFF, so it is rejected.
 - The main remaining difference is **our imatrix (task-like calibration text)**. Q8_0 hardly uses an imatrix, and it works.
 - Next (4024a–d): uniform Q4_K_M/Q3_K_M **without an imatrix**; law (adapter) + base D.
+
+## No-imatrix result (12-13 10:03–10:19): the imatrix alone does not explain it either
+| Base (fused conversion, no imatrix) | law (t3v3-fused) | base D (valid) |
+|---|---|---|
+| Uniform Q4_K_M | 0.033 / 1 | 0.143 (8/36) |
+| Uniform Q3_K_M | 0.00 / 0 | **0.000 (0/36)**: the base itself collapses |
+
+- Neither dropping the imatrix nor raising attention precision (MIX8) restores the adapter effect. Only Q8_0 works (0.867).
+- Ruled out: the tensor-name mapping (Q8 works), attention precision alone (MIX8), and the imatrix alone (noimx).
+- Untested: the combination of MIX8 + no imatrix, which is closest to the OFF recipe (4030–4032).
+  - If that also gives 0, the cause narrows to the fused conversion + low-bit FFN interaction, or a conversion difference from OFF.
+  - Operating rule until then: **adapter bases are OFF (unfused, original adapters) or our Q8_0 (fused adapters)**.
+- The imatrix rescued the base itself at low bits: with an imatrix, Q3 base D is 0.158; without one it is 0.
