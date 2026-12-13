@@ -4,8 +4,8 @@
   plan  : search the surrogate for multi-parameter edits that reach a target change, then verify the top candidates
           with real Table renders (the surrogate is never trusted without a render)
 
-  RENAT_TABLE_DIR=... PYTHONPATH=. python3 scripts/world_model.py fit  <base_work> <data.jsonl> <out.json>
-  RENAT_TABLE_DIR=... PYTHONPATH=. python3 scripts/world_model.py plan <base_work> <data.jsonl> <out.json> [budget=20000]
+  RENAT_TABLE_DIR=... PYTHONPATH=. python3 scripts/world_model.py fit  <base_work> <data.jsonl> <out.json> [map.json]
+  RENAT_TABLE_DIR=... PYTHONPATH=. python3 scripts/world_model.py plan <base_work> <data.jsonl> <out.json> <budget> <map.json> [hybrid|map]
 """
 from __future__ import annotations
 
@@ -25,6 +25,97 @@ from genesis import art_loop  # noqa: E402
 FEATS = ["level_db", "level_range_db", "bright_hz", "events_per_s", "lr_corr", "level_slope_db", "bright_slope_oct"]
 
 
+def encode(c, value):
+    """log2 ratio for positive defaults; for zero/negative defaults a span-normalized offset on a comparable scale."""
+    _, _, v0, lo, hi = c
+    if v0 > 0:
+        return float(np.log2(max(value, 1e-9) / v0))
+    return float(4.0 * (value - v0) / max(hi - lo, 1e-9))
+
+
+def decode(c, x):
+    _, _, v0, lo, hi = c
+    v = v0 * 2 ** x if v0 > 0 else v0 + x * (hi - lo) / 4.0
+    return float(np.clip(v, lo, hi))
+
+
+def map_rows(base, path, ctrls):
+    """Single-edit perturbation map (scripts/causal_map.py output) as extra rows."""
+    key = {(c[0], c[1]): j for j, c in enumerate(ctrls)}
+    d = json.load(open(path))
+    X, Y = [], []
+    for r in d["rows"]:
+        if not r.get("ok") or (r["node"], r["param"]) not in key:
+            continue
+        x = np.zeros(len(ctrls))
+        j = key[(r["node"], r["param"])]
+        x[j] = encode(ctrls[j], r["to"])
+        X.append(x)
+        Y.append([r["sound"][f] for f in FEATS])
+    return np.array(X), np.array(Y), np.array([d["base"][f] for f in FEATS])
+
+
+class Additive:
+    """Sum of per-parameter 1-D effects (piecewise-linear basis), no interactions. Ridge on raw basis (no rescaling)."""
+    KNOTS = (-1.0, 0.0, 1.0)
+
+    def _phi(self, X):
+        cols = [X] + [np.maximum(X - k, 0) for k in self.KNOTS] + [(X != 0).astype(float)]
+        return np.hstack(cols)
+
+    def fit(self, X, Y):
+        from sklearn.linear_model import RidgeCV
+        self.m = RidgeCV(alphas=np.logspace(-3, 3, 13), fit_intercept=True).fit(self._phi(X), Y)
+        return self
+
+    def predict(self, X):
+        return self.m.predict(self._phi(X))
+
+
+class MapAdditive:
+    """Zero-shot: base + sum over edited params of the single-edit delta, interpolated from the map (no training on world rows)."""
+
+    def __init__(self, MX, MY, base):
+        self.base = base
+        self.pts = {}
+        for x, y in zip(MX, MY):
+            j = int(np.nonzero(x)[0][0]) if x.any() else None
+            if j is None:
+                continue
+            self.pts.setdefault(j, [(0.0, np.zeros_like(base))]).append((float(x[j]), y - base))
+
+    def fit(self, X, Y):
+        return self
+
+    def predict(self, X):
+        out = np.tile(self.base, (len(X), 1)).astype(float)
+        for i, x in enumerate(X):
+            for j in np.nonzero(x)[0]:
+                p = sorted(self.pts.get(j, []), key=lambda t: t[0])
+                if len(p) < 2:
+                    continue
+                xs = np.array([t[0] for t in p]); ds = np.array([t[1] for t in p])
+                out[i] += np.array([np.interp(x[j], xs, ds[:, k]) for k in range(len(self.base))])
+        return out
+
+
+class Hybrid:
+    """MapAdditive zero-shot prior + ExtraTrees on the residual (interactions) learned from world rows."""
+
+    def __init__(self, MX, MY, base):
+        self.prior = MapAdditive(MX, MY, base)
+
+    def fit(self, X, Y):  # Y in raw units here
+        from sklearn.ensemble import ExtraTreesRegressor
+        self.sd = Y.std(0) + 1e-9
+        self.r = ExtraTreesRegressor(n_estimators=300, min_samples_leaf=3, n_jobs=2, random_state=0)
+        self.r.fit(X, (Y - self.prior.predict(X)) / self.sd)
+        return self
+
+    def predict(self, X):
+        return self.prior.predict(X) + self.r.predict(X) * self.sd
+
+
 def load(base: str, path: str):
     ctrls = art_loop._numeric_controls(art_loop.view(base))
     key = {(c[0], c[1]): j for j, c in enumerate(ctrls)}
@@ -38,8 +129,7 @@ def load(base: str, path: str):
         x = np.zeros(len(ctrls))
         for op in r["ops"]:
             j = key[(op["node"], op["param"])]
-            v0 = ctrls[j][2]
-            x[j] = np.log2(max(op["value"], 1e-6) / v0) if v0 > 0 else op["value"]
+            x[j] = encode(ctrls[j], op["value"])
         X.append(x)
         Y.append([r["sound"][f] for f in FEATS])
     return ctrls, np.array(X), np.array(Y)
@@ -60,16 +150,30 @@ def models():
     }
 
 
-def fit(base, data, out):
+def fit(base, data, out, mapfile=None):
     from sklearn.model_selection import KFold
     ctrls, X, Y = load(base, data)
+    MX, MY, mbase = map_rows(base, mapfile, ctrls) if mapfile else (np.zeros((0, len(ctrls))), np.zeros((0, len(FEATS))), None)
     mu, sd = Y.mean(0), Y.std(0) + 1e-9
-    res = {"n": len(X), "params": len(ctrls), "models": {}}
-    for name, mk in models().items():
+    res = {"n": len(X), "map_rows": len(MX), "params": len(ctrls), "models": {}}
+    zoo = {k: v for k, v in models().items() if k in ("extratrees", "hgb")}
+    zoo["additive"] = Additive
+    variants = [(n, mk, False) for n, mk in zoo.items()] + ([(n + "+map", mk, True) for n, mk in zoo.items()] if len(MX) else [])
+    if len(MX):
+        variants.append(("map_additive_zeroshot", lambda: MapAdditive(MX, MY, mbase), None))
+        variants.append(("hybrid_map+residual_trees", lambda: Hybrid(MX, MY, mbase), "raw"))
+    for name, mk, use_map in variants:
         pred = np.zeros_like(Y)
         for tr, te in KFold(5, shuffle=True, random_state=0).split(X):
             m = mk()
-            m.fit(X[tr], (Y[tr] - mu) / sd)
+            if use_map is None:
+                pred[te] = m.predict(X[te])
+                continue
+            if use_map == "raw":
+                pred[te] = m.fit(X[tr], Y[tr]).predict(X[te])
+                continue
+            Xt, Yt = (np.vstack([X[tr], MX]), np.vstack([Y[tr], MY])) if use_map else (X[tr], Y[tr])
+            m.fit(Xt, (Yt - mu) / sd)
             pred[te] = m.predict(X[te]) * sd + mu
         r2 = 1 - ((pred - Y) ** 2).sum(0) / ((Y - Y.mean(0)) ** 2).sum(0)
         res["models"][name] = {f: round(float(v), 3) for f, v in zip(FEATS, r2)}
@@ -97,11 +201,10 @@ TARGETS = {
 }
 
 
-def plan(base, data, out, budget=20000):
+def plan(base, data, out, budget=20000, mapfile=None, model="hybrid"):
     ctrls, X, Y = load(base, data)
-    mu, sd = Y.mean(0), Y.std(0) + 1e-9
-    m = models()["extratrees"]()
-    m.fit(X, (Y - mu) / sd)
+    MX, MY, mbase = map_rows(base, mapfile, ctrls)
+    m = Hybrid(MX, MY, mbase).fit(X, Y) if model == "hybrid" else MapAdditive(MX, MY, mbase)
     base_sound, base_lufs = render(base, [])
     b = np.array([base_sound[f] for f in FEATS])
     rng = np.random.default_rng(1)
@@ -111,8 +214,8 @@ def plan(base, data, out, budget=20000):
     for i in range(budget):
         k = rng.integers(1, 5)
         for j in rng.choice(len(ctrls), size=k, replace=False):
-            C[i, j] = rng.uniform(-2, 2) if ctrls[j][2] > 0 else rng.uniform(ctrls[j][3], min(ctrls[j][4], ctrls[j][3] + 1))
-    P = m.predict(C) * sd + mu
+            C[i, j] = rng.uniform(-2, 2) if ctrls[j][2] > 0 else encode(ctrls[j], rng.uniform(ctrls[j][3], min(ctrls[j][4], ctrls[j][3] + max(1, (ctrls[j][4] - ctrls[j][3]) * 0.25))))
+    P = m.predict(C)
     search_s = time.perf_counter() - t0
     res = {"base": base_sound, "base_lufs": base_lufs, "search_candidates": budget, "search_seconds": round(search_s, 2), "targets": {}}
     for name, (feat, sign, cons) in TARGETS.items():
@@ -126,8 +229,8 @@ def plan(base, data, out, budget=20000):
         for i in top:
             ops = []
             for j in np.nonzero(C[i])[0]:
-                nid, pid, v0, lo, hi = ctrls[j]
-                val = float(np.clip(v0 * 2 ** C[i, j], lo, hi)) if v0 > 0 else float(np.clip(C[i, j], lo, hi))
+                nid, pid = ctrls[j][0], ctrls[j][1]
+                val = decode(ctrls[j], C[i, j])
                 ops.append({"op": "setParam", "node": nid, "param": pid, "value": round(val, 6)})
             s, lufs = render(base, ops)
             verified.append({"ops": ops, "predicted": {f: round(float(P[i, k]), 3) for k, f in enumerate(FEATS)},
@@ -142,6 +245,6 @@ def plan(base, data, out, budget=20000):
 if __name__ == "__main__":
     cmd, base, data, out = sys.argv[1:5]
     if cmd == "fit":
-        fit(base, data, out)
+        fit(base, data, out, sys.argv[5] if len(sys.argv) > 5 else None)
     else:
-        plan(base, data, out, int(sys.argv[5]) if len(sys.argv) > 5 else 20000)
+        plan(base, data, out, int(sys.argv[5]), sys.argv[6], sys.argv[7] if len(sys.argv) > 7 else "hybrid")

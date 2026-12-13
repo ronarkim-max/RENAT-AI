@@ -230,21 +230,56 @@ def run_eval(backend, targets: list[dict], n: int, seed: int = 0, grammar: bool 
             "rows": rows}
 
 
+VS_SUFFIX = ("\n\nGive {k} DIFFERENT laws for this behaviour, sampled from the full range of laws you consider possible "
+             "(include unusual ones, not only the most typical). Write each as one JSON object on its own line and add a field "
+             "\"p\" with its estimated probability. No other text.")
+
+
+def split_objects(txt: str) -> list[str]:
+    """Top-level {...} objects in raw model text (brace matching outside strings)."""
+    out, depth, start, instr, esc = [], 0, None, False, False
+    for i, ch in enumerate(txt):
+        if instr:
+            esc = (ch == "\\") and not esc
+            if ch == '"' and not esc:
+                instr = False
+            continue
+        if ch == '"':
+            instr = True
+        elif ch == "{":
+            if depth == 0:
+                start = i
+            depth += 1
+        elif ch == "}" and depth:
+            depth -= 1
+            if depth == 0:
+                out.append(txt[start:i + 1])
+    return out
+
+
 def sample_proposals(backend, prompts: list[str], n: int, seed: int, temperature: float, out_path: str, grammar: bool = False,
-                     version: int = 2) -> dict:
+                     version: int = 2, vs: int = 0) -> dict:
     """Free proposals for seeding the invention search (model -> discovery). Prompts come from training-split
-    behaviour combinations only, never the evaluation targets. Answers are stored raw; verification happens later."""
+    behaviour combinations only, never the evaluation targets. Answers are stored raw; verification happens later.
+    vs > 0: Verbalized Sampling (Zhang et al., ICML 2026) — one call asks for `vs` different laws with probabilities;
+    each object becomes its own row (field "p" is ignored by the grammar check). Not combinable with grammar."""
     import random
     rng = random.Random(seed)
     k = 0
     with open(out_path, "w", encoding="utf-8") as f:
         for _ in range(n):
             p = rng.choice(prompts)
+            user = p + VS_SUFFIX.format(k=vs) if vs else p
             try:
-                txt = backend.chat([{"role": "system", "content": system_for(version)}, {"role": "user", "content": p}], max_tokens=600,
-                                   temperature=temperature, extra={"grammar": gbnf(ops_for(version))} if grammar else None)
+                txt = backend.chat([{"role": "system", "content": system_for(version)}, {"role": "user", "content": user}],
+                                   max_tokens=min(600 * max(vs, 1), 2400), temperature=temperature,
+                                   extra={"grammar": gbnf(ops_for(version))} if (grammar and not vs) else None)
             except Exception as e:  # noqa: BLE001
                 txt = f"error: {e}"
-            f.write(json.dumps({"prompt": p, "answer": txt[:1500]}, ensure_ascii=False) + "\n")
+            if vs:
+                for j, obj in enumerate(split_objects(txt)[:vs]):
+                    f.write(json.dumps({"prompt": p, "answer": obj[:1500], "vs": vs, "call": k, "j": j}, ensure_ascii=False) + "\n")
+            else:
+                f.write(json.dumps({"prompt": p, "answer": txt[:1500]}, ensure_ascii=False) + "\n")
             k += 1
     return {"written": k}

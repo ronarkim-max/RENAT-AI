@@ -452,6 +452,7 @@ def main(argv=None):
     ls_.add_argument("--n", type=int, default=300)
     ls_.add_argument("--seed", type=int, default=0)
     ls_.add_argument("--temperature", type=float, default=0.8)
+    ls_.add_argument("--vs", type=int, default=0, help="Verbalized Sampling: laws per call (0 = off)")
     ls_.add_argument("--no-think", action="store_true")
     ls_.add_argument("--manifest", default="qwen3.8-27b")
     ls_.add_argument("--grammar-version", type=int, default=2, choices=[2, 3])
@@ -719,7 +720,7 @@ def main(argv=None):
         prompts = [json.loads(x)["messages"][1]["content"] for x in Path(a.prompts).read_text("utf-8").splitlines() if x.strip()]
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         print(json.dumps(law_task.sample_proposals(be, prompts, a.n, a.seed, a.temperature, a.out, grammar=a.grammar,
-                                                    version=a.grammar_version)))
+                                                    version=a.grammar_version, vs=a.vs)))
     elif a.cmd == "replay-gen":
         from . import replay
         from .backends import OpenAICompatBackend, manifest_template
