@@ -1,0 +1,64 @@
+# Large-scale absorption: survey and selection (12-13, user directive "expand absorption scale, depth and speed overwhelmingly")
+
+This round covered about 50 searches and page reads (arXiv, OpenReview/ICLR, HF model cards, GitHub, NVIDIA/Google/Qwen release docs, community guides). That is far from hundreds of papers. Survey breadth will keep growing in later rounds, but **items that can be run here are tried first, before surveying more widely**.
+
+Criterion: **expected intelligence/quality gain vs cost** on this PC (GTX 1660S 6 GB, 16 GB RAM).
+- Rights: separate permissive (Apache/MIT/OpenMDW) from non-commercial (CC-BY-NC, NVIDIA Noncommercial).
+- Note when a technique is already a combined implementation.
+
+## 1. Neural base: stronger small models (beyond fixating on 4B/9B)
+| Candidate | Evidence | Fit here | Rights | Verdict |
+|---|---|---|---|---|
+| **Nemotron 3.5 Bolt E4B 4GB** (NVIDIA, RLVR+RLHF on Gemma-4-E4B-it) | Paper: highest 21-benchmark average vs Qwen3.5-4B and Gemma-4-E4B, fewest output tokens. Instruction hierarchy IHEval 84.8 vs 60.6, IFBench 63.8 vs 58.9. **BFCL/τ² lower than Qwen.** Official Q4_K_M GGUF plus DFlash drafter | ~4 GB, fits entirely in 6 GB. Our llama.cpp b12977 supports DFlash and Gemma-4 audio (gemma4a) | OpenMDW-1.1 (base Gemma 4 Apache-2.0) | **Measure first** (needs download approval) |
+| **Gemma-4-E4B-it** + audio mmproj | Native audio input (300M conformer, 25 tok/s, 30 s clips); llama.cpp mtmd supports Gemma-4 audio | ~5 GB at Q4, fits | Apache-2.0 | **Measure first** (direct-hearing condition for S-PERCEPT) |
+| Qwen3.5-9B UD-IQ3_XXS (Unsloth) | Community guide's top pick for 6 GB (3.74 GiB, full offload) | Can replace the current 9B partial offload (14.6 tok/s) | Apache-2.0 | Candidate (faster teacher) |
+| Nemotron 3 Nano 4B | Several comparisons have it below Qwen3.5-4B | — | NVIDIA Open Model | Lower priority |
+| Gemma 4 12B (QAT 7.2 GB) | MMLU-Pro 77.2; native audio, no separate encoder | Doesn't fit in 6 GB (offload) | Apache-2.0 | Teacher/offline only |
+| Inkling 2 Mini (26.4B MoE, 3.4B active, looped) | Leads open-weight models under 100B on coding; ~20 GB | Doesn't fit in 16 GB RAM | Apache-2.0 | Watch the looped (adaptive-compute) structure as research |
+| Qwen3.6-35B-A3B / Nemotron 3.5 Lightning 30B-A3B | Strong MoEs | Doesn't fit in 16 GB RAM | Apache / OpenMDW | Out of reach on this hardware (offline teacher if a larger machine is available) |
+| Pruned/distilled derivatives (Qwen3.5-4B MLP-pruned, Qwen3.8-20B-Minitron, etc.) | Community experiments | Unverified | Inherited | Reference only |
+
+## 2. Perception (hearing): how sensory understanding can be absorbed
+| Candidate | Evidence | Rights | Verdict |
+|---|---|---|---|
+| **Gemma-4-E4B / Bolt audio path** | Direct audio input. Speech-centred training, so music time-structure perception is unverified | Apache / OpenMDW | **Measure directly with S-PERCEPT audio items** |
+| TinyMU (229M, SmolLM2-135M + MATPAC++) | MuChoMusic 58.6, about 82% of SOTA LALMs at 1/35 the size. Already used as a dataset annotator | **License not stated** (HF README empty) | Check rights before use |
+| Music Flamingo / AF-Next (7–8B) | SOTA on 10+ music understanding benchmarks; MF-Skills/MF-Think data | **NVIDIA OneWay Noncommercial** (weights) | Research-only evaluation/teacher → needs user's policy decision |
+| MuQ / MuQ-MuLan (300M/700M) | SOTA music SSL encoder, music↔text embeddings | **CC-BY-NC-4.0** | Same as above |
+| SongEval toolkit / HEAR | 5-dimension song aesthetics (professional annotation), ICASSP 2026 challenge baseline | **CC-BY-NC-SA-4.0** | Same as above. Song-centred, so partial fit for TC-01 instrumental/sound pieces |
+| Qwen3.5-Omni | Top music understanding (RUL-MuchoMusic 72.4) | **No weights released (API only)** | Not usable |
+| Audiobox Aesthetics (in use) | A1: warning channel only | CC-BY-4.0 | Keep |
+
+## 3. Training, distillation and compression recipes (one integrated pipeline)
+- **Merge → quantize (standard practice):** merge the adapter into the f16 base, then quantize with imatrix. A direct workaround for the current failure where adapters lose their effect at low bits (§ quantization results).
+  - b12977 doesn't include `llama-export-lora`, so a PEFT `merge_and_unload` script is needed (**approval**).
+- **Adapter merging (TIES/DARE, PEFT built in):** merge T1c (planning) and T3v3b (law invention) into one adapter, i.e. one weight set with both skills. Within the same script.
+- **On-policy distillation (GKD/MiniLLM/OPD; Qwen3 and Thinking Machines recipes, Rethinking-OPD 2026, TrOPD):** dense teacher token supervision on student trajectories.
+  - Here the teacher (9B) and the student training can't share 6 GB. The practical path is **offline top-k logit collection (llama-server n_probs) followed by sparse KD**.
+  - DIST-T (oracle-filtered sequence distillation) comes first; logit KD follows.
+- **Quantization-aware adapters (QA-LoRA, LoftQ, LoTA-QAF):** train adapters to survive low-bit merging. Consider if merge→quantize falls short.
+- **Speculative decoding DFlash:** block-diffusion drafter, up to 6×; for Bolt, 2.74× decode at batch size 1. Already supported by our llama.cpp build.
+- **Unsloth Dynamic 2.0/3.0:** per-layer mixed precision plus their own calibration. Our attention-Q8 rebuild (MIX8) did not restore the adapter effect, so the cause is not precision alone.
+- **C2C (cache-to-cache):** latent fusion between models' KV caches, +3–5% over text relay. Candidate representation layer for multi-model (4B+9B) collaboration; needs transformers-based work.
+- **Minitron (pruning + distillation):** standard compression path. Applying it needs NeMo/ModelOpt and large compute. Watch item while the target hardware is lacking.
+
+## 4. Creative law invention and diversity (fix the T3v3b mode collapse with external results)
+- **ShinkaEvolve (novelty rejection sampling, parent-sampling balance, bandit-based LLM ensemble), OpenEvolve, CodeEvolve (surpasses AlphaEvolve with open-weight Qwen3-Coder-30B), LLM-SR/SR-Scientist/FunctionEvolve (AST-structured mutation and parent diversity).**
+  - These are already-combined "LLM proposal + evolutionary search + diversity preservation" implementations.
+  - Our law-invent (Stitch + seeded search) already has the search half. **Bring in the multi-LLM ensemble seeds plus novelty rejection first** (ENS, in progress).
+
+## 5. Causal editing (pairing sound with edits)
+- LLM2FX (LLM in-context DSP features → effect parameters), LLM4FM (DX7 patch generation and sound matching), DiffMoog/synthesizer inversion (differentiable synthesis, parameter symmetry).
+  - Our S-CAUSAL causal map (measuring single-parameter perturbations with the Table) is the non-differentiable version of the same idea.
+  - Next step: put the map in as a tool and representation, then compress it into a learned surrogate.
+
+## Execution order (this round)
+1. **Can run now (existing approvals):**
+   - Root-cause the quantization adapter failure with an OFF-equivalent recipe (4050–4052).
+   - Complete the DIST-T teacher samples (4060–4069).
+   - Law-invention ensemble seeds (ENS; T3v3b + 9B proposals → law-invent in the cloud).
+2. **After approval:**
+   - Bolt / Gemma-4-E4B download and evaluation, including S-PERCEPT audio items for direct hearing.
+   - Merge→quantize and adapter merging (adapter_tools).
+   - Faster 9B teacher (UD-IQ3_XXS).
+3. **After the policy decision:** whether non-commercial perception assets (Music Flamingo, MuQ, SongEval) may be used for research evaluation and teacher roles only.
