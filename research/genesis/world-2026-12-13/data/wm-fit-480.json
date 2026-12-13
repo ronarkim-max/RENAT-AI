@@ -1,0 +1,79 @@
+{
+ "n": 480,
+ "map_rows": 177,
+ "params": 98,
+ "models": {
+  "extratrees": {
+   "level_db": 0.816,
+   "level_range_db": 0.89,
+   "bright_hz": 0.797,
+   "events_per_s": 0.575,
+   "lr_corr": 0.347,
+   "level_slope_db": 0.836,
+   "bright_slope_oct": 0.155
+  },
+  "hgb": {
+   "level_db": -0.008,
+   "level_range_db": -0.017,
+   "bright_hz": -0.018,
+   "events_per_s": -0.029,
+   "lr_corr": 0.009,
+   "level_slope_db": -0.016,
+   "bright_slope_oct": -0.017
+  },
+  "additive": {
+   "level_db": 0.897,
+   "level_range_db": 0.778,
+   "bright_hz": 0.818,
+   "events_per_s": 0.377,
+   "lr_corr": 0.134,
+   "level_slope_db": 0.714,
+   "bright_slope_oct": -0.14
+  },
+  "extratrees+map": {
+   "level_db": 0.83,
+   "level_range_db": 0.892,
+   "bright_hz": 0.808,
+   "events_per_s": 0.611,
+   "lr_corr": 0.373,
+   "level_slope_db": 0.835,
+   "bright_slope_oct": 0.296
+  },
+  "hgb+map": {
+   "level_db": -0.01,
+   "level_range_db": -0.016,
+   "bright_hz": -0.016,
+   "events_per_s": -0.041,
+   "lr_corr": -0.001,
+   "level_slope_db": -0.011,
+   "bright_slope_oct": 0.02
+  },
+  "additive+map": {
+   "level_db": 0.95,
+   "level_range_db": 0.806,
+   "bright_hz": 0.892,
+   "events_per_s": 0.468,
+   "lr_corr": 0.203,
+   "level_slope_db": 0.762,
+   "bright_slope_oct": -0.121
+  },
+  "map_additive_zeroshot": {
+   "level_db": 0.892,
+   "level_range_db": 0.873,
+   "bright_hz": 0.733,
+   "events_per_s": 0.302,
+   "lr_corr": 0.22,
+   "level_slope_db": 0.849,
+   "bright_slope_oct": -0.237
+  },
+  "hybrid_map+residual_trees": {
+   "level_db": 0.934,
+   "level_range_db": 0.867,
+   "bright_hz": 0.809,
+   "events_per_s": 0.456,
+   "lr_corr": 0.371,
+   "level_slope_db": 0.816,
+   "bright_slope_oct": -0.148
+  }
+ }
+}

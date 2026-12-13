@@ -34,3 +34,21 @@
 - **Rejected:**
   - R² < 0.5: a per-work surrogate isn't viable at this data scale.
 - **Generalization (next step, outside this pre-registration):** a cross-work surrogate (graph neural net / Table digest encoder). Fusion path: Table capability ABI → RENAT world-model layer.
+
+## WM-1 result and WM-1b addendum (12-13 13:50; WM-1 numbers in RESULTS.md, WM-1b registered here before running)
+- WM-1 verdict: **Partial** (R² ≥ 0.7 on the main features, but the surrogate pick beats render search (b) on only 1 of 4 targets).
+- Cause, from the measurements:
+  - One-shot random candidates (≤ 4 parameters).
+  - Prediction error at the extremes, where level constraints are violated.
+- **WM-1b (active loop, the standard Bayesian-optimization pattern):**
+  - Start from map rows only (177; world rows not used).
+  - Per target, 3 rounds × 4 renders = 12; 48 in total.
+  - Each round:
+    - Candidates: 20k random (1–6 parameters) plus 5k local perturbations of the current best rendered configuration.
+    - Model: Hybrid (map prior + residual trees on the active rows).
+    - Render the top 4 by predicted gain that meet the predicted constraint.
+    - Add them to the training data.
+- **Comparison (equal render budget):** best rendered result from WM-1b (177 + 12 per target) vs the best of the first 189 random renders, and vs all 480.
+- **Verdict:**
+  - Leap confirmed if WM-1b ≥ random-189 on ≥ 3 of 4 targets and > random-480 on ≥ 2.
+  - Otherwise the surrogate is kept for prediction only.

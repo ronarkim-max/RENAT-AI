@@ -1,0 +1,94 @@
+{
+ "n_world": 480,
+ "n_map": 177,
+ "targets": {
+  "level_moves": {
+   "feature": "level_range_db",
+   "sign": 1,
+   "constraint": {
+    "level_db": 2.0
+   },
+   "a_map_single": 0.1,
+   "a_ops": [
+    "lvl.curve=2.0"
+   ],
+   "b_world_best": 4.6,
+   "b_ops": [
+    "Bin.curve=1.344",
+    "dmix.g6=1.889",
+    "echo.mix=0.4514",
+    "col.curve=3.341",
+    "Bs.time_s=0.12",
+    "room.room_h=1.008"
+   ],
+   "plan:var/wm-plan-map.json": 3.1,
+   "plan_ok:var/wm-plan-map.json": "1/3",
+   "plan:var/wm-plan-hybrid.json": 3.1,
+   "plan_ok:var/wm-plan-hybrid.json": "1/3"
+  },
+  "brighter_same_level": {
+   "feature": "bright_hz",
+   "sign": 1,
+   "constraint": {
+    "level_db": 1.0
+   },
+   "a_map_single": 297.5,
+   "a_ops": [
+    "lp.freq=600.0"
+   ],
+   "b_world_best": 656.2,
+   "b_ops": [
+    "form.height=0.6186",
+    "lp.freq=1017"
+   ],
+   "plan:var/wm-plan-map.json": 1558.2,
+   "plan_ok:var/wm-plan-map.json": "3/3",
+   "plan:var/wm-plan-hybrid.json": 1558.2,
+   "plan_ok:var/wm-plan-hybrid.json": "3/3"
+  },
+  "wider_same_level": {
+   "feature": "lr_corr",
+   "sign": -1,
+   "constraint": {
+    "level_db": 1.0
+   },
+   "a_map_single": 0.002,
+   "a_ops": [
+    "room.tail=1.2"
+   ],
+   "b_world_best": 0.063,
+   "b_ops": [
+    "L.g2=2.35",
+    "dmix.g2=0.9695",
+    "Cs.time_s=0.1938",
+    "R.g3=0.4152",
+    "echo.feedback=0.999"
+   ],
+   "plan:var/wm-plan-map.json": null,
+   "plan_ok:var/wm-plan-map.json": "0/3",
+   "plan:var/wm-plan-hybrid.json": 0.058,
+   "plan_ok:var/wm-plan-hybrid.json": "3/3"
+  },
+  "rising_brightness": {
+   "feature": "bright_slope_oct",
+   "sign": 1,
+   "constraint": {
+    "level_db": 2.0
+   },
+   "a_map_single": 0.012,
+   "a_ops": [
+    "drive.phase=0.1"
+   ],
+   "b_world_best": 0.068,
+   "b_ops": [
+    "bell.freq=4639",
+    "drive.freq=0.0076",
+    "dmix.g7=1.262"
+   ],
+   "plan:var/wm-plan-map.json": 0.029,
+   "plan_ok:var/wm-plan-map.json": "3/3",
+   "plan:var/wm-plan-hybrid.json": 0.029,
+   "plan_ok:var/wm-plan-hybrid.json": "2/3"
+  }
+ }
+}

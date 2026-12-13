@@ -1,0 +1,41 @@
+# WM-1 results (12-13 13:45): per-work tiny world model of the Table
+
+Data:
+- A/work, 480 random multi-parameter renders (all ok) plus the existing single-edit map (177).
+- Raw data in data/world-A.jsonl.
+
+## 1. Prediction: 5-fold held-out R² (world rows only are scored; map rows are train-only)
+
+| Model | level | level range | brightness | events/s | L/R corr | level slope | brightness slope |
+|---|---|---|---|---|---|---|---|
+| ExtraTrees (world only) | 0.816 | 0.890 | 0.797 | 0.575 | 0.347 | 0.836 | 0.155 |
+| Additive+map | **0.950** | 0.806 | **0.892** | 0.468 | 0.203 | 0.762 | −0.121 |
+| **Map-additive zero-shot (no world rows trained)** | 0.892 | **0.873** | 0.733 | 0.302 | 0.220 | **0.849** | −0.237 |
+| Hybrid (map prior + residual trees) | 0.934 | 0.867 | 0.809 | 0.456 | 0.371 | 0.816 | −0.148 |
+
+- HGB was ≈ 0 for every target. The likely cause is binning collapse on sparse inputs, where most parameters are 0. It is excluded.
+- **Finding 1 (premise break):** the Table's response for this work is close to **additive in log-parameter space**.
+  - The 177 single-edit renders alone predict multi-edit configurations at R² 0.89 for level, 0.87 for level range and 0.85 for level slope.
+  - The causal knowledge the LLM critics lacked (their edits had ~0 effect) is in **one cheap perturbation map**.
+  - Caveat: the slow, small-variance features (L/R correlation, brightness slope) and event density are not captured by additivity.
+- Speed: scoring 20,000 candidates took 0.83 s, about 40 µs each, versus about 24 s per real render (≈ 6×10⁵× per evaluation).
+
+## 2. Planning (top 3 verified with real renders)
+
+Gain under the constraint; "fail" means no verified pick met the constraint.
+
+| Target (constraint) | (a) map single edit, 177 | random renders, first 189 | (b) random renders, 480 | Map-additive plan (177 + 12) | Hybrid plan (657 + 12) |
+|---|---|---|---|---|---|
+| Level movement (level ±2 dB), dB | 0.1 | 4.6 | 4.6 | 3.1 (1/3 met) | 3.1 (1/3) |
+| Brighter (level ±1 dB), Hz | 297.5 | 549.8 | 656.2 | **1558.2 (3/3)** | **1558.2 (3/3)** |
+| Wider (level ±1 dB), Δcorr | 0.002 | 0.063 | 0.063 | fail (0/3, level +5 dB) | 0.058 (3/3) |
+| Rising brightness (level ±2 dB), oct | 0.012 | 0.047 | 0.068 | 0.029 | 0.029 (2/3) |
+
+- Map vs hybrid plan: the top-3 picks were identical for level movement and brightness. The world residual changed the picks only for width (where interactions stack gain and push level up).
+- **Pre-registered verdict: Partial.**
+  - It beats (a) on all 4 targets: level movement 31×, brightness 5.2×.
+  - It beats (b) on only 1 of 4 (brightness, 2.4×).
+- Cause:
+  - One-shot random candidates (≤ 4 parameters), while the best random render touched 6 parameters.
+  - Level prediction error at extreme configurations.
+  - WM-1b (active loop) is pre-registered as the follow-up.

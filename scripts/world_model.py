@@ -242,7 +242,62 @@ def plan(base, data, out, budget=20000, mapfile=None, model="hybrid"):
     print(json.dumps({k: [(v["target_gain"], v["constraints_ok"]) for v in vs] for k, vs in res["targets"].items()}))
 
 
-if __name__ == "__main__":
+def active(base, mapfile, out, rounds=3, per=4, seed=2):
+    """WM-1b: render-in-the-loop search from the single-edit map only (no random world rows)."""
+    ctrls = art_loop._numeric_controls(art_loop.view(base))
+    MX, MY, mbase = map_rows(base, mapfile, ctrls)
+    base_sound, base_lufs = render(base, [])
+    b = np.array([base_sound[f] for f in FEATS])
+    rng = np.random.default_rng(seed)
+
+    def rand_cands(n):
+        C = np.zeros((n, len(ctrls)))
+        for i in range(n):
+            for j in rng.choice(len(ctrls), size=rng.integers(1, 7), replace=False):
+                C[i, j] = rng.uniform(-2, 2) if ctrls[j][2] > 0 else encode(ctrls[j], rng.uniform(ctrls[j][3], min(ctrls[j][4], ctrls[j][3] + max(1, (ctrls[j][4] - ctrls[j][3]) * 0.25))))
+        return C
+
+    def to_ops(x):
+        return [{"op": "setParam", "node": ctrls[j][0], "param": ctrls[j][1], "value": round(decode(ctrls[j], x[j]), 6)} for j in np.nonzero(x)[0]]
+
+    res = {"base": base_sound, "rounds": rounds, "per": per, "targets": {}}
+    for name, (feat, sign, cons) in TARGETS.items():
+        fi = FEATS.index(feat)
+        AX, AY, log = np.zeros((0, len(ctrls))), np.zeros((0, len(FEATS))), []
+        for rd in range(rounds):
+            m = Hybrid(MX, MY, mbase).fit(AX, AY) if len(AX) >= 4 else MapAdditive(MX, MY, mbase)
+            C = rand_cands(20000)
+            if log:
+                okl = [e for e in log if e["constraints_ok"]] or log
+                bx = np.array(max(okl, key=lambda e: e["target_gain"])["x"])
+                L = np.tile(bx, (5000, 1)) + rng.normal(0, 0.3, (5000, len(ctrls))) * (bx != 0)
+                for i in range(5000):  # occasionally add one new parameter
+                    if rng.random() < 0.3:
+                        L[i, rng.integers(len(ctrls))] += rng.uniform(-1, 1)
+                C = np.vstack([C, L])
+            P = m.predict(C)
+            ok = np.ones(len(C), bool)
+            for cf, lim in cons.items():
+                ok &= np.abs(P[:, FEATS.index(cf)] - b[FEATS.index(cf)]) <= lim
+            score = np.where(ok, sign * (P[:, fi] - b[fi]), -np.inf)
+            for i in np.argsort(-score)[:per]:
+                s, lufs = render(base, to_ops(C[i]))
+                e = {"round": rd, "x": C[i].tolist(), "ops": to_ops(C[i]), "predicted_gain": round(float(score[i]), 4), "rendered": s,
+                     "target_gain": round(sign * (s[feat] - base_sound[feat]), 4),
+                     "constraints_ok": all(abs(s[cf] - base_sound[cf]) <= lim for cf, lim in cons.items())}
+                log.append(e)
+                AX = np.vstack([AX, C[i]]); AY = np.vstack([AY, [s[f] for f in FEATS]])
+        okl = [e for e in log if e["constraints_ok"]]
+        res["targets"][name] = {"best": max((e["target_gain"] for e in okl), default=None), "renders": len(log),
+                                "per_round_best": [max((e["target_gain"] for e in okl if e["round"] == r), default=None) for r in range(rounds)],
+                                "log": [{k: v for k, v in e.items() if k != "x"} for e in log]}
+        Path(out).write_text(json.dumps(res, indent=1))
+        print(name, res["targets"][name]["best"], res["targets"][name]["per_round_best"], flush=True)
+
+
+if __name__ == "__main__" and sys.argv[1] == "active":
+    active(sys.argv[2], sys.argv[3], sys.argv[4])
+elif __name__ == "__main__":
     cmd, base, data, out = sys.argv[1:5]
     if cmd == "fit":
         fit(base, data, out, sys.argv[5] if len(sys.argv) > 5 else None)
