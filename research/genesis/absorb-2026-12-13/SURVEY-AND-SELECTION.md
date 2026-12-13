@@ -62,3 +62,16 @@ Criterion: **expected intelligence/quality gain vs cost** on this PC (GTX 1660S 
    - Merge→quantize and adapter merging (adapter_tools).
    - Faster 9B teacher (UD-IQ3_XXS).
 3. **After the policy decision:** whether non-commercial perception assets (Music Flamingo, MuQ, SongEval) may be used for research evaluation and teacher roles only.
+
+## 6. Leap candidates (12-13 11:37 directive: design premises themselves, not current bottlenecks)
+Selection rule: favour what changes the **computation path** itself over 2× tuning. Verify by our own measurements only.
+
+| Candidate | Premise it breaks | External evidence | Our cost | Decision |
+|---|---|---|---|---|
+| **Per-work world model (neural proxy) + search** | "An LLM must reason about cause and effect" → learn it directly from Table renders | Neural Proxies for Sound Synthesizers (JAES 2025, synth-proxy), InverSynth II, DiffVox; TRM/VARC (tiny specialist nets > LLMs) | 480 cloud renders, CPU training | **Running: WM-1 (world-2026-12-13/PREREGISTRATION.md)** |
+| Verbalized Sampling (ICML 2026) | "Diversity comes from temperature" → ask for a distribution in the prompt (paper reports 1.6–2.1× diversity in creative writing) | Paper, prompt-only | Zero (prompt) | Next: compare against T3v3b mode collapse on rft-sample; no locked material needed |
+| CreativityNeuro (2026-07, data-free weight steering) / STARS (ICLR 2026, inference-time activation steering) | "Diversity needs training" → contrastive steering of weights or activations | Reports reduced mode collapse and better transfer than CAA | Needs weight access + script: pyscript approval | Candidate (after adapter_tools approval) |
+| Text-to-LoRA / Drag-and-Drop / SHINE (hypernetworks) | "One task = one training run" → generate a LoRA in one forward pass | T2L (ICML 2025), DnD, SHINE (2026-02) | Meta-training cost is large, 6 GB GPU | Defer (opportunity cost); revisit if adapters are mass-produced |
+| Evolutionary merge / M2N2 (Sakana) | "Capability = training" → evolve merge recipes | EvoLLM-JP, M2N2 (2025) | adapter_tools approval + evaluation budget | Pairs with T3v3b+T1c+DIST merges once approved |
+| QDAIF / Picbreeder-VLM / OMNI-EPIC (open-endedness) | "Maximize one score" → quality-diversity archive | QDAIF, GECCO 2026 Picbreeder-VLM | WM-1 surrogate can serve as the behaviour descriptor | Connect after WM-1 (MAP-Elites over the surrogate) |
+| DFlash / diffusion drafting, BitNet, C2C | Decoding speed / bit width | Already in b12977 | Bolt download approval | Approval pending (unchanged) |
