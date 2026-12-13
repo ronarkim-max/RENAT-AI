@@ -62,3 +62,39 @@ Gain under the constraint; "fail" means no verified pick met the constraint.
     - Wider also raises brightness 417 → 1220 Hz.
   - Musical quality is not judged here. That is creative judgement and a separate axis.
   - Next: an "isolated" target with tolerance constraints on every other feature.
+
+## 4. Replication on two more works (same WM-1b procedure; random baseline = 189 random renders per work)
+
+| Work | Level movement | Brighter | Wider | Rising brightness | ≥ random-189 |
+|---|---|---|---|---|---|
+| A (TC-01 piece 2) | 4.8 vs 4.6 | 2821 vs 550 | 0.137 vs 0.063 | 0.076 vs 0.047 | 4/4 |
+| C-claude (A2) | 5.8 vs 4.7 | 3325 vs 1008 | 0.700 vs 0.109 | 0.192 vs 0.158 | 4/4 |
+| C-renat (A2) | 4.3 vs 4.4 | 3547 vs 1441 | 0.011 vs 0.024 | 0.031 vs 0.033 | 1/4 (2 near-ties) |
+
+- Across 12 targets, the method beats equal-budget random render search on 9.
+- Brightness wins on every work (2.5–5.1×). Width varies by work (6.4× on C-claude, but 0.46× on C-renat).
+- Versus single-edit reasoning (map): it wins on all 12 targets.
+- The map base and the re-rendered base match exactly on every work (reproducible).
+
+## 5. WM-1c side-effect-free targets on A (keep the other main features within tolerance)
+
+| Target | Map single edit | Random 189 | Random 480 | WM-1c |
+|---|---|---|---|---|
+| Level movement | 0.1 | 0.1 | 0.2 | 0.2 |
+| Brighter, Hz | 297.5 | 549.8 | 656.2 | **1208.7** |
+| Wider, Δcorr | 0.0025 | 0.063 | 0.063 | **0.146** |
+| Denser, events/s | 0.566 | **3.266** | 3.266 | 1.083 |
+
+- Pre-registered criterion met: ≥ random-189 on 3/4 and > random-480 on 2/4.
+- Under tight constraints, level movement is close to impossible for this work (no method went above 0.2 dB).
+- Density loses to random search: one random configuration happened to raise only event density.
+
+## Overall judgement
+- Confirmed:
+  - **For Table edits, the computation "single-edit perturbation map (≈180 renders) + additive prior + 3 rounds of active search with real renders (12 renders)" beats LLM causal reasoning and single-edit exploration by 6–68×, and beats equal-budget random search on 9/12 targets.**
+  - Prediction R² is 0.87–0.95 on the main features.
+- Not confirmed:
+  - Universality (C-renat), musical quality, and cross-work generalization (each work needs its own map).
+- Fusion design (next): the LLM / RENAT critic states only the intent. Intent → target feature and constraints → world-model planner → Table edit ops.
+  - Same structure as the Table Typed Capability ABI and world graph.
+  - No duplicate Table render engine: real renders are always done by the Table.

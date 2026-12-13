@@ -1,0 +1,2472 @@
+{
+ "base": {
+  "level_db": -13.32,
+  "level_slope_db": 0.07,
+  "level_range_db": 0.1,
+  "bright_hz": 1217.5,
+  "bright_slope_oct": 0.015,
+  "events_per_s": 1.633,
+  "events_slope": -0.429,
+  "lr_corr": 0.9992
+ },
+ "rounds": 3,
+ "per": 4,
+ "targets": {
+  "level_moves": {
+   "best": 4.3,
+   "renders": 12,
+   "per_round_best": [
+    3.5,
+    4.3,
+    4.0
+   ],
+   "log": [
+    {
+     "round": 0,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "Bin",
+       "param": "curve",
+       "value": 2.723984
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "tail",
+       "value": 0.532338
+      },
+      {
+       "op": "setParam",
+       "node": "sr",
+       "param": "drive",
+       "value": 2.024137
+      },
+      {
+       "op": "setParam",
+       "node": "spk",
+       "param": "gain",
+       "value": 1.874699
+      },
+      {
+       "op": "setParam",
+       "node": "size",
+       "param": "curve",
+       "value": 0.521606
+      }
+     ],
+     "predicted_gain": 4.0,
+     "rendered": {
+      "level_db": -12.6,
+      "level_slope_db": -2.57,
+      "level_range_db": 3.6,
+      "bright_hz": 1167.2,
+      "bright_slope_oct": -0.025,
+      "events_per_s": 3.35,
+      "events_slope": 0.386,
+      "lr_corr": 0.9943
+     },
+     "target_gain": 3.5,
+     "constraints_ok": true
+    },
+    {
+     "round": 0,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "Bin",
+       "param": "curve",
+       "value": 1.336458
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "freq",
+       "value": 213.686179
+      },
+      {
+       "op": "setParam",
+       "node": "benv",
+       "param": "release_s",
+       "value": 0.232274
+      },
+      {
+       "op": "setParam",
+       "node": "L",
+       "param": "g2",
+       "value": 1.021555
+      },
+      {
+       "op": "setParam",
+       "node": "L",
+       "param": "gain",
+       "value": 3.462315
+      }
+     ],
+     "predicted_gain": 1.7737,
+     "rendered": {
+      "level_db": -7.03,
+      "level_slope_db": 0.0,
+      "level_range_db": 0.1,
+      "bright_hz": 722.0,
+      "bright_slope_oct": -0.006,
+      "events_per_s": 1.183,
+      "events_slope": -0.157,
+      "lr_corr": 0.9687
+     },
+     "target_gain": 0.0,
+     "constraints_ok": false
+    },
+    {
+     "round": 0,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "Bin",
+       "param": "curve",
+       "value": 1.237165
+      },
+      {
+       "op": "setParam",
+       "node": "Bs",
+       "param": "time_s",
+       "value": 0.084476
+      },
+      {
+       "op": "setParam",
+       "node": "d1",
+       "param": "freq",
+       "value": 116.510863
+      },
+      {
+       "op": "setParam",
+       "node": "dmix",
+       "param": "g5",
+       "value": 0.521699
+      },
+      {
+       "op": "setParam",
+       "node": "R",
+       "param": "g1",
+       "value": 1.159862
+      },
+      {
+       "op": "setParam",
+       "node": "show",
+       "param": "spacing",
+       "value": 1.825091
+      }
+     ],
+     "predicted_gain": 1.2281,
+     "rendered": {
+      "level_db": -12.75,
+      "level_slope_db": 0.16,
+      "level_range_db": 0.2,
+      "bright_hz": 1228.3,
+      "bright_slope_oct": 0.013,
+      "events_per_s": 4.35,
+      "events_slope": 0.271,
+      "lr_corr": 0.9978
+     },
+     "target_gain": 0.1,
+     "constraints_ok": true
+    },
+    {
+     "round": 0,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "Bin",
+       "param": "curve",
+       "value": 1.235606
+      },
+      {
+       "op": "setParam",
+       "node": "d1",
+       "param": "freq",
+       "value": 225.800302
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "room_h",
+       "value": 1.125585
+      },
+      {
+       "op": "setParam",
+       "node": "show",
+       "param": "bounce",
+       "value": 1.0
+      }
+     ],
+     "predicted_gain": 1.2209,
+     "rendered": {
+      "level_db": -14.0,
+      "level_slope_db": 0.09,
+      "level_range_db": 0.2,
+      "bright_hz": 1370.5,
+      "bright_slope_oct": 0.015,
+      "events_per_s": 5.367,
+      "events_slope": -0.029,
+      "lr_corr": 0.9993
+     },
+     "target_gain": 0.1,
+     "constraints_ok": true
+    },
+    {
+     "round": 1,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "Bin",
+       "param": "curve",
+       "value": 3.471197
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "q",
+       "value": 5.806824
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "tail",
+       "value": 0.636501
+      },
+      {
+       "op": "setParam",
+       "node": "sr",
+       "param": "drive",
+       "value": 1.612745
+      },
+      {
+       "op": "setParam",
+       "node": "spk",
+       "param": "gain",
+       "value": 1.610937
+      },
+      {
+       "op": "setParam",
+       "node": "size",
+       "param": "curve",
+       "value": 0.657972
+      }
+     ],
+     "predicted_gain": 3.0599,
+     "rendered": {
+      "level_db": -14.23,
+      "level_slope_db": -2.94,
+      "level_range_db": 4.4,
+      "bright_hz": 1228.8,
+      "bright_slope_oct": -0.014,
+      "events_per_s": 1.75,
+      "events_slope": 0.671,
+      "lr_corr": 0.9972
+     },
+     "target_gain": 4.3,
+     "constraints_ok": true
+    },
+    {
+     "round": 1,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "Bin",
+       "param": "curve",
+       "value": 2.30261
+      },
+      {
+       "op": "setParam",
+       "node": "d2",
+       "param": "phase",
+       "value": 0.211459
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "tail",
+       "value": 0.562685
+      },
+      {
+       "op": "setParam",
+       "node": "sr",
+       "param": "drive",
+       "value": 1.91422
+      },
+      {
+       "op": "setParam",
+       "node": "spk",
+       "param": "gain",
+       "value": 1.722131
+      },
+      {
+       "op": "setParam",
+       "node": "size",
+       "param": "curve",
+       "value": 0.535921
+      }
+     ],
+     "predicted_gain": 2.9693,
+     "rendered": {
+      "level_db": -15.4,
+      "level_slope_db": -3.0,
+      "level_range_db": 4.2,
+      "bright_hz": 1141.5,
+      "bright_slope_oct": -0.011,
+      "events_per_s": 1.183,
+      "events_slope": 0.671,
+      "lr_corr": 0.9953
+     },
+     "target_gain": 4.1,
+     "constraints_ok": false
+    },
+    {
+     "round": 1,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "Bin",
+       "param": "curve",
+       "value": 2.424473
+      },
+      {
+       "op": "setParam",
+       "node": "d2",
+       "param": "phase",
+       "value": 0.136554
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "tail",
+       "value": 0.532185
+      },
+      {
+       "op": "setParam",
+       "node": "sr",
+       "param": "drive",
+       "value": 2.28423
+      },
+      {
+       "op": "setParam",
+       "node": "spk",
+       "param": "gain",
+       "value": 2.102531
+      },
+      {
+       "op": "setParam",
+       "node": "size",
+       "param": "curve",
+       "value": 0.477692
+      }
+     ],
+     "predicted_gain": 2.9693,
+     "rendered": {
+      "level_db": -12.03,
+      "level_slope_db": -2.29,
+      "level_range_db": 3.3,
+      "bright_hz": 1264.8,
+      "bright_slope_oct": -0.015,
+      "events_per_s": 2.033,
+      "events_slope": 0.314,
+      "lr_corr": 0.9918
+     },
+     "target_gain": 3.2,
+     "constraints_ok": true
+    },
+    {
+     "round": 1,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "Bin",
+       "param": "curve",
+       "value": 2.991858
+      },
+      {
+       "op": "setParam",
+       "node": "d3",
+       "param": "phase",
+       "value": 0.114425
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "tail",
+       "value": 0.571003
+      },
+      {
+       "op": "setParam",
+       "node": "sr",
+       "param": "drive",
+       "value": 1.87667
+      },
+      {
+       "op": "setParam",
+       "node": "spk",
+       "param": "gain",
+       "value": 1.486013
+      },
+      {
+       "op": "setParam",
+       "node": "size",
+       "param": "curve",
+       "value": 0.532732
+      }
+     ],
+     "predicted_gain": 2.9693,
+     "rendered": {
+      "level_db": -16.05,
+      "level_slope_db": -3.21,
+      "level_range_db": 4.5,
+      "bright_hz": 1021.2,
+      "bright_slope_oct": 0.008,
+      "events_per_s": 1.367,
+      "events_slope": 0.257,
+      "lr_corr": 0.9967
+     },
+     "target_gain": 4.4,
+     "constraints_ok": false
+    },
+    {
+     "round": 2,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "Bin",
+       "param": "curve",
+       "value": 3.11538
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "freq",
+       "value": 1550.807983
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "q",
+       "value": 6.144532
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "tail",
+       "value": 0.479234
+      },
+      {
+       "op": "setParam",
+       "node": "sr",
+       "param": "drive",
+       "value": 1.567428
+      },
+      {
+       "op": "setParam",
+       "node": "spk",
+       "param": "gain",
+       "value": 1.486239
+      },
+      {
+       "op": "setParam",
+       "node": "size",
+       "param": "curve",
+       "value": 0.607291
+      }
+     ],
+     "predicted_gain": 4.0781,
+     "rendered": {
+      "level_db": -15.7,
+      "level_slope_db": -3.0,
+      "level_range_db": 4.2,
+      "bright_hz": 2035.7,
+      "bright_slope_oct": -0.007,
+      "events_per_s": 1.6,
+      "events_slope": 0.543,
+      "lr_corr": 0.9977
+     },
+     "target_gain": 4.1,
+     "constraints_ok": false
+    },
+    {
+     "round": 2,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "drive",
+       "param": "freq",
+       "value": 0.013187
+      },
+      {
+       "op": "setParam",
+       "node": "Bin",
+       "param": "curve",
+       "value": 2.834418
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "q",
+       "value": 8.567286
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "tail",
+       "value": 0.636636
+      },
+      {
+       "op": "setParam",
+       "node": "sr",
+       "param": "drive",
+       "value": 1.543043
+      },
+      {
+       "op": "setParam",
+       "node": "spk",
+       "param": "gain",
+       "value": 2.042342
+      },
+      {
+       "op": "setParam",
+       "node": "size",
+       "param": "curve",
+       "value": 0.332413
+      }
+     ],
+     "predicted_gain": 4.0687,
+     "rendered": {
+      "level_db": -11.02,
+      "level_slope_db": -3.07,
+      "level_range_db": 4.1,
+      "bright_hz": 1359.3,
+      "bright_slope_oct": -0.153,
+      "events_per_s": 1.967,
+      "events_slope": 0.457,
+      "lr_corr": 0.9973
+     },
+     "target_gain": 4.0,
+     "constraints_ok": false
+    },
+    {
+     "round": 2,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "Bin",
+       "param": "curve",
+       "value": 3.240751
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "q",
+       "value": 7.165897
+      },
+      {
+       "op": "setParam",
+       "node": "lvl",
+       "param": "curve",
+       "value": 1.566189
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "tail",
+       "value": 0.622714
+      },
+      {
+       "op": "setParam",
+       "node": "sr",
+       "param": "drive",
+       "value": 1.768369
+      },
+      {
+       "op": "setParam",
+       "node": "spk",
+       "param": "gain",
+       "value": 1.740804
+      },
+      {
+       "op": "setParam",
+       "node": "size",
+       "param": "curve",
+       "value": 0.564829
+      }
+     ],
+     "predicted_gain": 4.064,
+     "rendered": {
+      "level_db": -13.1,
+      "level_slope_db": -2.54,
+      "level_range_db": 4.1,
+      "bright_hz": 1253.5,
+      "bright_slope_oct": -0.014,
+      "events_per_s": 0.9,
+      "events_slope": 1.143,
+      "lr_corr": 0.9963
+     },
+     "target_gain": 4.0,
+     "constraints_ok": true
+    },
+    {
+     "round": 2,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "Bin",
+       "param": "curve",
+       "value": 2.838729
+      },
+      {
+       "op": "setParam",
+       "node": "d3",
+       "param": "freq",
+       "value": 281.112436
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "q",
+       "value": 6.872434
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "tail",
+       "value": 0.576278
+      },
+      {
+       "op": "setParam",
+       "node": "sr",
+       "param": "drive",
+       "value": 1.597736
+      },
+      {
+       "op": "setParam",
+       "node": "spk",
+       "param": "gain",
+       "value": 2.8041
+      },
+      {
+       "op": "setParam",
+       "node": "size",
+       "param": "curve",
+       "value": 0.63515
+      }
+     ],
+     "predicted_gain": 4.0586,
+     "rendered": {
+      "level_db": -10.6,
+      "level_slope_db": -2.31,
+      "level_range_db": 3.3,
+      "bright_hz": 1365.2,
+      "bright_slope_oct": -0.023,
+      "events_per_s": 3.15,
+      "events_slope": 0.957,
+      "lr_corr": 0.995
+     },
+     "target_gain": 3.2,
+     "constraints_ok": false
+    }
+   ]
+  },
+  "brighter_same_level": {
+   "best": 3547.2,
+   "renders": 12,
+   "per_round_best": [
+    2491.0,
+    3456.0,
+    3547.2
+   ],
+   "log": [
+    {
+     "round": 0,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "d3",
+       "param": "freq",
+       "value": 1315.619892
+      },
+      {
+       "op": "setParam",
+       "node": "col",
+       "param": "curve",
+       "value": 0.253148
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "freq",
+       "value": 2536.377879
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "max_dist_m",
+       "value": 372.340875
+      }
+     ],
+     "predicted_gain": 1501.7,
+     "rendered": {
+      "level_db": -14.92,
+      "level_slope_db": 0.07,
+      "level_range_db": 0.1,
+      "bright_hz": 4197.3,
+      "bright_slope_oct": 0.001,
+      "events_per_s": 3.417,
+      "events_slope": 0.157,
+      "lr_corr": 0.9988
+     },
+     "target_gain": 2979.8,
+     "constraints_ok": false
+    },
+    {
+     "round": 0,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "Bin",
+       "param": "curve",
+       "value": 0.519455
+      },
+      {
+       "op": "setParam",
+       "node": "col",
+       "param": "curve",
+       "value": 0.593439
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "freq",
+       "value": 1574.679396
+      }
+     ],
+     "predicted_gain": 1267.06,
+     "rendered": {
+      "level_db": -14.02,
+      "level_slope_db": 0.07,
+      "level_range_db": 0.1,
+      "bright_hz": 2684.8,
+      "bright_slope_oct": 0.006,
+      "events_per_s": 1.867,
+      "events_slope": 0.143,
+      "lr_corr": 0.999
+     },
+     "target_gain": 1467.3,
+     "constraints_ok": true
+    },
+    {
+     "round": 0,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "Cin",
+       "param": "curve",
+       "value": 0.799422
+      },
+      {
+       "op": "setParam",
+       "node": "col",
+       "param": "curve",
+       "value": 0.637401
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "freq",
+       "value": 1362.540741
+      },
+      {
+       "op": "setParam",
+       "node": "lvl",
+       "param": "curve",
+       "value": 3.983335
+      },
+      {
+       "op": "setParam",
+       "node": "bell",
+       "param": "freq",
+       "value": 1279.413079
+      },
+      {
+       "op": "setParam",
+       "node": "benv",
+       "param": "release_s",
+       "value": 1.471715
+      }
+     ],
+     "predicted_gain": 1029.871,
+     "rendered": {
+      "level_db": -14.65,
+      "level_slope_db": 0.21,
+      "level_range_db": 0.3,
+      "bright_hz": 2335.0,
+      "bright_slope_oct": 0.014,
+      "events_per_s": 1.783,
+      "events_slope": -0.129,
+      "lr_corr": 0.9988
+     },
+     "target_gain": 1117.5,
+     "constraints_ok": false
+    },
+    {
+     "round": 0,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "dmix",
+       "param": "g6",
+       "value": 1.067454
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "freq",
+       "value": 3053.543807
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "q",
+       "value": 8.760435
+      },
+      {
+       "op": "setParam",
+       "node": "echo",
+       "param": "max_delay_s",
+       "value": 5.064928
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "max_dist_m",
+       "value": 303.432547
+      },
+      {
+       "op": "setParam",
+       "node": "sl",
+       "param": "drive",
+       "value": 0.969804
+      }
+     ],
+     "predicted_gain": 975.9752,
+     "rendered": {
+      "level_db": -14.0,
+      "level_slope_db": 0.09,
+      "level_range_db": 0.2,
+      "bright_hz": 3708.5,
+      "bright_slope_oct": 0.008,
+      "events_per_s": 2.183,
+      "events_slope": 0.071,
+      "lr_corr": 0.999
+     },
+     "target_gain": 2491.0,
+     "constraints_ok": true
+    },
+    {
+     "round": 1,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "dmix",
+       "param": "g6",
+       "value": 1.066639
+      },
+      {
+       "op": "setParam",
+       "node": "col",
+       "param": "curve",
+       "value": 0.544066
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "freq",
+       "value": 3624.66656
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "q",
+       "value": 8.168644
+      },
+      {
+       "op": "setParam",
+       "node": "echo",
+       "param": "max_delay_s",
+       "value": 4.561971
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "max_dist_m",
+       "value": 326.483343
+      },
+      {
+       "op": "setParam",
+       "node": "sl",
+       "param": "drive",
+       "value": 0.909983
+      }
+     ],
+     "predicted_gain": 2332.9521,
+     "rendered": {
+      "level_db": -14.62,
+      "level_slope_db": 0.07,
+      "level_range_db": 0.1,
+      "bright_hz": 4577.3,
+      "bright_slope_oct": 0.001,
+      "events_per_s": 1.567,
+      "events_slope": 0.171,
+      "lr_corr": 0.999
+     },
+     "target_gain": 3359.8,
+     "constraints_ok": false
+    },
+    {
+     "round": 1,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "dmix",
+       "param": "g6",
+       "value": 0.784061
+      },
+      {
+       "op": "setParam",
+       "node": "col",
+       "param": "curve",
+       "value": 0.581151
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "freq",
+       "value": 2926.505269
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "q",
+       "value": 7.684755
+      },
+      {
+       "op": "setParam",
+       "node": "echo",
+       "param": "max_delay_s",
+       "value": 7.175045
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "max_dist_m",
+       "value": 222.471317
+      },
+      {
+       "op": "setParam",
+       "node": "sl",
+       "param": "drive",
+       "value": 1.016786
+      }
+     ],
+     "predicted_gain": 2279.5368,
+     "rendered": {
+      "level_db": -14.12,
+      "level_slope_db": 0.07,
+      "level_range_db": 0.1,
+      "bright_hz": 4342.2,
+      "bright_slope_oct": 0.003,
+      "events_per_s": 1.817,
+      "events_slope": 0.043,
+      "lr_corr": 0.9992
+     },
+     "target_gain": 3124.7,
+     "constraints_ok": true
+    },
+    {
+     "round": 1,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "dmix",
+       "param": "g6",
+       "value": 0.965781
+      },
+      {
+       "op": "setParam",
+       "node": "col",
+       "param": "curve",
+       "value": 0.579052
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "freq",
+       "value": 3062.017526
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "q",
+       "value": 11.19487
+      },
+      {
+       "op": "setParam",
+       "node": "echo",
+       "param": "max_delay_s",
+       "value": 5.437081
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "max_dist_m",
+       "value": 431.712438
+      },
+      {
+       "op": "setParam",
+       "node": "sl",
+       "param": "drive",
+       "value": 0.939018
+      }
+     ],
+     "predicted_gain": 2279.1276,
+     "rendered": {
+      "level_db": -14.32,
+      "level_slope_db": 0.07,
+      "level_range_db": 0.1,
+      "bright_hz": 4673.5,
+      "bright_slope_oct": 0.003,
+      "events_per_s": 1.783,
+      "events_slope": -0.271,
+      "lr_corr": 0.999
+     },
+     "target_gain": 3456.0,
+     "constraints_ok": true
+    },
+    {
+     "round": 1,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "dmix",
+       "param": "g6",
+       "value": 1.249215
+      },
+      {
+       "op": "setParam",
+       "node": "col",
+       "param": "curve",
+       "value": 0.632212
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "freq",
+       "value": 3801.219555
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "q",
+       "value": 7.061368
+      },
+      {
+       "op": "setParam",
+       "node": "echo",
+       "param": "max_delay_s",
+       "value": 4.455313
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "max_dist_m",
+       "value": 367.136462
+      },
+      {
+       "op": "setParam",
+       "node": "sl",
+       "param": "drive",
+       "value": 0.956838
+      }
+     ],
+     "predicted_gain": 2202.1157,
+     "rendered": {
+      "level_db": -14.42,
+      "level_slope_db": 0.07,
+      "level_range_db": 0.1,
+      "bright_hz": 4449.2,
+      "bright_slope_oct": 0.002,
+      "events_per_s": 1.3,
+      "events_slope": -0.657,
+      "lr_corr": 0.9992
+     },
+     "target_gain": 3231.7,
+     "constraints_ok": false
+    },
+    {
+     "round": 2,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "dmix",
+       "param": "g6",
+       "value": 1.097179
+      },
+      {
+       "op": "setParam",
+       "node": "col",
+       "param": "curve",
+       "value": 0.522595
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "freq",
+       "value": 3529.087786
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "q",
+       "value": 10.924351
+      },
+      {
+       "op": "setParam",
+       "node": "echo",
+       "param": "max_delay_s",
+       "value": 5.35308
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "max_dist_m",
+       "value": 364.338479
+      },
+      {
+       "op": "setParam",
+       "node": "L",
+       "param": "g1",
+       "value": 1.521973
+      },
+      {
+       "op": "setParam",
+       "node": "sl",
+       "param": "drive",
+       "value": 0.864207
+      }
+     ],
+     "predicted_gain": 3475.319,
+     "rendered": {
+      "level_db": -12.38,
+      "level_slope_db": 0.16,
+      "level_range_db": 0.2,
+      "bright_hz": 4764.7,
+      "bright_slope_oct": -0.001,
+      "events_per_s": 0.883,
+      "events_slope": -0.1,
+      "lr_corr": 0.9978
+     },
+     "target_gain": 3547.2,
+     "constraints_ok": true
+    },
+    {
+     "round": 2,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "dmix",
+       "param": "g6",
+       "value": 0.844975
+      },
+      {
+       "op": "setParam",
+       "node": "col",
+       "param": "curve",
+       "value": 0.50996
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "freq",
+       "value": 3949.173783
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "q",
+       "value": 10.590469
+      },
+      {
+       "op": "setParam",
+       "node": "echo",
+       "param": "max_delay_s",
+       "value": 5.909653
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "max_dist_m",
+       "value": 306.649557
+      },
+      {
+       "op": "setParam",
+       "node": "R",
+       "param": "g1",
+       "value": 1.123376
+      },
+      {
+       "op": "setParam",
+       "node": "sl",
+       "param": "drive",
+       "value": 0.888198
+      }
+     ],
+     "predicted_gain": 3420.599,
+     "rendered": {
+      "level_db": -13.32,
+      "level_slope_db": 0.07,
+      "level_range_db": 0.1,
+      "bright_hz": 4669.7,
+      "bright_slope_oct": -0.007,
+      "events_per_s": 1.783,
+      "events_slope": -0.071,
+      "lr_corr": 0.9973
+     },
+     "target_gain": 3452.2,
+     "constraints_ok": true
+    },
+    {
+     "round": 2,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "d2",
+       "param": "freq",
+       "value": 357.592133
+      },
+      {
+       "op": "setParam",
+       "node": "dmix",
+       "param": "g6",
+       "value": 1.056809
+      },
+      {
+       "op": "setParam",
+       "node": "col",
+       "param": "curve",
+       "value": 0.366151
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "freq",
+       "value": 4435.782201
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "q",
+       "value": 10.786904
+      },
+      {
+       "op": "setParam",
+       "node": "echo",
+       "param": "max_delay_s",
+       "value": 5.251389
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "max_dist_m",
+       "value": 438.470244
+      },
+      {
+       "op": "setParam",
+       "node": "sl",
+       "param": "drive",
+       "value": 0.912676
+      }
+     ],
+     "predicted_gain": 3414.758,
+     "rendered": {
+      "level_db": -16.53,
+      "level_slope_db": 0.14,
+      "level_range_db": 0.2,
+      "bright_hz": 4635.7,
+      "bright_slope_oct": -0.006,
+      "events_per_s": 1.517,
+      "events_slope": 0.7,
+      "lr_corr": 0.9987
+     },
+     "target_gain": 3418.2,
+     "constraints_ok": false
+    },
+    {
+     "round": 2,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "dmix",
+       "param": "g6",
+       "value": 0.919673
+      },
+      {
+       "op": "setParam",
+       "node": "col",
+       "param": "curve",
+       "value": 0.452289
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "freq",
+       "value": 2072.179637
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "q",
+       "value": 9.516664
+      },
+      {
+       "op": "setParam",
+       "node": "echo",
+       "param": "max_delay_s",
+       "value": 6.349083
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "max_dist_m",
+       "value": 578.795339
+      },
+      {
+       "op": "setParam",
+       "node": "sl",
+       "param": "drive",
+       "value": 0.861527
+      },
+      {
+       "op": "setParam",
+       "node": "sr",
+       "param": "drive",
+       "value": 1.620827
+      }
+     ],
+     "predicted_gain": 3384.0281,
+     "rendered": {
+      "level_db": -13.02,
+      "level_slope_db": 0.07,
+      "level_range_db": 0.1,
+      "bright_hz": 4276.8,
+      "bright_slope_oct": 0.003,
+      "events_per_s": 1.117,
+      "events_slope": -0.129,
+      "lr_corr": 0.994
+     },
+     "target_gain": 3059.3,
+     "constraints_ok": true
+    }
+   ]
+  },
+  "wider_same_level": {
+   "best": 0.0112,
+   "renders": 12,
+   "per_round_best": [
+    0.0019,
+    0.0112,
+    0.0067
+   ],
+   "log": [
+    {
+     "round": 0,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "ping",
+       "param": "length_s",
+       "value": 0.093053
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "tail",
+       "value": 4.0
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "pinna",
+       "value": 0.040965
+      },
+      {
+       "op": "setParam",
+       "node": "L",
+       "param": "g1",
+       "value": 0.321364
+      },
+      {
+       "op": "setParam",
+       "node": "sl",
+       "param": "drive",
+       "value": 3.675785
+      },
+      {
+       "op": "setParam",
+       "node": "show",
+       "param": "damping",
+       "value": 0.195018
+      }
+     ],
+     "predicted_gain": 0.0196,
+     "rendered": {
+      "level_db": -12.25,
+      "level_slope_db": 0.13,
+      "level_range_db": 0.1,
+      "bright_hz": 1264.3,
+      "bright_slope_oct": 0.013,
+      "events_per_s": 1.733,
+      "events_slope": 0.457,
+      "lr_corr": 0.9677
+     },
+     "target_gain": 0.0315,
+     "constraints_ok": false
+    },
+    {
+     "round": 0,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "echo",
+       "param": "delay_s",
+       "value": 0.985937
+      },
+      {
+       "op": "setParam",
+       "node": "L",
+       "param": "g1",
+       "value": 0.309313
+      },
+      {
+       "op": "setParam",
+       "node": "L",
+       "param": "gain",
+       "value": 0.83346
+      },
+      {
+       "op": "setParam",
+       "node": "sr",
+       "param": "drive",
+       "value": 4.190205
+      }
+     ],
+     "predicted_gain": 0.0163,
+     "rendered": {
+      "level_db": -11.22,
+      "level_slope_db": 0.07,
+      "level_range_db": 0.1,
+      "bright_hz": 1932.0,
+      "bright_slope_oct": 0.018,
+      "events_per_s": 1.867,
+      "events_slope": -0.457,
+      "lr_corr": 0.919
+     },
+     "target_gain": 0.0802,
+     "constraints_ok": false
+    },
+    {
+     "round": 0,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "As",
+       "param": "fall_s",
+       "value": 7.952071
+      },
+      {
+       "op": "setParam",
+       "node": "d3",
+       "param": "smooth_s",
+       "value": 0.006498
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "head",
+       "value": 0.975147
+      },
+      {
+       "op": "setParam",
+       "node": "L",
+       "param": "g1",
+       "value": 0.238721
+      },
+      {
+       "op": "setParam",
+       "node": "R",
+       "param": "g1",
+       "value": 2.416088
+      },
+      {
+       "op": "setParam",
+       "node": "R",
+       "param": "g2",
+       "value": 2.684953
+      }
+     ],
+     "predicted_gain": 0.0161,
+     "rendered": {
+      "level_db": -12.02,
+      "level_slope_db": 0.07,
+      "level_range_db": 0.1,
+      "bright_hz": 1734.2,
+      "bright_slope_oct": 0.023,
+      "events_per_s": 1.85,
+      "events_slope": 0.271,
+      "lr_corr": 0.9342
+     },
+     "target_gain": 0.065,
+     "constraints_ok": false
+    },
+    {
+     "round": 0,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "ping",
+       "param": "probability",
+       "value": 1.0
+      },
+      {
+       "op": "setParam",
+       "node": "R",
+       "param": "g1",
+       "value": 0.393503
+      },
+      {
+       "op": "setParam",
+       "node": "R",
+       "param": "g7",
+       "value": 1.285193
+      },
+      {
+       "op": "setParam",
+       "node": "sr",
+       "param": "drive",
+       "value": 2.673726
+      }
+     ],
+     "predicted_gain": 0.0159,
+     "rendered": {
+      "level_db": -12.7,
+      "level_slope_db": 0.14,
+      "level_range_db": 0.2,
+      "bright_hz": 1241.0,
+      "bright_slope_oct": 0.016,
+      "events_per_s": 1.467,
+      "events_slope": -0.229,
+      "lr_corr": 0.9973
+     },
+     "target_gain": 0.0019,
+     "constraints_ok": true
+    },
+    {
+     "round": 1,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "Bin",
+       "param": "curve",
+       "value": 2.92574
+      },
+      {
+       "op": "setParam",
+       "node": "dmix",
+       "param": "g8",
+       "value": 0.33733
+      },
+      {
+       "op": "setParam",
+       "node": "L",
+       "param": "g1",
+       "value": 2.28909
+      },
+      {
+       "op": "setParam",
+       "node": "L",
+       "param": "gain",
+       "value": 3.402111
+      },
+      {
+       "op": "setParam",
+       "node": "sr",
+       "param": "drive",
+       "value": 3.903834
+      },
+      {
+       "op": "setParam",
+       "node": "show",
+       "param": "damping",
+       "value": 0.971074
+      }
+     ],
+     "predicted_gain": 0.0667,
+     "rendered": {
+      "level_db": -10.77,
+      "level_slope_db": -1.17,
+      "level_range_db": 1.8,
+      "bright_hz": 1452.0,
+      "bright_slope_oct": -0.021,
+      "events_per_s": 1.9,
+      "events_slope": -0.229,
+      "lr_corr": 0.9657
+     },
+     "target_gain": 0.0335,
+     "constraints_ok": false
+    },
+    {
+     "round": 1,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "dmix",
+       "param": "gain",
+       "value": 0.357048
+      },
+      {
+       "op": "setParam",
+       "node": "benv",
+       "param": "sustain",
+       "value": 0.49054
+      },
+      {
+       "op": "setParam",
+       "node": "L",
+       "param": "g1",
+       "value": 3.194128
+      },
+      {
+       "op": "setParam",
+       "node": "L",
+       "param": "g7",
+       "value": 1.822768
+      },
+      {
+       "op": "setParam",
+       "node": "R",
+       "param": "g1",
+       "value": 2.018522
+      }
+     ],
+     "predicted_gain": 0.0507,
+     "rendered": {
+      "level_db": -12.42,
+      "level_slope_db": 0.07,
+      "level_range_db": 0.1,
+      "bright_hz": 1267.8,
+      "bright_slope_oct": 0.015,
+      "events_per_s": 1.8,
+      "events_slope": -0.2,
+      "lr_corr": 0.9955
+     },
+     "target_gain": 0.0037,
+     "constraints_ok": true
+    },
+    {
+     "round": 1,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "ping",
+       "param": "probability",
+       "value": 1.0
+      },
+      {
+       "op": "setParam",
+       "node": "L",
+       "param": "g1",
+       "value": 0.436099
+      },
+      {
+       "op": "setParam",
+       "node": "R",
+       "param": "g1",
+       "value": 0.348312
+      },
+      {
+       "op": "setParam",
+       "node": "R",
+       "param": "g7",
+       "value": 1.310136
+      },
+      {
+       "op": "setParam",
+       "node": "sr",
+       "param": "drive",
+       "value": 3.294561
+      }
+     ],
+     "predicted_gain": 0.0474,
+     "rendered": {
+      "level_db": -14.12,
+      "level_slope_db": 0.07,
+      "level_range_db": 0.1,
+      "bright_hz": 1234.3,
+      "bright_slope_oct": 0.017,
+      "events_per_s": 1.45,
+      "events_slope": 0.1,
+      "lr_corr": 0.988
+     },
+     "target_gain": 0.0112,
+     "constraints_ok": true
+    },
+    {
+     "round": 1,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "echo",
+       "param": "delay_s",
+       "value": 0.313591
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "y",
+       "value": 0.540208
+      },
+      {
+       "op": "setParam",
+       "node": "R",
+       "param": "g1",
+       "value": 0.225204
+      },
+      {
+       "op": "setParam",
+       "node": "R",
+       "param": "gain",
+       "value": 2.252057
+      },
+      {
+       "op": "setParam",
+       "node": "sr",
+       "param": "drive",
+       "value": 0.666384
+      },
+      {
+       "op": "setParam",
+       "node": "form",
+       "param": "tube",
+       "value": 0.065061
+      }
+     ],
+     "predicted_gain": 0.0473,
+     "rendered": {
+      "level_db": -16.2,
+      "level_slope_db": 0.14,
+      "level_range_db": 0.2,
+      "bright_hz": 1184.5,
+      "bright_slope_oct": 0.008,
+      "events_per_s": 1.183,
+      "events_slope": 0.329,
+      "lr_corr": 0.9732
+     },
+     "target_gain": 0.026,
+     "constraints_ok": false
+    },
+    {
+     "round": 2,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "ping",
+       "param": "probability",
+       "value": 1.0
+      },
+      {
+       "op": "setParam",
+       "node": "L",
+       "param": "g1",
+       "value": 0.259475
+      },
+      {
+       "op": "setParam",
+       "node": "R",
+       "param": "g1",
+       "value": 0.313195
+      },
+      {
+       "op": "setParam",
+       "node": "R",
+       "param": "g7",
+       "value": 1.292764
+      },
+      {
+       "op": "setParam",
+       "node": "sl",
+       "param": "drive",
+       "value": 1.624231
+      },
+      {
+       "op": "setParam",
+       "node": "sr",
+       "param": "drive",
+       "value": 3.286684
+      }
+     ],
+     "predicted_gain": 0.0422,
+     "rendered": {
+      "level_db": -14.92,
+      "level_slope_db": 0.07,
+      "level_range_db": 0.1,
+      "bright_hz": 1210.7,
+      "bright_slope_oct": 0.015,
+      "events_per_s": 1.367,
+      "events_slope": 0.171,
+      "lr_corr": 0.9878
+     },
+     "target_gain": 0.0114,
+     "constraints_ok": false
+    },
+    {
+     "round": 2,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "ping",
+       "param": "probability",
+       "value": 1.0
+      },
+      {
+       "op": "setParam",
+       "node": "L",
+       "param": "g1",
+       "value": 0.300839
+      },
+      {
+       "op": "setParam",
+       "node": "R",
+       "param": "g1",
+       "value": 0.36099
+      },
+      {
+       "op": "setParam",
+       "node": "R",
+       "param": "g7",
+       "value": 1.398192
+      },
+      {
+       "op": "setParam",
+       "node": "sl",
+       "param": "drive",
+       "value": 1.517946
+      },
+      {
+       "op": "setParam",
+       "node": "sr",
+       "param": "drive",
+       "value": 2.71543
+      }
+     ],
+     "predicted_gain": 0.0407,
+     "rendered": {
+      "level_db": -14.92,
+      "level_slope_db": 0.07,
+      "level_range_db": 0.1,
+      "bright_hz": 1201.8,
+      "bright_slope_oct": 0.015,
+      "events_per_s": 1.383,
+      "events_slope": 0.214,
+      "lr_corr": 0.9908
+     },
+     "target_gain": 0.0084,
+     "constraints_ok": false
+    },
+    {
+     "round": 2,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "ping",
+       "param": "probability",
+       "value": 1.0
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "tail",
+       "value": 3.664227
+      },
+      {
+       "op": "setParam",
+       "node": "L",
+       "param": "g1",
+       "value": 0.301263
+      },
+      {
+       "op": "setParam",
+       "node": "R",
+       "param": "g1",
+       "value": 0.424108
+      },
+      {
+       "op": "setParam",
+       "node": "R",
+       "param": "g7",
+       "value": 1.986507
+      },
+      {
+       "op": "setParam",
+       "node": "sr",
+       "param": "drive",
+       "value": 5.768927
+      }
+     ],
+     "predicted_gain": 0.0379,
+     "rendered": {
+      "level_db": -12.02,
+      "level_slope_db": 0.07,
+      "level_range_db": 0.1,
+      "bright_hz": 1637.3,
+      "bright_slope_oct": 0.017,
+      "events_per_s": 2.05,
+      "events_slope": 0.186,
+      "lr_corr": 0.9367
+     },
+     "target_gain": 0.0625,
+     "constraints_ok": false
+    },
+    {
+     "round": 2,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "ping",
+       "param": "probability",
+       "value": 1.0
+      },
+      {
+       "op": "setParam",
+       "node": "L",
+       "param": "g1",
+       "value": 0.395619
+      },
+      {
+       "op": "setParam",
+       "node": "R",
+       "param": "g1",
+       "value": 0.340798
+      },
+      {
+       "op": "setParam",
+       "node": "R",
+       "param": "g7",
+       "value": 1.155936
+      },
+      {
+       "op": "setParam",
+       "node": "sl",
+       "param": "drive",
+       "value": 1.646971
+      },
+      {
+       "op": "setParam",
+       "node": "sr",
+       "param": "drive",
+       "value": 3.242349
+      }
+     ],
+     "predicted_gain": 0.0377,
+     "rendered": {
+      "level_db": -13.42,
+      "level_slope_db": 0.07,
+      "level_range_db": 0.1,
+      "bright_hz": 1230.5,
+      "bright_slope_oct": 0.017,
+      "events_per_s": 1.35,
+      "events_slope": 0.243,
+      "lr_corr": 0.9925
+     },
+     "target_gain": 0.0067,
+     "constraints_ok": true
+    }
+   ]
+  },
+  "rising_brightness": {
+   "best": 0.031,
+   "renders": 12,
+   "per_round_best": [
+    0.026,
+    0.031,
+    0.031
+   ],
+   "log": [
+    {
+     "round": 0,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "As",
+       "param": "fall_s",
+       "value": 15.783575
+      },
+      {
+       "op": "setParam",
+       "node": "col",
+       "param": "curve",
+       "value": 2.37798
+      }
+     ],
+     "predicted_gain": 0.012,
+     "rendered": {
+      "level_db": -12.53,
+      "level_slope_db": 0.14,
+      "level_range_db": 0.2,
+      "bright_hz": 646.2,
+      "bright_slope_oct": 0.041,
+      "events_per_s": 1.333,
+      "events_slope": 0.686,
+      "lr_corr": 0.9993
+     },
+     "target_gain": 0.026,
+     "constraints_ok": true
+    },
+    {
+     "round": 0,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "As",
+       "param": "fall_s",
+       "value": 8.848104
+      },
+      {
+       "op": "setParam",
+       "node": "bell",
+       "param": "freq",
+       "value": 1662.520546
+      }
+     ],
+     "predicted_gain": 0.0118,
+     "rendered": {
+      "level_db": -13.32,
+      "level_slope_db": 0.07,
+      "level_range_db": 0.1,
+      "bright_hz": 1234.8,
+      "bright_slope_oct": 0.025,
+      "events_per_s": 1.533,
+      "events_slope": -0.314,
+      "lr_corr": 0.9998
+     },
+     "target_gain": 0.01,
+     "constraints_ok": true
+    },
+    {
+     "round": 0,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "As",
+       "param": "fall_s",
+       "value": 19.504188
+      },
+      {
+       "op": "setParam",
+       "node": "dmix",
+       "param": "g1",
+       "value": 1.16474
+      },
+      {
+       "op": "setParam",
+       "node": "col",
+       "param": "curve",
+       "value": 2.656487
+      },
+      {
+       "op": "setParam",
+       "node": "bell",
+       "param": "smooth_s",
+       "value": 0.00214
+      },
+      {
+       "op": "setParam",
+       "node": "pz",
+       "param": "curve",
+       "value": 1.873945
+      }
+     ],
+     "predicted_gain": 0.0115,
+     "rendered": {
+      "level_db": -12.13,
+      "level_slope_db": -0.03,
+      "level_range_db": 0.1,
+      "bright_hz": 597.3,
+      "bright_slope_oct": 0.04,
+      "events_per_s": 1.283,
+      "events_slope": 0.557,
+      "lr_corr": 0.9993
+     },
+     "target_gain": 0.025,
+     "constraints_ok": true
+    },
+    {
+     "round": 0,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "As",
+       "param": "fall_s",
+       "value": 16.018207
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "freq",
+       "value": 344.963009
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "z",
+       "value": -934.626261
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "glide_s",
+       "value": 0.054285
+      }
+     ],
+     "predicted_gain": 0.011,
+     "rendered": {
+      "level_db": -12.5,
+      "level_slope_db": 0.17,
+      "level_range_db": 0.3,
+      "bright_hz": 654.7,
+      "bright_slope_oct": 0.04,
+      "events_per_s": 1.1,
+      "events_slope": -0.114,
+      "lr_corr": 1.0
+     },
+     "target_gain": 0.025,
+     "constraints_ok": true
+    },
+    {
+     "round": 1,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "As",
+       "param": "fall_s",
+       "value": 17.971796
+      },
+      {
+       "op": "setParam",
+       "node": "col",
+       "param": "curve",
+       "value": 2.426393
+      },
+      {
+       "op": "setParam",
+       "node": "bell",
+       "param": "freq",
+       "value": 788.42032
+      }
+     ],
+     "predicted_gain": 0.027,
+     "rendered": {
+      "level_db": -12.53,
+      "level_slope_db": 0.14,
+      "level_range_db": 0.2,
+      "bright_hz": 638.5,
+      "bright_slope_oct": 0.046,
+      "events_per_s": 1.1,
+      "events_slope": 0.229,
+      "lr_corr": 0.9992
+     },
+     "target_gain": 0.031,
+     "constraints_ok": true
+    },
+    {
+     "round": 1,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "As",
+       "param": "fall_s",
+       "value": 12.886822
+      },
+      {
+       "op": "setParam",
+       "node": "col",
+       "param": "curve",
+       "value": 3.059975
+      },
+      {
+       "op": "setParam",
+       "node": "bell",
+       "param": "freq",
+       "value": 787.390715
+      }
+     ],
+     "predicted_gain": 0.027,
+     "rendered": {
+      "level_db": -12.12,
+      "level_slope_db": 0.01,
+      "level_range_db": 0.1,
+      "bright_hz": 542.0,
+      "bright_slope_oct": 0.026,
+      "events_per_s": 1.367,
+      "events_slope": 0.514,
+      "lr_corr": 0.9997
+     },
+     "target_gain": 0.011,
+     "constraints_ok": true
+    },
+    {
+     "round": 1,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "As",
+       "param": "fall_s",
+       "value": 17.129361
+      },
+      {
+       "op": "setParam",
+       "node": "col",
+       "param": "curve",
+       "value": 2.269761
+      },
+      {
+       "op": "setParam",
+       "node": "bell",
+       "param": "freq",
+       "value": 739.704933
+      }
+     ],
+     "predicted_gain": 0.0264,
+     "rendered": {
+      "level_db": -12.4,
+      "level_slope_db": 0.17,
+      "level_range_db": 0.3,
+      "bright_hz": 675.2,
+      "bright_slope_oct": 0.046,
+      "events_per_s": 1.217,
+      "events_slope": 0.386,
+      "lr_corr": 1.0
+     },
+     "target_gain": 0.031,
+     "constraints_ok": true
+    },
+    {
+     "round": 1,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "As",
+       "param": "fall_s",
+       "value": 12.514805
+      },
+      {
+       "op": "setParam",
+       "node": "col",
+       "param": "curve",
+       "value": 2.016113
+      },
+      {
+       "op": "setParam",
+       "node": "lp",
+       "param": "freq",
+       "value": 463.790354
+      }
+     ],
+     "predicted_gain": 0.0251,
+     "rendered": {
+      "level_db": -10.92,
+      "level_slope_db": -0.1,
+      "level_range_db": 0.5,
+      "bright_hz": 486.3,
+      "bright_slope_oct": 0.018,
+      "events_per_s": 1.4,
+      "events_slope": 0.514,
+      "lr_corr": 0.9998
+     },
+     "target_gain": 0.003,
+     "constraints_ok": false
+    },
+    {
+     "round": 2,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "As",
+       "param": "fall_s",
+       "value": 17.573002
+      },
+      {
+       "op": "setParam",
+       "node": "col",
+       "param": "curve",
+       "value": 2.458066
+      },
+      {
+       "op": "setParam",
+       "node": "bell",
+       "param": "freq",
+       "value": 950.307945
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "x",
+       "value": 338.394682
+      }
+     ],
+     "predicted_gain": 0.0283,
+     "rendered": {
+      "level_db": -12.55,
+      "level_slope_db": 0.04,
+      "level_range_db": 0.1,
+      "bright_hz": 629.8,
+      "bright_slope_oct": 0.04,
+      "events_per_s": 1.017,
+      "events_slope": 0.643,
+      "lr_corr": 1.0
+     },
+     "target_gain": 0.025,
+     "constraints_ok": true
+    },
+    {
+     "round": 2,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "As",
+       "param": "fall_s",
+       "value": 17.127092
+      },
+      {
+       "op": "setParam",
+       "node": "col",
+       "param": "curve",
+       "value": 2.216956
+      },
+      {
+       "op": "setParam",
+       "node": "bell",
+       "param": "freq",
+       "value": 940.026522
+      },
+      {
+       "op": "setParam",
+       "node": "room",
+       "param": "x",
+       "value": 448.290451
+      }
+     ],
+     "predicted_gain": 0.0281,
+     "rendered": {
+      "level_db": -12.38,
+      "level_slope_db": 0.19,
+      "level_range_db": 0.3,
+      "bright_hz": 688.0,
+      "bright_slope_oct": 0.046,
+      "events_per_s": 1.1,
+      "events_slope": 0.171,
+      "lr_corr": 1.0
+     },
+     "target_gain": 0.031,
+     "constraints_ok": true
+    },
+    {
+     "round": 2,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "As",
+       "param": "fall_s",
+       "value": 19.637599
+      },
+      {
+       "op": "setParam",
+       "node": "col",
+       "param": "curve",
+       "value": 3.096752
+      },
+      {
+       "op": "setParam",
+       "node": "bell",
+       "param": "freq",
+       "value": 860.109055
+      },
+      {
+       "op": "setParam",
+       "node": "sr",
+       "param": "drive",
+       "value": 1.368708
+      }
+     ],
+     "predicted_gain": 0.0274,
+     "rendered": {
+      "level_db": -11.37,
+      "level_slope_db": -0.03,
+      "level_range_db": 0.2,
+      "bright_hz": 551.2,
+      "bright_slope_oct": 0.041,
+      "events_per_s": 1.683,
+      "events_slope": -0.529,
+      "lr_corr": 0.9988
+     },
+     "target_gain": 0.026,
+     "constraints_ok": true
+    },
+    {
+     "round": 2,
+     "ops": [
+      {
+       "op": "setParam",
+       "node": "As",
+       "param": "fall_s",
+       "value": 17.17646
+      },
+      {
+       "op": "setParam",
+       "node": "col",
+       "param": "curve",
+       "value": 2.853253
+      },
+      {
+       "op": "setParam",
+       "node": "bell",
+       "param": "freq",
+       "value": 906.850996
+      },
+      {
+       "op": "setParam",
+       "node": "benv",
+       "param": "attack_s",
+       "value": 0.193236
+      }
+     ],
+     "predicted_gain": 0.0273,
+     "rendered": {
+      "level_db": -12.32,
+      "level_slope_db": 0.01,
+      "level_range_db": 0.1,
+      "bright_hz": 568.3,
+      "bright_slope_oct": 0.035,
+      "events_per_s": 1.117,
+      "events_slope": 0.643,
+      "lr_corr": 1.0
+     },
+     "target_gain": 0.02,
+     "constraints_ok": true
+    }
+   ]
+  }
+ }
+}
