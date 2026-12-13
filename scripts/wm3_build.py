@@ -109,7 +109,7 @@ def sft(train_jsonl, out):
                 if x["success"]:
                     msgs = [{"role": "system", "content": obs_edit.SYSTEM + r["digest"]}, {"role": "user", "content": INTENTS[x["intent"]][4]},
                             {"role": "assistant", "content": json.dumps({"ops": x["ops"]})}]
-                    f.write(json.dumps({"messages": msgs, "provenance": {"seed": r["seed"], "intent": x["intent"], "teacher": "wm2-gnn+render"}}) + "\n")
+                    f.write(json.dumps({"messages": msgs, "provenance": {"seed": r["seed"], "intent": x["intent"], "teacher": "wm2-gnn+render", "source": "wm3 world-model search (render-verified)", "curator": "table-render-verified"}}) + "\n")
                     n += 1
     print(json.dumps({"rows": n}))
 
