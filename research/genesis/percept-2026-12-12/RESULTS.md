@@ -35,3 +35,22 @@
   - The vision path has strong pitch/spectral-structure perception but weak integration.
   - Next candidates are external encoders that hear audio directly: CLAP, MERT and audio-language models. Check rights first and compare with the same items.
   - Spectrogram reading is not the same as hearing; a direct audio encoder is more natural for time structure.
+
+## Gemma-4-E4B direct hearing (12-13 18:35, addendum pre-registration)
+
+| Condition | Pitch | Brightness | Level | Density | Width | Section | Mean |
+|---|---|---|---|---|---|---|---|
+| gemma text | 0.47 | 0.56 | 0.89 | 0.69 | 0.72 | 0.42 | 0.625 |
+| **gemma audio (hears only)** | 0.33 | 0.39 | 0.14 | 0.25 | 0.36 | 0.42 | **0.315** |
+| gemma audio+text | 0.44 | 0.67 | 0.89 | 0.69 | 0.72 | 0.42 | 0.639 |
+
+- **Audio absorption rejected:**
+  - Audio alone is at chance (≈ 0.33).
+  - Pitch and section show no gain over text (−0.14 / 0).
+  - Adding audio to text barely changes anything (+0.014).
+- Interpretation:
+  - Small omni models' audio encoders are tuned to speech and sound events. Over 30 s they do not perceive the slow trends of pitch, brightness and level in synthetic textures.
+  - S-PERCEPT's "direct audio-hearing model" candidate is rejected at this scale.
+- Next:
+  - A trend extractor (a dedicated micro model or DSP) that produces typed trends to put into the digest.
+  - In the WM-2 line, the world model's own audio-feature prediction takes over the perception role.

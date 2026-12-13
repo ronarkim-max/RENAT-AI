@@ -1,0 +1,1 @@
+﻿{"type": "genesis", "subcommand": "bench", "args": ["--planner", "openai", "--url", "http://127.0.0.1:8080/v1", "--model", "local", "--max-tokens", "4096", "--out", "var/pc/bv2-qwen4b-A-4096.json"]}

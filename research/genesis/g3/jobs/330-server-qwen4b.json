@@ -1,0 +1,1 @@
+﻿{"type": "server_start", "args": ["-m", "MODEL:qwen4b/Qwen3.5-4B-Q4_K_M.gguf", "-ngl", "99", "-fa", "on", "-c", "16384", "--cache-ram", "0", "--jinja", "--alias", "local"]}

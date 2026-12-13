@@ -1,0 +1,477 @@
+{
+ "cond": "audio",
+ "rows": [
+  {
+   "id": "p00",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.71,
+   "error": null
+  },
+  {
+   "id": "p01",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.84,
+   "error": null
+  },
+  {
+   "id": "p02",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.53,
+   "error": null
+  },
+  {
+   "id": "p03",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.51,
+   "error": null
+  },
+  {
+   "id": "p04",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.51,
+   "error": null
+  },
+  {
+   "id": "p05",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.51,
+   "error": null
+  },
+  {
+   "id": "p06",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.83,
+   "error": null
+  },
+  {
+   "id": "p07",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "wide",
+    "section": "none"
+   },
+   "s": 4.5,
+   "error": null
+  },
+  {
+   "id": "p08",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.51,
+   "error": null
+  },
+  {
+   "id": "p09",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.53,
+   "error": null
+  },
+  {
+   "id": "p10",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.52,
+   "error": null
+  },
+  {
+   "id": "p11",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.86,
+   "error": null
+  },
+  {
+   "id": "p12",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.51,
+   "error": null
+  },
+  {
+   "id": "p13",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.5,
+   "error": null
+  },
+  {
+   "id": "p14",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.51,
+   "error": null
+  },
+  {
+   "id": "p15",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.51,
+   "error": null
+  },
+  {
+   "id": "p16",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.89,
+   "error": null
+  },
+  {
+   "id": "p17",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.51,
+   "error": null
+  },
+  {
+   "id": "p18",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.52,
+   "error": null
+  },
+  {
+   "id": "p19",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.5,
+   "error": null
+  },
+  {
+   "id": "p20",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.5,
+   "error": null
+  },
+  {
+   "id": "p21",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.86,
+   "error": null
+  },
+  {
+   "id": "p22",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.5,
+   "error": null
+  },
+  {
+   "id": "p23",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.49,
+   "error": null
+  },
+  {
+   "id": "p24",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.5,
+   "error": null
+  },
+  {
+   "id": "p25",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.52,
+   "error": null
+  },
+  {
+   "id": "p26",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.89,
+   "error": null
+  },
+  {
+   "id": "p27",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.54,
+   "error": null
+  },
+  {
+   "id": "p28",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.55,
+   "error": null
+  },
+  {
+   "id": "p29",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.55,
+   "error": null
+  },
+  {
+   "id": "p30",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.53,
+   "error": null
+  },
+  {
+   "id": "p31",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.59,
+   "error": null
+  },
+  {
+   "id": "p32",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.81,
+   "error": null
+  },
+  {
+   "id": "p33",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.51,
+   "error": null
+  },
+  {
+   "id": "p34",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.5,
+   "error": null
+  },
+  {
+   "id": "p35",
+   "answer": {
+    "pitch": "flat",
+    "brightness": "flat",
+    "level": "flat",
+    "density": "flat",
+    "width": "narrow",
+    "section": "none"
+   },
+   "s": 4.51,
+   "error": null
+  }
+ ],
+ "usage": {
+  "prompt": 32364,
+  "completion": 2052
+ }
+}
