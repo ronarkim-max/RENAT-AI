@@ -16,8 +16,23 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from causal_map import summary  # noqa: E402
-from genesis import art_loop  # noqa: E402
+from genesis import art_loop, sense  # noqa: E402
+
+DUR, WIN = 15, 5.0  # 15 s works, 5 s windows (3 windows): half the render cost of the 30 s pilot
+
+
+def summary(wav):
+    """Same 7(+1) features as scripts/causal_map.summary, on WIN-second windows."""
+    x, sr = sense.read_wav(wav)
+    f = sense.features(x, sr, win_s=WIN)
+    lv = np.array([w["rms_db"] for w in f]); br = np.array([w["centroid_hz"] for w in f])
+    ev = np.array([w["onsets_per_s"] for w in f]); co = np.array([w["lr_corr"] for w in f])
+    t = np.arange(len(f))
+    return {"level_db": round(float(lv.mean()), 2), "level_slope_db": round(float(np.polyfit(t, lv, 1)[0] * (len(f) - 1)), 2),
+            "level_range_db": round(float(lv.max() - lv.min()), 2), "bright_hz": round(float(br.mean()), 1),
+            "bright_slope_oct": round(float(np.polyfit(t, np.log2(np.maximum(br, 1)), 1)[0] * (len(f) - 1)), 3),
+            "events_per_s": round(float(ev.mean()), 3), "events_slope": round(float(np.polyfit(t, ev, 1)[0] * (len(f) - 1)), 3),
+            "lr_corr": round(float(co.mean()), 4)}
 
 NODE = art_loop.NODE
 EDITABLE = {"oscillator": {"freq", "amp"}, "noise": {"rate", "amp"}, "filter": {"freq", "q", "gain_db"}, "shaper": {"drive", "level"},
@@ -68,7 +83,7 @@ def job(args):
     d = tempfile.mkdtemp(prefix="wm2w-")
     try:
         w = str(Path(d) / "w")
-        p = subprocess.run([NODE, "scripts/table/random_patch.ts", w, str(seed), "30"], capture_output=True, text=True, env=os.environ, timeout=300)
+        p = subprocess.run([NODE, "scripts/table/random_patch.ts", w, str(seed), str(DUR)], capture_output=True, text=True, env=os.environ, timeout=300)
         if p.returncode:
             return {"seed": seed, "ok": False, "err": p.stderr[-300:]}
         v = art_loop.view(w)

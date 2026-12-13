@@ -15,7 +15,7 @@
 
 ## Data
 `scripts/wm2_data.py`:
-- 600 procedurally generated works (`random_patch.ts`, seeds 1000–1599), 30 s each.
+- 600 procedurally generated works (`random_patch.ts`, seeds 1000–1599), 15 s each with 5 s summary windows (amended 18:00 before any model was fit: the 30 s pilot ran at < 1 work/min; the 14 pilot works are discarded).
 - Per work: base render plus 3 random single-parameter edits (whitelisted audible parameters). Labels are the 7-feature sound summary.
 - Split by work: seeds < 1480 train, ≥ 1480 test (120 unseen works). The split is fixed now.
 
