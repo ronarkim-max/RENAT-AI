@@ -1,0 +1,107 @@
+"""WM-2 data: many procedurally generated Table works (scripts/table/random_patch.ts) -> graph + rendered sound summary,
+plus k random single-parameter edits per work (causal deltas). All renders by Table's own engine.
+
+  RENAT_TABLE_DIR=... PYTHONPATH=. python3 scripts/wm2_data.py <out.jsonl> <seed_from> <seed_to> [edits=3] [workers=2]
+Rows: {"seed", "graph": {"nodes": {id: {"module", "params", "domain"}}, "edges": [[a, ap, b, bp]]}, "renders": [{"ops", "sound", "lufs"}]}
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from multiprocessing import Pool
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from causal_map import summary  # noqa: E402
+from genesis import art_loop  # noqa: E402
+
+NODE = art_loop.NODE
+EDITABLE = {"oscillator": {"freq", "amp"}, "noise": {"rate", "amp"}, "filter": {"freq", "q", "gain_db"}, "shaper": {"drive", "level"},
+            "delay": {"delay_s", "feedback", "mix"}, "map_range": {"out_min", "out_max"},
+            "envelope": {"attack_s", "decay_s", "sustain", "release_s"}, "chance": {"rate_hz", "probability", "length_s"},
+            "place": {"x", "y", "room_w", "room_d", "absorb", "tail"}}
+
+
+def editable(ctrls, g):
+    """Parameters that can audibly matter: a per-module whitelist, mix gains only for connected inputs, not the output stage."""
+    used = {(b, bp) for _, _, b, bp in g["edges"]}
+    out = []
+    for c in ctrls:
+        nid, pid = c[0], c[1]
+        m = g["nodes"].get(nid, {}).get("module")
+        if nid in ("spk", "sl", "sr"):
+            continue
+        if m == "mix" and pid.startswith("g") and (nid, "in" + pid[1:]) in used:
+            out.append(c)
+        elif pid in EDITABLE.get(m, ()):
+            out.append(c)
+    return out
+
+
+def graph_of(view):
+    c = view["content"]
+    mods = {h: m["id"].replace("renat.prim.", "") for h, m in c["modules"].items()}
+    nodes = {nid: {"module": mods.get(n["module"], n["module"]), "params": n.get("params", {}), "domain": n.get("domain")}
+             for nid, n in c["nodes"].items()}
+    edges = [[e["from"]["node"], e["from"]["port"], e["to"]["node"], e["to"]["port"]] for e in c["edges"].values()] \
+        if isinstance(c["edges"], dict) else [[e["from"]["node"], e["from"]["port"], e["to"]["node"], e["to"]["port"]] for e in c["edges"]]
+    return {"nodes": nodes, "edges": edges}
+
+
+def render(base, ops):
+    d = tempfile.mkdtemp(prefix="wm2r-")
+    try:
+        w = str(Path(d) / "w")
+        shutil.copytree(base, w)
+        r = art_loop.render(w, str(Path(d) / "r.wav"), ops)
+        return summary(str(Path(d) / "r.wav")), (r.get("loudness") or {}).get("integrated_lufs")
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+def job(args):
+    seed, edits = args
+    d = tempfile.mkdtemp(prefix="wm2w-")
+    try:
+        w = str(Path(d) / "w")
+        p = subprocess.run([NODE, "scripts/table/random_patch.ts", w, str(seed), "30"], capture_output=True, text=True, env=os.environ, timeout=300)
+        if p.returncode:
+            return {"seed": seed, "ok": False, "err": p.stderr[-300:]}
+        v = art_loop.view(w)
+        g = graph_of(v)
+        ctrls = editable(art_loop._numeric_controls(v), g)
+        rng = np.random.default_rng(seed + 7)
+        rows = []
+        for e in range(edits + 1):
+            ops = []
+            if e and ctrls:
+                nid, pid, v0, lo, hi = ctrls[rng.integers(len(ctrls))]
+                nv = float(np.clip(v0 * 2 ** rng.uniform(-2, 2), lo, hi)) if v0 > 0 else float(rng.uniform(lo, min(hi, lo + max(1.0, (hi - lo) * 0.25))))
+                ops = [{"op": "setParam", "node": nid, "param": pid, "value": round(nv, 6)}]
+            try:
+                s, lufs = render(w, ops)
+                rows.append({"ops": ops, "sound": s, "lufs": lufs})
+            except Exception as ex:  # noqa: BLE001
+                rows.append({"ops": ops, "error": str(ex)[-200:]})
+        return {"seed": seed, "ok": True, "graph": g, "renders": rows}
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+def main(out, a, b, edits=3, workers=2):
+    done = set()
+    if os.path.exists(out):
+        done = {json.loads(l)["seed"] for l in open(out) if l.strip()}
+    todo = [(s, edits) for s in range(a, b) if s not in done]
+    with Pool(workers) as pool, open(out, "a") as f:
+        for r in pool.imap_unordered(job, todo):
+            f.write(json.dumps(r) + "\n")
+            f.flush()
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), *(int(x) for x in sys.argv[4:6]))
