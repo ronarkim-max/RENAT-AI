@@ -9,7 +9,7 @@
 
 ## Procedure (`scripts/wm3_build.py`)
 1. **Teacher data:**
-   - On fresh procedural works (seeds 5000–5399, disjoint from WM-2 training and test), the WM-2 graph world model plans an edit for each of 6 natural-language intents: more / less level movement, brighter / darker, wider, rising brightness, each with a level constraint.
+   - On fresh procedural works (seeds 5000–5149 (reduced from 5000–5399 at 19:20 for compute; before any training), disjoint from WM-2 training and test), the WM-2 graph world model plans an edit for each of 6 natural-language intents: more / less level movement, brighter / darker, wider, rising brightness, each with a level constraint.
    - Teacher = render-verified search: 24 random ≤ 3-parameter edits shared across intents + 2 GNN picks per intent, all rendered; the best verified success per intent becomes the label (amended 18:30 before any training: GNN-only picks succeeded 1/12 in a 2-work pilot because level constraints failed).
    - Only verified successes become SFT rows: (work digest + intent → ops).
    - Success = constraint met and gain ≥ threshold: level movement 1 dB, brightness 150 Hz, width 0.02, rising brightness 0.1 oct.

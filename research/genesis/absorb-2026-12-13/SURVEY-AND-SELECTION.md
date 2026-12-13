@@ -88,3 +88,7 @@ Selection rule: favour what changes the **computation path** itself over 2× tun
 | Cosmos 3 (NVIDIA, 2026-06, OpenMDW-1.1; Nano open weights) | Omnimodal world model (language/image/video/audio/action) | Candidate for cross-media world model; size and VRAM to be checked |
 | PE-AV (Apache-2.0), LAION-CLAP (Apache-2.0), vibe-embed (Apache-2.0, 35 MB CPU audio side) | Licence-clean audio(-visual) embeddings | Perceptual target space for the world model in place of hand-made features (cross-media) |
 | Audiobox Aesthetics (A1 result) | Defect warning only; prefers smoothness and does not measure artistic interest | Constraint channel, never an objective |
+| WPT: World-to-Policy Transfer (CVPR 2026) | World model → teacher policy → lightweight student distillation; the student also runs faster | Validates the WM-3 structure: world model → render verification → 4B policy SFT |
+| Imagine-then-Plan (2026), IMPLEMENT (ACL 2026) | Policy interacts with a learned world model in imagined rollouts | Next WM-3 step: the policy refines inside the GNN (zero renders) |
+| AI Co-Artist (2025, interactive LLM shader evolution); APPO (CHI 2026, binary preference → prompt optimization) | The human only picks; generation, mutation and preference modelling are automated | WM-4: user-selection-based aesthetic preference model (human creative sovereignty) + world-model QD candidate generation |
+| Measured | Gemma-4-E4B base Bench D 0.263/0.241 (two runs), Bolt E4B D 0.178 / T 0.237 | Gemma is the base-switch candidate; Bolt is not adopted (below T1c) |
