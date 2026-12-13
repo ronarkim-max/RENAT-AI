@@ -39,3 +39,26 @@ Gain under the constraint; "fail" means no verified pick met the constraint.
   - One-shot random candidates (≤ 4 parameters), while the best random render touched 6 parameters.
   - Level prediction error at extreme configurations.
   - WM-1b (active loop) is pre-registered as the follow-up.
+
+## 3. WM-1b active loop (pre-registered addendum): world rows not used; map 177 + 12 renders per target
+
+| Target | WM-1b best (rounds 1→2→3) | Random, first 189 | Random, 480 | Map single edit | Constraint met |
+|---|---|---|---|---|---|
+| Level movement, dB | **4.8** (4.1→4.6→4.8) | 4.6 | 4.6 | 0.1 | 8/12 |
+| Brighter, Hz | **2821** (1678→2267→2821) | 549.8 | 656.2 | 297.5 | 11/12 |
+| Wider, Δcorr | **0.137** (–→0.105→0.137) | 0.063 | 0.063 | 0.002 | 4/12 |
+| Rising brightness, oct | **0.076** (0.016→0.023→0.076) | 0.047 | 0.068 | 0.012 | 12/12 |
+
+- **Pre-registered verdict: leap confirmed** (≥ random-189 on 4/4 targets, > random-480 on 4/4).
+  - With 2.5× fewer renders (189 vs 480), the results are 1.04–4.3× better.
+  - Versus single-edit reasoning (the map): 48× level movement, 9.5× brightness, 68× width, 6.3× rising brightness.
+- Interpretation:
+  - "Causal reasoning" for this domain is best done not by LLM verbal reasoning but by **single-edit perturbation + an additive prior + local active search with real renders**.
+  - The LLM's role should move to stating the intent (target feature and constraints).
+- **Limits (stated as-is):**
+  - One work and one seed. Two more works (C-claude, C-renat) are running.
+  - Constraints cover level only, so there are side effects:
+    - Brighter also raises event density 0.87 → 2.25/s.
+    - Wider also raises brightness 417 → 1220 Hz.
+  - Musical quality is not judged here. That is creative judgement and a separate axis.
+  - Next: an "isolated" target with tolerance constraints on every other feature.
