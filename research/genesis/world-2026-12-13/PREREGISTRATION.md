@@ -52,3 +52,14 @@
 - **Verdict:**
   - Leap confirmed if WM-1b ≥ random-189 on ≥ 3 of 4 targets and > random-480 on ≥ 2.
   - Otherwise the surrogate is kept for prediction only.
+
+## WM-1c addendum (registered 12-13 14:25, before running): side-effect-free ("isolated") targets
+- Targets: change one of level movement, brightness, width or density; keep the other main features within tolerance:
+  - level ±1 dB
+  - level range ±0.5 dB
+  - brightness ±60 Hz
+  - events ±0.2/s
+  - L/R correlation ±0.01
+- Same WM-1b procedure (177 + 12 renders per target).
+- Comparison: the best of the 480 random renders and of the first 189 under the same constraints; the map single edit.
+- Verdict: the WM-1b criterion (≥ random-189 on ≥ 3/4 and > random-480 on ≥ 2/4).

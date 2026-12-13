@@ -200,6 +200,14 @@ TARGETS = {
     "rising_brightness": ("bright_slope_oct", +1, {"level_db": 2.0}),
 }
 
+ISO = {"level_db": 1.0, "level_range_db": 0.5, "bright_hz": 60.0, "events_per_s": 0.2, "lr_corr": 0.01}
+TARGETS_ISO = {  # change one thing, keep the other main features within tolerance (side-effect-free edits)
+    "level_moves_iso": ("level_range_db", +1, {k: v for k, v in ISO.items() if k != "level_range_db"}),
+    "brighter_iso": ("bright_hz", +1, {k: v for k, v in ISO.items() if k != "bright_hz"}),
+    "wider_iso": ("lr_corr", -1, {k: v for k, v in ISO.items() if k != "lr_corr"}),
+    "denser_iso": ("events_per_s", +1, {k: v for k, v in ISO.items() if k != "events_per_s"}),
+}
+
 
 def plan(base, data, out, budget=20000, mapfile=None, model="hybrid"):
     ctrls, X, Y = load(base, data)
@@ -242,7 +250,7 @@ def plan(base, data, out, budget=20000, mapfile=None, model="hybrid"):
     print(json.dumps({k: [(v["target_gain"], v["constraints_ok"]) for v in vs] for k, vs in res["targets"].items()}))
 
 
-def active(base, mapfile, out, rounds=3, per=4, seed=2):
+def active(base, mapfile, out, rounds=3, per=4, seed=2, targets=None):
     """WM-1b: render-in-the-loop search from the single-edit map only (no random world rows)."""
     ctrls = art_loop._numeric_controls(art_loop.view(base))
     MX, MY, mbase = map_rows(base, mapfile, ctrls)
@@ -261,7 +269,7 @@ def active(base, mapfile, out, rounds=3, per=4, seed=2):
         return [{"op": "setParam", "node": ctrls[j][0], "param": ctrls[j][1], "value": round(decode(ctrls[j], x[j]), 6)} for j in np.nonzero(x)[0]]
 
     res = {"base": base_sound, "rounds": rounds, "per": per, "targets": {}}
-    for name, (feat, sign, cons) in TARGETS.items():
+    for name, (feat, sign, cons) in (targets or TARGETS).items():
         fi = FEATS.index(feat)
         AX, AY, log = np.zeros((0, len(ctrls))), np.zeros((0, len(FEATS))), []
         for rd in range(rounds):
@@ -296,7 +304,7 @@ def active(base, mapfile, out, rounds=3, per=4, seed=2):
 
 
 if __name__ == "__main__" and sys.argv[1] == "active":
-    active(sys.argv[2], sys.argv[3], sys.argv[4])
+    active(sys.argv[2], sys.argv[3], sys.argv[4], targets=TARGETS_ISO if (len(sys.argv) > 5 and sys.argv[5] == "iso") else None)
 elif __name__ == "__main__":
     cmd, base, data, out = sys.argv[1:5]
     if cmd == "fit":

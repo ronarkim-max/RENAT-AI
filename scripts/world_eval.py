@@ -8,7 +8,10 @@ import json
 import sys
 
 sys.path.insert(0, "scripts")
-from world_model import TARGETS  # noqa: E402
+from world_model import TARGETS, TARGETS_ISO  # noqa: E402
+import os
+if os.environ.get("WM_ISO"):
+    TARGETS = TARGETS_ISO
 
 
 def best(rows, base, feat, sign, cons):
