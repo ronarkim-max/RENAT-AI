@@ -75,3 +75,16 @@ Selection rule: favour what changes the **computation path** itself over 2× tun
 | Evolutionary merge / M2N2 (Sakana) | "Capability = training" → evolve merge recipes | EvoLLM-JP, M2N2 (2025) | adapter_tools approval + evaluation budget | Pairs with T3v3b+T1c+DIST merges once approved |
 | QDAIF / Picbreeder-VLM / OMNI-EPIC (open-endedness) | "Maximize one score" → quality-diversity archive | QDAIF, GECCO 2026 Picbreeder-VLM | WM-1 surrogate can serve as the behaviour descriptor | Connect after WM-1 (MAP-Elites over the surrogate) |
 | DFlash / diffusion drafting, BitNet, C2C | Decoding speed / bit width | Already in b12977 | Bolt download approval | Approval pending (unchanged) |
+
+## 7. After the 12-13 17:24 directive: world-model generalization, internalization, aesthetics
+
+| Result | What we absorb | Applied where |
+|---|---|---|
+| DX7-GNN / FM-SynAPSE (Braun & Finkelstein, DAFx 2026; weights at HF davidbraun/fm-synapse-dx7-gnn) | Message passing that imitates signal flow generalizes to unseen topologies; operator-swap augmentation essential; the authors name modular synthesis (heterogeneous nodes) as the open extension | WM-2 graph world model (Table 14 primitives, ports as edge types) |
+| FALCON (2025, analog circuits) | GNN forward model on topology + parameters, then gradient-based parameter inference | WM-2 planner (gradient over the GNN, next step) |
+| Amortized synthesis through a differentiable surrogate (Sun et al., NeurIPS 2021) | Supervised imitation averages multiple solutions; training the synthesis network **through** the surrogate gives better solutions | WM-3 internalization: train a RENAT policy (intent, work → edit) through the GNN; one forward pass replaces search |
+| Expert iteration / AlphaZero-style search distillation; MCTS + ORPO for creative generation (2025) | Search acts as the policy-improvement operator, and the results are distilled into the network | WM-3: distill planner-verified edits into the 4B policy |
+| Structure-aware graph hypernetworks (ICLR 2026) | Structure symmetry matters when generating parameters | Reference for the WM-3 policy design |
+| Cosmos 3 (NVIDIA, 2026-06, OpenMDW-1.1; Nano open weights) | Omnimodal world model (language/image/video/audio/action) | Candidate for cross-media world model; size and VRAM to be checked |
+| PE-AV (Apache-2.0), LAION-CLAP (Apache-2.0), vibe-embed (Apache-2.0, 35 MB CPU audio side) | Licence-clean audio(-visual) embeddings | Perceptual target space for the world model in place of hand-made features (cross-media) |
+| Audiobox Aesthetics (A1 result) | Defect warning only; prefers smoothness and does not measure artistic interest | Constraint channel, never an objective |
