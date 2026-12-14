@@ -49,3 +49,19 @@ Same 114 goals and the same information: the work as Act text + measured values 
   - On a state-dependent target-edit task, a 0.44M graph network beats the 4B LLM base (+38%) and is ahead of the frontier on the subset (not significant).
   - The WM-3b editing student did worse than the base on this task (27 < 32): its single-intent edit training does not transfer to target-value tasks.
 - **Data scaling (REC-2 scale):** G-R trained on 1,308 works (12 epochs) scored 41/114 vs 44 at 500 works (p = 0.65). **No scaling gain** at this point; the bottleneck lies somewhere other than data volume (single-edit goals and bin discretization; the ceiling of top-4 66/114).
+
+## Frontier comparison complete (all 114 goals, 26 works, 12-15 01:55)
+| | Success / 114 |
+|---|---|
+| LOCAL (per-parameter neural, 0.44M) | 46 |
+| G-R | 44 |
+| Gemma-4-E4B base | 32 |
+| **Claude Opus (frontier, CLI, single shot)** | **28** |
+| WM-3b student λ=0.5 | 27 |
+| Random | 21 |
+- **Item-level McNemar:** G-R vs Opus 27:11, **p = 0.014**; LOCAL vs Opus 29:11, **p = 0.006**; Opus vs Gemma 12:16, p = 0.57.
+- **Work-level (cluster) sign test, 26 works:** G-R > Opus in 10 works, < in 5, = in 11 (p = 0.30); LOCAL 11:3 (p = 0.057). **Not significant at the work level.**
+- **Honest summary:**
+  - On this narrow task (the same information, a single-parameter edit, a single shot, no tools), the 0.44M micro-network beats the frontier at the item level, but the work-level statistic is not significant.
+  - The frontier performs at the level of a 4B LLM (28 vs 32) and only slightly above random (21) on this task. Language-based single-shot inference is weak at precise numeric-causal sound editing.
+  - **Not a claim of frontier transcendence:** a narrow task, a single parameter, no tools, one domain. The work-level statistic did not pass, and the system-level comparison with tools (render-verify loops) has not been done.

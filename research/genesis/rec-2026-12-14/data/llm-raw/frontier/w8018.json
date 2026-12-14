@@ -1,0 +1,37 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8018:0",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m1c",
+     "param": "rate_hz",
+     "value": 3.04
+    }
+   ],
+   "error": null,
+   "s": 13.53,
+   "prompt_tokens": 32395,
+   "completion_tokens": 349
+  },
+  {
+   "id": "8018:1",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "mr21",
+     "param": "out_max",
+     "value": 5
+    }
+   ],
+   "error": null,
+   "s": 23.24,
+   "prompt_tokens": 32396,
+   "completion_tokens": 439
+  }
+ ]
+}

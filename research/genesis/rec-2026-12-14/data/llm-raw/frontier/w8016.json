@@ -1,0 +1,85 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8016:0",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "release_s",
+     "value": 2.5
+    }
+   ],
+   "error": null,
+   "s": 15.77,
+   "prompt_tokens": 31737,
+   "completion_tokens": 602
+  },
+  {
+   "id": "8016:1",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "freq",
+     "value": 138.2
+    }
+   ],
+   "error": null,
+   "s": 26.63,
+   "prompt_tokens": 31737,
+   "completion_tokens": 970
+  },
+  {
+   "id": "8016:2",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0c",
+     "param": "rate_hz",
+     "value": 1.966
+    }
+   ],
+   "error": null,
+   "s": 24.1,
+   "prompt_tokens": 31735,
+   "completion_tokens": 164
+  },
+  {
+   "id": "8016:3",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0c",
+     "param": "rate_hz",
+     "value": 1.966
+    }
+   ],
+   "error": null,
+   "s": 29.43,
+   "prompt_tokens": 31736,
+   "completion_tokens": 192
+  },
+  {
+   "id": "8016:4",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0c",
+     "param": "rate_hz",
+     "value": 1.833
+    }
+   ],
+   "error": null,
+   "s": 33.97,
+   "prompt_tokens": 31736,
+   "completion_tokens": 163
+  }
+ ]
+}

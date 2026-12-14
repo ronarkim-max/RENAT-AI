@@ -1,0 +1,21 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8024:0",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "freq",
+     "value": 0.842
+    }
+   ],
+   "error": null,
+   "s": 29.18,
+   "prompt_tokens": 32278,
+   "completion_tokens": 800
+  }
+ ]
+}

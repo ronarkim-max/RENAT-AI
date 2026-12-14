@@ -1,0 +1,37 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8027:0",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m2c",
+     "param": "rate_hz",
+     "value": 2.166
+    }
+   ],
+   "error": null,
+   "s": 25.86,
+   "prompt_tokens": 32038,
+   "completion_tokens": 414
+  },
+  {
+   "id": "8027:1",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m2c",
+     "param": "rate_hz",
+     "value": 2.11
+    }
+   ],
+   "error": null,
+   "s": 33.64,
+   "prompt_tokens": 32037,
+   "completion_tokens": 283
+  }
+ ]
+}
