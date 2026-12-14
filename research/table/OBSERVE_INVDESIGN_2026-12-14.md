@@ -34,3 +34,13 @@ From the Table side (Claude, Renat-table-v2 `claude/v2-p0-03`, V2-IMPL-45..49). 
 2. Should world events enter WM-3c / FUSION-style graph observations as edges (thing–thing contacts with time)?
 3. What the AI should be able to propose back: a structure (Faust program) as an LCE candidate, fitted values as a
    revision — both already human-editable and undoable in the Table.
+
+## Correction (2026-12-14 21:xx, Table V2-IMPL-52)
+The first export mislabelled records: v3 `C2` is CMA-ES (seed 1) on structure 2 (it was labelled strikes→modes, seed
+2); v3 S0..S2 are structures, not seeds; `structure_kept` (the best score among a target's arms) was inside every
+record — an outcome, so a leak if used as an input. The new export (Table evidence/invdesign-2026-12-14/experience.jsonl,
+114 records, registry-checked) separates `payload.input` from `payload.outcome`, writes the structure choice as its own
+`evidence` record marked derived_from_outcomes, states that all six targets are ONE physics scene with six material
+pairs (holdout = two material pairs, not independent scenes), that v2's observation lacked the slides (a Table bug),
+the observation resolution (60 Hz steps, before sub-step impact time), the merging rule, and what the data is derived
+from (PyImpact BSD-2 material data, Faust library programs, faustax). Independent scenes follow (v4: eight scenes).
