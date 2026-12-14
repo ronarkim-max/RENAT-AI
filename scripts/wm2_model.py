@@ -223,7 +223,7 @@ def train(path, out, cut=1480, epochs=300, seed=0):
 
 def load_model(out):
     ck = torch.load(Path(out) / "gnn.pt", weights_only=False)
-    m = GNN(ck["din"]); m.load_state_dict(ck["state"]); m.eval()
+    m = GNN(ck["din"]); m.load_state_dict(ck["state"], strict=False); m.eval()  # pre-WM-2b checkpoints have no node head
     norm = {k: np.array(v, dtype=np.float32) for k, v in ck["norm"].items()}
     return m, norm
 

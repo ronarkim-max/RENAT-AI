@@ -57,6 +57,97 @@ def judge(s, base, intent):
     return round(float(g), 4), okc, bool(okc and g >= thr)
 
 
+ACT_TABLE = os.environ.get("RENAT_ACT_TABLE_DIR", "/home/claude/table-new")  # Table with Act (src/core/act.ts)
+SYSTEM_B = ("You edit a RENAT Table audio work. The work is given in Table's Act notation (one node or connection per line). "
+            "Reply with JSON only: {\"ops\": [{\"op\": \"setParam\", \"node\": id, \"param\": name, \"value\": number}, ...]} "
+            "— the smallest change that does what is asked.\n\n")
+
+
+def act_text(work):
+    import subprocess
+    env = dict(os.environ, RENAT_TABLE_DIR=ACT_TABLE)
+    p = subprocess.run([D.NODE, "scripts/table/act_tool.ts", "render", work], capture_output=True, text=True, env=env, timeout=120)
+    if p.returncode:
+        raise RuntimeError(p.stderr[-300:])
+    return p.stdout
+
+
+def size(ops, ctrls):
+    """Parsimony: number of parameters, then total log-size of the change (smaller = simpler, more learnable)."""
+    tot = 0.0
+    for o in ops:
+        c = next((c for c in ctrls if c[0] == o["node"] and c[1] == o["param"]), None)
+        if c and c[2] > 0 and o["value"] > 0:
+            tot += abs(np.log2(o["value"] / c[2]))
+        elif c:
+            tot += abs(o["value"] - c[2]) / max(1e-9, c[4] - c[3]) * 4
+    return (len(ops), tot)
+
+
+def train_b(model_dir, out, a, b, pool=48):
+    """WM-3b teacher: Act representation; render-verified pool (48 random <=3-param edits + 2 GNN picks per intent);
+    among ALL verified successes the most parsimonious edit is the label (not the luckiest)."""
+    m, norm = M.load_model(model_dir)
+    rng = np.random.default_rng(23 + a)
+    done = {json.loads(l)["seed"] for l in open(out)} if os.path.exists(out) else set()
+    with open(out, "a") as f:
+        for seed in range(a, b):
+            if seed in done:
+                continue
+            d = tempfile.mkdtemp(prefix="wm3b-")
+            try:
+                w, g, ctrls = PL.make_work(seed, d)
+                actx = act_text(w)
+                base, _ = D.render(w, [])
+                rops = [PL.rand_ops(ctrls, rng, 3) for _ in range(pool)]
+                gops = {i: plan_one(m, norm, seed, g, ctrls, base, i, rng, n=1000) for i in INTENTS}
+                flat = rops + [o for i in INTENTS for o in gops[i]]
+                S = D.render_many(w, flat)
+                rows = []
+                for intent in INTENTS:
+                    succ = [(o, judge(s_, base, intent)) for o, s_ in zip(flat, S) if s_ and judge(s_, base, intent)[2]]
+                    if succ:
+                        o, j = min(succ, key=lambda t: size(t[0], ctrls))
+                        rows.append({"intent": intent, "ops": o, "gain": j[0], "success": True, "n_success": len(succ)})
+                    else:
+                        rows.append({"intent": intent, "success": False, "n_success": 0})
+                f.write(json.dumps({"seed": seed, "act": actx, "base": base, "rows": rows}) + "\n"); f.flush()
+                print(seed, sum(r["success"] for r in rows), flush=True)
+            finally:
+                shutil.rmtree(d, ignore_errors=True)
+
+
+def sft_b(train_jsonl, out):
+    n = 0
+    with open(out, "w") as f:
+        for l in open(train_jsonl):
+            r = json.loads(l)
+            for x in r["rows"]:
+                if x["success"]:
+                    msgs = [{"role": "system", "content": obs_edit.SYSTEM + r["act"]}, {"role": "user", "content": INTENTS[x["intent"]][4]},
+                            {"role": "assistant", "content": json.dumps({"ops": x["ops"]})}]
+                    f.write(json.dumps({"messages": msgs, "provenance": {"seed": r["seed"], "intent": x["intent"], "teacher": "wm3b render-verified parsimonious",
+                                                                       "source": "wm3b world-model search (render-verified)", "curator": "table-render-verified"}}) + "\n")
+                    n += 1
+    print(json.dumps({"rows": n}))
+
+
+def test_b(test_dir, out_dir):
+    """Same test works / tasks / KEY, with the work given as Act (digest.txt = Act text) — obs-edit's prompt is
+    obs_edit.SYSTEM + digest.txt, exactly the training prompt of sft_b."""
+    out_dir = Path(out_dir)
+    for td in sorted(Path(test_dir).glob("w*")):
+        d = tempfile.mkdtemp(prefix="wm3tb-")
+        try:
+            w, _, _ = PL.make_work(int(td.name[1:]), d)
+            (out_dir / td.name).mkdir(parents=True, exist_ok=True)
+            (out_dir / td.name / "digest.txt").write_text(act_text(w))
+            shutil.copy(td / "tasks.jsonl", out_dir / td.name / "tasks.jsonl")
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+    shutil.copy(Path(test_dir) / "KEY.json", out_dir / "KEY.json")
+
+
 def work_and_digest(seed, d):
     w, g, ctrls = PL.make_work(seed, d)
     v = art_loop.view(w)
@@ -179,6 +270,12 @@ if __name__ == "__main__":
         train(sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5]))
     elif cmd == "sft":
         sft(sys.argv[2], sys.argv[3])
+    elif cmd == "train_b":
+        train_b(sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5]))
+    elif cmd == "sft_b":
+        sft_b(sys.argv[2], sys.argv[3])
+    elif cmd == "test_b":
+        test_b(sys.argv[2], sys.argv[3])
     elif cmd == "test":
         test(sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5]))
     else:
