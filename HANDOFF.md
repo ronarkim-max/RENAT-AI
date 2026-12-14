@@ -429,3 +429,30 @@
 - Frontier on the same 60 items (single shot, Act): Opus 3/60, student 5/60, planner 3/60 (no significant difference; transcendence not claimed).
 - Student ∪ planner = 31/180 (complementary) → **WM-3c** fusion prereg registered (adopted if ≥ 26/180 and p < 0.05 against the planner). Implementation: proposal candidates are `data/wm3b/*.json` plus the planner's top-1; the selector is a per-work WM-1b map.
 - The PC queue is empty; the runner is idle.
+
+## 11-r. Aggressive cycle started (12-14 17:29 approval, Ralph loop)
+- **Approvals:** limited local execution of `fusion_train.py` and the 7 candidate GGUFs. runner.ps1 md5 is now cc573de9 (6 URL prefixes + fusion_train.py; backup at `jobs-held/runner.ps1.bak-20261214`).
+- **Gemma-4-E4B snapshot pinned:** `D:\renat-models\gemma4-hf\REVISION.json`. Commit 4ecc2ba; sha256 matches the hub LFS for model and tokenizer; config and chat template blob ids match.
+- **fusion_train.py audit:**
+  - Revision: `--revision` was only recorded, never verified → now enforced against REVISION.json.
+  - Data: silent drops → kept/dropped accounting, aborts if more than 2% dropped; run R kept 318/320.
+  - Softcap: in eval it was applied twice to model logits (greedy unaffected, still a bug) → fixed. Training applies it once on the head path (correct).
+  - Gradient: projector 0.109, LoRA 0.268 (reaches the projector).
+  - Memory: eval was computing full-sequence logits → `logits_to_keep=1`.
+  - Hidden states: `hidden_states[-1]` is the normalized last state (`tie_last_hidden_states`). With `output_hidden_states` the KV-shared slice optimization is off, which is correct.
+- **Table fmath:** V2-IMPL-25 is not on main; it is on `claude/v2-p0-03` (12-14), `codex/pc-lab-1212` and `audit/independent-20261212`. Worktree at `/home/claude/table-p0`.
+  - `act_batch.ts` now uses `lowerActReady` (reuse). zita and marimba measured at RMS 0.0196 and 0.0124, versus 0.0 (silence reported as success) on the main-based Table.
+- **New independent holdout:** works 8000–8029 → `var/wm3-hold` and `var/wm3-hold-act`, `var/wm-fusion-states-v2.npz`, `var/wm3-hold-ceiling.json` (build script `var/hold-build.sh`). Before syncing to the PC, check DONE in `var/hold-build.log`.
+- **PC queue (in order):**
+  1. 4720: FUSION-1 R training (running).
+  2. 4721–4727: candidate download finalize (sha256).
+  3. 4730–4795: MERGE-1 at λ 0.5/0.75.
+  4. 4800–4810: FUSION-1 evaluation, then S, N, Z training and evaluation. **The holdout evaluations (`*-hold`) need `var/wm3-hold-act` and `var/wm-fusion-states-v2.npz` synced to the PC first.**
+  5. 4900–5151: CAND-1, 7 candidates × (probe2, causal, T, D, WM-3 on 30 works).
+- **Preregs:** FUSION-1, MERGE-1, CAND-1, INV-2.
+- **INV-2:** QD run in the sandbox (`var/inv2-qd`); the random arm comes next.
+- **Blocker:** the tool-equal loop comparison (render → observe → revise, both student and frontier) is not possible because the PC has no Table/Act runtime. The runner has no node/Table job type, and the sandbox cannot reach the PC server. A user decision is needed: approve syncing Table to the PC plus a runner job type, or another route.
+- **Absorption notes:**
+  - LatentMAS (ICML 2026, KV/latent sharing), StateBridge (training-free hidden-state alignment), Interlat.
+  - PriorZero: LLM prior injected at the MCTS root; the world model's planning supervises the LLM in alternation. This is the template for student↔planner co-learning (WM-3d expert iteration).
+  - Audit Before You Merge: TA λ=0.5 and TIES d=0.5 keep the base.
