@@ -1,0 +1,1112 @@
+{
+ "6000": {
+  "silent": false,
+  "level_range": 0.9,
+  "n_ctrls": 12,
+  "intents": {
+   "level_moves": {
+    "any": true,
+    "rate": 0.0333,
+    "constraint_ok_rate": 0.4083
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.4083
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.075,
+    "constraint_ok_rate": 0.2417
+   },
+   "darker": {
+    "any": true,
+    "rate": 0.025,
+    "constraint_ok_rate": 0.2417
+   },
+   "wider": {
+    "any": true,
+    "rate": 0.1,
+    "constraint_ok_rate": 0.2417
+   },
+   "rising_brightness": {
+    "any": true,
+    "rate": 0.0083,
+    "constraint_ok_rate": 0.4083
+   }
+  }
+ },
+ "6001": {
+  "silent": false,
+  "level_range": 0.3,
+  "n_ctrls": 14,
+  "intents": {
+   "level_moves": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.7417
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.7417
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.025,
+    "constraint_ok_rate": 0.7167
+   },
+   "darker": {
+    "any": true,
+    "rate": 0.1417,
+    "constraint_ok_rate": 0.7167
+   },
+   "wider": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.7167
+   },
+   "rising_brightness": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.7417
+   }
+  }
+ },
+ "6002": {
+  "silent": false,
+  "level_range": 0.0,
+  "n_ctrls": 9,
+  "intents": {
+   "level_moves": {
+    "any": true,
+    "rate": 0.0417,
+    "constraint_ok_rate": 0.4667
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.4667
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.0083,
+    "constraint_ok_rate": 0.3333
+   },
+   "darker": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.3333
+   },
+   "wider": {
+    "any": true,
+    "rate": 0.0667,
+    "constraint_ok_rate": 0.3333
+   },
+   "rising_brightness": {
+    "any": true,
+    "rate": 0.0167,
+    "constraint_ok_rate": 0.4667
+   }
+  }
+ },
+ "6003": {
+  "silent": false,
+  "level_range": 0.0,
+  "n_ctrls": 8,
+  "intents": {
+   "level_moves": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.7667
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.7667
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.1,
+    "constraint_ok_rate": 0.7333
+   },
+   "darker": {
+    "any": true,
+    "rate": 0.2,
+    "constraint_ok_rate": 0.7333
+   },
+   "wider": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.7333
+   },
+   "rising_brightness": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.7667
+   }
+  }
+ },
+ "6004": {
+  "silent": false,
+  "level_range": 0.0,
+  "n_ctrls": 8,
+  "intents": {
+   "level_moves": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.3333
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.3333
+   },
+   "brighter": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.25
+   },
+   "darker": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.25
+   },
+   "wider": {
+    "any": true,
+    "rate": 0.075,
+    "constraint_ok_rate": 0.25
+   },
+   "rising_brightness": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.3333
+   }
+  }
+ },
+ "6005": {
+  "silent": true,
+  "level_range": 0.0,
+  "n_ctrls": 13,
+  "intents": {
+   "level_moves": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8167
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8167
+   },
+   "brighter": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8167
+   },
+   "darker": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8167
+   },
+   "wider": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8167
+   },
+   "rising_brightness": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8167
+   }
+  }
+ },
+ "6006": {
+  "silent": false,
+  "level_range": 0.0,
+  "n_ctrls": 15,
+  "intents": {
+   "level_moves": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.75
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.75
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.0083,
+    "constraint_ok_rate": 0.6667
+   },
+   "darker": {
+    "any": true,
+    "rate": 0.0167,
+    "constraint_ok_rate": 0.6667
+   },
+   "wider": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.6667
+   },
+   "rising_brightness": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.75
+   }
+  }
+ },
+ "6007": {
+  "silent": false,
+  "level_range": 0.0,
+  "n_ctrls": 7,
+  "intents": {
+   "level_moves": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.725
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.725
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.075,
+    "constraint_ok_rate": 0.7
+   },
+   "darker": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.7
+   },
+   "wider": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.7
+   },
+   "rising_brightness": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.725
+   }
+  }
+ },
+ "6008": {
+  "silent": false,
+  "level_range": 0.0,
+  "n_ctrls": 13,
+  "intents": {
+   "level_moves": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.6667
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.6667
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.0333,
+    "constraint_ok_rate": 0.5833
+   },
+   "darker": {
+    "any": true,
+    "rate": 0.1167,
+    "constraint_ok_rate": 0.5833
+   },
+   "wider": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.5833
+   },
+   "rising_brightness": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.6667
+   }
+  }
+ },
+ "6009": {
+  "silent": false,
+  "level_range": 0.0,
+  "n_ctrls": 15,
+  "intents": {
+   "level_moves": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8833
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8833
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.025,
+    "constraint_ok_rate": 0.8333
+   },
+   "darker": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8333
+   },
+   "wider": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8333
+   },
+   "rising_brightness": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8833
+   }
+  }
+ },
+ "6010": {
+  "silent": false,
+  "level_range": 0.7,
+  "n_ctrls": 17,
+  "intents": {
+   "level_moves": {
+    "any": true,
+    "rate": 0.025,
+    "constraint_ok_rate": 0.65
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.65
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.0167,
+    "constraint_ok_rate": 0.5583
+   },
+   "darker": {
+    "any": true,
+    "rate": 0.0083,
+    "constraint_ok_rate": 0.5583
+   },
+   "wider": {
+    "any": true,
+    "rate": 0.0583,
+    "constraint_ok_rate": 0.5583
+   },
+   "rising_brightness": {
+    "any": true,
+    "rate": 0.1917,
+    "constraint_ok_rate": 0.65
+   }
+  }
+ },
+ "6011": {
+  "silent": false,
+  "level_range": 2.0,
+  "n_ctrls": 19,
+  "intents": {
+   "level_moves": {
+    "any": true,
+    "rate": 0.0833,
+    "constraint_ok_rate": 0.7167
+   },
+   "steadier": {
+    "any": true,
+    "rate": 0.0417,
+    "constraint_ok_rate": 0.7167
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.0833,
+    "constraint_ok_rate": 0.5333
+   },
+   "darker": {
+    "any": true,
+    "rate": 0.1083,
+    "constraint_ok_rate": 0.5333
+   },
+   "wider": {
+    "any": true,
+    "rate": 0.0667,
+    "constraint_ok_rate": 0.5333
+   },
+   "rising_brightness": {
+    "any": true,
+    "rate": 0.0667,
+    "constraint_ok_rate": 0.7167
+   }
+  }
+ },
+ "6012": {
+  "silent": false,
+  "level_range": 0.1,
+  "n_ctrls": 27,
+  "intents": {
+   "level_moves": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.6833
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.6833
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.0167,
+    "constraint_ok_rate": 0.6083
+   },
+   "darker": {
+    "any": true,
+    "rate": 0.05,
+    "constraint_ok_rate": 0.6083
+   },
+   "wider": {
+    "any": true,
+    "rate": 0.0833,
+    "constraint_ok_rate": 0.6083
+   },
+   "rising_brightness": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.6833
+   }
+  }
+ },
+ "6013": {
+  "silent": false,
+  "level_range": 0.1,
+  "n_ctrls": 32,
+  "intents": {
+   "level_moves": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.5917
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.5917
+   },
+   "brighter": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.5583
+   },
+   "darker": {
+    "any": true,
+    "rate": 0.0083,
+    "constraint_ok_rate": 0.5583
+   },
+   "wider": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.5583
+   },
+   "rising_brightness": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.5917
+   }
+  }
+ },
+ "6014": {
+  "silent": false,
+  "level_range": 1.6,
+  "n_ctrls": 9,
+  "intents": {
+   "level_moves": {
+    "any": true,
+    "rate": 0.0667,
+    "constraint_ok_rate": 0.4
+   },
+   "steadier": {
+    "any": true,
+    "rate": 0.0333,
+    "constraint_ok_rate": 0.4
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.0083,
+    "constraint_ok_rate": 0.2333
+   },
+   "darker": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.2333
+   },
+   "wider": {
+    "any": true,
+    "rate": 0.0667,
+    "constraint_ok_rate": 0.2333
+   },
+   "rising_brightness": {
+    "any": true,
+    "rate": 0.0417,
+    "constraint_ok_rate": 0.4
+   }
+  }
+ },
+ "6015": {
+  "silent": false,
+  "level_range": 0.3,
+  "n_ctrls": 28,
+  "intents": {
+   "level_moves": {
+    "any": true,
+    "rate": 0.05,
+    "constraint_ok_rate": 0.8
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.0333,
+    "constraint_ok_rate": 0.6833
+   },
+   "darker": {
+    "any": true,
+    "rate": 0.0833,
+    "constraint_ok_rate": 0.6833
+   },
+   "wider": {
+    "any": true,
+    "rate": 0.15,
+    "constraint_ok_rate": 0.6833
+   },
+   "rising_brightness": {
+    "any": true,
+    "rate": 0.0167,
+    "constraint_ok_rate": 0.8
+   }
+  }
+ },
+ "6016": {
+  "silent": false,
+  "level_range": 0.1,
+  "n_ctrls": 11,
+  "intents": {
+   "level_moves": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8583
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8583
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.075,
+    "constraint_ok_rate": 0.7833
+   },
+   "darker": {
+    "any": true,
+    "rate": 0.0583,
+    "constraint_ok_rate": 0.7833
+   },
+   "wider": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.7833
+   },
+   "rising_brightness": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8583
+   }
+  }
+ },
+ "6017": {
+  "silent": false,
+  "level_range": 0.5,
+  "n_ctrls": 6,
+  "intents": {
+   "level_moves": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.7417
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.7417
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.1417,
+    "constraint_ok_rate": 0.6667
+   },
+   "darker": {
+    "any": true,
+    "rate": 0.1833,
+    "constraint_ok_rate": 0.6667
+   },
+   "wider": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.6667
+   },
+   "rising_brightness": {
+    "any": true,
+    "rate": 0.1167,
+    "constraint_ok_rate": 0.7417
+   }
+  }
+ },
+ "6018": {
+  "silent": false,
+  "level_range": 0.8,
+  "n_ctrls": 17,
+  "intents": {
+   "level_moves": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.75
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.75
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.0833,
+    "constraint_ok_rate": 0.7
+   },
+   "darker": {
+    "any": true,
+    "rate": 0.25,
+    "constraint_ok_rate": 0.7
+   },
+   "wider": {
+    "any": true,
+    "rate": 0.0667,
+    "constraint_ok_rate": 0.7
+   },
+   "rising_brightness": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.75
+   }
+  }
+ },
+ "6019": {
+  "silent": false,
+  "level_range": 2.1,
+  "n_ctrls": 16,
+  "intents": {
+   "level_moves": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.6917
+   },
+   "steadier": {
+    "any": true,
+    "rate": 0.0417,
+    "constraint_ok_rate": 0.6917
+   },
+   "brighter": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.575
+   },
+   "darker": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.575
+   },
+   "wider": {
+    "any": true,
+    "rate": 0.0417,
+    "constraint_ok_rate": 0.575
+   },
+   "rising_brightness": {
+    "any": true,
+    "rate": 0.0417,
+    "constraint_ok_rate": 0.6917
+   }
+  }
+ },
+ "6020": {
+  "silent": false,
+  "level_range": 0.0,
+  "n_ctrls": 6,
+  "intents": {
+   "level_moves": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.7083
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.7083
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.1917,
+    "constraint_ok_rate": 0.475
+   },
+   "darker": {
+    "any": true,
+    "rate": 0.175,
+    "constraint_ok_rate": 0.475
+   },
+   "wider": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.475
+   },
+   "rising_brightness": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.7083
+   }
+  }
+ },
+ "6021": {
+  "silent": false,
+  "level_range": 0.5,
+  "n_ctrls": 24,
+  "intents": {
+   "level_moves": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.4833
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.4833
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.0333,
+    "constraint_ok_rate": 0.3833
+   },
+   "darker": {
+    "any": true,
+    "rate": 0.0167,
+    "constraint_ok_rate": 0.3833
+   },
+   "wider": {
+    "any": true,
+    "rate": 0.0583,
+    "constraint_ok_rate": 0.3833
+   },
+   "rising_brightness": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.4833
+   }
+  }
+ },
+ "6022": {
+  "silent": false,
+  "level_range": 3.0,
+  "n_ctrls": 36,
+  "intents": {
+   "level_moves": {
+    "any": true,
+    "rate": 0.0083,
+    "constraint_ok_rate": 0.85
+   },
+   "steadier": {
+    "any": true,
+    "rate": 0.0583,
+    "constraint_ok_rate": 0.85
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.05,
+    "constraint_ok_rate": 0.7167
+   },
+   "darker": {
+    "any": true,
+    "rate": 0.025,
+    "constraint_ok_rate": 0.7167
+   },
+   "wider": {
+    "any": true,
+    "rate": 0.0333,
+    "constraint_ok_rate": 0.7167
+   },
+   "rising_brightness": {
+    "any": true,
+    "rate": 0.0417,
+    "constraint_ok_rate": 0.85
+   }
+  }
+ },
+ "6023": {
+  "silent": false,
+  "level_range": 0.5,
+  "n_ctrls": 16,
+  "intents": {
+   "level_moves": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8667
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8667
+   },
+   "brighter": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8667
+   },
+   "darker": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8667
+   },
+   "wider": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8667
+   },
+   "rising_brightness": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8667
+   }
+  }
+ },
+ "6024": {
+  "silent": false,
+  "level_range": 0.1,
+  "n_ctrls": 12,
+  "intents": {
+   "level_moves": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8417
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8417
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.1,
+    "constraint_ok_rate": 0.8083
+   },
+   "darker": {
+    "any": true,
+    "rate": 0.1,
+    "constraint_ok_rate": 0.8083
+   },
+   "wider": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8083
+   },
+   "rising_brightness": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.8417
+   }
+  }
+ },
+ "6025": {
+  "silent": false,
+  "level_range": 0.0,
+  "n_ctrls": 8,
+  "intents": {
+   "level_moves": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.625
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.625
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.0333,
+    "constraint_ok_rate": 0.5083
+   },
+   "darker": {
+    "any": true,
+    "rate": 0.175,
+    "constraint_ok_rate": 0.5083
+   },
+   "wider": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.5083
+   },
+   "rising_brightness": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.625
+   }
+  }
+ },
+ "6026": {
+  "silent": false,
+  "level_range": 0.0,
+  "n_ctrls": 16,
+  "intents": {
+   "level_moves": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.9083
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.9083
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.0667,
+    "constraint_ok_rate": 0.875
+   },
+   "darker": {
+    "any": true,
+    "rate": 0.05,
+    "constraint_ok_rate": 0.875
+   },
+   "wider": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.875
+   },
+   "rising_brightness": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.9083
+   }
+  }
+ },
+ "6027": {
+  "silent": false,
+  "level_range": 0.0,
+  "n_ctrls": 11,
+  "intents": {
+   "level_moves": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.5333
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.5333
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.0167,
+    "constraint_ok_rate": 0.3833
+   },
+   "darker": {
+    "any": true,
+    "rate": 0.0167,
+    "constraint_ok_rate": 0.3833
+   },
+   "wider": {
+    "any": true,
+    "rate": 0.0833,
+    "constraint_ok_rate": 0.3833
+   },
+   "rising_brightness": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.5333
+   }
+  }
+ },
+ "6028": {
+  "silent": false,
+  "level_range": 0.5,
+  "n_ctrls": 7,
+  "intents": {
+   "level_moves": {
+    "any": true,
+    "rate": 0.0167,
+    "constraint_ok_rate": 0.3083
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.3083
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.05,
+    "constraint_ok_rate": 0.3083
+   },
+   "darker": {
+    "any": true,
+    "rate": 0.0167,
+    "constraint_ok_rate": 0.3083
+   },
+   "wider": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.3083
+   },
+   "rising_brightness": {
+    "any": true,
+    "rate": 0.1167,
+    "constraint_ok_rate": 0.3083
+   }
+  }
+ },
+ "6029": {
+  "silent": false,
+  "level_range": 0.2,
+  "n_ctrls": 13,
+  "intents": {
+   "level_moves": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.7917
+   },
+   "steadier": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.7917
+   },
+   "brighter": {
+    "any": true,
+    "rate": 0.0583,
+    "constraint_ok_rate": 0.7
+   },
+   "darker": {
+    "any": true,
+    "rate": 0.1417,
+    "constraint_ok_rate": 0.7
+   },
+   "wider": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.7
+   },
+   "rising_brightness": {
+    "any": false,
+    "rate": 0.0,
+    "constraint_ok_rate": 0.7917
+   }
+  }
+ }
+}

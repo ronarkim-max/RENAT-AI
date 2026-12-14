@@ -23,3 +23,15 @@ Test set: 30 unseen procedural works × 6 intents = 180 items. Each answer is sc
   - (b) Amortized / differentiable policy: train a small RENAT policy network through the GNN.
   - (c) Base switch to Gemma-4-E4B (needs the HF weights download approved).
   - (d) In the meantime, call the world model as a tool (a native RENAT layer), not as permanent patching. Keep the internalization measurements repeating.
+
+## Structural diagnosis (12-14, per the user's directive: not only "too little training")
+
+| Axis | Measured | Implication |
+|---|---|---|
+| **Teacher / task feasibility** | 120 random ≤ 3-parameter edits per work: only **45.6%** of the 180 items are solvable at all. Random base rate 3.3%. By intent: brighter 83%, darker 73%, wider 43%, rising 33%, more movement 27%, steadier 13% | The planner's 11.1% is **24% of the ceiling**. Intents about time (movement / steadiness / trend) depend on whether the work has a modulation structure; usually there is no lever. Next metric: success / solvable |
+| **Representation** | The training digest (≈ 2,100 characters) did not fit `--seq 1024`, so **only 98 of 289 rows (34%) were used for training** (F-033; `"kept": 98` in the log) | A short-work bias plus a near-empty training set. **Table's Act notation is 4× shorter** (540 vs 2,100 characters) and has an official GBNF |
+| **Objective** | One-shot JSON ops. Labels: 76% were the "first" success of random search | Multi-solution averaging (Sun et al. 2021). WM-3b: the **most parsimonious** among all verified successes (fewest parameters, smallest change) |
+| **Temporal causality** | The labels are scalar summaries over 3 windows; the model sees only static parameters | Next: closed loop (observe-edit-measure) with measurement feedback, and temporal trend input |
+| **Architecture fit** | Numbers as text tokens; graph causality as a linear sequence | The GNN representation must be **fused in latent space** (GNN encoder → language-model soft-token projector, LLaVA/C2C style). Tool calling is not the end state |
+
+WM-3b (running): Act representation + parsimonious labels, 300 new works, students Qwen-4B and Gemma-4-E4B (if QLoRA fits in 6 GB). Test = the same 180 items in Act form (`var/wm3-test-act`), reporting success / solvable.
