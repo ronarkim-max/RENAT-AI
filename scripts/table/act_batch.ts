@@ -16,7 +16,9 @@ for (const item of batch) {
   const tmp = mkdtempSync(join(tmpdir(), 'ab-'))
   try {
     const s = Session.create(join(tmp, 'w'), 'act_batch', 'Act batch')
-    const low = act.lowerAct(s.store.current.content, s.store.registry, item.act)
+    const doLower = () => act.lowerAct(s.store.current.content, s.store.registry, item.act)
+    // Table V2-IMPL-25: compile Faust programs first (shared fmath module), then lower again; older Tables lower once
+    const low = act.lowerActReady ? await act.lowerActReady(doLower) : doLower()
     if (!low.ok) { console.log(JSON.stringify({ out: item.out, ok: false, stage: 'act', errors: low.errors.slice(0, 3) })); continue }
     const reg = s.store.registry
     const ops: any[] = []
