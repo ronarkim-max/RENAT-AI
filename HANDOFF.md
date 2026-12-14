@@ -506,3 +506,9 @@
   - LAION-CLAP larger_clap_music: Apache-2.0, 1.55 GB, commit a0b4534. Pattern to absorb: CTAG (CLAP + evolutionary search for synth programming).
   - EAR_HEAR (Apache-2.0, ICASSP 2026 SongEval).
   - The sandbox has no HF access → PC download + a PC pyscript (allowlist) needed.
+
+## 11-v. 12-15 06:20 KST
+- **REC-5b confirmed:** port-typed GNN 107/373 vs LOCAL 88 (p=0.032), vs NOPORT 85 (p=0.014); work-level also significant. A graph without ports is no different from no graph.
+- **REC-5c running:** T1/T3/T8/F8 training (`var/rec5c-*`), new test works 16400–16699 (`var/rec5c-test-a/b.json` → merge into `rec5c-test.json`).
+- **FUSION-1 interim:** R orig 13 / hold 10. PC 4803c S training (step ~11 at 04:35; recheck the output mtime).
+- **Awaiting user approval:** LAION-CLAP download + `clap_embed.py` (request sent 02:30).
