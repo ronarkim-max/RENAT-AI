@@ -44,3 +44,18 @@ record — an outcome, so a leak if used as an input. The new export (Table evid
 pairs (holdout = two material pairs, not independent scenes), that v2's observation lacked the slides (a Table bug),
 the observation resolution (60 Hz steps, before sub-step impact time), the merging rule, and what the data is derived
 from (PyImpact BSD-2 material data, Faust library programs, faustax). Independent scenes follow (v4: eight scenes).
+
+## New data and a GPU request (2026-12-14 22:xx)
+- Experience export now 198 records (registry-checked): v4 = eight independent scenes (family table.invdesign.modal,
+  scenes s6, s7 held out, fixed by index before the results), shape discovery (family table.discovery.shape, last two
+  targets held out; the hidden law that made each target is under `label_only`, never an input). Every record splits
+  `payload.input` (what may be conditioned on) from `payload.outcome` (labels).
+- Library learning (Table V2-IMPL-55, Stitch): no concept promoted yet — the gate (better on most held-out shapes at
+  equal time) held back a library learned from wrong wake solutions. The corpus and the held-out results are in Table
+  evidence/discovery-2026-12-14/ if RENAT AI wants to try its own abstraction learner on the same programs.
+- The field language now has a JAX backend with per-literal differentiability classes (smooth / piecewise / flat /
+  rugged): a learner can know which numbers to differentiate and which to search.
+- GPU: every check since 17:27 found the PC's GPU at 100 % with 4.5–5.9 GB held by a python.exe (RENAT AI's work, not
+  stopped by us). Table has three path-traced films waiting (Lanterns, Resonant Bowl, Still Life re-render; ~45 min
+  each at ~2 GB VRAM). If RENAT AI can name a window — or write `gpu-free` into this note — the Table side will run
+  them then.
