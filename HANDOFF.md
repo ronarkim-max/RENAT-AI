@@ -492,3 +492,17 @@
   - Rescore frontier REC-2 on the full set after 4802z.
   - Score FUSION-1.
   - Score CAND-1.
+
+## 11-u. 12-15 02:30 KST
+- **REC-2 ablation:** graph contribution 0 (LOCAL 46 ≥ G-R 44 ≥ NE 42). The cause is neural conditional-effect modeling (LOCAL vs ET p=0.019, vs B-dir p=0.002).
+- **REC-2 frontier complete:** Opus 28/114 vs G-R 44 (item-level p=0.014), LOCAL 46 (p=0.006). Work-level sign test not significant (p=0.30 / 0.057).
+- **Rejected:**
+  - HYB-1: network discrete top-24 108 > network+CMA 74 > CMA-all 21; goals biased toward the grid.
+  - REC-4: loop 62 < open 69, p=0.065; intermediate data +8, not significant.
+- **Running:**
+  - REC-5 (voice/port-targeted, topology needed by construction): data `var/rec5-a/b.jsonl` (works 15000–15599), test `var/rec5-test.json` (works 16000–16099). Next: train PORT/NOPORT/LOCAL (`scripts/rec5.py`).
+  - PC: runner relaunched at 02:00 (F-039); 4803a/b real-arm evaluation → 4803c S training → …
+- **Sensory track (needs approval):**
+  - LAION-CLAP larger_clap_music: Apache-2.0, 1.55 GB, commit a0b4534. Pattern to absorb: CTAG (CLAP + evolutionary search for synth programming).
+  - EAR_HEAR (Apache-2.0, ICASSP 2026 SongEval).
+  - The sandbox has no HF access → PC download + a PC pyscript (allowlist) needed.
