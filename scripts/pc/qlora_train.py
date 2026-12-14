@@ -15,6 +15,8 @@ import os
 # Windows) and execute them. Local files only; slow-but-exact torch fallbacks are used for linear attention.
 os.environ["USE_HUB_KERNELS"] = "NO"
 os.environ["HF_HUB_OFFLINE"] = "1"
+# 6 GB card: a fragmented caching allocator ran out with 5.3 GB reserved-but-unallocated on Gemma-4 (step 2)
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
 import argparse
 import json
@@ -179,6 +181,8 @@ def main():
         if multimodal and getattr(getattr(model, "model", None), tower, None) is not None:
             setattr(model.model, tower, torch.nn.Identity())
     target = r".*language_model.*\.[a-z_]*proj[a-z_]*" if multimodal else r".*\.[a-z_]*proj[a-z_]*"
+    if "gemma" in str(getattr(cfg, "model_type", "")).lower():  # Gemma-4: only the decoder linears (not *_projection_norm)
+        target = r".*language_model\.layers\.\d+\.(self_attn\.(q|k|v|o)_proj|mlp\.(gate|up|down)_proj)"
     if a.init_adapter:
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, a.init_adapter, is_trainable=True)
@@ -301,6 +305,9 @@ def main():
             loss = nll_w / a.accum
         scaler.scale(loss).backward()
         run += loss.item()
+        del loss
+        if not a.cpu_test:
+            torch.cuda.empty_cache()  # long variable-length sequences fragment the 6 GB card
         if (i + 1) % a.accum == 0 or i + 1 == total:
             scaler.unscale_(opt)
             torch.nn.utils.clip_grad_norm_([p for p in model.parameters() if p.requires_grad], 1.0)
