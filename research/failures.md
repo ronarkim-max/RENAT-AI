@@ -59,3 +59,7 @@
   1. Smoke-test a new GPU training script with a ~3-step job before chaining dependent jobs.
   2. Check `--help` syntax for new server flags, or test with a dry server_start.
   3. Do not number dependent jobs right after a long job before it is verified.
+
+## F-037 (12-14 20:30): two torch trainings at once on 2 cores thrash about 30–90×
+- REC-1 R and F trained concurrently with 2 threads each: an epoch went from 10 s to 865 s. Fixed by stopping F, letting R finish, then training F alone (325 s for 30 epochs).
+- Lesson: in the sandbox, CPU torch jobs run sequentially (render-only jobs can run side by side).
