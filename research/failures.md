@@ -63,3 +63,8 @@
 ## F-037 (12-14 20:30): two torch trainings at once on 2 cores thrash about 30–90×
 - REC-1 R and F trained concurrently with 2 threads each: an epoch went from 10 s to 865 s. Fixed by stopping F, letting R finish, then training F alone (325 s for 30 epochs).
 - Lesson: in the sandbox, CPU torch jobs run sequentially (render-only jobs can run side by side).
+
+## F-038 (12-14 23:31): FUSION-1 evaluation failed to load the adapter
+- `PeftModel.from_pretrained` re-dispatches with accelerate and fails on the hand-placed CPU embedding tables ("We need an offload_dir"). 4801 and 4802 failed within a minute each.
+- Fix: rebuild the LoRA with the same config as training (`get_peft_model`), then `set_peft_model_state_dict` with safetensors directly; abort on key mismatch. Requeued as 4803a/b after S training.
+- Lesson (repeat of F-036): the eval path was never smoke-tested either. A new script needs both train and eval tested as a short job.
