@@ -44,3 +44,18 @@
 ## F-035 (12-14): an editing LoRA erodes composition ability
 - The WM-3b Gemma LoRA (editing skill) dropped locked V2 T from 0.471 to 0.409 (−0.062), beyond the −0.05 allowance. general_v2 was fine (−0.8 points).
 - Lesson: an adapter trained on a single skill must not be merged into the main model. Separate adapters per task (routing), or train with mixed T data in the next run.
+
+## F-036 (12-14 18:24): a training OOM cascaded through the queue
+- FUSION-1 run R hit CUDA OOM at step 2: 12.4 GiB allocated against 6 GB physical; WDDM shared-memory over-commit.
+  - Cause: `fusion_train.py` never called `model.train()`, so gradient checkpointing (active only in train mode) was off and every layer's activations were kept.
+  - Same code-review gap as F-033: I checked revision pinning, data accounting and softcap but missed train mode.
+- The runner moves on even after a failure. Within 45 minutes, about 90 dependent jobs had run and failed quickly:
+  - the S/N/Z training runs (same OOM);
+  - every evaluation (no adapter);
+  - the MERGE-1 servers (my `--lora-scaled FNAME SCALE` argument; the real syntax is `FNAME:SCALE`, and the `D:` drive colon makes it awkward → switched to a GGUF copy with only `adapter.lora.alpha` changed, 16 → 8 / 12);
+  - candidate finalize (downloads not finished yet).
+- No GPU resources wasted and no records lost (the failures stay in results). Pending jobs were held, then requeued with the fixes.
+- Lessons:
+  1. Smoke-test a new GPU training script with a ~3-step job before chaining dependent jobs.
+  2. Check `--help` syntax for new server flags, or test with a dry server_start.
+  3. Do not number dependent jobs right after a long job before it is verified.
