@@ -1,0 +1,22 @@
+# REC-7 prereg: one network that chooses its own computation per problem (12-15 08:50, before measurement)
+User directive §2: fuse LOCAL's lightness (REC-2) with PORT's structure reasoning (REC-5); do not force the same depth of graph reasoning on every problem.
+- **ADAPT:** one network.
+  - Round 0 = the LOCAL answer (no message passing).
+  - A per-problem learned **halting gate** decides at each round whether to stop (ACT-style).
+  - A ponder cost (0.01 per round used) puts a price on computation.
+  - Port-typed message passing as in REC-5.
+- Controls:
+  - JOINT8: always 8 rounds, same joint data.
+  - JOINTLOCAL: always 0 rounds.
+  - Specialists: REC-2 LOCAL (46/114), REC-5 PORT (REC-5c test 94/373).
+- Data: REC-2 rec-all (500 works) + REC-5 rec5-all (342 works), trained jointly, 20 epochs.
+- Tests:
+  - REC-2 test (114, previously seen) — secondary.
+  - **REC-5c test (373, primary)**.
+  - **REC-2 type new holdout:** a new goal set on works 8000–8029 is not possible (that holdout is used up), so the REC-2 test is secondary.
+- Verdict:
+  - **Adaptive computation confirmed:**
+    - ADAPT ≥ the specialist on each family (not significantly worse);
+    - **and** ADAPT's mean rounds on REC-2-type < on REC-5-type (it uses more computation where structure reasoning is needed);
+    - **and** ADAPT ≥ JOINT8 on REC-5c, with fewer rounds.
+  - Otherwise rejected.
