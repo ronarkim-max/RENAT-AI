@@ -6,9 +6,9 @@ REC-1's single-intent tasks (brighter or darker...) could be solved by a directi
   - the work graph;
   - the **base observation** (8 features from the base render: level, level change, brightness, brightness slope, event density, stereo correlation, …);
   - the **goal** (a target value for 2 features, e.g. "brightness 2,300 Hz, keeping level change at 1.5 dB").
-- Output: up to 2 parameter edits.
+- Output: 1 parameter edit (revised before measurement; 2-edit goals are deferred to REC-3).
 - Success: each goal feature within tolerance (brightness ±12%, level change ±1 dB, stereo correlation ±0.05, event density ±20%), and level within ±2 dB.
-- **Goal sampling (test):** on each holdout work (8000–8029), render 6 hidden random 1–2 parameter edits and take the features they achieved as the goal (guarantees reachability). The hidden edits are never shown to any model.
+- **Goal sampling (test):** on each holdout work (8000–8029), render hidden random **single-parameter** edits (fixed bins, revised before measurement: the model outputs single edits) and take the features they achieved as the goal (guarantees reachability). The hidden edits are never shown to any model.
 - Training (HER): the achieved features of every edit in REC-1/1b become goals (goal = achieved). Training works are 9000–12999 only.
 
 ## Comparison (same data)
