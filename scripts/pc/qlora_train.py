@@ -16,7 +16,7 @@ import os
 os.environ["USE_HUB_KERNELS"] = "NO"
 os.environ["HF_HUB_OFFLINE"] = "1"
 # 6 GB card: a fragmented caching allocator ran out with 5.3 GB reserved-but-unallocated on Gemma-4 (step 2)
-os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "max_split_size_mb:128,garbage_collection_threshold:0.6")  # expandable_segments fails on Windows WDDM ("Failed to create GPU mapping")
 
 import argparse
 import json
