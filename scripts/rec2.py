@@ -245,7 +245,7 @@ def evaluate(model, test, out, K=4, data=None):
     print(json.dumps({k: v for k, v in rep.items() if k != "items"}))
 
 
-if __name__ == "__main__" and sys.argv[1] not in ("loop", "llmtasks", "llmscore", "et"):
+if __name__ == "__main__" and sys.argv[1] not in ("loop", "llmtasks", "llmscore", "et", "hybrid"):
     ap = argparse.ArgumentParser(); ap.add_argument("cmd"); ap.add_argument("a"); ap.add_argument("b"); ap.add_argument("c", nargs="?")
     ap.add_argument("--arch", default="R"); ap.add_argument("--epochs", type=int, default=20); ap.add_argument("--K", type=int, default=4)
     ap.add_argument("--data", default="var/rec-all.jsonl"); a = ap.parse_args()
@@ -426,3 +426,76 @@ def et_baseline(data, test, out, K=4):
 
 if __name__ == "__main__" and sys.argv[1] == "et":
     et_baseline(sys.argv[2], sys.argv[3], sys.argv[4])
+
+
+def hybrid(model, test, out, budget=24, gens=3):
+    """HYB-1: the network chooses WHICH parameters (discrete structure), CMA-ES tunes their continuous values (render-in-the-loop),
+    vs the same render budget spent on (a) network top-`budget` discrete candidates, (c) CMA over all parameters, (d) random."""
+    import cma
+    import wm2_data as D
+    import wm2_plan as PL
+    from rec_data import edit_value
+    T = json.load(open(test)); by = {}
+    for t in T:
+        by.setdefault(t["seed"], []).append(t)
+    meta = json.loads(Path(model, "meta.json").read_text()); voc = Vocab.frm(meta["vocab"])
+    net = GNet(voc, meta["hid"], meta["T"], meta["arch"]); net.load_state_dict(torch.load(Path(model) / "net.pt")); net.eval()
+    pop = budget // gens; rr = np.random.default_rng(5); items = []
+
+    def dist(s, t):
+        if s is None:
+            return 99.0
+        return sum(abs(fdelta(f, s[f], t["goal"][f])) for f in t["goal"]) + max(0.0, abs(s["level_db"] - t["base"]["level_db"]) - LEVEL_TOL)
+
+    def to_val(c, u):  # u in [0,1]: log-position for positive params (x 1/4 .. x 4 around v0), linear otherwise
+        nid, pid, v0, lo, hi = c
+        if v0 > 0:
+            return float(np.clip(v0 * 2.0 ** (4 * u - 2), lo, hi))
+        return float(lo + u * (hi - lo))
+
+    def cma_run(w, t, cs):
+        es = cma.CMAEvolutionStrategy([0.5] * len(cs), 0.3, {"bounds": [0, 1], "popsize": pop, "verbose": -9, "seed": int(rr.integers(1e6))})
+        ok = False
+        for _ in range(gens):
+            X = es.ask()
+            S = D.render_many(w, [[{"op": "setParam", "node": c[0], "param": c[1], "value": round(to_val(c, x[i]), 6)} for i, c in enumerate(cs)] for x in X])
+            L = [dist(s, t) for s in S]; ok = ok or any(ok_goal(s, t["base"], t["goal"]) for s in S); es.tell(X, L)
+            if ok:
+                break
+        return ok
+    for sd, ts in by.items():
+        d = tempfile.mkdtemp(prefix="hyb-")
+        try:
+            w, g, ctrls = PL.make_work(sd, d)
+            for ti, t in enumerate(ts):
+                with torch.no_grad():
+                    o = net(encode(g, ctrls, voc), obs_vec(t["base"], t["goal"]))  # [ctrl, bin]
+                flat = torch.argsort(o.reshape(-1), descending=True).tolist()
+                # (a) network discrete top-budget
+                cand = [(i // len(BINS), BINS[i % len(BINS)]) for i in flat[:budget]]
+                S = D.render_many(w, [[{"op": "setParam", "node": ctrls[ci][0], "param": ctrls[ci][1], "value": round(edit_value(ctrls[ci], b), 6)}] for ci, b in cand])
+                a_ok = any(ok_goal(s, t["base"], t["goal"]) for s in S)
+                # (b) network picks 2 parameters (best-scoring distinct ctrls), CMA tunes them jointly
+                pick = []
+                for i in flat:
+                    if i // len(BINS) not in pick:
+                        pick.append(i // len(BINS))
+                    if len(pick) == 2:
+                        break
+                b_ok = cma_run(w, t, [ctrls[i] for i in pick])
+                # (c) CMA over all parameters
+                c_ok = cma_run(w, t, ctrls)
+                # (d) random single edits
+                rc = [(int(rr.integers(len(ctrls))), int(rr.choice(BINS))) for _ in range(budget)]
+                S = D.render_many(w, [[{"op": "setParam", "node": ctrls[ci][0], "param": ctrls[ci][1], "value": round(edit_value(ctrls[ci], b), 6)}] for ci, b in rc])
+                d_ok = any(ok_goal(s, t["base"], t["goal"]) for s in S)
+                items.append({"seed": sd, "i": ti, "net_discrete": a_ok, "net_plus_cma": b_ok, "cma_all": c_ok, "random": d_ok})
+                print(sd, ti, items[-1], flush=True)
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+    rep = {"n": len(items), "budget": budget, **{k: sum(x[k] for x in items) for k in ("net_discrete", "net_plus_cma", "cma_all", "random")}, "items": items}
+    Path(out).write_text(json.dumps(rep)); print(json.dumps({k: v for k, v in rep.items() if k != "items"}))
+
+
+if __name__ == "__main__" and sys.argv[1] == "hybrid":
+    hybrid(sys.argv[2], sys.argv[3], sys.argv[4])
