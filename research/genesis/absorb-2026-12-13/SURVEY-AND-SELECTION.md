@@ -92,3 +92,13 @@ Selection rule: favour what changes the **computation path** itself over 2× tun
 | Imagine-then-Plan (2026), IMPLEMENT (ACL 2026) | Policy interacts with a learned world model in imagined rollouts | Next WM-3 step: the policy refines inside the GNN (zero renders) |
 | AI Co-Artist (2025, interactive LLM shader evolution); APPO (CHI 2026, binary preference → prompt optimization) | The human only picks; generation, mutation and preference modelling are automated | WM-4: user-selection-based aesthetic preference model (human creative sovereignty) + world-model QD candidate generation |
 | Measured | Gemma-4-E4B base Bench D 0.263/0.241 (two runs), Bolt E4B D 0.178 / T 0.237 | Gemma is the base-switch candidate; Bolt is not adopted (below T1c) |
+
+## 8. 12-14: representation, latent fusion, programs (after the user's 09:21 / 09:45 directives)
+
+| Result | What we absorb | Application |
+|---|---|---|
+| **Table Act notation + `actGbnf` (Table origin/main 673c9a2)** | Table's own short text view of the World Graph, with a GBNF for constrained decoding. The Table team has a corpus generator (`act-corpus.ts`) | Already in WM-3b: Act input is 4× shorter than the digest. Next: Act **output** constrained by GBNF (no JSON ops) |
+| **Faust nodes in Table (faustwasm, bit-identical batch/live/Rust)** | Arbitrary DSP programs as a node: program synthesis = **inventing new expression rules**. GRAME's own LLM guidance: compile → inspect → measure → listen loop, small edits | WM/creative track: LLM writes Faust; world model and Table measure it; search distils. The Faust standard library as external capability |
+| Graph tokens: LLaGA, GraphGPT, VNPool multi-token pooling (2026), SOGk (ICLR 2026), NAG encoder-free topology-aware attention (2026) | A GNN encoder's latent goes into the LM as soft tokens, or attention itself is made aware of graph topology | **Latent fusion of the WM-2 GNN encoder into Gemma** (projector + LoRA). Tool calling is not the end state |
+| Unsloth Gemma-4 guide | E4B QLoRA documented at 10 GB; KV-sharing / use_cache bug (fixed in transformers 5.5.2); fp16 audio-attention overflow | Ours runs at **4.37 GB** with CPU-computed per-layer embeddings (measured) |
+| Base candidates (Dec 2026, Apache-2.0): K2-Horizon-7B / 3.7B (IFM, weights + data + code fully open), Granite 4.2 8B/3B, Ministral 3 8B/3B, Gemma 4 E2B, Qwen4 (35B-A3B only, exceeds 6 GB) | Bases stronger than Gemma or more open (training data included) | Needs download approval → measure locked V2 T and S-CAUSAL |
