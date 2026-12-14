@@ -43,3 +43,14 @@ Deviation from the prereg: `--max-seqs 320` (320 of 765 rows trained, 1 epoch, 4
 ## Records
 - Outputs: `data/wm3b/`, `data/wm3b-frontier/`, `data/gemma4act/`; per-item successes in `data/wm3b-items.{0..4}.json` (0 student, 1 base, 2 frontier, 3 planner, 4 random); score summary in `data/wm3b-score-all.json`; locked T in `data/wm3b-benchT.json`.
 - Scoring code: `wm3_build.py score` (per-item output via `WM3_ITEMS`; works not covered by a condition are left out of the denominator).
+
+## Generalization on the new independent holdout (works 8000–8029, 180 items, 12-14 19:50)
+| Condition | Success / 180 | Mean normalized gain |
+|---|---|---|
+| **WM-3b student** | **11** | 0.425 |
+| Gemma base (Act) | 1 | −0.734 |
+| GNN planner (one shot) | 13 | 0.782 |
+| Random | 5 | −0.778 |
+- Student vs base: 10:0, **p = 0.002**, so the edit skill generalizes to new works. Student vs planner: 9:11, p = 0.82.
+- Student ∪ planner = 22/180, oracle upper bound. Same pattern as on the original set: below the planner but complementary.
+- Absolute performance dropped on both sets: student 16 → 11, planner 20 → 13. This holdout is harder (ceiling 78 vs 82).
