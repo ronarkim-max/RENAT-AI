@@ -1,5 +1,9 @@
 # 현재 작업 — 2026-12-11 (외부 성과 우선 개편)
 
+## 2026-12-14 — 현행 실행 순서 (사용자 확정)
+[전면 개편 전략](https://github.com/ronarkim-max/RENAT-AI/blob/main/research/development-plan/CREATIVE_INTELLIGENCE_REDESIGN.md) 및 AGENTS를 최우선 적용. 최신 genesis/integration-01 HEAD와 로컬 queue, CAND-1/MERGE-1/INV-2/WM-3c/FUSION-1의 실제 상태부터 확인한다. 진행 중 유효 실험과 평가를 보존하고 다음 안전한 경계에서 (1) graph-native 소형 재귀 지능과 강한 기준선 경쟁, (2) Table 미분 가능 서브그래프/이산 탐색, (3) FUSION-1 및 후속 잠재 융합, (4) 감각·미학과 실제 전문 작품, (5) SOAR/LILO/개방형 발명·경험 내재화, (6) 능력 보존·압축·독자 계보를 저비용 반증 후 선별 추진한다. 기술적 방법·순서는 실증 및 기회비용으로 선택. 새로운 승인/비용/main 구현 병합 아님. 아래 이전 순서는 이력이며 충돌 시 최신 전략 우선.
+
+
 ## 2026-12-12 — 지능 발전 전략 재설계 (최신 사용자 지시)
 [지능 최대 흡수·융합·극한 압축](https://github.com/ronarkim-max/RENAT-AI/blob/main/research/development-plan/INTELLIGENCE_ABSORPTION.md) 및 [AGENTS](AGENTS.md)를 우선한다. 최신 개발 HEAD/로컬 queue를 확인하고 9B·Q3·F-028·A2·T3v3b·S-PERCEPT 및 기존 Codex 감사 결과를 보존한다. 외부의 이미 학습/압축된 지능과 강한 공개 통합 레시피를 우선 실제 활용하고, 반복 자체 학습은 다음 안전한 경계에서 필요성과 기회비용을 검토한다. 신경망 자체 능력의 실제 향상, 감각→인과→창작, 발명·일반화 및 전체 자원 Pareto를 중심으로 기술을 선별한다. 문서·조사만으로 완료하지 않는다. 신규 비용/권한/설치/외부 전송/운영 승격 승인 아님.
 

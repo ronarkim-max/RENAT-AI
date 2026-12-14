@@ -1,5 +1,9 @@
 # 기술 포트폴리오 — 많은 능력, 적은 시스템
 
+## 2026-12-14 — 차세대 창작 지능 기술 지도
+[최신 전략의 기술 탐색 지도](CREATIVE_INTELLIGENCE_REDESIGN.md)를 우선한다. NAR/TransNAR/TRM/EBR/평형·계층 그래프, C2C/LCM/Coconut/JEPA, SOAR/DreamCoder/LILO/ASAL/OMNI-EPIC, 미분 가능 DSP·물리 및 VSA/Active Inference 등 비주류 대안까지 기존 통합 구현과 후속 연구를 조사·선별한다. 실제 권리·호환성·효율·작품·능력 회귀 기준으로 채택; 기술 이름만 나열하거나 전부 설치하지 않는다.
+
+
 ## 2026-12-12 — 지능 최대 흡수의 현행 기술 지도
 [지능 흡수·융합·극한 압축](INTELLIGENCE_ABSORPTION.md)에 강한 사전학습/압축 모델, TRL GKD/MiniLLM/GOLD, ModelOpt/Minitron, OpenThoughts/NeMo, mergekit/PEFT, C2C, Olmicro 및 직접 감각·발명·추론 효율 후보와 실제 결합 구현을 정리했다. 기존 포트폴리오를 보존하고 이 계획으로 연구 자원 배분을 강화한다. 동일 자원 지능 및 실제 창작 우위에 필요한 부분만 채택. 후보 라이선스/버전/실측 및 공개 데이터·출력 학습 권리를 확인하며 중복 엔진/모델 조직 금지.
 

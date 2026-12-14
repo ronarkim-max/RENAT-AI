@@ -1,5 +1,9 @@
 # 아키텍처
 
+## 2026-12-14 — 재귀적·신경기호적 창작 지능 경쟁 가설
+[최신 연구 설계](https://github.com/ronarkim-max/RENAT-AI/blob/main/research/development-plan/CREATIVE_INTELLIGENCE_REDESIGN.md). 기존 4계층/Creative World 및 Table 정본을 보존하며 내부 지능 구조를 발전시킨다. 그래프·시간·인과, 감각, 개념·의도, 행동, 불확실성, 경험·규칙을 적절한 서로 다른 표현으로 유지하며 상호 추론하는 재귀/적응형 구조를 검증한다. NAR/TransNAR/TRM/EBR/Graph Transformer/교차 어텐션/latent alignment 등은 후보, 확정 설계 아님. 연속 역설계와 이산 발명·탐색을 기존 계약 안에서 결합하고 경험을 신경망·표현·월드 모델에 내재화. 외부 LLM의 고수준 지능 독점이나 영구 모델 라우팅을 최종 구조로 삼지 않는다. 단일 벡터/모델/프로세스 강제 및 별도 정본·관리 체계 금지.
+
+
 ## 2026-12-12 — 지능 이전 및 융합의 실행 경계
 [현행 지능 흡수 전략](https://github.com/ronarkim-max/RENAT-AI/blob/main/research/development-plan/INTELLIGENCE_ABSORPTION.md)을 기존 4계층에 적용한다. 외부 신경망·전문 인코더·교사 표현·가중치의 실제 능력을 검증된 증류/병합/정렬로 내재화하고, Creative World와 Table의 실행·감각·행동 의미를 공유한다. 동일 기반의 병합과 이종 latent/KV/SSM 정렬을 구분하고, 임의 호환 및 영구 모델 라우팅 나열 금지. 일시적인 외부 교사/전문 커널을 허용 범위에서 활용하되 중복 런타임·정본·조율기 추가 금지. 저장/VRAM/연산/컨텍스트/전체 성공 비용 최적화와 능력 보존을 함께 검증. 기존 모델 계보/ABI/보호·독립 기반 목표 유지.
 

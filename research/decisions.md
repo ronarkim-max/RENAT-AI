@@ -1,5 +1,9 @@
 # 의사결정
 
+## D-CREATIVE-INTELLIGENCE-REDESIGN-2026-12-14 — 사용자 확정
+[차세대 창작 지능 전략](https://github.com/ronarkim-max/RENAT-AI/blob/main/research/development-plan/CREATIVE_INTELLIGENCE_REDESIGN.md)을 최신 연구 실행 정본으로 채택. Gemini–ChatGPT 협의 및 WM-1/2/3b, INV-1, Gemma/Act, 지각 실패, FUSION-1 근거에 따라 LLM 반복 학습 중심에서 graph-native 재귀 지능/잠재 융합/혼합 역설계/감각·미학/경험 기반 발명 및 압축으로 연구 무게중심 전환. 기존 원칙과 실험을 보존하고 모든 후보의 실질 성능을 검증한다. 이전 상충 연구 우선순위는 대체하되 새로운 기술 성능 입증, 다운로드/비용/권한/운영 승격/main 구현 병합 승인은 아님.
+
+
 ## D-INTELLIGENCE-ABSORPTION-2026-12-12 — 사용자 최신 전략 승인
 [지능 최대 흡수·실질 융합·극한 압축](development-plan/INTELLIGENCE_ABSORPTION.md)을 정본으로 채택. Table 외부 기술 흡수와 GPU 직접 공유 사례, AI 4B/9B·프론티어·양자화·모드 붕괴·지각 실패의 실제 결과에 근거. AI는 외부 지능과 이미 압축/학습/결합된 자산의 적극적 획득 및 실제 능력 이전·융합·압축을 우선하며 불필요한 자체 반복 연구를 줄인다. 기존 ICP/Genesis/FC/TC/독립 기반/공동 계약·권리·승인·잠금 및 실험 기록은 유지. 이전 계획 중 작은 기반 고정·자체 반복 학습 우선·표현 하네스만의 개선을 지능 발전으로 간주하는 해석은 이 결정으로 대체. 문서 승인이지 신규 설치·비용·외부 전송·코드 병합·학습/승격 완료 아님.
 
