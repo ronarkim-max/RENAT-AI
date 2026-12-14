@@ -68,3 +68,8 @@
 - `PeftModel.from_pretrained` re-dispatches with accelerate and fails on the hand-placed CPU embedding tables ("We need an offload_dir"). 4801 and 4802 failed within a minute each.
 - Fix: rebuild the LoRA with the same config as training (`get_peft_model`), then `set_peft_model_state_dict` with safetensors directly; abort on key mismatch. Requeued as 4803a/b after S training.
 - Lesson (repeat of F-036): the eval path was never smoke-tested either. A new script needs both train and eval tested as a short job.
+
+## F-039 (12-15 00:38–02:00): the PC runner died silently and FUSION-1 S training stopped
+- The S training output stopped at 00:38 (step 10/40). At 01:48 the ABORT file was not consumed, and the runner's console window was not in agent-desktop's window list → the runner process (and the job process it started) had ended. Cause unknown: host event or a closed window; no record.
+- Relaunched `start-runner.bat` with agent-desktop at 02:00. The job file with a "running" result was skipped, so it was requeued as `4803c-fusion1-train-shuffle`.
+- About 1.5 h of GPU time lost. Lesson: when monitoring, check not only the last log line but also how long it has been since the job's output file last changed, so a hang (> 2× the step interval) is caught early.
