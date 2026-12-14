@@ -26,7 +26,24 @@ def main():
     import soundfile as sf
     import torch
     from transformers import ClapModel, ClapProcessor
-    model = ClapModel.from_pretrained(a.model).eval(); proc = ClapProcessor.from_pretrained(a.model)
+    st = Path(a.model, "model.safetensors")
+    if not st.exists():
+        # Safe loading: the official commit ships only pytorch_model.bin (pickle). Load it with weights_only=True (no code
+        # execution), verify its sha256 against REVISION.json, and write a safetensors copy that from_pretrained then uses.
+        import hashlib
+        binp = Path(a.model, "pytorch_model.bin")
+        want = json.loads(rv.read_text())["sha256"]["pytorch_model.bin"]
+        h = hashlib.sha256()
+        with open(binp, "rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 22), b""):
+                h.update(chunk)
+        if h.hexdigest() != want:
+            sys.exit(json.dumps({"error": "pytorch_model.bin sha256 mismatch"}))
+        from safetensors.torch import save_file
+        sd = torch.load(binp, map_location="cpu", weights_only=True)
+        save_file({k: v.contiguous() for k, v in sd.items()}, str(st), metadata={"format": "pt", "source": "pytorch_model.bin@" + a.revision})
+        print(json.dumps({"converted_to_safetensors": True, "tensors": len(sd)}), flush=True)
+    model = ClapModel.from_pretrained(a.model, use_safetensors=True).eval(); proc = ClapProcessor.from_pretrained(a.model)
     sr_t = proc.feature_extractor.sampling_rate
     paths = [p.strip() for p in Path(a.audio_list).read_text().splitlines() if p.strip()]
     texts = json.loads(Path(a.texts).read_text())
