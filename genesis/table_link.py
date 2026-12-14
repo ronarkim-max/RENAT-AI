@@ -100,6 +100,16 @@ class Table:
                 body["around"], body["depth"] = list(around), int(depth)
         return self._req("/api/act", body, timeout=600)
 
+    def world_events(self, node: str, *, frm: float | None = None, to: float | None = None, min_speed: float | None = None,
+                     kind: str | None = None, thing: int | None = None, limit: int | None = None) -> dict:
+        """A world's contacts one by one (Table V2-IMPL-46/48, GET /api/world-events): time (s, motion clock), the two
+        things (world parts; -1 floor or still solid), strike or slide, speed (m/s), place, each thing's material.
+        Read from the render's own simulation; bound to the returned render hash and revision. Ask only for what is
+        needed (time range, least speed, kind, thing, limit — the hardest kept)."""
+        from urllib.parse import urlencode
+        q = {"node": node, "from": frm, "to": to, "min_speed": min_speed, "kind": kind, "thing": thing, "limit": limit}
+        return self._req("/api/world-events?" + urlencode({k: v for k, v in q.items() if v is not None}))
+
     def probe(self, node: str, port: str | None = None, segs: int = 8) -> str:
         """One output as one line: level, peak, pitch, brightness per stretch, onsets (only its upstream renders)."""
         from urllib.parse import quote
