@@ -16,7 +16,7 @@ import os
 os.environ["USE_HUB_KERNELS"] = "NO"
 os.environ["HF_HUB_OFFLINE"] = "1"
 # 6 GB card: a fragmented caching allocator ran out with 5.3 GB reserved-but-unallocated on Gemma-4 (step 2)
-os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "max_split_size_mb:128,garbage_collection_threshold:0.6")  # expandable_segments fails on Windows WDDM ("Failed to create GPU mapping")
+# (no PYTORCH_CUDA_ALLOC_CONF: on this Windows driver both expandable_segments and max_split_size_mb broke weight loading with "Failed to create GPU mapping")
 
 import argparse
 import json
@@ -165,9 +165,40 @@ def main():
             del skel
             print(json.dumps({"device_map_cpu": [k for k, v in device_map.items() if v == "cpu"]}), flush=True)
         model = Auto.from_pretrained(a.base, quantization_config=bnb, device_map=device_map, dtype=cdt)
-        for n_, m_ in model.named_modules():  # CPU-resident embedding outputs go to the GPU where the rest of the net runs
+        # CPU-resident embedding tables COMPUTE on CPU: accelerate's offload hook would otherwise copy the whole table to
+        # the GPU at every forward (measured: a 5.25 GiB allocation for Gemma-4's per-layer embedding). Remove the hook,
+        # load the real weight from the checkpoint into CPU memory, move only the looked-up rows to the GPU.
+        from accelerate.hooks import remove_hook_from_module
+        from safetensors import safe_open
+        shards = sorted(Path(a.base).glob("*.safetensors"))
+        for n_, m_ in model.named_modules():
             if n_.split(".")[-1] in cpu_mods and "embed_tokens" in n_:
+                hook = getattr(m_, "_hf_hook", None)
+                wmap = getattr(hook, "weights_map", None)
+                w_cpu = None
+                try:  # reuse accelerate's CPU copy (no second 5.6 GB load)
+                    w_cpu = wmap["weight"] if wmap is not None else None
+                except Exception:  # noqa: BLE001
+                    w_cpu = None
+                remove_hook_from_module(m_, recurse=True)
+                if w_cpu is not None and getattr(w_cpu, "device", None) is not None and str(w_cpu.device) == "cpu":
+                    m_.weight = torch.nn.Parameter(w_cpu if w_cpu.dtype == cdt else w_cpu.to(cdt), requires_grad=False)
+                    shards_ = []
+                elif m_.weight.device.type == "cpu":
+                    shards_ = []
+                else:
+                    shards_ = shards
+                key = n_ + ".weight"
+                for sh in shards_:
+                    with safe_open(str(sh), framework="pt") as fh:
+                        names = set(fh.keys())
+                        cand = key if key in names else next((k for k in names if k.endswith(n_.split("model.", 1)[-1] + ".weight")), None)
+                        if cand:
+                            m_.weight = torch.nn.Parameter(fh.get_tensor(cand).to(cdt), requires_grad=False)
+                            break
+                m_.register_forward_pre_hook(lambda mod, args: tuple(x.to("cpu") if hasattr(x, "to") else x for x in args))
                 m_.register_forward_hook(lambda mod, inp, out: out.to("cuda") if hasattr(out, "to") else out)
+                print(json.dumps({"cpu_compute": n_, "weight": list(m_.weight.shape), "device": str(m_.weight.device)}), flush=True)
         # NOT prepare_model_for_kbit_training: it up-casts every non-quantized tensor to fp32, i.e. the tied
         # 248k x 2560 embedding (1.3 GB fp16 -> 2.5 GB) — measured 7.3 GB peak on a 6 GB card (WDDM spill, 86 s/seq).
         for p in model.parameters():
