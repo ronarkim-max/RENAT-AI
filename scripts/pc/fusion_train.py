@@ -200,6 +200,17 @@ def main():
         steps = max(1, len(rows) // a.accum)
         sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / 3) * max(0.1, 1 - s / steps))
         log, run, n_tokens = [], 0.0, 0
+        model.train()  # gradient checkpointing is active only in train mode (without it run R hit 12.4 GiB at step 2, F-036)
+        proj.train()
+        torch.cuda.reset_peak_memory_stats()
+
+        def _chunk_ce(hc, yc):  # lm_head + softcap in checkpointed chunks, as qlora_train.py (never the whole answer's logits)
+            with torch.autocast("cuda", dtype=torch.float16):
+                lg_ = head(hc)
+            lg_ = lg_.float()
+            if softcap:
+                lg_ = softcap * torch.tanh(lg_ / softcap)
+            return torch.nn.functional.cross_entropy(lg_, yc, reduction="sum")
         for i, r in enumerate(rows):
             ms = r["messages"]
             ids, a_ids, pos, h = build(r["provenance"]["seed"], ms[0]["content"], ms[1]["content"], ms[2]["content"])
@@ -209,12 +220,12 @@ def main():
             with torch.autocast("cuda", dtype=torch.float16):
                 out = model(input_ids=x, logits_to_keep=1, output_hidden_states=True)
             hs = out.hidden_states[-1][0, -(len(a_ids) + 1):-1]
-            with torch.autocast("cuda", dtype=torch.float16):
-                lg = head(hs)
-            lg = lg.float()
-            if softcap:
-                lg = softcap * torch.tanh(lg / softcap)
-            loss = torch.nn.functional.cross_entropy(lg, torch.tensor(a_ids, device="cuda")) / a.accum
+            yv = torch.tensor(a_ids, device="cuda")
+            tot = 0.0
+            for c0 in range(0, len(a_ids), 128):
+                tot = tot + torch.utils.checkpoint.checkpoint(_chunk_ce, hs[c0:c0 + 128], yv[c0:c0 + 128], use_reentrant=False)
+            loss = tot / len(a_ids) / a.accum
+            lg = None
             loss.backward()
             if a.grad_check and i == 0:
                 gp = sum(float(p.grad.norm()) ** 2 for p in proj.parameters() if p.grad is not None) ** 0.5
@@ -228,7 +239,8 @@ def main():
             if (i + 1) % a.accum == 0 or i + 1 == len(rows):
                 torch.nn.utils.clip_grad_norm_(params, 1.0)
                 opt.step(); opt.zero_grad(set_to_none=True); sched.step()
-                log.append({"step": len(log) + 1, "loss": round(run, 4), "s": round(time.time() - t0, 1)})
+                log.append({"step": len(log) + 1, "loss": round(run, 4), "s": round(time.time() - t0, 1),
+                            "vram_peak_mib": torch.cuda.max_memory_allocated() // 2**20})
                 print(json.dumps(log[-1]), flush=True)
                 run = 0.0
         inject["pos"] = None
