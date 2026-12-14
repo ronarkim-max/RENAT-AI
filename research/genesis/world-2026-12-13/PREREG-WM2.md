@@ -62,3 +62,7 @@
   - Dense supervision adopted if G+N beats G on test Δ sign accuracy for ≥ 3 of the 4 main features and on mean absolute R².
   - Otherwise rejected (kept as a record).
 - Background: dense intermediate supervision (as in physics simulators learning per-particle states) — the hypothesis is compositional generalization.
+
+## WM-2c addendum (12-14 12:05, before measurement): direction loss for causal deltas
+- Same data, split, epochs (120) and seed as the final WM-2 model, plus a logistic loss on the sign of each Δ (SIGN_W = 1).
+- Adopted if Δ sign accuracy improves on ≥ 3 of the 4 main features and absolute R² does not drop by more than 0.05 on any of them. Otherwise rejected.

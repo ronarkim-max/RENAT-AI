@@ -212,6 +212,10 @@ def train(path, out, cut=1480, epochs=300, seed=0):
             if pa:
                 pb_ = [base_pos[items[k_][0]] for k_ in pa]
                 loss = loss + DELTA_W * nn.functional.smooth_l1_loss(p[pa] - p[pb_], y[pa] - y[pb_])
+                if SIGN_W > 0:  # WM-2c: direction of each causal delta as a classification target (logistic on sign)
+                    dy = y[pa] - y[pb_]; dp = p[pa] - p[pb_]
+                    m_ = (dy.abs() > 0.05).float()
+                    loss = loss + SIGN_W * (nn.functional.softplus(-torch.sign(dy) * dp * 4.0) * m_).sum() / (m_.sum() + 1e-6)
             opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(model.parameters(), 1.0); opt.step()
             tot += loss.item() * len(items)
         sched.step()
@@ -237,6 +241,7 @@ def predict(m, norm, items):
     return np.concatenate(P)
 
 
+SIGN_W = 0.0  # WM-2c: weight of the delta-direction loss
 NODE_W = 0.0  # WM-2b: weight of the per-node dense-supervision loss (0 = WM-2 model)
 DELTA_W = 2.0  # weight of the causal-delta loss (prereg: model G)
 THR = {"level_db": 0.5, "level_range_db": 0.3, "bright_hz": 0.05, "events_per_s": 0.1, "lr_corr": 0.005, "level_slope_db": 0.3, "bright_slope_oct": 0.05}
