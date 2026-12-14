@@ -10,7 +10,7 @@
 
 - (a) closed loop vs (b) open loop: 2:9, p = 0.065 → **loop rehabilitation not confirmed** (the loop is still lower).
 - (a) or (b) vs (c) G-R open top-3: 69 vs 61, 15:7, p = 0.13 → **intermediate-state data effect not confirmed** (it rises but is not significant).
-- Reference: G-R4 loop 62 vs G-R loop 54 (20:12, p = 0.22). The loop's loss narrowed from −7 to −7 (vs top-3: −7 → −7, roughly the same); top-1 is 45 vs 44.
+- Reference: G-R4 loop 62 vs G-R loop 54 (20:12, p = 0.22). Both levels rose together, but the loop-minus-top-3 gap is unchanged (REC-3: 54 vs 61 = −7; REC-4: 62 vs 69 = −7). Top-1: 45 vs 44.
 - **Verdict:** rejected under the prereg.
 - **Interpretation:**
   - Observation and revision alone do not beat the "diversity" of looking at 3 candidates at once.
