@@ -73,3 +73,11 @@
 - The S training output stopped at 00:38 (step 10/40). At 01:48 the ABORT file was not consumed, and the runner's console window was not in agent-desktop's window list → the runner process (and the job process it started) had ended. Cause unknown: host event or a closed window; no record.
 - Relaunched `start-runner.bat` with agent-desktop at 02:00. The job file with a "running" result was skipped, so it was requeued as `4803c-fusion1-train-shuffle`.
 - About 1.5 h of GPU time lost. Lesson: when monitoring, check not only the last log line but also how long it has been since the job's output file last changed, so a hang (> 2× the step interval) is caught early.
+
+## F-040 (12-15 07:25): F-034 recurred — after a long training, every child process exits with 0xC0000142
+- The S training finished normally (40 steps, done). From the next job on, every python and llama-server child exited within 0.5 s with -1073741502 (0xC0000142).
+- In 9 minutes the queue burned through 4804–4811 (the rest of FUSION-1) and 4900–5052 (CAND-1). No GPU time was lost, and no records were lost (failures preserved).
+- **Recovery:** the queue was held, the runner restarted with `self_update` (same as before), and the failed and pending jobs requeued under a `6-` prefix (258 jobs). The first evaluation is confirmed running normally.
+- Lesson: this happens after long training sessions on the WDDM / Windows host (2 occurrences).
+  - **Proposal (not applied; it changes runner.ps1):** when 3 consecutive jobs end in under 2 s with the same exit code, have the runner restart itself and requeue them automatically.
+  - For now, monitoring checks for "fast consecutive ok" right after long jobs.
