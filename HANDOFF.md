@@ -471,3 +471,24 @@
   - Primary evaluation: holdout 8000–8029.
 - **Assets:** `scripts/diff/faust_jax.py`, `diff1.py` in the isolated venv `/home/claude/venv-diff`; DawDreamer is GPL-3 (local research use only).
 - **PC queue:** 4800 R → 4800a–d MERGE-1 confirmation → 4801–4811 FUSION-1 evaluations and the S/N/Z arms → 4900– CAND-1.
+
+## 11-t. 12-15 00:00 KST status
+- **Confirmed:**
+  - **MERGE-1:** WM-3b LoRA λ=0.5 (`lora-wm3b-l05.gguf`) — holdout 16 vs base 1 (p=0.0001), T 0.435 (−0.036, within allowance). F-035 resolved.
+  - **REC-2:** a goal-conditioned graph micro-network G-R (0.44M) scored 44/114 vs the best heuristic 27 (p=0.0095), Gemma 4B 32 (p=0.043), WM-3b student 27 (p=0.006), and Opus on a 63-goal subset 15 vs 23 (p=0.096).
+- **Rejected / not confirmed:**
+  - REC-1: R 25 ≈ B2 prior 24; the hindsight data itself is the decisive factor.
+  - REC-3: closed loop 54 < open top-3 61 (p=0.039).
+  - REC-2 scale: 1,308 works gave 41, no gain over 500 works (44).
+  - Recursion (shared-weight) effect unconfirmed in every comparison (R vs F).
+  - INV-2 and DIFF-1 (gradient) rejected.
+- **Running:**
+  - PC 4801: FUSION-1 R evaluation; S/N/Z training and evaluation still to come, about 15–20 h.
+  - 4802z: the remaining 13 works of the frontier REC-2 run.
+  - CAND-1 in 4900–5151.
+  - Sandbox: rec-data-c/d (REC-1b scaling, about 700/3000) and rec-seq (REC-4 intermediate states, 600 works).
+- **Next:**
+  - REC-4 training (`rec_data_seq.py torows` → `rec2.py train`) and loop re-evaluation.
+  - Rescore frontier REC-2 on the full set after 4802z.
+  - Score FUSION-1.
+  - Score CAND-1.
