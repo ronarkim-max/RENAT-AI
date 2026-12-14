@@ -456,3 +456,18 @@
   - LatentMAS (ICML 2026, KV/latent sharing), StateBridge (training-free hidden-state alignment), Interlat.
   - PriorZero: LLM prior injected at the MCTS root; the world model's planning supervises the LLM in alternation. This is the template for student↔planner co-learning (WM-3d expert iteration).
   - Audit Before You Merge: TA λ=0.5 and TIES d=0.5 keep the base.
+
+## 11-s. Redesign strategy applied (12-14 18:08 user directive; origin/main CREATIVE_INTELLIGENCE_REDESIGN.md)
+- Running experiments are kept: FUSION-1 R training on the PC since 19:07, VRAM peak 4.4 GB, about 360 s/step.
+- **New results:**
+  - **WM-3b holdout generalization:** 11/180 vs base 1/180 (p=0.002); planner 13.
+  - **MERGE-1:** λ=0.5 selected (original set 19/180, general_v2 0.933 = base). Confirmation queued as PC 4800a–d: holdout + locked T.
+  - **INV-2 rejected:** the full library gave 169 cells, fewer than INV-1's 190, because dynamics got compressed.
+  - **DIFF-1:** at the same wall clock, CMA-ES solved 38/100, gradient 14, hybrid 17, random 9, so the gradient path is ineffective. JAX (DawDreamer Faust 2.85 `-lang jax`) matches Table's Faust execution (waveform corr ≈ 1.0).
+  - **CAND-1:** all 7 downloads verified (sha256); evaluation queued in PC 4900–5151.
+- **REC-1 (priority 1, graph-native recursive micro-policy):**
+  - Data `var/rec-data.jsonl` + `rec-data-b.jsonl` (works 9000–9599; hindsight labels for every intent).
+  - Model `scripts/rec_model.py`: R recursive 347K params vs F 1.96M; baselines B1 ExtraTrees, B2 prior, B0 random.
+  - Primary evaluation: holdout 8000–8029.
+- **Assets:** `scripts/diff/faust_jax.py`, `diff1.py` in the isolated venv `/home/claude/venv-diff`; DawDreamer is GPL-3 (local research use only).
+- **PC queue:** 4800 R → 4800a–d MERGE-1 confirmation → 4801–4811 FUSION-1 evaluations and the S/N/Z arms → 4900– CAND-1.
