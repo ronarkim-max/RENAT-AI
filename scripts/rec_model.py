@@ -166,7 +166,7 @@ def targets(r):
 
 
 def train(data, out, arch="R", T=8, hid=128, epochs=30, lr=2e-3, seed=0):
-    torch.manual_seed(seed); random.seed(seed); torch.set_num_threads(2)
+    torch.manual_seed(seed); random.seed(seed); torch.set_num_threads(int(os.environ.get("REC_THREADS", "2")))
     rows = [r for r in load_rows(data) if r["ctrls"] and r["edits"]]
     seen = set(); rows = [r for r in rows if not (r["seed"] in seen or seen.add(r["seed"]))]
     if MAX_TRAIN:

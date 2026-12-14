@@ -118,7 +118,7 @@ def episodes(r, rng, per=8):
 
 
 def train(data, out, arch="R", epochs=20, hid=128, T=8, seed=0):
-    torch.manual_seed(seed); random.seed(seed); torch.set_num_threads(2)
+    torch.manual_seed(seed); random.seed(seed); torch.set_num_threads(int(__import__("os").environ.get("REC_THREADS", "2")))
     rows = load(data); voc = Vocab()
     for r in rows:
         voc.add(r["graph"], r["ctrls"])
