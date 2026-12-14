@@ -68,12 +68,14 @@ class GNet(nn.Module):
         self.em = nn.Embedding(len(voc.mod) + 1, hid); self.ed = nn.Embedding(len(voc.dom) + 1, hid)
         self.ep = nn.Embedding(len(voc.par) + 1, hid); self.pv = nn.Linear(1, hid)
         self.ob = nn.Sequential(nn.Linear(13, hid), nn.GELU(), nn.Linear(hid, hid))
-        nb = 1 if arch == "R" else T
+        nb = 1 if arch in ("R", "NE", "LOCAL") else T
         self.mf = nn.ModuleList([nn.Linear(hid, hid) for _ in range(nb)]); self.mb = nn.ModuleList([nn.Linear(hid, hid) for _ in range(nb)])
         self.gru = nn.ModuleList([nn.GRUCell(4 * hid, hid) for _ in range(nb)])
         self.head = nn.Sequential(nn.Linear(4 * hid + 4, 2 * hid), nn.GELU(), nn.Linear(2 * hid, len(BINS)))
 
     def forward(self, s, o, all_steps=False):
+        if self.arch in ("NE", "LOCAL"):  # ablations: graph connections removed (and for LOCAL also no global pooling)
+            s = dict(s); s["src"] = s["src"][:0]; s["dst"] = s["dst"][:0]
         x = self.em(s["mod"]) + self.ed(s["dom"])
         if len(s["pn"]):
             x = x.index_add(0, s["pi"], self.ep(s["pn"]) * torch.tanh(self.pv(s["pv"][:, None])))
@@ -81,13 +83,15 @@ class GNet(nn.Module):
         go = gv.expand(x.shape[0], -1)
         h, outs = x, []
         for t in range(self.T):
-            k = 0 if self.arch == "R" else t
+            k = 0 if self.arch in ("R", "NE", "LOCAL") else t
             z = torch.zeros_like(h)
             mf = z.index_add(0, s["dst"], self.mf[k](h[s["src"]])) if len(s["src"]) else z
             mb = z.index_add(0, s["src"], self.mb[k](h[s["dst"]])) if len(s["src"]) else z
-            h = self.gru[k](torch.cat([mf + mb, x, h.mean(0, keepdim=True).expand_as(h), go], 1), h)
+            pool = torch.zeros_like(h) if self.arch == "LOCAL" else h.mean(0, keepdim=True).expand_as(h)
+            h = self.gru[k](torch.cat([mf + mb, x, pool, go], 1), h)
             if all_steps or t == self.T - 1:
-                hc = torch.cat([h[s["cn"]], self.ep(s["cp"]), gv.expand(len(s["cn"]), -1), h.mean(0, keepdim=True).expand(len(s["cn"]), -1), s["cf"]], 1)
+                gp = torch.zeros(len(s["cn"]), h.shape[1]) if self.arch == "LOCAL" else h.mean(0, keepdim=True).expand(len(s["cn"]), -1)
+                hc = torch.cat([h[s["cn"]], self.ep(s["cp"]), gv.expand(len(s["cn"]), -1), gp, s["cf"]], 1)
                 outs.append(self.head(hc))
         return outs if all_steps else outs[-1]
 
@@ -241,7 +245,7 @@ def evaluate(model, test, out, K=4, data=None):
     print(json.dumps({k: v for k, v in rep.items() if k != "items"}))
 
 
-if __name__ == "__main__" and sys.argv[1] not in ("loop", "llmtasks", "llmscore"):
+if __name__ == "__main__" and sys.argv[1] not in ("loop", "llmtasks", "llmscore", "et"):
     ap = argparse.ArgumentParser(); ap.add_argument("cmd"); ap.add_argument("a"); ap.add_argument("b"); ap.add_argument("c", nargs="?")
     ap.add_argument("--arch", default="R"); ap.add_argument("--epochs", type=int, default=20); ap.add_argument("--K", type=int, default=4)
     ap.add_argument("--data", default="var/rec-all.jsonl"); a = ap.parse_args()
@@ -361,3 +365,64 @@ if __name__ == "__main__" and sys.argv[1] == "llmtasks":
     make_llm_tasks(sys.argv[2], sys.argv[3], sys.argv[4])
 if __name__ == "__main__" and sys.argv[1] == "llmscore":
     it = score_llm(sys.argv[2], sys.argv[3]); Path(sys.argv[4]).write_text(json.dumps(it))
+
+
+def et_baseline(data, test, out, K=4):
+    """Strong supervised baseline (no graph): ExtraTrees on [module, param, ctrl values, bin, base obs, goal] from the same
+    HER episodes; graph context only as degree/upstream-module/size summaries (as REC-1 B1)."""
+    import wm2_data as D
+    import wm2_plan as PL
+    from sklearn.ensemble import ExtraTreesClassifier
+    from rec_data import edit_value
+    rows = [r for r in load(data) if not (VAL[0] <= r["seed"] < VAL[1])]
+    voc = Vocab()
+    for r in rows:
+        voc.add(r["graph"], r["ctrls"])
+
+    def cf(g, ctrls):
+        di, do, up = {}, {}, {}
+        for e in g["edges"]:
+            do[e[0]] = do.get(e[0], 0) + 1; di[e[2]] = di.get(e[2], 0) + 1; up.setdefault(e[2], g["nodes"].get(e[0], {}).get("module", ""))
+        F = []
+        for c in ctrls:
+            m = g["nodes"].get(c[0], {}).get("module", ""); rg = (c[4] - c[3]) or 1.0
+            F.append([voc.mod.get(m, 0), voc.par.get(m + "." + c[1], 0), sv(c[2]), (c[2] - c[3]) / rg, di.get(c[0], 0), do.get(c[0], 0), voc.mod.get(up.get(c[0], ""), 0), len(g["nodes"])])
+        return F
+    X, Y = [], []; rng = random.Random(0)
+    for r in rows:
+        Fc = cf(r["graph"], r["ctrls"])
+        for o, y, m in episodes(r, rng, 4):
+            ov = o.tolist()
+            for ci in range(len(r["ctrls"])):
+                for bi in range(len(BINS)):
+                    if m[ci, bi]:
+                        X.append(Fc[ci] + [bi] + ov); Y.append(int(y[ci, bi]))
+    et = ExtraTreesClassifier(n_estimators=300, min_samples_leaf=3, n_jobs=1, random_state=0, class_weight="balanced").fit(np.array(X), np.array(Y))
+    T = json.load(open(test)); by = {}
+    for t in T:
+        by.setdefault(t["seed"], []).append(t)
+    items = []
+    for sd, ts in by.items():
+        d = tempfile.mkdtemp(prefix="rec2et-")
+        try:
+            w, g, ctrls = PL.make_work(sd, d); Fc = cf(g, ctrls); ops_l, idx = [], []
+            for ti, t in enumerate(ts):
+                ov = obs_vec(t["base"], t["goal"]).tolist()
+                Q = [(ci, bi) for ci in range(len(ctrls)) for bi in range(len(BINS))]
+                p = et.predict_proba(np.array([Fc[ci] + [bi] + ov for ci, bi in Q]))[:, 1]
+                for r_, j in enumerate(np.argsort(-p)[:K]):
+                    ci, bi = Q[j]; c = ctrls[ci]
+                    ops_l.append([{"op": "setParam", "node": c[0], "param": c[1], "value": round(edit_value(c, BINS[bi]), 6)}]); idx.append((ti, r_))
+            S = D.render_many(w, ops_l); res = {}
+            for (ti, r_), s_ in zip(idx, S):
+                res.setdefault(ti, []).append(ok_goal(s_, ts[ti]["base"], ts[ti]["goal"]))
+            for ti in range(len(ts)):
+                items.append({"seed": sd, "i": ti, "top1": bool(res[ti][0]), "topk": bool(any(res[ti]))})
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+    rep = {"n": len(items), "top1": sum(x["top1"] for x in items), "topK": sum(x["topk"] for x in items), "K": K, "items": items}
+    Path(out).write_text(json.dumps(rep)); print(json.dumps({k: v for k, v in rep.items() if k != "items"}))
+
+
+if __name__ == "__main__" and sys.argv[1] == "et":
+    et_baseline(sys.argv[2], sys.argv[3], sys.argv[4])
