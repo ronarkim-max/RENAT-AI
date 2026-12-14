@@ -61,5 +61,27 @@ def main(out, a, b, k1=8, k2=3):
                 shutil.rmtree(d, ignore_errors=True)
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and sys.argv[1] != "torows":
     main(sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), *(int(x) for x in sys.argv[4:6]))
+
+
+def to_rows(seq_path, out_path):
+    """Seq rows -> rec_data-style rows: one row from the base state (first edits) and one per intermediate state s1
+    (graph params and ctrl values updated with the first edit; edits = the second edits). Pseudo-seeds keep works apart."""
+    with open(out_path, "w") as f:
+        for l in open(seq_path):
+            r = json.loads(l)
+            f.write(json.dumps({"seed": r["seed"], "graph": r["graph"], "ctrls": r["ctrls"], "base": r["base"],
+                                "edits": [{"ctrl": x["ctrl"], "bin": x["bin"], "sound": x["sound"]} for x in r["first"]]}) + "\n")
+            for k, x in enumerate(r["first"]):
+                if not x["second"]:
+                    continue
+                g = copy.deepcopy(r["graph"]); c = [list(y) for y in r["ctrls"]]
+                nid, pid = c[x["ctrl"]][0], c[x["ctrl"]][1]
+                g["nodes"][nid]["params"][pid] = x["value"]; c[x["ctrl"]][2] = x["value"]
+                f.write(json.dumps({"seed": r["seed"] * 100 + k + 1, "graph": g, "ctrls": c, "base": x["sound"],
+                                    "edits": [{"ctrl": y["ctrl"], "bin": y["bin"], "sound": y["sound"]} for y in x["second"]]}) + "\n")
+
+
+if __name__ == "__main__" and sys.argv[1] == "torows":
+    to_rows(sys.argv[2], sys.argv[3])
