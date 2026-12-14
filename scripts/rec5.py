@@ -272,7 +272,11 @@ def evaluate(model, test, out, data_p=None, K=4):
         by.setdefault(t["seed"], []).append(t)
     if model not in ("rand", "bdir"):
         meta = json.loads(Path(model, "meta.json").read_text()); voc = PVocab.frm(meta["vocab"])
-        net = Net5(voc, T=meta.get("T", 8), arch=meta["arch"]); net.load_state_dict(torch.load(Path(model) / "net.pt")); net.eval()
+        net = Net5(voc, T=meta.get("T", 8), arch=meta["arch"]); sd = torch.load(Path(model) / "net.pt")
+        if "gru.weight_ih" in sd:  # models saved before the ModuleList change (REC-5): mf.X -> mf.0.X etc.
+            sd = {(k.replace("mf.", "mf.0.", 1) if k.startswith("mf.") else k.replace("mb.", "mb.0.", 1) if k.startswith("mb.") else
+                   k.replace("gru.", "gru.0.", 1) if k.startswith("gru.") else k): v for k, v in sd.items()}
+        net.load_state_dict(sd); net.eval()
     if model == "bdir":
         from rec2 import bdir_table
         tab = bdir_table(json.loads(l) for l in [])  # placeholder (not used)
