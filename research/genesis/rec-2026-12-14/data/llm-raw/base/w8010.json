@@ -1,0 +1,85 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8010:0",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "shaper",
+     "param": "drive",
+     "value": 1.0
+    }
+   ],
+   "error": null,
+   "s": 2.11,
+   "prompt_tokens": 435,
+   "completion_tokens": 37
+  },
+  {
+   "id": "8010:1",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "shaper",
+     "param": "drive",
+     "value": 1.0
+    }
+   ],
+   "error": null,
+   "s": 0.99,
+   "prompt_tokens": 435,
+   "completion_tokens": 37
+  },
+  {
+   "id": "8010:2",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "amp",
+     "value": 0.285
+    }
+   ],
+   "error": null,
+   "s": 1.06,
+   "prompt_tokens": 434,
+   "completion_tokens": 40
+  },
+  {
+   "id": "8010:3",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "shaper",
+     "param": "drive",
+     "value": 1.0
+    }
+   ],
+   "error": null,
+   "s": 1.02,
+   "prompt_tokens": 433,
+   "completion_tokens": 37
+  },
+  {
+   "id": "8010:4",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "shaper",
+     "param": "drive",
+     "value": 1.0
+    }
+   ],
+   "error": null,
+   "s": 0.77,
+   "prompt_tokens": 433,
+   "completion_tokens": 37
+  }
+ ]
+}

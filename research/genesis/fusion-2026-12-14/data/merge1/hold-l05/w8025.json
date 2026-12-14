@@ -1,0 +1,143 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8025:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "drive",
+     "value": 1.965
+    },
+    {
+     "op": "setParam",
+     "node": "v0p1",
+     "param": "drive",
+     "value": 1.615
+    },
+    {
+     "op": "setParam",
+     "node": "v0p2",
+     "param": "drive",
+     "value": 0.641
+    }
+   ],
+   "error": null,
+   "s": 4.29,
+   "prompt_tokens": 492,
+   "completion_tokens": 105
+  },
+  {
+   "id": "8025:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "drive",
+     "value": 0.163
+    }
+   ],
+   "error": null,
+   "s": 1.25,
+   "prompt_tokens": 491,
+   "completion_tokens": 41
+  },
+  {
+   "id": "8025:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "drive",
+     "value": 2.133
+    }
+   ],
+   "error": null,
+   "s": 1.18,
+   "prompt_tokens": 482,
+   "completion_tokens": 41
+  },
+  {
+   "id": "8025:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "drive",
+     "value": 2.533
+    }
+   ],
+   "error": null,
+   "s": 1.19,
+   "prompt_tokens": 482,
+   "completion_tokens": 41
+  },
+  {
+   "id": "8025:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.315
+    }
+   ],
+   "error": null,
+   "s": 1.11,
+   "prompt_tokens": 484,
+   "completion_tokens": 38
+  },
+  {
+   "id": "8025:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "drive",
+     "value": 1.965
+    },
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "level",
+     "value": 0.353
+    },
+    {
+     "op": "setParam",
+     "node": "v0p1",
+     "param": "drive",
+     "value": 1.615
+    },
+    {
+     "op": "setParam",
+     "node": "v0p1",
+     "param": "level",
+     "value": 0.313
+    },
+    {
+     "op": "setParam",
+     "node": "v0p2",
+     "param": "drive",
+     "value": 0.641
+    },
+    {
+     "op": "setParam",
+     "node": "v0p2",
+     "param": "level",
+     "value": 0.882
+    }
+   ],
+   "error": null,
+   "s": 5.13,
+   "prompt_tokens": 489,
+   "completion_tokens": 201
+  }
+ ]
+}

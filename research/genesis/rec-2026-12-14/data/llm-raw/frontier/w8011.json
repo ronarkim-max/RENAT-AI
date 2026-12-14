@@ -1,0 +1,101 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8011:0",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v2p2",
+     "param": "delay_s",
+     "value": 0.74
+    }
+   ],
+   "error": null,
+   "s": 36.35,
+   "prompt_tokens": 31962,
+   "completion_tokens": 504
+  },
+  {
+   "id": "8011:1",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v2p2",
+     "param": "delay_s",
+     "value": 0.34
+    }
+   ],
+   "error": null,
+   "s": 38.17,
+   "prompt_tokens": 31962,
+   "completion_tokens": 297
+  },
+  {
+   "id": "8011:2",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v2p2",
+     "param": "delay_s",
+     "value": 0.68
+    }
+   ],
+   "error": null,
+   "s": 29.77,
+   "prompt_tokens": 31962,
+   "completion_tokens": 250
+  },
+  {
+   "id": "8011:3",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v2p2",
+     "param": "mix",
+     "value": 0.45
+    }
+   ],
+   "error": null,
+   "s": 23.33,
+   "prompt_tokens": 31962,
+   "completion_tokens": 405
+  },
+  {
+   "id": "8011:4",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v2p1",
+     "param": "drive",
+     "value": 5.2
+    }
+   ],
+   "error": null,
+   "s": 16.55,
+   "prompt_tokens": 31963,
+   "completion_tokens": 509
+  },
+  {
+   "id": "8011:5",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v2p2",
+     "param": "delay_s",
+     "value": 0.47
+    }
+   ],
+   "error": null,
+   "s": 9.83,
+   "prompt_tokens": 31964,
+   "completion_tokens": 254
+  }
+ ]
+}

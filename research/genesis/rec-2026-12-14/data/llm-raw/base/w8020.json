@@ -1,0 +1,69 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8020:0",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "stereo_correlation",
+     "value": 0.734
+    }
+   ],
+   "error": null,
+   "s": 3.71,
+   "prompt_tokens": 939,
+   "completion_tokens": 40
+  },
+  {
+   "id": "8020:1",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "rate",
+     "value": 0.065
+    }
+   ],
+   "error": null,
+   "s": 0.94,
+   "prompt_tokens": 938,
+   "completion_tokens": 39
+  },
+  {
+   "id": "8020:2",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "rate",
+     "value": 0.059
+    }
+   ],
+   "error": null,
+   "s": 0.95,
+   "prompt_tokens": 938,
+   "completion_tokens": 39
+  },
+  {
+   "id": "8020:3",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.721
+    }
+   ],
+   "error": null,
+   "s": 1.02,
+   "prompt_tokens": 939,
+   "completion_tokens": 39
+  }
+ ]
+}

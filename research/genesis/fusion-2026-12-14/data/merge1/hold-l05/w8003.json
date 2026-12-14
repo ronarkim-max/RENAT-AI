@@ -1,0 +1,101 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8003:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_d",
+     "value": 10.29
+    }
+   ],
+   "error": null,
+   "s": 3.12,
+   "prompt_tokens": 595,
+   "completion_tokens": 40
+  },
+  {
+   "id": "8003:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_d",
+     "value": 10.113
+    }
+   ],
+   "error": null,
+   "s": 1.22,
+   "prompt_tokens": 594,
+   "completion_tokens": 41
+  },
+  {
+   "id": "8003:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v1p1",
+     "param": "freq",
+     "value": 1200.0
+    }
+   ],
+   "error": null,
+   "s": 1.23,
+   "prompt_tokens": 585,
+   "completion_tokens": 42
+  },
+  {
+   "id": "8003:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v1p1",
+     "param": "freq",
+     "value": 150.0
+    }
+   ],
+   "error": null,
+   "s": 1.17,
+   "prompt_tokens": 585,
+   "completion_tokens": 41
+  },
+  {
+   "id": "8003:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_w",
+     "value": 5.123
+    }
+   ],
+   "error": null,
+   "s": 1.14,
+   "prompt_tokens": 587,
+   "completion_tokens": 40
+  },
+  {
+   "id": "8003:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v1src",
+     "param": "freq",
+     "value": 1000.0
+    }
+   ],
+   "error": null,
+   "s": 1.17,
+   "prompt_tokens": 592,
+   "completion_tokens": 41
+  }
+ ]
+}

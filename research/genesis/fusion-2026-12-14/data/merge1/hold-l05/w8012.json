@@ -1,0 +1,125 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8012:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_d",
+     "value": 14.527
+    }
+   ],
+   "error": null,
+   "s": 3.38,
+   "prompt_tokens": 727,
+   "completion_tokens": 41
+  },
+  {
+   "id": "8012:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "absorb",
+     "value": 0.391
+    }
+   ],
+   "error": null,
+   "s": 1.06,
+   "prompt_tokens": 726,
+   "completion_tokens": 39
+  },
+  {
+   "id": "8012:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v1p0",
+     "param": "freq",
+     "value": 3100.0
+    },
+    {
+     "op": "setParam",
+     "node": "v1p0",
+     "param": "gain_db",
+     "value": -1.5
+    }
+   ],
+   "error": null,
+   "s": 1.85,
+   "prompt_tokens": 717,
+   "completion_tokens": 74
+  },
+  {
+   "id": "8012:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_d",
+     "value": 16.527
+    }
+   ],
+   "error": null,
+   "s": 1.08,
+   "prompt_tokens": 717,
+   "completion_tokens": 41
+  },
+  {
+   "id": "8012:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_w",
+     "value": 15.421
+    }
+   ],
+   "error": null,
+   "s": 1.07,
+   "prompt_tokens": 719,
+   "completion_tokens": 41
+  },
+  {
+   "id": "8012:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_d",
+     "value": 14.527
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_h",
+     "value": 6.836
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_w",
+     "value": 11.421
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_w",
+     "value": 11.421
+    }
+   ],
+   "error": null,
+   "s": 3.32,
+   "prompt_tokens": 724,
+   "completion_tokens": 136
+  }
+ ]
+}

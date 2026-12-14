@@ -1,0 +1,10 @@
+{
+ "/home/claude/renat-ai/var/pc/merge1/hold-l05/w{seed}.json": {
+  "median_norm_gain": 0.0,
+  "n": 180,
+  "valid": 180,
+  "success": 16,
+  "success_rate": 0.089,
+  "mean_norm_gain": 0.075
+ }
+}

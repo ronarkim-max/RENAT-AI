@@ -1,0 +1,101 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8012:0",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "absorb",
+     "value": 0.541
+    }
+   ],
+   "error": null,
+   "s": 3.2,
+   "prompt_tokens": 770,
+   "completion_tokens": 39
+  },
+  {
+   "id": "8012:1",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "absorb",
+     "value": 0.541
+    }
+   ],
+   "error": null,
+   "s": 0.91,
+   "prompt_tokens": 770,
+   "completion_tokens": 39
+  },
+  {
+   "id": "8012:2",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "absorb",
+     "value": 0.35
+    }
+   ],
+   "error": null,
+   "s": 0.9,
+   "prompt_tokens": 774,
+   "completion_tokens": 38
+  },
+  {
+   "id": "8012:3",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "absorb",
+     "value": 0.541
+    }
+   ],
+   "error": null,
+   "s": 0.93,
+   "prompt_tokens": 777,
+   "completion_tokens": 39
+  },
+  {
+   "id": "8012:4",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "absorb",
+     "value": 0.541
+    }
+   ],
+   "error": null,
+   "s": 0.91,
+   "prompt_tokens": 770,
+   "completion_tokens": 39
+  },
+  {
+   "id": "8012:5",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "absorb",
+     "value": 0.541
+    }
+   ],
+   "error": null,
+   "s": 0.94,
+   "prompt_tokens": 769,
+   "completion_tokens": 39
+  }
+ ]
+}

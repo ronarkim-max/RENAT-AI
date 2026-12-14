@@ -1,0 +1,131 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8016:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "decay_s",
+     "value": 0.151
+    }
+   ],
+   "error": null,
+   "s": 2.71,
+   "prompt_tokens": 495,
+   "completion_tokens": 41
+  },
+  {
+   "id": "8016:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "decay_s",
+     "value": 0.151
+    }
+   ],
+   "error": null,
+   "s": 1.21,
+   "prompt_tokens": 494,
+   "completion_tokens": 41
+  },
+  {
+   "id": "8016:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "freq",
+     "value": 120.117
+    }
+   ],
+   "error": null,
+   "s": 1.17,
+   "prompt_tokens": 485,
+   "completion_tokens": 42
+  },
+  {
+   "id": "8016:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "freq",
+     "value": 12.117
+    }
+   ],
+   "error": null,
+   "s": 1.13,
+   "prompt_tokens": 485,
+   "completion_tokens": 41
+  },
+  {
+   "id": "8016:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "decay_s",
+     "value": 0.851
+    }
+   ],
+   "error": null,
+   "s": 1.13,
+   "prompt_tokens": 487,
+   "completion_tokens": 41
+  },
+  {
+   "id": "8016:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "decay_s",
+     "value": 0.651
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "release_s",
+     "value": 1.226
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "sustain",
+     "value": 0.356
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "seed",
+     "value": 7
+    },
+    {
+     "op": "setParam",
+     "node": "m0c",
+     "param": "length_s",
+     "value": 0.07
+    },
+    {
+     "op": "setParam",
+     "node": "m0c",
+     "param": "min_gap_s",
+     "value": 0.0553333333333333
+    }
+   ],
+   "error": null,
+   "s": 5.36,
+   "prompt_tokens": 492,
+   "completion_tokens": 211
+  }
+ ]
+}

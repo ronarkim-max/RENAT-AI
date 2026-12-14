@@ -1,0 +1,37 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8018:0",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0c",
+     "param": "rate_hz",
+     "value": 0.441
+    }
+   ],
+   "error": null,
+   "s": 4.41,
+   "prompt_tokens": 1162,
+   "completion_tokens": 42
+  },
+  {
+   "id": "8018:1",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "tail",
+     "value": 0.508
+    }
+   ],
+   "error": null,
+   "s": 1.16,
+   "prompt_tokens": 1161,
+   "completion_tokens": 38
+  }
+ ]
+}

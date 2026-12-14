@@ -1,0 +1,131 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8020:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "rate",
+     "value": 0.01633
+    }
+   ],
+   "error": null,
+   "s": 3.71,
+   "prompt_tokens": 891,
+   "completion_tokens": 41
+  },
+  {
+   "id": "8020:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "rate",
+     "value": 0.032
+    }
+   ],
+   "error": null,
+   "s": 1.06,
+   "prompt_tokens": 890,
+   "completion_tokens": 39
+  },
+  {
+   "id": "8020:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v1p1",
+     "param": "freq",
+     "value": 10000.0
+    }
+   ],
+   "error": null,
+   "s": 1.13,
+   "prompt_tokens": 881,
+   "completion_tokens": 43
+  },
+  {
+   "id": "8020:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v1src",
+     "param": "freq",
+     "value": 120.033
+    }
+   ],
+   "error": null,
+   "s": 1.12,
+   "prompt_tokens": 881,
+   "completion_tokens": 42
+  },
+  {
+   "id": "8020:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_w",
+     "value": 25.202
+    }
+   ],
+   "error": null,
+   "s": 1.08,
+   "prompt_tokens": 883,
+   "completion_tokens": 41
+  },
+  {
+   "id": "8020:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "rate",
+     "value": 0.072
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "freq",
+     "value": 0.043
+    },
+    {
+     "op": "setParam",
+     "node": "mr0",
+     "param": "out_max",
+     "value": 0.5
+    },
+    {
+     "op": "setParam",
+     "node": "mr0",
+     "param": "out_min",
+     "value": -0.5
+    },
+    {
+     "op": "setParam",
+     "node": "mr11",
+     "param": "out_max",
+     "value": 3
+    },
+    {
+     "op": "setParam",
+     "node": "mr11",
+     "param": "out_min",
+     "value": -1.0533333333333332
+    }
+   ],
+   "error": null,
+   "s": 5.19,
+   "prompt_tokens": 888,
+   "completion_tokens": 206
+  }
+ ]
+}

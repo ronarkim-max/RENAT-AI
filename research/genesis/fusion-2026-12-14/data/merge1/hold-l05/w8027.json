@@ -1,0 +1,131 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8027:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "sustain",
+     "value": 0.015
+    }
+   ],
+   "error": null,
+   "s": 3.57,
+   "prompt_tokens": 800,
+   "completion_tokens": 40
+  },
+  {
+   "id": "8027:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "sustain",
+     "value": 0.335
+    }
+   ],
+   "error": null,
+   "s": 1.12,
+   "prompt_tokens": 799,
+   "completion_tokens": 40
+  },
+  {
+   "id": "8027:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "freq",
+     "value": 4000.0
+    }
+   ],
+   "error": null,
+   "s": 1.15,
+   "prompt_tokens": 790,
+   "completion_tokens": 42
+  },
+  {
+   "id": "8027:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "freq",
+     "value": 1200.0
+    }
+   ],
+   "error": null,
+   "s": 1.15,
+   "prompt_tokens": 790,
+   "completion_tokens": 42
+  },
+  {
+   "id": "8027:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_w",
+     "value": 18.606
+    }
+   ],
+   "error": null,
+   "s": 1.13,
+   "prompt_tokens": 792,
+   "completion_tokens": 41
+  },
+  {
+   "id": "8027:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "sustain",
+     "value": 0.058
+    },
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "decay_s",
+     "value": 0.668
+    },
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "attack_s",
+     "value": 0.003
+    },
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "release_s",
+     "value": 0.125
+    },
+    {
+     "op": "setParam",
+     "node": "m2c",
+     "param": "rate_hz",
+     "value": 1.794
+    },
+    {
+     "op": "setParam",
+     "node": "m2c",
+     "param": "probability",
+     "value": 0.923
+    }
+   ],
+   "error": null,
+   "s": 5.0,
+   "prompt_tokens": 797,
+   "completion_tokens": 200
+  }
+ ]
+}

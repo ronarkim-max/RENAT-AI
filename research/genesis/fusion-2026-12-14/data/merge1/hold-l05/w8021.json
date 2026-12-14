@@ -1,0 +1,137 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8021:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "level",
+     "value": 0.163
+    }
+   ],
+   "error": null,
+   "s": 3.1,
+   "prompt_tokens": 637,
+   "completion_tokens": 41
+  },
+  {
+   "id": "8021:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "level",
+     "value": 0.318
+    }
+   ],
+   "error": null,
+   "s": 1.11,
+   "prompt_tokens": 636,
+   "completion_tokens": 41
+  },
+  {
+   "id": "8021:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v1p0",
+     "param": "freq",
+     "value": 3000.0
+    }
+   ],
+   "error": null,
+   "s": 1.11,
+   "prompt_tokens": 627,
+   "completion_tokens": 42
+  },
+  {
+   "id": "8021:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "freq",
+     "value": 125.8274
+    },
+    {
+     "op": "setParam",
+     "node": "v2p0",
+     "param": "freq",
+     "value": 125.8274
+    }
+   ],
+   "error": null,
+   "s": 1.97,
+   "prompt_tokens": 627,
+   "completion_tokens": 79
+  },
+  {
+   "id": "8021:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.323
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 1.323
+    }
+   ],
+   "error": null,
+   "s": 1.69,
+   "prompt_tokens": 629,
+   "completion_tokens": 67
+  },
+  {
+   "id": "8021:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v1src",
+     "param": "amp",
+     "value": 0.364
+    },
+    {
+     "op": "setParam",
+     "node": "v1src",
+     "param": "freq",
+     "value": 1258.274
+    },
+    {
+     "op": "setParam",
+     "node": "v1src",
+     "param": "gain_db",
+     "value": -4.541
+    },
+    {
+     "op": "setParam",
+     "node": "v1src",
+     "param": "q",
+     "value": 0.565
+    },
+    {
+     "op": "setParam",
+     "node": "v1src",
+     "param": "type",
+     "value": "bandpass"
+    }
+   ],
+   "error": null,
+   "s": 4.08,
+   "prompt_tokens": 634,
+   "completion_tokens": 167
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8000:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "freq",
+     "value": 0.504
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "freq",
+     "value": 0.078
+    },
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "freq",
+     "value": 0.097
+    },
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.1
+    },
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.692
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 1.1012345678923456
+    }
+   ],
+   "error": null,
+   "s": 7.96,
+   "prompt_tokens": 487,
+   "completion_tokens": 198
+  },
+  {
+   "id": "8000:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "drive",
+     "value": 0.168
+    }
+   ],
+   "error": null,
+   "s": 1.4,
+   "prompt_tokens": 486,
+   "completion_tokens": 41
+  },
+  {
+   "id": "8000:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p2",
+     "param": "freq",
+     "value": 1800.0
+    }
+   ],
+   "error": null,
+   "s": 1.36,
+   "prompt_tokens": 477,
+   "completion_tokens": 42
+  },
+  {
+   "id": "8000:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p2",
+     "param": "freq",
+     "value": 100.0
+    }
+   ],
+   "error": null,
+   "s": 1.27,
+   "prompt_tokens": 477,
+   "completion_tokens": 41
+  },
+  {
+   "id": "8000:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "drive",
+     "value": 0.832
+    },
+    {
+     "op": "setParam",
+     "node": "v0p1",
+     "param": "drive",
+     "value": 1.132
+    }
+   ],
+   "error": null,
+   "s": 2.06,
+   "prompt_tokens": 479,
+   "completion_tokens": 73
+  },
+  {
+   "id": "8000:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "freq",
+     "value": 0.504
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "freq",
+     "value": 0.078
+    },
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "freq",
+     "value": 0.097
+    },
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "freq",
+     "value": 371.899
+    },
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "drive",
+     "value": 0.602
+    },
+    {
+     "op": "setParam",
+     "node": "v0p1",
+     "param": "drive",
+     "value": 6.474
+    }
+   ],
+   "error": null,
+   "s": 5.22,
+   "prompt_tokens": 484,
+   "completion_tokens": 196
+  }
+ ]
+}

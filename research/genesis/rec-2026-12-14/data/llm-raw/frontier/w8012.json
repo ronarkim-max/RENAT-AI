@@ -1,0 +1,101 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8012:0",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v2p1",
+     "param": "feedback",
+     "value": 0.62
+    }
+   ],
+   "error": null,
+   "s": 35.96,
+   "prompt_tokens": 31948,
+   "completion_tokens": 316
+  },
+  {
+   "id": "8012:1",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v2p1",
+     "param": "delay_s",
+     "value": 0.125
+    }
+   ],
+   "error": null,
+   "s": 33.05,
+   "prompt_tokens": 31947,
+   "completion_tokens": 189
+  },
+  {
+   "id": "8012:2",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v1p0",
+     "param": "freq",
+     "value": 3600
+    }
+   ],
+   "error": null,
+   "s": 35.69,
+   "prompt_tokens": 31954,
+   "completion_tokens": 877
+  },
+  {
+   "id": "8012:3",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "tail",
+     "value": 0.08
+    }
+   ],
+   "error": null,
+   "s": 25.92,
+   "prompt_tokens": 64182,
+   "completion_tokens": 314
+  },
+  {
+   "id": "8012:4",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v2p1",
+     "param": "feedback",
+     "value": 0.58
+    }
+   ],
+   "error": null,
+   "s": 10.98,
+   "prompt_tokens": 31947,
+   "completion_tokens": 239
+  },
+  {
+   "id": "8012:5",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v2p1",
+     "param": "feedback",
+     "value": 0.6
+    }
+   ],
+   "error": null,
+   "s": 12.17,
+   "prompt_tokens": 31947,
+   "completion_tokens": 398
+  }
+ ]
+}

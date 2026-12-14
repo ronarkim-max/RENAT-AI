@@ -1,0 +1,69 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8020:0",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_w",
+     "value": 17.202
+    }
+   ],
+   "error": null,
+   "s": 3.98,
+   "prompt_tokens": 939,
+   "completion_tokens": 41
+  },
+  {
+   "id": "8020:1",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "rate",
+     "value": 0.065
+    }
+   ],
+   "error": null,
+   "s": 1.1,
+   "prompt_tokens": 938,
+   "completion_tokens": 39
+  },
+  {
+   "id": "8020:2",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "rate",
+     "value": 0.058
+    }
+   ],
+   "error": null,
+   "s": 1.1,
+   "prompt_tokens": 938,
+   "completion_tokens": 39
+  },
+  {
+   "id": "8020:3",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "tail",
+     "value": 0.378
+    }
+   ],
+   "error": null,
+   "s": 1.15,
+   "prompt_tokens": 939,
+   "completion_tokens": 38
+  }
+ ]
+}

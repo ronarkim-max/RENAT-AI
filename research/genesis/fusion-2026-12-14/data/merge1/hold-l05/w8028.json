@@ -1,0 +1,113 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8028:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "sustain",
+     "value": 0.166
+    }
+   ],
+   "error": null,
+   "s": 3.37,
+   "prompt_tokens": 765,
+   "completion_tokens": 40
+  },
+  {
+   "id": "8028:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "sustain",
+     "value": 0.526
+    }
+   ],
+   "error": null,
+   "s": 1.11,
+   "prompt_tokens": 764,
+   "completion_tokens": 40
+  },
+  {
+   "id": "8028:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v1p0",
+     "param": "freq",
+     "value": 1200.0
+    }
+   ],
+   "error": null,
+   "s": 1.15,
+   "prompt_tokens": 755,
+   "completion_tokens": 42
+  },
+  {
+   "id": "8028:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v1p0",
+     "param": "freq",
+     "value": 150.0
+    },
+    {
+     "op": "setParam",
+     "node": "v1p2",
+     "param": "freq",
+     "value": 100.0
+    }
+   ],
+   "error": null,
+   "s": 1.9,
+   "prompt_tokens": 755,
+   "completion_tokens": 73
+  },
+  {
+   "id": "8028:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v1p0",
+     "param": "freq",
+     "value": 1200.0
+    },
+    {
+     "op": "setParam",
+     "node": "v1p2",
+     "param": "freq",
+     "value": 150.0
+    }
+   ],
+   "error": null,
+   "s": 1.92,
+   "prompt_tokens": 757,
+   "completion_tokens": 74
+  },
+  {
+   "id": "8028:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "freq",
+     "value": 100.0
+    }
+   ],
+   "error": null,
+   "s": 1.13,
+   "prompt_tokens": 762,
+   "completion_tokens": 40
+  }
+ ]
+}

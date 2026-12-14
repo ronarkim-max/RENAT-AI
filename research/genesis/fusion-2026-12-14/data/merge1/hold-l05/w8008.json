@@ -1,0 +1,155 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8008:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "sustain",
+     "value": 0.128
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "decay_s",
+     "value": 0.012
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "release_s",
+     "value": 0.012
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "attack_s",
+     "value": 0.012
+    }
+   ],
+   "error": null,
+   "s": 6.18,
+   "prompt_tokens": 911,
+   "completion_tokens": 136
+  },
+  {
+   "id": "8008:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "sustain",
+     "value": 0.685
+    }
+   ],
+   "error": null,
+   "s": 1.08,
+   "prompt_tokens": 910,
+   "completion_tokens": 40
+  },
+  {
+   "id": "8008:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "freq",
+     "value": 1500.0
+    },
+    {
+     "op": "setParam",
+     "node": "v0p1",
+     "param": "freq",
+     "value": 2500.0
+    }
+   ],
+   "error": null,
+   "s": 1.87,
+   "prompt_tokens": 901,
+   "completion_tokens": 75
+  },
+  {
+   "id": "8008:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "freq",
+     "value": 116.482
+    },
+    {
+     "op": "setParam",
+     "node": "v0p1",
+     "param": "freq",
+     "value": 890.842
+    },
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "freq",
+     "value": 113.444
+    },
+    {
+     "op": "setParam",
+     "node": "v1src",
+     "param": "freq",
+     "value": 591.261
+    },
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "freq",
+     "value": 5.843
+    }
+   ],
+   "error": null,
+   "s": 4.17,
+   "prompt_tokens": 901,
+   "completion_tokens": 173
+  },
+  {
+   "id": "8008:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "decay_s",
+     "value": 0.128
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "decay_s",
+     "value": 0.001
+    }
+   ],
+   "error": null,
+   "s": 1.83,
+   "prompt_tokens": 903,
+   "completion_tokens": 73
+  },
+  {
+   "id": "8008:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "freq",
+     "value": 10.843
+    }
+   ],
+   "error": null,
+   "s": 1.08,
+   "prompt_tokens": 908,
+   "completion_tokens": 40
+  }
+ ]
+}

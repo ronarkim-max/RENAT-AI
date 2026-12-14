@@ -1,0 +1,85 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8029:0",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0c",
+     "param": "rate_hz",
+     "value": 0.933
+    }
+   ],
+   "error": null,
+   "s": 4.86,
+   "prompt_tokens": 1328,
+   "completion_tokens": 42
+  },
+  {
+   "id": "8029:1",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0c",
+     "param": "rate_hz",
+     "value": 1.33
+    }
+   ],
+   "error": null,
+   "s": 1.04,
+   "prompt_tokens": 1327,
+   "completion_tokens": 41
+  },
+  {
+   "id": "8029:2",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0c",
+     "param": "rate_hz",
+     "value": 1.13
+    }
+   ],
+   "error": null,
+   "s": 0.99,
+   "prompt_tokens": 1319,
+   "completion_tokens": 41
+  },
+  {
+   "id": "8029:3",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "x",
+     "value": 1.52
+    }
+   ],
+   "error": null,
+   "s": 0.97,
+   "prompt_tokens": 1327,
+   "completion_tokens": 37
+  },
+  {
+   "id": "8029:4",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "x",
+     "value": 1.52
+    }
+   ],
+   "error": null,
+   "s": 0.86,
+   "prompt_tokens": 1327,
+   "completion_tokens": 37
+  }
+ ]
+}

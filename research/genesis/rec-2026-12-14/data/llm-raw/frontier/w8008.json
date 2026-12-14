@@ -1,0 +1,37 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8008:0",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0c",
+     "param": "rate_hz",
+     "value": 3
+    }
+   ],
+   "error": null,
+   "s": 30.28,
+   "prompt_tokens": 32197,
+   "completion_tokens": 329
+  },
+  {
+   "id": "8008:1",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "mr12",
+     "param": "out_max",
+     "value": -4.5
+    }
+   ],
+   "error": null,
+   "s": 44.63,
+   "prompt_tokens": 32199,
+   "completion_tokens": 1170
+  }
+ ]
+}

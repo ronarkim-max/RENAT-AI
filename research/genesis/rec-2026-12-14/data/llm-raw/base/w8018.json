@@ -1,0 +1,37 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8018:0",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0c",
+     "param": "rate_hz",
+     "value": 0.314
+    }
+   ],
+   "error": null,
+   "s": 4.5,
+   "prompt_tokens": 1162,
+   "completion_tokens": 42
+  },
+  {
+   "id": "8018:1",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.744
+    }
+   ],
+   "error": null,
+   "s": 1.03,
+   "prompt_tokens": 1161,
+   "completion_tokens": 39
+  }
+ ]
+}

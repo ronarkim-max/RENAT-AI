@@ -1,0 +1,125 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "8017:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "sustain",
+     "value": 0.552
+    }
+   ],
+   "error": null,
+   "s": 4.3,
+   "prompt_tokens": 1093,
+   "completion_tokens": 40
+  },
+  {
+   "id": "8017:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "sustain",
+     "value": 0.334
+    },
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "sustain",
+     "value": 0.165
+    }
+   ],
+   "error": null,
+   "s": 1.83,
+   "prompt_tokens": 1092,
+   "completion_tokens": 71
+  },
+  {
+   "id": "8017:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v1src",
+     "param": "freq",
+     "value": 1200.0
+    },
+    {
+     "op": "setParam",
+     "node": "v2src",
+     "param": "freq",
+     "value": 1800.0
+    }
+   ],
+   "error": null,
+   "s": 1.86,
+   "prompt_tokens": 1083,
+   "completion_tokens": 73
+  },
+  {
+   "id": "8017:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v1src",
+     "param": "freq",
+     "value": 350.0
+    },
+    {
+     "op": "setParam",
+     "node": "v2src",
+     "param": "freq",
+     "value": 450.0
+    }
+   ],
+   "error": null,
+   "s": 1.8,
+   "prompt_tokens": 1083,
+   "completion_tokens": 71
+  },
+  {
+   "id": "8017:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "delay_s",
+     "value": 0.151
+    },
+    {
+     "op": "setParam",
+     "node": "v2p0",
+     "param": "delay_s",
+     "value": 0.022
+    }
+   ],
+   "error": null,
+   "s": 1.95,
+   "prompt_tokens": 1085,
+   "completion_tokens": 77
+  },
+  {
+   "id": "8017:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "sustain",
+     "value": 0.853
+    }
+   ],
+   "error": null,
+   "s": 1.09,
+   "prompt_tokens": 1090,
+   "completion_tokens": 40
+  }
+ ]
+}
