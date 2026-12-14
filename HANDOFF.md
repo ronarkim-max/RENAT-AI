@@ -414,3 +414,12 @@
 - WM-2 (cross-work GNN, 2,115 works) not confirmed as a leap (brightness 5/8 wins with no map). WM-2b node supervision rejected (2/4).
 - WM-3 (internalization) rejected: student 1.7% vs planner 11.1% (F-032 provenance-gate re-run included).
 - Next: Gemma base switch (pending approval), WM-3 rationale distillation, a world-model tool layer, cross-work world model with sign/ranking loss and temporal node signals.
+
+## 11-p. 12-14 midday status (12:50 KST)
+- **WM-3b** (Act + parsimonious near-ceiling teacher + Gemma-4-E4B QLoRA): PC 4601b is training. It runs about 370 s/step over 40 steps and should finish around 16:30 KST. After that the chain runs automatically: frontier jobs 4601c0–c4 → convert 4602 → server and evaluation on 30 works 4610–4640 → probe2 and locked T 4645–4646 → stop 4649 → frontier on w6005–6009 (4649z*).
+  - Deviation from the prereg: `--max-seqs 320` (of 765 rows).
+  - Scoring: `PYTHONPATH=. RENAT_TABLE_DIR=/home/claude/table-main python3 scripts/wm3_build.py score var/wm3-test-act "$PWD/var/pc/wm3/gemma-wm3b/w{seed}.json"` (the template must be an absolute path).
+  - Comparison baselines: Gemma base with Act 4/180, Qwen base with Act 1/180, planner 20/180, ceiling 82/180.
+- **WM-2c** (direction loss): rejected. Only 2 of 4 features improved and absolute R² collapsed.
+- **INV-1 blind-listening artifact** published as "INV-1 블라인드 청취". The key is sealed in `research/genesis/inv-2026-12-14/KEY-sealed-open-after-listening.json`.
+- PC file transfer: copy files into `results/xfer/` → `device_stage_files` → `/mnt/user-data/uploads/AI-Work/...`.
