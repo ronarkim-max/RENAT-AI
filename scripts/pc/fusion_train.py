@@ -118,7 +118,16 @@ def main():
     if a.cmd == "train":
         model = get_peft_model(model, LoraConfig(r=a.rank, lora_alpha=2 * a.rank, lora_dropout=0.05, task_type="CAUSAL_LM", target_modules=target))
     else:
-        model = PeftModel.from_pretrained(model, a.adapter)
+        # Rebuild the same LoRA wrapper as in training and load its weights directly: PeftModel.from_pretrained re-dispatches the
+        # model with accelerate and fails on our hand-placed CPU embedding tables ("need an offload_dir", F-038).
+        from peft import set_peft_model_state_dict
+        from safetensors.torch import load_file
+        acfg = json.loads((Path(a.adapter) / "adapter_config.json").read_text())
+        model = get_peft_model(model, LoraConfig(r=acfg["r"], lora_alpha=acfg["lora_alpha"], lora_dropout=0.0, task_type="CAUSAL_LM",
+                                                 target_modules=target))
+        res = set_peft_model_state_dict(model, load_file(str(Path(a.adapter) / "adapter_model.safetensors")))
+        if getattr(res, "unexpected_keys", None):
+            sys.exit(json.dumps({"error": "adapter keys did not match", "unexpected": list(res.unexpected_keys)[:5]}))
         proj.load_state_dict(torch.load(Path(a.adapter) / "projector.pt", map_location="cuda"))
     for p in model.parameters():
         if p.requires_grad:
