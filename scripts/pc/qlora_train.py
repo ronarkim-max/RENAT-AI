@@ -88,6 +88,9 @@ def main():
     ap.add_argument("--seq", type=int, default=2048)
     ap.add_argument("--rank", type=int, default=8)
     ap.add_argument("--chunk", type=int, default=128, help="assistant positions per lm_head chunk")
+    ap.add_argument("--cpu-modules", default="",
+                    help="comma list of child module names kept on CPU (e.g. Gemma-4 E4B: embed_tokens_per_layer,vision_tower,"
+                         "audio_tower,embed_vision,embed_audio — the 2.8B-parameter per-layer embedding table does not fit 6 GB)")
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--accum", type=int, default=4)
     ap.add_argument("--seed", type=int, default=0)
@@ -137,9 +140,32 @@ def main():
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
         model.enable_input_require_grads()
     else:
+        cpu_mods = [x for x in a.cpu_modules.split(",") if x]
         bnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=cdt,
-                                 bnb_4bit_use_double_quant=True)
-        model = Auto.from_pretrained(a.base, quantization_config=bnb, device_map={"": 0}, dtype=cdt)
+                                 bnb_4bit_use_double_quant=True, llm_int8_enable_fp32_cpu_offload=bool(cpu_mods))
+        device_map = {"": 0}
+        if cpu_mods:  # explicit placement: named children of the containers; the listed ones on CPU, the rest on GPU 0
+            from accelerate import init_empty_weights
+            with init_empty_weights():
+                skel = Auto.from_config(cfg)
+            device_map = {}
+
+            def place(mod, prefix):
+                for n_, ch in mod.named_children():
+                    full = f"{prefix}.{n_}" if prefix else n_
+                    if n_ in cpu_mods:
+                        device_map[full] = "cpu"
+                    elif any(c in dict(ch.named_modules()) or any(k.split(".")[-1] == c for k in dict(ch.named_modules())) for c in cpu_mods):
+                        place(ch, full)
+                    else:
+                        device_map[full] = 0
+            place(skel, "")
+            del skel
+            print(json.dumps({"device_map_cpu": [k for k, v in device_map.items() if v == "cpu"]}), flush=True)
+        model = Auto.from_pretrained(a.base, quantization_config=bnb, device_map=device_map, dtype=cdt)
+        for n_, m_ in model.named_modules():  # CPU-resident embedding outputs go to the GPU where the rest of the net runs
+            if n_.split(".")[-1] in cpu_mods and "embed_tokens" in n_:
+                m_.register_forward_hook(lambda mod, inp, out: out.to("cuda") if hasattr(out, "to") else out)
         # NOT prepare_model_for_kbit_training: it up-casts every non-quantized tensor to fp32, i.e. the tied
         # 248k x 2560 embedding (1.3 GB fp16 -> 2.5 GB) — measured 7.3 GB peak on a 6 GB card (WDDM spill, 86 s/seq).
         for p in model.parameters():
@@ -149,6 +175,9 @@ def main():
     if multimodal and getattr(getattr(model, "model", None), "visual", None) is not None:
         model.model.visual = torch.nn.Identity()  # text-only training: drop the vision tower from memory
         torch.cuda.empty_cache() if not a.cpu_test else None
+    for tower in ("vision_tower", "audio_tower", "embed_vision", "embed_audio"):  # Gemma-4: text-only training
+        if multimodal and getattr(getattr(model, "model", None), tower, None) is not None:
+            setattr(model.model, tower, torch.nn.Identity())
     target = r".*language_model.*\.[a-z_]*proj[a-z_]*" if multimodal else r".*\.[a-z_]*proj[a-z_]*"
     if a.init_adapter:
         from peft import PeftModel
@@ -163,10 +192,18 @@ def main():
             p.data = p.data.float()
     trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
 
+    qwen_style = "<|im_end|>" in tok.get_vocab()
+
     def enc1(msgs, answer):
         prompt = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
         p_ids = tok(prompt, add_special_tokens=False)["input_ids"]
-        a_ids = tok(answer + "<|im_end|>\n", add_special_tokens=False)["input_ids"]
+        if qwen_style:
+            a_ids = tok(answer + "<|im_end|>\n", add_special_tokens=False)["input_ids"]
+        else:  # any other chat template (e.g. Gemma-4 <turn|>): the assistant turn exactly as the template closes it
+            full = tok.apply_chat_template(msgs + [{"role": "assistant", "content": answer}], tokenize=False, enable_thinking=False)
+            assert full.startswith(prompt[: len(prompt) - 20]), "chat template does not extend the prompt"
+            tail = full[len(prompt):] if full.startswith(prompt) else answer
+            a_ids = tok(tail, add_special_tokens=False)["input_ids"]
         return p_ids + a_ids, len(a_ids)
 
     def encode(r):
@@ -200,11 +237,16 @@ def main():
             tot = tot + torch.utils.checkpoint.checkpoint(_chunk_ce, head, h[c0:c0 + a.chunk], y[c0:c0 + a.chunk], use_reentrant=False)
         return tot / n_a
     head = model.get_output_embeddings()
+    tcfg = getattr(cfg, "text_config", cfg)
+    softcap = getattr(tcfg, "final_logit_softcapping", None)  # Gemma: logits = cap * tanh(logits / cap) at inference too
 
     def _chunk_ce(head_, hc, yc):
         with torch.autocast(dev, dtype=torch.float16, enabled=a.compute == "fp16"):
             lg = head_(hc)
-        return torch.nn.functional.cross_entropy(lg.float(), yc, reduction="sum")
+        lg = lg.float()
+        if softcap:
+            lg = softcap * torch.tanh(lg / softcap)
+        return torch.nn.functional.cross_entropy(lg, yc, reduction="sum")
     print(json.dumps({"encoded": len(enc_all), "kept": len(data), "max_len": max(len(d[1][0]) for d in enc_all), "pairs": sum(d[0] == "pair" for d in enc_all),
                       "mean_assistant_tokens": round(sum(d[1][1] for d in enc_all) / len(enc_all), 1)}), flush=True)
     total = math.ceil(len(data) * a.epochs)
