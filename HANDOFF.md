@@ -423,3 +423,9 @@
 - **WM-2c** (direction loss): rejected. Only 2 of 4 features improved and absolute R² collapsed.
 - **INV-1 blind-listening artifact** published as "INV-1 블라인드 청취". The key is sealed in `research/genesis/inv-2026-12-14/KEY-sealed-open-after-listening.json`.
 - PC file transfer: copy files into `results/xfer/` → `device_stage_files` → `/mnt/user-data/uploads/AI-Work/...`.
+
+## 11-q. WM-3b done (12-14 16:25 KST)
+- **Partial confirmation.** Student 16/180 (19.5% of the 82 solvable) vs Gemma base Act 4/180, McNemar p = 0.0075. Below the planner's 20/180. Locked T regressed −0.062 (F-035).
+- Frontier on the same 60 items (single shot, Act): Opus 3/60, student 5/60, planner 3/60 (no significant difference; transcendence not claimed).
+- Student ∪ planner = 31/180 (complementary) → **WM-3c** fusion prereg registered (adopted if ≥ 26/180 and p < 0.05 against the planner). Implementation: proposal candidates are `data/wm3b/*.json` plus the planner's top-1; the selector is a per-work WM-1b map.
+- The PC queue is empty; the runner is idle.
