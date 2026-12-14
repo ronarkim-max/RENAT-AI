@@ -64,3 +64,15 @@
 - Candidates: the WM-3b student's single-shot proposal and the GNN planner's top-1, 2 candidates per item. Choice: of the 2 candidates, the one with the higher predicted gain from the **per-work WM-1b map** (a model refit for each work from base-work renders only; target answers and KEY are not used).
 - Comparison: planner alone 20/180. **Adopted** if ≥ 26/180 and McNemar p < 0.05 against the planner. **Upper bound reference** (oracle selection, not a claim): 31/180.
 - Risk: picking the wrong one of the 2 can make it worse than either alone. That is also recorded as is.
+
+## WM-3d addendum (12-14 18:55, before measurement): student ↔ world model co-learning (expert iteration, PriorZero-style)
+- Absorbed: PriorZero (an LLM prior into world-model planning, with the world model's planning supervising the LLM in alternation), AlphaZero/ExIt, DAgger.
+- Round 1:
+  1. The WM-3b student proposes a single shot (greedy) for every training item (works 7000–7299 × 6 intents).
+  2. Render-verify every proposal in the sandbox.
+     - **Successes** go into the data as the student's own verified answers.
+     - **Failures** are relabeled with the world-model search result from the **state the student proposed** (DAgger). Search budget: 48 random + 12 GNN, as in WM-3b. Unrecoverable items are dropped.
+  3. Retrain on the new data (from the base, the same 320 rows plus up to 320 new rows).
+- Test: the new holdout (8000–8029) is primary, the original 180 items secondary.
+- Verdict: **adopted** if WM-3d > WM-3b on the holdout with McNemar p < 0.05. The regression check uses the same allowances (T −0.05, general_v2 −5 points).
+- Infrastructure: student proposals come from the PC runner obs-edit jobs; rendering and labeling run in the sandbox.
