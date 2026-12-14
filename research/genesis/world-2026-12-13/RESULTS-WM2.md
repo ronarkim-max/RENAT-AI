@@ -56,3 +56,17 @@ Data:
   - The cross-work world model (WM-2 line) has not reached a leap.
   - The **per-work map + active search (WM-1b, a confirmed leap)** is the immediately usable causal engine, and Gemma-4-E4B (causal graph 0.985) reaches that layer through intent.
   - The next cycle's priority moves to fusion and connection.
+
+## WM-2c (direction loss): rejected (12-14 12:40)
+The same 120 test works, 360 edits, and comparison against the final WM-2 GNN.
+
+| Feature | Δ sign accuracy, WM-2 | Δ sign accuracy, WM-2c | Absolute R², WM-2 | Absolute R², WM-2c |
+|---|---|---|---|---|
+| level_db | 0.735 | 0.726 | 0.233 | −0.196 |
+| level_range_db | 0.525 | 0.600 | 0.018 | −0.642 |
+| bright_hz | 0.707 | 0.691 | 0.793 | 0.559 |
+| events_per_s | 0.556 | 0.591 | 0.113 | −0.811 |
+
+- Only 2 of the 4 main features improved; the threshold was 3. Absolute R² fell by 0.23–0.92, far past the 0.05 allowance. **Rejected.**
+- Interpretation: the direction loss distorts the absolute scale (weight 1 is too strong, and Δ is learned as relative ordering only). Better direction sense is bought with a broken absolute map, so this does not help the planner.
+- The search planner keeps the WM-1b per-work map.
