@@ -21,6 +21,9 @@ from genesis import art_loop, sense  # noqa: E402
 
 DUR = 15
 NODE = art_loop.NODE
+# INV-2: FQD_LIB=full uses the whole Faust standard library (Table V2-IMPL-25 links the shared fmath module, so
+# sin/tan/exp-based filters, physical models, reverbs and compressors run); default "arith" = INV-1 grammar unchanged.
+LIB = os.environ.get("FQD_LIB", "arith")
 
 
 # ---------------------------------------------------------------- program grammar (typed expression trees)
@@ -41,6 +44,9 @@ def rfreq():
 def rsig(d=0):
     leaves = ["osc", "saw", "square", "tri", "noise", "ks", "fm", "impulses"]
     ops = ["mul", "add", "lp", "hp", "bp", "dist", "delay", "am", "comb"]
+    if LIB == "full":
+        leaves = leaves + ["sine", "marimba", "modal", "pluck"]
+        ops = ops + ["reson", "rev", "comp", "phaser", "wah"]
     if d >= 3 or random.random() < 0.35:
         t = random.choice(leaves)
         if t == "noise":
@@ -51,6 +57,12 @@ def rsig(d=0):
             return ("fm", rfreq(), rnum(0.25, 4), rnum(10, 2000, True))
         if t == "impulses":
             return ("imp", rnum(0.3, 20, True))
+        if t == "marimba":
+            return ("marimba", rnum(0.3, 12, True), rnum(60, 1200, True), rnum(0.1, 0.9))
+        if t == "modal":
+            return ("modal", rnum(0.3, 12, True), rnum(60, 2000, True), rnum(1.2, 3.1), rnum(0.2, 4, True))
+        if t == "pluck":
+            return ("pluck", rnum(0.3, 12, True), rnum(40, 900, True), rnum(0.1, 0.9))
         return (t, rfreq())
     t = random.choice(ops)
     if t in ("mul", "add"):
@@ -65,6 +77,16 @@ def rsig(d=0):
         return (t, rnum(0.01, 0.9, True), rnum(0, 0.85), rsig(d + 1))
     if t == "comb":
         return (t, rnum(1, 30, True), rnum(0.3, 0.97), rsig(d + 1))
+    if t == "reson":
+        return (t, rfreq(), rnum(1, 60, True), rsig(d + 1))
+    if t == "rev":
+        return (t, rnum(0.5, 8, True), rnum(1000, 9000, True), rnum(0.1, 0.9), rsig(d + 1))
+    if t == "comp":
+        return (t, rnum(2, 20, True), rnum(-40, -6), rsig(d + 1))
+    if t == "phaser":
+        return (t, rnum(0.05, 4, True), rnum(0.3, 0.95), rsig(d + 1))
+    if t == "wah":
+        return (t, rnum(0.1, 6, True), rsig(d + 1))
     return ("am", rsig(d + 1), rnum(0.05, 12, True), rnum(0.2, 1.0))
 
 
@@ -78,6 +100,25 @@ def s2s(e):
     t = e[0]
     if t == "osc":
         return f"os.triangle({f2s(e[1])})"
+    if t == "sine":
+        return f"os.osc({f2s(e[1])})"
+    if t == "marimba":
+        return f"((ba.pulse(int(48000/{e[1]}))>0) : pm.marimba({e[2]},1,7000,0.25,{e[3]}))"
+    if t == "modal":  # bank of 4 resonant bandpasses excited by impulses (inharmonic ratio e[3])
+        r = e[3]
+        return (f"((ba.pulse(int(48000/{e[1]}))>0) <: " + ", ".join(f"fi.resonbp({e[2]}*{r}^{k},{40 + 30 * k},0.3)" for k in range(4)) + " :> _)")
+    if t == "pluck":
+        return f"((ba.pulse(int(48000/{e[1]}))>0) : pm.ks(pm.f2l({e[2]}),{e[3]}))"
+    if t == "reson":
+        return f"({s2s(e[3])} : fi.resonbp(max(30,min(15000,{f2s(e[1])})),{e[2]},1) : *(0.5))"
+    if t == "rev":
+        return f"({s2s(e[4])} <: _, (_ <: re.zita_rev1_stereo(0,200,{e[2]},{e[1]},{e[1]},48000) :> *(0.5)) : *(1-{e[3]}), *({e[3]}) :> _)"
+    if t == "comp":
+        return f"({s2s(e[3])} : co.compressor_mono({e[1]},{e[2]},0.005,0.1))"
+    if t == "phaser":
+        return f"({s2s(e[3])} : pf.phaser2_mono(4,0,1000,400,1.5,1500,0.5,{e[1]},{e[2]},0))"
+    if t == "wah":
+        return f"({s2s(e[2])} : ve.autowah({min(1.0, e[1] / 6)}))"
     if t == "saw":
         return f"os.sawtooth({f2s(e[1])})"
     if t == "square":
@@ -96,6 +137,10 @@ def s2s(e):
         return f"({s2s(e[1])}*{s2s(e[2])})"
     if t == "add":
         return f"({s2s(e[1])}*0.5+{s2s(e[2])}*0.5)"
+    if t == "lp" and LIB == "full":
+        return f"({s2s(e[2])} : fi.lowpass(2, max(20,min(18000,{f2s(e[1])}))))"
+    if t == "hp" and LIB == "full":
+        return f"({s2s(e[2])} : fi.highpass(2, max(20,min(18000,{f2s(e[1])}))))"
     if t == "lp":
         return lp1(f2s(e[1]), s2s(e[2]))
     if t == "hp":
