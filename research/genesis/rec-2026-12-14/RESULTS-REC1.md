@@ -35,3 +35,7 @@
 - **REC-2 (harder tasks):** context-dependent, multi-edit, conflicting-constraint tasks where B2 is structurally weak (preregister B2 failure first). Rerun the R/F/B2 comparison there.
 - **Absorb hindsight experience into the whole system:** retrain the LLM student and GNN with the same hindsight data; distill B2/R as priors into the planner's search start (PriorZero root prior).
 - Note: R's training time is distorted by CPU over-subscription during concurrent runs (3,095 s); F trained alone takes 325 s. Clean timing to be remeasured.
+
+## Addendum: RP (neural residual over the prior), same 500 works (REC-1b first point, 12-14 21:55)
+- Holdout top-1 **28/180** (best so far), top-4 48. RP vs B2: 8:4, p = 0.39 (not significant). Best validation came at epoch 0 (val 0.444), so this is effectively a prior-dominant model.
+- Trains in 9 s/epoch single-threaded and 264 s for 30 epochs. 347K parameters + prior table.
