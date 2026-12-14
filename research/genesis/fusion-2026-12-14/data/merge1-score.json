@@ -1,0 +1,18 @@
+{
+ "/home/claude/renat-ai/var/pc/merge1/l05/w{seed}.json": {
+  "median_norm_gain": 0.0,
+  "n": 180,
+  "valid": 180,
+  "success": 19,
+  "success_rate": 0.106,
+  "mean_norm_gain": 0.397
+ },
+ "/home/claude/renat-ai/var/pc/merge1/l075/w{seed}.json": {
+  "median_norm_gain": 0.0,
+  "n": 180,
+  "valid": 180,
+  "success": 17,
+  "success_rate": 0.094,
+  "mean_norm_gain": 0.785
+ }
+}

@@ -1,0 +1,161 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6017:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "freq",
+     "value": 0.01
+    }
+   ],
+   "error": null,
+   "s": 2.71,
+   "prompt_tokens": 578,
+   "completion_tokens": 38
+  },
+  {
+   "id": "6017:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "freq",
+     "value": 0.39
+    }
+   ],
+   "error": null,
+   "s": 1.0,
+   "prompt_tokens": 577,
+   "completion_tokens": 38
+  },
+  {
+   "id": "6017:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "freq",
+     "value": 1.133
+    }
+   ],
+   "error": null,
+   "s": 1.01,
+   "prompt_tokens": 568,
+   "completion_tokens": 39
+  },
+  {
+   "id": "6017:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "freq",
+     "value": 0.183
+    }
+   ],
+   "error": null,
+   "s": 1.01,
+   "prompt_tokens": 568,
+   "completion_tokens": 39
+  },
+  {
+   "id": "6017:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "freq",
+     "value": 0.3900000000000001
+    },
+    {
+     "op": "setParam",
+     "node": "mr0",
+     "param": "out_max",
+     "value": 0.5
+    },
+    {
+     "op": "setParam",
+     "node": "mr0",
+     "param": "out_min",
+     "value": -0.5
+    },
+    {
+     "op": "setParam",
+     "node": "mr5",
+     "param": "seed",
+     "value": 7
+    },
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.1
+    },
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.425
+    }
+   ],
+   "error": null,
+   "s": 4.61,
+   "prompt_tokens": 570,
+   "completion_tokens": 195
+  },
+  {
+   "id": "6017:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "freq",
+     "value": 0.39
+    },
+    {
+     "op": "setParam",
+     "node": "mr0",
+     "param": "out_max",
+     "value": 0.5
+    },
+    {
+     "op": "setParam",
+     "node": "mr0",
+     "param": "out_min",
+     "value": -0.5
+    },
+    {
+     "op": "setParam",
+     "node": "mr5",
+     "param": "seed",
+     "value": 7
+    },
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "freq",
+     "value": 181.771
+    },
+    {
+     "op": "setParam",
+     "node": "v1srcn",
+     "param": "amp",
+     "value": 0.263
+    }
+   ],
+   "error": null,
+   "s": 4.49,
+   "prompt_tokens": 575,
+   "completion_tokens": 189
+  }
+ ]
+}

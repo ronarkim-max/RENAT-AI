@@ -1,0 +1,137 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6012:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_d",
+     "value": 19.311
+    }
+   ],
+   "error": null,
+   "s": 3.45,
+   "prompt_tokens": 782,
+   "completion_tokens": 41
+  },
+  {
+   "id": "6012:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_d",
+     "value": 19.311
+    }
+   ],
+   "error": null,
+   "s": 1.09,
+   "prompt_tokens": 781,
+   "completion_tokens": 41
+  },
+  {
+   "id": "6012:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "freq",
+     "value": 2200.0
+    },
+    {
+     "op": "setParam",
+     "node": "v0p1",
+     "param": "freq",
+     "value": 1500.0
+    },
+    {
+     "op": "setParam",
+     "node": "v0p2",
+     "param": "freq",
+     "value": 12000.0
+    }
+   ],
+   "error": null,
+   "s": 2.61,
+   "prompt_tokens": 772,
+   "completion_tokens": 109
+  },
+  {
+   "id": "6012:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "freq",
+     "value": 185.129
+    },
+    {
+     "op": "setParam",
+     "node": "v1src",
+     "param": "freq",
+     "value": 126.371
+    },
+    {
+     "op": "setParam",
+     "node": "v2src",
+     "param": "freq",
+     "value": 405.15
+    }
+   ],
+   "error": null,
+   "s": 2.57,
+   "prompt_tokens": 772,
+   "completion_tokens": 107
+  },
+  {
+   "id": "6012:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_w",
+     "value": 16.119
+    }
+   ],
+   "error": null,
+   "s": 1.06,
+   "prompt_tokens": 774,
+   "completion_tokens": 41
+  },
+  {
+   "id": "6012:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "freq",
+     "value": 1000.0
+    },
+    {
+     "op": "setParam",
+     "node": "v1src",
+     "param": "freq",
+     "value": 1000.0
+    },
+    {
+     "op": "setParam",
+     "node": "v2src",
+     "param": "freq",
+     "value": 1000.0
+    }
+   ],
+   "error": null,
+   "s": 2.54,
+   "prompt_tokens": 779,
+   "completion_tokens": 105
+  }
+ ]
+}

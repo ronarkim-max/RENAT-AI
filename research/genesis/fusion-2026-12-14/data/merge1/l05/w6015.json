@@ -1,0 +1,125 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6015:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "sustain",
+     "value": 0.153
+    }
+   ],
+   "error": null,
+   "s": 4.58,
+   "prompt_tokens": 1215,
+   "completion_tokens": 40
+  },
+  {
+   "id": "6015:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "sustain",
+     "value": 0.553
+    }
+   ],
+   "error": null,
+   "s": 1.06,
+   "prompt_tokens": 1214,
+   "completion_tokens": 40
+  },
+  {
+   "id": "6015:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "freq",
+     "value": 1000.0
+    },
+    {
+     "op": "setParam",
+     "node": "v1src",
+     "param": "freq",
+     "value": 1000.0
+    },
+    {
+     "op": "setParam",
+     "node": "v2src",
+     "param": "freq",
+     "value": 1000.0
+    }
+   ],
+   "error": null,
+   "s": 2.55,
+   "prompt_tokens": 1205,
+   "completion_tokens": 105
+  },
+  {
+   "id": "6015:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "freq",
+     "value": 120.0333
+    },
+    {
+     "op": "setParam",
+     "node": "v1src",
+     "param": "freq",
+     "value": 100.0333
+    },
+    {
+     "op": "setParam",
+     "node": "v2src",
+     "param": "freq",
+     "value": 100.0333
+    }
+   ],
+   "error": null,
+   "s": 2.69,
+   "prompt_tokens": 1205,
+   "completion_tokens": 111
+  },
+  {
+   "id": "6015:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_w",
+     "value": 25.503
+    }
+   ],
+   "error": null,
+   "s": 1.07,
+   "prompt_tokens": 1207,
+   "completion_tokens": 41
+  },
+  {
+   "id": "6015:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "freq",
+     "value": 0.049
+    }
+   ],
+   "error": null,
+   "s": 1.05,
+   "prompt_tokens": 1212,
+   "completion_tokens": 39
+  }
+ ]
+}

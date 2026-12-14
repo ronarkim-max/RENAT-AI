@@ -1,0 +1,137 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6001:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "rate",
+     "value": 0.01693
+    }
+   ],
+   "error": null,
+   "s": 3.43,
+   "prompt_tokens": 780,
+   "completion_tokens": 41
+  },
+  {
+   "id": "6001:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "rate",
+     "value": 0.0169
+    }
+   ],
+   "error": null,
+   "s": 1.05,
+   "prompt_tokens": 779,
+   "completion_tokens": 40
+  },
+  {
+   "id": "6001:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "freq",
+     "value": 141.1123
+    },
+    {
+     "op": "setParam",
+     "node": "v1src",
+     "param": "freq",
+     "value": 141.1123
+    }
+   ],
+   "error": null,
+   "s": 1.88,
+   "prompt_tokens": 770,
+   "completion_tokens": 77
+  },
+  {
+   "id": "6001:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "freq",
+     "value": 111.954
+    },
+    {
+     "op": "setParam",
+     "node": "v1src",
+     "param": "freq",
+     "value": 118.698
+    },
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "drive",
+     "value": 3.186
+    },
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "level",
+     "value": 0.661
+    },
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "amp",
+     "value": 0.188
+    },
+    {
+     "op": "setParam",
+     "node": "v1src",
+     "param": "amp",
+     "value": 0.238
+    }
+   ],
+   "error": null,
+   "s": 4.71,
+   "prompt_tokens": 770,
+   "completion_tokens": 201
+  },
+  {
+   "id": "6001:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "freq",
+     "value": 111.954
+    }
+   ],
+   "error": null,
+   "s": 1.08,
+   "prompt_tokens": 772,
+   "completion_tokens": 42
+  },
+  {
+   "id": "6001:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "rate",
+     "value": 0.053
+    }
+   ],
+   "error": null,
+   "s": 1.47,
+   "prompt_tokens": 777,
+   "completion_tokens": 56
+  }
+ ]
+}
