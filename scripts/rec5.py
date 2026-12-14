@@ -125,9 +125,10 @@ class Net5(nn.Module):
         self.ep = nn.Embedding(len(voc.par) + 1, hid); self.pv = nn.Linear(1, hid)
         self.pe = nn.Embedding(len(voc.port) + 1, hid)
         self.ob = nn.Sequential(nn.Linear(13, hid), nn.GELU(), nn.Linear(hid, hid))
-        self.mf = nn.Sequential(nn.Linear(3 * hid, hid), nn.GELU(), nn.Linear(hid, hid))
-        self.mb = nn.Sequential(nn.Linear(3 * hid, hid), nn.GELU(), nn.Linear(hid, hid))
-        self.gru = nn.GRUCell(4 * hid, hid)
+        nb = T if arch == "PORTF" else 1  # PORTF: T separate blocks (non-recursive), else one shared block applied T times
+        self.mf = nn.ModuleList([nn.Sequential(nn.Linear(3 * hid, hid), nn.GELU(), nn.Linear(hid, hid)) for _ in range(nb)])
+        self.mb = nn.ModuleList([nn.Sequential(nn.Linear(3 * hid, hid), nn.GELU(), nn.Linear(hid, hid)) for _ in range(nb)])
+        self.gru = nn.ModuleList([nn.GRUCell(4 * hid, hid) for _ in range(nb)])
         self.head = nn.Sequential(nn.Linear(4 * hid + 4, 2 * hid), nn.GELU(), nn.Linear(2 * hid, len(BINS)))
 
     def forward(self, s, o):
@@ -142,14 +143,15 @@ class Net5(nn.Module):
         if self.arch == "LOCAL":
             src, dst = src[:0], dst[:0]
         zp = torch.zeros(len(src), x.shape[1])
-        psrc = self.pe(s["sp"]) if self.arch == "PORT" else zp
-        pdst = self.pe(s["dp"]) if self.arch == "PORT" else zp
+        psrc = self.pe(s["sp"]) if self.arch in ("PORT", "PORTF") else zp
+        pdst = self.pe(s["dp"]) if self.arch in ("PORT", "PORTF") else zp
         for t in range(self.T):
+            k = t if self.arch == "PORTF" else 0
             z = torch.zeros_like(h)
-            mf = z.index_add(0, dst, self.mf(torch.cat([h[src], psrc, pdst], 1))) if len(src) else z
-            mb = z.index_add(0, src, self.mb(torch.cat([h[dst], pdst, psrc], 1))) if len(src) else z
+            mf = z.index_add(0, dst, self.mf[k](torch.cat([h[src], psrc, pdst], 1))) if len(src) else z
+            mb = z.index_add(0, src, self.mb[k](torch.cat([h[dst], pdst, psrc], 1))) if len(src) else z
             pool = torch.zeros_like(h) if self.arch == "LOCAL" else h.mean(0, keepdim=True).expand_as(h)
-            h = self.gru(torch.cat([mf + mb, x, pool, go], 1), h)
+            h = self.gru[k](torch.cat([mf + mb, x, pool, go], 1), h)
         gp = torch.zeros(len(s["cn"]), h.shape[1]) if self.arch == "LOCAL" else h.mean(0, keepdim=True).expand(len(s["cn"]), -1)
         return self.head(torch.cat([h[s["cn"]], self.ep(s["cp"]), gv.expand(len(s["cn"]), -1), gp, s["cf"]], 1))
 
@@ -191,7 +193,7 @@ def load5(paths):
     return rows
 
 
-def train(data_p, out, arch, epochs=20, seed=0):
+def train(data_p, out, arch, epochs=20, seed=0, T=8):
     import os
     torch.manual_seed(seed); torch.set_num_threads(int(os.environ.get("REC_THREADS", "1")))
     rows = load5(data_p); voc = PVocab()
@@ -199,7 +201,7 @@ def train(data_p, out, arch, epochs=20, seed=0):
         voc.add(r["graph"], r["ctrls"])
     tr = [r for r in rows if not (VAL[0] <= r["seed"] < VAL[1])]; va = [r for r in rows if VAL[0] <= r["seed"] < VAL[1]]
     rngv = random.Random(1); vep = {r["seed"]: episodes5(r, rngv, 6) for r in va}
-    net = Net5(voc, arch=arch); opt = torch.optim.AdamW(net.parameters(), lr=2e-3, weight_decay=1e-4)
+    net = Net5(voc, T=T, arch=arch); opt = torch.optim.AdamW(net.parameters(), lr=2e-3, weight_decay=1e-4)
     rng = random.Random(seed); log, best, t0 = [], -1.0, time.time(); Path(out).mkdir(parents=True, exist_ok=True)
     encs = {}
     for ep in range(epochs):
@@ -224,7 +226,7 @@ def train(data_p, out, arch, epochs=20, seed=0):
         print(json.dumps(log[-1]), flush=True)
         if acc > best:
             best = acc; torch.save(net.state_dict(), Path(out) / "net.pt")
-    Path(out, "meta.json").write_text(json.dumps({"arch": arch, "vocab": voc.to(), "params": sum(p.numel() for p in net.parameters()), "log": log, "best_val": best,
+    Path(out, "meta.json").write_text(json.dumps({"arch": arch, "T": T, "vocab": voc.to(), "params": sum(p.numel() for p in net.parameters()), "log": log, "best_val": best,
                                                    "n_train": len(tr)}))
 
 
@@ -270,7 +272,7 @@ def evaluate(model, test, out, data_p=None, K=4):
         by.setdefault(t["seed"], []).append(t)
     if model not in ("rand", "bdir"):
         meta = json.loads(Path(model, "meta.json").read_text()); voc = PVocab.frm(meta["vocab"])
-        net = Net5(voc, arch=meta["arch"]); net.load_state_dict(torch.load(Path(model) / "net.pt")); net.eval()
+        net = Net5(voc, T=meta.get("T", 8), arch=meta["arch"]); net.load_state_dict(torch.load(Path(model) / "net.pt")); net.eval()
     if model == "bdir":
         from rec2 import bdir_table
         tab = bdir_table(json.loads(l) for l in [])  # placeholder (not used)
@@ -333,12 +335,12 @@ def evaluate(model, test, out, data_p=None, K=4):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("cmd"); ap.add_argument("a"); ap.add_argument("b", nargs="?"); ap.add_argument("c", nargs="?")
-    ap.add_argument("--arch", default="PORT"); ap.add_argument("--epochs", type=int, default=20); ap.add_argument("--data"); ap.add_argument("--K", type=int, default=4)
+    ap.add_argument("--arch", default="PORT"); ap.add_argument("--epochs", type=int, default=20); ap.add_argument("--T", type=int, default=8); ap.add_argument("--data"); ap.add_argument("--K", type=int, default=4)
     a = ap.parse_args()
     if a.cmd == "data":
         data(a.a, int(a.b), int(a.c))
     elif a.cmd == "train":
-        train(a.a, a.b, a.arch, a.epochs)
+        train(a.a, a.b, a.arch, a.epochs, T=a.T)
     elif a.cmd == "maketest":
         maketest(a.a, int(a.b), int(a.c))
     elif a.cmd == "eval":
