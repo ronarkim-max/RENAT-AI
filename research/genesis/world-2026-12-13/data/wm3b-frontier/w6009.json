@@ -1,0 +1,161 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6009:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "mr2",
+     "param": "out_min",
+     "value": -2
+    },
+    {
+     "op": "setParam",
+     "node": "mr2",
+     "param": "out_max",
+     "value": 4
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "sustain",
+     "value": 0.45
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "attack_s",
+     "value": 0.18
+    }
+   ],
+   "error": null,
+   "s": 13.63,
+   "prompt_tokens": 31766,
+   "completion_tokens": 492
+  },
+  {
+   "id": "6009:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "mr2",
+     "param": "out_min",
+     "value": 0
+    },
+    {
+     "op": "setParam",
+     "node": "mr2",
+     "param": "out_max",
+     "value": 2
+    }
+   ],
+   "error": null,
+   "s": 17.24,
+   "prompt_tokens": 64121,
+   "completion_tokens": 661
+  },
+  {
+   "id": "6009:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "freq",
+     "value": 1800
+    }
+   ],
+   "error": null,
+   "s": 12.31,
+   "prompt_tokens": 31754,
+   "completion_tokens": 248
+  },
+  {
+   "id": "6009:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "freq",
+     "value": 720
+    },
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.8
+    }
+   ],
+   "error": null,
+   "s": 13.46,
+   "prompt_tokens": 31752,
+   "completion_tokens": 397
+  },
+  {
+   "id": "6009:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 0.85
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 1.35
+    }
+   ],
+   "error": null,
+   "s": 11.27,
+   "prompt_tokens": 31756,
+   "completion_tokens": 364
+  },
+  {
+   "id": "6009:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m1c",
+     "param": "probability",
+     "value": 1
+    },
+    {
+     "op": "setParam",
+     "node": "m1c",
+     "param": "length_s",
+     "value": 60
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "attack_s",
+     "value": 30
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "sustain",
+     "value": 1
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "release_s",
+     "value": 2
+    }
+   ],
+   "error": null,
+   "s": 14.32,
+   "prompt_tokens": 31761,
+   "completion_tokens": 758
+  }
+ ]
+}

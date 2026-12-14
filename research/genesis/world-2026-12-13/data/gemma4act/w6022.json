@@ -1,0 +1,137 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6022:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "rate",
+     "value": 0.01
+    }
+   ],
+   "error": null,
+   "s": 4.04,
+   "prompt_tokens": 1190,
+   "completion_tokens": 38
+  },
+  {
+   "id": "6022:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "rate",
+     "value": 0.01
+    }
+   ],
+   "error": null,
+   "s": 0.89,
+   "prompt_tokens": 1189,
+   "completion_tokens": 38
+  },
+  {
+   "id": "6022:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v2p0",
+     "param": "gain_db",
+     "value": -7.62
+    },
+    {
+     "op": "setParam",
+     "node": "v2p0",
+     "param": "freq",
+     "value": 3073.215
+    }
+   ],
+   "error": null,
+   "s": 1.6,
+   "prompt_tokens": 1180,
+   "completion_tokens": 77
+  },
+  {
+   "id": "6022:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v2p0",
+     "param": "gain_db",
+     "value": -12.0
+    },
+    {
+     "op": "setParam",
+     "node": "v2p0",
+     "param": "q",
+     "value": 3.5
+    }
+   ],
+   "error": null,
+   "s": 1.5,
+   "prompt_tokens": 1180,
+   "completion_tokens": 72
+  },
+  {
+   "id": "6022:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "x",
+     "value": 0.0
+    }
+   ],
+   "error": null,
+   "s": 0.83,
+   "prompt_tokens": 1182,
+   "completion_tokens": 36
+  },
+  {
+   "id": "6022:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "rate",
+     "value": 0.054
+    },
+    {
+     "op": "setParam",
+     "node": "mr11",
+     "param": "out_max",
+     "value": 0.5
+    },
+    {
+     "op": "setParam",
+     "node": "mr16",
+     "param": "out_max",
+     "value": 3
+    },
+    {
+     "op": "setParam",
+     "node": "mr2",
+     "param": "out_max",
+     "value": 0.5
+    },
+    {
+     "op": "setParam",
+     "node": "mr6",
+     "param": "out_max",
+     "value": 0.5
+    }
+   ],
+   "error": null,
+   "s": 3.15,
+   "prompt_tokens": 1187,
+   "completion_tokens": 159
+  }
+ ]
+}

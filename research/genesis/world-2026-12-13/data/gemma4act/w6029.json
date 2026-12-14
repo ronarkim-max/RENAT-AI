@@ -1,0 +1,137 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6029:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.1
+    }
+   ],
+   "error": null,
+   "s": 2.2,
+   "prompt_tokens": 564,
+   "completion_tokens": 36
+  },
+  {
+   "id": "6029:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.0
+    }
+   ],
+   "error": null,
+   "s": 0.84,
+   "prompt_tokens": 563,
+   "completion_tokens": 36
+  },
+  {
+   "id": "6029:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.3
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 1.3
+    }
+   ],
+   "error": null,
+   "s": 1.32,
+   "prompt_tokens": 554,
+   "completion_tokens": 63
+  },
+  {
+   "id": "6029:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.5
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 1.5
+    }
+   ],
+   "error": null,
+   "s": 1.31,
+   "prompt_tokens": 554,
+   "completion_tokens": 63
+  },
+  {
+   "id": "6029:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.2
+    }
+   ],
+   "error": null,
+   "s": 0.84,
+   "prompt_tokens": 556,
+   "completion_tokens": 36
+  },
+  {
+   "id": "6029:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "level",
+     "value": "0.6"
+    },
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "level",
+     "value": "0.65"
+    },
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "level",
+     "value": "0.7"
+    },
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "level",
+     "value": "0.75"
+    },
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "level",
+     "value": "0.8"
+    }
+   ],
+   "error": null,
+   "s": 3.14,
+   "prompt_tokens": 561,
+   "completion_tokens": 162
+  }
+ ]
+}

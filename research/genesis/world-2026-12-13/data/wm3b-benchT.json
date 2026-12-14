@@ -1,0 +1,10 @@
+﻿{
+    "status":  "ok",
+    "seconds":  514,
+    "id":  "4646-wm3b-gemma-benchT",
+    "result":  {
+                   "stdout_tail":  "{\"n\": 36, \"score\": 0.4088, \"by_tier\": {\"T1\": 0.4425, \"T2\": 0.3767, \"T3\": 0.4676, \"T4\": 0.3317}, \"components\": {\"structure\": 0.6667, \"media\": 0.625, \"causal\": 0.4042, \"property\": 0.2345}, \"valid_rate\": 0.6667, \"saturated_tiers\": [], \"by_family\": {\"F01-competition-sound-image\": 0.09999999999999999, \"F02-ecology-sound-light\": 0.7011333333333334, \"F03-wind-light-image\": 0.5655666666666667, \"F04-resonance-light-sound\": 0.4032, \"F05-competition-modal-light\": 0.3, \"F06-ecology-stereo-image\": 0.93035, \"F07-wind-modal-light\": 0.2764, \"F08-resonance-image-stereo\": 0.0, \"F09-contagion-sound-light\": 0.8510500000000001, \"F10-sync-pulse-space\": 0.0, \"F11-morphogenesis-image-light\": 0.36355, \"F12-contagion-image-modal\": 0.6556, \"F13-contagion-drives-sync\": 0.225, \"F14-ecology-feeds-pattern\": 0.43145, \"F15-contagion-vs-ecology-compete\": 0.6701999999999999, \"F16-wind-drives-resonance\": 0.0}}",
+                   "stderr_tail":  "",
+                   "exit":  0
+               }
+}

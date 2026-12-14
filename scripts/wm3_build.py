@@ -237,7 +237,7 @@ def score(test_dir, *conds):
     key = json.load(open(Path(test_dir) / "KEY.json"))
     res = {}
     for c in conds:
-        succ, gains, valid, n = 0, [], 0, 0
+        succ, gains, valid, n, items = 0, [], 0, 0, {}
         for seed, k in key.items():
             for intent in INTENTS:
                 n += 1
@@ -245,10 +245,13 @@ def score(test_dir, *conds):
                     j = k["planner"][intent]["judge"] if c == "planner" else k["planner"][intent]["random"]["judge"]
                     valid += 1
                 else:
-                    rep = json.load(open(Path(test_dir) / c.replace("{seed}", seed)))
+                    fp = Path(test_dir) / c.replace("{seed}", seed)
+                    if not fp.exists():  # a condition run on a subset of works: skip, n counts only covered items
+                        n -= 1; continue
+                    rep = json.load(open(fp))
                     row = next((r for r in rep["rows"] if r["id"] == f"{seed}:{intent}"), None)
                     if not row or not row["ops"]:
-                        gains.append(0.0); continue
+                        gains.append(0.0); items[f"{seed}:{intent}"] = 0; continue
                     d = tempfile.mkdtemp(prefix="wm3s-")
                     try:
                         w, _, _ = PL.make_work(int(seed), d)
@@ -256,11 +259,14 @@ def score(test_dir, *conds):
                             s, _ = D.render(w, row["ops"])
                             j = judge(s, k["base"], intent); valid += 1
                         except Exception:  # noqa: BLE001  (invalid ops: Table refused)
-                            gains.append(0.0); continue
+                            gains.append(0.0); items[f"{seed}:{intent}"] = 0; continue
                     finally:
                         shutil.rmtree(d, ignore_errors=True)
-                succ += j[2]; gains.append(j[0] / INTENTS[intent][3])
-        res[c] = {"n": n, "valid": valid, "success": succ, "success_rate": round(succ / n, 3), "mean_norm_gain": round(float(np.mean(gains)), 3)}
+                succ += j[2]; gains.append(j[0] / INTENTS[intent][3]); items[f"{seed}:{intent}"] = int(j[2])
+        gains_a = np.array(gains)
+        if os.environ.get("WM3_ITEMS"):
+            Path(os.environ["WM3_ITEMS"] + "." + str(len(res)) + ".json").write_text(json.dumps(items))
+        res[c] = {"median_norm_gain": round(float(np.median(gains_a)), 3), "n": n, "valid": valid, "success": succ, "success_rate": round(succ / n, 3), "mean_norm_gain": round(float(np.mean(gains)), 3)}
     print(json.dumps(res, indent=1))
 
 

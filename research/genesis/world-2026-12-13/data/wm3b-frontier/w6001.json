@@ -1,0 +1,167 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6001:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "attack_s",
+     "value": 0.2
+    },
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "sustain",
+     "value": 0.12
+    },
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "release_s",
+     "value": 0.35
+    }
+   ],
+   "error": null,
+   "s": 15.88,
+   "prompt_tokens": 32005,
+   "completion_tokens": 962
+  },
+  {
+   "id": "6001:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "sustain",
+     "value": 0.5
+    },
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "release_s",
+     "value": 0.5
+    },
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "attack_s",
+     "value": 0.25
+    },
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.36
+    }
+   ],
+   "error": null,
+   "s": 15.57,
+   "prompt_tokens": 32006,
+   "completion_tokens": 751
+  },
+  {
+   "id": "6001:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "shape",
+     "value": "saw"
+    },
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "drive",
+     "value": 4
+    }
+   ],
+   "error": null,
+   "s": 13.72,
+   "prompt_tokens": 31991,
+   "completion_tokens": 393
+  },
+  {
+   "id": "6001:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v1src",
+     "param": "shape",
+     "value": "triangle"
+    },
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "drive",
+     "value": 1.6
+    }
+   ],
+   "error": null,
+   "s": 14.03,
+   "prompt_tokens": 31992,
+   "completion_tokens": 522
+  },
+  {
+   "id": "6001:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.35
+    },
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "mode",
+     "value": "fold"
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 0.9
+    }
+   ],
+   "error": null,
+   "s": 16.13,
+   "prompt_tokens": 31995,
+   "completion_tokens": 875
+  },
+  {
+   "id": "6001:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "rate",
+     "value": 0.01
+    },
+    {
+     "op": "setParam",
+     "node": "mr7",
+     "param": "out_min",
+     "value": 0
+    },
+    {
+     "op": "setParam",
+     "node": "mr7",
+     "param": "out_max",
+     "value": 0.5
+    }
+   ],
+   "error": null,
+   "s": 15.9,
+   "prompt_tokens": 32002,
+   "completion_tokens": 755
+  }
+ ]
+}

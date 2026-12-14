@@ -59,3 +59,8 @@
   - **Partial:** beats base at p < 0.05 but is below the planner.
   - **Rejected:** otherwise.
 - **Separate axis:** locked V2 T must not drop more than 0.05 from Gemma base 0.471, and general_v2 must not drop more than 5 points.
+
+## WM-3c addendum (12-14 16:25, before measurement): student + planner fusion
+- Candidates: the WM-3b student's single-shot proposal and the GNN planner's top-1, 2 candidates per item. Choice: of the 2 candidates, the one with the higher predicted gain from the **per-work WM-1b map** (a model refit for each work from base-work renders only; target answers and KEY are not used).
+- Comparison: planner alone 20/180. **Adopted** if ≥ 26/180 and McNemar p < 0.05 against the planner. **Upper bound reference** (oracle selection, not a claim): 31/180.
+- Risk: picking the wrong one of the 2 can make it worse than either alone. That is also recorded as is.

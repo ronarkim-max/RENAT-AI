@@ -1,0 +1,215 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6013:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "sustain",
+     "value": 0.57
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "sustain",
+     "value": 0.314
+    },
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "sustain",
+     "value": 0.103
+    },
+    {
+     "op": "setParam",
+     "node": "mr14",
+     "param": "out_max",
+     "value": 4
+    },
+    {
+     "op": "setParam",
+     "node": "mr14",
+     "param": "out_min",
+     "value": -4
+    },
+    {
+     "op": "setParam",
+     "node": "mr3",
+     "param": "out_max",
+     "value": 0.5562562562562562
+    }
+   ],
+   "error": null,
+   "s": 6.8,
+   "prompt_tokens": 971,
+   "completion_tokens": 204
+  },
+  {
+   "id": "6013:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "sustain",
+     "value": 0.57
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "sustain",
+     "value": 0.314
+    },
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "sustain",
+     "value": 0.103
+    }
+   ],
+   "error": null,
+   "s": 2.12,
+   "prompt_tokens": 970,
+   "completion_tokens": 101
+  },
+  {
+   "id": "6013:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "freq",
+     "value": 250.0
+    },
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "gain_db",
+     "value": 10.0
+    }
+   ],
+   "error": null,
+   "s": 1.56,
+   "prompt_tokens": 961,
+   "completion_tokens": 74
+  },
+  {
+   "id": "6013:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "gain_db",
+     "value": 5.492
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "sustain",
+     "value": 0.45
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "sustain",
+     "value": 0.25
+    },
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "sustain",
+     "value": 0.05
+    },
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.0
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 1.0
+    }
+   ],
+   "error": null,
+   "s": 5.33,
+   "prompt_tokens": 961,
+   "completion_tokens": 274
+  },
+  {
+   "id": "6013:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_w",
+     "value": 15.0
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_d",
+     "value": 18.0
+    }
+   ],
+   "error": null,
+   "s": 1.45,
+   "prompt_tokens": 963,
+   "completion_tokens": 69
+  },
+  {
+   "id": "6013:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "sustain",
+     "value": 0.57
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "sustain",
+     "value": 0.314
+    },
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "sustain",
+     "value": 0.103
+    },
+    {
+     "op": "setParam",
+     "node": "mr14",
+     "param": "out_max",
+     "value": 4
+    },
+    {
+     "op": "setParam",
+     "node": "mr14",
+     "param": "out_min",
+     "value": -4
+    },
+    {
+     "op": "setParam",
+     "node": "mr3",
+     "param": "out_max",
+     "value": 0.556
+    }
+   ],
+   "error": null,
+   "s": 3.85,
+   "prompt_tokens": 968,
+   "completion_tokens": 191
+  }
+ ]
+}

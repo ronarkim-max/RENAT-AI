@@ -1,0 +1,149 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6001:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "rate",
+     "value": 0.053
+    }
+   ],
+   "error": null,
+   "s": 2.96,
+   "prompt_tokens": 780,
+   "completion_tokens": 39
+  },
+  {
+   "id": "6001:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "rate",
+     "value": 0.053
+    }
+   ],
+   "error": null,
+   "s": 0.89,
+   "prompt_tokens": 779,
+   "completion_tokens": 39
+  },
+  {
+   "id": "6001:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.5
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 1.5
+    }
+   ],
+   "error": null,
+   "s": 1.3,
+   "prompt_tokens": 770,
+   "completion_tokens": 63
+  },
+  {
+   "id": "6001:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.5
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 1.5
+    }
+   ],
+   "error": null,
+   "s": 1.3,
+   "prompt_tokens": 770,
+   "completion_tokens": 63
+  },
+  {
+   "id": "6001:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.15
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 1.15
+    }
+   ],
+   "error": null,
+   "s": 1.35,
+   "prompt_tokens": 772,
+   "completion_tokens": 65
+  },
+  {
+   "id": "6001:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "rate",
+     "value": 0.053
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "rate",
+     "value": 4.291
+    },
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "attack_s",
+     "value": 0.143
+    },
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "decay_s",
+     "value": 0.112
+    },
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "release_s",
+     "value": 0.22
+    },
+    {
+     "op": "setParam",
+     "node": "m2",
+     "param": "sustain",
+     "value": 0.25
+    }
+   ],
+   "error": null,
+   "s": 3.76,
+   "prompt_tokens": 777,
+   "completion_tokens": 194
+  }
+ ]
+}

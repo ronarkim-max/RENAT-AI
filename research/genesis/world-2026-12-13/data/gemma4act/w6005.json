@@ -1,0 +1,173 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6005:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "freq",
+     "value": 0.041
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "freq",
+     "value": 0.023
+    },
+    {
+     "op": "setParam",
+     "node": "mr2",
+     "param": "out_max",
+     "value": 3
+    },
+    {
+     "op": "setParam",
+     "node": "mr2",
+     "param": "out_min",
+     "value": -1
+    },
+    {
+     "op": "setParam",
+     "node": "mr7",
+     "param": "out_max",
+     "value": 3
+    },
+    {
+     "op": "setParam",
+     "node": "mr7",
+     "param": "out_min",
+     "value": -1
+    }
+   ],
+   "error": null,
+   "s": 5.24,
+   "prompt_tokens": 626,
+   "completion_tokens": 181
+  },
+  {
+   "id": "6005:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "vmix",
+     "param": "g1",
+     "value": 0.849
+    }
+   ],
+   "error": null,
+   "s": 0.91,
+   "prompt_tokens": 625,
+   "completion_tokens": 40
+  },
+  {
+   "id": "6005:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p1",
+     "param": "gain_db",
+     "value": 10.126
+    }
+   ],
+   "error": null,
+   "s": 0.98,
+   "prompt_tokens": 616,
+   "completion_tokens": 44
+  },
+  {
+   "id": "6005:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p1",
+     "param": "gain_db",
+     "value": -3.0
+    },
+    {
+     "op": "setParam",
+     "node": "v0p2",
+     "param": "gain_db",
+     "value": -5.0
+    }
+   ],
+   "error": null,
+   "s": 1.54,
+   "prompt_tokens": 616,
+   "completion_tokens": 73
+  },
+  {
+   "id": "6005:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.2
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 1.2
+    }
+   ],
+   "error": null,
+   "s": 1.31,
+   "prompt_tokens": 618,
+   "completion_tokens": 63
+  },
+  {
+   "id": "6005:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "freq",
+     "value": 0.041
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "freq",
+     "value": 0.023
+    },
+    {
+     "op": "setParam",
+     "node": "mr2",
+     "param": "out_max",
+     "value": 3
+    },
+    {
+     "op": "setParam",
+     "node": "mr2",
+     "param": "out_min",
+     "value": -1
+    },
+    {
+     "op": "setParam",
+     "node": "mr7",
+     "param": "out_max",
+     "value": 3
+    },
+    {
+     "op": "setParam",
+     "node": "mr7",
+     "param": "out_min",
+     "value": -1
+    }
+   ],
+   "error": null,
+   "s": 3.59,
+   "prompt_tokens": 623,
+   "completion_tokens": 181
+  }
+ ]
+}

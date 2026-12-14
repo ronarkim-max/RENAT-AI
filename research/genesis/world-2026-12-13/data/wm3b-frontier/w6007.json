@@ -1,0 +1,137 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6007:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 0.8
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 0.8
+    },
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.48
+    }
+   ],
+   "error": null,
+   "s": 12.69,
+   "prompt_tokens": 31556,
+   "completion_tokens": 417
+  },
+  {
+   "id": "6007:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "q",
+     "value": 1.5
+    },
+    {
+     "op": "setParam",
+     "node": "vmix",
+     "param": "g2",
+     "value": 0.5
+    }
+   ],
+   "error": null,
+   "s": 13.85,
+   "prompt_tokens": 31557,
+   "completion_tokens": 623
+  },
+  {
+   "id": "6007:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "freq",
+     "value": 3200
+    },
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "q",
+     "value": 1.2
+    },
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.41
+    }
+   ],
+   "error": null,
+   "s": 15.17,
+   "prompt_tokens": 31545,
+   "completion_tokens": 721
+  },
+  {
+   "id": "6007:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "shape",
+     "value": "triangle"
+    }
+   ],
+   "error": null,
+   "s": 16.12,
+   "prompt_tokens": 31541,
+   "completion_tokens": 503
+  },
+  {
+   "id": "6007:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.4
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 0.8
+    }
+   ],
+   "error": null,
+   "s": 16.8,
+   "prompt_tokens": 31546,
+   "completion_tokens": 662
+  },
+  {
+   "id": "6007:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "freq",
+     "value": 2400
+    }
+   ],
+   "error": null,
+   "s": 12.36,
+   "prompt_tokens": 31554,
+   "completion_tokens": 449
+  }
+ ]
+}

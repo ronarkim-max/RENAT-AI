@@ -1,0 +1,119 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6011:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "rate",
+     "value": 1.111111
+    }
+   ],
+   "error": null,
+   "s": 4.08,
+   "prompt_tokens": 1027,
+   "completion_tokens": 42
+  },
+  {
+   "id": "6011:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v2p1",
+     "param": "delay_s",
+     "value": 0.01613
+    }
+   ],
+   "error": null,
+   "s": 1.17,
+   "prompt_tokens": 1026,
+   "completion_tokens": 45
+  },
+  {
+   "id": "6011:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "freq",
+     "value": 1111.111
+    }
+   ],
+   "error": null,
+   "s": 1.11,
+   "prompt_tokens": 1017,
+   "completion_tokens": 43
+  },
+  {
+   "id": "6011:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "freq",
+     "value": 111.111
+    }
+   ],
+   "error": null,
+   "s": 1.08,
+   "prompt_tokens": 1017,
+   "completion_tokens": 42
+  },
+  {
+   "id": "6011:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v2p1",
+     "param": "delay_s",
+     "value": 0.1113
+    }
+   ],
+   "error": null,
+   "s": 1.14,
+   "prompt_tokens": 1019,
+   "completion_tokens": 44
+  },
+  {
+   "id": "6011:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v2p1",
+     "param": "delay_s",
+     "value": 0.2310000000000001
+    },
+    {
+     "op": "setParam",
+     "node": "v2p1",
+     "param": "feedback",
+     "value": 0.7070000000000001
+    },
+    {
+     "op": "setParam",
+     "node": "v2p1",
+     "param": "mix",
+     "value": 0.1880000000000001
+    },
+    {
+     "op": "setParam",
+     "node": "v2p1",
+     "param": "delay_s",
+     "value": 0.2310000000000001
+    }
+   ],
+   "error": null,
+   "s": 4.56,
+   "prompt_tokens": 1024,
+   "completion_tokens": 193
+  }
+ ]
+}

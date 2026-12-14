@@ -1,0 +1,143 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6016:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "sustain",
+     "value": 0.8
+    }
+   ],
+   "error": null,
+   "s": 2.33,
+   "prompt_tokens": 604,
+   "completion_tokens": 38
+  },
+  {
+   "id": "6016:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "sustain",
+     "value": 0.8
+    }
+   ],
+   "error": null,
+   "s": 0.89,
+   "prompt_tokens": 603,
+   "completion_tokens": 38
+  },
+  {
+   "id": "6016:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "amp",
+     "value": 0.5
+    },
+    {
+     "op": "setParam",
+     "node": "v1src",
+     "param": "amp",
+     "value": 0.4
+    }
+   ],
+   "error": null,
+   "s": 1.38,
+   "prompt_tokens": 594,
+   "completion_tokens": 67
+  },
+  {
+   "id": "6016:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.5
+    }
+   ],
+   "error": null,
+   "s": 0.82,
+   "prompt_tokens": 594,
+   "completion_tokens": 36
+  },
+  {
+   "id": "6016:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.2
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 1.2
+    }
+   ],
+   "error": null,
+   "s": 1.96,
+   "prompt_tokens": 596,
+   "completion_tokens": 98
+  },
+  {
+   "id": "6016:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "attack_s",
+     "value": 0.109
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "decay_s",
+     "value": 0.75
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "release_s",
+     "value": 0.997
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "sustain",
+     "value": 0.634
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "seed",
+     "value": 7
+    },
+    {
+     "op": "setParam",
+     "node": "m0c",
+     "param": "length_s",
+     "value": 0.073
+    }
+   ],
+   "error": null,
+   "s": 3.82,
+   "prompt_tokens": 601,
+   "completion_tokens": 194
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "/home/claude/renat-ai/var/pc/wm3/gemma-wm3b/w{seed}.json": {
+  "median_norm_gain": 0.0,
+  "n": 180,
+  "valid": 180,
+  "success": 16,
+  "success_rate": 0.089,
+  "mean_norm_gain": 0.908
+ },
+ "/home/claude/renat-ai/var/pc/wm3/gemma4act/w{seed}.json": {
+  "median_norm_gain": 0.0,
+  "n": 180,
+  "valid": 180,
+  "success": 4,
+  "success_rate": 0.022,
+  "mean_norm_gain": -0.183
+ },
+ "/home/claude/renat-ai/var/pc/wm3/frontier/w{seed}.json": {
+  "median_norm_gain": 0.0,
+  "n": 60,
+  "valid": 60,
+  "success": 3,
+  "success_rate": 0.05,
+  "mean_norm_gain": 1.409
+ },
+ "planner": {
+  "median_norm_gain": 0.0,
+  "n": 180,
+  "valid": 180,
+  "success": 20,
+  "success_rate": 0.111,
+  "mean_norm_gain": 1.016
+ },
+ "random": {
+  "median_norm_gain": 0.0,
+  "n": 180,
+  "valid": 180,
+  "success": 4,
+  "success_rate": 0.022,
+  "mean_norm_gain": -0.592
+ }
+}

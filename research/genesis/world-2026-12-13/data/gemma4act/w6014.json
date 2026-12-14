@@ -1,0 +1,149 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6014:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "rate",
+     "value": 0.537
+    }
+   ],
+   "error": null,
+   "s": 2.26,
+   "prompt_tokens": 520,
+   "completion_tokens": 39
+  },
+  {
+   "id": "6014:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "rate",
+     "value": 0.537
+    }
+   ],
+   "error": null,
+   "s": 0.96,
+   "prompt_tokens": 519,
+   "completion_tokens": 39
+  },
+  {
+   "id": "6014:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.5
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 1.5
+    }
+   ],
+   "error": null,
+   "s": 1.41,
+   "prompt_tokens": 510,
+   "completion_tokens": 63
+  },
+  {
+   "id": "6014:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 0.8
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 0.8
+    }
+   ],
+   "error": null,
+   "s": 1.4,
+   "prompt_tokens": 510,
+   "completion_tokens": 63
+  },
+  {
+   "id": "6014:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.5
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 1.5
+    }
+   ],
+   "error": null,
+   "s": 1.38,
+   "prompt_tokens": 512,
+   "completion_tokens": 63
+  },
+  {
+   "id": "6014:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "rate",
+     "value": 0.537
+    },
+    {
+     "op": "setParam",
+     "node": "mr0",
+     "param": "out_max",
+     "value": 0.5
+    },
+    {
+     "op": "setParam",
+     "node": "mr0",
+     "param": "out_min",
+     "value": -0.5
+    },
+    {
+     "op": "setParam",
+     "node": "mr0a",
+     "param": "seed",
+     "value": 7
+    },
+    {
+     "op": "setParam",
+     "node": "mr6",
+     "param": "out_max",
+     "value": 4
+    },
+    {
+     "op": "setParam",
+     "node": "mr6",
+     "param": "out_min",
+     "value": -4
+    }
+   ],
+   "error": null,
+   "s": 3.62,
+   "prompt_tokens": 517,
+   "completion_tokens": 182
+  }
+ ]
+}

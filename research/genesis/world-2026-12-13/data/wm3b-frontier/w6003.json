@@ -1,0 +1,155 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6003:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 0.9
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 0.9
+    },
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.7
+    }
+   ],
+   "error": null,
+   "s": 12.93,
+   "prompt_tokens": 31554,
+   "completion_tokens": 497
+  },
+  {
+   "id": "6003:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.6
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 1.6
+    },
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.52
+    }
+   ],
+   "error": null,
+   "s": 16.47,
+   "prompt_tokens": 31555,
+   "completion_tokens": 571
+  },
+  {
+   "id": "6003:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p1",
+     "param": "gain_db",
+     "value": 4
+    }
+   ],
+   "error": null,
+   "s": 13.56,
+   "prompt_tokens": 31542,
+   "completion_tokens": 316
+  },
+  {
+   "id": "6003:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p1",
+     "param": "freq",
+     "value": 2800
+    },
+    {
+     "op": "setParam",
+     "node": "v0p1",
+     "param": "gain_db",
+     "value": -15
+    },
+    {
+     "op": "setParam",
+     "node": "v0p1",
+     "param": "q",
+     "value": 1.5
+    },
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.62
+    }
+   ],
+   "error": null,
+   "s": 16.02,
+   "prompt_tokens": 31538,
+   "completion_tokens": 500
+  },
+  {
+   "id": "6003:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 0.95
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 1.25
+    }
+   ],
+   "error": null,
+   "s": 12.9,
+   "prompt_tokens": 31544,
+   "completion_tokens": 290
+  },
+  {
+   "id": "6003:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p1",
+     "param": "gain_db",
+     "value": -3
+    },
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.556
+    }
+   ],
+   "error": null,
+   "s": 15.04,
+   "prompt_tokens": 31549,
+   "completion_tokens": 498
+  }
+ ]
+}

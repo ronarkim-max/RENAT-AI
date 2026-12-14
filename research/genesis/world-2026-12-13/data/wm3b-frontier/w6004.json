@@ -1,0 +1,155 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6004:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 0.8
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 0.8
+    },
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.68
+    }
+   ],
+   "error": null,
+   "s": 12.94,
+   "prompt_tokens": 31514,
+   "completion_tokens": 465
+  },
+  {
+   "id": "6004:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "absorb",
+     "value": 0.7
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "tail",
+     "value": 0.8
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "glide_s",
+     "value": 0.5
+    }
+   ],
+   "error": null,
+   "s": 13.95,
+   "prompt_tokens": 31514,
+   "completion_tokens": 404
+  },
+  {
+   "id": "6004:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "shape",
+     "value": "saw"
+    }
+   ],
+   "error": null,
+   "s": 14.75,
+   "prompt_tokens": 31501,
+   "completion_tokens": 363
+  },
+  {
+   "id": "6004:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "shape",
+     "value": "sine"
+    },
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "amp",
+     "value": 0.291
+    }
+   ],
+   "error": null,
+   "s": 14.43,
+   "prompt_tokens": 31501,
+   "completion_tokens": 331
+  },
+  {
+   "id": "6004:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_w",
+     "value": 12.5
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "x",
+     "value": 4
+    }
+   ],
+   "error": null,
+   "s": 14.77,
+   "prompt_tokens": 31502,
+   "completion_tokens": 368
+  },
+  {
+   "id": "6004:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "glide_s",
+     "value": 30
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "x",
+     "value": 4.2
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "y",
+     "value": 3.4
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "absorb",
+     "value": 0.45
+    }
+   ],
+   "error": null,
+   "s": 16.68,
+   "prompt_tokens": 31509,
+   "completion_tokens": 764
+  }
+ ]
+}

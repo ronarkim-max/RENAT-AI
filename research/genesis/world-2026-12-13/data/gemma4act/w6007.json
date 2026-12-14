@@ -1,0 +1,125 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6007:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.1
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 1.1
+    }
+   ],
+   "error": null,
+   "s": 2.3,
+   "prompt_tokens": 390,
+   "completion_tokens": 63
+  },
+  {
+   "id": "6007:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.0
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 1.0
+    }
+   ],
+   "error": null,
+   "s": 1.35,
+   "prompt_tokens": 389,
+   "completion_tokens": 63
+  },
+  {
+   "id": "6007:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "freq",
+     "value": 3000.0
+    }
+   ],
+   "error": null,
+   "s": 0.93,
+   "prompt_tokens": 380,
+   "completion_tokens": 42
+  },
+  {
+   "id": "6007:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "gain_db",
+     "value": -3.0
+    }
+   ],
+   "error": null,
+   "s": 0.96,
+   "prompt_tokens": 380,
+   "completion_tokens": 41
+  },
+  {
+   "id": "6007:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.15
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 1.15
+    }
+   ],
+   "error": null,
+   "s": 1.4,
+   "prompt_tokens": 382,
+   "completion_tokens": 65
+  },
+  {
+   "id": "6007:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "freq",
+     "value": 206.374
+    },
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "freq",
+     "value": 3000.0
+    }
+   ],
+   "error": null,
+   "s": 1.59,
+   "prompt_tokens": 387,
+   "completion_tokens": 76
+  }
+ ]
+}

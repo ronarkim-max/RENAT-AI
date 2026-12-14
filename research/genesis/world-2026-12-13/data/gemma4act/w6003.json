@@ -1,0 +1,125 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6003:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.1
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 1.1
+    }
+   ],
+   "error": null,
+   "s": 2.31,
+   "prompt_tokens": 395,
+   "completion_tokens": 63
+  },
+  {
+   "id": "6003:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.0
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 1.0
+    }
+   ],
+   "error": null,
+   "s": 1.39,
+   "prompt_tokens": 394,
+   "completion_tokens": 63
+  },
+  {
+   "id": "6003:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p1",
+     "param": "gain_db",
+     "value": -11.072
+    }
+   ],
+   "error": null,
+   "s": 1.06,
+   "prompt_tokens": 385,
+   "completion_tokens": 44
+  },
+  {
+   "id": "6003:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "gain_db",
+     "value": -2.0
+    },
+    {
+     "op": "setParam",
+     "node": "v0p1",
+     "param": "gain_db",
+     "value": -13.0
+    }
+   ],
+   "error": null,
+   "s": 1.56,
+   "prompt_tokens": 385,
+   "completion_tokens": 74
+  },
+  {
+   "id": "6003:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.12
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 1.12
+    }
+   ],
+   "error": null,
+   "s": 1.41,
+   "prompt_tokens": 387,
+   "completion_tokens": 65
+  },
+  {
+   "id": "6003:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p1",
+     "param": "gain_db",
+     "value": "5.225"
+    }
+   ],
+   "error": null,
+   "s": 1.0,
+   "prompt_tokens": 392,
+   "completion_tokens": 44
+  }
+ ]
+}
