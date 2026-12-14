@@ -1,0 +1,12 @@
+room = place(absorb=0.274, glide_s=0.2, room_d=14.258, room_h=6.745, room_w=6.397, tail=0.833, x=2.944, y=2.758, seed=7) @audio
+sl = shaper(drive=1.1, seed=7) @audio
+spk = audio_out(gain=0.797, seed=7)
+sr = shaper(drive=1.1, seed=7) @audio
+v0src = oscillator(amp=0.25, bandlimit=true, freq=196.666, shape="triangle", seed=7) @audio
+vmix = mix(g1=0.408, seed=7) @audio
+v0src.out -> vmix.in1
+vmix.out -> room.in
+room.left -> sl.in
+room.right -> sr.in
+sl.out -> spk.left
+sr.out -> spk.right

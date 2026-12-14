@@ -1,0 +1,26 @@
+room = place(absorb=0.541, glide_s=0.2, room_d=14.527, room_h=6.836, room_w=11.421, tail=0.127, x=0.98, y=3.198, seed=7) @audio
+sl = shaper(drive=1.1, seed=7) @audio
+spk = audio_out(gain=0.793, seed=7)
+sr = shaper(drive=1.1, seed=7) @audio
+v0src = to_audio(seed=7)
+v0srcn = noise(amp=0.216, kind="white", rate=20000, seed=7)
+v1p0 = filter(freq=1861.53, gain_db=-6.795, q=4.15, seed=7) @audio
+v1p1 = filter(freq=139.872, gain_db=10.994, q=2.716, type="notch", seed=7) @audio
+v1src = oscillator(amp=0.297, bandlimit=true, freq=43.447, shape="square", seed=7) @audio
+v2p1 = delay(delay_s=0.151, feedback=0.476, mix=0.161, seed=7) @audio
+v2p2 = filter(freq=90.953, gain_db=-7.484, q=2.765, seed=7) @audio
+v2src = oscillator(amp=0.251, bandlimit=true, freq=301.408, shape="saw", seed=7) @audio
+vmix = mix(g1=0.515, g2=0.809, g3=0.712, seed=7) @audio
+v0srcn.out -> v0src.in
+v1src.out -> v1p0.in
+room.right -> sr.in
+sl.out -> spk.left
+sr.out -> spk.right
+v1p0.out -> v1p1.in
+v2src.out -> v2p1.in
+v2p1.out -> v2p2.in
+v0src.out -> vmix.in1
+v1p1.out -> vmix.in2
+v2p2.out -> vmix.in3
+vmix.out -> room.in
+room.left -> sl.in

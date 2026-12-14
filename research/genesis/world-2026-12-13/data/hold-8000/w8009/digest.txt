@@ -1,0 +1,24 @@
+m0 = noise(rate=0.389, seed=7)
+m1 = noise(rate=0.057, seed=7)
+m2 = oscillator(freq=0.655, shape="square", seed=7)
+mr3 = map_range(out_max=3, out_min=-1, seed=7)
+mr3a = to_audio(seed=7)
+sl = shaper(drive=1.1, seed=7) @audio
+spk = audio_out(gain=0.497, seed=7)
+sr = shaper(drive=1.1, seed=7) @audio
+v0p0 = delay(delay_s=0.637, feedback=0.221, mix=0.275, seed=7) @audio
+v0p1 = filter(freq=8982.504, gain_db=1.156, q=1.362, type="notch", seed=7) @audio
+v0p2 = filter(freq=1313.088, gain_db=0.917, q=0.868, seed=7) @audio
+v0src = oscillator(amp=0.292, bandlimit=true, freq=110.678, shape="square", seed=7) @audio
+vmix = mix(g1=0.909, seed=7) @audio
+v0src.out -> v0p0.in
+v0p0.out -> v0p1.in
+sl.out -> spk.left
+sr.out -> spk.right
+v0p1.out -> v0p2.in
+m1.out -> mr3.in
+mr3.out -> mr3a.in
+mr3a.out -> v0p2.cutoff_mod
+v0p2.out -> vmix.in1
+vmix.out -> sl.in
+vmix.out -> sr.in

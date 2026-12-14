@@ -1,0 +1,54 @@
+m0 = envelope(attack_s=0.001, decay_s=0.35, release_s=0.122, sustain=0.493, seed=7)
+m0c = chance(length_s=0.038, min_gap_s=0.05, probability=0.695, rate_hz=0.836, seed=7)
+m1 = oscillator(freq=4.819, shape="triangle", seed=7)
+mr15 = map_range(out_max=3, out_min=-1, seed=7)
+mr15a = to_audio(seed=7)
+mr24 = map_range(out_max=4, out_min=-4, seed=7)
+mr24a = to_audio(seed=7)
+mr5 = map_range(out_max=3, out_min=-1, seed=7)
+mr5a = to_audio(seed=7)
+mr9 = map_range(out_max=0.5, out_min=-0.5, seed=7)
+mr9a = to_audio(seed=7)
+room = place(absorb=0.737, glide_s=0.2, room_d=22.703, room_h=5.298, room_w=15.761, tail=0.664, x=1.52, y=2.822, seed=7) @audio
+sl = shaper(drive=1.1, seed=7) @audio
+spk = audio_out(gain=0.537, seed=7)
+sr = shaper(drive=1.1, seed=7) @audio
+v0p0 = delay(delay_s=0.03, feedback=0.426, mix=0.311, seed=7) @audio
+v0p1 = delay(delay_s=0.261, feedback=0.298, mix=0.428, seed=7) @audio
+v0p2 = filter(freq=1636.36, gain_db=5.367, q=5.679, seed=7) @audio
+v0src = to_audio(seed=7)
+v0srcn = noise(amp=0.166, kind="white", rate=20000, seed=7)
+v1p0 = filter(freq=587.22, gain_db=10.444, q=4.537, type="peak", seed=7) @audio
+v1p1 = filter(freq=336.931, gain_db=2.012, q=6.146, type="highpass", seed=7) @audio
+v1src = oscillator(amp=0.281, bandlimit=true, freq=40.415, shape="triangle", seed=7) @audio
+v2p0 = filter(freq=264.845, gain_db=-10.639, q=0.594, type="highpass", seed=7) @audio
+v2src = oscillator(amp=0.251, bandlimit=true, freq=192.305, shape="triangle", seed=7) @audio
+vmix = mix(g1=0.895, g2=0.753, g3=0.414, seed=7) @audio
+m0c.gate -> m0.gate
+v0srcn.out -> v0src.in
+m1.out -> mr9.in
+mr9.out -> mr9a.in
+mr9a.out -> v1src.freq_mod
+v1src.out -> v1p0.in
+v1p0.out -> v1p1.in
+m0.out -> mr15.in
+mr15.out -> mr15a.in
+mr15a.out -> v1p1.cutoff_mod
+v2src.out -> v2p0.in
+v0src.out -> v0p0.in
+v0p2.out -> vmix.in1
+v1p1.out -> vmix.in2
+v2p0.out -> vmix.in3
+vmix.out -> room.in
+m1.out -> mr24.in
+mr24.out -> mr24a.in
+mr24a.out -> room.x
+room.left -> sl.in
+room.right -> sr.in
+v0p0.out -> v0p1.in
+sl.out -> spk.left
+sr.out -> spk.right
+v0p1.out -> v0p2.in
+m1.out -> mr5.in
+mr5.out -> mr5a.in
+mr5a.out -> v0p2.cutoff_mod

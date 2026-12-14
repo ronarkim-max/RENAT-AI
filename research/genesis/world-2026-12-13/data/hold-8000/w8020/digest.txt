@@ -1,0 +1,42 @@
+m0 = noise(rate=0.072, seed=7)
+m1 = oscillator(freq=0.043, shape="saw", seed=7)
+mr0 = map_range(out_max=0.5, out_min=-0.5, seed=7)
+mr0a = to_audio(seed=7)
+mr11 = map_range(out_max=3, out_min=-1, seed=7)
+mr11a = to_audio(seed=7)
+mr18 = map_range(out_max=4, out_min=-4, seed=7)
+mr18a = to_audio(seed=7)
+mr4 = map_range(seed=7)
+mr4a = to_audio(seed=7)
+room = place(absorb=0.442, glide_s=0.2, room_d=4.85, room_h=4.205, room_w=17.202, tail=0.378, x=2.082, y=3.831, seed=7) @audio
+sl = shaper(drive=1.1, seed=7) @audio
+spk = audio_out(gain=0.721, seed=7)
+sr = shaper(drive=1.1, seed=7) @audio
+v0p0 = math(seed=7) @audio
+v0src = oscillator(amp=0.424, bandlimit=true, freq=55.04, shape="triangle", seed=7) @audio
+v1p0 = delay(delay_s=0.248, feedback=0.414, mix=0.116, seed=7) @audio
+v1p1 = filter(freq=3047.715, gain_db=8.588, q=2.388, type="peak", seed=7) @audio
+v1src = oscillator(amp=0.44, bandlimit=true, freq=660.399, shape="saw", seed=7) @audio
+vmix = mix(g1=0.598, g2=0.567, seed=7) @audio
+m0.out -> mr0.in
+v1p0.out -> v1p1.in
+m0.out -> mr11.in
+mr11.out -> mr11a.in
+mr11a.out -> v1p1.cutoff_mod
+v0p0.out -> vmix.in1
+v1p1.out -> vmix.in2
+vmix.out -> room.in
+m0.out -> mr18.in
+mr0.out -> mr0a.in
+mr18.out -> mr18a.in
+mr18a.out -> room.x
+room.left -> sl.in
+room.right -> sr.in
+sl.out -> spk.left
+sr.out -> spk.right
+mr0a.out -> v0src.freq_mod
+m1.out -> mr4.in
+mr4.out -> mr4a.in
+v0src.out -> v0p0.a
+mr4a.out -> v0p0.b
+v1src.out -> v1p0.in

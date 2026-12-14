@@ -1,0 +1,6 @@
+{"id": "8028:level_moves", "instruction": "Make the loudness move more over time (stronger swells and dips), keeping the overall loudness within about 2 dB."}
+{"id": "8028:steadier", "instruction": "Make the loudness steadier over time (smaller swells and dips), keeping the overall loudness within about 2 dB."}
+{"id": "8028:brighter", "instruction": "Make it brighter, keeping the overall loudness within about 1 dB."}
+{"id": "8028:darker", "instruction": "Make it darker, keeping the overall loudness within about 1 dB."}
+{"id": "8028:wider", "instruction": "Make the stereo image wider, keeping the overall loudness within about 1 dB."}
+{"id": "8028:rising_brightness", "instruction": "Make the brightness rise over the course of the piece, keeping the overall loudness within about 2 dB."}

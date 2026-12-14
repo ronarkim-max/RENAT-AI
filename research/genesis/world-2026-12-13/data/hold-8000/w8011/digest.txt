@@ -1,0 +1,26 @@
+sl = shaper(drive=1.1, seed=7) @audio
+spk = audio_out(gain=0.44, seed=7)
+sr = shaper(drive=1.1, seed=7) @audio
+v0src = oscillator(amp=0.267, bandlimit=true, freq=779.571, seed=7) @audio
+v1p0 = shaper(drive=3.783, level=0.45, mode="hard", seed=7) @audio
+v1p1 = filter(freq=144.986, gain_db=-4.304, q=0.57, type="peak", seed=7) @audio
+v1p2 = filter(freq=92.287, gain_db=0.033, q=5.055, type="bandpass", seed=7) @audio
+v1src = oscillator(amp=0.174, bandlimit=true, freq=110.712, shape="triangle", seed=7) @audio
+v2p0 = delay(delay_s=0.047, feedback=0.779, mix=0.619, seed=7) @audio
+v2p1 = shaper(drive=3.654, level=0.553, seed=7) @audio
+v2p2 = delay(delay_s=0.53, feedback=0.417, mix=0.621, seed=7) @audio
+v2src = oscillator(amp=0.478, bandlimit=true, freq=678.965, shape="square", seed=7) @audio
+vmix = mix(g1=0.712, g2=0.539, g3=0.613, seed=7) @audio
+v1src.out -> v1p0.in
+v1p0.out -> v1p1.in
+vmix.out -> sr.in
+sl.out -> spk.left
+sr.out -> spk.right
+v1p1.out -> v1p2.in
+v2src.out -> v2p0.in
+v2p0.out -> v2p1.in
+v2p1.out -> v2p2.in
+v0src.out -> vmix.in1
+v1p2.out -> vmix.in2
+v2p2.out -> vmix.in3
+vmix.out -> sl.in

@@ -1,0 +1,51 @@
+m0 = noise(rate=0.25, seed=7)
+m1 = envelope(attack_s=0.022, decay_s=0.334, release_s=0.119, sustain=0.165, seed=7)
+m1c = chance(length_s=0.151, min_gap_s=0.05, probability=0.848, rate_hz=0.972, seed=7)
+m2 = envelope(attack_s=0.015, decay_s=0.051, release_s=0.435, sustain=0.377, seed=7)
+m2c = chance(length_s=0.107, min_gap_s=0.05, probability=0.89, rate_hz=0.376, seed=7)
+mr13 = map_range(seed=7)
+mr13a = to_audio(seed=7)
+mr18 = map_range(out_max=0.5, out_min=-0.5, seed=7)
+mr18a = to_audio(seed=7)
+mr4 = map_range(out_max=0.5, out_min=-0.5, seed=7)
+mr4a = to_audio(seed=7)
+mr8 = map_range(seed=7)
+mr8a = to_audio(seed=7)
+sl = shaper(drive=1.1, seed=7) @audio
+spk = audio_out(gain=0.54, seed=7)
+sr = shaper(drive=1.1, seed=7) @audio
+v0p0 = delay(delay_s=0.651, feedback=0.207, mix=0.561, seed=7) @audio
+v0src = to_audio(seed=7)
+v0srcn = noise(amp=0.253, kind="white", rate=20000, seed=7)
+v1p0 = math(seed=7) @audio
+v1p1 = math(seed=7) @audio
+v1src = oscillator(amp=0.376, bandlimit=true, freq=700.469, shape="square", seed=7) @audio
+v2p0 = delay(delay_s=0.042, feedback=0.064, mix=0.372, seed=7) @audio
+v2src = oscillator(amp=0.468, bandlimit=true, freq=1085.523, shape="square", seed=7) @audio
+vmix = mix(g1=0.801, g2=0.651, g3=0.901, seed=7) @audio
+m1c.gate -> m1.gate
+m2c.gate -> m2.gate
+mr8.out -> mr8a.in
+v1src.out -> v1p0.a
+mr8a.out -> v1p0.b
+m2.out -> mr13.in
+mr13.out -> mr13a.in
+v1p0.out -> v1p1.a
+mr13a.out -> v1p1.b
+m2.out -> mr18.in
+v0srcn.out -> v0src.in
+mr18.out -> mr18a.in
+mr18a.out -> v2src.freq_mod
+v2src.out -> v2p0.in
+v0p0.out -> vmix.in1
+v1p1.out -> vmix.in2
+v2p0.out -> vmix.in3
+vmix.out -> sl.in
+vmix.out -> sr.in
+sl.out -> spk.left
+sr.out -> spk.right
+v0src.out -> v0p0.in
+m2.out -> mr4.in
+mr4.out -> mr4a.in
+mr4a.out -> v1src.freq_mod
+m2.out -> mr8.in

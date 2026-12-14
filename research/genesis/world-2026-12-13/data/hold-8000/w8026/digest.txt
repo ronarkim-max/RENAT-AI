@@ -1,0 +1,33 @@
+m0 = envelope(attack_s=0.008, decay_s=0.097, release_s=0.227, sustain=0.678, seed=7)
+m0c = chance(length_s=0.148, min_gap_s=0.05, probability=0.899, rate_hz=1.123, seed=7)
+m1 = noise(rate=3.106, seed=7)
+m2 = noise(rate=1.055, seed=7)
+mr1 = map_range(out_max=0.5, out_min=-0.5, seed=7)
+mr10 = map_range(out_max=4, out_min=-4, seed=7)
+mr10a = to_audio(seed=7)
+mr1a = to_audio(seed=7)
+room = place(absorb=0.221, glide_s=0.2, room_d=23.267, room_h=6.288, room_w=19.892, tail=1.488, x=2.887, y=1.692, seed=7) @audio
+sl = shaper(drive=1.1, seed=7) @audio
+spk = audio_out(gain=0.593, seed=7)
+sr = shaper(drive=1.1, seed=7) @audio
+v0src = oscillator(amp=0.209, bandlimit=true, freq=77.23, shape="square", seed=7) @audio
+v1p1 = shaper(drive=4.857, level=0.861, seed=7) @audio
+v1p2 = shaper(drive=0.603, level=0.933, mode="hard", seed=7) @audio
+v1src = oscillator(amp=0.219, bandlimit=true, freq=107.621, shape="saw", seed=7) @audio
+vmix = mix(g1=0.814, g2=0.605, seed=7) @audio
+m0c.gate -> m0.gate
+m0.out -> mr10.in
+mr10.out -> mr10a.in
+mr10a.out -> room.x
+room.left -> sl.in
+room.right -> sr.in
+sl.out -> spk.left
+sr.out -> spk.right
+m0.out -> mr1.in
+mr1.out -> mr1a.in
+mr1a.out -> v0src.freq_mod
+v1src.out -> v1p1.in
+v1p1.out -> v1p2.in
+v0src.out -> vmix.in1
+v1p2.out -> vmix.in2
+vmix.out -> room.in

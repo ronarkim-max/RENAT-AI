@@ -1,0 +1,67 @@
+m0 = envelope(attack_s=0.155, decay_s=0.088, release_s=0.709, sustain=0.644, seed=7)
+m0c = chance(length_s=0.379, min_gap_s=0.05, probability=0.422, rate_hz=4.063, seed=7)
+m1 = noise(rate=1.179, seed=7)
+mr1 = map_range(out_max=0.5, out_min=-0.5, seed=7)
+mr11 = map_range(out_max=3, out_min=-1, seed=7)
+mr11a = to_audio(seed=7)
+mr16 = map_range(out_max=3, out_min=-1, seed=7)
+mr16a = to_audio(seed=7)
+mr1a = to_audio(seed=7)
+mr20 = map_range(seed=7)
+mr20a = to_audio(seed=7)
+mr26 = map_range(out_max=3, out_min=-1, seed=7)
+mr26a = to_audio(seed=7)
+mr32 = map_range(out_max=3, out_min=-1, seed=7)
+mr32a = to_audio(seed=7)
+mr6 = map_range(out_max=3, out_min=-1, seed=7)
+mr6a = to_audio(seed=7)
+sl = shaper(drive=1.1, seed=7) @audio
+spk = audio_out(gain=0.447, seed=7)
+sr = shaper(drive=1.1, seed=7) @audio
+v0p0 = filter(freq=144.88, gain_db=-9.5, q=2.734, type="notch", seed=7) @audio
+v0p1 = filter(freq=1663.454, gain_db=5.911, q=0.674, type="notch", seed=7) @audio
+v0p2 = filter(freq=3221.055, gain_db=-5.758, q=2.135, type="notch", seed=7) @audio
+v0src = oscillator(amp=0.195, bandlimit=true, freq=320.658, shape="square", seed=7) @audio
+v1p0 = math(seed=7) @audio
+v1p1 = filter(freq=2076.954, gain_db=-3.882, q=6.179, type="peak", seed=7) @audio
+v1p2 = shaper(drive=2.038, level=0.494, mode="fold", seed=7) @audio
+v1src = oscillator(amp=0.27, bandlimit=true, freq=175.881, seed=7) @audio
+v2p0 = filter(freq=1365.573, gain_db=-0.318, q=2.506, type="peak", seed=7) @audio
+v2src = oscillator(amp=0.327, bandlimit=true, freq=42.185, seed=7) @audio
+vmix = mix(g1=0.819, g2=0.897, g3=0.488, seed=7) @audio
+m0c.gate -> m0.gate
+v0p0.out -> v0p1.in
+m0.out -> mr11.in
+mr11.out -> mr11a.in
+mr11a.out -> v0p1.cutoff_mod
+v0p1.out -> v0p2.in
+m0.out -> mr16.in
+mr16.out -> mr16a.in
+mr16a.out -> v0p2.cutoff_mod
+m1.out -> mr1.in
+m1.out -> mr20.in
+mr20.out -> mr20a.in
+v1src.out -> v1p0.a
+mr20a.out -> v1p0.b
+v1p0.out -> v1p1.in
+m0.out -> mr26.in
+mr26.out -> mr26a.in
+mr26a.out -> v1p1.cutoff_mod
+mr1.out -> mr1a.in
+v1p1.out -> v1p2.in
+v2src.out -> v2p0.in
+m1.out -> mr32.in
+mr32.out -> mr32a.in
+mr32a.out -> v2p0.cutoff_mod
+v0p2.out -> vmix.in1
+v1p2.out -> vmix.in2
+v2p0.out -> vmix.in3
+vmix.out -> sl.in
+mr1a.out -> v0src.freq_mod
+vmix.out -> sr.in
+sl.out -> spk.left
+sr.out -> spk.right
+v0src.out -> v0p0.in
+m0.out -> mr6.in
+mr6.out -> mr6a.in
+mr6a.out -> v0p0.cutoff_mod

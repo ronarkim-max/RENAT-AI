@@ -1,0 +1,19 @@
+m0 = noise(rate=0.106, seed=7)
+m1 = envelope(attack_s=0.012, decay_s=0.085, release_s=0.229, sustain=0.724, seed=7)
+m1c = chance(length_s=0.073, min_gap_s=0.05, probability=0.615, rate_hz=4.164, seed=7)
+m2 = noise(rate=2.155, seed=7)
+room = place(absorb=0.118, glide_s=0.2, room_d=22.655, room_h=5.403, room_w=5.112, tail=0.348, x=1.094, y=3.651, seed=7) @audio
+sl = shaper(drive=1.1, seed=7) @audio
+spk = audio_out(gain=0.526, seed=7)
+sr = shaper(drive=1.1, seed=7) @audio
+v0p1 = shaper(drive=0.874, level=0.496, mode="fold", seed=7) @audio
+v0src = oscillator(amp=0.39, bandlimit=true, freq=56.714, seed=7) @audio
+vmix = mix(g1=0.951, seed=7) @audio
+m1c.gate -> m1.gate
+v0src.out -> v0p1.in
+v0p1.out -> vmix.in1
+vmix.out -> room.in
+room.left -> sl.in
+room.right -> sr.in
+sl.out -> spk.left
+sr.out -> spk.right

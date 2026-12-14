@@ -1,0 +1,14 @@
+sl = shaper(drive=1.1, seed=7) @audio
+spk = audio_out(gain=0.789, seed=7)
+sr = shaper(drive=1.1, seed=7) @audio
+v0p0 = filter(freq=115.088, gain_db=-7.466, q=7.66, type="highpass", seed=7) @audio
+v0p1 = filter(freq=1934.205, gain_db=1.877, q=4.332, type="highpass", seed=7) @audio
+v0src = oscillator(amp=0.351, bandlimit=true, freq=65.871, seed=7) @audio
+vmix = mix(g1=0.552, seed=7) @audio
+v0src.out -> v0p0.in
+v0p0.out -> v0p1.in
+v0p1.out -> vmix.in1
+vmix.out -> sl.in
+vmix.out -> sr.in
+sl.out -> spk.left
+sr.out -> spk.right

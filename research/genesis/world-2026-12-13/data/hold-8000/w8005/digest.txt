@@ -1,0 +1,33 @@
+m0 = noise(rate=0.177, seed=7)
+m1 = envelope(attack_s=0.048, decay_s=0.76, release_s=0.901, sustain=0.337, seed=7)
+m1c = chance(length_s=0.027, min_gap_s=0.05, probability=0.776, rate_hz=0.235, seed=7)
+m2 = noise(rate=0.123, seed=7)
+mr2 = map_range(out_max=3, out_min=-1, seed=7)
+mr2a = to_audio(seed=7)
+mr7 = map_range(seed=7)
+mr7a = to_audio(seed=7)
+sl = shaper(drive=1.1, seed=7) @audio
+spk = audio_out(gain=0.718, seed=7)
+sr = shaper(drive=1.1, seed=7) @audio
+v0p0 = filter(freq=222.173, gain_db=1.994, q=7.396, seed=7) @audio
+v0p1 = delay(delay_s=0.045, feedback=0.621, mix=0.584, seed=7) @audio
+v0p2 = math(seed=7) @audio
+v0src = oscillator(amp=0.242, bandlimit=true, freq=470.292, shape="square", seed=7) @audio
+v1src = oscillator(amp=0.415, bandlimit=true, freq=44.566, shape="square", seed=7) @audio
+vmix = mix(g1=0.473, g2=0.603, seed=7) @audio
+m1c.gate -> m1.gate
+v0src.out -> v0p0.in
+v0p1.out -> v0p2.a
+mr7a.out -> v0p2.b
+v0p2.out -> vmix.in1
+v1src.out -> vmix.in2
+vmix.out -> sl.in
+vmix.out -> sr.in
+sl.out -> spk.left
+sr.out -> spk.right
+m0.out -> mr2.in
+mr2.out -> mr2a.in
+mr2a.out -> v0p0.cutoff_mod
+v0p0.out -> v0p1.in
+m2.out -> mr7.in
+mr7.out -> mr7a.in
