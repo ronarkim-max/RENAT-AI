@@ -241,7 +241,7 @@ def evaluate(model, test, out, K=4, data=None):
     print(json.dumps({k: v for k, v in rep.items() if k != "items"}))
 
 
-if __name__ == "__main__" and sys.argv[1] != "loop":
+if __name__ == "__main__" and sys.argv[1] not in ("loop", "llmtasks", "llmscore"):
     ap = argparse.ArgumentParser(); ap.add_argument("cmd"); ap.add_argument("a"); ap.add_argument("b"); ap.add_argument("c", nargs="?")
     ap.add_argument("--arch", default="R"); ap.add_argument("--epochs", type=int, default=20); ap.add_argument("--K", type=int, default=4)
     ap.add_argument("--data", default="var/rec-all.jsonl"); a = ap.parse_args()
@@ -300,3 +300,64 @@ def closed_loop(model, test, out, steps=3):
 
 if __name__ == "__main__" and sys.argv[1] == "loop":
     closed_loop(sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5]) if len(sys.argv) > 5 else 3)
+
+
+FEAT_TXT = {"bright_hz": ("brightness (spectral centroid)", "Hz"), "level_range_db": ("loudness movement over time (level range)", "dB"),
+            "lr_corr": ("stereo correlation (1 = mono, lower = wider)", ""), "events_per_s": ("event density", "events/s")}
+
+
+def make_llm_tasks(test, act_root, out_root):
+    """The same REC-2 goals as obs-edit task dirs (Act digest + instruction with the measured state and the target)."""
+    T = json.load(open(test)); by = {}
+    for t in T:
+        by.setdefault(t["seed"], []).append(t)
+    for sd, ts in by.items():
+        od = Path(out_root) / f"w{sd}"; od.mkdir(parents=True, exist_ok=True)
+        shutil.copy(Path(act_root) / f"w{sd}" / "digest.txt", od / "digest.txt")
+        lines = []
+        for ti, t in enumerate(ts):
+            parts = []
+            for f, tgt in t["goal"].items():
+                nm, u = FEAT_TXT[f]
+                parts.append(f"{nm} from {t['base'][f]:.3g}{(' ' + u) if u else ''} to about {tgt:.3g}{(' ' + u) if u else ''}")
+            ins = ("Measured now: loudness %.1f dB. Change " % t["base"]["level_db"]) + " and ".join(parts) + \
+                  ", keeping overall loudness within 2 dB. Change exactly one parameter."
+            lines.append(json.dumps({"id": f"{sd}:{ti}", "instruction": ins}))
+        (od / "tasks.jsonl").write_text("\n".join(lines) + "\n")
+
+
+def score_llm(test, tmpl):
+    import wm2_data as D
+    import wm2_plan as PL
+    T = json.load(open(test)); by = {}
+    for i, t in enumerate(T):
+        by.setdefault(t["seed"], []).append(t)
+    items = {}
+    for sd, ts in by.items():
+        f = Path(tmpl.replace("{seed}", str(sd)))
+        if not f.exists():
+            continue
+        rows = {r["id"]: r for r in json.load(open(f))["rows"]}
+        d = tempfile.mkdtemp(prefix="rec2l-")
+        try:
+            w, g, ctrls = PL.make_work(sd, d)
+            ops_l, idx = [], []
+            for ti, t in enumerate(ts):
+                r = rows.get(f"{sd}:{ti}")
+                if r and r.get("ops"):
+                    ops_l.append(r["ops"][:1]); idx.append(ti)
+                else:
+                    items[f"{sd}:{ti}"] = False
+            S = D.render_many(w, ops_l) if ops_l else []
+            for ti, s in zip(idx, S):
+                items[f"{sd}:{ti}"] = ok_goal(s, ts[ti]["base"], ts[ti]["goal"])
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+    print(json.dumps({"n": len(items), "success": sum(items.values())}))
+    return items
+
+
+if __name__ == "__main__" and sys.argv[1] == "llmtasks":
+    make_llm_tasks(sys.argv[2], sys.argv[3], sys.argv[4])
+if __name__ == "__main__" and sys.argv[1] == "llmscore":
+    it = score_llm(sys.argv[2], sys.argv[3]); Path(sys.argv[4]).write_text(json.dumps(it))
