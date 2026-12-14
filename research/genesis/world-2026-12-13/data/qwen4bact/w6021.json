@@ -1,0 +1,143 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6021:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "attack_s",
+     "value": 0.05
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "decay_s",
+     "value": 0.5
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "release_s",
+     "value": 0.2
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "sustain",
+     "value": 0.5
+    }
+   ],
+   "error": null,
+   "s": 4.75,
+   "prompt_tokens": 696,
+   "completion_tokens": 122
+  },
+  {
+   "id": "6021:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "decay_s",
+     "value": 0.1
+    }
+   ],
+   "error": null,
+   "s": 0.79,
+   "prompt_tokens": 696,
+   "completion_tokens": 34
+  },
+  {
+   "id": "6021:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p1",
+     "param": "gain_db",
+     "value": "-4.432"
+    },
+    {
+     "op": "setParam",
+     "node": "v0p2",
+     "param": "level",
+     "value": "0.822"
+    }
+   ],
+   "error": null,
+   "s": 1.29,
+   "prompt_tokens": 684,
+   "completion_tokens": 70
+  },
+  {
+   "id": "6021:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p1",
+     "param": "gain_db",
+     "value": "-14.432"
+    },
+    {
+     "op": "setParam",
+     "node": "v0p2",
+     "param": "level",
+     "value": "0.311"
+    }
+   ],
+   "error": null,
+   "s": 1.29,
+   "prompt_tokens": 684,
+   "completion_tokens": 71
+  },
+  {
+   "id": "6021:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_w",
+     "value": "13.2"
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_h",
+     "value": "7.2"
+    }
+   ],
+   "error": null,
+   "s": 1.19,
+   "prompt_tokens": 686,
+   "completion_tokens": 62
+  },
+  {
+   "id": "6021:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "mr7",
+     "param": "out_min",
+     "value": -4
+    },
+    {
+     "op": "setParam",
+     "node": "mr7",
+     "param": "out_max",
+     "value": 4
+    }
+   ],
+   "error": null,
+   "s": 1.14,
+   "prompt_tokens": 691,
+   "completion_tokens": 59
+  }
+ ]
+}

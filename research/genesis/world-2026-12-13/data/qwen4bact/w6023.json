@@ -1,0 +1,131 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6023:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "attack_s",
+     "value": "0.001"
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "decay_s",
+     "value": "0.5"
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "release_s",
+     "value": "0.2"
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "attack_s",
+     "value": "0.001"
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "decay_s",
+     "value": "0.5"
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "release_s",
+     "value": "0.2"
+    }
+   ],
+   "error": null,
+   "s": 4.84,
+   "prompt_tokens": 483,
+   "completion_tokens": 183
+  },
+  {
+   "id": "6023:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "vmix",
+     "param": "g1",
+     "value": "0.582"
+    }
+   ],
+   "error": null,
+   "s": 0.81,
+   "prompt_tokens": 483,
+   "completion_tokens": 36
+  },
+  {
+   "id": "6023:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.507
+    }
+   ],
+   "error": null,
+   "s": 0.71,
+   "prompt_tokens": 471,
+   "completion_tokens": 35
+  },
+  {
+   "id": "6023:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": "0.397"
+    }
+   ],
+   "error": null,
+   "s": 0.75,
+   "prompt_tokens": 471,
+   "completion_tokens": 35
+  },
+  {
+   "id": "6023:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.503
+    }
+   ],
+   "error": null,
+   "s": 0.76,
+   "prompt_tokens": 473,
+   "completion_tokens": 35
+  },
+  {
+   "id": "6023:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.5
+    }
+   ],
+   "error": null,
+   "s": 0.73,
+   "prompt_tokens": 478,
+   "completion_tokens": 33
+  }
+ ]
+}

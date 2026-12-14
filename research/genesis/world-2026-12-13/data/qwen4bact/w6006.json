@@ -1,0 +1,137 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6006:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "decay_s",
+     "value": 0.8
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "release_s",
+     "value": 2.5
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "sustain",
+     "value": 0.2
+    }
+   ],
+   "error": null,
+   "s": 3.73,
+   "prompt_tokens": 589,
+   "completion_tokens": 92
+  },
+  {
+   "id": "6006:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "decay_s",
+     "value": 0.2
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "release_s",
+     "value": 0.8
+    }
+   ],
+   "error": null,
+   "s": 1.24,
+   "prompt_tokens": 589,
+   "completion_tokens": 63
+  },
+  {
+   "id": "6006:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p2",
+     "param": "gain_db",
+     "value": "-1.537"
+    }
+   ],
+   "error": null,
+   "s": 0.79,
+   "prompt_tokens": 577,
+   "completion_tokens": 38
+  },
+  {
+   "id": "6006:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "level",
+     "value": 0.4
+    },
+    {
+     "op": "setParam",
+     "node": "v0p1",
+     "param": "level",
+     "value": 0.3
+    },
+    {
+     "op": "setParam",
+     "node": "v0p2",
+     "param": "gain_db",
+     "value": -5.5
+    }
+   ],
+   "error": null,
+   "s": 1.69,
+   "prompt_tokens": 577,
+   "completion_tokens": 96
+  },
+  {
+   "id": "6006:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.705
+    }
+   ],
+   "error": null,
+   "s": 0.77,
+   "prompt_tokens": 579,
+   "completion_tokens": 35
+  },
+  {
+   "id": "6006:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "decay_s",
+     "value": "0.02"
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "release_s",
+     "value": "0.02"
+    }
+   ],
+   "error": null,
+   "s": 1.24,
+   "prompt_tokens": 584,
+   "completion_tokens": 65
+  }
+ ]
+}

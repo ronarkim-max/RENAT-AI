@@ -1,0 +1,149 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6000:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v1p0",
+     "param": "drive",
+     "value": 2.5
+    },
+    {
+     "op": "setParam",
+     "node": "v1p0",
+     "param": "level",
+     "value": 0.8
+    }
+   ],
+   "error": null,
+   "s": 4.13,
+   "prompt_tokens": 655,
+   "completion_tokens": 65
+  },
+  {
+   "id": "6000:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 0.8
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 0.8
+    }
+   ],
+   "error": null,
+   "s": 1.18,
+   "prompt_tokens": 655,
+   "completion_tokens": 59
+  },
+  {
+   "id": "6000:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.516
+    }
+   ],
+   "error": null,
+   "s": 0.76,
+   "prompt_tokens": 643,
+   "completion_tokens": 35
+  },
+  {
+   "id": "6000:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.433
+    }
+   ],
+   "error": null,
+   "s": 0.74,
+   "prompt_tokens": 643,
+   "completion_tokens": 35
+  },
+  {
+   "id": "6000:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_w",
+     "value": 25.0
+    },
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.52
+    }
+   ],
+   "error": null,
+   "s": 1.22,
+   "prompt_tokens": 645,
+   "completion_tokens": 63
+  },
+  {
+   "id": "6000:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "mr0",
+     "param": "out_min",
+     "value": -0.5
+    },
+    {
+     "op": "setParam",
+     "node": "mr0",
+     "param": "out_max",
+     "value": 0.5
+    },
+    {
+     "op": "setParam",
+     "node": "mr4",
+     "param": "out_min",
+     "value": -0.5
+    },
+    {
+     "op": "setParam",
+     "node": "mr4",
+     "param": "out_max",
+     "value": 0.5
+    },
+    {
+     "op": "setParam",
+     "node": "mr12",
+     "param": "out_min",
+     "value": -4
+    },
+    {
+     "op": "setParam",
+     "node": "mr12",
+     "param": "out_max",
+     "value": 4
+    }
+   ],
+   "error": null,
+   "s": 3.03,
+   "prompt_tokens": 650,
+   "completion_tokens": 177
+  }
+ ]
+}

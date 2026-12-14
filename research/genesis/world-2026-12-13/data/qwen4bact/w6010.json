@@ -1,0 +1,125 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6010:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v2p0",
+     "param": "feedback",
+     "value": 0.85
+    },
+    {
+     "op": "setParam",
+     "node": "v2p0",
+     "param": "delay_s",
+     "value": 1.2
+    }
+   ],
+   "error": null,
+   "s": 4.57,
+   "prompt_tokens": 826,
+   "completion_tokens": 67
+  },
+  {
+   "id": "6010:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "vmix",
+     "param": "g1",
+     "value": 0.906
+    },
+    {
+     "op": "setParam",
+     "node": "vmix",
+     "param": "g2",
+     "value": 0.6
+    },
+    {
+     "op": "setParam",
+     "node": "vmix",
+     "param": "g3",
+     "value": 0.513
+    }
+   ],
+   "error": null,
+   "s": 1.75,
+   "prompt_tokens": 826,
+   "completion_tokens": 96
+  },
+  {
+   "id": "6010:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.631
+    }
+   ],
+   "error": null,
+   "s": 0.75,
+   "prompt_tokens": 814,
+   "completion_tokens": 35
+  },
+  {
+   "id": "6010:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.521
+    }
+   ],
+   "error": null,
+   "s": 0.74,
+   "prompt_tokens": 814,
+   "completion_tokens": 35
+  },
+  {
+   "id": "6010:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_w",
+     "value": 15.0
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_h",
+     "value": 10.0
+    }
+   ],
+   "error": null,
+   "s": 1.2,
+   "prompt_tokens": 816,
+   "completion_tokens": 63
+  },
+  {
+   "id": "6010:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.621
+    }
+   ],
+   "error": null,
+   "s": 0.77,
+   "prompt_tokens": 821,
+   "completion_tokens": 35
+  }
+ ]
+}

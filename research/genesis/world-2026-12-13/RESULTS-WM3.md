@@ -35,3 +35,7 @@ Test set: 30 unseen procedural works × 6 intents = 180 items. Each answer is sc
 | **Architecture fit** | Numbers as text tokens; graph causality as a linear sequence | The GNN representation must be **fused in latent space** (GNN encoder → language-model soft-token projector, LLaVA/C2C style). Tool calling is not the end state |
 
 WM-3b (running): Act representation + parsimonious labels, 300 new works, students Qwen-4B and Gemma-4-E4B (if QLoRA fits in 6 GB). Test = the same 180 items in Act form (`var/wm3-test-act`), reporting success / solvable.
+
+## Additional baseline: Qwen3.5-4B base with Act input (12-14)
+- The same 30 works and 180 intents. Success 1/180 (0.6%), mean normalized gain −0.021.
+- Gemma base with Act input reached 4/180, so the Act representation alone gives the base models almost no edit success. This is the comparison point for whether the WM-3b student (trained on Act) actually learned anything.

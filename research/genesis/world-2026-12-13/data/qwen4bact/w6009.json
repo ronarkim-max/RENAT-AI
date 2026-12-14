@@ -1,0 +1,161 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6009:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "attack_s",
+     "value": 0.5
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "decay_s",
+     "value": 1.0
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "release_s",
+     "value": 2.0
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "sustain",
+     "value": 0.1
+    }
+   ],
+   "error": null,
+   "s": 3.86,
+   "prompt_tokens": 547,
+   "completion_tokens": 121
+  },
+  {
+   "id": "6009:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "release_s",
+     "value": "0.5"
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "sustain",
+     "value": "0.9"
+    }
+   ],
+   "error": null,
+   "s": 1.25,
+   "prompt_tokens": 547,
+   "completion_tokens": 63
+  },
+  {
+   "id": "6009:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "gain_db",
+     "value": "17.554"
+    }
+   ],
+   "error": null,
+   "s": 0.81,
+   "prompt_tokens": 535,
+   "completion_tokens": 39
+  },
+  {
+   "id": "6009:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "gain_db",
+     "value": "16.792"
+    },
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": "0.379"
+    }
+   ],
+   "error": null,
+   "s": 1.28,
+   "prompt_tokens": 535,
+   "completion_tokens": 69
+  },
+  {
+   "id": "6009:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.76
+    }
+   ],
+   "error": null,
+   "s": 0.75,
+   "prompt_tokens": 537,
+   "completion_tokens": 34
+  },
+  {
+   "id": "6009:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "freq",
+     "value": 1128.656
+    },
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "gain_db",
+     "value": 8.772
+    },
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "q",
+     "value": 2.338
+    },
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "seed",
+     "value": 7
+    },
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.758
+    },
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "seed",
+     "value": 7
+    }
+   ],
+   "error": null,
+   "s": 3.16,
+   "prompt_tokens": 542,
+   "completion_tokens": 189
+  }
+ ]
+}

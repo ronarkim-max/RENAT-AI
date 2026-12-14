@@ -1,0 +1,131 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6016:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "attack_s",
+     "value": 0.2
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "decay_s",
+     "value": 0.5
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "release_s",
+     "value": 1.5
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "sustain",
+     "value": 0.3
+    }
+   ],
+   "error": null,
+   "s": 3.85,
+   "prompt_tokens": 560,
+   "completion_tokens": 121
+  },
+  {
+   "id": "6016:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "decay_s",
+     "value": 0.5
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "release_s",
+     "value": 0.3
+    }
+   ],
+   "error": null,
+   "s": 1.25,
+   "prompt_tokens": 560,
+   "completion_tokens": 63
+  },
+  {
+   "id": "6016:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "sl",
+     "param": "drive",
+     "value": 1.5
+    }
+   ],
+   "error": null,
+   "s": 0.7,
+   "prompt_tokens": 548,
+   "completion_tokens": 32
+  },
+  {
+   "id": "6016:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": "0.55"
+    }
+   ],
+   "error": null,
+   "s": 0.73,
+   "prompt_tokens": 548,
+   "completion_tokens": 34
+  },
+  {
+   "id": "6016:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.635
+    }
+   ],
+   "error": null,
+   "s": 0.77,
+   "prompt_tokens": 550,
+   "completion_tokens": 35
+  },
+  {
+   "id": "6016:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0src",
+     "param": "freq",
+     "value": 130.5
+    },
+    {
+     "op": "setParam",
+     "node": "v1src",
+     "param": "freq",
+     "value": 215.0
+    }
+   ],
+   "error": null,
+   "s": 1.28,
+   "prompt_tokens": 555,
+   "completion_tokens": 67
+  }
+ ]
+}

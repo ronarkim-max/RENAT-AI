@@ -1,0 +1,167 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6008:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "decay_s",
+     "value": 0.5
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "release_s",
+     "value": 0.8
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "sustain",
+     "value": 0.0
+    }
+   ],
+   "error": null,
+   "s": 3.4,
+   "prompt_tokens": 532,
+   "completion_tokens": 92
+  },
+  {
+   "id": "6008:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "decay_s",
+     "value": 0.05
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "release_s",
+     "value": 0.15
+    }
+   ],
+   "error": null,
+   "s": 1.26,
+   "prompt_tokens": 532,
+   "completion_tokens": 65
+  },
+  {
+   "id": "6008:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "gain_db",
+     "value": "-2.953"
+    },
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": "0.416"
+    }
+   ],
+   "error": null,
+   "s": 1.25,
+   "prompt_tokens": 520,
+   "completion_tokens": 68
+  },
+  {
+   "id": "6008:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "gain_db",
+     "value": "-7.953"
+    },
+    {
+     "op": "setParam",
+     "node": "v0p1",
+     "param": "level",
+     "value": "0.32"
+    },
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": "0.812"
+    }
+   ],
+   "error": null,
+   "s": 1.74,
+   "prompt_tokens": 520,
+   "completion_tokens": 99
+  },
+  {
+   "id": "6008:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.415
+    }
+   ],
+   "error": null,
+   "s": 0.77,
+   "prompt_tokens": 522,
+   "completion_tokens": 35
+  },
+  {
+   "id": "6008:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "freq",
+     "value": 1413.417
+    },
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "gain_db",
+     "value": -3.953
+    },
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "q",
+     "value": 1.333
+    },
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "type",
+     "value": "peak"
+    },
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "seed",
+     "value": 7
+    },
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "out",
+     "value": "v0p0.out"
+    }
+   ],
+   "error": null,
+   "s": 3.29,
+   "prompt_tokens": 527,
+   "completion_tokens": 193
+  }
+ ]
+}

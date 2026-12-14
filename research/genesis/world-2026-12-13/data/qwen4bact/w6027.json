@@ -1,0 +1,161 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6027:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "tail",
+     "value": 0.85
+    }
+   ],
+   "error": null,
+   "s": 2.06,
+   "prompt_tokens": 399,
+   "completion_tokens": 33
+  },
+  {
+   "id": "6027:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "glide_s",
+     "value": 0.05
+    }
+   ],
+   "error": null,
+   "s": 0.81,
+   "prompt_tokens": 399,
+   "completion_tokens": 35
+  },
+  {
+   "id": "6027:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_h",
+     "value": "7.015"
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_w",
+     "value": "15.043"
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_d",
+     "value": "19.128"
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "tail",
+     "value": "0.215"
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "glide_s",
+     "value": "0.218"
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "absorb",
+     "value": "0.618"
+    }
+   ],
+   "error": null,
+   "s": 3.12,
+   "prompt_tokens": 387,
+   "completion_tokens": 187
+  },
+  {
+   "id": "6027:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "absorb",
+     "value": 0.85
+    }
+   ],
+   "error": null,
+   "s": 0.71,
+   "prompt_tokens": 387,
+   "completion_tokens": 34
+  },
+  {
+   "id": "6027:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_w",
+     "value": 16.682
+    }
+   ],
+   "error": null,
+   "s": 0.79,
+   "prompt_tokens": 389,
+   "completion_tokens": 36
+  },
+  {
+   "id": "6027:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_h",
+     "value": "6.863"
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_w",
+     "value": "14.682"
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_d",
+     "value": "18.562"
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "tail",
+     "value": "0.202"
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "glide_s",
+     "value": "0.2"
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "absorb",
+     "value": "0.632"
+    }
+   ],
+   "error": null,
+   "s": 3.18,
+   "prompt_tokens": 394,
+   "completion_tokens": 185
+  }
+ ]
+}

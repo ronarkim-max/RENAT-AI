@@ -1,0 +1,155 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6019:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "decay_s",
+     "value": "2.5"
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "release_s",
+     "value": "0.3"
+    }
+   ],
+   "error": null,
+   "s": 2.95,
+   "prompt_tokens": 534,
+   "completion_tokens": 63
+  },
+  {
+   "id": "6019:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "decay_s",
+     "value": "0.5"
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "release_s",
+     "value": "0.5"
+    }
+   ],
+   "error": null,
+   "s": 1.23,
+   "prompt_tokens": 534,
+   "completion_tokens": 63
+  },
+  {
+   "id": "6019:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "mr4",
+     "param": "out_min",
+     "value": -3
+    },
+    {
+     "op": "setParam",
+     "node": "mr4",
+     "param": "out_max",
+     "value": 5
+    }
+   ],
+   "error": null,
+   "s": 1.12,
+   "prompt_tokens": 522,
+   "completion_tokens": 59
+  },
+  {
+   "id": "6019:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "sustain",
+     "value": 0.144
+    },
+    {
+     "op": "setParam",
+     "node": "mr4",
+     "param": "out_min",
+     "value": -4.0
+    },
+    {
+     "op": "setParam",
+     "node": "mr4",
+     "param": "out_max",
+     "value": 4.0
+    }
+   ],
+   "error": null,
+   "s": 1.65,
+   "prompt_tokens": 522,
+   "completion_tokens": 94
+  },
+  {
+   "id": "6019:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.65
+    },
+    {
+     "op": "setParam",
+     "node": "sr",
+     "param": "drive",
+     "value": 1.2
+    }
+   ],
+   "error": null,
+   "s": 1.19,
+   "prompt_tokens": 524,
+   "completion_tokens": 61
+  },
+  {
+   "id": "6019:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "decay_s",
+     "value": "0.04"
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "release_s",
+     "value": "1.471"
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "sustain",
+     "value": "0.118"
+    },
+    {
+     "op": "setParam",
+     "node": "m0",
+     "param": "attack_s",
+     "value": "0.288"
+    }
+   ],
+   "error": null,
+   "s": 2.22,
+   "prompt_tokens": 529,
+   "completion_tokens": 128
+  }
+ ]
+}

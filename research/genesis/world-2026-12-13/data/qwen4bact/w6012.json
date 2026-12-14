@@ -1,0 +1,125 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6012:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "tail",
+     "value": 0.85
+    }
+   ],
+   "error": null,
+   "s": 3.76,
+   "prompt_tokens": 743,
+   "completion_tokens": 33
+  },
+  {
+   "id": "6012:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "glide_s",
+     "value": 0.5
+    }
+   ],
+   "error": null,
+   "s": 0.81,
+   "prompt_tokens": 743,
+   "completion_tokens": 34
+  },
+  {
+   "id": "6012:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_h",
+     "value": 4.272
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_w",
+     "value": 13.319
+    },
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "room_d",
+     "value": 19.511
+    },
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.485
+    }
+   ],
+   "error": null,
+   "s": 2.19,
+   "prompt_tokens": 731,
+   "completion_tokens": 127
+  },
+  {
+   "id": "6012:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "absorb",
+     "value": 0.5
+    },
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.475
+    }
+   ],
+   "error": null,
+   "s": 1.21,
+   "prompt_tokens": 731,
+   "completion_tokens": 63
+  },
+  {
+   "id": "6012:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.475
+    }
+   ],
+   "error": null,
+   "s": 0.77,
+   "prompt_tokens": 733,
+   "completion_tokens": 35
+  },
+  {
+   "id": "6012:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "room",
+     "param": "glide_s",
+     "value": 0.25
+    }
+   ],
+   "error": null,
+   "s": 0.8,
+   "prompt_tokens": 738,
+   "completion_tokens": 35
+  }
+ ]
+}

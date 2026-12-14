@@ -1,0 +1,143 @@
+{
+ "cond": "G",
+ "rows": [
+  {
+   "id": "6015:level_moves",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "attack_s",
+     "value": 0.1
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "decay_s",
+     "value": 0.5
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "release_s",
+     "value": 0.8
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "sustain",
+     "value": 0.1
+    }
+   ],
+   "error": null,
+   "s": 6.43,
+   "prompt_tokens": 1114,
+   "completion_tokens": 121
+  },
+  {
+   "id": "6015:steadier",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "release_s",
+     "value": 0.5
+    },
+    {
+     "op": "setParam",
+     "node": "m1",
+     "param": "decay_s",
+     "value": 0.1
+    }
+   ],
+   "error": null,
+   "s": 1.25,
+   "prompt_tokens": 1114,
+   "completion_tokens": 63
+  },
+  {
+   "id": "6015:brighter",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v1p0",
+     "param": "gain_db",
+     "value": "-4.673"
+    },
+    {
+     "op": "setParam",
+     "node": "v2p1",
+     "param": "gain_db",
+     "value": "-2.531"
+    }
+   ],
+   "error": null,
+   "s": 1.31,
+   "prompt_tokens": 1102,
+   "completion_tokens": 71
+  },
+  {
+   "id": "6015:darker",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "level",
+     "value": 0.5
+    },
+    {
+     "op": "setParam",
+     "node": "v2p2",
+     "param": "level",
+     "value": 0.7
+    }
+   ],
+   "error": null,
+   "s": 1.22,
+   "prompt_tokens": 1102,
+   "completion_tokens": 65
+  },
+  {
+   "id": "6015:wider",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "spk",
+     "param": "gain",
+     "value": 0.542
+    }
+   ],
+   "error": null,
+   "s": 0.77,
+   "prompt_tokens": 1104,
+   "completion_tokens": 35
+  },
+  {
+   "id": "6015:rising_brightness",
+   "cond": "G",
+   "ops": [
+    {
+     "op": "setParam",
+     "node": "v0p0",
+     "param": "level",
+     "value": 0.642
+    },
+    {
+     "op": "setParam",
+     "node": "v2p2",
+     "param": "level",
+     "value": 0.882
+    }
+   ],
+   "error": null,
+   "s": 1.31,
+   "prompt_tokens": 1109,
+   "completion_tokens": 69
+  }
+ ]
+}
