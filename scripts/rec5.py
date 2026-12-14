@@ -230,7 +230,7 @@ def train(data_p, out, arch, epochs=20, seed=0, T=8):
                                                    "n_train": len(tr)}))
 
 
-def maketest(out, a, b, seed=33):
+def maketest(out, a, b, seed=33, only_mod=False):
     import wm2_data as D
     import wm2_plan as PL
     from rec_data import edit_value
@@ -240,6 +240,8 @@ def maketest(out, a, b, seed=33):
         try:
             w, g, ctrls = PL.make_work(sd, d); vs = voices(g)
             cs = [i for i, c in enumerate(ctrls) if c[0] != "vmix"]
+            if only_mod:  # REC-6: hidden edits only on modulator sources (m*, chance/envelope/LFO): long paths to the voice
+                cs = [i for i in cs if ctrls[i][0].startswith("m") and not ctrls[i][0].startswith("mr")]
             if len(vs) < 2 or not cs:
                 continue
             hidden = [(int(rng.choice(cs)), int(rng.choice(BINS))) for _ in range(6)]
@@ -347,5 +349,7 @@ if __name__ == "__main__":
         train(a.a, a.b, a.arch, a.epochs, T=a.T)
     elif a.cmd == "maketest":
         maketest(a.a, int(a.b), int(a.c))
+    elif a.cmd == "maketest-mod":
+        maketest(a.a, int(a.b), int(a.c), seed=44, only_mod=True)
     elif a.cmd == "eval":
         evaluate(a.a, a.b, a.c, a.data, a.K)
