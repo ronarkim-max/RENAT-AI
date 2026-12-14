@@ -241,7 +241,7 @@ def evaluate(model, test, out, K=4, data=None):
     print(json.dumps({k: v for k, v in rep.items() if k != "items"}))
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and sys.argv[1] != "loop":
     ap = argparse.ArgumentParser(); ap.add_argument("cmd"); ap.add_argument("a"); ap.add_argument("b"); ap.add_argument("c", nargs="?")
     ap.add_argument("--arch", default="R"); ap.add_argument("--epochs", type=int, default=20); ap.add_argument("--K", type=int, default=4)
     ap.add_argument("--data", default="var/rec-all.jsonl"); a = ap.parse_args()
@@ -251,3 +251,52 @@ if __name__ == "__main__":
         train(a.a, a.b, a.arch, a.epochs)
     elif a.cmd == "eval":
         evaluate(a.a, a.b, a.c, a.K, a.data)
+
+
+def closed_loop(model, test, out, steps=3):
+    """REC-3 (system): propose -> render -> observe -> re-propose from the observed state (graph params updated with
+    the applied edit), up to `steps` renders; vs open-loop top-`steps` at the same render budget (evaluate() --K)."""
+    import copy
+    import wm2_data as D
+    import wm2_plan as PL
+    from rec_data import edit_value
+    T = json.load(open(test)); by = {}
+    for t in T:
+        by.setdefault(t["seed"], []).append(t)
+    meta = json.loads(Path(model, "meta.json").read_text()); voc = Vocab.frm(meta["vocab"])
+    net = GNet(voc, meta["hid"], meta["T"], meta["arch"]); net.load_state_dict(torch.load(Path(model) / "net.pt")); net.eval()
+    items = []
+    for sd, ts in by.items():
+        d = tempfile.mkdtemp(prefix="rec3-")
+        try:
+            w, g0, c0 = PL.make_work(sd, d)
+            for ti, t in enumerate(ts):
+                g, ctrls, obs, ops, hist, okk, tried = copy.deepcopy(g0), [list(c) for c in c0], dict(t["base"]), [], [], False, set()
+                for st in range(steps):
+                    with torch.no_grad():
+                        o = net(encode(g, ctrls, voc), obs_vec(obs, t["goal"])).reshape(-1)
+                    order = torch.argsort(o, descending=True).tolist()
+                    i = next(i for i in order if (i // len(BINS), BINS[i % len(BINS)]) not in tried)
+                    ci, b = i // len(BINS), BINS[i % len(BINS)]; tried.add((ci, b))
+                    c = ctrls[ci]; v = round(edit_value(tuple(c), b), 6)
+                    cand = [x for x in ops if not (x["node"] == c[0] and x["param"] == c[1])] + [{"op": "setParam", "node": c[0], "param": c[1], "value": v}]
+                    s = D.render_many(w, [cand])[0]
+                    hist.append({"ops": cand, "ok": ok_goal(s, t["base"], t["goal"])})
+                    if s is None:
+                        continue
+                    if ok_goal(s, t["base"], t["goal"]):
+                        okk = True; break
+                    # accept the move only if it got closer to the goal (observe -> critique -> revise)
+                    dist = lambda x: sum(abs(fdelta(f, x[f], t["goal"][f])) for f in t["goal"]) + max(0.0, abs(x["level_db"] - t["base"]["level_db"]) - LEVEL_TOL)  # noqa: E731
+                    if dist(s) < dist(obs):
+                        ops, obs = cand, s
+                        g["nodes"][c[0]]["params"][c[1]] = v; c[2] = v
+                items.append({"seed": sd, "i": ti, "ok": okk, "renders": len(hist)})
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+    rep = {"n": len(items), "success": sum(x["ok"] for x in items), "mean_renders": round(sum(x["renders"] for x in items) / len(items), 2), "steps": steps, "items": items}
+    Path(out).write_text(json.dumps(rep)); print(json.dumps({k: v for k, v in rep.items() if k != "items"}))
+
+
+if __name__ == "__main__" and sys.argv[1] == "loop":
+    closed_loop(sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5]) if len(sys.argv) > 5 else 3)
