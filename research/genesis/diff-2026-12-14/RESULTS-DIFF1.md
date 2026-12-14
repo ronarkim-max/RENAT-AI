@@ -29,3 +29,9 @@ Solved targets (out of 20 per program, 100 total). Same 4 s wall clock per targe
   1. The practical reverse-design engine is **JAX batched forward + CMA-ES** (gradient as an option only).
   2. Instead of making the gradient useful, follow DDSP successors: pitch-invariant losses such as spectral optimal transport or sinusoidal parameterization, and neural initialization (amortized inference, a small network predicting initial parameters from the target).
   3. Not done yet: cross-check that the recovered solutions agree under the actual Table (V2-IMPL-25 fmath) rendering.
+
+## Cross-check: JAX path vs actual Table (12-14 20:05)
+- 4 programs at fixed parameters, 48 kHz, 1 s. JAX (DawDreamer Faust 2.85 `-lang jax`) vs Table `claude/v2-p0-03` Faust node (faustwasm + V2-IMPL-25 fmath).
+- Normalized waveform correlation: saw→resonlp 1.0000, FM 1.0000, saw→lowpass→drive 0.9999, AM + decay 1.0000. Log-spectrum correlation 0.92–1.00; AM + decay is lower in the log domain of the silent stretches.
+- **So the JAX surrogate is effectively identical to Table's execution semantics for the same Faust programs.** Parameters searched in JAX can go straight to Table (same original, same contract; no duplicate engine, since the JAX path is the official Faust compiler's other backend).
+- Not compared: noise sources (seed conventions differ).
