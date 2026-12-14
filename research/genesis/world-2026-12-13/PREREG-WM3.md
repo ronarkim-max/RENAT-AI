@@ -34,3 +34,28 @@
 - No locked evaluation material is used.
 - Teacher labels are verified by the Table only.
 - The student's weights are RENAT-trained; the planner is RENAT's own GNN.
+
+## WM-3b addendum (12-14 12:00, registered before training)
+- Changes, each tied to a diagnosed cause:
+  1. Representation: Table Act text, 4× shorter than the digest; data loss is now checked against the dry-run kept count.
+  2. Teacher: 48 random + 12 GNN renders per work; item success 42.5%, near the ceiling of 45.6%.
+  3. Labels: the most **parsimonious** of all verified successes. 765 rows: 55% single-parameter, 30% two-parameter, 15% three-parameter.
+  4. Student base: Gemma-4-E4B (QLoRA on 6 GB, CPU per-layer embeddings), 1 epoch.
+- Same 180 test items (works 6000–6029), Act input.
+- Metrics:
+  - Success / 180, **success / 82 solvable items** (from the ceiling analysis), mean normalized gain.
+  - Forgetting (general_v2) and locked V2 T for the regression check.
+- Comparisons:
+
+  | Condition | Success / 180 | On 82 solvable |
+  |---|---|---|
+  | Gemma base, Act | 4 (2.2%) | 4.9% |
+  | Gemma base, digest | 3 | — |
+  | GNN planner, one shot | 20 | — |
+  | Random-120 ceiling | — | 82 |
+
+- **Verdict:**
+  - **Internalization confirmed:** student ≥ 3× base (≥ 12/180) **and** ≥ the planner's 20/180, McNemar p < 0.05 against base.
+  - **Partial:** beats base at p < 0.05 but is below the planner.
+  - **Rejected:** otherwise.
+- **Separate axis:** locked V2 T must not drop more than 0.05 from Gemma base 0.471, and general_v2 must not drop more than 5 points.
