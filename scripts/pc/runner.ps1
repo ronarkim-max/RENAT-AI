@@ -1,4 +1,4 @@
-<#
+﻿<#
   RENAT PC runner — executes ONLY allowlisted, typed jobs dropped into .\jobs\*.json (written by RENAT development agent).
   Start once:   powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\AI-Work\renat-pc\runner.ps1"
   Stop:         close the window (or create .\STOP).
@@ -25,7 +25,13 @@ $AllowedUrlPrefixes = @(
   "https://huggingface.co/facebook/audiobox-aesthetics/",
   "https://huggingface.co/ggml-org/", "https://huggingface.co/Edge0/", "https://huggingface.co/api/models/",
   # user approval 2026-12-13 17:24 KST: Qwen3.5-9B UD-IQ3_XXS quant (Nemotron Bolt + DFlash and gemma-4-E4B audio use nvidia/ and ggml-org/)
-  "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/"
+  "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/",
+  # user approval 2026-12-14 17:29 KST: 7 base-model GGUFs for comparison (all Apache-2.0, official repos, sha256-pinned jobs)
+  "https://huggingface.co/IFM/K2-Horizon-7B-GGUF/", "https://huggingface.co/IFM/K2-Horizon-3.7B-GGUF/",
+  "https://huggingface.co/ibm-granite/granite-4.2-8b-GGUF/", "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF/",
+  "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF/", "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/",
+  # user approval 2026-12-15 08:30 KST: LAION-CLAP larger_clap_music (Apache-2.0), commit-pinned, sha256-checked
+  "https://huggingface.co/laion/larger_clap_music/"
 )
 $AllowedJsonPrefixes = @(
   "https://api.github.com/repos/ggml-org/llama.cpp/releases", "https://api.github.com/repos/microsoft/diskspd/releases",
@@ -112,7 +118,7 @@ function Job-TrainEnv($a) {
   $freeze = (& $py -m pip freeze) -join "`n"
   return @{ exit = $code; tail = (Get-Content $outF -Tail 10) -join "`n"; err = (Get-Content $errF -Tail 10 -ErrorAction SilentlyContinue) -join "`n"; freeze = $freeze }
 }
-$AllowedPyScripts = @("scripts/pc/qlora_train.py", "scripts/pc/train_env_check.py", "third_party/llama.cpp-b12977/convert_lora_to_gguf.py",
+$AllowedPyScripts = @("scripts/pc/qlora_train.py", "scripts/pc/fusion_train.py", "scripts/pc/clap_embed.py", "scripts/pc/train_env_check.py", "third_party/llama.cpp-b12977/convert_lora_to_gguf.py",
   "third_party/llama.cpp-b12977/convert_hf_to_gguf.py",
   # user approval 2026-12-13 17:24 KST: offline CPU adapter merge (merge-base / merge-adapters)
   "scripts/pc/adapter_tools.py")
@@ -252,6 +258,11 @@ try {
 Log "runner started at $Root (pid $PID), models at $Models"
 while (-not (Test-Path (Join-Path $Root "STOP"))) {
   @{ alive = (Get-Date -Format o); pid = $PID; server_running = [bool]($script:Server -and -not $script:Server.HasExited) } | ConvertTo-Json | Set-Content (Join-Path $Res "heartbeat.json")
+  # GPU time-sharing with the Table team (12-15): while .\GPU-HOLD exists (and is < 6 h old) no new job starts;
+  # the running job is never interrupted. Delete the file to release. An older file is ignored (forgotten hold).
+  $gh = Join-Path $Root "GPU-HOLD"
+  if ((Test-Path $gh) -and ((Get-Date) - (Get-Item $gh).LastWriteTime).TotalHours -lt 6) { if (-not $script:HoldLogged) { Log "GPU-HOLD present: queue paused"; $script:HoldLogged = $true }; Start-Sleep -Seconds 10; continue }
+  if ($script:HoldLogged) { Log "GPU-HOLD released"; $script:HoldLogged = $false }
   # one job per pass, re-listed every time: jobs added while the queue runs are seen at the next job (F-024)
   foreach ($f in (Get-ChildItem $Jobs -Filter *.json | Sort-Object Name | Select-Object -First 1)) {
     $id = $f.BaseName; $t0 = Get-Date
