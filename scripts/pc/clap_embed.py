@@ -54,19 +54,27 @@ def main():
         te = torch.nn.functional.normalize(te, dim=-1)
         for t, v in zip(texts, te):
             out["text"][t] = v.tolist()
-        for p in paths:
+        out["errors"] = {}
+        for n_done, p in enumerate(paths):
+          try:  # one bad file must not lose the whole run (12-15: a zero-length read killed 1,260 s of work)
             with wave.open(p, "rb") as wf:  # 16-bit PCM WAV via the standard library (no extra package on the PC venv)
                 sr, ch = wf.getframerate(), wf.getnchannels()
                 x = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
             x = x.reshape(-1, ch).mean(1)
+            if len(x) < sr // 10:
+                raise ValueError(f"too short: {len(x)} samples, header frames {wf.getnframes()}")
             if sr != sr_t:
                 x = np.interp(np.arange(0, len(x) / sr, 1 / sr_t), np.arange(len(x)) / sr, x).astype(np.float32)
             ae = model.get_audio_features(**proc(audio=[x], sampling_rate=sr_t, return_tensors="pt"))
             ae = ae if torch.is_tensor(ae) else ae.pooler_output
             ae = torch.nn.functional.normalize(ae, dim=-1)[0]
             out["audio"][p] = ae.tolist(); out["sim"][p] = {t: float(ae @ v) for t, v in zip(texts, te)}
+          except Exception as ex:  # noqa: BLE001
+            out["errors"][p] = str(ex)[:200]
+          if n_done % 500 == 499:
+            Path(a.out).write_text(json.dumps(out)); print(json.dumps({"checkpoint": n_done + 1, "errors": len(out["errors"])}), flush=True)
     Path(a.out).write_text(json.dumps(out))
-    print(json.dumps({"n_audio": len(paths), "n_text": len(texts)}))
+    print(json.dumps({"n_audio": len(paths), "embedded": len(out["audio"]), "errors": len(out["errors"]), "n_text": len(texts)}))
 
 
 if __name__ == "__main__":
