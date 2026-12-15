@@ -23,7 +23,7 @@ def main():
     if not rv.exists() or json.loads(rv.read_text()).get("commit") != a.revision:
         sys.exit(json.dumps({"error": "model revision not pinned or mismatched"}))
     import numpy as np
-    import soundfile as sf
+    import wave
     import torch
     from transformers import ClapModel, ClapProcessor
     st = Path(a.model, "model.safetensors")
@@ -54,7 +54,10 @@ def main():
         for t, v in zip(texts, te):
             out["text"][t] = v.tolist()
         for p in paths:
-            x, sr = sf.read(p, always_2d=True); x = x.mean(1)
+            with wave.open(p, "rb") as wf:  # 16-bit PCM WAV via the standard library (no extra package on the PC venv)
+                sr, ch = wf.getframerate(), wf.getnchannels()
+                x = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
+            x = x.reshape(-1, ch).mean(1)
             if sr != sr_t:
                 x = np.interp(np.arange(0, len(x) / sr, 1 / sr_t), np.arange(len(x)) / sr, x).astype(np.float32)
             ae = model.get_audio_features(**proc(audios=[x], sampling_rate=sr_t, return_tensors="pt"))
