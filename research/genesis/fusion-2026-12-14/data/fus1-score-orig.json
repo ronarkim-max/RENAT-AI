@@ -1,0 +1,18 @@
+{
+ "/home/claude/renat-ai/var/pc/fusion1/eval-real-orig/w{seed}.json": {
+  "median_norm_gain": 0.0,
+  "n": 180,
+  "valid": 179,
+  "success": 13,
+  "success_rate": 0.072,
+  "mean_norm_gain": -0.398
+ },
+ "/home/claude/renat-ai/var/pc/fusion1/eval-shuffle-orig/w{seed}.json": {
+  "median_norm_gain": 0.0,
+  "n": 180,
+  "valid": 180,
+  "success": 16,
+  "success_rate": 0.089,
+  "mean_norm_gain": -0.346
+ }
+}
