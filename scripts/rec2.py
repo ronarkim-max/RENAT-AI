@@ -245,7 +245,7 @@ def evaluate(model, test, out, K=4, data=None):
     print(json.dumps({k: v for k, v in rep.items() if k != "items"}))
 
 
-if __name__ == "__main__" and sys.argv[1] not in ("loop", "llmtasks", "llmscore", "et", "hybrid"):
+if __name__ == "__main__" and sys.argv[1] not in ("loop", "llmtasks", "llmscore", "et", "hybrid", "maketest-cont"):
     ap = argparse.ArgumentParser(); ap.add_argument("cmd"); ap.add_argument("a"); ap.add_argument("b"); ap.add_argument("c", nargs="?")
     ap.add_argument("--arch", default="R"); ap.add_argument("--epochs", type=int, default=20); ap.add_argument("--K", type=int, default=4)
     ap.add_argument("--data", default="var/rec-all.jsonl"); a = ap.parse_args()
@@ -453,10 +453,10 @@ def hybrid(model, test, out, budget=24, gens=3):
             return float(np.clip(v0 * 2.0 ** (4 * u - 2), lo, hi))
         return float(lo + u * (hi - lo))
 
-    def cma_run(w, t, cs):
+    def cma_run(w, t, cs, g_=None):
         es = cma.CMAEvolutionStrategy([0.5] * len(cs), 0.3, {"bounds": [0, 1], "popsize": pop, "verbose": -9, "seed": int(rr.integers(1e6))})
         ok = False
-        for _ in range(gens):
+        for _ in range(g_ or gens):
             X = es.ask()
             S = D.render_many(w, [[{"op": "setParam", "node": c[0], "param": c[1], "value": round(to_val(c, x[i]), 6)} for i, c in enumerate(cs)] for x in X])
             L = [dist(s, t) for s in S]; ok = ok or any(ok_goal(s, t["base"], t["goal"]) for s in S); es.tell(X, L)
@@ -474,7 +474,7 @@ def hybrid(model, test, out, budget=24, gens=3):
                 # (a) network discrete top-budget
                 cand = [(i // len(BINS), BINS[i % len(BINS)]) for i in flat[:budget]]
                 S = D.render_many(w, [[{"op": "setParam", "node": ctrls[ci][0], "param": ctrls[ci][1], "value": round(edit_value(ctrls[ci], b), 6)}] for ci, b in cand])
-                a_ok = any(ok_goal(s, t["base"], t["goal"]) for s in S)
+                a_ok = any(ok_goal(s, t["base"], t["goal"]) for s in S); S_a = S
                 # (b) network picks 2 parameters (best-scoring distinct ctrls), CMA tunes them jointly
                 pick = []
                 for i in flat:
@@ -489,13 +489,61 @@ def hybrid(model, test, out, budget=24, gens=3):
                 rc = [(int(rr.integers(len(ctrls))), int(rr.choice(BINS))) for _ in range(budget)]
                 S = D.render_many(w, [[{"op": "setParam", "node": ctrls[ci][0], "param": ctrls[ci][1], "value": round(edit_value(ctrls[ci], b), 6)}] for ci, b in rc])
                 d_ok = any(ok_goal(s, t["base"], t["goal"]) for s in S)
-                items.append({"seed": sd, "i": ti, "net_discrete": a_ok, "net_plus_cma": b_ok, "cma_all": c_ok, "random": d_ok})
+                # (e) adaptive split (HYB-2): network top-`pop` discrete first; only if unsolved, CMA on the 2 picked params for the rest
+                e_ok = any(ok_goal(s, t["base"], t["goal"]) for s in S_a[:pop]) or cma_run(w, t, [ctrls[i] for i in pick], gens - 1)
+                items.append({"seed": sd, "i": ti, "net_discrete": a_ok, "net_plus_cma": b_ok, "cma_all": c_ok, "random": d_ok, "adaptive": e_ok})
                 print(sd, ti, items[-1], flush=True)
         finally:
             shutil.rmtree(d, ignore_errors=True)
-    rep = {"n": len(items), "budget": budget, **{k: sum(x[k] for x in items) for k in ("net_discrete", "net_plus_cma", "cma_all", "random")}, "items": items}
+    rep = {"n": len(items), "budget": budget, **{k: sum(x[k] for x in items) for k in ("net_discrete", "net_plus_cma", "cma_all", "random", "adaptive")}, "items": items}
     Path(out).write_text(json.dumps(rep)); print(json.dumps({k: v for k, v in rep.items() if k != "items"}))
 
 
 if __name__ == "__main__" and sys.argv[1] == "hybrid":
     hybrid(sys.argv[2], sys.argv[3], sys.argv[4])
+
+
+def maketest_cont(test_dir, out, seed=61):
+    from rec_data import FRAC
+    """HYB-2 goals: hidden edits of TWO parameters jointly, at continuous OFF-GRID values (positive params: x2^b with
+    b ~ U(-2,2) and |b - nearest bin/0| >= 0.25; zero params: absolute position U(0.02, 0.98) away from FRAC points).
+    Neither a single edit nor the discrete grid contains the exact answer. Hidden edits are not stored."""
+    import wm2_data as D
+    import wm2_plan as PL
+    key = json.load(open(Path(test_dir) / "KEY.json")); rng = np.random.default_rng(seed); T = []
+
+    def offgrid(c):
+        nid, pid, v0, lo, hi = c
+        while True:
+            if v0 > 0:
+                b = float(rng.uniform(-2, 2))
+                if min(abs(b - g) for g in BINS + [0]) >= 0.25:
+                    return float(np.clip(v0 * 2.0 ** b, lo, hi))
+            else:
+                u = float(rng.uniform(0.02, 0.98))
+                if min(abs(u - g) for g in FRAC.values()) >= 0.08:
+                    return float(lo + u * (hi - lo))
+    for sd in key:
+        d = tempfile.mkdtemp(prefix="hyb2t-")
+        try:
+            w, g, ctrls = PL.make_work(int(sd), d)
+            hidden = []
+            while len(hidden) < 14:
+                i, j = rng.choice(len(ctrls), 2, replace=False)
+                hidden.append([{"op": "setParam", "node": ctrls[k][0], "param": ctrls[k][1], "value": round(offgrid(ctrls[k]), 6)} for k in (int(i), int(j))])
+            S = D.render_many(w, [[]] + hidden); base = S[0]; n = 0
+            for ops, s in zip(hidden, S[1:]):
+                if s is None or abs(s["level_db"] - base["level_db"]) > LEVEL_TOL or n >= 6:
+                    continue
+                goal = pick_goal(base, s, None)
+                if max(abs(fdelta(f, base[f], s[f])) for f in goal) < 0.15:
+                    continue
+                T.append({"seed": int(sd), "base": base, "goal": goal}); n += 1
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+        print(sd, n, flush=True)
+    Path(out).write_text(json.dumps(T))
+
+
+if __name__ == "__main__" and sys.argv[1] == "maketest-cont":
+    maketest_cont(sys.argv[2], sys.argv[3])
