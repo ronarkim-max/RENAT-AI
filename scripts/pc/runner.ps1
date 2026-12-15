@@ -271,7 +271,7 @@ while (-not (Test-Path (Join-Path $Root "STOP"))) {
     try { $used = [int]((& $smi --query-gpu=memory.used --format=csv,noheader,nounits | Select-Object -First 1).Trim()) } catch {}
     try { $apps = @(& $smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader 2>$null | Where-Object { $_ }) } catch {}
     $mine = @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object { $_.ExecutablePath -like "$Root\*" -and $_.ProcessId -ne $PID } | ForEach-Object { $_.ProcessId })
-    @{ hold = $true; runner_idle = $true; runner_child_processes = $mine.Count; vram_used_mib = $used; gpu_compute_apps = $apps; at = (Get-Date -Format o) } | ConvertTo-Json | Set-Content (Join-Path $Res "gpu-hold.json")
+    @{ hold = $true; runner_idle = $true; runner_child_processes = $mine.Count; vram_used_mib = $used; gpu_compute_app_count = $apps.Count; at = (Get-Date -Format o) } | ConvertTo-Json | Set-Content (Join-Path $Res "gpu-hold.json")
     Start-Sleep -Seconds 10; continue
   }
   if ($script:HoldLogged) { Log "GPU-HOLD released"; $script:HoldLogged = $false; @{ hold = $false; at = (Get-Date -Format o) } | ConvertTo-Json | Set-Content (Join-Path $Res "gpu-hold.json") }
