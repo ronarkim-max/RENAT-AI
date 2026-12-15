@@ -512,3 +512,19 @@
 - **REC-5c running:** T1/T3/T8/F8 training (`var/rec5c-*`), new test works 16400–16699 (`var/rec5c-test-a/b.json` → merge into `rec5c-test.json`).
 - **FUSION-1 interim:** R orig 13 / hold 10. PC 4803c S training (step ~11 at 04:35; recheck the output mtime).
 - **Awaiting user approval:** LAION-CLAP download + `clap_embed.py` (request sent 02:30).
+
+## 11-w. 12-15 11:10 KST
+- **CLAP approved and done (08:30):** larger_clap_music a0b4534 at `D:\renat-models\clap-music`. sha verified, weights_only → safetensors. `clap_embed.py` is on the allowlist.
+- **SENS-1:** CLAP is blind to time structure, space, dynamics and micro-timbre. Only clipping reaches ≥10% of the between-work distance. The explicit 22-dim channels catch 11/13 interventions, so the two are complementary.
+- **SENS-2 (prereg + addendum, crops = halves):**
+  - Stimuli 1,568 WAV, plus halves (3,136), are on the PC at `renat-ai/var/sens2w`, `sens2h`, list `var/sens2w-list.txt`.
+  - CLAP job `6-4806u-clap-sens2` is queued right after the current N training; it will run around 13:00.
+  - Explicit features are done: `var/sens2-feats-{train,test}.json`. `scripts/sens2_train.py` is ready to run once the CLAP results arrive.
+- **REC-5c:** depth and recursion effects not confirmed (T1 95 / T3 102 / T8 94 / F8 88 / LOCAL 85). Pooled PORT vs LOCAL p=0.003.
+- **REC-6 (long modulation paths, 509 goals):** T1 154 / T3 142 / T8 143 / F8 135, so depth does not help. LOCAL eval is running again (laneB).
+- **REC-7:** ADAPT / JOINT8 / JOINTLOCAL training done; evals in laneA (`var/rec7-eval/`).
+- **HYB-2 prereg:** continuous off-grid 2-parameter goals, plus an adaptive arm (e). Queued in laneB after REC-6 LOCAL.
+- **FUSION-1:**
+  - S arm evals finished on the PC; scoring of R and S (orig and hold) is running in laneA.
+  - N training `6-4806t`: step 7/40, ~340 s per step, done ~13:00. Then N eval → Z.
+- **Sandbox restart at ~10:50 killed background jobs.** Restarted with `var/laneA.sh` and `var/laneB.sh` (PYTHONPATH=repo root is required: `genesis` module).
