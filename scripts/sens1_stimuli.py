@@ -64,13 +64,34 @@ def variants(x, rng):
     return out
 
 
-def main(out):
+def variants_test(x, rng):
+    """SENS-2 independent interventions (not used for training): chorus, bitcrush, pitch +3 st, gate, highpass, ping-pong."""
+    import scipy.signal as ss
+    n = len(x); V = {}
+    lfo = (0.004 + 0.002 * np.sin(2 * np.pi * 0.8 * np.arange(n) / SR)) * SR
+    idx = np.clip(np.arange(n) - lfo, 0, n - 1).astype(int); V["chorus"] = 0.7 * x + 0.5 * x[idx]
+    V["bitcrush"] = np.round(x * 16) / 16
+    try:
+        import librosa
+        V["pitch_up3"] = np.stack([librosa.effects.pitch_shift(x[:, c].astype(np.float32), sr=SR, n_steps=3) for c in range(2)], 1)
+    except Exception:  # noqa: BLE001
+        pass
+    g = (np.sin(2 * np.pi * 4 * np.arange(n) / SR) > 0).astype(float); V["gate4hz"] = x * ss.sosfilt(ss.butter(1, 200, fs=SR, output="sos"), g)[:, None]
+    V["highpass"] = ss.sosfilt(ss.butter(2, 400, btype="high", fs=SR, output="sos"), x, axis=0)
+    d = int(0.25 * SR); pp = np.zeros_like(x); pp[d:, 0] = x[:-d, 1]; pp[2 * d:, 1] = x[:-2 * d, 0]; V["pingpong"] = 0.7 * x + 0.4 * pp
+    out = {}
+    for k, v in V.items():
+        m = np.abs(v).max(); out[k] = (v / m * 0.9 if m > 0.9 else v).astype(np.float32)
+    return out
+
+
+def main(out, rp=(17500, 17510), nfaust=10, fstart=0, test=False):
     import faust_qd as F
     import wm2_data as D
     import wm2_plan as PL
     Path(out).mkdir(parents=True, exist_ok=True); rng = np.random.default_rng(0); bases = []
     # 10 random patches (seeds never used in tests): render with Table main through render_batch
-    for sd in range(17500, 17510):
+    for sd in range(*rp):
         d = tempfile.mkdtemp(prefix="s1-")
         try:
             w, g, ctrls = PL.make_work(sd, d)
@@ -82,7 +103,7 @@ def main(out):
             shutil.rmtree(d, ignore_errors=True)
     # 10 Faust elites (INV-2 archive, most varied cells), rendered by Table claude/v2-p0-03 (fmath)
     arch = json.load(open("research/genesis/inv-2026-12-14/archive-inv2-qd.json"))
-    picks = sorted(arch.items(), key=lambda kv: -kv[1]["fit"])[:40:4]
+    picks = sorted(arch.items(), key=lambda kv: -kv[1]["fit"])[fstart:fstart + 4 * nfaust:4]
     env = dict(os.environ); env["RENAT_TABLE_DIR"] = os.environ.get("RENAT_FAUST_TABLE", "/home/claude/table-p0")
     d = tempfile.mkdtemp(prefix="s1f-")
     items = [{"act": F.act_of(v["faust"]), "out": str(Path(d, f"f{i}.wav"))} for i, (k, v) in enumerate(picks)]
@@ -97,11 +118,14 @@ def main(out):
         if np.sqrt((x ** 2).mean()) < 1e-4:
             continue
         sf.write(Path(out, f"{name}__base.wav"), x.astype(np.float32), SR, subtype="PCM_16"); manifest.append(f"{name}__base.wav")
-        for k, v in variants(x, rng).items():
+        for k, v in (variants_test(x, rng) if test else variants(x, rng)).items():
             sf.write(Path(out, f"{name}__{k}.wav"), v, SR, subtype="PCM_16"); manifest.append(f"{name}__{k}.wav")
     Path(out, "manifest.txt").write_text("\n".join(manifest))
     print(len(bases), len(manifest))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    if len(sys.argv) > 2:  # out rp_a rp_b nfaust fstart test
+        main(sys.argv[1], (int(sys.argv[2]), int(sys.argv[3])), int(sys.argv[4]), int(sys.argv[5]), sys.argv[6] == "1")
+    else:
+        main(sys.argv[1])
