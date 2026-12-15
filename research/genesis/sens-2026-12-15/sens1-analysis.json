@@ -1,0 +1,436 @@
+{
+ "between_work_median": 0.03723810522096538,
+ "variants": {
+  "brighter_1_3oct": {
+   "median_d": 0.0,
+   "frac_of_between_work": 0.0,
+   "p": 1.9073486328125e-06,
+   "sensitive": false,
+   "n": 20
+  },
+  "clip12": {
+   "median_d": 0.0133,
+   "frac_of_between_work": 0.358,
+   "p": 1.9073486328125e-06,
+   "sensitive": true,
+   "n": 20
+  },
+  "compress": {
+   "median_d": 0.0,
+   "frac_of_between_work": 0.0,
+   "p": 1.9073486328125e-06,
+   "sensitive": false,
+   "n": 20
+  },
+  "darker_1_3oct": {
+   "median_d": 0.0,
+   "frac_of_between_work": 0.0,
+   "p": 1.9073486328125e-06,
+   "sensitive": false,
+   "n": 20
+  },
+  "expand": {
+   "median_d": 0.0,
+   "frac_of_between_work": 0.001,
+   "p": 1.9073486328125e-06,
+   "sensitive": false,
+   "n": 20
+  },
+  "mono": {
+   "median_d": -0.0,
+   "frac_of_between_work": -0.0,
+   "p": 1.0,
+   "sensitive": false,
+   "n": 20
+  },
+  "noise10": {
+   "median_d": 0.0004,
+   "frac_of_between_work": 0.01,
+   "p": 1.9073486328125e-06,
+   "sensitive": false,
+   "n": 20
+  },
+  "reverb": {
+   "median_d": 0.0026,
+   "frac_of_between_work": 0.069,
+   "p": 1.9073486328125e-06,
+   "sensitive": false,
+   "n": 20
+  },
+  "reverse": {
+   "median_d": 0.0,
+   "frac_of_between_work": 0.001,
+   "p": 1.9073486328125e-06,
+   "sensitive": false,
+   "n": 20
+  },
+  "saturate": {
+   "median_d": 0.0035,
+   "frac_of_between_work": 0.094,
+   "p": 1.9073486328125e-06,
+   "sensitive": false,
+   "n": 20
+  },
+  "shuffle_1s": {
+   "median_d": 0.0001,
+   "frac_of_between_work": 0.002,
+   "p": 1.9073486328125e-06,
+   "sensitive": false,
+   "n": 20
+  },
+  "tempo_x2": {
+   "median_d": 0.0002,
+   "frac_of_between_work": 0.006,
+   "p": 1.9073486328125e-06,
+   "sensitive": false,
+   "n": 20
+  },
+  "wide": {
+   "median_d": 0.0007,
+   "frac_of_between_work": 0.019,
+   "p": 1.9073486328125e-06,
+   "sensitive": false,
+   "n": 20
+  }
+ },
+ "text_probe": {
+  "brighter_1_3oct": {
+   "up": [
+    [
+     "static and unchanging",
+     -0.0
+    ],
+    [
+     "noisy hiss",
+     -0.0
+    ],
+    [
+     "dry and close",
+     -0.0
+    ]
+   ],
+   "down": [
+    [
+     "smooth drone",
+     -0.0
+    ],
+    [
+     "spacious reverberant hall",
+     -0.0
+    ]
+   ]
+  },
+  "clip12": {
+   "up": [
+    [
+     "rhythmic pulsing",
+     -0.004
+    ],
+    [
+     "clean and pristine",
+     -0.004
+    ],
+    [
+     "compressed and loud",
+     -0.004
+    ]
+   ],
+   "down": [
+    [
+     "dry and close",
+     -0.004
+    ],
+    [
+     "narrow mono sound",
+     -0.004
+    ]
+   ]
+  },
+  "compress": {
+   "up": [
+    [
+     "evolving and changing over time",
+     0.0
+    ],
+    [
+     "narrow mono sound",
+     0.0
+    ],
+    [
+     "bright and harsh",
+     0.0
+    ]
+   ],
+   "down": [
+    [
+     "wide stereo sound",
+     0.0
+    ],
+    [
+     "compressed and loud",
+     0.0
+    ]
+   ]
+  },
+  "darker_1_3oct": {
+   "up": [
+    [
+     "dynamic with quiet and loud parts",
+     0.0
+    ],
+    [
+     "evolving and changing over time",
+     0.0
+    ],
+    [
+     "spacious reverberant hall",
+     0.0
+    ]
+   ],
+   "down": [
+    [
+     "narrow mono sound",
+     0.0
+    ],
+    [
+     "compressed and loud",
+     0.0
+    ]
+   ]
+  },
+  "expand": {
+   "up": [
+    [
+     "rhythmic pulsing",
+     -0.0
+    ],
+    [
+     "static and unchanging",
+     -0.0
+    ],
+    [
+     "dynamic with quiet and loud parts",
+     -0.0
+    ]
+   ],
+   "down": [
+    [
+     "narrow mono sound",
+     -0.0
+    ],
+    [
+     "bright and harsh",
+     -0.0
+    ]
+   ]
+  },
+  "mono": {
+   "up": [
+    [
+     "spacious reverberant hall",
+     0.0
+    ],
+    [
+     "dynamic with quiet and loud parts",
+     0.0
+    ],
+    [
+     "static and unchanging",
+     0.0
+    ]
+   ],
+   "down": [
+    [
+     "clean and pristine",
+     0.0
+    ],
+    [
+     "bright and harsh",
+     0.0
+    ]
+   ]
+  },
+  "noise10": {
+   "up": [
+    [
+     "narrow mono sound",
+     -0.001
+    ],
+    [
+     "dry and close",
+     -0.001
+    ],
+    [
+     "clean and pristine",
+     -0.001
+    ]
+   ],
+   "down": [
+    [
+     "evolving and changing over time",
+     -0.001
+    ],
+    [
+     "rhythmic pulsing",
+     -0.001
+    ]
+   ]
+  },
+  "reverb": {
+   "up": [
+    [
+     "clean and pristine",
+     -0.0
+    ],
+    [
+     "smooth drone",
+     -0.0
+    ],
+    [
+     "wide stereo sound",
+     -0.001
+    ]
+   ],
+   "down": [
+    [
+     "noisy hiss",
+     -0.001
+    ],
+    [
+     "narrow mono sound",
+     -0.001
+    ]
+   ]
+  },
+  "reverse": {
+   "up": [
+    [
+     "clean and pristine",
+     0.0
+    ],
+    [
+     "bright and harsh",
+     0.0
+    ],
+    [
+     "evolving and changing over time",
+     0.0
+    ]
+   ],
+   "down": [
+    [
+     "spacious reverberant hall",
+     0.0
+    ],
+    [
+     "noisy hiss",
+     0.0
+    ]
+   ]
+  },
+  "saturate": {
+   "up": [
+    [
+     "clean and pristine",
+     -0.001
+    ],
+    [
+     "rhythmic pulsing",
+     -0.001
+    ],
+    [
+     "compressed and loud",
+     -0.001
+    ]
+   ],
+   "down": [
+    [
+     "narrow mono sound",
+     -0.001
+    ],
+    [
+     "noisy hiss",
+     -0.001
+    ]
+   ]
+  },
+  "shuffle_1s": {
+   "up": [
+    [
+     "spacious reverberant hall",
+     0.0
+    ],
+    [
+     "evolving and changing over time",
+     0.0
+    ],
+    [
+     "static and unchanging",
+     0.0
+    ]
+   ],
+   "down": [
+    [
+     "played backwards",
+     0.0
+    ],
+    [
+     "smooth drone",
+     0.0
+    ]
+   ]
+  },
+  "tempo_x2": {
+   "up": [
+    [
+     "bright and harsh",
+     0.0
+    ],
+    [
+     "narrow mono sound",
+     0.0
+    ],
+    [
+     "played backwards",
+     0.0
+    ]
+   ],
+   "down": [
+    [
+     "rhythmic pulsing",
+     0.0
+    ],
+    [
+     "dynamic with quiet and loud parts",
+     0.0
+    ]
+   ]
+  },
+  "wide": {
+   "up": [
+    [
+     "narrow mono sound",
+     0.0
+    ],
+    [
+     "dry and close",
+     0.0
+    ],
+    [
+     "noisy hiss",
+     0.0
+    ]
+   ],
+   "down": [
+    [
+     "rhythmic pulsing",
+     0.0
+    ],
+    [
+     "smooth drone",
+     0.0
+    ]
+   ]
+  }
+ }
+}
