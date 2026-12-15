@@ -1,0 +1,26 @@
+{
+ "/home/claude/renat-ai/var/pc/fusion1/eval-zero-hold/w{seed}.json": {
+  "median_norm_gain": 0.0,
+  "n": 180,
+  "valid": 180,
+  "success": 8,
+  "success_rate": 0.044,
+  "mean_norm_gain": 0.031
+ },
+ "/home/claude/renat-ai/var/pc/fusion1/diag-R-shufflelat-hold/w{seed}.json": {
+  "median_norm_gain": 0.0,
+  "n": 180,
+  "valid": 180,
+  "success": 8,
+  "success_rate": 0.044,
+  "mean_norm_gain": -0.081
+ },
+ "/home/claude/renat-ai/var/pc/fusion1/diag-R-zerolat-hold/w{seed}.json": {
+  "median_norm_gain": 0.0,
+  "n": 180,
+  "valid": 180,
+  "success": 6,
+  "success_rate": 0.033,
+  "mean_norm_gain": -0.333
+ }
+}

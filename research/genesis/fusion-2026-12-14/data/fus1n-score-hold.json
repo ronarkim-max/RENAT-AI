@@ -1,0 +1,10 @@
+{
+ "/home/claude/renat-ai/var/pc/fusion1/eval-none-hold/w{seed}.json": {
+  "median_norm_gain": 0.0,
+  "n": 180,
+  "valid": 180,
+  "success": 7,
+  "success_rate": 0.039,
+  "mean_norm_gain": -0.991
+ }
+}
