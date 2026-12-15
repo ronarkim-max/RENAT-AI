@@ -15,7 +15,7 @@ import torch.nn as nn
 torch.manual_seed(0); np.random.seed(0); torch.set_num_threads(1)
 clap_p, ftr_p, fte_p, out = sys.argv[1:5]
 C = json.load(open(clap_p))["audio"]
-C = {Path(k).stem: np.array(v, dtype=np.float32) for k, v in C.items()}
+C = {Path(k).stem.split("__", 1)[1]: np.array(v, dtype=np.float32) for k, v in C.items()}  # drop the "train__"/"test__" prefix
 FTR, FTE = json.load(open(ftr_p)), json.load(open(fte_p))
 NAMES = sorted(next(iter(FTR.values()))["whole"])
 
@@ -75,7 +75,7 @@ test = {}
 for s in FTE:
     if s not in C:
         continue
-    _, work, var = s.split("__")
+    work, var = s.split("__")
     test.setdefault(work, {})[var] = s
 
 

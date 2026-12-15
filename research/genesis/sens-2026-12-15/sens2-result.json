@@ -1,0 +1,76 @@
+{
+ "n_train_halves_pairs": 1426,
+ "n_test_works": 20,
+ "train_log": [
+  {
+   "epoch": 0,
+   "loss": 3.124
+  },
+  {
+   "epoch": 50,
+   "loss": 0.5681
+  },
+  {
+   "epoch": 100,
+   "loss": 0.4395
+  },
+  {
+   "epoch": 150,
+   "loss": 0.3776
+  },
+  {
+   "epoch": 200,
+   "loss": 0.3593
+  },
+  {
+   "epoch": 250,
+   "loss": 0.3235
+  },
+  {
+   "epoch": 299,
+   "loss": 0.3002
+  }
+ ],
+ "params": 76352,
+ "reps": {
+  "clap": {
+   "between_median": 0.05077,
+   "frac": {
+    "bitcrush": 0.064,
+    "chorus": 0.033,
+    "gate4hz": 0.217,
+    "highpass": 0.045,
+    "pingpong": 0.012,
+    "pitch_up3": 0.452
+   },
+   "sensitive": 2,
+   "median_frac": 0.054
+  },
+  "explicit": {
+   "between_median": 6.00294,
+   "frac": {
+    "bitcrush": 0.538,
+    "chorus": 0.547,
+    "gate4hz": 1.816,
+    "highpass": 0.458,
+    "pingpong": 0.407,
+    "pitch_up3": 0.317
+   },
+   "sensitive": 6,
+   "median_frac": 0.498
+  },
+  "learned": {
+   "between_median": 0.96364,
+   "frac": {
+    "bitcrush": 0.577,
+    "chorus": 0.38,
+    "gate4hz": 0.918,
+    "highpass": 0.268,
+    "pingpong": 0.234,
+    "pitch_up3": 0.456
+   },
+   "sensitive": 6,
+   "median_frac": 0.418
+  }
+ }
+}
