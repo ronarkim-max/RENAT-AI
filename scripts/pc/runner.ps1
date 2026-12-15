@@ -260,6 +260,7 @@ while (-not (Test-Path (Join-Path $Root "STOP"))) {
   @{ alive = (Get-Date -Format o); pid = $PID; server_running = [bool]($script:Server -and -not $script:Server.HasExited) } | ConvertTo-Json | Set-Content (Join-Path $Res "heartbeat.json")
   # GPU time-sharing with the Table team (12-15): while .\GPU-HOLD exists (and is < 6 h old) no new job starts;
   # the running job is never interrupted. Delete the file to release. An older file is ignored (forgotten hold).
+  if (Test-Path (Join-Path $Root "PAUSED-CASCADE")) { Start-Sleep -Seconds 10; continue }
   $gh = Join-Path $Root "GPU-HOLD"
   if ((Test-Path $gh) -and ((Get-Date) - (Get-Item $gh).LastWriteTime).TotalHours -lt 6) {
     if (-not $script:HoldLogged) {
@@ -302,8 +303,15 @@ while (-not (Test-Path (Join-Path $Root "STOP"))) {
       elseif ($t -eq "studio_stop") { $out = Job-StudioStop }
       elseif ($t -eq "ls_models") { $out = @(Get-ChildItem -Recurse $Models -File -ErrorAction SilentlyContinue | ForEach-Object { @{ path = $_.FullName.Substring($Models.Length); bytes = $_.Length } }) }
       else { throw "unknown job type: $t" }
-      Write-Result $id @{ id = $id; status = "ok"; seconds = [math]::Round(((Get-Date) - $t0).TotalSeconds, 1); result = $out }
-      Log "job $id ok"
+      $sec = [math]::Round(((Get-Date) - $t0).TotalSeconds, 1)
+      # a non-zero exit is a failed job even though the runner itself did not throw (F-041); say so in status and log
+      $ex = $null; if ($out -is [hashtable] -and $out.ContainsKey("exit")) { $ex = $out.exit }
+      $st = if ($ex -ne $null -and $ex -ne 0) { "failed" } else { "ok" }
+      Write-Result $id @{ id = $id; status = $st; seconds = $sec; result = $out }
+      Log "job $id $st$(if ($st -eq "failed") { " (exit $ex)" })"
+      # cascade guard (F-040/F-042): 3 jobs in a row that fail within 30 s each pause the queue until PAUSED-CASCADE is deleted
+      if ($st -eq "failed" -and $sec -lt 30) { $script:FastFail++ } else { $script:FastFail = 0 }
+      if ($script:FastFail -ge 3) { "paused after 3 fast failures, last $id at $(Get-Date -Format o)" | Set-Content (Join-Path $Root "PAUSED-CASCADE"); Log "cascade guard: 3 fast failures in a row, queue paused (delete PAUSED-CASCADE to resume)"; $script:FastFail = 0 }
     } catch {
       Write-Result $id @{ id = $id; status = "error"; error = "$_"; seconds = [math]::Round(((Get-Date) - $t0).TotalSeconds, 1) }
       Log "job $id error: $_"
