@@ -1,0 +1,80 @@
+[
+ {
+  "piece": 2,
+  "form": "contrast",
+  "A": "naive",
+  "B": "revised",
+  "final": "v2.wav",
+  "A_orig_rms_db": -8.26,
+  "A_gain_db": -11.74,
+  "A_peak_after": 0.247,
+  "B_orig_rms_db": -22.94,
+  "B_gain_db": 2.94,
+  "B_peak_after": 0.644
+ },
+ {
+  "piece": 3,
+  "form": "accumulate",
+  "A": "revised",
+  "B": "naive",
+  "final": "v3.wav",
+  "A_orig_rms_db": -22.19,
+  "A_gain_db": 2.19,
+  "A_peak_after": 0.99,
+  "B_orig_rms_db": -6.93,
+  "B_gain_db": -13.07,
+  "B_peak_after": 0.214
+ },
+ {
+  "piece": 4,
+  "form": "arch",
+  "A": "naive",
+  "B": "revised",
+  "final": "v2.wav",
+  "A_orig_rms_db": -9.58,
+  "A_gain_db": -10.42,
+  "A_peak_after": 0.266,
+  "B_orig_rms_db": -22.84,
+  "B_gain_db": 2.84,
+  "B_peak_after": 0.99
+ },
+ {
+  "piece": 5,
+  "form": "contrast",
+  "A": "naive",
+  "B": "revised",
+  "final": "v1.wav",
+  "A_orig_rms_db": -12.31,
+  "A_gain_db": -7.69,
+  "A_peak_after": 0.32,
+  "B_orig_rms_db": -21.51,
+  "B_gain_db": 1.51,
+  "B_peak_after": 0.99
+ },
+ {
+  "piece": 6,
+  "form": "accumulate",
+  "A": "naive",
+  "B": "revised",
+  "final": "v3.wav",
+  "A_orig_rms_db": -6.73,
+  "A_gain_db": -13.27,
+  "A_peak_after": 0.214,
+  "B_orig_rms_db": -23.74,
+  "B_gain_db": 3.74,
+  "B_peak_after": 0.99
+ },
+ {
+  "piece": 7,
+  "form": "arch",
+  "A": "revised",
+  "B": "naive",
+  "final": "v2.wav",
+  "A_orig_rms_db": -22.79,
+  "A_gain_db": 2.79,
+  "A_peak_after": 0.84,
+  "B_orig_rms_db": -6.15,
+  "B_gain_db": -13.85,
+  "B_peak_after": 0.181
+ }
+]

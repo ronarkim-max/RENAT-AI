@@ -1,0 +1,182 @@
+[
+ {
+  "round": "naive",
+  "sections": [
+   {
+    "rms_db": -8.31,
+    "peak": 0.861,
+    "near_clip": 0.0,
+    "centroid_hz": 4410.6,
+    "low_share": 0.187,
+    "side_mid_db": -13.52
+   },
+   {
+    "rms_db": -8.24,
+    "peak": 0.939,
+    "near_clip": 0.0,
+    "centroid_hz": 6163.3,
+    "low_share": 0.038,
+    "side_mid_db": -12.37
+   },
+   {
+    "rms_db": -10.17,
+    "peak": 0.89,
+    "near_clip": 0.0,
+    "centroid_hz": 6009.3,
+    "low_share": 0.043,
+    "side_mid_db": -11.16
+   },
+   {
+    "rms_db": -11.17,
+    "peak": 0.616,
+    "near_clip": 0.0,
+    "centroid_hz": 3664.6,
+    "low_share": 0.355,
+    "side_mid_db": -11.81
+   }
+  ],
+  "findings": [
+   "harsh: loud and bright (centroid 6163.3 Hz)",
+   "harsh: loud and bright (centroid 6009.3 Hz)",
+   "dynamic form does not follow the plan (levels [-8.31, -8.24, -10.17, -11.17] vs plan energy [1.7, 3, 3.5, 1.7])",
+   "flat dynamics across sections (< 3 dB range)"
+  ]
+ },
+ {
+  "round": "stems",
+  "voice_rms_db_when_active": {
+   "ground": -9.78,
+   "body": -9.66,
+   "motion": -18.37,
+   "air": -26.05
+  }
+ },
+ {
+  "round": 0,
+  "sections": [
+   {
+    "rms_db": -21.39,
+    "peak": 0.313,
+    "near_clip": 0.0,
+    "centroid_hz": 3885.7,
+    "low_share": 0.214,
+    "side_mid_db": -13.1
+   },
+   {
+    "rms_db": -19.33,
+    "peak": 0.475,
+    "near_clip": 0.0,
+    "centroid_hz": 6135.5,
+    "low_share": 0.021,
+    "side_mid_db": -13.35
+   },
+   {
+    "rms_db": -19.28,
+    "peak": 0.512,
+    "near_clip": 0.0,
+    "centroid_hz": 5984.0,
+    "low_share": 0.022,
+    "side_mid_db": -12.5
+   },
+   {
+    "rms_db": -21.84,
+    "peak": 0.315,
+    "near_clip": 0.0,
+    "centroid_hz": 4204.6,
+    "low_share": 0.151,
+    "side_mid_db": -12.3
+   }
+  ],
+  "findings": [
+   "harsh: loud and bright (centroid 6135.5 Hz)",
+   "harsh: loud and bright (centroid 5984.0 Hz)",
+   "flat dynamics across sections (< 3 dB range)"
+  ],
+  "revisions": [
+   "contrast: section levels sharpened (gamma 1.8)",
+   "tone: master lowpass to 9600 Hz, air \u00d70.8"
+  ]
+ },
+ {
+  "round": 1,
+  "sections": [
+   {
+    "rms_db": -22.3,
+    "peak": 0.304,
+    "near_clip": 0.0,
+    "centroid_hz": 3035.9,
+    "low_share": 0.189,
+    "side_mid_db": -13.58
+   },
+   {
+    "rms_db": -19.5,
+    "peak": 0.459,
+    "near_clip": 0.0,
+    "centroid_hz": 4861.9,
+    "low_share": 0.025,
+    "side_mid_db": -13.25
+   },
+   {
+    "rms_db": -20.17,
+    "peak": 0.462,
+    "near_clip": 0.0,
+    "centroid_hz": 4777.1,
+    "low_share": 0.027,
+    "side_mid_db": -12.35
+   },
+   {
+    "rms_db": -23.97,
+    "peak": 0.271,
+    "near_clip": 0.0,
+    "centroid_hz": 3361.0,
+    "low_share": 0.144,
+    "side_mid_db": -12.35
+   }
+  ],
+  "findings": [
+   "harsh: loud and bright (centroid 4861.9 Hz)",
+   "harsh: loud and bright (centroid 4777.1 Hz)"
+  ],
+  "revisions": [
+   "tone: master lowpass to 5760 Hz, air \u00d70.8"
+  ]
+ },
+ {
+  "round": 2,
+  "sections": [
+   {
+    "rms_db": -22.43,
+    "peak": 0.268,
+    "near_clip": 0.0,
+    "centroid_hz": 2250.9,
+    "low_share": 0.214,
+    "side_mid_db": -13.47
+   },
+   {
+    "rms_db": -19.81,
+    "peak": 0.447,
+    "near_clip": 0.0,
+    "centroid_hz": 3719.4,
+    "low_share": 0.032,
+    "side_mid_db": -12.99
+   },
+   {
+    "rms_db": -20.89,
+    "peak": 0.414,
+    "near_clip": 0.0,
+    "centroid_hz": 3655.8,
+    "low_share": 0.034,
+    "side_mid_db": -12.11
+   },
+   {
+    "rms_db": -24.93,
+    "peak": 0.243,
+    "near_clip": 0.0,
+    "centroid_hz": 2480.4,
+    "low_share": 0.179,
+    "side_mid_db": -12.18
+   }
+  ],
+  "findings": []
+ }
+]

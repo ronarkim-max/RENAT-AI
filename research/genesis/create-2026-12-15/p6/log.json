@@ -1,0 +1,227 @@
+[
+ {
+  "round": "naive",
+  "sections": [
+   {
+    "rms_db": -8.95,
+    "peak": 0.894,
+    "near_clip": 0.0,
+    "centroid_hz": 66.5,
+    "low_share": 0.968,
+    "side_mid_db": -8.46
+   },
+   {
+    "rms_db": -6.99,
+    "peak": 0.968,
+    "near_clip": 0.0,
+    "centroid_hz": 4384.6,
+    "low_share": 0.173,
+    "side_mid_db": -9.51
+   },
+   {
+    "rms_db": -6.5,
+    "peak": 0.985,
+    "near_clip": 0.00012,
+    "centroid_hz": 4504.0,
+    "low_share": 0.094,
+    "side_mid_db": -10.19
+   },
+   {
+    "rms_db": -6.84,
+    "peak": 0.938,
+    "near_clip": 0.0,
+    "centroid_hz": 3151.1,
+    "low_share": 0.143,
+    "side_mid_db": -13.96
+   }
+  ],
+  "findings": [
+   "low end dominates the spectrum (>75 % below 150 Hz)",
+   "harsh: loud and bright (centroid 4504.0 Hz)",
+   "flat dynamics across sections (< 3 dB range)"
+  ]
+ },
+ {
+  "round": "stems",
+  "voice_rms_db_when_active": {
+   "ground": -9.39,
+   "body": -9.75,
+   "motion": -35.46,
+   "air": -8.18
+  }
+ },
+ {
+  "round": 0,
+  "sections": [
+   {
+    "rms_db": -22.65,
+    "peak": 0.261,
+    "near_clip": 0.0,
+    "centroid_hz": 62.8,
+    "low_share": 0.998,
+    "side_mid_db": -7.46
+   },
+   {
+    "rms_db": -19.86,
+    "peak": 0.709,
+    "near_clip": 0.0,
+    "centroid_hz": 3391.6,
+    "low_share": 0.233,
+    "side_mid_db": -9.4
+   },
+   {
+    "rms_db": -18.62,
+    "peak": 0.992,
+    "near_clip": 5e-05,
+    "centroid_hz": 5005.3,
+    "low_share": 0.044,
+    "side_mid_db": -9.22
+   },
+   {
+    "rms_db": -21.05,
+    "peak": 0.82,
+    "near_clip": 0.0,
+    "centroid_hz": 4538.8,
+    "low_share": 0.056,
+    "side_mid_db": -13.46
+   }
+  ],
+  "findings": [
+   "low end dominates the spectrum (>75 % below 150 Hz)",
+   "saturating master (tanh at the ceiling)",
+   "harsh: loud and bright (centroid 5005.3 Hz)",
+   "harsh: loud and bright (centroid 4538.8 Hz)"
+  ],
+  "revisions": [
+   "ground gain \u00d70.7",
+   "master: gain \u00d70.80 toward -16 dB RMS",
+   "tone: master lowpass to 9600 Hz, air \u00d70.8"
+  ]
+ },
+ {
+  "round": 1,
+  "sections": [
+   {
+    "rms_db": -27.63,
+    "peak": 0.165,
+    "near_clip": 0.0,
+    "centroid_hz": 60.9,
+    "low_share": 0.999,
+    "side_mid_db": -7.45
+   },
+   {
+    "rms_db": -23.28,
+    "peak": 0.611,
+    "near_clip": 0.0,
+    "centroid_hz": 2711.3,
+    "low_share": 0.199,
+    "side_mid_db": -9.23
+   },
+   {
+    "rms_db": -21.4,
+    "peak": 0.963,
+    "near_clip": 0.0,
+    "centroid_hz": 3971.8,
+    "low_share": 0.042,
+    "side_mid_db": -9.51
+   },
+   {
+    "rms_db": -24.66,
+    "peak": 0.736,
+    "near_clip": 0.0,
+    "centroid_hz": 3618.5,
+    "low_share": 0.052,
+    "side_mid_db": -13.24
+   }
+  ],
+  "findings": [
+   "low end dominates the spectrum (>75 % below 150 Hz)"
+  ],
+  "revisions": [
+   "ground gain \u00d70.7"
+  ]
+ },
+ {
+  "round": 2,
+  "sections": [
+   {
+    "rms_db": -30.63,
+    "peak": 0.141,
+    "near_clip": 0.0,
+    "centroid_hz": 60.9,
+    "low_share": 0.999,
+    "side_mid_db": -7.48
+   },
+   {
+    "rms_db": -24.08,
+    "peak": 0.612,
+    "near_clip": 0.0,
+    "centroid_hz": 2875.1,
+    "low_share": 0.149,
+    "side_mid_db": -8.84
+   },
+   {
+    "rms_db": -21.54,
+    "peak": 0.963,
+    "near_clip": 0.0,
+    "centroid_hz": 3991.4,
+    "low_share": 0.037,
+    "side_mid_db": -9.54
+   },
+   {
+    "rms_db": -24.76,
+    "peak": 0.733,
+    "near_clip": 0.0,
+    "centroid_hz": 3650.3,
+    "low_share": 0.044,
+    "side_mid_db": -13.25
+   }
+  ],
+  "findings": [
+   "low end dominates the spectrum (>75 % below 150 Hz)"
+  ],
+  "revisions": [
+   "ground gain \u00d70.7"
+  ]
+ },
+ {
+  "round": 3,
+  "sections": [
+   {
+    "rms_db": -33.51,
+    "peak": 0.124,
+    "near_clip": 0.0,
+    "centroid_hz": 60.9,
+    "low_share": 0.999,
+    "side_mid_db": -7.54
+   },
+   {
+    "rms_db": -24.53,
+    "peak": 0.613,
+    "near_clip": 0.0,
+    "centroid_hz": 3001.8,
+    "low_share": 0.11,
+    "side_mid_db": -8.6
+   },
+   {
+    "rms_db": -21.61,
+    "peak": 0.964,
+    "near_clip": 0.0,
+    "centroid_hz": 4005.5,
+    "low_share": 0.033,
+    "side_mid_db": -9.56
+   },
+   {
+    "rms_db": -24.81,
+    "peak": 0.73,
+    "near_clip": 0.0,
+    "centroid_hz": 3674.1,
+    "low_share": 0.037,
+    "side_mid_db": -13.25
+   }
+  ],
+  "findings": [
+   "low end dominates the spectrum (>75 % below 150 Hz)"
+  ]
+ }
+]

@@ -1,0 +1,133 @@
+[
+ {
+  "round": "naive",
+  "sections": [
+   {
+    "rms_db": -26.61,
+    "peak": 0.61,
+    "near_clip": 0.0,
+    "centroid_hz": 4706.3,
+    "low_share": 0.068,
+    "side_mid_db": -18.19
+   },
+   {
+    "rms_db": -11.17,
+    "peak": 0.767,
+    "near_clip": 0.0,
+    "centroid_hz": 2070.5,
+    "low_share": 0.011,
+    "side_mid_db": -4.9
+   },
+   {
+    "rms_db": -25.05,
+    "peak": 0.621,
+    "near_clip": 0.0,
+    "centroid_hz": 4446.9,
+    "low_share": 0.06,
+    "side_mid_db": -7.07
+   },
+   {
+    "rms_db": -11.05,
+    "peak": 0.775,
+    "near_clip": 0.0,
+    "centroid_hz": 2024.9,
+    "low_share": 0.045,
+    "side_mid_db": -5.09
+   }
+  ],
+  "findings": [
+   "dynamic form does not follow the plan (levels [-26.61, -11.17, -25.05, -11.05] vs plan energy [2, 2, 2.3, 2.5])"
+  ]
+ },
+ {
+  "round": "stems",
+  "voice_rms_db_when_active": {
+   "ground": -26.66,
+   "body": -10.79,
+   "motion": -31.73,
+   "air": -26.66
+  }
+ },
+ {
+  "round": 0,
+  "sections": [
+   {
+    "rms_db": -24.18,
+    "peak": 0.934,
+    "near_clip": 0.0,
+    "centroid_hz": 4808.1,
+    "low_share": 0.057,
+    "side_mid_db": -15.79
+   },
+   {
+    "rms_db": -20.73,
+    "peak": 0.691,
+    "near_clip": 0.0,
+    "centroid_hz": 2644.3,
+    "low_share": 0.024,
+    "side_mid_db": -6.61
+   },
+   {
+    "rms_db": -23.64,
+    "peak": 0.936,
+    "near_clip": 0.0,
+    "centroid_hz": 4699.4,
+    "low_share": 0.054,
+    "side_mid_db": -12.75
+   },
+   {
+    "rms_db": -20.39,
+    "peak": 0.702,
+    "near_clip": 0.0,
+    "centroid_hz": 2388.4,
+    "low_share": 0.107,
+    "side_mid_db": -5.7
+   }
+  ],
+  "findings": [
+   "harsh: loud and bright (centroid 4808.1 Hz)",
+   "harsh: loud and bright (centroid 4699.4 Hz)"
+  ],
+  "revisions": [
+   "tone: master lowpass to 9600 Hz, air \u00d70.8"
+  ]
+ },
+ {
+  "round": 1,
+  "sections": [
+   {
+    "rms_db": -24.22,
+    "peak": 0.934,
+    "near_clip": 0.0,
+    "centroid_hz": 3973.4,
+    "low_share": 0.062,
+    "side_mid_db": -15.75
+   },
+   {
+    "rms_db": -21.56,
+    "peak": 0.692,
+    "near_clip": 0.0,
+    "centroid_hz": 2244.0,
+    "low_share": 0.027,
+    "side_mid_db": -6.04
+   },
+   {
+    "rms_db": -23.85,
+    "peak": 0.935,
+    "near_clip": 0.0,
+    "centroid_hz": 3900.9,
+    "low_share": 0.059,
+    "side_mid_db": -13.32
+   },
+   {
+    "rms_db": -21.09,
+    "peak": 0.684,
+    "near_clip": 0.0,
+    "centroid_hz": 2005.5,
+    "low_share": 0.121,
+    "side_mid_db": -5.61
+   }
+  ],
+  "findings": []
+ }
+]

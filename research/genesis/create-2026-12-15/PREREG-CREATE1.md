@@ -22,3 +22,4 @@
 - **Verdict:** critique and revision help if revised is preferred in ≥ 5 of 6 pairs, ties excluded (one-sided sign test p ≤ 0.11). With 6 pairs this is a weak test; we say so.
   - If naive is preferred in ≥ 3 → the critique rules hurt or are irrelevant to the listener; recorded as such.
 - **Experience use:** the ratings and comments become the first preference data. Next: learn which measured features predict the user's preference, without pushing every piece toward one taste. Per-piece variety is kept by sampling forms and material, not by optimizing a single score.
+- Listening page published (12-15 14:38): artifact 88b32d6a (owner only), db answers/p{n}. Labels are in `listen-key.json`; that file is not in the page. Loudness matched to -20 dB RMS: the naive versions were -6 to -12 dB RMS, saturating.
