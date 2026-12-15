@@ -37,3 +37,12 @@ Given only a target sound, write a Faust program that reproduces it.
 - Each criterion is recorded as rejected if it fails.
 - **OOD (reported, no verdict):** targets that are not grammar programs: Table random-patch renders (SENS-2 test bases, 4 s crops).
 - Not claimed: aesthetic quality. This is sensory-to-structure inference plus search, the "detect → explain cause → modify" axis of the sensory directive.
+
+## Addendum (12-15 11:50, before any training or arm result)
+- **MSS floor fix.** Log-magnitude terms use a floor at −60 dB relative to the louder spectrum, not a fixed 1e-5. With the fixed floor, near-silent bins (for example the side channel of a mono program) dominated the score: Table and DawDreamer renders of the same program scored 3–11.
+- **Table equivalence (8 test programs, Table claude/v2-p0-03 Faust + fmath vs DawDreamer):**
+  - all 8 rendered in Table;
+  - median MSS(Table, DawDreamer) **0.53** (max 1.20), vs median MSS between different programs **14.6**;
+  - first-channel waveform correlation 0.94–1.00.
+  - DawDreamer is used for training and search; final results can be re-rendered in Table. `table-check.json`.
+- **Secondary metric "match":** MSS < 1.5, i.e. as close as the same program rendered by the two engines. Reported as a count per arm (McNemar).

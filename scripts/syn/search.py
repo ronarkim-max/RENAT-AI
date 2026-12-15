@@ -64,7 +64,8 @@ def mss(a, b):
     d = 0.0
     for n in (256, 1024, 4096):
         for w, (A, B) in zip((1.0, 0.5), zip(spec(a, n), spec(b, n))):
-            d += w * (np.mean(np.abs(np.log(A + 1e-5) - np.log(B + 1e-5))) + np.linalg.norm(A - B) / (np.linalg.norm(A) + 1e-9))
+            eps = 1e-3 * max(A.max(), B.max(), 1e-6)  # -60 dB floor relative to the louder: near-silent bins (e.g. a mono side) do not dominate
+            d += w * (np.mean(np.abs(np.log(A + eps) - np.log(B + eps))) + np.linalg.norm(A - B) / (np.linalg.norm(A) + 1e-9))
     return float(d)
 
 
