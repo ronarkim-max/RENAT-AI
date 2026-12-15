@@ -142,14 +142,25 @@ def train(out, prefixes, epochs=12, bs=128, seed=0):
         mse = ((zp - za.detach()) ** 2).sum(-1).mean()
         acc = float((lg.argmax(1) == y).float().mean())
         return nce + mse, acc
+    # SYN-1b: rows sharing a group id (a base program and its mutants, gen.py nb mode) stay in the same batch, so the
+    # contrastive loss must separate near-miss programs (hard negatives); rows without a group are singletons.
+    gid = [(p_, r.get("g", -1 - j)) for j, (r, (p_, _)) in enumerate(zip(rows, idx))]
+    trs = set(tr.tolist())
+
+    def batches():
+        groups = {}
+        for j in trs:
+            groups.setdefault(gid[j], []).append(j)
+        G = list(groups.values()); np.random.shuffle(G); flat = [j for g_ in G for j in g_]
+        return [np.array(flat[i:i + bs]) for i in range(0, len(flat) - bs + 1, bs)]
     for ep in range(epochs):
-        net.train(); np.random.shuffle(tr); tl = 0
-        for i in range(0, len(tr) - bs + 1, bs):
-            loss, _ = step(tr[i:i + bs]); opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step(); sched.step(); tl += float(loss.detach())
+        net.train(); tl = 0
+        for b in batches():
+            loss, _ = step(b); opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step(); sched.step(); tl += float(loss.detach())
         net.eval()
         with torch.no_grad():
             vl, va_acc = step(va[:256], False)
-        log.append({"epoch": ep, "train": round(tl / (len(tr) // bs), 4), "val": round(float(vl), 4), "val_r1_in256": round(va_acc, 3), "s": round(time.time() - t0)})
+        log.append({"epoch": ep, "train": round(tl / max(1, len(tr) // bs), 4), "val": round(float(vl), 4), "val_r1_in256": round(va_acc, 3), "s": round(time.time() - t0)})
         print(json.dumps(log[-1]), flush=True)
     Path(out).mkdir(parents=True, exist_ok=True)
     torch.save(net.state_dict(), Path(out) / "net.pt")

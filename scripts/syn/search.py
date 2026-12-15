@@ -187,6 +187,9 @@ def main(model_dir, targets, out, first, count, arms):
                 d = evo(R, tgt, int(arm[3:]))[0]
             elif arm == "retr8":
                 d = min(mss(tgt, R(*p)) for p in S.retrieve(z, 8))
+            elif arm == "hyb8":  # SYN-1b: 4 nearest by memory + 4 best by render-free search (memory anchors the search)
+                cands, nev = S.latent_search(z); row["lat_evals"] = nev; rr_ = S.retrieve(z, 4); ks = {key(p) for p in rr_}
+                d = min(mss(tgt, R(*p)) for p in rr_ + [p for p in cands if key(p) not in ks][:4])
             elif arm == "latA":  # adaptive compute: render the latent ranking in order, stop at the first match (MSS < 1.5)
                 cands, nev = S.latent_search(z); best, used = 99.0, 0
                 for p in cands:
