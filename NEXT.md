@@ -1,5 +1,8 @@
 # 현재 작업 — 2026-12-11 (외부 성과 우선 개편)
 
+## 2026-12-15 — Skydive·JARVIS 초월 공동 창작 지능
+[공동 계획 정본](https://github.com/ronarkim-max/Renat-table-v2/blob/main/docs/EMBODIED_CO_CREATION.md) 및 [AI 연구 책임](https://github.com/ronarkim-max/RENAT-AI/blob/main/research/development-plan/EMBODIED_INTERACTION.md) 적용. 기존 AI 지능/독자 모델/감각/발명 연구를 유지하며 스트리밍 음성·멀티모달 의도 참조·공통 세계 기반 실시간 협업을 경량 수직 경로로 실증한다. 이미 통합된 외부 기술 최대 흡수 및 실제 지능 내재화, 독립 평가·사용자 창작 주권·권리·자원 비용 유지. 최신 개발 HEAD 및 진행 중 실험 보존. 신규 다운로드/설치/비용/학습/외부 전송/main 구현 병합 승인 아님.
+
 ## 2026-12-14 — 현행 실행 순서 (사용자 확정)
 [전면 개편 전략](https://github.com/ronarkim-max/RENAT-AI/blob/main/research/development-plan/CREATIVE_INTELLIGENCE_REDESIGN.md) 및 AGENTS를 최우선 적용. 최신 genesis/integration-01 HEAD와 로컬 queue, CAND-1/MERGE-1/INV-2/WM-3c/FUSION-1의 실제 상태부터 확인한다. 진행 중 유효 실험과 평가를 보존하고 다음 안전한 경계에서 (1) graph-native 소형 재귀 지능과 강한 기준선 경쟁, (2) Table 미분 가능 서브그래프/이산 탐색, (3) FUSION-1 및 후속 잠재 융합, (4) 감각·미학과 실제 전문 작품, (5) SOAR/LILO/개방형 발명·경험 내재화, (6) 능력 보존·압축·독자 계보를 저비용 반증 후 선별 추진한다. 기술적 방법·순서는 실증 및 기회비용으로 선택. 새로운 승인/비용/main 구현 병합 아님. 아래 이전 순서는 이력이며 충돌 시 최신 전략 우선.
 
