@@ -127,15 +127,16 @@ def train(out, prefixes, epochs=12, bs=128, seed=0):
     torch.manual_seed(seed); np.random.seed(seed)
     rows, idx = load_shards(prefixes)
     arrs = {p: np.load(p + ".npy") for p in prefixes}
-    X = np.concatenate([arrs[p] for p in prefixes]).astype(np.float32)
-    mu, sd = float(X.mean()), float(X.std()); X = (X - mu) / sd
+    X = np.concatenate([arrs[p] for p in prefixes])  # float16 kept: 45 k rows as float32 would be ~4 GB (OOM 12-16)
+    sub = X[np.random.default_rng(1).choice(len(X), min(2000, len(X)), replace=False)].astype(np.float32)
+    mu, sd = float(sub.mean()), float(sub.std()); del arrs
     trees = [flatten(r["expr"], r["width"]) for r in rows]
     n = len(rows); nv = max(256, n // 20); perm = np.random.permutation(n); va, tr = perm[:nv], perm[nv:]
     net = Joint(); opt = torch.optim.AdamW(net.parameters(), 1e-3, weight_decay=1e-4); log = []; t0 = time.time()
     steps = epochs * (len(tr) // bs); sched = torch.optim.lr_scheduler.OneCycleLR(opt, 1e-3, total_steps=steps)
 
     def step(b, train_=True):
-        m = torch.tensor(X[b]); B = batch_trees([trees[i] for i in b])
+        m = torch.tensor((X[b].astype(np.float32) - mu) / sd); B = batch_trees([trees[i] for i in b])
         za, zp = net.za(m), net.zp(B)
         lg = za @ zp.T * net.t.exp().clamp(max=100); y = torch.arange(len(b))
         nce = 0.5 * (nn.functional.cross_entropy(lg, y) + nn.functional.cross_entropy(lg.T, y))
