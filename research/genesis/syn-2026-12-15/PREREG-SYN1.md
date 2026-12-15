@@ -46,3 +46,4 @@ Given only a target sound, write a Faust program that reproduces it.
   - first-channel waveform correlation 0.94–1.00.
   - DawDreamer is used for training and search; final results can be re-rendered in Table. `table-check.json`.
 - **Secondary metric "match":** MSS < 1.5, i.e. as close as the same program rendered by the two engines. Reported as a count per arm (McNemar).
+- Added before results: arm **latA**, adaptive compute. The latent ranking is rendered in order and stops at the first match (MSS < 1.5), at most 8 renders. Reported as matches and mean renders used; it is the "actual compute reduction" variant, as opposed to mixing outputs.
