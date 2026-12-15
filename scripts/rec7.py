@@ -5,7 +5,7 @@ ADAPT = a cheap LOCAL path + a port-typed message-passing path whose *depth is c
 gate (ACT-style: after each round the gate decides to stop; a ponder cost charges every round used). Compared with the two
 specialists and a fixed-depth joint model, at the same data and epochs. Reports rounds used per task family.
 
-  PYTHONPATH=. python3 scripts/rec7.py train <out_dir> --arch ADAPT|JOINT8|JOINTLOCAL [--epochs 20] [--ponder 0.01]
+  PYTHONPATH=. python3 scripts/rec7.py train <out_dir> --arch ADAPT|JOINT8|JOINTLOCAL|MIX [--epochs 20] [--ponder 0.01]
   RENAT_TABLE_DIR=... PYTHONPATH=. python3 scripts/rec7.py eval <model_dir> <rec2|rec5> <test.json> <out.json>
 """
 import argparse
@@ -69,6 +69,9 @@ class Net7(nn.Module):
         if self.arch == "ADAPT":
             exp_out = exp_out + rem * outs[-1]
             return exp_out, ponder
+        if self.arch == "MIX":  # REC-7b: soft per-problem gate between the LOCAL readout and the 8-round port readout
+            gm = torch.sigmoid(self.halt(torch.cat([x.mean(0), gv[0], x.mean(0)])))[0]
+            return gm * outs[-1] + (1 - gm) * out0, gm.detach()
         return outs[-1], torch.tensor(0.0)
 
     def rounds(self, s, o, thr=0.5):
@@ -121,6 +124,8 @@ def train(out, arch, epochs=20, ponder_w=0.01, seed=0):
                 if key not in cache:
                     cache[key] = enc(r["graph"], r["ctrls"], voc, k)
                 lo, pc = net(cache[key], o)
+                if net.arch == "MIX":
+                    pc = torch.tensor(0.0)
                 l = nn.functional.binary_cross_entropy_with_logits(lo, y, pos_weight=torch.tensor(10.0), reduction="none")
                 loss = (l * m).sum() / m.sum().clamp(min=1) + ponder_w * pc
                 opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step(); tl += float(loss.detach())
@@ -141,7 +146,7 @@ def evaluate(model, fam, test, out):
     T = json.load(open(test)); by = {}
     for t in T:
         by.setdefault(t["seed"], []).append(t)
-    items = []; rounds = []
+    items = []; rounds = []; gates = []
     for sd, ts in by.items():
         d = tempfile.mkdtemp(prefix="rec7-")
         try:
@@ -153,6 +158,10 @@ def evaluate(model, fam, test, out):
                 s = enc(g, ctrls, voc, k); o = R2.obs_vec(base, t["goal"]) if fam == "rec2" else R5.obs5(base, t["goal"])
                 if meta["arch"] == "ADAPT":
                     nr, lo = net.rounds(s, o); rounds.append(nr)
+                elif meta["arch"] == "MIX":
+                    with torch.no_grad():
+                        lo, gm = net(s, o)
+                    gates.append(round(float(gm), 3))
                 else:
                     with torch.no_grad():
                         lo, _ = net(s, o)
@@ -178,7 +187,8 @@ def evaluate(model, fam, test, out):
         finally:
             shutil.rmtree(d, ignore_errors=True)
     rep = {"n": len(items), "top1": sum(x["top1"] for x in items), "mean_rounds": (sum(rounds) / len(rounds)) if rounds else None,
-           "rounds_hist": {str(r): rounds.count(r) for r in sorted(set(rounds))}, "items": items}
+           "rounds_hist": {str(r): rounds.count(r) for r in sorted(set(rounds))},
+           "mean_gate": (sum(gates) / len(gates)) if gates else None, "items": items}
     Path(out).write_text(json.dumps(rep)); print(json.dumps({k: v for k, v in rep.items() if k != "items"}))
 
 
