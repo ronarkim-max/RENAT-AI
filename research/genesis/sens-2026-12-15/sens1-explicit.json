@@ -1,0 +1,135 @@
+{
+ "explicit_between_work_median": 6.096575426075839,
+ "rows": [
+  {
+   "variant": "brighter_1_3oct",
+   "explicit_frac": 0.033,
+   "clap_frac": 0.0,
+   "top_channels": [
+    "band3_db",
+    "flatness",
+    "crest_db"
+   ]
+  },
+  {
+   "variant": "clip12",
+   "explicit_frac": 0.322,
+   "clap_frac": 0.358,
+   "top_channels": [
+    "band1_db",
+    "band0_db",
+    "band2_db"
+   ]
+  },
+  {
+   "variant": "compress",
+   "explicit_frac": 0.443,
+   "clap_frac": 0.0,
+   "top_channels": [
+    "crest_db",
+    "rise_fall_skew",
+    "env_p90_p10_db"
+   ]
+  },
+  {
+   "variant": "darker_1_3oct",
+   "explicit_frac": 0.026,
+   "clap_frac": 0.0,
+   "top_channels": [
+    "band3_db",
+    "flatness",
+    "crest_db"
+   ]
+  },
+  {
+   "variant": "expand",
+   "explicit_frac": 0.224,
+   "clap_frac": 0.001,
+   "top_channels": [
+    "env_p90_p10_db",
+    "crest_db",
+    "level_trend_db"
+   ]
+  },
+  {
+   "variant": "mono",
+   "explicit_frac": 0.34,
+   "clap_frac": -0.0,
+   "top_channels": [
+    "side_mid_db",
+    "lr_corr",
+    "novelty"
+   ]
+  },
+  {
+   "variant": "noise10",
+   "explicit_frac": 0.796,
+   "clap_frac": 0.01,
+   "top_channels": [
+    "flatness",
+    "band3_db",
+    "roughness"
+   ]
+  },
+  {
+   "variant": "reverb",
+   "explicit_frac": 0.532,
+   "clap_frac": 0.069,
+   "top_channels": [
+    "lr_corr",
+    "roughness",
+    "crest_db"
+   ]
+  },
+  {
+   "variant": "reverse",
+   "explicit_frac": 0.335,
+   "clap_frac": 0.001,
+   "top_channels": [
+    "level_trend_db",
+    "spectral_trend",
+    "rise_fall_skew"
+   ]
+  },
+  {
+   "variant": "saturate",
+   "explicit_frac": 0.168,
+   "clap_frac": 0.094,
+   "top_channels": [
+    "band1_db",
+    "band0_db",
+    "band2_db"
+   ]
+  },
+  {
+   "variant": "shuffle_1s",
+   "explicit_frac": 0.449,
+   "clap_frac": 0.002,
+   "top_channels": [
+    "mod_peakiness",
+    "level_trend_db",
+    "spectral_trend"
+   ]
+  },
+  {
+   "variant": "tempo_x2",
+   "explicit_frac": 0.476,
+   "clap_frac": 0.006,
+   "top_channels": [
+    "mod_peakiness",
+    "mod_2_6",
+    "crest_db"
+   ]
+  },
+  {
+   "variant": "wide",
+   "explicit_frac": 0.19,
+   "clap_frac": 0.019,
+   "top_channels": [
+    "lr_corr",
+    "crest_db",
+    "band1_db"
+   ]
+  }
+ ]
+}

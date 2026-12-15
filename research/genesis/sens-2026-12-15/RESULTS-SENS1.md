@@ -29,3 +29,24 @@
 - **Next (SENS-2):**
   - A **RENAT perceptual encoder**: CLAP 512-d + explicit channels → trained to be sensitive to time, space, dynamics and timbre with a contrastive objective on Table-rendered variant pairs (the same interventions as data augmentation; distinguishing "same work, different expression"). Re-measure it on this battery.
   - Candidates to absorb that may see time structure better: MERT (non-commercial, evaluation only), BEATs, EAR_HEAR. Need separate approval.
+
+## Addendum: explicit sensory channels (`scripts/sens_features.py`, 22 dimensions) on the same battery (diagnostic, 12-15 09:50)
+Designed after seeing the CLAP results and measured on the same stimuli, so this is a design check, not an independent validation.
+
+| Variant | Explicit channels (fraction of between-work distance) | CLAP | Channels that moved most |
+|---|---|---|---|
+| Noise | 0.80 | 0.01 | flatness, high band, roughness |
+| Reverb | 0.53 | 0.07 | stereo correlation, roughness, crest |
+| 2× tempo | 0.48 | 0.006 | modulation peakiness, 2–6 Hz modulation |
+| 1 s shuffle | 0.45 | 0.002 | modulation peakiness, level trend, spectral trend |
+| Compression | 0.44 | 0 | crest, rise/fall asymmetry, envelope range |
+| Mono | 0.34 | 0 | side/mid, stereo correlation |
+| **Time reversal** | 0.34 | 0.001 | level trend, spectral trend, rise/fall asymmetry |
+| Clipping | 0.32 | 0.36 | low/mid bands |
+| Expansion | 0.22 | 0.001 | envelope range, crest |
+| Stereo widening | 0.19 | 0.02 | stereo correlation |
+| Saturation | 0.17 | 0.09 | bands |
+| ±1/3-octave brightness | 0.03 | 0 | high band (too fine for these channels too) |
+- The explicit channels reach ≥ 10% on 11 of 13 variants, while CLAP reaches it on only 1. The two are **complementary**: CLAP covers source/genre-level coarse identity; the explicit channels cover expressive differences in time, space, dynamics and texture.
+- Still weak: fine spectral tilt (±1/3 octave). A finer spectral representation (e.g. a mel envelope) is needed.
+- Next: SENS-2. A **small learned encoder** on CLAP ⊕ explicit channels ⊕ a mel envelope, trained contrastively on Table-render variants (both "same work" and "same intervention") and evaluated on an independent battery (new works and new interventions). It is the starting point for internalizing this sense into RENAT's own network.
