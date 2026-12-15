@@ -549,3 +549,22 @@
   - `renat-pc\gpu-hold.ps1` acquire/release/status. Acquire waits for the running job and never kills it.
   - Table proposal branch `claude/ai-gpu-hold` (film.ps1 calls acquire/release); it needs a merge decision by the Table side.
   - Effective at the `6-4806v` self-update. Not syntax-checked: pwsh install in the sandbox was blocked. **Check that the runner restarts right after the self-update.**
+
+## 11-y. 12-16 09:50 KST (user 12-16 07:28 directive)
+- **PC:**
+  - The overnight stop was a Start-menu sleep at 23:20 (event log), not a reboot.
+  - On wake, 21 CAND jobs fast-failed with no model server (F-042).
+  - The CAND queue (225 jobs) is held in `jobs-held/cand-2026-12-16/`; the 21 invalid runs are kept as `RERUN-*`.
+  - Runner now: non-zero exit = `failed`; a cascade guard pauses on `PAUSED-CASCADE` after 3 fast failures. Single runner pid 2836, idle; the GPU is free for Table.
+- **FUSION-1 final: rejected.**
+  - Holdout R 10, S 8, Z 8, N 7. R with a deranged latent at test 8, with a zeroed latent 6; all n.s.
+  - Sender probe: latent ≈ node type, redundant with the text digest. Bottleneck = sender.
+  - Replacement direction: TransNAR / LatentMAS pattern with a sender trained for the receiver's question.
+- **SYN-1:** render-free search rejected; retr8 (8 renders) beats evo64 (p=0.002); lat8evo56 < evo64 (p=0.0005).
+  - SYN-1b in progress: m2 = 25 k random + ~15 k neighbourhood (nb2001–2005; nb2004 truncated to 3,110 rows, see `nb2004.NOTE`); eval on test2 next.
+  - Training checkpoints per epoch; float16 arrays (fix for an OOM).
+- **INV-3 prereg:** wake–sleep library invention from SYN-1b solutions; evoL64 vs evo64 on test3 (seed 779).
+- **EMB-A2 (co-creation A2):** H (learned + rule evidence) 0.978 > R rules 0.932 (p=4e-6) > L 0.518. 2 ms p95. Paraphrases fail for all arms (a language encoder is needed).
+  - Event-shape proposal for Table E0/E1 is in `emb-2026-12-16/INPUT-EVENTS-PROPOSAL.md`.
+- **CREATE-1:** no listening answers yet (db empty at 08:00).
+- **Sandbox:** restarted twice. Background jobs must be resumable (shards, per-epoch checkpoints, search skips finished targets).
