@@ -88,11 +88,12 @@ class AudEnc(nn.Module):
         super().__init__()
         def blk(i, o):
             return nn.Sequential(nn.Conv2d(i, o, 3, padding=1), nn.BatchNorm2d(o), nn.GELU(), nn.MaxPool2d(2))
-        self.c = nn.Sequential(blk(2, 32), blk(32, 64), blk(64, 96), blk(96, 128))  # 64 mel -> 4
-        self.head = nn.Sequential(nn.Linear(128 * 4 * 2, 512), nn.GELU(), nn.Linear(512, out))
+        self.pool = nn.AvgPool2d((1, 2))  # 186 frames (21 ms hop) -> 93 (43 ms): CPU budget
+        self.c = nn.Sequential(blk(2, 16), blk(16, 32), blk(32, 64), blk(64, 96))  # 64 mel -> 4
+        self.head = nn.Sequential(nn.Linear(96 * 4 * 2, 512), nn.GELU(), nn.Linear(512, out))
 
     def forward(self, m):  # m: [B,2,64,T] normalised
-        z = self.c(m)  # [B,128,4,T/16]
+        z = self.c(self.pool(m))  # [B,96,4,T/32]
         z = torch.cat([z.mean(-1), z.std(-1)], -1).flatten(1)  # time-pooled statistics, keeps temporal variance
         return self.head(z)
 
@@ -144,7 +145,7 @@ def train(out, prefixes, epochs=12, bs=128, seed=0):
     for ep in range(epochs):
         net.train(); np.random.shuffle(tr); tl = 0
         for i in range(0, len(tr) - bs + 1, bs):
-            loss, _ = step(tr[i:i + bs]); opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step(); sched.step(); tl += float(loss)
+            loss, _ = step(tr[i:i + bs]); opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step(); sched.step(); tl += float(loss.detach())
         net.eval()
         with torch.no_grad():
             vl, va_acc = step(va[:256], False)
