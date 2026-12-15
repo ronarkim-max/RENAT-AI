@@ -36,7 +36,7 @@ class Renderer:
         self.eng = daw.RenderEngine(G.SR, 1024); self.fp = self.eng.make_faust_processor("f"); self.n = 0
 
     def __call__(self, expr, width):
-        self.n += 1
+        self.n += 1; self.last = (expr, width)
         try:
             self.fp.set_dsp_string(Q.program(tuple_(expr), width)); self.eng.load_graph([(self.fp, [])]); self.eng.render(DUR)
             a = self.eng.get_audio().astype(np.float64)
@@ -56,6 +56,17 @@ def spec(a, n):
         fr = np.lib.stride_tricks.as_strided(x, (k, n), (x.strides[0] * h, x.strides[0])) * np.hanning(n)
         out.append(np.abs(np.fft.rfft(fr, axis=1)))
     return out
+
+
+BEST = {"d": 99.0, "p": None, "r": None}
+
+
+def msst(tgt, a):
+    """mss of the most recent render, remembering the best program seen in the current arm (for INV-3 libraries)."""
+    d = mss(tgt, a)
+    if d < BEST["d"] and BEST["r"] is not None:
+        BEST["d"] = d; BEST["p"] = BEST["r"].last
+    return d
 
 
 def mss(a, b):
@@ -173,7 +184,7 @@ def evo(R, tgt, budget, init=None):
         else:
             elite = sorted(pool, key=lambda x: x[0])[:4]
             p = mutate(random.choice(elite)[1]) if random.random() < 0.7 or len(elite) < 2 else cross(random.choice(elite)[1], random.choice(elite)[1])
-        pool.append((mss(tgt, R(*p)), p)); used += 1
+        pool.append((msst(tgt, R(*p)), p)); used += 1
     return min(pool, key=lambda x: x[0])
 
 
@@ -190,31 +201,33 @@ def main(model_dir, targets, out, first, count, arms):
         random.seed(1000 + t["i"]); tgt = R(tuple_(t["expr"]), t["width"]); row = {"i": t["i"]}
         z = S.za_audio(tgt) if S else None
         for arm in arms:
-            t0 = time.time(); random.seed(hash((arm, t["i"])) % 2**31)
+            t0 = time.time(); random.seed(hash((arm, t["i"])) % 2**31); BEST.update(d=99.0, p=None, r=R)
             if arm.startswith("rand"):
-                d = min(mss(tgt, R(*rand_prog())) for _ in range(int(arm[4:])))
+                d = min(msst(tgt, R(*rand_prog())) for _ in range(int(arm[4:])))
             elif arm.startswith("evo"):
                 d = evo(R, tgt, int(arm[3:]))[0]
             elif arm == "retr8":
-                d = min(mss(tgt, R(*p)) for p in S.retrieve(z, 8))
+                d = min(msst(tgt, R(*p)) for p in S.retrieve(z, 8))
             elif arm == "hyb8":  # SYN-1b: 4 nearest by memory + 4 best by render-free search (memory anchors the search)
                 cands, nev = S.latent_search(z); row["lat_evals"] = nev; rr_ = S.retrieve(z, 4); ks = {key(p) for p in rr_}
-                d = min(mss(tgt, R(*p)) for p in rr_ + [p for p in cands if key(p) not in ks][:4])
+                d = min(msst(tgt, R(*p)) for p in rr_ + [p for p in cands if key(p) not in ks][:4])
             elif arm == "tr8":
                 cands, nev = S.trust_region(z); row["tr_evals"] = nev
-                d = min(mss(tgt, R(*p)) for p in cands)
+                d = min(msst(tgt, R(*p)) for p in cands)
             elif arm == "latA":  # adaptive compute: render the latent ranking in order, stop at the first match (MSS < 1.5)
                 cands, nev = S.latent_search(z); best, used = 99.0, 0
                 for p in cands:
-                    used += 1; best = min(best, mss(tgt, R(*p)))
+                    used += 1; best = min(best, msst(tgt, R(*p)))
                     if best < 1.5:
                         break
                 d = best; row["latA_renders"] = used
             elif arm.startswith("lat8"):
                 cands, nev = S.latent_search(z); row["lat_evals"] = nev
-                rendered = [(mss(tgt, R(*p)), p) for p in cands]
+                rendered = [(msst(tgt, R(*p)), p) for p in cands]
                 d = min(rendered)[0] if arm == "lat8" else evo(R, tgt, 56, rendered)[0]
             row[arm] = round(d, 4); row[arm + "_s"] = round(time.time() - t0, 2)
+            if BEST["p"] is not None:
+                row[arm + "_prog"] = [BEST["p"][0], BEST["p"][1]]
         res.append(row); print(json.dumps(row), flush=True)
         Path(out).write_text(json.dumps({"arms": arms, "items": res}))
 
