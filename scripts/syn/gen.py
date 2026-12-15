@@ -54,14 +54,23 @@ def features(a):
     return np.stack([logmel(0.5 * (L + R)), logmel(0.5 * (L - R))])
 
 
-def main(prefix, seed, n, dur=4.0):
+def main(prefix, seed, n, dur=4.0, nb=0):
+    """nb > 0: neighbourhood mode (SYN-1b): each base program is followed by nb mutants of it (search.mutate), all
+    sharing group id g, so training batches can hold near-miss programs as hard negatives."""
     import dawdreamer as daw
     random.seed(seed); eng = daw.RenderEngine(SR, 1024); fp = eng.make_faust_processor("f")
     mels, t0 = [], time.time()
+    if nb:
+        import search as SE  # noqa: E402  (mutation operators)
+    progs = []
+    for g in range(n):
+        base = (Q.rsig(0), round(random.random(), 3)); progs.append((g, base))
+        for _ in range(nb):
+            progs.append((g, SE.mutate((SE.tuple_(base[0]), base[1]))))
     with open(prefix + ".jsonl", "w") as fj:
-        for i in range(n):
-            expr = Q.rsig(0); width = round(random.random(), 3); dsp = Q.program(expr, width)
-            row = {"i": i, "seed": seed, "expr": expr, "width": width, "ok": False}
+        for i, (g, (expr, width)) in enumerate(progs):
+            dsp = Q.program(expr, width)
+            row = {"i": i, "g": g, "seed": seed, "expr": expr, "width": width, "ok": False}
             try:
                 fp.set_dsp_string(dsp); eng.load_graph([(fp, [])]); eng.render(dur); a = eng.get_audio().astype(np.float64)
                 pk = float(np.abs(a).max()); rms = float(np.sqrt(np.mean(a ** 2)))
@@ -78,4 +87,4 @@ def main(prefix, seed, n, dur=4.0):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]) if len(sys.argv) > 4 else 4.0)
+    main(sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]) if len(sys.argv) > 4 else 4.0, int(sys.argv[5]) if len(sys.argv) > 5 else 0)
