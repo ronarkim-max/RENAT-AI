@@ -50,6 +50,7 @@ def main():
     out = {"audio": {}, "text": {}, "sim": {}}
     with torch.no_grad():
         te = model.get_text_features(**proc(text=texts, return_tensors="pt", padding=True))
+        te = te if torch.is_tensor(te) else te.pooler_output  # transformers 5.x returns an output object (pooler_output = projected, normalised)
         te = torch.nn.functional.normalize(te, dim=-1)
         for t, v in zip(texts, te):
             out["text"][t] = v.tolist()
@@ -60,7 +61,8 @@ def main():
             x = x.reshape(-1, ch).mean(1)
             if sr != sr_t:
                 x = np.interp(np.arange(0, len(x) / sr, 1 / sr_t), np.arange(len(x)) / sr, x).astype(np.float32)
-            ae = model.get_audio_features(**proc(audios=[x], sampling_rate=sr_t, return_tensors="pt"))
+            ae = model.get_audio_features(**proc(audio=[x], sampling_rate=sr_t, return_tensors="pt"))
+            ae = ae if torch.is_tensor(ae) else ae.pooler_output
             ae = torch.nn.functional.normalize(ae, dim=-1)[0]
             out["audio"][p] = ae.tolist(); out["sim"][p] = {t: float(ae @ v) for t, v in zip(texts, te)}
     Path(a.out).write_text(json.dumps(out))
