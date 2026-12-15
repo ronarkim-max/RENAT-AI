@@ -189,6 +189,14 @@ def evo(R, tgt, budget, init=None):
     return min(pool, key=lambda x: x[0])
 
 
+BASE_RSIG = Q.rsig
+LIB_RSIG = None
+if os.environ.get("SYN_LIB"):
+    import library as LIBM
+    _lib = json.loads(Path(os.environ["SYN_LIB"]).read_text())["macros"]
+    LIB_RSIG = LIBM.install(_lib, float(os.environ.get("SYN_LIB_P", "0.3"))); Q.rsig = BASE_RSIG
+
+
 def main(model_dir, targets, out, first, count, arms):
     R = Renderer(); S = Space(model_dir) if any(a.startswith(("retr", "lat")) for a in arms) else None
     T = [json.loads(l) for l in open(targets)]; T = [t for t in T if t["ok"]][first:first + count]
@@ -205,6 +213,12 @@ def main(model_dir, targets, out, first, count, arms):
             t0 = time.time(); random.seed(zlib.crc32(f"{arm}:{t['i']}".encode())); BEST.update(d=99.0, p=None, r=R)
             if arm.startswith("rand"):
                 d = min(msst(tgt, R(*rand_prog())) for _ in range(int(arm[4:])))
+            elif arm.startswith("evoL"):  # INV-3: same evolution, library-aware program prior
+                Q.rsig = LIB_RSIG
+                try:
+                    d = evo(R, tgt, int(arm[4:]))[0]
+                finally:
+                    Q.rsig = BASE_RSIG
             elif arm.startswith("evo"):
                 d = evo(R, tgt, int(arm[3:]))[0]
             elif arm == "retr8":
