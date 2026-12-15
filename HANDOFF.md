@@ -528,3 +528,24 @@
   - S arm evals finished on the PC; scoring of R and S (orig and hold) is running in laneA.
   - N training `6-4806t`: step 7/40, ~340 s per step, done ~13:00. Then N eval → Z.
 - **Sandbox restart at ~10:50 killed background jobs.** Restarted with `var/laneA.sh` and `var/laneB.sh` (PYTHONPATH=repo root is required: `genesis` module).
+
+## 11-x. 12-15 12:00 KST — direction change (user 11:18): from single-parameter edits to real composite creative problems; fusion inside the representation
+- **Recorded and closed:**
+  - REC-6: depth and topology rejected on long paths (LOCAL 153 ≈ T1 154).
+  - REC-7 ADAPT: rejected; the gate collapsed to round 0.
+  - Side finding: JOINT8 112 > T8 94 (p=0.027).
+  - REC-7b (MIX soft gate): evaluating. Note: it always runs 8 rounds, so it saves no compute.
+  - HYB-2 (continuous 2-parameter goals): running, 64/130. Low priority; the single-edit line is being wound down.
+- **New flagship SYN-1 (`research/genesis/syn-2026-12-15/`):** sound → Faust program.
+  - Full-stdlib trees: feedback, physical models, reverbs, time-varying modulation.
+  - Pattern absorbed from Synth-JEPA and PEACE (code MIT; **PEACE weights CC BY-NC not used**).
+  - Own ~1.4 M joint program–sound model; structural evolution runs inside the learned space without renders, and only the top 8 are rendered.
+  - Data: `scripts/syn/gen.py` (DawDreamer, local GPL only), `var/syn/tr1001…1010`, about 2,000 per 12 min.
+  - Table equivalence: median MSS 0.53 vs 14.6 between programs.
+  - Next: `model.py train var/syn/m1 var/syn/tr10*`, then `search.py` with arms evo8/retr8/lat8/evo64/lat8evo56 and evo512 on a subset.
+- **FUSION-1:** S 16/8 vs R 13/10. Within-model latent swap queued (`6-4812-*`). Hypothesis: the sender is the bottleneck — frozen WM-2 states may carry no answer-relevant information.
+- **GPU-HOLD:**
+  - Runner: while the file exists, no new job starts, the model server is stopped, and VRAM is reported in `results/gpu-hold.json`.
+  - `renat-pc\gpu-hold.ps1` acquire/release/status. Acquire waits for the running job and never kills it.
+  - Table proposal branch `claude/ai-gpu-hold` (film.ps1 calls acquire/release); it needs a merge decision by the Table side.
+  - Effective at the `6-4806v` self-update. Not syntax-checked: pwsh install in the sandbox was blocked. **Check that the runner restarts right after the self-update.**
