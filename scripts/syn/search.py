@@ -187,6 +187,13 @@ def main(model_dir, targets, out, first, count, arms):
                 d = evo(R, tgt, int(arm[3:]))[0]
             elif arm == "retr8":
                 d = min(mss(tgt, R(*p)) for p in S.retrieve(z, 8))
+            elif arm == "latA":  # adaptive compute: render the latent ranking in order, stop at the first match (MSS < 1.5)
+                cands, nev = S.latent_search(z); best, used = 99.0, 0
+                for p in cands:
+                    used += 1; best = min(best, mss(tgt, R(*p)))
+                    if best < 1.5:
+                        break
+                d = best; row["latA_renders"] = used
             elif arm.startswith("lat8"):
                 cands, nev = S.latent_search(z); row["lat_evals"] = nev
                 rendered = [(mss(tgt, R(*p)), p) for p in cands]
