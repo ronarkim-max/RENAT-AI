@@ -140,6 +140,16 @@ class Space:
     def retrieve(self, z, k):
         return [self.train_progs[i] for i in torch.topk(self.train_za @ z, k).indices.tolist()]
 
+    def trust_region(self, z, k=8, per=30):
+        """SYN-1b: improve each of the k nearest remembered programs locally (1-2 mutations), scored by the predictor;
+        keep a mutant only if the predictor prefers it to its anchor. Limits predictor exploitation far from data."""
+        out, nev = [], 0
+        for a in self.retrieve(z, k):
+            C = [a] + [mutate(mutate(a)) if random.random() < 0.4 else mutate(a) for _ in range(per)]
+            s = (self.zp(C) @ z).tolist(); nev += len(C)
+            out.append(C[int(np.argmax(s))])
+        return out, nev
+
     def latent_search(self, z, k=8, pop=64, gens=25):
         P = self.retrieve(z, pop // 2) + [rand_prog() for _ in range(pop // 2)]
         seen = {}
@@ -190,6 +200,9 @@ def main(model_dir, targets, out, first, count, arms):
             elif arm == "hyb8":  # SYN-1b: 4 nearest by memory + 4 best by render-free search (memory anchors the search)
                 cands, nev = S.latent_search(z); row["lat_evals"] = nev; rr_ = S.retrieve(z, 4); ks = {key(p) for p in rr_}
                 d = min(mss(tgt, R(*p)) for p in rr_ + [p for p in cands if key(p) not in ks][:4])
+            elif arm == "tr8":
+                cands, nev = S.trust_region(z); row["tr_evals"] = nev
+                d = min(mss(tgt, R(*p)) for p in cands)
             elif arm == "latA":  # adaptive compute: render the latent ranking in order, stop at the first match (MSS < 1.5)
                 cands, nev = S.latent_search(z); best, used = 99.0, 0
                 for p in cands:
