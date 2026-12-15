@@ -12,7 +12,7 @@ $gh = Join-Path $Root "GPU-HOLD"; $st = Join-Path $Root "results\gpu-hold.json"
 function Gpu { try { $l = (& nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader,nounits | Select-Object -First 1) -split ','; @{ used = [int]$l[0].Trim(); total = [int]$l[1].Trim() } } catch { $null } }
 function Running { @(Get-ChildItem (Join-Path $Root "results") -Filter *.json -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne "heartbeat.json" -and $_.Name -ne "gpu-hold.json" } | Where-Object { (Get-Content $_.FullName -Raw -ErrorAction SilentlyContinue) -match '"status":\s*"running"' } | ForEach-Object { $_.BaseName }) }
 if ($Cmd -eq "release") { Remove-Item -Force -ErrorAction SilentlyContinue $gh; "released"; exit 0 }
-if ($Cmd -eq "status") { $g = Gpu; @{ hold = (Test-Path $gh); running_jobs = (Running); gpu = $g; runner_report = $(if (Test-Path $st) { Get-Content $st -Raw | ConvertFrom-Json } else { $null }) } | ConvertTo-Json -Depth 4; exit 0 }
+if ($Cmd -eq "status") { $g = Gpu; @{ hold = (Test-Path $gh); running_jobs_by_result_files_may_be_stale = (Running); gpu = $g; runner_report = $(if (Test-Path $st) { Get-Content $st -Raw | ConvertFrom-Json } else { $null }) } | ConvertTo-Json -Depth 4; exit 0 }
 if ($Cmd -ne "acquire") { "unknown command $Cmd"; exit 1 }
 "table hold $(Get-Date -Format o)" | Set-Content $gh
 $t0 = Get-Date
@@ -20,7 +20,8 @@ while (((Get-Date) - $t0).TotalMinutes -lt $WaitMinutes) {
   (Get-Item $gh).LastWriteTime = Get-Date   # keep the hold fresh while waiting
   $r = if (Test-Path $st) { Get-Content $st -Raw | ConvertFrom-Json } else { $null }
   $g = Gpu
-  $idle = $r -and $r.hold -and ([datetime]$r.at -gt $t0.AddSeconds(-5)) -and ((Running).Count -eq 0)
+  # the runner writes this report only from its idle loop (between jobs), so a fresh report = no AI job running
+  $idle = $r -and $r.hold -and ([datetime]$r.at -gt $t0.AddSeconds(-5))
   if ($idle -and $g -and (($g.total - $g.used) -ge $FreeMiB)) { "acquired after $([math]::Round(((Get-Date) - $t0).TotalMinutes, 1)) min; GPU used $($g.used)/$($g.total) MiB"; exit 0 }
   Start-Sleep -Seconds 15
 }
