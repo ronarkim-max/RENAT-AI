@@ -261,8 +261,20 @@ while (-not (Test-Path (Join-Path $Root "STOP"))) {
   # GPU time-sharing with the Table team (12-15): while .\GPU-HOLD exists (and is < 6 h old) no new job starts;
   # the running job is never interrupted. Delete the file to release. An older file is ignored (forgotten hold).
   $gh = Join-Path $Root "GPU-HOLD"
-  if ((Test-Path $gh) -and ((Get-Date) - (Get-Item $gh).LastWriteTime).TotalHours -lt 6) { if (-not $script:HoldLogged) { Log "GPU-HOLD present: queue paused"; $script:HoldLogged = $true }; Start-Sleep -Seconds 10; continue }
-  if ($script:HoldLogged) { Log "GPU-HOLD released"; $script:HoldLogged = $false }
+  if ((Test-Path $gh) -and ((Get-Date) - (Get-Item $gh).LastWriteTime).TotalHours -lt 6) {
+    if (-not $script:HoldLogged) {
+      Log "GPU-HOLD present: queue paused"; $script:HoldLogged = $true
+      # free the VRAM this runner holds between jobs (the resident model server), then report what the GPU holds
+      if ($script:Server -and -not $script:Server.HasExited) { try { $script:Server.Kill(); Log "GPU-HOLD: model server stopped" } catch {} }
+    }
+    $smi = "nvidia-smi"; $used = $null; $apps = @()
+    try { $used = [int]((& $smi --query-gpu=memory.used --format=csv,noheader,nounits | Select-Object -First 1).Trim()) } catch {}
+    try { $apps = @(& $smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader 2>$null | Where-Object { $_ }) } catch {}
+    $mine = @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object { $_.ExecutablePath -like "$Root\*" -and $_.ProcessId -ne $PID } | ForEach-Object { $_.ProcessId })
+    @{ hold = $true; runner_idle = $true; runner_child_processes = $mine.Count; vram_used_mib = $used; gpu_compute_apps = $apps; at = (Get-Date -Format o) } | ConvertTo-Json | Set-Content (Join-Path $Res "gpu-hold.json")
+    Start-Sleep -Seconds 10; continue
+  }
+  if ($script:HoldLogged) { Log "GPU-HOLD released"; $script:HoldLogged = $false; @{ hold = $false; at = (Get-Date -Format o) } | ConvertTo-Json | Set-Content (Join-Path $Res "gpu-hold.json") }
   # one job per pass, re-listed every time: jobs added while the queue runs are seen at the next job (F-024)
   foreach ($f in (Get-ChildItem $Jobs -Filter *.json | Sort-Object Name | Select-Object -First 1)) {
     $id = $f.BaseName; $t0 = Get-Date
