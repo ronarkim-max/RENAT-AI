@@ -14,6 +14,7 @@ import os
 import random
 import sys
 import time
+import zlib
 from pathlib import Path
 
 sys.path.append("/usr/local/lib/python3.13/site-packages")  # torch from the system interpreter (same 3.13 ABI)
@@ -201,7 +202,7 @@ def main(model_dir, targets, out, first, count, arms):
         random.seed(1000 + t["i"]); tgt = R(tuple_(t["expr"]), t["width"]); row = {"i": t["i"]}
         z = S.za_audio(tgt) if S else None
         for arm in arms:
-            t0 = time.time(); random.seed(hash((arm, t["i"])) % 2**31); BEST.update(d=99.0, p=None, r=R)
+            t0 = time.time(); random.seed(zlib.crc32(f"{arm}:{t['i']}".encode())); BEST.update(d=99.0, p=None, r=R)
             if arm.startswith("rand"):
                 d = min(msst(tgt, R(*rand_prog())) for _ in range(int(arm[4:])))
             elif arm.startswith("evo"):
