@@ -153,7 +153,12 @@ def train(out, prefixes, epochs=12, bs=128, seed=0):
             groups.setdefault(gid[j], []).append(j)
         G = list(groups.values()); np.random.shuffle(G); flat = [j for g_ in G for j in g_]
         return [np.array(flat[i:i + bs]) for i in range(0, len(flat) - bs + 1, bs)]
-    for ep in range(epochs):
+    Path(out).mkdir(parents=True, exist_ok=True); ck = Path(out) / "ckpt.pt"; start = 0
+    if ck.exists():  # resume exactly after the last finished epoch (sandbox restarts / PC sleep cost at most one epoch)
+        c = torch.load(ck, weights_only=False); net.load_state_dict(c["net"]); opt.load_state_dict(c["opt"]); sched.load_state_dict(c["sched"])
+        log = c["log"]; start = c["epoch"] + 1; np.random.set_state(c["np_rng"]); torch.set_rng_state(c["torch_rng"])
+        print(json.dumps({"resumed_after_epoch": c["epoch"]}), flush=True)
+    for ep in range(start, epochs):
         net.train(); tl = 0
         for b in batches():
             loss, _ = step(b); opt.zero_grad(); loss.backward(); nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step(); sched.step(); tl += float(loss.detach())
@@ -162,7 +167,9 @@ def train(out, prefixes, epochs=12, bs=128, seed=0):
             vl, va_acc = step(va[:256], False)
         log.append({"epoch": ep, "train": round(tl / max(1, len(tr) // bs), 4), "val": round(float(vl), 4), "val_r1_in256": round(va_acc, 3), "s": round(time.time() - t0)})
         print(json.dumps(log[-1]), flush=True)
-    Path(out).mkdir(parents=True, exist_ok=True)
+        torch.save({"net": net.state_dict(), "opt": opt.state_dict(), "sched": sched.state_dict(), "epoch": ep, "log": log,
+                    "np_rng": np.random.get_state(), "torch_rng": torch.get_rng_state()}, str(ck) + ".tmp")
+        Path(str(ck) + ".tmp").replace(ck)
     torch.save(net.state_dict(), Path(out) / "net.pt")
     Path(out, "meta.json").write_text(json.dumps({"mu": mu, "sd": sd, "shards": prefixes, "n": n, "log": log,
                                                   "params": sum(p.numel() for p in net.parameters())}))
