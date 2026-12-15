@@ -12,3 +12,12 @@
   - So far there is **no evidence that the latent content (which work it came from) helps**.
   - If N (text only) and Z (zero latent) also land near 10–16, the soft-token gain is 0, and what remains is the LoRA text-learning effect.
 - Still no verdict. N training is at step ~10/40 (PC); then N eval → Z training and eval. Item files are in `data/fus1-*-items.*.json`.
+
+## What the latent carries and whether it is used (diagnosis, 12-15 12:50; user directive 11:18)
+- **Output dependence between arms:** the R and S models produce identical ops on only **15/180** items (orig) and **9/180** (hold).
+  - That is confounded: R and S are separately trained LoRAs, so the difference also includes training noise.
+  - The decisive test is **within one model**. Queued: the R adapter evaluated on the holdout with a deranged latent (`6-4812-…-shufflelat-hold`) and with a zero latent (`…-zerolat-hold`), after the prereg arms (N eval, Z).
+  - If R-with-shuffled-latent ≈ R → the receiver ignores the content. If it changes outputs but not accuracy → the latent steers the receiver without decodable answer-relevant information.
+- **Information content:** the states are the frozen WM-2 GNN per-node states (n_nodes × 96). WM-2's own edit-effect prediction failed (WM-2b/c), so there may be little answer-relevant information to pass on.
+  - The next probe is a linear readout of edit effects from these states. If that fails, the bottleneck is the **sender**, not the injection.
+- **Decision rule:** if N ≈ Z ≈ R ≈ S, soft-token injection of WM-2 states is closed (no repeats). The alternative is joint training of a sender whose latent is *trained to carry the needed information* (TransNAR-style cross-attention or a JEPA-trained structure–sound space such as SYN-1's), not a frozen failed world model.
