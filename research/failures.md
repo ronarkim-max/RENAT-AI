@@ -81,3 +81,10 @@
 - Lesson: this happens after long training sessions on the WDDM / Windows host (2 occurrences).
   - **Proposal (not applied; it changes runner.ps1):** when 3 consecutive jobs end in under 2 s with the same exit code, have the runner restart itself and requeue them automatically.
   - For now, monitoring checks for "fast consecutive ok" right after long jobs.
+
+## F-041 (12-15 13:16) A CLAP batch run lost 21 minutes of work on a single bad file, and the runner logged it as "ok"
+- **What happened:** `6-4806u-clap-sens2` (4,704 WAV) hit `ZeroDivisionError` in the CLAP feature extractor on one waveform of zero length and exited 1. Every embedding up to that point was lost, because the script wrote its output only at the end. The runner log says `ok`; the failure is visible only as `result.exit = 1`.
+- **Fix:**
+  - `clap_embed.py` now catches errors per file (recorded under `errors`), refuses clips shorter than 0.1 s, and checkpoints every 500 files.
+  - Re-queued as `6-4807s-clap-sens2b`.
+- **Lesson:** any batch job longer than a few minutes must checkpoint and handle errors per item. When reading runner results, check `result.exit`, not only the log status.
