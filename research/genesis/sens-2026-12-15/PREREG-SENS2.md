@@ -5,3 +5,9 @@
 - **Measurement:** the SENS-1 criterion on the test set (the fraction of the between-work distance that each intervention moves; ≥ 10% = sensitive). Compared with CLAP alone and explicit channels alone.
 - **Verdict:** the learned encoder is sensitive to ≥ 5 of 6 new interventions **and** outperforms both inputs (CLAP alone, explicit alone) in sensitivity count or median fraction.
 - Not claimed: aesthetic quality. Sensitivity (the ability to notice a difference) only.
+
+## Addendum (12-15 10:45, before any SENS-2 embedding or feature was seen)
+- Crops are fixed, not random: each 10 s clip → halves A (0–5 s) and B (5–10 s). CLAP (larger_clap_music, a0b4534) and the explicit channels are computed on the whole clip and on each half (CLAP job `6-4806u-clap-sens2`, 4,704 files; explicit features `scripts/sens2_feats.py`).
+- Encoder training input = a half (A or B). Positive pair = A and B of the same work and same intervention. Negatives = everything else in the batch.
+- Measurement uses the whole-clip vectors on the test set (20 works × base + 6 new interventions), with the SENS-1 criterion.
+- Test-set stimuli are random patches only (17600–17619). The Faust-elite test bases were not produced because start index 200 exceeded the archive; this is recorded as a deviation from the original plan.
