@@ -1,0 +1,47 @@
+[
+ {
+  "pair": 1,
+  "c4_seed": 31,
+  "c3_seed": 22,
+  "A": "c4",
+  "B": "c3"
+ },
+ {
+  "pair": 2,
+  "c4_seed": 32,
+  "c3_seed": 23,
+  "A": "c4",
+  "B": "c3"
+ },
+ {
+  "pair": 3,
+  "c4_seed": 33,
+  "c3_seed": 24,
+  "A": "c3",
+  "B": "c4"
+ },
+ {
+  "pair": 4,
+  "c4_seed": 34,
+  "c3_seed": 25,
+  "A": "c3",
+  "B": "c4"
+ },
+ {
+  "pair": 5,
+  "c4_seed": 35,
+  "c3_seed": 26,
+  "A": "c4",
+  "B": "c3"
+ },
+ {
+  "pair": 6,
+  "c4_seed": 36,
+  "c3_seed": 27,
+  "A": "c3",
+  "B": "c4"
+ },
+ {
+  "note": "order rule (fixed before listening, independent of audio): balanced 3/3, no run longer than 2; first seed >=4 meeting it = 5. The per-pair coin with seed 4 put c4 first in all six (would unblind) and was discarded."
+ }
+]
