@@ -136,3 +136,9 @@
 - Rule: a local proxy (a solo-demo match per instrument) is not evidence for a global property (piece identity);
   test the global measure before investing in the local one.
 - Record: RENAT-AI `research/genesis/rev-2026-12-17/RESULTS-REV2.md`.
+
+## F-048 (12-17) REV-3 prereg defect: remix criterion on silent stems
+- "Every stem ≥ 10 dB SI-SDR" counted near-silent stems (vocals at −54 to −67 dB), so the test was formally not
+  met although every audible stem scored 15.8–35.4 dB.
+- **Rule:** any per-stem or per-role criterion must exclude components below an energy floor that is fixed in the
+  prereg (e.g. −45 dBFS).
