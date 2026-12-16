@@ -601,3 +601,12 @@
   - Arms: RC, RC32 (exact float32 distance, 2× faster) and RCT (34× cheaper screening tier).
   - Running: pilot on test4 (20 targets), then main on test7 (seed 783, 106 valid targets), via `var/syn/syn3.sh`.
 - **JTFS re-scoring of SYN-2:** `var/syn/syn2-jtfs.json`, running, 35 of 100 done at 13:50.
+- **15:20.** SYN-2 checked against JTFS: the retrieval gain holds (p = 6e-19); refinement over retrieval is not confirmed
+  (43 vs 37, p = 0.58).
+- **Bug fixed:** `program()` was missing a clamp, so 10 of 100 RC programs did not reproduce. The SYN-2 verdict still
+  holds on fresh renders.
+- **SYN-3 pilot:** the cheaper distance, at 4.3× the evaluations, gains only about 3% (not significant). The main run on
+  test7 is running via `var/syn/syn3.sh` and is resumable; score it with `scripts/syn/score_syn3.py`.
+- **Next:** structure-level search (mutation and library at the program level) under a distance that agrees with JTFS;
+  CREATE-3 form QD; the LatentMAS probe and text_embed, once the runner is back (F-043).
+- Table's sherpa-onnx/SenseVoice code was not found in the PC Table working tree or in the local branches paseo-dev/p0.
