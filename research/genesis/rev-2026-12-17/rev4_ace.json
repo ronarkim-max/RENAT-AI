@@ -1,0 +1,145 @@
+{
+ "set": "ace",
+ "learned_hits": 2,
+ "chroma_hits": 4,
+ "primary_met": false,
+ "ratio_learned": 1.396,
+ "learned": {
+  "a1": {
+   "d_own": 0.3636,
+   "d_other_min": 0.1219,
+   "d_other_mean": 0.1997,
+   "identified": false
+  },
+  "a2": {
+   "d_own": 0.1026,
+   "d_other_min": 0.1616,
+   "d_other_mean": 0.1943,
+   "identified": true
+  },
+  "a3": {
+   "d_own": 0.1839,
+   "d_other_min": 0.1109,
+   "d_other_mean": 0.2331,
+   "identified": false
+  },
+  "a4": {
+   "d_own": 0.129,
+   "d_other_min": 0.1263,
+   "d_other_mean": 0.2766,
+   "identified": false
+  },
+  "a5": {
+   "d_own": 0.5257,
+   "d_other_min": 0.4503,
+   "d_other_mean": 0.5314,
+   "identified": false
+  },
+  "a6": {
+   "d_own": 0.154,
+   "d_other_min": 0.1687,
+   "d_other_mean": 0.2148,
+   "identified": true
+  }
+ },
+ "chroma": {
+  "a1": {
+   "d_own": 0.0653,
+   "d_other_min": 0.1058,
+   "d_other_mean": 0.1205,
+   "identified": true
+  },
+  "a2": {
+   "d_own": 0.0544,
+   "d_other_min": 0.0629,
+   "d_other_mean": 0.0874,
+   "identified": true
+  },
+  "a3": {
+   "d_own": 0.0736,
+   "d_other_min": 0.0708,
+   "d_other_mean": 0.0848,
+   "identified": false
+  },
+  "a4": {
+   "d_own": 0.0435,
+   "d_other_min": 0.0638,
+   "d_other_mean": 0.0758,
+   "identified": true
+  },
+  "a5": {
+   "d_own": 0.2434,
+   "d_other_min": 0.2135,
+   "d_other_mean": 0.2284,
+   "identified": false
+  },
+  "a6": {
+   "d_own": 0.0493,
+   "d_other_min": 0.1076,
+   "d_other_mean": 0.1185,
+   "identified": true
+  }
+ },
+ "components": {
+  "a1": {
+   "sps": 6.4,
+   "t0": 0.03,
+   "drum_gain": 0.0045,
+   "drum_hits": {
+    "kick": 56,
+    "snare": 91,
+    "hat": 106
+   }
+  },
+  "a2": {
+   "sps": 7.273,
+   "t0": 0.01,
+   "drum_gain": 0.4817,
+   "drum_hits": {
+    "kick": 120,
+    "snare": 160,
+    "hat": 87
+   }
+  },
+  "a3": {
+   "sps": 8.163,
+   "t0": 0.46,
+   "drum_gain": 0.1241,
+   "drum_hits": {
+    "kick": 109,
+    "snare": 129,
+    "hat": 107
+   }
+  },
+  "a4": {
+   "sps": 8.333,
+   "t0": 0.18,
+   "drum_gain": 0.4127,
+   "drum_hits": {
+    "kick": 136,
+    "snare": 164,
+    "hat": 170
+   }
+  },
+  "a5": {
+   "sps": 6.667,
+   "t0": 0.2,
+   "drum_gain": 0.3495,
+   "drum_hits": {
+    "kick": 53,
+    "snare": 69,
+    "hat": 66
+   }
+  },
+  "a6": {
+   "sps": 5.97,
+   "t0": 0.02,
+   "drum_gain": 0.2552,
+   "drum_hits": {
+    "kick": 64,
+    "snare": 61,
+    "hat": 62
+   }
+  }
+ }
+}

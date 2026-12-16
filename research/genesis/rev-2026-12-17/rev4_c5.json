@@ -1,0 +1,169 @@
+{
+ "set": "c5",
+ "learned_hits": 4,
+ "chroma_hits": 4,
+ "primary_met": false,
+ "ratio_learned": 0.847,
+ "learned": {
+  "c5s41": {
+   "d_own": 0.5759,
+   "d_other_min": 0.5179,
+   "d_other_mean": 0.5784,
+   "identified": false
+  },
+  "c5s42": {
+   "d_own": 0.0566,
+   "d_other_min": 0.0998,
+   "d_other_mean": 0.1527,
+   "identified": true
+  },
+  "c5s43": {
+   "d_own": 0.2403,
+   "d_other_min": 0.2121,
+   "d_other_mean": 0.2466,
+   "identified": false
+  },
+  "c5s44": {
+   "d_own": 0.0622,
+   "d_other_min": 0.1216,
+   "d_other_mean": 0.171,
+   "identified": true
+  },
+  "c5s45": {
+   "d_own": 0.1092,
+   "d_other_min": 0.142,
+   "d_other_mean": 0.208,
+   "identified": true
+  },
+  "c5s46": {
+   "d_own": 0.3267,
+   "d_other_min": 0.33,
+   "d_other_mean": 0.3986,
+   "identified": true
+  }
+ },
+ "chroma": {
+  "c5s41": {
+   "d_own": 0.275,
+   "d_other_min": 0.2713,
+   "d_other_mean": 0.2843,
+   "identified": false
+  },
+  "c5s42": {
+   "d_own": 0.0355,
+   "d_other_min": 0.0446,
+   "d_other_mean": 0.057,
+   "identified": true
+  },
+  "c5s43": {
+   "d_own": 0.0766,
+   "d_other_min": 0.0971,
+   "d_other_mean": 0.1148,
+   "identified": true
+  },
+  "c5s44": {
+   "d_own": 0.043,
+   "d_other_min": 0.0621,
+   "d_other_mean": 0.0756,
+   "identified": true
+  },
+  "c5s45": {
+   "d_own": 0.0806,
+   "d_other_min": 0.0784,
+   "d_other_mean": 0.0863,
+   "identified": false
+  },
+  "c5s46": {
+   "d_own": 0.1708,
+   "d_other_min": 0.1781,
+   "d_other_mean": 0.1895,
+   "identified": true
+  }
+ },
+ "components": {
+  "c5s41": {
+   "sps": 7.018,
+   "t0": 0.08,
+   "drum_gain": 0.0285,
+   "drum_hits": {
+    "kick": 59,
+    "snare": 58,
+    "hat": 65
+   },
+   "F_kick": 0.185,
+   "F_snare": 0.176,
+   "F_hat": 0.0,
+   "bright_spearman": 0.279
+  },
+  "c5s42": {
+   "sps": 8.163,
+   "t0": 0.49,
+   "drum_gain": 0.1951,
+   "drum_hits": {
+    "kick": 103,
+    "snare": 141,
+    "hat": 166
+   },
+   "F_kick": 0.75,
+   "F_snare": 0.626,
+   "F_hat": 0.751,
+   "bright_spearman": 0.547
+  },
+  "c5s43": {
+   "sps": 7.843,
+   "t0": 0.01,
+   "drum_gain": 0.2777,
+   "drum_hits": {
+    "kick": 73,
+    "snare": 15,
+    "hat": 15
+   },
+   "F_kick": 0.862,
+   "F_snare": 0.076,
+   "F_hat": 0.124,
+   "bright_spearman": 0.269
+  },
+  "c5s44": {
+   "sps": 6.349,
+   "t0": 0.01,
+   "drum_gain": 0.2315,
+   "drum_hits": {
+    "kick": 88,
+    "snare": 120,
+    "hat": 133
+   },
+   "F_kick": 0.719,
+   "F_snare": 0.606,
+   "F_hat": 0.892,
+   "bright_spearman": 0.189
+  },
+  "c5s45": {
+   "sps": 8.0,
+   "t0": 0.01,
+   "drum_gain": 0.2298,
+   "drum_hits": {
+    "kick": 96,
+    "snare": 144,
+    "hat": 212
+   },
+   "F_kick": 0.728,
+   "F_snare": 0.55,
+   "F_hat": 0.988,
+   "bright_spearman": -0.212
+  },
+  "c5s46": {
+   "sps": 6.25,
+   "t0": 0.23,
+   "drum_gain": 0.1607,
+   "drum_hits": {
+    "kick": 68,
+    "snare": 93,
+    "hat": 107
+   },
+   "F_kick": 0.455,
+   "F_snare": 0.365,
+   "F_hat": 0.845,
+   "bright_spearman": 0.373
+  }
+ }
+}
