@@ -635,3 +635,21 @@
 - **Absorption:** visual-program edit networks (Ganeshan et al.), AutoSynth, learned mutation operators. **SYN-4
   (edit network on the Faust DSL) is the next pre-registration.**
 - **SYN-3 main** was restarted after a sandbox restart at about 14:08 (3 targets were done), via `var/syn/syn3b.sh` with nice.
+
+## 11-zc. 12-16 15:41–16:05: whole-portfolio balance (directive 15:41), state per axis
+| Axis (CREATIVE_INTELLIGENCE_REDESIGN §4) | State | Next real step |
+|---|---|---|
+| 1 Recursive graph intelligence / own network | REC-2: G-R 0.44 M beat Gemma 4B and the heuristics (44/114). REC-6/7: depth and topology not useful; the single-edit line is closed | LED-1 is the next own small network (structural decisions from execution observation); if it works, move its encoder to G-R-style law graphs |
+| 2 Mixed discrete-continuous inverse design | SYN-2: retrieval robust (JTFS-confirmed); CMA gain is metric-specific; SYN-3 pilot null | SYN-4 (audio, residual edit net; data ep1–3 generating) and **LED-1 (laws of change: visuals, physics, control; running)** |
+| 3 Latent fusion | FUSION-1 closed (rejected) | LatentMAS probe must separate same-model state sharing from cross-network information (directive 15:41 §6); not started |
+| 4 Sensory / aesthetic | SENS-2 rejected; MSS vs JTFS ρ 0.10; Audiobox observation only | no single-metric optimisation; multi-observation reporting is in place |
+| 5 Invention + experience internalisation | INV-3 library prior rejected as a search gain; SELF-1 inconclusive (contaminated data, quarantined); traj S1/S2 mode collapse | rebuild SELF on clean traces; LED-1 tests a non-LLM policy learned from synthetic experience |
+| 6 Capability preservation / lineage | MERGE-1 done | — |
+| Language grounding (EMB) | EMB-G rejected; embedding-variant line closed | grounding through word→transformation data (SocialFX/SAFE/Audealize, licences to check) and behaviour operators across media |
+| CREATE | listening databases still empty; CREATE-3 draft (form as a QD behaviour space) | build CREATE-3 pieces |
+| Co-creation (Table 0.46 s / 9.8 s) | AI-side trace requested | the deep path's law repair is exactly LED-1's test |
+| Voice | Zipformer 174M and Zeroth test downloaded and hash-verified | comparison blocked: runtime/pyarrow install needs approval |
+- **Infrastructure:** runner edge cases tested in an isolated root: corrupt ledger kept and replaced, stale (>6 h)
+  GPU-HOLD ignored and logged, self-update hand-over, VRAM-unknown → wait. The real runner was self-updated at 15:54.
+- **Sandbox restarts** froze the SYN-3 main run. 13 of 65 targets have < 50 renders; an exclusion rule was added
+  before scoring. Wall-clock arms in this sandbox are unreliable; prefer render or simulation budgets (as in LED-1 and SYN-4).
