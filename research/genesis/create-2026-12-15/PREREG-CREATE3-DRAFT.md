@@ -23,3 +23,23 @@
 - **Aesthetic verdict:** only from the user's blind listening (CREATE-3 vs CREATE-2, loudness-matched pairs).
 - **Precondition:** the CREATE-1/2 listening databases are still empty. CREATE-3 pieces are made, but no aesthetic claim
   is made until answers exist.
+
+## Fixed before running (12-16 16:12)
+- **Code:** `scripts/create/form_qd.py` and `scripts/create/piece3.py`, seeds 22–27 (new), output `var/create/r22`–`r27`.
+- **Material, roles and the technical frame are as in CREATE-2.** The frame now accepts 3–6 sections
+  (`piece.py`: `range(4)` became `range(len(bounds) - 1)`; with 4 sections the behaviour is identical).
+- **Form:**
+  - 3,000 random candidate forms per piece.
+  - Trajectory features: energy, distance from centre and neighbour novelty, each resampled to 16 time points, plus
+    end-to-start return and section count.
+  - A shared 2-D PCA plane over all six pieces' candidates; a 6×6 grid; best coherence + 0.5·contrast per cell.
+  - Piece 1 takes its best cell. Each later piece takes the cell of its own archive farthest from the cells already
+    taken (an agent rule, logged).
+- **Reported (description, not aesthetic evidence):**
+  - section counts and boundaries;
+  - the number of distinct cells;
+  - pairwise distance of the six chosen forms in the plane, against CREATE-2 (one form) and the seed%3 stopgap
+    (three forms);
+  - technical critique findings.
+- **Aesthetic verdict:** only from blind listening, CREATE-3 vs CREATE-2. A listening page is published when the
+  pieces exist.

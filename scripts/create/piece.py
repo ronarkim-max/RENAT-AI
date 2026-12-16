@@ -133,7 +133,7 @@ def stage_gains(spec, out):
         for o in ROLES:
             sp["voices"][o]["mute"] = 1 if o == r else 0
         a = render(program(sp)); st = sect_stats(a, bounds)
-        act = [st[k]["rms_db"] for k in range(4) if lev[r][k] > 0.5]
+        act = [st[k]["rms_db"] for k in range(len(bounds) - 1) if lev[r][k] > 0.5]
         meas[r] = round(float(np.mean(act)) if act else -60.0, 2)
     for r in ROLES:
         spec["voices"][r]["gain"] = round(float(np.clip(spec["voices"][r]["gain"] * 10 ** ((-24 - meas[r]) / 20), 0.02, 8.0)), 4)
@@ -143,7 +143,7 @@ def stage_gains(spec, out):
 def critique(st, spec):
     """-> list of findings, each with the revision it implies (edits to spec)."""
     bounds, lev = FORMS[spec["form"]]
-    plan_energy = [sum(lev[r][k] for r in ROLES) for k in range(4)]
+    plan_energy = [sum(lev[r][k] for r in ROLES) for k in range(len(bounds) - 1)]
     f = []
     for k, s in enumerate(st):
         if s["near_clip"] > 1e-3 or s["peak"] > 0.985:
