@@ -19,3 +19,19 @@ test5 (seed 781, 100 new targets), 30 s per arm on one CPU thread, MSS (lower is
 - This is the first method that turns RENAT's memory gain into a large quality gain: a median MSS drop of 0.92 vs memory alone and 1.43 vs evolution, at the same time and the same CPU.
 - It is a real fusion of a learned perceptual memory (neural; which structure) with exact numerical optimisation (CMA; DIFF-1 already showed CMA > gradient here) and real execution feedback.
 - The neural part does not imitate the optimiser; each does what it is good at. This is the 12-16 directive's "neural + algorithm, not tool calls" in measured form.
+
+## Correction (12-16 ~14:25): logged programs did not always reproduce the reported distance
+- **Bug:** `Compiled.program()` wrote slider values back without the clamp that the slider applies (`setx` clipped,
+  Faust `hslider` clamps to its range) and rounded to 4 decimals. A logged RC program could therefore sound different
+  from the one that was scored. It was found during SYN-3, when the new arms re-render their returned program.
+- **Size** (`scripts/syn/repro_check.py`, `syn2/repro.json`):
+  - RC: 10 of 100 logged programs do not reproduce within 1%. The median reported distance is 4.618; the median of
+    fresh renders is 4.702.
+  - RCS: 3 of 100. retr8 and evoT: 0.
+- **Verdict re-checked on fresh renders:** it still holds. RC < retr8 on 80 targets vs 2 the other way (p = 1.4e-21);
+  RC < evoT 92 vs 8 (p = 3e-19).
+- **Fixed:** one mapping `Compiled.value()` now serves both the slider and the written program, with 6 significant
+  digits. In 60 random settings at σ=1, mismatches went from 8 to 0.
+- **Effect on SELF-1:** its trace programs came from the same `program()`, so some (program, sound) pairs were
+  mislabelled. SELF-1 stays rejected, but this is a confound and is recorded here.
+- The JTFS re-scoring renders the logged programs, so it measures the fresh sound.

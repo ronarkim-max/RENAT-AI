@@ -28,3 +28,9 @@ Every arm reports `search.mss` of a fresh render of its returned program, so the
 - Independent check: JTFS distance (`scripts/syn/jtfs_eval.py`) on the returned programs of RC and RCT. This is reported
   only; it is not a criterion, because JTFS is too slow for all arms and targets.
 - Renders per arm are reported, so "more evaluations" and "better per evaluation" can be told apart.
+
+## Addendum (before any valid pilot result)
+- The first pilot showed RC32 and RCT returning programs that rendered far worse than their search scores (target 2:
+  96.1 and 83.0). The cause was the `program()` clamp bug (see the RESULTS-SYN2 correction), not the arms.
+- Those 3 pilot targets are kept in `var/syn/syn3-pilot-buggy.*` and are not used.
+- The pilot and main run restarted from scratch with the fix. Arms and criteria are unchanged.

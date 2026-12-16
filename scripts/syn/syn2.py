@@ -74,10 +74,15 @@ class Compiled:
         """CMA works in a normalised space: log-ratio for positive values, linear for others."""
         return np.zeros(len(self.free))
 
+    @staticmethod
+    def value(v, lo, hi, u):
+        """one mapping for the slider and for the written-back program (SYN-3 found program() skipped the clip)."""
+        val = v * math.exp(float(np.clip(u, -1.3, 1.3))) if v > 0 else v + u * (hi - lo) / 4
+        return float(np.clip(val, lo, hi))  # the Faust hslider clamps to [lo, hi] as well
+
     def setx(self, x):
         for (k, v, lo, hi), u in zip(self.free, x):
-            val = v * math.exp(float(np.clip(u, -1.3, 1.3))) if v > 0 else float(np.clip(v + u * (hi - lo) / 4, lo, hi))
-            self.R.fp.set_parameter(f"/dawdreamer/p{k}", val)
+            self.R.fp.set_parameter(f"/dawdreamer/p{k}", self.value(v, lo, hi, u))
 
     def render(self, x):
         self.R.n += 1
@@ -92,14 +97,14 @@ class Compiled:
 
     def program(self, x):
         """the concrete program (numbers written back) for logging / later reuse."""
-        vals = {k: (v * math.exp(float(np.clip(u, -1.3, 1.3))) if v > 0 else float(v + u * (hi - lo) / 4)) for (k, v, lo, hi), u in zip(self.free, x)}
+        vals = {k: self.value(v, lo, hi, u) for (k, v, lo, hi), u in zip(self.free, x)}
         it = iter(range(10 ** 6))
 
         def put(e):
             if isinstance(e, tuple):
                 return tuple(put(y) for y in e)
             if isinstance(e, float):
-                k = next(it); return round(vals.get(k, e), 4)
+                k = next(it); return float(f"{vals.get(k, e):.6g}")
             return e
         return put(self.expr), self.width
 
