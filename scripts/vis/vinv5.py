@@ -55,7 +55,7 @@ def main(out):
     def st(L):
         w_ = sum(a and not b for a, b in L); l_ = sum(b and not a for a, b in L); return [w_, l_, binomtest(w_, w_ + l_).pvalue if w_ + l_ else 1.0]
     summ = {"cond_ok": sum(v["mean"]["gated"] >= v["mean"]["vis"] - 0.01 for v in res.values()), "REG_gated>vis": st(agg["REG"]), "RATE_gated>vis": st(agg["RATE"]), "conditions": res}
-    json.dump(summ, open(out, "w"), indent=1); print(json.dumps({k: v for k, v in summ.items() if k != "conditions"}))
+    json.dump(summ, open(out, "w"), indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o)); print(json.dumps({k: v for k, v in summ.items() if k != "conditions"}, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
 
 
 if __name__ == "__main__":
