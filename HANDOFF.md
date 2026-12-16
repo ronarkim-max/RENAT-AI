@@ -859,3 +859,26 @@
   - **2b** (timbre inversion) improved every stem fit but identified 1/6: NOT MET (F-047).
   - Conclusion: piece identity lives in arrangement, mix and performance texture. The next own-network direction is
     a learned texture and arrangement model.
+
+## 11-zo. 12-17 08:12–08:50 KST
+- **User 08:12** approved downloading the allin1 official code and weights, isolated envs and local offline
+  evaluation; directives on external creative-intelligence absorption, error separation and other media.
+- **allin1 absorbed** (§9): pinned commit and revision, 8 weights sha-verified, RENAT's own NATTEN shim, sandbox
+  venv-a1.
+  - **REV-3 part 3 MET:** BPM 6/6 on C5 and 6/6 on ACE; beat F ≥ 0.8 on 4/6.
+- **REV-3:**
+  - Loader correct on substance; the remix criterion was formally not met because of silent stems (prereg defect,
+    F-048).
+  - resampy is never called.
+  - The loss decomposition shows that one channel alone never breaks identity. Compounding does: REV-1 on C5 is 3/6,
+    and REV-1 plus the true global channels is 6/6. **The locus is the production layer.**
+  - Oracle-separation transcription F1 is 0.24: pads fail on onsets and bells on pitch.
+- **REV-4** (drums, brightness, allin1 grid recovered from audio): C5 4/6 and ACE 2/6, NOT MET (F-049). Drums are
+  recoverable, brightness is not. RENAT's renderer is now the binding limit.
+- **ABSORPTION-MAP-2** written:
+  - arrangement and texture generative models;
+  - PDMX (CC-0);
+  - other media: ASAL, TemplatePrograms, motion vectorisation, library learning;
+  - the fusion loop and the three separate tests.
+- **Next:** the approval requests in map §E. Listening pages 4 and 5 are still unanswered (checked 07:35); pages 6
+  and 7 are held.
