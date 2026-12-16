@@ -49,3 +49,9 @@ Six pieces (seeds 22–27, `var/create/r22`–`r27`; specs and decision logs in 
   - A RENAT-side critique should judge contrast in the dimension the form actually uses. Noted for the critique
     redesign, not patched.
 - **v3c** (per-section gain after gamma) is rendering to `var/create/v3c`.
+- **v3c result:** r23, r25 and r27 clean; r22 no longer has a silent section; r24 still saturating (stem crest
+  factor); r22 and r26 flagged "flat dynamics".
+  - All remaining findings are the two critique norms described above: loudness contrast demanded of timbral forms,
+    and master-only peak handling.
+  - Next for CREATE: replace the agent-written loudness norm with a form-relative critique, then publish the listening
+    page with v3c.
