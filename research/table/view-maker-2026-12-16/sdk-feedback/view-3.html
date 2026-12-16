@@ -1,0 +1,239 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Wave Folder</title>
+<style>
+  body {
+    background-color: #111;
+    color: #eee;
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+  }
+  canvas {
+    border: 2px solid #555;
+    background: #000;
+    width: 100%;
+    max-width: 600px;
+    height: 160px;
+    touch-action: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  }
+  .controls {
+    margin-top: 15px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    background: #222;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid #444;
+  }
+  .label {
+    font-weight: bold;
+    color: #ccc;
+    margin-right: 10px;
+  }
+  .value {
+    color: #4caf50;
+    font-family: monospace;
+    font-size: 1.1em;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div class="controls">
+  <div>
+    <span class="label">Drive</span>
+    <span class="value" id="driveVal">1.0</span>
+  </div>
+  <div>
+    <span class="label">Mix</span>
+    <span class="value" id="mixVal">0.5</span>
+  </div>
+  <div style="margin-left: auto; font-size: 0.9em; color: #888;">
+    Drag to fold the wave harder.
+  </div>
+</div>
+
+<script>
+  // --- CANVAS SETUP ---
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  const width = canvas.width;
+  const height = canvas.height;
+  const centerY = height / 2;
+
+  // --- STATE MANAGEMENT ---
+  let drive = 1;
+  let mix = 0.5;
+  
+  // UI Elements
+  const driveDisplay = document.getElementById('driveVal');
+  const mixDisplay = document.getElementById('mixVal');
+
+  // --- DRAWING ---
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    
+    // Grid
+    ctx.strokeStyle = '#333';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for(let x = 0; x <= width; x += 20) {
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, height);
+    }
+    for(let y = 0; y <= height; y += 20) {
+      ctx.moveTo(0, y);
+      ctx.lineTo(width, y);
+    }
+    ctx.stroke();
+
+    // Axes
+    ctx.strokeStyle = '#888';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, centerY);
+    ctx.lineTo(width, centerY);
+    ctx.stroke();
+
+    // Wave
+    ctx.strokeStyle = '#4caf50';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    
+    const samples = 200;
+    const sampleWidth = width / samples;
+
+    for (let i = 0; i <= samples; i++) {
+      const x = i * sampleWidth;
+      // Normalized input from -1 to 1
+      const inVal = -1 + (2 * i / samples); 
+      // Formula: out = (1 - mix) * in + mix * sin(drive * pi/2 * in)
+      const outVal = (1 - mix) * inVal + mix * Math.sin(drive * Math.PI / 2 * inVal);
+      
+      const y = centerY - (outVal * centerY);
+      
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+
+  // --- INITIALIZATION ---
+  window.addEventListener('load', () => {
+    draw();
+    updateUI();
+    
+    // Check if McpApps is available globally
+    if (typeof McpApps !== 'undefined') {
+      const app = new McpApps.App({ name: 'WaveFolder', version: '1.0.0' });
+      
+      app.ontoolresult = result => {
+        const p = result.structuredContent.params;
+        if (p.drive !== undefined) drive = p.drive;
+        if (p.mix !== undefined) mix = p.mix;
+        updateUI();
+        draw();
+      };
+      
+      app.connect();
+    }
+  });
+
+  // --- INTERACTION LOGIC ---
+  
+  // We use a helper to calculate values based on mouse position relative to control zones
+  // This avoids complex coordinate math in the event handler
+  const getControlValue = (zone, x, y) => {
+    if (x >= zone.left && x <= zone.right && y >= zone.top && y <= zone.bottom) {
+      // Calculate percentage within the zone
+      const pct = (x - zone.left) / (zone.right - zone.left);
+      // Map 0..1 to range
+      return zone.range.start + (zone.range.end - zone.range.start) * pct;
+    }
+    return null;
+  };
+
+  function handlePointerMove(e) {
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    // Define Control Zones
+    const driveZone = {
+      left: 50, top: 10, right: 130, bottom: 20,
+      range: { start: 0, end: 20 } // Drive range
+    };
+    
+    const mixZone = {
+      left: 140, top: 10, right: 220, bottom: 20,
+      range: { start: 0, end: 1 } // Mix range
+    };
+
+    let newDrive = null;
+    let newMix = null;
+
+    if (x >= driveZone.left && x <= driveZone.right && y >= driveZone.top && y <= driveZone.bottom) {
+      newDrive = getControlValue(driveZone, x, y);
+    }
+    if (x >= mixZone.left && x <= mixZone.right && y >= mixZone.top && y <= mixZone.bottom) {
+      newMix = getControlValue(mixZone, x, y);
+    }
+
+    // Update state immediately for visual feedback
+    if (newDrive !== null) drive = newDrive;
+    if (newMix !== null) mix = newMix;
+    
+    updateUI();
+    draw();
+  }
+
+  function handlePointerUp(e) {
+    // Only commit to server on release (pointerup), not every move
+    // This prevents spamming the MCP server while dragging
+    
+    // 1. Call MCP server to set values
+    const serverDrive = parseFloat(mcpApps.callServerTool({ 
+      name: 'set_params', 
+      arguments: { values: { drive: drive } } 
+    }));
+    const serverMix = parseFloat(mcpApps.callServerTool({ 
+      name: 'set_params', 
+      arguments: { values: { mix: mix } } 
+    }));
+
+    // 2. Use the values returned by the server (in case of rounding/limits)
+    // If the tool returns undefined (error or missing), fallback to local state
+    drive = serverDrive !== undefined ? serverDrive : drive;
+    mix = serverMix !== undefined ? serverMix : mix;
+
+    updateUI();
+    draw();
+  }
+
+  // Setup Event Listeners
+  canvas.addEventListener('pointerdown', e => {
+    canvas.setPointerCapture(e.pointerId);
+    canvas.addEventListener('pointermove', handlePointerMove);
+    canvas.addEventListener('pointerup', handlePointerUp);
+  });
+
+  function updateUI() {
+    driveDisplay.textContent = drive.toFixed(2);
+    mixDisplay.textContent = mix.toFixed(2);
+  }
+
+</script>
+</body>
+</html>

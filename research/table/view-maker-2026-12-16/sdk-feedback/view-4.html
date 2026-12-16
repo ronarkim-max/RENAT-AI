@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sine Wave Folder</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .container {
+            width: 90%;
+            max-width: 800px;
+            background: #1e1e1e;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            padding: 20px;
+            border: 1px solid #333;
+        }
+        h2 {
+            margin-top: 0;
+            font-weight: 300;
+            letter-spacing: 1px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .controls {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        label {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .value-display {
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            color: #4af;
+            min-width: 50px;
+            text-align: right;
+        }
+        canvas {
+            width: 100%;
+            height: 160px;
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 4px;
+            cursor: crosshair;
+        }
+        .description {
+            margin-top: 15px;
+            font-size: 13px;
+            color: #aaa;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Fold (Wave Folder)</h2>
+    
+    <div class="controls">
+        <div class="control-group">
+            <label>Drive</label>
+            <input type="range" id="drive" min="0" max="20" value="1" step="0.1">
+            <span class="value-display" id="drive-val">1.0</span>
+        </div>
+        <div class="control-group">
+            <label>Mix</label>
+            <input type="range" id="mix" min="0" max="1" value="1" step="0.01">
+            <span class="value-display" id="mix-val">1.00</span>
+        </div>
+    </div>
+
+    <canvas id="waveCanvas"></canvas>
+
+    <div class="description">
+        Drag to transition from a clean sine wave to a complex, broken signal. 
+        <strong>Drive</strong> increases the folding depth (complexity), <strong>Mix</strong> controls the ratio of the folded signal to the original.
+    </div>
+</div>
+
+<script>
+    // Initialize the module
+    const app = new McpApps.App({ 
+        name: 'Fold Module', 
+        version: '1.0.0' 
+    });
+
+    // Set the callback to update drawing when parameters change
+    app.ontoolresult = result => { 
+        const p = result.structuredContent.params; 
+        // Update the drawing based on current params
+        render(p); 
+    };
+
+    // Connect the module
+    app.connect();
+
+    // DOM Elements
+    const canvas = document.getElementById('waveCanvas');
+    const ctx = canvas.getContext('2d');
+    const driveInput = document.getElementById('drive');
+    const mixInput = document.getElementById('mix');
+    const driveVal = document.getElementById('drive-val');
+    const mixVal = document.getElementById('mix-val');
+
+    // State
+    let isDragging = false;
+    let currentDrive = 1;
+    let currentMix = 1;
+
+    // Resize canvas
+    function resize() {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        if (!isDragging && canvas.width > 0) {
+            // Re-render if size changes
+            render();
+        }
+    }
+    window.addEventListener('resize', resize);
+
+    // Input handlers (for sliders)
+    driveInput.addEventListener('input', (e) => {
+        currentDrive = parseFloat(e.target.value);
+        driveVal.textContent = currentDrive.toFixed(1);
+    });
+    mixInput.addEventListener('input', (e) => {
+        currentMix = parseFloat(e.target.value);
+        mixVal.textContent = currentMix.toFixed(2);
+    });
+
+    // Canvas Interaction
+    let pointerId = null;
+
+    canvas.addEventListener('pointerdown', (e) => {
+        isDragging = true;
+        canvas.setPointerCapture(e.pointerId);
+        pointerId = e.pointerId;
+    });
+
+    canvas.addEventListener('pointerup', (e) => {
+        isDragging = false;
+        canvas.releasePointerCapture(e.pointerId);
+        pointerId = null;
+        // Update values on release
+        currentDrive = parseFloat(driveInput.value);
+        currentMix = parseFloat(mixInput.value);
+        render();
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        
+        // Simple logic: if moving left/right, adjust drive. If moving up/down, adjust mix.
+        // Or just let them control one at a time.
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        // Determine which control is active based on position
+        const center = canvas.height / 2;
+        if (y < center) {
+            // Top half: Drive
+            const delta = (x - canvas.width / 2) / 10; // Scale factor
+            currentDrive = Math.max(0, Math.min(20, currentDrive + delta));
+            driveInput.value = currentDrive;
+            driveVal.textContent = currentDrive.toFixed(1);
+        } else {
+            // Bottom half: Mix
+            const delta = (y - center) / 50;
+            currentMix = Math.max(0, Math.min(1, currentMix + delta));
+            mixInput.value = currentMix;
+            mixVal.textContent = currentMix.toFixed(2);
+        }
+        // Don't call server tool on every move, but update render
+        render();
+    });
+
+    // The Rendering Logic
+    function render(p = {}) {
+        // Use current state if params not explicitly passed
+        const drive = p.drive !== undefined ? p.drive : currentDrive;
+        const mix = p.mix !== undefined ? p.mix : currentMix;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        const width = canvas.width;
+        const height = canvas.height;
+        const centerY = height / 2;
+        const amp = height / 2;
+        const sampleRate = 44100; // Arbitrary sample rate for visualization
+        const numSamples = Math.floor(width * sampleRate / 60); // 60 fps approximation for x-axis
+
+        ctx.strokeStyle = '#e0e0e0';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+
+        for (let i = 0; i <= numSamples; i++) {
+            const t = (i / numSamples); // Normalized time 0..1
+            
+            // Calculate input sine wave
+            const inVal = Math.sin(t * Math.PI * 2);
+            
+            // Calculate output: (1 - mix) * in + mix * sin(drive * pi/2 * in)
+            const foldedIn = Math.sin(drive * (Math.PI / 2) * inVal);
+            
+            const outVal = (1 - mix) * inVal + mix * foldedIn;
+
+            const x = (i / numSamples) * width;
+            const y = centerY - (outVal * amp);
+
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        }
+
+        ctx.stroke();
+
+        // Draw a subtle grid for reference
+        ctx.strokeStyle = '#333';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for(let i=0; i<width; i+=40) {
+            ctx.moveTo(i, 0);
+            ctx.lineTo(i, height);
+        }
+        for(let i=0; i<height; i+=40) {
+            ctx.moveTo(0, i);
+            ctx.lineTo(width, i);
+        }
+        ctx.stroke();
+    }
+
+    // Initial render
+    resize();
+</script>
+
+</body>
+</html>

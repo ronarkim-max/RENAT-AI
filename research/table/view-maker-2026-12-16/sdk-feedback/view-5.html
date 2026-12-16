@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sine Wave Folder Pad</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .module-container {
+            background-color: #1e1e1e;
+            border: 2px solid #333;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+        canvas {
+            background-color: #000;
+            border: 1px solid #333;
+            border-radius: 6px;
+            cursor: crosshair;
+            width: 100%;
+            height: 160px;
+            display: block;
+        }
+        .labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #888;
+            padding: 0 10px;
+        }
+        .value-display {
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            color: #00ffcc;
+            min-width: 50px;
+            text-align: center;
+        }
+        .hint {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<div class="module-container">
+    <canvas id="canvas"></canvas>
+    <div class="labels">
+        <div>Left/Right: <span id="mix-val" class="value-display">1.00</span></div>
+        <div>Up/Down: <span id="drive-val" class="value-display">1.00</span></div>
+    </div>
+    <div class="hint">Drag to control the waveform</div>
+</div>
+
+<script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const mixEl = document.getElementById('mix-val');
+    const driveEl = document.getElementById('drive-val');
+
+    // Configuration
+    const width = 400;
+    const height = 160;
+    // Set canvas internal resolution
+    canvas.width = width;
+    canvas.height = height;
+
+    // State
+    let mix = 1.0;
+    let drive = 1.0;
+
+    // Initialize McpApps
+    const app = new McpApps.App({ 
+        name: 'Sine Wave Folder', 
+        version: '1.0.0' 
+    });
+
+    // Handle tool results to update drawing
+    app.ontoolresult = result => {
+        const p = result.structuredContent.params;
+        // Update state variables based on incoming params
+        if (p.mix !== undefined) mix = p.mix;
+        if (p.drive !== undefined) drive = p.drive;
+        draw(); // Redraw immediately on update
+    };
+
+    function draw() {
+        ctx.clearRect(0, 0, width, height);
+        
+        // Draw grid
+        ctx.strokeStyle = '#333';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let x = 0; x <= width; x += 20) { ctx.moveTo(x, 0); ctx.lineTo(x, height); }
+        for (let y = 0; y <= height; y += 20) { ctx.moveTo(0, y); ctx.lineTo(width, y); }
+        ctx.stroke();
+
+        // Draw wave
+        ctx.strokeStyle = '#00ffcc';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+
+        // Calculate visual properties based on parameters
+        // mix (0.0 to 1.0): Controls how much the fold is heard.
+        // 0.0 = 0% fold (straight), 1.0 = 100% fold (sine wave).
+        // drive (0.0 to 20.0): Controls how hard it folds (amplitude).
+        
+        for (let x = 0; x <= width; x++) {
+            const t = (x / width) * Math.PI * 2; // 0 to 2PI
+            
+            // Formula: sin(drive * pi/2 * in)
+            const rawSin = Math.sin(drive * (Math.PI / 2) * t);
+            
+            // Mix calculation: out = (1 - mix) * in + mix * sin(...)
+            // For visualization:
+            // If mix=0, we draw a flat line (or input, let's do flat line for clarity)
+            // If mix=1, we draw the sine wave
+            const foldAmount = mix;
+            
+            // Calculate Y position
+            // Center is height/2
+            // Amplitude depends on drive (max 20 -> mapped to reasonable height)
+            const maxAmplitude = (drive / 20) * 100; 
+            
+            let y;
+            if (mix > 0) {
+                // When mix > 0, we are folding.
+                // The "in" signal is effectively 0 (flat) in this visualization context,
+                // or we can treat the "in" as the flat line and "out" as the sine.
+                // Let's visualize the result signal.
+                // Result = (1-mix)*0 + mix*sin(...) = mix*sin(...)
+                y = (height / 2) - (foldAmount * maxAmplitude * rawSin);
+            } else {
+                // No fold
+                y = height / 2;
+            }
+            
+            ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+    }
+
+    // Initialize
+    draw();
+
+    // Connect to MCP
+    app.connect();
+
+    // Interaction
+    let isDragging = false;
+
+    canvas.addEventListener('pointerdown', e => {
+        isDragging = true;
+        canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', e => {
+        if (!isDragging) return;
+        
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        // Map Y (height) to Mix (0.0 - 1.0)
+        // Top of canvas (y=0) = Mix 1.0 (Full Fold)
+        // Bottom of canvas (y=160) = Mix 0.0 (No Fold)
+        // Invert Y because canvas Y grows downwards
+        const normalizedY = 1 - (y / height);
+        
+        const rawMix = Math.max(0, Math.min(1, normalizedY));
+        
+        // Map X (width) to Drive (0.0 - 20.0)
+        // Left (x=0) = Drive 0
+        // Right (x=400) = Drive 20
+        const rawDrive = (x / width) * 20;
+        
+        const rawDriveClamped = Math.max(0, Math.min(20, rawDrive));
+        
+        // Update state
+        mix = rawMix;
+        drive = rawDriveClamped;
+
+        // Update UI Text
+        mixEl.textContent = mix.toFixed(2);
+        driveEl.textContent = drive.toFixed(2);
+
+        // Notify MCP
+        app.callServerTool({ name: 'set_params', arguments: { values: { mix: mix, drive: drive } } });
+    });
+
+    canvas.addEventListener('pointerup', e => {
+        isDragging = false;
+        canvas.releasePointerCapture(e.pointerId);
+    });
+
+</script>
+
+</body>
+</html>

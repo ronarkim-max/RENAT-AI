@@ -9,6 +9,7 @@
 | round 0 (as written) | 6 | 6 | 0 | 1 | 1 | 1 | 6 |
 | round 1 (one revision) | 6 | 6 | 0 | 2 | 1 | 1 | 6 |
 | **with Table's SDK copy** (`--sdk`, same model, same wishes, fresh pages) | 6 | 6 | **3** | **5** | **5** | 1 | 6 |
+| SDK + **one round of Table's own observations** fed back (`--feedback`) | 6 | 6 | **5** | 5 | 5 | **2** | 6 |
 
 Round 1 gave each page back once with a static reading of what it got wrong against the protocol (`problems()`). That reading is the development session's; the model did the fixing.
 
@@ -37,3 +38,8 @@ Generation on the PC GPU (through the hold): 35–52 s a page (2 200–3 400 tok
 - What stops the rest: `mcpApps is not defined` (wrong case); `Not connected` (calling before `connect()`); `e is not defined`; a drag that never reaches `callServerTool`.
 
 Taking the protocol off the model's plate is the first lever that moved the numbers. The next is the drag-to-call path, where a running check fed back would help most.
+
+**Fourth run: Table's observations fed back once.** Each SDK page went back to the model with what Table saw running it (`verify-generated-views.py`'s `feedback`). These are the measured errors and missing calls, not a reading. The model rewrote all six (`sdk-feedback/`).
+- The handshake went to 5 of 6 and working by hand to 2 of 6. `view-5` set drive 9.4 and mix 0.80 in one edit; `view-1` set both near 0.
+- What remains: `drive.toFixed is not a function` (it treats the `{value, min, max}` record as a number), `rangeX is not defined`, and in two pages a drag that never calls the tool.
+- Progression for the same 4B base model: handshake 0 → 3 → 5 of 6, working controls 1 → 1 → 2 of 6. The two levers that moved it are absorbed infrastructure (the SDK) and Table's measured feedback.

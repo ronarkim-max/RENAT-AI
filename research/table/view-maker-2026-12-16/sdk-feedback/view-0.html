@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sine Wave Folder</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #1a1a1a;
+            color: #eee;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h2 {
+            margin-bottom: 10px;
+            color: #888;
+            font-weight: 400;
+        }
+        #canvas-container {
+            position: relative;
+            border: 2px solid #444;
+            border-radius: 8px;
+            background: #000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            touch-action: none; /* Prevent scrolling while dragging */
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        #controls {
+            margin-top: 20px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            background: #2a2a2a;
+            padding: 15px 25px;
+            border-radius: 12px;
+            border: 1px solid #444;
+        }
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 100px;
+        }
+        label {
+            font-size: 0.8rem;
+            color: #aaa;
+            margin-bottom: 5px;
+        }
+        .value-display {
+            font-family: monospace;
+            color: #fff;
+            background: #333;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid #444;
+        }
+        #status {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #4caf50;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Fold (Sine Wave Follower)</h2>
+    <p style="color: #666; max-width: 600px; text-align: center; margin-bottom: 20px;">
+        Drag on the wave to increase <b>drive</b>. This folds the wave back on itself, increasing harmonic content (upper partials).
+    </p>
+
+    <div id="canvas-container">
+        <canvas id="waveCanvas"></canvas>
+    </div>
+
+    <div id="controls">
+        <div class="control-group">
+            <label for="drive">Drive (Fold)</label>
+            <input type="range" id="drive" min="0" max="20" step="0.1" value="1">
+            <div class="value-display" id="drive-val">1.0</div>
+        </div>
+        <div class="control-group">
+            <label for="mix">Mix (Depth)</label>
+            <input type="range" id="mix" min="0" max="1" step="0.01" value="1">
+            <div class="value-display" id="mix-val">1.00</div>
+        </div>
+    </div>
+
+    <div id="status">Ready</div>
+
+    <script>
+        // Canvas setup
+        const canvas = document.getElementById('waveCanvas');
+        const ctx = canvas.getContext('2d');
+        const statusEl = document.getElementById('status');
+        
+        // Controls
+        const driveInput = document.getElementById('drive');
+        const mixInput = document.getElementById('mix');
+        const driveVal = document.getElementById('drive-val');
+        const mixVal = document.getElementById('mix-val');
+
+        // Resize canvas to fit container
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // App Initialization
+        const app = new McpApps.App({ 
+            name: 'SineWaveFolder', 
+            version: '1.0.0' 
+        });
+
+        // Handle tool result callback
+        app.ontoolresult = result => {
+            const p = result.structuredContent.params;
+            // Update UI values based on result
+            if (p.drive) driveVal.textContent = p.drive.toFixed(1);
+            if (p.mix) mixVal.textContent = p.mix.toFixed(2);
+        };
+
+        // Connect the app
+        app.connect();
+
+        // Drawing state
+        let isDrawing = false;
+        let mouseX = 0;
+        let mouseY = 0;
+        let currentParams = { drive: 1, mix: 1 };
+        let canvasWidth = 0;
+        let canvasHeight = 0;
+
+        // Input handlers
+        driveInput.addEventListener('input', (e) => {
+            const val = parseFloat(e.target.value);
+            driveVal.textContent = val.toFixed(1);
+            if (isDrawing) updateParams({ drive: val });
+        });
+        mixInput.addEventListener('input', (e) => {
+            const val = parseFloat(e.target.value);
+            mixVal.textContent = val.toFixed(2);
+            if (isDrawing) updateParams({ mix: val });
+        });
+
+        // Canvas Pointer Events
+        canvas.addEventListener('pointerdown', (e) => {
+            if (canvasWidth === 0) resizeCanvas();
+            isDrawing = true;
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            canvas.setPointerCapture(e.pointerId);
+            statusEl.textContent = "Dragging to fold...";
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+            if (!isDrawing) return;
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        canvas.addEventListener('pointerup', (e) => {
+            isDrawing = false;
+            canvas.releasePointerCapture(e.pointerId);
+            statusEl.textContent = "Ready";
+        });
+
+        // Logic to update params and draw
+        function updateParams(newParams) {
+            if (newParams.drive !== undefined) {
+                currentParams.drive = Math.max(0, Math.min(20, parseFloat(newParams.drive)));
+                driveVal.textContent = currentParams.drive.toFixed(1);
+            }
+            if (newParams.mix !== undefined) {
+                currentParams.mix = Math.max(0, Math.min(1, parseFloat(newParams.mix)));
+                mixVal.textContent = currentParams.mix.toFixed(2);
+            }
+
+            // Trigger server tool call
+            app.callServerTool({ 
+                name: 'set_params', 
+                arguments: { 
+                    values: { 
+                        drive: currentParams.drive, 
+                        mix: currentParams.mix 
+                    } 
+                } 
+            });
+        }
+
+        // Main Draw Loop
+        function draw() {
+            const cw = canvas.width;
+            const ch = canvas.height;
+
+            // Clear with dark background
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, cw, ch);
+
+            const cx = cw / 2;
+            const cy = ch / 2;
+            const amp = ch / 2.5;
+
+            // Draw the "Folder" mechanism (visualizing the drive)
+            ctx.strokeStyle = '#444';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(cx - 20, cy);
+            ctx.lineTo(cx + 20, cy);
+            ctx.stroke();
+
+            // Draw the sine wave
+            ctx.beginPath();
+            ctx.strokeStyle = '#00ffcc'; // Cyan/Light
+            ctx.lineWidth = 2;
+
+            // We draw the wave from x = -drive to x = +drive relative to center
+            const startOffset = -currentParams.drive * 15; // Scale factor for visual zoom
+            const endOffset = currentParams.drive * 15;
+            
+            // Add some curvature to the "folder" path visually
+            const folderX1 = cx + (startOffset * 0.8);
+            const folderY1 = cy + (Math.sin(startOffset) * 50);
+            
+            const folderX2 = cx + (endOffset * 0.8);
+            const folderY2 = cy + (Math.sin(endOffset) * 50);
+
+            ctx.moveTo(folderX1, folderY1);
+            ctx.lineTo(folderX2, folderY2);
+            ctx.stroke();
+
+            // Draw the wave itself
+            ctx.moveTo(cx, cy); // Start at center
+            
+            // We iterate through a range of X values
+            const start = cx - endOffset;
+            const end = cx + endOffset;
+            const steps = 400;
+            
+            for (let i = 0; i <= steps; i++) {
+                const x = cx + (i / steps) * (endOffset - startOffset);
+                // The formula: out = (1 - mix) * in + mix * sin(drive * pi/2 * in)
+                // We simplify 'in' to just x for visualization relative to center
+                // Or we can use a normalized 0..1 range, but x is fine for visualizing the "fold"
+                
+                // Calculate the output value (normalized -1 to 1)
+                // Note: The formula uses 'in' as the input signal. 
+                // Visually, we are folding the signal at 'in'.
+                // Let's assume 'in' is the horizontal position x (normalized to -1..1 roughly)
+                
+                const normalizedIn = (x - cx) / (endOffset - startOffset); // -1 to 1
+                const rawOut = (1 - currentParams.mix) * normalizedIn + currentParams.mix * Math.sin(currentParams.drive * Math.PI / 2 * normalizedIn);
+                
+                // Map rawOut (-1..1) to canvas Y
+                const y = cy - (rawOut * amp);
+                
+                ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            // Draw the "folded" part (if mix > 0)
+            // This is the part that gets squashed back onto itself
+            if (currentParams.mix > 0) {
+                ctx.beginPath();
+                ctx.strokeStyle = '#ff0066'; // Pink/Red
+                ctx.lineWidth = 2;
+                
+                // We draw the "folded" section specifically
+                // The formula applies to the whole wave, but visually the "fold" happens where the derivative changes
+                // For simplicity in this visualizer, let's highlight the upper partials (the folded part)
+                // The folded part corresponds to the region where the argument of sin causes it to wrap.
+                // A simpler visual trick: Highlight the "bump" created by the sine term.
+                
+                // Let's just draw the sine component (the fold) separately
+                // to show the "bending".
+                
+                ctx.moveTo(cx, cy);
+                for (let i = 0; i <= steps; i++) {
+                    const x = cx + (i / steps) * (endOffset - startOffset);
+                    const normalizedIn = (x - cx) / (endOffset - startOffset);
+                    
+                    // Just draw the sine component (the fold)
+                    const sineOut = Math.sin(currentParams.drive * Math.PI / 2 * normalizedIn);
+                    const y = cy - (sineOut * amp);
+                    ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+            }
+
+            requestAnimationFrame(draw);
+        }
+
+        // Start
+        draw();
+
+    </script>
+</body>
+</html>

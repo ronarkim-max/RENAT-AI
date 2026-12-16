@@ -97,9 +97,29 @@ def main() -> None:
     a.add_argument("--temperature", type=float, default=0.7)
     a.add_argument("--max-tokens", type=int, default=7000)
     a.add_argument("--sdk", action="store_true", help="the page uses Table's copy of the MCP Apps SDK (window.McpApps)")
+    a.add_argument("--feedback", help="a JSON file {view-<k>.html: [what Table saw running it]}: revise each page from that (Table's own observation, not a reading)")
     a.add_argument("--revise", action="store_true", help="read each view-<k>.html in --out, and where a reading finds problems, give them back to the model once")
     o = a.parse_args()
     out = Path(o.out); out.mkdir(parents=True, exist_ok=True)
+    if o.feedback:
+        seen = json.loads(Path(o.feedback).read_text(encoding="utf-8"))
+        with open(out / "feedback-revisions.jsonl", "w", encoding="utf-8") as log:
+            for k in range(o.n):
+                f, obs = out / f"view-{k}.html", seen.get(f"view-{k}.html") or []
+                if not f.exists() or not obs:
+                    continue
+                msgs = prompt(WISHES[k % len(WISHES)], o.sdk) + [{"role": "assistant", "content": f.read_text(encoding="utf-8")},
+                    {"role": "user", "content": "Table ran your page in its workspace and saw:\n- " + "\n- ".join(obs) + "\nFix the page so these do not happen and reply with the whole page again, HTML only."}]
+                t0 = time.time()
+                text, stats = chat(o.llm, msgs, o.temperature, o.max_tokens)
+                fixed = html_of(text or "")
+                (out / f"raw-{k}-fb.txt").write_text(text or "", encoding="utf-8")
+                if fixed:
+                    (out / f"view-{k}-fb.html").write_text(fixed, encoding="utf-8")
+                rec = {"k": k, "observations": obs, "seconds": round(time.time() - t0, 1), "html": bool(fixed), "stats": stats}
+                log.write(json.dumps(rec, ensure_ascii=False) + "\n"); log.flush()
+                print(json.dumps(rec, ensure_ascii=False), flush=True)
+        return
     if o.revise:
         with open(out / "revisions.jsonl", "w", encoding="utf-8") as log:
             for k in range(o.n):

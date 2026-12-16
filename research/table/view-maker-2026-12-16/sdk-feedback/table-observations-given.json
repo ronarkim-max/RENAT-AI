@@ -1,0 +1,30 @@
+{
+ "view-0.html": [
+  "the page never sent ui/initialize (with the SDK: app.connect() was not reached)",
+  "a person pressed on its canvas, dragged up and right across it and let go: no tools/call set_params was sent"
+ ],
+ "view-1.html": [
+  "the page threw: ERR samples is not defined",
+  "its canvas stayed one colour after the values arrived",
+  "a person pressed on its canvas, dragged up and right across it and let go: the page sent tools/call but the work did not change (was it sent while the press was on the canvas, with values inside their ranges?)"
+ ],
+ "view-2.html": [
+  "the page threw: ERR Not connected",
+  "the page threw: ERR Not connected",
+  "the page threw: ERR e is not defined",
+  "the page never sent ui/initialize (with the SDK: app.connect() was not reached)",
+  "its text did not show the current value of drive (1)",
+  "a person pressed on its canvas, dragged up and right across it and let go: no tools/call set_params was sent"
+ ],
+ "view-3.html": [
+  "the page threw: ERR mcpApps is not defined",
+  "the page never sent ui/initialize (with the SDK: app.connect() was not reached)",
+  "a person pressed on its canvas, dragged up and right across it and let go: no tools/call set_params was sent"
+ ],
+ "view-4.html": [
+  "a person pressed on its canvas, dragged up and right across it and let go: no tools/call set_params was sent"
+ ],
+ "view-5.html": [
+  "the page threw: ERR not now: the person's hand is not in this view"
+ ]
+}
