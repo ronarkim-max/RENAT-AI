@@ -1,0 +1,165 @@
+{
+ "s41": {
+  "union_f1": 0.201,
+  "tp_ref_est": [
+   91,
+   211,
+   695
+  ],
+  "union_f1_pitchclass": 0.278,
+  "best_stem_per_role": {
+   "ground": [
+    "bass",
+    0.492
+   ],
+   "body": [
+    "other",
+    0.027
+   ],
+   "motion": [
+    "bass",
+    0.0
+   ],
+   "air": [
+    "bass",
+    0.0
+   ]
+  }
+ },
+ "s42": {
+  "union_f1": 0.215,
+  "tp_ref_est": [
+   140,
+   450,
+   854
+  ],
+  "union_f1_pitchclass": 0.33,
+  "best_stem_per_role": {
+   "ground": [
+    "bass",
+    0.064
+   ],
+   "body": [
+    "other",
+    0.038
+   ],
+   "motion": [
+    "other",
+    0.255
+   ],
+   "air": [
+    "other",
+    0.014
+   ]
+  }
+ },
+ "s43": {
+  "union_f1": 0.127,
+  "tp_ref_est": [
+   51,
+   431,
+   373
+  ],
+  "union_f1_pitchclass": 0.244,
+  "best_stem_per_role": {
+   "ground": [
+    "bass",
+    0.104
+   ],
+   "body": [
+    "other",
+    0.087
+   ],
+   "motion": [
+    "other",
+    0.005
+   ],
+   "air": [
+    "other",
+    0.128
+   ]
+  }
+ },
+ "s44": {
+  "union_f1": 0.095,
+  "tp_ref_est": [
+   52,
+   322,
+   773
+  ],
+  "union_f1_pitchclass": 0.237,
+  "best_stem_per_role": {
+   "ground": [
+    "bass",
+    0.06
+   ],
+   "body": [
+    "other",
+    0.063
+   ],
+   "motion": [
+    "other",
+    0.072
+   ],
+   "air": [
+    "vocals",
+    0.01
+   ]
+  }
+ },
+ "s45": {
+  "union_f1": 0.082,
+  "tp_ref_est": [
+   56,
+   500,
+   869
+  ],
+  "union_f1_pitchclass": 0.18,
+  "best_stem_per_role": {
+   "ground": [
+    "bass",
+    0.155
+   ],
+   "body": [
+    "vocals",
+    0.03
+   ],
+   "motion": [
+    "vocals",
+    0.01
+   ],
+   "air": [
+    "drums",
+    0.06
+   ]
+  }
+ },
+ "s46": {
+  "union_f1": 0.146,
+  "tp_ref_est": [
+   84,
+   331,
+   823
+  ],
+  "union_f1_pitchclass": 0.222,
+  "best_stem_per_role": {
+   "ground": [
+    "bass",
+    0.102
+   ],
+   "body": [
+    "vocals",
+    0.041
+   ],
+   "motion": [
+    "other",
+    0.006
+   ],
+   "air": [
+    "other",
+    0.156
+   ]
+  }
+ },
+ "mean_union_f1": 0.144
+}

@@ -222,3 +222,11 @@ Nothing beyond these four items was downloaded or installed.
   - jobs 9-0001 to 9-0007 (self-update, venv, 4 fetches, probe).
 - **Rights of results:** stems and MIDI derived from ACE outputs inherit ACE's terms plus the separator's research-only
   status. Evaluation and analysis only.
+
+### §8 addendum (12-17 07:35): fetched file hashes (sha256, D:\renat-models\demucs-4.1\htdemucs)
+- 955717e8.safetensors d9fa14133cfcc034a6758923bb3a8ca9f8dfd0b582134643bbf83f72c17576dd
+- 955717e8.json 12540373de858920b60002ebfbe17738860dbf2e89df625dc3b7875af2d28491
+- htdemucs.yaml 239c445d0b14454d541ad8bd9bb271c9e536d267e8a4625208744cbb2e7bb66c
+- README.md b34c13f1b6c3473bf44978f70b5c62666ee309514d6d50b34cf44827f9a38104
+- Basic Pitch weights: bundled in the PyPI wheel basic-pitch==0.4.0 (Apache-2.0), ONNX `nmp.onnx` used; no separate fetch.
+- Generated stems and transcriptions of ACE pieces stay local (D:\renat-models\demucs-4.1\out-ace and the sandbox); not committed.
