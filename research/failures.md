@@ -105,3 +105,11 @@
   instruction "진행 중인 작업을 강제 종료하지 마라". The user must decide, after that session is done.
 - **Lesson:** "idle" must be checked as heartbeat age, not inferred from the last log line. The runner's stale-process
   sweep should only stop processes the runner itself started; this is a proposed fix and is not applied yet.
+
+## F-044. INV-7 expert iteration was underpowered; single-model scores hid training-seed variance (12-16 20:00)
+- **What happened:** INV4-r1 (after practice) solved 1/8 against r0's 5/8.
+- **Cause:** retraining on identical data with other seeds gives 5–11 of 40 tries against r0's 11. Practice added only
+  20 target-combination rows, and the test set was 8 combinations.
+- **Rule from now on:** model-versus-model law claims use at least 3 training seeds and several search seeds.
+  Re-check the INV-6 vs INV-4 margin that way.
+- Record: `inv4-2026-12-16/RESULTS-INV7.md`.
