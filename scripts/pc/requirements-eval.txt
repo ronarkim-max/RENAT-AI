@@ -1,0 +1,7 @@
+# Isolated evaluation venv (tools/eval-venv), user approval 2026-12-16 18:25 KST: ASR comparison only. Never train-venv.
+# sherpa-onnx pinned to the runtime version Table runs (v2.0.4 WASM builds). Resolved versions, hashes, sizes and
+# licences of everything installed are recorded by the eval_env job (pip --report) in results/.
+sherpa-onnx==2.0.4
+pyarrow
+soundfile
+numpy

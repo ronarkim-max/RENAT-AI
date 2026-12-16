@@ -92,3 +92,36 @@ Nothing beyond these four items was downloaded or installed.
     int8 model files outside a WASM bundle.
   - These are installs and downloads that need the user's approval.
   - The 457-utterance and 10-speaker check of the mirror is pending for the same reason.
+
+## 6. Approval 12-16 18:25: sherpa-onnx, SenseVoice Small int8 and pyarrow, in an isolated evaluation environment
+- **Where:** a new `tools\eval-venv` on the PC, created by a new runner job type `eval_env` from the fixed
+  `scripts/pc/requirements-eval.txt`.
+  - `train-venv` is untouched.
+  - `asr_eval.py` is allowlisted to run **only** in the eval venv.
+  - Size: 211.8 MB.
+  - Nothing was installed in the sandbox: the earlier sandbox pip attempt was refused by the auto-mode classifier,
+    and it was not retried there.
+- **Installed (all wheels from files.pythonhosted.org, i.e. PyPI; `pip --report` kept in `emb-2026-12-16/asr/eval-env-pip-report.json`):**
+
+| Package | Version | Licence | Wheel sha256 (prefix) | Why |
+|---|---|---|---|---|
+| sherpa_onnx | 2.0.4 (= Table's WASM runtime version) | Apache-2.0 | ede4c032… | ASR runtime |
+| sherpa-onnx-core | 2.0.4 | Apache-2.0 | c4ae7a06… | its native libraries |
+| pyarrow | 26.0.1 | Apache-2.0 | 9379f0d1… | read the Zeroth parquet |
+| soundfile | 0.14.0 | BSD-3-Clause | 299491d3… | decode audio |
+| numpy | 2.5.5 | BSD-3-Clause and others | 919eb420… | |
+| cffi | 2.1.1 | MIT-0 | f53e442b… | soundfile dependency |
+| pycparser | 3.12 | BSD-3-Clause | a076f3f4… | cffi dependency |
+| typing_extensions | 4.16.0 | PSF-2.0 | 481caa48… | soundfile dependency |
+
+- **SenseVoice Small int8 is the identical model Table runs, not a second download of a possibly different version:**
+  - Fetched Table's own pinned archive `sherpa-onnx-wasm-2.0.4-vad-asr-sense-voice-int8-silero-vad.tar.bz2` from the
+    k2-fsa GitHub v2.0.4 release (166,545,914 B, sha256 `83972855…37b`, which matches Table's `fetch-voice.ts` pin).
+  - Unpacked from its Emscripten .data by the loader's file table:
+    - `sense-voice.onnx`: 239,233,841 B, `c71f0ce0…`
+    - `silero_vad.onnx`: 643,854 B, `9e2449e1…`
+    - `tokens.txt`: 315,894 B, `f449eb28…`
+  - Licences per Table's VOICE.md: FunASR model licence (use, modification and commercial use with attribution);
+    Silero VAD MIT; runtime Apache-2.0.
+- **Zipformer 174M:** comparison only, as instructed. No integration and no weight transfer until the AI-Hub data
+  rights are settled.
