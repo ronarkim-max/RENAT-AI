@@ -1,0 +1,16 @@
+{
+ "rows": 10000,
+ "replay_mismatch": 0,
+ "stages": {
+  "dead": 2860,
+  "accepted": 4854,
+  "not_steerable": 993,
+  "passthrough": 1293
+ },
+ "split": {
+  "train": 7672,
+  "eval": 2328
+ },
+ "eval_target_combos": 49,
+ "seconds": 654.2
+}
