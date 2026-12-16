@@ -1,4 +1,4 @@
-# INV-5: conditioning on what was executed. Learned refinement from an observed near-miss (pre-registered 12-16 19:14 KST)
+# INV-5: conditioning on what was executed. Learned refinement from an observed near-miss (pre-registered 12-16 19:13 KST)
 
 ## Motivation
 - INV-4 proposes from the wish alone. Inside a wish it never looks at what its own earlier proposals actually did.
