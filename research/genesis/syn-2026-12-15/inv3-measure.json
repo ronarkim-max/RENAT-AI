@@ -1,0 +1,16 @@
+{
+ "base": {
+  "n": 300,
+  "valid": 262,
+  "valid_frac": 0.873,
+  "diversity_mean_pair_dist": 0.7784,
+  "novelty_median_nn_dist": 0.0121
+ },
+ "library": {
+  "n": 300,
+  "valid": 271,
+  "valid_frac": 0.903,
+  "diversity_mean_pair_dist": 0.7012,
+  "novelty_median_nn_dist": 0.016
+ }
+}

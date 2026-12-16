@@ -13,7 +13,16 @@
 | evoL64 (library prior, p=0.3) | 6.05 | 6.56 | 2 |
 
 - **Verdict: the library helps search — rejected.** evoL better on 47/100, p=0.56.
-- Invention measures (validity / diversity / novelty, 300 programs per prior): rerun after an OOM; appended when done. Deviation: 300 instead of 1,000 programs per prior, for time.
+- **Invention measures (300 programs per prior, same seeds; deviation: 300, not 1,000):**
+
+| Prior | valid | diversity (mean pairwise distance) | novelty (median nearest-memory distance) |
+|---|---|---|---|
+| base grammar | 0.873 | **0.778** | 0.0121 |
+| + invented library | **0.903** | 0.701 | **0.0160** |
+
+  - The invented rules make more programs sound, and their sounds sit **further from memory** (+32 % nearest-neighbour distance).
+  - But overall **diversity drops** (−10 %): the library concentrates sampling on fewer families.
+  - These are descriptions, not quality claims.
 
 ## Reading
 - With 100 solved tasks the abstractions are too few and too shallow to change a 64-render search.
