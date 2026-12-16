@@ -1,0 +1,8 @@
+# Reverse-design OFFLINE evaluation venv (tools/rev-venv; user approval 2026-12-17 07:16 KST). Evaluation only.
+torch==2.7.1+cu128
+torchaudio==2.7.1+cu128
+demucs>=4.1.0
+basic-pitch
+onnxruntime
+soundfile
+numpy

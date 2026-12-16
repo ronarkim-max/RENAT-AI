@@ -187,3 +187,38 @@ Nothing beyond these four items was downloaded or installed.
   - Every package's version, source host and sha256 is in
     `research/genesis/emb-2026-12-16/ace/ace-venv-lock.txt`, and the freeze is in `ace-venv-freeze.json`.
   - `train-venv` and `eval-venv` were not touched.
+
+## 8. Demucs + Basic Pitch: approved 12-17 07:16 KST for official code and weights, an isolated environment, and offline local evaluation
+- **Approval scope:** product integration, distillation and retraining are decided separately.
+- **Demucs**
+  - **Code:** the maintained fork `adefossez/demucs` (MIT; v4.1.0, which moved weights to Hugging Face). The author
+    left Meta for Kyutai.
+  - **Weights:** HF `adefossez/HTDemucs`, revision `cbc8a9b1a87023b7fd74e7b3412e6321c0eab003`.
+    - `955717e8.safetensors` 84,025,440 B, LFS sha256 `d9fa1413…576dd`;
+    - plus `955717e8.json`, `htdemucs.yaml` and `README.md` (their hashes are recorded at download).
+  - **Weights rights: unclear, so evaluation only.**
+    - The Demucs README states that the weights' licence "is not clear". MusDB contains research-only data, and the
+      6-source model was trained on Meta-internal data, likely CC-NC-BY.
+    - The HF card carries no licence field. Third-party re-packagings disagree (MIT vs CC BY-NC 4.0), and an HF
+      discussion questions an `mit` tag.
+    - Treated as **non-commercial research weights**: local evaluation only, never shipped, never distilled without a
+      separate decision.
+  - **Training data:** MUSDB18-HQ plus 800 extra songs (htdemucs). Stems produced from ACE outputs are evaluation
+    artefacts.
+- **Basic Pitch**
+  - **Code:** `spotify/basic-pitch` (Apache-2.0). The README also mentions "the GPL License" without explaining it;
+    recorded as an open question.
+  - **Weights:** shipped inside the package (TF, ONNX, TFLite, CoreML); the ONNX backend is the Windows default.
+    Weights licence not stated separately.
+  - **Training data:** not stated in the README (the ICASSP 2022 paper, to be checked).
+  - The README lists Python 3.7–3.11; the PC has 3.12. Installation is attempted and the result recorded.
+- **Environment:** a separate `tools\rev-venv` (its own torch cu128), built from `scripts/pc/requirements-rev.txt`.
+  - train, eval and ace venvs are untouched.
+  - `scripts/pc/rev_eval.py` runs only there, offline (downloads disabled by environment and code; Demucs loads from a
+    local folder).
+- **Runner:**
+  - backup `jobs-held/runner.ps1.bak-20261217a`;
+  - parse check 0 errors;
+  - jobs 9-0001 to 9-0007 (self-update, venv, 4 fetches, probe).
+- **Rights of results:** stems and MIDI derived from ACE outputs inherit ACE's terms plus the separator's research-only
+  status. Evaluation and analysis only.

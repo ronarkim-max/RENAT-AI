@@ -64,7 +64,9 @@ $AllowedUrlPrefixes = @(
   # user approval 2026-12-16 22:02 KST: ACE-Step 1.5 2B Turbo code + weights for isolated, offline LOCAL EVALUATION only
   # (MIT). Pinned: HF revision 19671f40..., GitHub commit ca1e85fe...; sha256 per file in the jobs.
   "https://huggingface.co/ACE-Step/Ace-Step1.5/resolve/19671f406d603126926c1b7e2adc169acbcade22/",
-  "https://codeload.github.com/ACE-Step/ACE-Step-1.5/zip/ca1e85fe9430179831e6bc6be790c332190a3866"
+  "https://codeload.github.com/ACE-Step/ACE-Step-1.5/zip/ca1e85fe9430179831e6bc6be790c332190a3866",
+  # user approval 2026-12-17 07:16 KST: Demucs + Basic Pitch official code/weights for isolated, offline LOCAL EVALUATION
+  "https://huggingface.co/adefossez/HTDemucs/resolve/cbc8a9b1a87023b7fd74e7b3412e6321c0eab003/"
 )
 $AllowedJsonPrefixes = @(
   "https://api.github.com/repos/ggml-org/llama.cpp/releases", "https://api.github.com/repos/microsoft/diskspd/releases",
@@ -146,13 +148,15 @@ function Job-EvalEnv($a) {
   $venv = Inside-Root "tools\eval-venv"; $req = Join-Path (Inside-Root "renat-ai") "scripts\pc\requirements-eval.txt"
   # 22:02 approval: a second, separate evaluation venv for ACE-Step (its own torch); never train-venv or eval-venv
   if ("$($a.env)" -eq "ace") { $venv = Inside-Root "tools\ace-venv"; $req = Join-Path (Inside-Root "renat-ai") "scripts\pc\requirements-ace.txt" }
+  # 07:16 approval: a third separate evaluation venv for reverse-design tools (Demucs, Basic Pitch); its own torch
+  if ("$($a.env)" -eq "rev") { $venv = Inside-Root "tools\rev-venv"; $req = Join-Path (Inside-Root "renat-ai") "scripts\pc\requirements-rev.txt" }
   $outF = Join-Path $Res "$($a.id).stdout.txt"; $errF = Join-Path $Res "$($a.id).stderr.txt"; $rep = Join-Path $Res "$($a.id).pip-report.json"
   if (-not (Test-Path (Join-Path $venv "Scripts\python.exe"))) {
     $p = Start-Process -FilePath "python" -ArgumentList @("-m", "venv", "`"$venv`"") -NoNewWindow -Wait -PassThru -RedirectStandardOutput $outF -RedirectStandardError $errF
     if ($p.ExitCode -ne 0) { throw "venv failed" } }
   $py = Join-Path $venv "Scripts\python.exe"
   $pipArgs = @("-m", "pip", "install", "--disable-pip-version-check", "--only-binary", ":all:", "--report", "`"$rep`"", "-r", "`"$req`"")
-  if ("$($a.env)" -eq "ace") { $pipArgs += @("--extra-index-url", "https://download.pytorch.org/whl/cu128") }
+  if (("$($a.env)" -eq "ace") -or ("$($a.env)" -eq "rev")) { $pipArgs += @("--extra-index-url", "https://download.pytorch.org/whl/cu128") }
   $p = Start-Process -FilePath $py -ArgumentList $pipArgs -NoNewWindow -PassThru -RedirectStandardOutput $outF -RedirectStandardError $errF
   Track $p "eval_env" $a.id
   $code = Wait-Proc $p 3600
@@ -184,12 +188,15 @@ $AllowedPyScripts = @("scripts/pc/qlora_train.py", "scripts/pc/fusion_train.py",
   # user approval 2026-12-16 18:25 KST: ASR comparison in the isolated eval venv (venv: "eval")
   "scripts/pc/asr_eval.py",
   # user approval 2026-12-16 22:02 KST: ACE-Step local offline evaluation, only in the ace venv
-  "scripts/pc/ace_eval.py")
+  "scripts/pc/ace_eval.py",
+  # user approval 2026-12-17 07:16 KST: reverse-design evaluation (Demucs, Basic Pitch), only in the rev venv
+  "scripts/pc/rev_eval.py")
 function Job-PyScript($a) {
   $rel = "$($a.script)"; if ($AllowedPyScripts -notcontains $rel) { throw "script not allowlisted: $rel" }
-  $repo = Inside-Root "renat-ai"; $vn = "train-venv"; if ("$($a.venv)" -eq "eval") { $vn = "eval-venv" }; if ("$($a.venv)" -eq "ace") { $vn = "ace-venv" }
+  $repo = Inside-Root "renat-ai"; $vn = "train-venv"; if ("$($a.venv)" -eq "eval") { $vn = "eval-venv" }; if ("$($a.venv)" -eq "ace") { $vn = "ace-venv" }; if ("$($a.venv)" -eq "rev") { $vn = "rev-venv" }
   if ($rel -eq "scripts/pc/asr_eval.py" -and $vn -ne "eval-venv") { throw "asr_eval.py runs only in the eval venv" }
   if (($rel -eq "scripts/pc/ace_eval.py") -ne ($vn -eq "ace-venv")) { throw "ace_eval.py runs only in the ace venv, and only it runs there" }
+  if (($rel -eq "scripts/pc/rev_eval.py") -ne ($vn -eq "rev-venv")) { throw "rev_eval.py runs only in the rev venv, and only it runs there" }
   $py = Join-Path (Inside-Root "tools\$vn") "Scripts\python.exe"
   $argv = @(); if ($a.args) { $argv = @($a.args) }; Check-Args $argv; $argv = Resolve-ModelArgs $argv
   $argv = @($argv | ForEach-Object { if ("$_" -match ' ') { "`"$_`"" } else { "$_" } })
