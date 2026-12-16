@@ -116,6 +116,7 @@ def main(out_root, md, seeds):
         import soundfile as sf
         sf.write(out / "final.wav", a.T.astype(np.float32), 48000, subtype="PCM_16")
         spec2 = {k: v for k, v in spec.items() if k != "events"}; (out / "spec.json").write_text(json.dumps(spec2, indent=1, default=float))
+        (out / "events.json").write_text(json.dumps({"steps_per_sec": spec["steps_per_sec"], "key": spec["key"], "events": spec["events"]}, default=float))  # ground truth for REV-1
         (out / "decisions.json").write_text(json.dumps({"decisions": log, "sections": st}, indent=1, default=float))
         print(json.dumps({"out": str(out), "sections": len(b) - 1, "peak": max(s["peak"] for s in st), "rms": [s["rms_db"] for s in st]}), flush=True)
 
