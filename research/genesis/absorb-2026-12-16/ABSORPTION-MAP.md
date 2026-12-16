@@ -140,3 +140,24 @@ Each line: what exists → what we take or decline → the measured or planned R
     that the audit already measured.
   - The next fusion test, when built, is the observation → policy channel. LED-1's policy reads the oracle and
     simulation observation, which the LLM never sees; it would be tested with the audit's deranged and zeroed controls.
+
+## 12-16 18:45: execution-aware learned search and inverse design (directive 18:25 §1). What to absorb, not re-derive
+- **Internal (another RENAT session, already in this repository):** the Table session's `genesis/compose.py`.
+  - A forward model that uses **execution-derived linearisation**: rest state, Jacobian eigenvalues and output
+    sensitivities at three input levels. It lifts gain/step prediction from about 0.49/0.53 to 0.62/0.64, which is
+    exactly what LED-3's static features could not do.
+  - **Composition of verified parts** as the generator.
+  - Their handoff of 10,000 rows (run facts, linearisation, replay-verified) is now the shared data.
+- **CrossBeam** (Shi, Dai, Ellis, Sutton, ICLR 2022) and its follow-up **LambdaBeam** (2023): a neural policy chooses
+  how to **combine already-explored programs** into new ones, conditioned on search history and **partial program
+  executions**, trained on-policy from its own searches.
+  - This is the direct template for the next step after INV-4: condition the composer on the executed results of the
+    compositions tried so far.
+- **ODEFormer** (d'Ascoli, Becker, Mathis, Schwaller, Kilbertus, ICLR 2024): a pretrained transformer that maps one
+  observed trajectory to a symbolic multi-dimensional ODE. Code, model and benchmark are public (pip `odeformer`).
+  - A ready-made inverse map from **behaviour (trajectory) to law**, usable as an independent proposer once the
+    licence is checked.
+  - Its grammar differs from RENAT's bounded form, so it would serve as a proposer whose output is projected into the
+    RENAT grammar, not as a replacement.
+- **Order:** INV-4 (amortised wish → composition, own network) → INV-5 (CrossBeam-style conditioning on executions in
+  the search) → ODEFormer as a cross-check proposer after a licence check.
