@@ -1,4 +1,4 @@
-# CREATE critique v2 results (12-16 19:30 KST): judged against their own forms, 5 of 6 pieces clean; v1 would have forced changes on 5
+# CREATE critique v2 results (12-16 19:24 KST): judged against their own forms, 5 of 6 pieces clean; v1 would have forced changes on 5
 
 Re-render of r22–r27 with frame v3 and critique v2 (`var/create/v3d`; decision logs in `v3d/`). v1's findings are
 computed on the same final audio for comparison only; they did not drive any revision.
