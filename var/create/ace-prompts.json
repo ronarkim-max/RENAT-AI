@@ -1,0 +1,50 @@
+[
+ {
+  "id": "a1",
+  "caption": "ambient electronic, evolving warm pads, glassy plucked arpeggios, deep sub bass, slow build, cinematic",
+  "bpm": 96,
+  "keyscale": "A minor",
+  "duration": 60,
+  "seed": 11
+ },
+ {
+  "id": "a2",
+  "caption": "downtempo electronica, punchy drums, analog bass line, filtered chords, dub delays, late night",
+  "bpm": 110,
+  "keyscale": "D minor",
+  "duration": 60,
+  "seed": 12
+ },
+ {
+  "id": "a3",
+  "caption": "experimental IDM, intricate glitchy percussion, granular textures, detuned synth lead, shifting rhythms",
+  "bpm": 124,
+  "keyscale": "F# minor",
+  "duration": 60,
+  "seed": 13
+ },
+ {
+  "id": "a4",
+  "caption": "minimal techno, hypnotic groove, rolling bassline, crisp hi-hats, slowly opening filter",
+  "bpm": 126,
+  "keyscale": "G minor",
+  "duration": 60,
+  "seed": 14
+ },
+ {
+  "id": "a5",
+  "caption": "lush synthwave, bright arpeggiated synths, gated reverb drums, soaring lead melody",
+  "bpm": 100,
+  "keyscale": "C major",
+  "duration": 60,
+  "seed": 15
+ },
+ {
+  "id": "a6",
+  "caption": "orchestral electronic hybrid, strings ostinato, deep percussion, bell motifs, tension and release",
+  "bpm": 90,
+  "keyscale": "E minor",
+  "duration": 60,
+  "seed": 16
+ }
+]
