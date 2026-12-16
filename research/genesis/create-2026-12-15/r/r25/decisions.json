@@ -1,0 +1,127 @@
+{
+ "decisions": [
+  {
+   "who": "renat",
+   "what": "material: 12 invented macros as prior; 133 valid candidates -> 16 QD elites (brightness x flux), most novel vs memory"
+  },
+  {
+   "who": "renat",
+   "what": "roles = best (role fit [agent rule] + 1.5 x novelty [renat space]) among elites"
+  },
+  {
+   "who": "renat",
+   "what": "form archive: 2812 candidate forms in a learned 2-D behaviour plane (PCA 0.40 of variance, shared by all pieces), 36/36 cells occupied; best coherence+contrast per cell"
+  },
+  {
+   "who": "agent",
+   "what": "cell choice rule: far from the cells of earlier pieces (spread), cell (4, 5); intent-to-region mapping not learned yet"
+  },
+  {
+   "who": "renat",
+   "what": "form: 3 sections at [0.0, np.float64(27.8), np.float64(46.0), 64.0], contrast 0.413, coherence 0.810",
+   "levels": {
+    "ground": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "body": [
+     0.0,
+     1.0,
+     0.6
+    ],
+    "motion": [
+     1.0,
+     0.0,
+     1.0
+    ],
+    "air": [
+     0.3,
+     0.0,
+     0.6
+    ]
+   }
+  },
+  {
+   "who": "agent",
+   "what": "duck amount, pan, hall drawn at random (not yet decided by RENAT)"
+  },
+  {
+   "who": "agent",
+   "what": "stem-measured gain staging (CREATE-1 rule)",
+   "stems_db": {
+    "ground": -9.58,
+    "body": -7.26,
+    "motion": -42.13,
+    "air": -30.09
+   }
+  }
+ ],
+ "critique": [
+  {
+   "round": 0,
+   "sections": [
+    {
+     "rms_db": -23.27,
+     "peak": 0.806,
+     "near_clip": 0.0,
+     "centroid_hz": 1269.8,
+     "low_share": 0.126,
+     "side_mid_db": -12.4
+    },
+    {
+     "rms_db": -19.19,
+     "peak": 0.333,
+     "near_clip": 0.0,
+     "centroid_hz": 4832.2,
+     "low_share": 0.02,
+     "side_mid_db": -14.47
+    },
+    {
+     "rms_db": -18.73,
+     "peak": 0.797,
+     "near_clip": 0.0,
+     "centroid_hz": 3245.8,
+     "low_share": 0.077,
+     "side_mid_db": -14.65
+    }
+   ],
+   "findings": [
+    "harsh: loud and bright (centroid 4832.2 Hz)"
+   ],
+   "revisions": [
+    "tone: master lowpass to 9600 Hz, air \u00d70.8"
+   ]
+  },
+  {
+   "round": 1,
+   "sections": [
+    {
+     "rms_db": -23.64,
+     "peak": 0.806,
+     "near_clip": 0.0,
+     "centroid_hz": 1123.5,
+     "low_share": 0.138,
+     "side_mid_db": -12.13
+    },
+    {
+     "rms_db": -19.25,
+     "peak": 0.335,
+     "near_clip": 0.0,
+     "centroid_hz": 3905.5,
+     "low_share": 0.022,
+     "side_mid_db": -14.5
+    },
+    {
+     "rms_db": -19.2,
+     "peak": 0.732,
+     "near_clip": 0.0,
+     "centroid_hz": 2720.0,
+     "low_share": 0.086,
+     "side_mid_db": -14.98
+    }
+   ],
+   "findings": []
+  }
+ ]
+}

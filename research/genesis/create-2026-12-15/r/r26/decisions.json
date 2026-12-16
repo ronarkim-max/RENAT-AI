@@ -1,0 +1,201 @@
+{
+ "decisions": [
+  {
+   "who": "renat",
+   "what": "material: 12 invented macros as prior; 130 valid candidates -> 16 QD elites (brightness x flux), most novel vs memory"
+  },
+  {
+   "who": "renat",
+   "what": "roles = best (role fit [agent rule] + 1.5 x novelty [renat space]) among elites"
+  },
+  {
+   "who": "renat",
+   "what": "form archive: 2778 candidate forms in a learned 2-D behaviour plane (PCA 0.40 of variance, shared by all pieces), 36/36 cells occupied; best coherence+contrast per cell"
+  },
+  {
+   "who": "agent",
+   "what": "cell choice rule: far from the cells of earlier pieces (spread), cell (2, 3); intent-to-region mapping not learned yet"
+  },
+  {
+   "who": "renat",
+   "what": "form: 3 sections at [0.0, np.float64(13.9), np.float64(54.0), 64.0], contrast 0.186, coherence 0.915",
+   "levels": {
+    "ground": [
+     0.3,
+     1.0,
+     0.6
+    ],
+    "body": [
+     1.0,
+     0.0,
+     1.0
+    ],
+    "motion": [
+     1.0,
+     0.0,
+     1.0
+    ],
+    "air": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "who": "agent",
+   "what": "duck amount, pan, hall drawn at random (not yet decided by RENAT)"
+  },
+  {
+   "who": "agent",
+   "what": "stem-measured gain staging (CREATE-1 rule)",
+   "stems_db": {
+    "ground": -23.17,
+    "body": -24.62,
+    "motion": -27.27,
+    "air": -28.4
+   }
+  }
+ ],
+ "critique": [
+  {
+   "round": 0,
+   "sections": [
+    {
+     "rms_db": -19.2,
+     "peak": 0.82,
+     "near_clip": 0.0,
+     "centroid_hz": 4052.9,
+     "low_share": 0.023,
+     "side_mid_db": -10.47
+    },
+    {
+     "rms_db": -19.38,
+     "peak": 0.601,
+     "near_clip": 0.0,
+     "centroid_hz": 2910.5,
+     "low_share": 0.048,
+     "side_mid_db": -10.65
+    },
+    {
+     "rms_db": -18.94,
+     "peak": 0.869,
+     "near_clip": 0.0,
+     "centroid_hz": 4014.8,
+     "low_share": 0.033,
+     "side_mid_db": -8.81
+    }
+   ],
+   "findings": [
+    "flat dynamics across sections (< 3 dB range)"
+   ],
+   "revisions": [
+    "contrast: section levels sharpened (gamma 1.8)"
+   ]
+  },
+  {
+   "round": 1,
+   "sections": [
+    {
+     "rms_db": -19.32,
+     "peak": 0.823,
+     "near_clip": 0.0,
+     "centroid_hz": 4082.1,
+     "low_share": 0.019,
+     "side_mid_db": -10.44
+    },
+    {
+     "rms_db": -19.4,
+     "peak": 0.601,
+     "near_clip": 0.0,
+     "centroid_hz": 2910.8,
+     "low_share": 0.048,
+     "side_mid_db": -10.64
+    },
+    {
+     "rms_db": -19.23,
+     "peak": 0.867,
+     "near_clip": 0.0,
+     "centroid_hz": 4047.7,
+     "low_share": 0.027,
+     "side_mid_db": -8.59
+    }
+   ],
+   "findings": [
+    "flat dynamics across sections (< 3 dB range)"
+   ],
+   "revisions": [
+    "contrast: section levels sharpened (gamma 3.24)"
+   ]
+  },
+  {
+   "round": 2,
+   "sections": [
+    {
+     "rms_db": -19.35,
+     "peak": 0.824,
+     "near_clip": 0.0,
+     "centroid_hz": 4095.2,
+     "low_share": 0.017,
+     "side_mid_db": -10.43
+    },
+    {
+     "rms_db": -19.41,
+     "peak": 0.601,
+     "near_clip": 0.0,
+     "centroid_hz": 2910.9,
+     "low_share": 0.048,
+     "side_mid_db": -10.63
+    },
+    {
+     "rms_db": -19.43,
+     "peak": 0.864,
+     "near_clip": 0.0,
+     "centroid_hz": 4081.0,
+     "low_share": 0.021,
+     "side_mid_db": -8.44
+    }
+   ],
+   "findings": [
+    "dynamic form does not follow the plan (levels [-19.35, -19.41, -19.43] vs plan energy [np.float64(3.3), np.float64(2.0), np.float64(3.6)])",
+    "flat dynamics across sections (< 3 dB range)"
+   ],
+   "revisions": [
+    "contrast: section levels sharpened (gamma 5.832)"
+   ]
+  },
+  {
+   "round": 3,
+   "sections": [
+    {
+     "rms_db": -19.35,
+     "peak": 0.825,
+     "near_clip": 0.0,
+     "centroid_hz": 4096.9,
+     "low_share": 0.016,
+     "side_mid_db": -10.43
+    },
+    {
+     "rms_db": -19.41,
+     "peak": 0.601,
+     "near_clip": 0.0,
+     "centroid_hz": 2910.9,
+     "low_share": 0.048,
+     "side_mid_db": -10.63
+    },
+    {
+     "rms_db": -19.49,
+     "peak": 0.863,
+     "near_clip": 0.0,
+     "centroid_hz": 4100.0,
+     "low_share": 0.018,
+     "side_mid_db": -8.39
+    }
+   ],
+   "findings": [
+    "dynamic form does not follow the plan (levels [-19.35, -19.41, -19.49] vs plan energy [np.float64(3.3), np.float64(2.0), np.float64(3.6)])",
+    "flat dynamics across sections (< 3 dB range)"
+   ]
+  }
+ ]
+}

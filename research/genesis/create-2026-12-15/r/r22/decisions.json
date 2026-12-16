@@ -1,0 +1,205 @@
+{
+ "decisions": [
+  {
+   "who": "renat",
+   "what": "material: 12 invented macros as prior; 129 valid candidates -> 16 QD elites (brightness x flux), most novel vs memory"
+  },
+  {
+   "who": "renat",
+   "what": "roles = best (role fit [agent rule] + 1.5 x novelty [renat space]) among elites"
+  },
+  {
+   "who": "renat",
+   "what": "form archive: 2796 candidate forms in a learned 2-D behaviour plane (PCA 0.40 of variance, shared by all pieces), 36/36 cells occupied; best coherence+contrast per cell"
+  },
+  {
+   "who": "agent",
+   "what": "cell choice rule: far from the cells of earlier pieces (spread), cell (5, 1); intent-to-region mapping not learned yet"
+  },
+  {
+   "who": "renat",
+   "what": "form: 3 sections at [0.0, np.float64(41.4), np.float64(57.2), 64.0], contrast 0.501, coherence 0.767",
+   "levels": {
+    "ground": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "body": [
+     0.0,
+     0.3,
+     0.0
+    ],
+    "motion": [
+     0.6,
+     0.0,
+     1.0
+    ],
+    "air": [
+     1.0,
+     0.0,
+     0.3
+    ]
+   }
+  },
+  {
+   "who": "agent",
+   "what": "duck amount, pan, hall drawn at random (not yet decided by RENAT)"
+  },
+  {
+   "who": "agent",
+   "what": "stem-measured gain staging (CREATE-1 rule)",
+   "stems_db": {
+    "ground": -5.48,
+    "body": -60.0,
+    "motion": -42.95,
+    "air": -27.24
+   }
+  }
+ ],
+ "critique": [
+  {
+   "round": 0,
+   "sections": [
+    {
+     "rms_db": -19.47,
+     "peak": 0.834,
+     "near_clip": 0.0,
+     "centroid_hz": 2277.7,
+     "low_share": 0.007,
+     "side_mid_db": -16.02
+    },
+    {
+     "rms_db": -1.1,
+     "peak": 0.994,
+     "near_clip": 0.00501,
+     "centroid_hz": 6483.0,
+     "low_share": 0.06,
+     "side_mid_db": -23.08
+    },
+    {
+     "rms_db": -13.65,
+     "peak": 0.886,
+     "near_clip": 0.0,
+     "centroid_hz": 1561.2,
+     "low_share": 0.064,
+     "side_mid_db": -15.13
+    }
+   ],
+   "findings": [
+    "saturating master (tanh at the ceiling)",
+    "harsh: loud and bright (centroid 6483.0 Hz)",
+    "dynamic form does not follow the plan (levels [-19.47, -1.1, -13.65] vs plan energy [np.float64(1.6), np.float64(1.3), np.float64(1.3)])"
+   ],
+   "revisions": [
+    "contrast: section levels sharpened (gamma 1.8)",
+    "master: gain \u00d70.18 toward -16 dB RMS",
+    "tone: master lowpass to 9600 Hz, air \u00d70.8"
+   ]
+  },
+  {
+   "round": 1,
+   "sections": [
+    {
+     "rms_db": -38.35,
+     "peak": 0.107,
+     "near_clip": 0.0,
+     "centroid_hz": 2216.1,
+     "low_share": 0.006,
+     "side_mid_db": -16.62
+    },
+    {
+     "rms_db": -19.48,
+     "peak": 0.177,
+     "near_clip": 0.0,
+     "centroid_hz": 4303.5,
+     "low_share": 0.072,
+     "side_mid_db": -17.66
+    },
+    {
+     "rms_db": -33.79,
+     "peak": 0.249,
+     "near_clip": 0.0,
+     "centroid_hz": 1252.4,
+     "low_share": 0.043,
+     "side_mid_db": -14.37
+    }
+   ],
+   "findings": [
+    "dynamic form does not follow the plan (levels [-38.35, -19.48, -33.79] vs plan energy [np.float64(1.6), np.float64(1.3), np.float64(1.3)])"
+   ],
+   "revisions": [
+    "contrast: section levels sharpened (gamma 3.24)"
+   ]
+  },
+  {
+   "round": 2,
+   "sections": [
+    {
+     "rms_db": -40.38,
+     "peak": 0.06,
+     "near_clip": 0.0,
+     "centroid_hz": 2481.5,
+     "low_share": 0.004,
+     "side_mid_db": -19.61
+    },
+    {
+     "rms_db": -31.66,
+     "peak": 0.07,
+     "near_clip": 0.0,
+     "centroid_hz": 4294.2,
+     "low_share": 0.065,
+     "side_mid_db": -17.81
+    },
+    {
+     "rms_db": -37.38,
+     "peak": 0.249,
+     "near_clip": 0.0,
+     "centroid_hz": 1211.9,
+     "low_share": 0.027,
+     "side_mid_db": -15.4
+    }
+   ],
+   "findings": [
+    "section 0 nearly silent (-40.38 dB) though the form calls for sound",
+    "dynamic form does not follow the plan (levels [-40.38, -31.66, -37.38] vs plan energy [np.float64(1.6), np.float64(1.3), np.float64(1.3)])"
+   ],
+   "revisions": [
+    "contrast: section levels sharpened (gamma 5.832)",
+    "voices active in section 0 \u00d71.6"
+   ]
+  },
+  {
+   "round": 3,
+   "sections": [
+    {
+     "rms_db": -36.71,
+     "peak": 0.097,
+     "near_clip": 0.0,
+     "centroid_hz": 2763.0,
+     "low_share": 0.001,
+     "side_mid_db": -20.62
+    },
+    {
+     "rms_db": -37.4,
+     "peak": 0.037,
+     "near_clip": 0.0,
+     "centroid_hz": 4329.2,
+     "low_share": 0.048,
+     "side_mid_db": -16.78
+    },
+    {
+     "rms_db": -43.43,
+     "peak": 0.127,
+     "near_clip": 0.0,
+     "centroid_hz": 1297.2,
+     "low_share": 0.025,
+     "side_mid_db": -15.49
+    }
+   ],
+   "findings": [
+    "section 2 nearly silent (-43.43 dB) though the form calls for sound"
+   ]
+  }
+ ]
+}

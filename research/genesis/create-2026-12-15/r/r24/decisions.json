@@ -1,0 +1,205 @@
+{
+ "decisions": [
+  {
+   "who": "renat",
+   "what": "material: 12 invented macros as prior; 127 valid candidates -> 15 QD elites (brightness x flux), most novel vs memory"
+  },
+  {
+   "who": "renat",
+   "what": "roles = best (role fit [agent rule] + 1.5 x novelty [renat space]) among elites"
+  },
+  {
+   "who": "renat",
+   "what": "form archive: 2769 candidate forms in a learned 2-D behaviour plane (PCA 0.40 of variance, shared by all pieces), 36/36 cells occupied; best coherence+contrast per cell"
+  },
+  {
+   "who": "agent",
+   "what": "cell choice rule: far from the cells of earlier pieces (spread), cell (0, 0); intent-to-region mapping not learned yet"
+  },
+  {
+   "who": "renat",
+   "what": "form: 3 sections at [0.0, np.float64(46.5), np.float64(54.9), 64.0], contrast 0.200, coherence 0.917",
+   "levels": {
+    "ground": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "body": [
+     1.0,
+     0.0,
+     0.6
+    ],
+    "motion": [
+     0.0,
+     0.6,
+     0.6
+    ],
+    "air": [
+     1.0,
+     0.3,
+     0.6
+    ]
+   }
+  },
+  {
+   "who": "agent",
+   "what": "duck amount, pan, hall drawn at random (not yet decided by RENAT)"
+  },
+  {
+   "who": "agent",
+   "what": "stem-measured gain staging (CREATE-1 rule)",
+   "stems_db": {
+    "ground": -14.51,
+    "body": -49.89,
+    "motion": -42.96,
+    "air": -28.96
+   }
+  }
+ ],
+ "critique": [
+  {
+   "round": 0,
+   "sections": [
+    {
+     "rms_db": -19.71,
+     "peak": 1.0,
+     "near_clip": 0.00011,
+     "centroid_hz": 5910.6,
+     "low_share": 0.016,
+     "side_mid_db": -10.74
+    },
+    {
+     "rms_db": -23.86,
+     "peak": 0.969,
+     "near_clip": 0.0,
+     "centroid_hz": 5970.0,
+     "low_share": 0.012,
+     "side_mid_db": -8.64
+    },
+    {
+     "rms_db": -22.88,
+     "peak": 0.996,
+     "near_clip": 3e-05,
+     "centroid_hz": 5905.3,
+     "low_share": 0.014,
+     "side_mid_db": -8.64
+    }
+   ],
+   "findings": [
+    "saturating master (tanh at the ceiling)",
+    "harsh: loud and bright (centroid 5910.6 Hz)",
+    "harsh: loud and bright (centroid 5970.0 Hz)",
+    "saturating master (tanh at the ceiling)",
+    "harsh: loud and bright (centroid 5905.3 Hz)"
+   ],
+   "revisions": [
+    "master: gain \u00d70.80 toward -16 dB RMS",
+    "tone: master lowpass to 9600 Hz, air \u00d70.8"
+   ]
+  },
+  {
+   "round": 1,
+   "sections": [
+    {
+     "rms_db": -22.5,
+     "peak": 1.0,
+     "near_clip": 7e-05,
+     "centroid_hz": 4496.3,
+     "low_share": 0.018,
+     "side_mid_db": -10.88
+    },
+    {
+     "rms_db": -26.91,
+     "peak": 0.911,
+     "near_clip": 0.0,
+     "centroid_hz": 4130.8,
+     "low_share": 0.016,
+     "side_mid_db": -8.19
+    },
+    {
+     "rms_db": -26.03,
+     "peak": 0.986,
+     "near_clip": 2e-05,
+     "centroid_hz": 4175.0,
+     "low_share": 0.017,
+     "side_mid_db": -8.24
+    }
+   ],
+   "findings": [
+    "saturating master (tanh at the ceiling)",
+    "saturating master (tanh at the ceiling)"
+   ],
+   "revisions": [
+    "master: gain \u00d70.80 toward -16 dB RMS"
+   ]
+  },
+  {
+   "round": 2,
+   "sections": [
+    {
+     "rms_db": -24.33,
+     "peak": 0.997,
+     "near_clip": 5e-05,
+     "centroid_hz": 4397.1,
+     "low_share": 0.018,
+     "side_mid_db": -10.81
+    },
+    {
+     "rms_db": -28.77,
+     "peak": 0.841,
+     "near_clip": 0.0,
+     "centroid_hz": 4138.9,
+     "low_share": 0.016,
+     "side_mid_db": -8.12
+    },
+    {
+     "rms_db": -27.86,
+     "peak": 0.962,
+     "near_clip": 0.0,
+     "centroid_hz": 4166.2,
+     "low_share": 0.017,
+     "side_mid_db": -8.2
+    }
+   ],
+   "findings": [
+    "saturating master (tanh at the ceiling)"
+   ],
+   "revisions": [
+    "master: gain \u00d70.80 toward -16 dB RMS"
+   ]
+  },
+  {
+   "round": 3,
+   "sections": [
+    {
+     "rms_db": -26.18,
+     "peak": 0.99,
+     "near_clip": 3e-05,
+     "centroid_hz": 4304.5,
+     "low_share": 0.018,
+     "side_mid_db": -10.78
+    },
+    {
+     "rms_db": -30.65,
+     "peak": 0.754,
+     "near_clip": 0.0,
+     "centroid_hz": 4150.8,
+     "low_share": 0.016,
+     "side_mid_db": -8.08
+    },
+    {
+     "rms_db": -29.7,
+     "peak": 0.918,
+     "near_clip": 0.0,
+     "centroid_hz": 4164.8,
+     "low_share": 0.017,
+     "side_mid_db": -8.17
+    }
+   ],
+   "findings": [
+    "saturating master (tanh at the ceiling)"
+   ]
+  }
+ ]
+}
