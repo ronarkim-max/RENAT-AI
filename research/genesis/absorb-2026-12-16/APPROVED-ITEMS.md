@@ -33,3 +33,40 @@ Nothing beyond these four items was downloaded or installed.
 - The user directive says not to build a separate ASR, and to compare against Table's sherpa-onnx and SenseVoice. That
   Table implementation is not in any pushed Table branch or PR head as of 13:30. The download waits until it is located,
   so that only the model Table actually needs comes down.
+
+## 5. Approval 12-16 15:41: Zipformer 174M (comparison only) and the Zeroth-Korean test split. Rights re-checked against official sources
+**Model weights vs training data, kept apart:**
+- **Weights:** `kangkyu/icefall-asr-ko-streaming-zipformer-174m`. Repo licence tag `apache-2.0`; the README says Apache 2.0
+  applies to code and released weights (`epoch-99.pt` and the ONNX files).
+  - Required credit: the BibTeX citation, or "Model: icefall-asr-ko-streaming-zipformer-174m / Source:
+    https://huggingface.co/kangkyu/icefall-asr-ko-streaming-zipformer-174m". icefall, k2 and the three AI-Hub datasets
+    are listed as built-on works.
+- **Training data:** only AI-Hub. KsponSpeech (dataSetSn 123, 964 h), free-conversation adult speech (109) and meeting
+  speech (132), about 6,500 h in total.
+  - AI-Hub FAQ: models trained on AI-Hub data are 2차 저작물 (derivative works) and may be used commercially, sold or
+    distributed.
+  - Obligations: credit the dataset name and aihub.or.kr; never redistribute the raw data.
+  - Safe-zone (안심존) datasets need a separate application, review and approval. None of the three datasets is
+    marked as safe-zone in the model card; this has not yet been checked on each dataset page.
+  - Not covered by the FAQ: overseas use. The model README itself says terms differ by dataset and usage context,
+    including overseas use.
+- **Decision:**
+  - Comparison and evaluation on the PC: allowed by the approval.
+  - Product integration into Table, and any transfer or distillation of the weights: **on hold**, until the three
+    dataset pages (109, 123, 132) are checked for dataset-specific terms and overseas use. The FAQ alone does not settle
+    those.
+- **Download scope:** only the chunk-32 int8 streaming set: encoder (156,838,446 B, sha256 `d07cbf51…`), decoder
+  (`f5dfa6c8…`), joiner (`64efd9ae…`), plus `tokens.txt` and `SHA256SUMS`.
+  - Not downloaded: `epoch-99.pt` (623 MB) and the chunk-16/64 encoders.
+  - The sha256 pins come from the Hub tree listing; the runner checks each file and records its hash.
+
+**Zeroth-Korean (OpenSLR SLR40):**
+- Licence: CC BY 4.0. Credit: the Zeroth Project (Lucas Jo, Atlas Guide; Wonkyum Lee, Gridspace).
+- The official distribution is one `zeroth_korean.tar.gz` of about 10 GB (train 51.6 h, test 1.2 h with 457 utterances
+  from 10 speakers).
+- To download only the test data, the test split is taken from the Hub mirror `kresnik/zeroth_korean`:
+  `data/test-00000-of-00001.parquet`, 59,847,930 B, sha256 `2f6382b9…`, 457 rows. CC BY 4.0 permits redistribution
+  with attribution.
+- After download, the row count and speaker count are checked against OpenSLR's 457 utterances and 10 speakers before
+  use. If they do not match, the mirror is not used.
+- **Use:** evaluation only. Never training.
