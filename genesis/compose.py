@@ -119,24 +119,48 @@ def linear(law: dict) -> np.ndarray:
     return np.array(out)
 
 
+def build(parts: Parts, c: tuple) -> dict:
+    """A candidate: a composition (i, a, j, b, out, scale) or a mutation ("m", part, seed) of one part — the two
+    generators in one space, ranked by one forward model."""
+    if c[0] == "m":
+        saved = list(invent.GEN_OPS1)
+        invent.GEN_OPS1[:] = law_task.ops_for(3)
+        try:
+            r = random.Random(c[2])
+            while True:
+                L = invent.mutate(parts.laws[c[1]], r)
+                if int(L["n"]) == 2:
+                    return L
+        finally:
+            invent.GEN_OPS1[:] = saved
+    return compose(parts, *c)
+
+
 def features(parts: Parts, c: tuple) -> np.ndarray:
-    i, a, j, b, o, s = c
-    A, B = parts.laws[i], parts.laws[j]
-    sc = [A["scale"], B["scale"], np.sqrt(A["scale"] * B["scale"])][s]
-    ca = A["f"][a][1][1][1], A["f"][a][2][1][1]  # the module's drive gain and its decay
-    cb = B["f"][b][1][1][1], B["f"][b][2][1][1]
-    return np.concatenate([parts.desc[i], parts.desc[j], [a, b], np.eye(6)[o], np.eye(3)[s],
-                           [np.log(sc), np.log(sc * ca[1]), np.log(sc * cb[1]), ca[0] / ca[1], cb[0] / cb[1]],
-                           linear(compose(parts, *c))])
+    L = build(parts, c)
+    if c[0] == "m":
+        i = j = c[1]
+        ab, oo, ss, kind = [0, 0], np.zeros(6), np.zeros(3), 1.0
+    else:
+        i, a, j, b, o, s = c
+        ab, oo, ss, kind = [a, b], np.eye(6)[o], np.eye(3)[s], 0.0
+    sc = L["scale"]
+    ca = L["f"][0][1][1][1], L["f"][0][2][1][1]  # each state's drive gain and decay, as the candidate has them
+    cb = L["f"][1][1][1][1], L["f"][1][2][1][1]
+    return np.concatenate([parts.desc[i], parts.desc[j], ab, oo, ss,
+                           [np.log(sc), np.log(sc * ca[1]), np.log(sc * cb[1]), ca[0] / ca[1], cb[0] / cb[1], kind],
+                           linear(L)])
 
 
-def random_combo(parts: Parts, rng) -> tuple:
+def random_combo(parts: Parts, rng, mutate: float = 0.0) -> tuple:
     n = len(parts.laws)
+    if rng.random() < mutate:
+        return ("m", rng.randrange(n), rng.randrange(1 << 30))
     return (rng.randrange(n), rng.randrange(2), rng.randrange(n), rng.randrange(2), rng.randrange(6), rng.randrange(3))
 
 
 def run(parts: Parts, c: tuple) -> tuple[str, np.ndarray | None]:
-    law = compose(parts, *c)
+    law = build(parts, c)
     try:
         d = invent.diagnose(law)
     except Exception:  # noqa: BLE001
@@ -208,13 +232,13 @@ def soft_match(want: dict, D: np.ndarray) -> np.ndarray:
     return np.array([match(want, law_task.categories(d)) for d in D])
 
 
-def design(parts: Parts, fwd: Forward, want: dict, budget: int, rng, pool: int = 1500, learn: bool = True, grow: bool = False) -> dict:
+def design(parts: Parts, fwd: Forward, want: dict, budget: int, rng, pool: int = 1500, learn: bool = True, grow: bool = False, mix: float = 0.0) -> dict:
     """Compositions ranked by the forward model (valid × on target), simulated best first; every simulation is
     experience (the model is refitted between rounds)."""
     best, sims, rounds = None, 0, 0
     tried = set()
     while sims < budget:
-        C = [random_combo(parts, rng) for _ in range(pool)]  # features cost ~1.5 ms each (linearization)
+        C = [random_combo(parts, rng, mix) for _ in range(pool)]  # features cost ~1.5 ms each (linearization)
         C = [c for c in C if c not in tried]
         X = np.array([features(parts, c) for c in C])
         pv, pc = fwd.predict(X, want)
@@ -228,13 +252,13 @@ def design(parts: Parts, fwd: Forward, want: dict, budget: int, rng, pool: int =
             fwd.add(X[k], d)
             if d is not None and grow:
                 # library growth: a verified invention is itself a part for the next ones (laws of laws)
-                parts.laws.append(compose(parts, *c))
+                parts.laws.append(build(parts, c))
                 parts.desc = np.vstack([parts.desc, d])
             if d is not None:
                 got = law_task.categories(d)
                 m = match(want, got)
                 if best is None or m > best["match"]:
-                    best = {"match": m, "got": got, "combo": c, "sims": sims, "law": to_json(compose(parts, *c))}
+                    best = {"match": m, "got": got, "combo": c, "sims": sims, "law": to_json(build(parts, c))}
                 if m == 1.0:
                     return best | {"rounds": rounds, "used": sims}
         rounds += 1
@@ -305,7 +329,7 @@ def bench(a):
     t0 = time.time()
     stages = {}
     for _ in range(a.warm):
-        c = random_combo(parts, rng)
+        c = random_combo(parts, rng, a.mix)
         st, d = run(parts, c)
         stages[st] = stages.get(st, 0) + 1
         fwd.add(features(parts, c), d)
@@ -333,7 +357,7 @@ def bench(a):
         seeds = [laws[i] for i in near[:8]]
         for name, f in (("mutation", lambda: mutation(seeds, want, a.budget, random.Random(ti))),
                         ("blind_compose", lambda: blind(parts, want, a.budget, random.Random(ti))),
-                        ("learned_compose", lambda: design(parts, fwd, want, a.budget, random.Random(ti), grow=a.grow))):
+                        ("learned_compose", lambda: design(parts, fwd, want, a.budget, random.Random(ti), grow=a.grow, mix=a.mix))):
             t1 = time.time()
             res = f()
             r[name] = {"match": res["match"], "used": res["used"], "s": round(time.time() - t1, 2)}
@@ -355,6 +379,10 @@ def bench(a):
     rep["budget"] = a.budget
     rep["summary"] = summ
     rep["experience_rows"] = len(fwd.X)
+    # the whole bill, not only test-time simulations: warm-up + every method's simulations and seconds
+    rep["total_cost"] = {"warmup_sims": a.warm, "warmup_s": rep["warmup"]["seconds"],
+                         **{f"{m}_sims": int(sum(r[m]["used"] for r in rows)) for m in ("mutation", "blind_compose", "learned_compose")},
+                         **{f"{m}_s": round(sum(r[m]["s"] for r in rows), 1) for m in ("mutation", "blind_compose", "learned_compose")}}
     json.dump({"report": rep, "rows": rows}, open(a.out, "w"), indent=1)
     if a.save:
         save_state(a.save, parts, fwd)
@@ -370,6 +398,7 @@ def main(argv=None):
     b.add_argument("--budget", type=int, default=60)
     b.add_argument("--warm", type=int, default=3000)
     b.add_argument("--seed", type=int, default=0)
+    b.add_argument("--mix", type=float, default=0.0, help="share of mutation candidates in the learned search's pool")
     b.add_argument("--grow", action="store_true", help="verified inventions become parts (library growth)")
     b.add_argument("--save", help="write the composition experience (.npz) for later sessions")
     b.add_argument("--reachable", help="coverage JSON: restrict targets to combinations known to exist")
