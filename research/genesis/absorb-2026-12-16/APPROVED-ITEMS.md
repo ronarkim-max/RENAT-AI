@@ -70,3 +70,10 @@ Nothing beyond these four items was downloaded or installed.
 - After download, the row count and speaker count are checked against OpenSLR's 457 utterances and 10 speakers before
   use. If they do not match, the mirror is not used.
 - **Use:** evaluation only. Never training.
+- **Dataset page 123 (KsponSpeech, "한국어 음성", released 2019-05-15), checked:**
+  - not marked as safe-zone;
+  - "내국인만 데이터 신청이 가능" (only Korean nationals may apply for the data), and download needs approval;
+  - no statement on commercial or overseas use on the page itself; it links to the general terms of use;
+  - no attribution text beyond the KsponSpeech reference paper.
+- The nationals-only rule governs access to the raw data; whether it reaches overseas use of derivative models is not
+  stated. Integration stays on hold. Pages 109 and 132 are still to be checked.
