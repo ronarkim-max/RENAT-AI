@@ -6,6 +6,7 @@ If B ≈ chance and C ≈ A, the sender carries nothing the receiver could use (
 import ast, json, re, sys
 import numpy as np
 from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import HistGradientBoostingClassifier
 
 st = np.load("var/wm-fusion-states-v2.npz")
 R = [json.loads(l) for l in open("var/wm3b-train.jsonl")]
@@ -39,14 +40,14 @@ def feats(kind, h, t, it):
 
 out = {}
 tr = [s for s in samples if s[0] < 7240]; te = [s for s in samples if s[0] >= 7240]
-for kind in ["type", "lat", "type+lat"]:
+for kind, model in [(k, m) for m in ("linear", "gbm") for k in ("type", "lat", "type+lat")]:
     X = np.array([feats(kind, h, t, it) for _, it, ns in tr for h, t, y in ns]); y = np.array([y for _, _, ns in tr for _, _, y in ns])
-    clf = LogisticRegression(max_iter=3000, C=0.5).fit(X, y)
+    clf = LogisticRegression(max_iter=3000, C=0.5).fit(X, y) if model == "linear" else HistGradientBoostingClassifier(max_iter=300, learning_rate=0.05, random_state=0).fit(X, y)
     hit = []
     for _, it, ns in te:
-        sc = clf.decision_function(np.array([feats(kind, h, t, it) for h, t, _ in ns]))
+        Xc = np.array([feats(kind, h, t, it) for h, t, _ in ns]); sc = clf.decision_function(Xc) if model == "linear" else clf.predict_proba(Xc)[:, 1]
         hit.append(int(ns[int(np.argmax(sc))][2] == 1))
-    out[kind] = {"top1": round(float(np.mean(hit)), 3), "n_cases": len(hit)}
+    out[f"{model}:{kind}"] = {"top1": round(float(np.mean(hit)), 3), "n_cases": len(hit)}
 chance = float(np.mean([np.mean([y for _, _, y in ns]) for _, _, ns in te]))
 out["chance_top1"] = round(chance, 3)
 print(json.dumps(out, indent=1))

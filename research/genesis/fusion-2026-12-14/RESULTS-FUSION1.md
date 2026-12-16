@@ -44,3 +44,16 @@ Original set: R is no better than any other arm (vs S p=0.55, vs Z p=0.75, vs N 
   - the SYN joint program–sound space.
   The receiver should also be RENAT's own small models, not only an LLM.
 - The FUSION adapters, evals and items are preserved under `data/`.
+
+## Addendum 12-16 11:30: nonlinear probe (user: do not conclude "no information" from a linear probe)
+Gradient-boosted trees, same split (148 held-out cases, chance 0.108):
+
+| Probe | type + intent | latent + intent | type + latent + intent |
+|---|---|---|---|
+| linear | 0.399 | 0.405 | 0.446 |
+| boosted trees | 0.399 | **0.466** | **0.473** |
+
+- Nonlinearly, the latent carries about **7 points** of answer-relevant information beyond node type (≈10 of 148 cases). That is real but small.
+- Causal perturbation at test time (deranged / zeroed latent in the R adapter: 10 → 8 → 6, n.s.) shows the receiver uses at most a fraction of it.
+- So both sides limit FUSION-1: the sender holds little beyond the text, and the receiver does not extract what little there is.
+- Consistent with closing this design. The alternative is a sender trained for the question (TransNAR two-phase or joint training).
