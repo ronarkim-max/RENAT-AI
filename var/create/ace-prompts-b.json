@@ -1,0 +1,18 @@
+[
+ {
+  "id": "a5",
+  "caption": "lush synthwave, bright arpeggiated synths, gated reverb drums, soaring lead melody",
+  "bpm": 100,
+  "keyscale": "C major",
+  "duration": 60,
+  "seed": 15
+ },
+ {
+  "id": "a6",
+  "caption": "orchestral electronic hybrid, strings ostinato, deep percussion, bell motifs, tension and release",
+  "bpm": 90,
+  "keyscale": "E minor",
+  "duration": 60,
+  "seed": 16
+ }
+]
