@@ -142,3 +142,10 @@
   met although every audible stem scored 15.8–35.4 dB.
 - **Rule:** any per-stem or per-role criterion must exclude components below an energy floor that is fixed in the
   prereg (e.g. −45 dBFS).
+
+## F-049 (12-17) REV-4: recovered production layer is not enough
+- Identification was C5 4/6 (REV-1: 3/6) and ACE 2/6 (REV-1: 2/6); the prereg needed ≥5/6 on each.
+- The drum pattern was recovered well (hat up to 0.99). Brightness was not (ρ ≈ 0.2).
+- On ACE the binding limit is RENAT's own sound-making capacity, not analysis.
+- **Rule:** stop a reconstruction line once the true-channel ceiling shows that the remaining gap sits in the renderer;
+  invest in the generator instead.
