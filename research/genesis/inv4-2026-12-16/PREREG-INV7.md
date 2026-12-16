@@ -1,4 +1,4 @@
-# INV-7: does RENAT's network grow from its own practice? Expert iteration on unseen behaviour (pre-registered 12-16 19:44 KST)
+# INV-7: does RENAT's network grow from its own practice? Expert iteration on unseen behaviour (pre-registered 12-16 19:41 KST)
 
 User directive 18:25 §2 and §7: the experience must become network capability, verified with exact reproducibility and
 data independence. This also separates memory growth from network growth.
