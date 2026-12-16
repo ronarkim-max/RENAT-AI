@@ -653,3 +653,24 @@
   GPU-HOLD ignored and logged, self-update hand-over, VRAM-unknown → wait. The real runner was self-updated at 15:54.
 - **Sandbox restarts** froze the SYN-3 main run. 13 of 65 targets have < 50 renders; an exclusion rule was added
   before scoring. Wall-clock arms in this sandbox are unreliable; prefer render or simulation budgets (as in LED-1 and SYN-4).
+
+## 11-zd. 12-16 16:05–17:07 KST
+- **SYN-3 stopped early** (56 valid targets): RC32 < RC (p = 0.009), so `fastmss.mss_exact` is the default distance.
+  Tiered screening is rejected.
+- **SYN-4 stage A not met:** ED +9.0 points over shuffled (threshold 10). The residual carries the edit *kind*
+  (0.80 vs 0.45), not the position. Stage B is not run.
+- **LED-1 (laws) rejected:** learned slot choice gives 14.7% vs 12.6% (n.s.), and it hurts at tries = 60.
+- **LED-2 rejected on primary:** 16.1% vs 15.5%.
+  - It learned cause → operator mappings by itself: not_steerable → insert u, dead → scale / output from a state,
+    passthrough → couple.
+  - Acceptance and category match went up (match +0.043, p = 0.0025).
+  - The gap is now hitting the target behaviour.
+- **LED-3 running** (`var/laws/led3.sh`): a structure → behaviour surrogate for laws, imagining 200 edits and
+  simulating 20. Prereg `law-edit-2026-12-16/PREREG-LED3.md`.
+- **CREATE-3 pieces r22–r27:** 6 distinct cells. Found a bias toward few sections. 3 of 6 keep technical defects that
+  the agent-written `revise()` cannot fix for arbitrary forms, so no listening page yet.
+- **External absorption that saved compute:** the causal audits of latent communication (2608.04893): content
+  transfers only under information asymmetry. The same-model LatentMAS probe was dropped; this explains FUSION-1.
+- **Runner:** offline environment for all children; self-update 16:38; edge-case tests recorded.
+- **Voice:** Zipformer 174M chunk-32 and the Zeroth test parquet downloaded and hash-verified. The comparison needs
+  approval for the runtime (sherpa-onnx), SenseVoice model files and pyarrow.
