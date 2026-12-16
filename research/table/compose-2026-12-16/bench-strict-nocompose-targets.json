@@ -1,0 +1,4726 @@
+{
+ "report": {
+  "memory_laws": 1061,
+  "parts": 1061,
+  "seen_combos": 114,
+  "parts_s": 2.4,
+  "warmup": {
+   "sims": 6000,
+   "seconds": 314.0,
+   "stages": {
+    "accepted": 2954,
+    "dead": 1603,
+    "passthrough": 809,
+    "not_steerable": 634
+   }
+  },
+  "target_pool": 131,
+  "targets": 30,
+  "budget": 100,
+  "summary": {
+   "memory": {
+    "exact": 0,
+    "mean_match": 0.822
+   },
+   "mutation": {
+    "exact": 5,
+    "mean_match": 0.833,
+    "mean_sims": 92.2,
+    "mean_s": 0.14
+   },
+   "blind_compose": {
+    "exact": 3,
+    "mean_match": 0.783,
+    "mean_sims": 98.6,
+    "mean_s": 0.27
+   },
+   "learned_compose": {
+    "exact": 15,
+    "mean_match": 0.9,
+    "mean_sims": 64.0,
+    "mean_s": 9.14
+   }
+  },
+  "experience_rows": 7921,
+  "total_cost": {
+   "warmup_sims": 6000,
+   "warmup_s": 314.0,
+   "mutation_sims": 2767,
+   "blind_compose_sims": 2957,
+   "learned_compose_sims": 1921,
+   "mutation_s": 4.2,
+   "blind_compose_s": 8.2,
+   "learned_compose_s": 274.3
+  }
+ },
+ "rows": [
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "regular",
+    "memory": "short",
+    "gain": "up",
+    "step": "up",
+    "drift": "none"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 1.0,
+    "used": 14,
+    "s": 0.02
+   },
+   "blind_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.31
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 4,
+    "s": 4.06,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.42
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "frac",
+           [
+            "var",
+            1
+           ]
+          ],
+          [
+           "u"
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.24
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.54
+        ],
+        [
+         "tanh",
+         [
+          "var",
+          0
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.16
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "sub",
+      [
+       "sign",
+       [
+        "tanh",
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "add",
+       [
+        "mul",
+        [
+         "var",
+         1
+        ],
+        [
+         "u"
+        ]
+       ],
+       [
+        "sign",
+        [
+         "var",
+         0
+        ]
+       ]
+      ]
+     ],
+     "scale": 1.0
+    },
+    "combo": [
+     945,
+     0,
+     817,
+     1,
+     3,
+     0
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "regular",
+    "memory": "short",
+    "gain": "up",
+    "step": "up",
+    "drift": "none"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.28
+   },
+   "blind_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.44
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 80,
+    "s": 26.97,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.42
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "frac",
+           [
+            "var",
+            1
+           ]
+          ],
+          [
+           "u"
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.24
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.17
+        ],
+        [
+         "tanh",
+         [
+          "frac",
+          [
+           "add",
+           [
+            "var",
+            0
+           ],
+           [
+            "var",
+            0
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.16
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "add",
+      [
+       "mul",
+       [
+        "min",
+        [
+         "var",
+         0
+        ],
+        [
+         "var",
+         0
+        ]
+       ],
+       [
+        "u"
+       ]
+      ],
+      [
+       "sub",
+       [
+        "frac",
+        [
+         "var",
+         0
+        ]
+       ],
+       [
+        "sub",
+        [
+         "var",
+         0
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "scale": 5.48
+    },
+    "combo": [
+     321,
+     0,
+     425,
+     1,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "irregular",
+    "memory": "short",
+    "gain": "loose",
+    "step": "up",
+    "drift": "none"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 1.0,
+    "used": 56,
+    "s": 0.09
+   },
+   "blind_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.26
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 9,
+    "s": 3.1,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.42
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "frac",
+           [
+            "var",
+            1
+           ]
+          ],
+          [
+           "u"
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.24
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.64
+        ],
+        [
+         "tanh",
+         [
+          "var",
+          0
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.16
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "sub",
+      [
+       "sub",
+       [
+        "var",
+        1
+       ],
+       [
+        "var",
+        0
+       ]
+      ],
+      [
+       "var",
+       0
+      ]
+     ],
+     "scale": 30.0
+    },
+    "combo": [
+     "m",
+     612,
+     487776084
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "regular",
+    "memory": "short",
+    "gain": "up",
+    "step": "down",
+    "drift": "none"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.16
+   },
+   "blind_compose": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.26
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 1,
+    "s": 2.39,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         1.2
+        ],
+        [
+         "tanh",
+         [
+          "sin",
+          [
+           "max",
+           [
+            "sub",
+            [
+             "c",
+             -0.81
+            ],
+            [
+             "var",
+             0
+            ]
+           ],
+           [
+            "var",
+            1
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.74
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.42
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "frac",
+           [
+            "var",
+            0
+           ]
+          ],
+          [
+           "u"
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.24
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "add",
+      [
+       "frac",
+       [
+        "var",
+        0
+       ]
+      ],
+      [
+       "sub",
+       [
+        "var",
+        1
+       ],
+       [
+        "sq",
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "scale": 1.73
+    },
+    "combo": [
+     689,
+     1,
+     766,
+     0,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "regular",
+    "memory": "short",
+    "gain": "up",
+    "step": "up",
+    "drift": "up"
+   },
+   "memory": 0.6666666666666666,
+   "mutation": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.11
+   },
+   "blind_compose": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.26
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 11.97,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.42
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "frac",
+           [
+            "var",
+            1
+           ]
+          ],
+          [
+           "u"
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.24
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.54
+        ],
+        [
+         "tanh",
+         [
+          "var",
+          0
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.16
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "sub",
+      [
+       "frac",
+       [
+        "c",
+        1.92
+       ]
+      ],
+      [
+       "sign",
+       [
+        "var",
+        0
+       ]
+      ]
+     ],
+     "scale": 1.0
+    },
+    "combo": [
+     "m",
+     294,
+     866703413
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "regular",
+    "memory": "long",
+    "gain": "up",
+    "step": "down",
+    "drift": "none"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.15
+   },
+   "blind_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.27
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 6,
+    "s": 2.38,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.45
+        ],
+        [
+         "tanh",
+         [
+          "mul",
+          [
+           "mul",
+           [
+            "sign",
+            [
+             "var",
+             0
+            ]
+           ],
+           [
+            "mul",
+            [
+             "u"
+            ],
+            [
+             "var",
+             1
+            ]
+           ]
+          ],
+          [
+           "sub",
+           [
+            "sin",
+            [
+             "u"
+            ]
+           ],
+           [
+            "add",
+            [
+             "u"
+            ],
+            [
+             "u"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.91
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.32
+        ],
+        [
+         "tanh",
+         [
+          "u"
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.24
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "max",
+      [
+       "var",
+       0
+      ],
+      [
+       "frac",
+       [
+        "sub",
+        [
+         "u"
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ]
+     ],
+     "scale": 9.49
+    },
+    "combo": [
+     214,
+     1,
+     661,
+     0,
+     5,
+     2
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "long",
+    "gain": "down",
+    "step": "down",
+    "drift": "down"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.18
+   },
+   "blind_compose": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.26
+   },
+   "learned_compose": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 12.23,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         1.94
+        ],
+        [
+         "tanh",
+         [
+          "u"
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.35
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.89
+        ],
+        [
+         "tanh",
+         [
+          "add",
+          [
+           "sq",
+           [
+            "sin",
+            [
+             "u"
+            ]
+           ]
+          ],
+          [
+           "tanh",
+           [
+            "var",
+            1
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.74
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "mul",
+      [
+       "add",
+       [
+        "sub",
+        [
+         "var",
+         1
+        ],
+        [
+         "var",
+         0
+        ]
+       ],
+       [
+        "c",
+        0.18
+       ]
+      ],
+      [
+       "sin",
+       [
+        "frac",
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "scale": 3.0
+    },
+    "combo": [
+     245,
+     0,
+     359,
+     1,
+     4,
+     2
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "somewhat",
+    "memory": "long",
+    "gain": "down",
+    "step": "flat",
+    "drift": "none"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.15
+   },
+   "blind_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.25
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 12.01,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.42
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "frac",
+           [
+            "var",
+            1
+           ]
+          ],
+          [
+           "u"
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.24
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         1.36
+        ],
+        [
+         "tanh",
+         [
+          "var",
+          0
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.16
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "frac",
+      [
+       "var",
+       1
+      ]
+     ],
+     "scale": 3.0
+    },
+    "combo": [
+     "m",
+     996,
+     402710533
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "irregular",
+    "memory": "short",
+    "gain": "down",
+    "step": "up",
+    "drift": "none"
+   },
+   "memory": 0.6666666666666666,
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.15
+   },
+   "blind_compose": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.28
+   },
+   "learned_compose": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 12.27,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.42
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "frac",
+           [
+            "var",
+            1
+           ]
+          ],
+          [
+           "u"
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.24
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.42
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "frac",
+           [
+            "var",
+            0
+           ]
+          ],
+          [
+           "u"
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.24
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "add",
+      [
+       "add",
+       [
+        "var",
+        1
+       ],
+       [
+        "sign",
+        [
+         "var",
+         1
+        ]
+       ]
+      ],
+      [
+       "max",
+       [
+        "var",
+        1
+       ],
+       [
+        "sub",
+        [
+         "var",
+         0
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ]
+     ],
+     "scale": 3.0
+    },
+    "combo": [
+     467,
+     0,
+     395,
+     0,
+     2,
+     0
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "somewhat",
+    "memory": "long",
+    "gain": "down",
+    "step": "down",
+    "drift": "none"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.16
+   },
+   "blind_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.26
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 16,
+    "s": 2.38,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.42
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "frac",
+           [
+            "var",
+            1
+           ]
+          ],
+          [
+           "u"
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.24
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.64
+        ],
+        [
+         "tanh",
+         [
+          "var",
+          0
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.16
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "min",
+      [
+       "add",
+       [
+        "c",
+        0.57
+       ],
+       [
+        "u"
+       ]
+      ],
+      [
+       "min",
+       [
+        "var",
+        0
+       ],
+       [
+        "var",
+        1
+       ]
+      ]
+     ],
+     "scale": 3.0
+    },
+    "combo": [
+     "m",
+     555,
+     767544095
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "loose",
+    "step": "down",
+    "drift": "up"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.13
+   },
+   "blind_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.27
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 12.1,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         1.46
+        ],
+        [
+         "tanh",
+         [
+          "frac",
+          [
+           "add",
+           [
+            "sin",
+            [
+             "var",
+             0
+            ]
+           ],
+           [
+            "mul",
+            [
+             "var",
+             0
+            ],
+            [
+             "u"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.74
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.46
+        ],
+        [
+         "tanh",
+         [
+          "u"
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.35
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "sin",
+      [
+       "frac",
+       [
+        "var",
+        0
+       ]
+      ]
+     ],
+     "scale": 3.0
+    },
+    "combo": [
+     706,
+     1,
+     979,
+     0,
+     0,
+     2
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "loose",
+    "step": "flat",
+    "drift": "up"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.16
+   },
+   "blind_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.28
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 16,
+    "s": 2.46,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.01
+        ],
+        [
+         "tanh",
+         [
+          "mul",
+          [
+           "min",
+           [
+            "frac",
+            [
+             "var",
+             1
+            ]
+           ],
+           [
+            "sign",
+            [
+             "c",
+             1.87
+            ]
+           ]
+          ],
+          [
+           "abs",
+           [
+            "sign",
+            [
+             "c",
+             -1.07
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.74
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.42
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "frac",
+           [
+            "var",
+            0
+           ]
+          ],
+          [
+           "u"
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.24
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "sub",
+      [
+       "sin",
+       [
+        "frac",
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "frac",
+       [
+        "sub",
+        [
+         "u"
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ]
+     ],
+     "scale": 3.0
+    },
+    "combo": [
+     618,
+     1,
+     1245,
+     0,
+     3,
+     0
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "loose",
+    "step": "up",
+    "drift": "up"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.17
+   },
+   "blind_compose": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.27
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 12.21,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         1.46
+        ],
+        [
+         "tanh",
+         [
+          "frac",
+          [
+           "add",
+           [
+            "sin",
+            [
+             "var",
+             0
+            ]
+           ],
+           [
+            "mul",
+            [
+             "var",
+             0
+            ],
+            [
+             "u"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.74
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.42
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "frac",
+           [
+            "var",
+            0
+           ]
+          ],
+          [
+           "u"
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.24
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "add",
+      [
+       "sin",
+       [
+        "frac",
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "max",
+       [
+        "sub",
+        [
+         "tanh",
+         [
+          "add",
+          [
+           "var",
+           1
+          ],
+          [
+           "c",
+           0.01
+          ]
+         ]
+        ],
+        [
+         "max",
+         [
+          "add",
+          [
+           "u"
+          ],
+          [
+           "var",
+           0
+          ]
+         ],
+         [
+          "mul",
+          [
+           "u"
+          ],
+          [
+           "var",
+           0
+          ]
+         ]
+        ]
+       ],
+       [
+        "abs",
+        [
+         "max",
+         [
+          "var",
+          0
+         ],
+         [
+          "var",
+          1
+         ]
+        ]
+       ]
+      ]
+     ],
+     "scale": 2.65
+    },
+    "combo": [
+     1452,
+     0,
+     1464,
+     1,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "regular",
+    "memory": "medium",
+    "gain": "down",
+    "step": "down",
+    "drift": "up"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 1.0,
+    "used": 44,
+    "s": 0.06
+   },
+   "blind_compose": {
+    "match": 1.0,
+    "used": 97,
+    "s": 0.27
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 1,
+    "s": 2.36,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.42
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "frac",
+           [
+            "var",
+            1
+           ]
+          ],
+          [
+           "u"
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.24
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.01
+        ],
+        [
+         "tanh",
+         [
+          "u"
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.35
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "add",
+      [
+       "sign",
+       [
+        "add",
+        [
+         "c",
+         0.03
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ],
+      [
+       "mul",
+       [
+        "add",
+        [
+         "var",
+         0
+        ],
+        [
+         "var",
+         0
+        ]
+       ],
+       [
+        "mul",
+        [
+         "u"
+        ],
+        [
+         "u"
+        ]
+       ]
+      ]
+     ],
+     "scale": 5.48
+    },
+    "combo": [
+     491,
+     0,
+     924,
+     0,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "regular",
+    "memory": "long",
+    "gain": "up",
+    "step": "up",
+    "drift": "none"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 1.0,
+    "used": 87,
+    "s": 0.14
+   },
+   "blind_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.26
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 76,
+    "s": 9.74,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.39
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "abs",
+           [
+            "sin",
+            [
+             "var",
+             1
+            ]
+           ]
+          ],
+          [
+           "mul",
+           [
+            "add",
+            [
+             "var",
+             0
+            ],
+            [
+             "var",
+             1
+            ]
+           ],
+           [
+            "sq",
+            [
+             "u"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.35
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.54
+        ],
+        [
+         "tanh",
+         [
+          "add",
+          [
+           "min",
+           [
+            "tanh",
+            [
+             "var",
+             1
+            ]
+           ],
+           [
+            "var",
+            0
+           ]
+          ],
+          [
+           "add",
+           [
+            "var",
+            0
+           ],
+           [
+            "c",
+            -1.54
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.74
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "max",
+      [
+       "sub",
+       [
+        "sin",
+        [
+         "frac",
+         [
+          "var",
+          0
+         ]
+        ]
+       ],
+       [
+        "add",
+        [
+         "max",
+         [
+          "var",
+          1
+         ],
+         [
+          "var",
+          0
+         ]
+        ],
+        [
+         "mul",
+         [
+          "var",
+          0
+         ],
+         [
+          "c",
+          -1.16
+         ]
+        ]
+       ]
+      ],
+      [
+       "mul",
+       [
+        "var",
+        0
+       ],
+       [
+        "sin",
+        [
+         "var",
+         0
+        ]
+       ]
+      ]
+     ],
+     "scale": 3.0
+    },
+    "combo": [
+     1260,
+     1,
+     699,
+     1,
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "medium",
+    "gain": "down",
+    "step": "down",
+    "drift": "down"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.15
+   },
+   "blind_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.27
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 12.21,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.54
+        ],
+        [
+         "tanh",
+         [
+          "add",
+          [
+           "min",
+           [
+            "tanh",
+            [
+             "var",
+             0
+            ]
+           ],
+           [
+            "var",
+            1
+           ]
+          ],
+          [
+           "add",
+           [
+            "var",
+            1
+           ],
+           [
+            "c",
+            -1.54
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.74
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.42
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "frac",
+           [
+            "var",
+            0
+           ]
+          ],
+          [
+           "u"
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.24
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "add",
+      [
+       "sign",
+       [
+        "tanh",
+        [
+         "var",
+         1
+        ]
+       ]
+      ],
+      [
+       "min",
+       [
+        "add",
+        [
+         "c",
+         0.57
+        ],
+        [
+         "u"
+        ]
+       ],
+       [
+        "min",
+        [
+         "var",
+         1
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ]
+     ],
+     "scale": 1.0
+    },
+    "combo": [
+     1605,
+     0,
+     682,
+     0,
+     2,
+     0
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "regular",
+    "memory": "medium",
+    "gain": "loose",
+    "step": "up",
+    "drift": "none"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.12
+   },
+   "blind_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.27
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 12.23,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.24
+        ],
+        [
+         "tanh",
+         [
+          "sin",
+          [
+           "neg",
+           [
+            "mul",
+            [
+             "var",
+             1
+            ],
+            [
+             "var",
+             1
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.35
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.42
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "frac",
+           [
+            "var",
+            0
+           ]
+          ],
+          [
+           "u"
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.24
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "max",
+      [
+       "sin",
+       [
+        "frac",
+        [
+         "var",
+         1
+        ]
+       ]
+      ],
+      [
+       "max",
+       [
+        "var",
+        1
+       ],
+       [
+        "sub",
+        [
+         "var",
+         0
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ]
+     ],
+     "scale": 3.0
+    },
+    "combo": [
+     249,
+     0,
+     1292,
+     1,
+     5,
+     1
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "loose",
+    "step": "down",
+    "drift": "down"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.13
+   },
+   "blind_compose": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.27
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 16,
+    "s": 2.45,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         1.69
+        ],
+        [
+         "tanh",
+         [
+          "u"
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.74
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.39
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "abs",
+           [
+            "sin",
+            [
+             "var",
+             0
+            ]
+           ]
+          ],
+          [
+           "mul",
+           [
+            "add",
+            [
+             "var",
+             1
+            ],
+            [
+             "var",
+             0
+            ]
+           ],
+           [
+            "sq",
+            [
+             "u"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.35
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "mul",
+      [
+       "sin",
+       [
+        "frac",
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "var",
+       1
+      ]
+     ],
+     "scale": 3.0
+    },
+    "combo": [
+     515,
+     1,
+     25,
+     0,
+     4,
+     0
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "regular",
+    "memory": "long",
+    "gain": "down",
+    "step": "flat",
+    "drift": "down"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.15
+   },
+   "blind_compose": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.28
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 12.15,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         1.13
+        ],
+        [
+         "tanh",
+         [
+          "u"
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.42
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.45
+        ],
+        [
+         "tanh",
+         [
+          "mul",
+          [
+           "mul",
+           [
+            "sign",
+            [
+             "var",
+             1
+            ]
+           ],
+           [
+            "mul",
+            [
+             "u"
+            ],
+            [
+             "var",
+             0
+            ]
+           ]
+          ],
+          [
+           "sub",
+           [
+            "sin",
+            [
+             "u"
+            ]
+           ],
+           [
+            "add",
+            [
+             "u"
+            ],
+            [
+             "u"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.91
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "min",
+      [
+       "max",
+       [
+        "var",
+        1
+       ],
+       [
+        "var",
+        0
+       ]
+      ],
+      [
+       "var",
+       1
+      ]
+     ],
+     "scale": 3.0
+    },
+    "combo": [
+     "m",
+     369,
+     891540668
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "irregular",
+    "memory": "short",
+    "gain": "up",
+    "step": "flat",
+    "drift": "down"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.12
+   },
+   "blind_compose": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.28
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 12.33,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.32
+        ],
+        [
+         "tanh",
+         [
+          "u"
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.42
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         0.83
+        ],
+        [
+         "tanh",
+         [
+          "max",
+          [
+           "var",
+           1
+          ],
+          [
+           "add",
+           [
+            "mul",
+            [
+             "var",
+             0
+            ],
+            [
+             "u"
+            ]
+           ],
+           [
+            "add",
+            [
+             "var",
+             0
+            ],
+            [
+             "u"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.74
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "sin",
+      [
+       "frac",
+       [
+        "var",
+        1
+       ]
+      ]
+     ],
+     "scale": 3.0
+    },
+    "combo": [
+     296,
+     0,
+     942,
+     1,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "somewhat",
+    "memory": "medium",
+    "gain": "up",
+    "step": "flat",
+    "drift": "up"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.13
+   },
+   "blind_compose": {
+    "match": 1.0,
+    "used": 94,
+    "s": 0.26
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 71,
+    "s": 9.81,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         0.83
+        ],
+        [
+         "tanh",
+         [
+          "max",
+          [
+           "var",
+           0
+          ],
+          [
+           "add",
+           [
+            "mul",
+            [
+             "var",
+             1
+            ],
+            [
+             "u"
+            ]
+           ],
+           [
+            "add",
+            [
+             "var",
+             1
+            ],
+            [
+             "u"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.74
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.42
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "frac",
+           [
+            "var",
+            0
+           ]
+          ],
+          [
+           "u"
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.24
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "max",
+      [
+       "sin",
+       [
+        "frac",
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sq",
+       [
+        "sin",
+        [
+         "var",
+         0
+        ]
+       ]
+      ]
+     ],
+     "scale": 5.48
+    },
+    "combo": [
+     1865,
+     1,
+     1539,
+     1,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "regular",
+    "memory": "long",
+    "gain": "up",
+    "step": "flat",
+    "drift": "up"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.14
+   },
+   "blind_compose": {
+    "match": 0.5,
+    "used": 100,
+    "s": 0.26
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 12.46,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.45
+        ],
+        [
+         "tanh",
+         [
+          "mul",
+          [
+           "mul",
+           [
+            "sign",
+            [
+             "var",
+             0
+            ]
+           ],
+           [
+            "mul",
+            [
+             "u"
+            ],
+            [
+             "var",
+             1
+            ]
+           ]
+          ],
+          [
+           "sub",
+           [
+            "sin",
+            [
+             "u"
+            ]
+           ],
+           [
+            "add",
+            [
+             "u"
+            ],
+            [
+             "u"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.91
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         0.76
+        ],
+        [
+         "tanh",
+         [
+          "var",
+          0
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.41
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "add",
+      [
+       "sub",
+       [
+        "sin",
+        [
+         "frac",
+         [
+          "var",
+          0
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "var",
+         0
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "var",
+           0
+          ],
+          [
+           "u"
+          ]
+         ]
+        ]
+       ]
+      ],
+      [
+       "frac",
+       [
+        "var",
+        0
+       ]
+      ]
+     ],
+     "scale": 1.0
+    },
+    "combo": [
+     1304,
+     1,
+     691,
+     1,
+     2,
+     2
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "somewhat",
+    "memory": "medium",
+    "gain": "down",
+    "step": "up",
+    "drift": "up"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.13
+   },
+   "blind_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.28
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 12.59,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.42
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "frac",
+           [
+            "var",
+            1
+           ]
+          ],
+          [
+           "u"
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.24
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         1.46
+        ],
+        [
+         "tanh",
+         [
+          "frac",
+          [
+           "add",
+           [
+            "sin",
+            [
+             "var",
+             1
+            ]
+           ],
+           [
+            "mul",
+            [
+             "var",
+             1
+            ],
+            [
+             "u"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.74
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "max",
+      [
+       "add",
+       [
+        "mul",
+        [
+         "var",
+         1
+        ],
+        [
+         "var",
+         1
+        ]
+       ],
+       [
+        "min",
+        [
+         "c",
+         0.14
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ],
+      [
+       "sin",
+       [
+        "frac",
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "scale": 1.0
+    },
+    "combo": [
+     "m",
+     2031,
+     1057109550
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "irregular",
+    "memory": "short",
+    "gain": "down",
+    "step": "flat",
+    "drift": "none"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 1.0,
+    "used": 66,
+    "s": 0.09
+   },
+   "blind_compose": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.27
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 6,
+    "s": 2.46,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.42
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "frac",
+           [
+            "var",
+            1
+           ]
+          ],
+          [
+           "u"
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.24
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.42
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "frac",
+           [
+            "var",
+            0
+           ]
+          ],
+          [
+           "u"
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.24
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "max",
+      [
+       "add",
+       [
+        "tanh",
+        [
+         "c",
+         -0.2
+        ]
+       ],
+       [
+        "mul",
+        [
+         "u"
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "add",
+       [
+        "max",
+        [
+         "frac",
+         [
+          "sub",
+          [
+           "u"
+          ],
+          [
+           "var",
+           0
+          ]
+         ]
+        ],
+        [
+         "mul",
+         [
+          "c",
+          1.94
+         ],
+         [
+          "sub",
+          [
+           "var",
+           1
+          ],
+          [
+           "u"
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "mul",
+         [
+          "u"
+         ],
+         [
+          "var",
+          1
+         ]
+        ],
+        [
+         "mul",
+         [
+          "var",
+          1
+         ],
+         [
+          "u"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "scale": 3.0
+    },
+    "combo": [
+     1372,
+     0,
+     1409,
+     0,
+     5,
+     1
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "down",
+    "step": "flat",
+    "drift": "up"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.15
+   },
+   "blind_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.27
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 12.29,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         1.46
+        ],
+        [
+         "tanh",
+         [
+          "frac",
+          [
+           "add",
+           [
+            "sin",
+            [
+             "var",
+             0
+            ]
+           ],
+           [
+            "mul",
+            [
+             "var",
+             0
+            ],
+            [
+             "u"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.74
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.42
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "frac",
+           [
+            "var",
+            0
+           ]
+          ],
+          [
+           "u"
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.24
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "max",
+      [
+       "max",
+       [
+        "add",
+        [
+         "mul",
+         [
+          "var",
+          0
+         ],
+         [
+          "var",
+          0
+         ]
+        ],
+        [
+         "min",
+         [
+          "c",
+          0.14
+         ],
+         [
+          "var",
+          0
+         ]
+        ]
+       ],
+       [
+        "sin",
+        [
+         "frac",
+         [
+          "var",
+          0
+         ]
+        ]
+       ]
+      ],
+      [
+       "frac",
+       [
+        "sub",
+        [
+         "u"
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ]
+     ],
+     "scale": 1.0
+    },
+    "combo": [
+     "m",
+     2065,
+     1068756529
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "medium",
+    "gain": "down",
+    "step": "flat",
+    "drift": "none"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.14
+   },
+   "blind_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.27
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 12.39,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.68
+        ],
+        [
+         "tanh",
+         [
+          "var",
+          1
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.16
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.8
+        ],
+        [
+         "tanh",
+         [
+          "min",
+          [
+           "var",
+           1
+          ],
+          [
+           "sub",
+           [
+            "sub",
+            [
+             "c",
+             0.39
+            ],
+            [
+             "var",
+             0
+            ]
+           ],
+           [
+            "add",
+            [
+             "c",
+             -1.6
+            ],
+            [
+             "u"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.35
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "mul",
+      [
+       "max",
+       [
+        "sub",
+        [
+         "var",
+         0
+        ],
+        [
+         "sq",
+         [
+          "c",
+          1.38
+         ]
+        ]
+       ],
+       [
+        "frac",
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "add",
+       [
+        "sub",
+        [
+         "add",
+         [
+          "tanh",
+          [
+           "var",
+           1
+          ]
+         ],
+         [
+          "add",
+          [
+           "u"
+          ],
+          [
+           "var",
+           1
+          ]
+         ]
+        ],
+        [
+         "min",
+         [
+          "min",
+          [
+           "var",
+           1
+          ],
+          [
+           "c",
+           -0.96
+          ]
+         ],
+         [
+          "neg",
+          [
+           "var",
+           0
+          ]
+         ]
+        ]
+       ],
+       [
+        "neg",
+        [
+         "var",
+         0
+        ]
+       ]
+      ]
+     ],
+     "scale": 3.0
+    },
+    "combo": [
+     1513,
+     0,
+     1861,
+     1,
+     4,
+     2
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "medium",
+    "gain": "loose",
+    "step": "up",
+    "drift": "up"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.17
+   },
+   "blind_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.29
+   },
+   "learned_compose": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 12.44,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.87
+        ],
+        [
+         "tanh",
+         [
+          "var",
+          0
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.35
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.22
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "neg",
+           [
+            "add",
+            [
+             "u"
+            ],
+            [
+             "c",
+             -0.64
+            ]
+           ]
+          ],
+          [
+           "sub",
+           [
+            "neg",
+            [
+             "var",
+             1
+            ]
+           ],
+           [
+            "sin",
+            [
+             "var",
+             0
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.25
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "mul",
+      [
+       "max",
+       [
+        "sin",
+        [
+         "frac",
+         [
+          "var",
+          1
+         ]
+        ]
+       ],
+       [
+        "sq",
+        [
+         "var",
+         1
+        ]
+       ]
+      ],
+      [
+       "mul",
+       [
+        "frac",
+        [
+         "var",
+         0
+        ]
+       ],
+       [
+        "add",
+        [
+         "tanh",
+         [
+          "var",
+          0
+         ]
+        ],
+        [
+         "min",
+         [
+          "u"
+         ],
+         [
+          "u"
+         ]
+        ]
+       ]
+      ]
+     ],
+     "scale": 1.73
+    },
+    "combo": [
+     2104,
+     0,
+     2110,
+     0,
+     4,
+     2
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "regular",
+    "memory": "short",
+    "gain": "up",
+    "step": "flat",
+    "drift": "none"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.15
+   },
+   "blind_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.29
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 63,
+    "s": 9.93,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.42
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "frac",
+           [
+            "var",
+            1
+           ]
+          ],
+          [
+           "u"
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.24
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.54
+        ],
+        [
+         "tanh",
+         [
+          "var",
+          0
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.16
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "add",
+      [
+       "tanh",
+       [
+        "sq",
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "max",
+       [
+        "sub",
+        [
+         "sub",
+         [
+          "abs",
+          [
+           "var",
+           0
+          ]
+         ],
+         [
+          "max",
+          [
+           "c",
+           0.72
+          ],
+          [
+           "c",
+           -0.53
+          ]
+         ]
+        ],
+        [
+         "var",
+         0
+        ]
+       ],
+       [
+        "min",
+        [
+         "sin",
+         [
+          "var",
+          1
+         ]
+        ],
+        [
+         "tanh",
+         [
+          "var",
+          1
+         ]
+        ]
+       ]
+      ]
+     ],
+     "scale": 1.32
+    },
+    "combo": [
+     1462,
+     1,
+     1103,
+     0,
+     2,
+     1
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "long",
+    "gain": "loose",
+    "step": "flat",
+    "drift": "none"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.16
+   },
+   "blind_compose": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.29
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 3,
+    "s": 2.46,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.39
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "abs",
+           [
+            "sin",
+            [
+             "var",
+             1
+            ]
+           ]
+          ],
+          [
+           "mul",
+           [
+            "add",
+            [
+             "var",
+             0
+            ],
+            [
+             "var",
+             1
+            ]
+           ],
+           [
+            "sq",
+            [
+             "u"
+            ]
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.35
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.54
+        ],
+        [
+         "tanh",
+         [
+          "add",
+          [
+           "min",
+           [
+            "tanh",
+            [
+             "var",
+             1
+            ]
+           ],
+           [
+            "var",
+            0
+           ]
+          ],
+          [
+           "add",
+           [
+            "var",
+            0
+           ],
+           [
+            "c",
+            -1.54
+           ]
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.74
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "sub",
+      [
+       "neg",
+       [
+        "abs",
+        [
+         "var",
+         1
+        ]
+       ]
+      ],
+      [
+       "frac",
+       [
+        "max",
+        [
+         "var",
+         0
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ]
+     ],
+     "scale": 3.0
+    },
+    "combo": [
+     1554,
+     0,
+     40,
+     1,
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "loose",
+    "step": "flat",
+    "drift": "down"
+   },
+   "memory": 0.8333333333333334,
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.13
+   },
+   "blind_compose": {
+    "match": 1.0,
+    "used": 66,
+    "s": 0.18
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 53,
+    "s": 7.43,
+    "law": {
+     "n": 2,
+     "f": [
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         1.69
+        ],
+        [
+         "tanh",
+         [
+          "u"
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         0.74
+        ],
+        [
+         "var",
+         0
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "c",
+         2.42
+        ],
+        [
+         "tanh",
+         [
+          "sub",
+          [
+           "frac",
+           [
+            "var",
+            0
+           ]
+          ],
+          [
+           "u"
+          ]
+         ]
+        ]
+       ],
+       [
+        "mul",
+        [
+         "c",
+         1.24
+        ],
+        [
+         "var",
+         1
+        ]
+       ]
+      ]
+     ],
+     "out": [
+      "max",
+      [
+       "add",
+       [
+        "frac",
+        [
+         "var",
+         0
+        ]
+       ],
+       [
+        "frac",
+        [
+         "sub",
+         [
+          "u"
+         ],
+         [
+          "var",
+          1
+         ]
+        ]
+       ]
+      ],
+      [
+       "sub",
+       [
+        "mul",
+        [
+         "var",
+         0
+        ],
+        [
+         "min",
+         [
+          "c",
+          -0.78
+         ],
+         [
+          "var",
+          1
+         ]
+        ]
+       ],
+       [
+        "sub",
+        [
+         "abs",
+         [
+          "var",
+          1
+         ]
+        ],
+        [
+         "add",
+         [
+          "c",
+          0.38
+         ],
+         [
+          "var",
+          0
+         ]
+        ]
+       ]
+      ]
+     ],
+     "scale": 3.0
+    },
+    "combo": [
+     696,
+     1,
+     1443,
+     0,
+     1,
+     0
+    ]
+   }
+  }
+ ]
+}

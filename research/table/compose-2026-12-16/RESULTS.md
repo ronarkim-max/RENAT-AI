@@ -72,3 +72,31 @@ Same targets (seed 0) in both rows below.
 - Next: distil it into the generator, so the adapter writes such compositions directly (the failures and their
   linearized reasons as training signal).
 - Laws stay inside RENAT's operator grammar. Inventing new operators is not done here.
+
+## Stricter test and the whole bill (16:40)
+Composition and mutation were put in one candidate space (`--mix 0.3`: 30% mutation candidates, same forward model).
+The targets were then drawn against composition: 30 combinations absent from memory that an **independent**
+exploration (seed 2) reached with mutation or random laws, regardless of whether composition also could. Pool: 131.
+
+| Method | Exact | Mean match | Simulations | Seconds (2 cores) |
+|---|---|---|---|---|
+| Memory | 0 | 0.82 | 0 | — |
+| Mutation, 100 per target | 5 | 0.83 | 2,767 | 4.2 |
+| Blind composition, 100 per target | 3 | 0.78 | 2,957 | 8.2 |
+| Learned (composition + mutation), 100 per target | **15** | 0.90 | 1,921 + 6,000 warm-up | 274 + 314 warm-up |
+| **Mutation, 4,000 per target (equal or less wall time)** | **19** | — | 66,883 | 94.5 |
+
+**Honest reading.**
+- Per simulation, the learned search is about 3× better than mutation (15 vs 5 at 100 each).
+- **Per second on this machine it loses.** With RENAT's Rust simulator at 2.5 ms a law, plain mutation can afford
+  40× more simulations and solves more (19 vs 15) in a third of the time.
+- The bill is dominated by prediction (linearization features in Python, about 1.5 ms × 1,500 candidates × rounds)
+  and the warm-up.
+- The learned search pays off where a simulation is expensive: a Table render, a physics world, a GPU film, a
+  sensory judgement, a person's listening.
+- For cheap law oracles, the next steps are:
+  1. the linearization in Rust next to the simulator, or batched in numpy, for a 10–50× cheaper prediction;
+  2. scoring only a few hundred candidates;
+  3. using the model to choose *where* to mutate (which part, which operator) rather than to replace mutation.
+- Until then, the deep path should choose by cost: mutation when the oracle is the cheap law simulator, learned
+  ranking when the evaluation is a render or a person.
