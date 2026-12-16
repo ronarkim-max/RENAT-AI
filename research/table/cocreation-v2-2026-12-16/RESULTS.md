@@ -10,7 +10,7 @@ pointing at the drone. All 7 driver checks passed in both runs (cpu-driver.json,
 | fast path inside the bridge (no model) | — | 217 ms (context 166, words+memory 2, apply 40) | 245 ms |
 | second wish → first law | — | 0.056 s | 0.056 s |
 | deep path total (plan + 4 inventions + search + replace) | 148 s | 42.3 s | 9.8 s |
-| plan: prompt computed / cached tokens, time | ~1300 tok, 13 s first token | 69 / 154, 1.3 s | 69 / 154, 0.36 s |
+| plan: prompt computed / cached tokens, time | Act text included (≤1500 chars), 13 s to first token | 69 / 154, 1.3 s | 69 / 154, 0.36 s |
 | plan generation (100 tokens) | — | 8.7 s | 1.5 s |
 | 4 inventions in parallel (prompt computed once, others reuse) | 6 sequential | 27.7 s | 6.3 s |
 | T3v3 proposals admitted by the oracle | 0/6 | 0/4 (passthrough 1, dead 3) | 2/4 (passthrough 1, dead 1) |
@@ -25,7 +25,7 @@ Prewarm (fixed instruction prefixes into the server's 4 slots before anyone spea
    → target, RENAT's verified-law memory (1,061 two-state laws from the T3v3 archive, oracle-admitted, categories
    measured) → nearest law (1 ms). Applied under the fence like any edit. 148 s → 0.46 s (~320×) for something that
    moves; the deeper work then replaces it if it finds better.
-2. **Prompt state reused.** Compact plan prompt (no Act text: 223 tokens instead of ~1300) with a fixed prefix the
+2. **Prompt state reused.** Compact plan prompt (no Act text: 223 tokens, 154 of them cached) with a fixed prefix the
    server keeps; the invention prompt computed once and reused by the other three slots.
 3. **Executability before generation.** Grammar narrowed to two-state laws (what one Table law node runs) and to an
    output that reads the state: the "out = input" passthroughs of V2-IMPL-85 can no longer be written.
