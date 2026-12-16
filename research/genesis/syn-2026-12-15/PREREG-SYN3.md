@@ -47,3 +47,9 @@ Every arm reports `search.mss` of a fresh render of its returned program, so the
   saturation, so making the distance cheaper does not translate into better results.
 - Together with the SYN-2 JTFS check (refinement is not confirmed by an independent metric), the evidence points to
   structure and the metric as the limit, not evaluation throughput.
+
+## Exclusion rule, added before scoring the main run (12-16 15:53)
+- The sandbox was restarted or suspended twice during the main run.
+- A target is excluded when any arm made fewer than 50 renders in its 30 s, meaning the process was frozen rather than
+  searching (for example target 75: 12–13 renders in every arm).
+- Excluded targets are listed in the results.

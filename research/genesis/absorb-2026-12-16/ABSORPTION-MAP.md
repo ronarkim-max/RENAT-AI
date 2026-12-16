@@ -90,7 +90,7 @@ Each line: what exists → what we take or decline → the measured or planned R
   - Compared at an equal render budget against RC and random structural mutation (RCS), and judged by both MSS and
     JTFS, so that a gain on one metric alone does not count.
 
-## 12-16 16:20: creative-language grounding (directive 15:41 §3). EMB is not continued with embedding variants
+## 12-16 ~15:52: creative-language grounding (directive 15:41 §3). EMB is not continued with embedding variants
 - **Measured failure (EMB-G):** a frozen LM's text space does not carry what a word does to a work.
   - 먹먹하게 → darker is grounded in a sensory change, not in co-occurrence.
   - The few-shot read-out (job 7-0007, 87 phrases × 11 passes of ~600 tokens on a CPU-offloaded Gemma) runs past its

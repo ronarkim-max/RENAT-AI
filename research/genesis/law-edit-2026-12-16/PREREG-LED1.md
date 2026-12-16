@@ -1,4 +1,4 @@
-# LED-1: a learned, observation-conditioned edit policy for laws of change, tested on real model failures (pre-registered 12-16 16:10 KST)
+# LED-1: a learned, observation-conditioned edit policy for laws of change, tested on real model failures (pre-registered 12-16 ~15:50 KST)
 
 ## Why this domain and this test
 - **The same structural-reasoning question as SYN-4, outside audio** (user directives 14:01 and 15:41). The laws
