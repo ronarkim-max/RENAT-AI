@@ -33,7 +33,7 @@ def vis_idx(c):
 
 def train(arm, seed, out, steps=3000):
     import torch
-    torch.manual_seed(seed); torch.set_num_threads(2); rng = np.random.default_rng(seed)
+    torch.manual_seed(seed); torch.set_num_threads(1); rng = np.random.default_rng(seed)
     LP = I4.parts(); VP = VI.parts()
     DL = torch.tensor(LP.desc, dtype=torch.float32); DL = (DL - DL.mean(0)) / (DL.std(0) + 1e-6); DV = VI.desc_t(VP)
     vis = [json.loads(l) for l in open("var/vis/data.jsonl")]; vis = [r for r in vis if r["cats"]["regularity"] != "irregular"]
@@ -56,6 +56,8 @@ def train(arm, seed, out, steps=3000):
         if arm != "visonly":
             L = L + loss(netL, TL, IL, DL, torch.randint(0, len(law), (512,)))
         opt.zero_grad(); L.backward(); opt.step()
+        if s % 500 == 0:
+            print(json.dumps({'step': s, 'loss': round(float(L), 3), 's': round(time.time() - t0)}), flush=True)
     Path(out).mkdir(parents=True, exist_ok=True); torch.save({"enc": enc.state_dict(), "netV": netV.state_dict()}, Path(out) / "net.pt")
     print(json.dumps({"arm": arm, "seed": seed, "steps": steps, "vis_rows": len(vis), "s": round(time.time() - t0)}), flush=True)
 

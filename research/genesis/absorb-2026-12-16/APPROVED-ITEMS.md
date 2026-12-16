@@ -166,7 +166,7 @@ Nothing beyond these four items was downloaded or installed.
   - backup: `jobs-held/runner.ps1.bak-20261216f`;
   - parse check: 0 errors;
   - jobs 8-0019 to 8-0038.
-- **Downloaded 23:00–23:12; every LFS file matched its pinned sha256.** Weights total 6,332,084,623 bytes (DiT 4,787,825,604 + VAE 337,431,388 + Qwen3-Embedding 1,191,586,416 + tokenizer 11,423,705 + silence latent 3,841,215 + small files). Recorded
+- **Downloaded 23:00–23:12; every LFS file matched its pinned sha256.** Weights total 6,332,108,328 bytes (DiT 4,787,825,604 + VAE 337,431,388 + Qwen3-Embedding 1,191,586,416 + tokenizer 11,423,705 + silence latent 3,841,215 + small files). Recorded
   hashes:
   - code zip `108e45dffc7eb62af98d781c4159aa63a2b7a241186734e3e065279da7fc198d` (9,148,700 B); licence file: MIT,
     "Copyright (c) 2026 ACEStep";
