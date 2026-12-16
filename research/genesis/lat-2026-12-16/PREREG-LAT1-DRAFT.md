@@ -40,7 +40,7 @@ directive 18:25 §4.
 
 This is a draft. It is pre-registered in full only after INV-4's result shows the receiver is worth talking to.
 
-## Fixed before the sender outputs exist (12-16 19:38): LAT-1a, category-level channel
+## Fixed before the sender outputs exist (12-16 19:37): LAT-1a, category-level channel
 INV-4 passed, so the receiver exists. This first test is at category level; graded wishes need a descriptor-conditioned
 receiver and come later.
 - **Wishes:** `scripts/laws/wishes.py`.
