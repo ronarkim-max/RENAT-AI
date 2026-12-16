@@ -55,13 +55,20 @@ Share of each stage showing each local or run fact:
   fixed point. Local stability does not decide global behaviour (the user's caution, measured). A model trained only
   on "stable eigenvalues = good" would learn the wrong rule. `run` is needed alongside `linear`.
 
-## About SELF-1
-I did not find a SELF-1 record on the AI repository's branches I can read. The guard above is the general one:
-- every row is re-executed from its stored form before use;
-- the evaluation combinations are excluded from training by construction;
-- generation is deterministic from a seed, so the AI team can regenerate and diff.
+## SELF-1 lesson applied (record: genesis/integration-01, RESULTS-SELF1.md)
+SELF-1's training pairs were partly mislabelled: the stored program had skipped a clamp and been rounded, so it was
+not the program that produced the stored sound (about 30% of pairs off).
 
-If SELF-1 had a specific failure mode, it should be added to `compose_data.verify` before training.
+Here:
+- each row stores the exact tree that was simulated (no rounding, no clamping on the way to the file);
+- `verify.replayed` re-parses that stored JSON and re-runs the oracle: 0 mismatches in 10,000 rows (the SELF-1 audit
+  bar is at most 1% of pairs off);
+- the AI team should still run its own `trace_audit`-style check on a sample before training.
+
+One more place where a recorded law and the executed one could part: Table runs the law at its control rate, with
+constants printed to 1e-6 (`src/core/renat-law.ts`). RENAT's descriptors assume DT = 0.01, so a co-creation work at
+`clock rate=100` reproduces them. At another rate the law's time scale shifts. Check this before using Table renders
+as labels.
 
 ## Proposed training (for the AI team to decide; a preregistration draft, not a run)
 The user asked for learning that understands *why* a structure behaves as it does, not only imitation of successes.
