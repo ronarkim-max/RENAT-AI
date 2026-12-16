@@ -23,8 +23,13 @@ def main():
     ap.add_argument("--phrases", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--labels", default="", help="json list of label phrases: also score log P(label | phrase prompt) per phrase")
     ap.add_argument("--fewshot", default="", help="json list of [phrase, label] training examples put before each question (train split only)")
+    ap.add_argument("--eol-prompt", default='소리 편집 지시 "{p}"의 뜻을 한 단어로 말하면:', help="read-out prompt; {p} is the phrase")
+    ap.add_argument("--json-prompt", default="", help="if set: also generate (greedy, <= 96 tokens) an answer to this prompt ({p} = phrase); stored as text")
+    ap.add_argument("--prompts", default="", help="json file {eol_prompt, json_prompt}: prompts with quotes/newlines (the runner refuses them as arguments)")
     ap.add_argument("--cpu-modules", default="embed_tokens_per_layer,vision_tower,audio_tower,embed_vision,embed_audio")
     a = ap.parse_args()
+    if a.prompts:
+        pj = json.loads(Path(a.prompts).read_text(encoding="utf-8")); a.eol_prompt = pj.get("eol_prompt", a.eol_prompt); a.json_prompt = pj.get("json_prompt", a.json_prompt)
     import numpy as np
     import torch
     from accelerate import init_empty_weights
@@ -80,6 +85,7 @@ def main():
     labels = json.loads(Path(a.labels).read_text(encoding="utf-8")) if a.labels else []
     shots = "".join(f'소리 편집 지시 "{x}"의 뜻을 한 단어로 말하면: {y}\n' for x, y in json.loads(Path(a.fewshot).read_text(encoding="utf-8"))) if a.fewshot else ""
     mids, lasts, eolm, eoll, LP = [], [], [], [], []
+    GEN, GEN_T = [], []
     with torch.no_grad():
         for p in phrases:
             ids = tok(p, return_tensors="pt").to("cuda")
@@ -87,7 +93,7 @@ def main():
             hs = out.hidden_states; m = ids["attention_mask"][0].bool()
             mids.append(hs[len(hs) // 2][0][m].float().mean(0).cpu().numpy()); lasts.append(hs[-1][0][m].float().mean(0).cpu().numpy())
             # PromptEOL-style read-out (12-16): the state at the end of a prompt that asks for the phrase's meaning
-            q = shots + f'소리 편집 지시 "{p}"의 뜻을 한 단어로 말하면:'
+            q = shots + a.eol_prompt.replace("{p}", p)
             ids = tok(q, return_tensors="pt").to("cuda"); hs = model(**ids, output_hidden_states=True).hidden_states
             eolm.append(hs[len(hs) // 2][0, -1].float().cpu().numpy()); eoll.append(hs[-1][0, -1].float().cpu().numpy())
             if labels:  # log P(label tokens | prompt), one label at a time, logits only at the label positions (12-16: the
@@ -99,8 +105,14 @@ def main():
                     lg = model(input_ids=x, logits_to_keep=len(tgt) + 1).logits[0, :-1].float()
                     row.append(float(torch.log_softmax(lg, -1).gather(1, tgt.view(-1, 1).to("cuda")).sum()))
                 LP.append(row)
+            if a.json_prompt:  # the structured channel: the model writes its reading as text (cost recorded)
+                t_g = time.time(); jp = tok(a.json_prompt.replace("{p}", p), return_tensors="pt").to("cuda")
+                g = model.generate(**jp, max_new_tokens=96, do_sample=False)
+                GEN.append(tok.decode(g[0][jp["input_ids"].shape[1]:], skip_special_tokens=True)); GEN_T.append(time.time() - t_g)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     extra = {"labels": np.array(labels), "label_logp": np.array(LP, dtype=np.float32)} if labels else {}
+    if a.json_prompt:
+        extra.update({"gen": np.array(GEN), "gen_s": np.array(GEN_T, dtype=np.float32)})
     np.savez(a.out, phrases=np.array(phrases), mid=np.stack(mids).astype(np.float16), last=np.stack(lasts).astype(np.float16),
              eol_mid=np.stack(eolm).astype(np.float16), eol_last=np.stack(eoll).astype(np.float16), **extra)
     print(json.dumps({"n": len(phrases), "dim": int(mids[0].shape[0]), "seconds": round(time.time() - t0, 1),

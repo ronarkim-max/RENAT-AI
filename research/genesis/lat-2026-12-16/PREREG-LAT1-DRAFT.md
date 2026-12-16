@@ -39,3 +39,30 @@ directive 18:25 §4.
 - Whether the receiver uses the latent: an ablation that zeroes it at test time.
 
 This is a draft. It is pre-registered in full only after INV-4's result shows the receiver is worth talking to.
+
+## Fixed before the sender outputs exist (12-16 19:38): LAT-1a, category-level channel
+INV-4 passed, so the receiver exists. This first test is at category level; graded wishes need a descriptor-conditioned
+receiver and come later.
+- **Wishes:** `scripts/laws/wishes.py`.
+  - 1,200 train wishes over INV-4's 334 training combinations: 2 templates per language, the first two phrasings of
+    each value.
+  - 60 test wishes: the 30 strict benchmark combinations (never INV-4 targets) × Korean and English, with **held-out
+    templates and held-out phrasings**.
+- **Sender:** frozen Gemma-4 (rev 4ecc2ba…), local, offline.
+  - L: the state at the end of a fixed read-out prompt (middle and last layer).
+  - S: a greedy JSON answer to a fixed prompt listing the allowed values, test wishes only (zero-shot).
+- **Channels to the receiver:**
+  - **S:** parsed JSON → one-hot (an unparseable key → uniform for that key).
+  - **L:** a 2-layer adapter (2560 → 256 → 6×3), trained on the train wishes only, gives a soft 18-dim vector that
+    goes into INV-4 unchanged.
+  - **L-deranged:** the latent of another test wish.
+  - **L-zero:** uniform 1/3 per key.
+  - **Oracle:** the true categories, which is the receiver's ceiling.
+- **Measures:**
+  - channel fidelity: per-key and all-six accuracy of what arrives (argmax for L);
+  - exact success with INV-4 at budget 100 (paired over the 60 test wishes);
+  - sender cost: seconds per wish for L (two forward passes) vs S (generation).
+- **Criteria:**
+  - **C1:** L > L-deranged on exact success (sign test, p < 0.05). The receiver uses the latent's content.
+  - **C2:** L vs S. Report fidelity, success and cost. **L is preferred only if its success is ≥ S − 2 at a lower
+    sender cost.** Otherwise the structured channel stays.
