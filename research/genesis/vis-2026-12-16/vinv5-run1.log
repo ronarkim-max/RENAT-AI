@@ -1,0 +1,34 @@
+REG 0 {'gated': 0.6651, 'vis': 0.4489, 'real': 0.7774} [0.1, 0.0, 0.3]
+REG 1 {'gated': 0.4568, 'vis': 0.4568, 'real': 0.7937} [0.0, 0.0, 0.0]
+REG 2 {'gated': 0.6438, 'vis': 0.6294, 'real': 0.6654} [0.0, 0.1, 0.1]
+REG 3 {'gated': 0.5605, 'vis': 0.5447, 'real': 0.6991} [0.0, 0.1, 0.0]
+REG 4 {'gated': 0.5816, 'vis': 0.582, 'real': 0.6419} [0.0, 0.0, 0.1]
+REG 5 {'gated': 0.6329, 'vis': 0.6356, 'real': 0.6427} [0.0, 0.1, 0.0]
+RATE 0 {'gated': 0.5106, 'vis': 0.5649, 'real': 0.4468} [0.1, 0.0, 0.1]
+RATE 1 {'gated': 0.4437, 'vis': 0.5356, 'real': 0.4048} [0.1, 0.1, 0.0]
+RATE 2 {'gated': 0.4982, 'vis': 0.8023, 'real': 0.2928} [0.1, 0.1, 0.0]
+RATE 3 {'gated': 0.5447, 'vis': 0.7221, 'real': 0.2795} [0.0, 0.1, 0.0]
+RATE 4 {'gated': 0.8156, 'vis': 0.8156, 'real': 0.2659} [0.0, 0.0, 0.0]
+RATE 5 {'gated': 0.2501, 'vis': 0.7954, 'real': 0.2466} [0.1, 0.1, 0.1]
+Traceback (most recent call last):
+  File "/home/claude/renat-ai/scripts/vis/vinv5.py", line 62, in <module>
+    main(sys.argv[1])
+    ~~~~^^^^^^^^^^^^^
+  File "/home/claude/renat-ai/scripts/vis/vinv5.py", line 58, in main
+    json.dump(summ, open(out, "w"), indent=1); print(json.dumps({k: v for k, v in summ.items() if k != "conditions"}))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 181, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/usr/local/lib/python3.13/json/encoder.py", line 435, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/usr/local/lib/python3.13/json/encoder.py", line 409, in _iterencode_dict
+    yield from chunks
+  File "/usr/local/lib/python3.13/json/encoder.py", line 328, in _iterencode_list
+    yield from chunks
+  File "/usr/local/lib/python3.13/json/encoder.py", line 442, in _iterencode
+    o = _default(o)
+  File "/usr/local/lib/python3.13/json/encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type int64 is not JSON serializable
