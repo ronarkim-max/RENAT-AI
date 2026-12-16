@@ -1,0 +1,132 @@
+{
+ "spearman": 0.486,
+ "sign_rule_correct": 6,
+ "pairs": {
+  "P1": {
+   "pair": "law regularity <-> vis regularity",
+   "zero_shot_acc": 0.7077,
+   "majority": 0.5209,
+   "gate": 0.1868,
+   "transfer": 0.1525,
+   "transfer_cells": [
+    0.328,
+    0.347,
+    0.396,
+    0.261,
+    0.136,
+    -0.018,
+    0.248,
+    0.043,
+    -0.019,
+    0.184,
+    -0.055,
+    -0.021
+   ]
+  },
+  "P2": {
+   "pair": "law pace <-> vis scale",
+   "zero_shot_acc": 0.3505,
+   "majority": 0.536,
+   "gate": -0.1855,
+   "transfer": -0.3833,
+   "transfer_cells": [
+    -0.106,
+    -0.136,
+    -0.113,
+    -0.15,
+    -0.417,
+    -0.532,
+    -0.382,
+    -0.556,
+    -0.578,
+    -0.524,
+    -0.536,
+    -0.572
+   ]
+  },
+  "P3": {
+   "pair": "law memory <-> vis regularity (reversed)",
+   "zero_shot_acc": 0.4343,
+   "majority": 0.5209,
+   "gate": -0.0867,
+   "transfer": -0.2515,
+   "transfer_cells": [
+    -0.295,
+    -0.308,
+    -0.317,
+    -0.328,
+    -0.227,
+    -0.239,
+    -0.184,
+    -0.267,
+    -0.236,
+    -0.232,
+    -0.2,
+    -0.186
+   ]
+  },
+  "P4": {
+   "pair": "law gain <-> vis density",
+   "zero_shot_acc": 0.4323,
+   "majority": 0.7301,
+   "gate": -0.2978,
+   "transfer": -0.2851,
+   "transfer_cells": [
+    -0.267,
+    -0.283,
+    -0.259,
+    -0.283,
+    -0.586,
+    -0.607,
+    -0.539,
+    -0.503,
+    0.004,
+    0.012,
+    -0.07,
+    -0.04
+   ]
+  },
+  "P5": {
+   "pair": "law drift <-> vis edges",
+   "zero_shot_acc": 0.2903,
+   "majority": 0.4812,
+   "gate": -0.1909,
+   "transfer": -0.3614,
+   "transfer_cells": [
+    -0.219,
+    -0.222,
+    -0.22,
+    -0.306,
+    -0.526,
+    -0.426,
+    -0.477,
+    -0.643,
+    -0.235,
+    -0.224,
+    -0.405,
+    -0.435
+   ]
+  },
+  "P6": {
+   "pair": "law regularity <-> vis density",
+   "zero_shot_acc": 0.4476,
+   "majority": 0.7301,
+   "gate": -0.2825,
+   "transfer": -0.2555,
+   "transfer_cells": [
+    -0.299,
+    -0.317,
+    -0.323,
+    -0.367,
+    -0.473,
+    -0.441,
+    -0.384,
+    -0.344,
+    0.21,
+    0.215,
+    -0.252,
+    -0.292
+   ]
+  }
+ }
+}
