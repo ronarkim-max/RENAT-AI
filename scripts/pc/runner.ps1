@@ -57,7 +57,14 @@ $AllowedUrlPrefixes = @(
   # user approval 2026-12-16 15:41 KST: Korean streaming Zipformer 174M (Apache-2.0 weights; AI-Hub-trained) for comparison
   # with Table's SenseVoice only, and the Zeroth-Korean test split (CC BY 4.0, 457 utterances) as the minimal test set
   "https://huggingface.co/kangkyu/icefall-asr-ko-streaming-zipformer-174m/resolve/",
-  "https://huggingface.co/datasets/kresnik/zeroth_korean/resolve/"
+  "https://huggingface.co/datasets/kresnik/zeroth_korean/resolve/",
+  # user approval 2026-12-16 18:25 KST: the exact sherpa-onnx v2.0.4 VAD+SenseVoice int8 build Table pins (fetch-voice.ts),
+  # to recover the identical SenseVoice model and Silero VAD for the same-conditions ASR comparison
+  "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-wasm-2.0.4-vad-asr-sense-voice-int8-silero-vad.tar.bz2",
+  # user approval 2026-12-16 22:02 KST: ACE-Step 1.5 2B Turbo code + weights for isolated, offline LOCAL EVALUATION only
+  # (MIT). Pinned: HF revision 19671f40..., GitHub commit ca1e85fe...; sha256 per file in the jobs.
+  "https://huggingface.co/ACE-Step/Ace-Step1.5/resolve/19671f406d603126926c1b7e2adc169acbcade22/",
+  "https://codeload.github.com/ACE-Step/ACE-Step-1.5/zip/ca1e85fe9430179831e6bc6be790c332190a3866"
 )
 $AllowedJsonPrefixes = @(
   "https://api.github.com/repos/ggml-org/llama.cpp/releases", "https://api.github.com/repos/microsoft/diskspd/releases",
@@ -132,6 +139,28 @@ function Job-PipInstall($a) {
   return @{ exit = $p.ExitCode; tail = (Get-Content $outF -Tail 8) -join "`n"; err = (Get-Content $errF -Tail 8 -ErrorAction SilentlyContinue) -join "`n" }
 }
 
+# 12-16 (user approval 18:25): isolated EVALUATION venv from a fixed requirements file (sherpa-onnx, pyarrow, soundfile,
+# numpy); separate from train-venv so the training environment is never touched. pip --report records every resolved
+# package (version, download URL, sha256); freeze and the venv size are returned.
+function Job-EvalEnv($a) {
+  $venv = Inside-Root "tools\eval-venv"; $req = Join-Path (Inside-Root "renat-ai") "scripts\pc\requirements-eval.txt"
+  # 22:02 approval: a second, separate evaluation venv for ACE-Step (its own torch); never train-venv or eval-venv
+  if ("$($a.env)" -eq "ace") { $venv = Inside-Root "tools\ace-venv"; $req = Join-Path (Inside-Root "renat-ai") "scripts\pc\requirements-ace.txt" }
+  $outF = Join-Path $Res "$($a.id).stdout.txt"; $errF = Join-Path $Res "$($a.id).stderr.txt"; $rep = Join-Path $Res "$($a.id).pip-report.json"
+  if (-not (Test-Path (Join-Path $venv "Scripts\python.exe"))) {
+    $p = Start-Process -FilePath "python" -ArgumentList @("-m", "venv", "`"$venv`"") -NoNewWindow -Wait -PassThru -RedirectStandardOutput $outF -RedirectStandardError $errF
+    if ($p.ExitCode -ne 0) { throw "venv failed" } }
+  $py = Join-Path $venv "Scripts\python.exe"
+  $pipArgs = @("-m", "pip", "install", "--disable-pip-version-check", "--only-binary", ":all:", "--report", "`"$rep`"", "-r", "`"$req`"")
+  if ("$($a.env)" -eq "ace") { $pipArgs += @("--extra-index-url", "https://download.pytorch.org/whl/cu128") }
+  $p = Start-Process -FilePath $py -ArgumentList $pipArgs -NoNewWindow -PassThru -RedirectStandardOutput $outF -RedirectStandardError $errF
+  Track $p "eval_env" $a.id
+  $code = Wait-Proc $p 3600
+  $freeze = (& $py -m pip freeze) -join "`n"
+  $mb = [math]::Round(((Get-ChildItem -Recurse -File $venv -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum) / 1MB, 1)
+  return @{ exit = $code; venv_mb = $mb; freeze = $freeze; tail = (Get-Content $outF -Tail 10) -join "`n"; err = (Get-Content $errF -Tail 10 -ErrorAction SilentlyContinue) -join "`n" }
+}
+
 # FC-02 T1: isolated training venv from a fixed requirements file shipped in renat-ai (no arbitrary packages)
 function Job-TrainEnv($a) {
   $venv = Inside-Root "tools\train-venv"; $req = Join-Path (Inside-Root "renat-ai") "scripts\pc\requirements-train.txt"
@@ -151,10 +180,17 @@ $AllowedPyScripts = @("scripts/pc/qlora_train.py", "scripts/pc/fusion_train.py",
   # user approval 2026-12-13 17:24 KST: offline CPU adapter merge (merge-base / merge-adapters)
   "scripts/pc/adapter_tools.py",
   # user approval 2026-12-16 13:02 KST: phrase embeddings from the existing Gemma-4 snapshot (no download), EMB-A2 language generalisation
-  "scripts/pc/text_embed.py")
+  "scripts/pc/text_embed.py",
+  # user approval 2026-12-16 18:25 KST: ASR comparison in the isolated eval venv (venv: "eval")
+  "scripts/pc/asr_eval.py",
+  # user approval 2026-12-16 22:02 KST: ACE-Step local offline evaluation, only in the ace venv
+  "scripts/pc/ace_eval.py")
 function Job-PyScript($a) {
   $rel = "$($a.script)"; if ($AllowedPyScripts -notcontains $rel) { throw "script not allowlisted: $rel" }
-  $repo = Inside-Root "renat-ai"; $py = Join-Path (Inside-Root "tools\train-venv") "Scripts\python.exe"
+  $repo = Inside-Root "renat-ai"; $vn = "train-venv"; if ("$($a.venv)" -eq "eval") { $vn = "eval-venv" }; if ("$($a.venv)" -eq "ace") { $vn = "ace-venv" }
+  if ($rel -eq "scripts/pc/asr_eval.py" -and $vn -ne "eval-venv") { throw "asr_eval.py runs only in the eval venv" }
+  if (($rel -eq "scripts/pc/ace_eval.py") -ne ($vn -eq "ace-venv")) { throw "ace_eval.py runs only in the ace venv, and only it runs there" }
+  $py = Join-Path (Inside-Root "tools\$vn") "Scripts\python.exe"
   $argv = @(); if ($a.args) { $argv = @($a.args) }; Check-Args $argv; $argv = Resolve-ModelArgs $argv
   $argv = @($argv | ForEach-Object { if ("$_" -match ' ') { "`"$_`"" } else { "$_" } })
   $timeout = 3600; if ($a.timeout_s) { $timeout = [math]::Min(28800, [int]$a.timeout_s) }
@@ -355,6 +391,7 @@ while (-not (Test-Path (Join-Path $Root "STOP"))) {
       elseif ($t -eq "self_update") { Move-Item -Force $f.FullName (Join-Path $Done $f.Name); Write-Result $id @{ id = $id; status = "ok"; result = "restarting" }; Log "self-update: restarting"; if ($script:Server -and -not $script:Server.HasExited) { $script:Server.Kill() }; Start-Process powershell -ArgumentList @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", (Join-Path $Root "runner.ps1")); exit }
       elseif ($t -eq "pip_install") { $out = Job-PipInstall $j }
       elseif ($t -eq "train_env") { $out = Job-TrainEnv $j }
+      elseif ($t -eq "eval_env") { $out = Job-EvalEnv $j }
       elseif ($t -eq "pyscript") { $out = Job-PyScript $j }
       elseif ($t -eq "fetch_async") { $out = Job-FetchAsync $j }
       elseif ($t -eq "fetch_finalize") { $out = Job-FetchFinalize $j }

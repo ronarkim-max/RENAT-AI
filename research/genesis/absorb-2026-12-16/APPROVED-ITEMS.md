@@ -125,3 +125,44 @@ Nothing beyond these four items was downloaded or installed.
     Silero VAD MIT; runtime Apache-2.0.
 - **Zipformer 174M:** comparison only, as instructed. No integration and no weight transfer until the AI-Hub data
   rights are settled.
+
+## 7. ACE-Step 1.5 2B Turbo: approved 12-16 22:02 KST for download and isolated, offline local evaluation only
+- **Approval scope:** local evaluation. Absorbing, distilling or retraining on its weights is decided separately,
+  after rights and feasibility are confirmed.
+- **Official sources (pinned):**
+  - **Weights:** HF `ACE-Step/Ace-Step1.5`, revision `19671f406d603126926c1b7e2adc169acbcade22` (lastModified
+    2026-02-03).
+  - **Code:** GitHub `ACE-Step/ACE-Step-1.5`, commit `ca1e85fe9430179831e6bc6be790c332190a3866` (2026-08-29).
+- **Files fetched** (LM 1.7B **not** fetched; the README recommends DiT-only for GPUs with ≤ 6 GB):
+
+  | file | bytes | sha256 (HF LFS oid) |
+  |---|---|---|
+  | `acestep-v15-turbo/model.safetensors` (2B DiT) | 4,787,825,604 | `3f6e0797…422d7` |
+  | `vae/diffusion_pytorch_model.safetensors` | 337,431,388 | `da17edb6…9a99b0` |
+  | `Qwen3-Embedding-0.6B/model.safetensors` (text encoder) | 1,191,586,416 | `0437e45c…e23fd` |
+  | `Qwen3-Embedding-0.6B/tokenizer.json` | 11,423,705 | `def76fb0…b4b50a` |
+  | `acestep-v15-turbo/silence_latent.pt` | 3,841,215 | `a778e9dd…6358b` |
+
+  - Configs, tokenizer text files and the two model `.py` files: hashes are recorded after download.
+  - About 6.3 GB of weights in total.
+- **Licence:** MIT (code and model card).
+  - The weights pull in Qwen3-Embedding-0.6B (Apache-2.0 upstream). Its exact licence file is still to be checked.
+- **Training data, as the model card states it:** a "legally compliant dataset" of professionally licensed tracks,
+  public-domain and royalty-free music, and synthetic MIDI-to-audio. No amounts or sources are listed, so
+  **provenance is unverifiable from the card.**
+- **Output rights:** the model card says generated music may be used commercially. The GitHub disclaimer warns of
+  possible copyright infringement through stylistic similarity and asks users to check originality and disclose AI
+  involvement.
+- **Distillation and retraining rights:** MIT allows use, modification and derivatives. Neither the model card nor the
+  README addresses distillation. The data-provenance uncertainty above is the open risk for absorbing its knowledge.
+  **Not decided; evaluation only.**
+- **Environment:**
+  - a separate `tools\ace-venv` (its own torch cu128 wheel), built only from `scripts/pc/requirements-ace.txt`, which
+    is written after reading the pinned code's dependencies;
+  - `train-venv` and `eval-venv` untouched;
+  - runs offline (HF/Transformers offline variables), only `scripts/pc/ace_eval.py`, only in that venv.
+- **Runner:**
+  - allowlist: exact-revision prefixes;
+  - backup: `jobs-held/runner.ps1.bak-20261216f`;
+  - parse check: 0 errors;
+  - jobs 8-0019 to 8-0038.
