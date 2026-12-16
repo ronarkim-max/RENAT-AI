@@ -26,7 +26,7 @@ computed on the same final audio for comparison only; they did not drive any rev
 - **No listening page yet**, under the pre-registered rule (T1 clean in all six; r24 is not). r24's overload survives
   three stem reductions; the next diagnostic is per-stem crest factor in section 0.
 
-## Addendum 20:10: cause of r24's overload, and staging v2 (declared before the rerun)
+## Addendum 20:02: cause of r24's overload, and staging v2 (declared before the rerun)
 - **Diagnosis** (each stem rendered alone): `body` reaches peak 0.944 on its own in section 0, while its RMS is
   −49.9 dB.
   - Its expression is a compressor with a −75.9 dB threshold, so it is almost silent apart from clicks: crest factor
