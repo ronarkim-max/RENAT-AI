@@ -243,3 +243,23 @@ Facts below are from the cited primary pages (fetched 22:03–22:06). Nothing be
   unseen combinations, where INV-4/6 stalled.
 - **Rule kept:** a gain from Table's verifier or from search alone is not counted as network intelligence. INV-8
   (RENAT's own forward model) and INV-9 are network-side.
+
+### Other media (directive §1): first candidates; licences to verify on each official page before any request
+- **Physics / world models (abstract dynamics):**
+  - **V-JEPA 2** (Meta; GitHub facebookresearch/vjepa2, reported mostly MIT; 1.2 B parameters): it predicts
+    representation changes, not pixels.
+  - **jepa-wms** (DINO-WM and V-JEPA-2-AC world models).
+  - The fit for RENAT: a learned latent of *how things change*, the same quantity the law medium measures. It is a
+    candidate shared relation space across law, visual and motion.
+  - Its ViT-G is too large for 6 GB except offloaded; the small encoders are feasible.
+- **Visual encoders:**
+  - DINOv3 has its own licence (the "DINOv3 License"; not OSI). Read it before any use.
+  - DINOv2 ViT-S (Apache-2.0 upstream) is the small, fast option for a visual perception space.
+- **Video:** Wan 2.2 (Apache-2.0; the 5 B model is the one in reach); LTX-2.5 (permissive per the vendor).
+  - Recorded caution: a blog post (Towards AI, 2026) reports that the "Wan 3.0 open weights" pages are false. Verify
+    every claimed release on the official repository.
+- **Music, besides ACE-Step:** YuE2 (weights CC BY-NC: evaluation only); MiniMax Music 3.0 (open weights reported
+  2026-08; licence and size to verify, about 11 B parameters, not in reach locally).
+- **Selection rule:** RENAT absorbs representations and skills into its own networks (distillation into ≤ 100 M
+  parameter students, alignment to shared relation tokens). It does not route work to these models permanently.
+  Downloads beyond ACE-Step need a separate approval, item by item.
