@@ -733,3 +733,27 @@
   - Distil the forward verifier into RENAT's network.
   - Run a second medium (cross-media).
   - Fix r24's overload.
+
+## 11-zh. 12-16 19:45–21:02 KST
+- **INV-7 rejected** (F-044): the practice effect is inside training-seed variance. Retraining r0 on identical data
+  gives 5–11 of 40; r1 gives 6 and rand1 7.
+  - Rule from now on: at least 3 training seeds for law claims.
+  - **INV-6R running** (`var/inv4/inv6r.json`): a seed-ensemble recheck of INV-6 vs INV-4.
+- **VIS-INV-1 A PASS** (`research/genesis/vis-2026-12-16`): a second medium (2-D visual fields).
+  - On 25 never-seen combinations: 46/47/45 of 50 across 3 training seeds, against random 8, shuffled 2 and seeded
+    mutation 23.
+  - **B (transfer of the law trunk)** is training: 12 models at 1 k / 4 k rows.
+- **LAT-1a** (`lat-2026-12-16/RESULTS-LAT1a.md`):
+  - C1 not met (L 8 vs L-deranged 4, p = 0.34).
+  - The adapter generalises only within the phrasing family it was fitted on.
+  - S-v1 failed for a harness reason (no chat template); S-v2 reached 21/60 and beat L 18:5.
+  - **Verdict:** the structured channel stays.
+- **CREATE:**
+  - r24's overload was caused by RMS staging of a 50 dB-crest click stem. Staging v2 (peak cap) makes T1/T2 clean in
+    all six pieces.
+  - **Listening page 3** (artifact 6a055db8, `answers3`): v2 chosen 3 times, v1 once, catch pair correct.
+  - **Absolute verdict: every piece is poor** (quality 1.6, interest 1.4). The listener named raw basic waveforms
+    and no flow within sections.
+  - **CREATE-4 pre-registered and running** (`var/create/run4.sh`): processed instrument families, note events,
+    automation and risers. The scaffold is agent rules, labelled as such. Listening page 4 follows.
+- **PC:** 8-0015, 8-0016 and 8-0017 finished; the runner is idle; Table's GPU-HOLD from 19:56 was released at 20:43.
