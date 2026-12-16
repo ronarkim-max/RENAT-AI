@@ -1,4 +1,4 @@
-# INV-5 results (12-16 19:27 KST): refinement from an observed near-miss does not help; **rejected**
+# INV-5 results (12-16 19:25 KST): refinement from an observed near-miss does not help; **rejected**
 
 - **Refiner:** 667 k parameters, trained on 400 k pairs (559 s), the same audited data and exclusions.
 - **Strict 30, budget 100:**

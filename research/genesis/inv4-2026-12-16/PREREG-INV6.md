@@ -1,4 +1,4 @@
-# INV-6: RENAT's proposer (INV-4) + the execution-aware forward model (linearisation) as verifier (pre-registered 12-16 19:28 KST)
+# INV-6: RENAT's proposer (INV-4) + the execution-aware forward model (linearisation) as verifier (pre-registered 12-16 19:25 KST)
 
 - **Components, both already in the repository:**
   - INV-4: own network; wish → compositions.
