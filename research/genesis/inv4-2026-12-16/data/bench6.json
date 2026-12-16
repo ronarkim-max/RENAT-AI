@@ -1,0 +1,805 @@
+{
+ "warmup_s": 56.5,
+ "summary": {
+  "INV4": {
+   "exact": 14,
+   "mean_match": 0.906,
+   "mean_sims": 70.6,
+   "mean_s": 0.406
+  },
+  "INV6": {
+   "exact": 22,
+   "mean_match": 0.956,
+   "mean_sims": 44.6,
+   "mean_s": 1.602
+  },
+  "learned_compose": {
+   "exact": 16,
+   "mean_match": 0.911,
+   "mean_sims": 66.3,
+   "mean_s": 11.844
+  }
+ },
+ "rows": [
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "regular",
+    "memory": "short",
+    "gain": "up",
+    "step": "up",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 17,
+    "s": 0.262
+   },
+   "INV6": {
+    "match": 1.0,
+    "used": 1,
+    "rank_s": 1.5,
+    "s": 1.511
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 1,
+    "s": 2.928
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "regular",
+    "memory": "short",
+    "gain": "up",
+    "step": "up",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 17,
+    "s": 0.17
+   },
+   "INV6": {
+    "match": 1.0,
+    "used": 31,
+    "rank_s": 1.33,
+    "s": 1.459
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 2,
+    "s": 3.241
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "irregular",
+    "memory": "short",
+    "gain": "loose",
+    "step": "up",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 16,
+    "s": 0.181
+   },
+   "INV6": {
+    "match": 1.0,
+    "used": 1,
+    "rank_s": 1.28,
+    "s": 1.286
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 15,
+    "s": 2.957
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "regular",
+    "memory": "short",
+    "gain": "up",
+    "step": "down",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.522
+   },
+   "INV6": {
+    "match": 1.0,
+    "used": 1,
+    "rank_s": 1.17,
+    "s": 1.172
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 17.131
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "regular",
+    "memory": "short",
+    "gain": "up",
+    "step": "up",
+    "drift": "up"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.596
+   },
+   "INV6": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "rank_s": 1.45,
+    "s": 1.865
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 16.306
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "regular",
+    "memory": "long",
+    "gain": "up",
+    "step": "down",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 94,
+    "s": 0.497
+   },
+   "INV6": {
+    "match": 1.0,
+    "used": 1,
+    "rank_s": 1.4,
+    "s": 1.403
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 62,
+    "s": 12.429
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "long",
+    "gain": "down",
+    "step": "down",
+    "drift": "down"
+   },
+   "INV4": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.515
+   },
+   "INV6": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "rank_s": 1.32,
+    "s": 1.724
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 15.644
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "somewhat",
+    "memory": "long",
+    "gain": "down",
+    "step": "flat",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 82,
+    "s": 0.479
+   },
+   "INV6": {
+    "match": 1.0,
+    "used": 33,
+    "rank_s": 1.36,
+    "s": 1.48
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 82,
+    "s": 15.988
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "irregular",
+    "memory": "short",
+    "gain": "down",
+    "step": "up",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.546
+   },
+   "INV6": {
+    "match": 1.0,
+    "used": 66,
+    "rank_s": 1.33,
+    "s": 1.594
+   },
+   "learned_compose": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 15.788
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "somewhat",
+    "memory": "long",
+    "gain": "down",
+    "step": "down",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 5,
+    "s": 0.144
+   },
+   "INV6": {
+    "match": 1.0,
+    "used": 1,
+    "rank_s": 1.37,
+    "s": 1.369
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 1,
+    "s": 3.207
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "loose",
+    "step": "down",
+    "drift": "up"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.498
+   },
+   "INV6": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "rank_s": 1.4,
+    "s": 1.804
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 1,
+    "s": 3.12
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "loose",
+    "step": "flat",
+    "drift": "up"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.495
+   },
+   "INV6": {
+    "match": 1.0,
+    "used": 37,
+    "rank_s": 1.42,
+    "s": 1.583
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 15.95
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "loose",
+    "step": "up",
+    "drift": "up"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.511
+   },
+   "INV6": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "rank_s": 1.46,
+    "s": 1.85
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 15.479
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "regular",
+    "memory": "medium",
+    "gain": "down",
+    "step": "down",
+    "drift": "up"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 11,
+    "s": 0.167
+   },
+   "INV6": {
+    "match": 1.0,
+    "used": 1,
+    "rank_s": 1.53,
+    "s": 1.531
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 20,
+    "s": 2.925
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "regular",
+    "memory": "long",
+    "gain": "up",
+    "step": "up",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 34,
+    "s": 0.259
+   },
+   "INV6": {
+    "match": 1.0,
+    "used": 54,
+    "rank_s": 1.52,
+    "s": 1.748
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 81,
+    "s": 16.224
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "medium",
+    "gain": "down",
+    "step": "down",
+    "drift": "down"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.493
+   },
+   "INV6": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "rank_s": 1.4,
+    "s": 1.791
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 17.237
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "regular",
+    "memory": "medium",
+    "gain": "loose",
+    "step": "up",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 61,
+    "s": 0.343
+   },
+   "INV6": {
+    "match": 1.0,
+    "used": 50,
+    "rank_s": 1.46,
+    "s": 1.667
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 16.755
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "loose",
+    "step": "down",
+    "drift": "down"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.532
+   },
+   "INV6": {
+    "match": 1.0,
+    "used": 30,
+    "rank_s": 1.49,
+    "s": 1.6
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 16.272
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "regular",
+    "memory": "long",
+    "gain": "down",
+    "step": "flat",
+    "drift": "down"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.547
+   },
+   "INV6": {
+    "match": 1.0,
+    "used": 8,
+    "rank_s": 1.57,
+    "s": 1.597
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 90,
+    "s": 14.995
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "irregular",
+    "memory": "short",
+    "gain": "up",
+    "step": "flat",
+    "drift": "down"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.478
+   },
+   "INV6": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "rank_s": 1.46,
+    "s": 1.801
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 15.544
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "somewhat",
+    "memory": "medium",
+    "gain": "up",
+    "step": "flat",
+    "drift": "up"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 48,
+    "s": 0.303
+   },
+   "INV6": {
+    "match": 1.0,
+    "used": 37,
+    "rank_s": 1.41,
+    "s": 1.553
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 46,
+    "s": 10.127
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "regular",
+    "memory": "long",
+    "gain": "up",
+    "step": "flat",
+    "drift": "up"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.545
+   },
+   "INV6": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "rank_s": 1.66,
+    "s": 2.078
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 15.619
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "somewhat",
+    "memory": "medium",
+    "gain": "down",
+    "step": "up",
+    "drift": "up"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.504
+   },
+   "INV6": {
+    "match": 1.0,
+    "used": 77,
+    "rank_s": 1.36,
+    "s": 1.666
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 16.356
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "irregular",
+    "memory": "short",
+    "gain": "down",
+    "step": "flat",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.515
+   },
+   "INV6": {
+    "match": 1.0,
+    "used": 43,
+    "rank_s": 1.37,
+    "s": 1.541
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 3,
+    "s": 3.292
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "down",
+    "step": "flat",
+    "drift": "up"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 6,
+    "s": 0.149
+   },
+   "INV6": {
+    "match": 1.0,
+    "used": 1,
+    "rank_s": 1.53,
+    "s": 1.531
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 61,
+    "s": 13.132
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "medium",
+    "gain": "down",
+    "step": "flat",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.531
+   },
+   "INV6": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "rank_s": 1.52,
+    "s": 1.942
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 15.89
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "medium",
+    "gain": "loose",
+    "step": "up",
+    "drift": "up"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.554
+   },
+   "INV6": {
+    "match": 1.0,
+    "used": 3,
+    "rank_s": 1.43,
+    "s": 1.441
+   },
+   "learned_compose": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 15.932
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "regular",
+    "memory": "short",
+    "gain": "up",
+    "step": "flat",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 87,
+    "s": 0.441
+   },
+   "INV6": {
+    "match": 1.0,
+    "used": 40,
+    "rank_s": 1.21,
+    "s": 1.377
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 10,
+    "s": 3.103
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "long",
+    "gain": "loose",
+    "step": "flat",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 12,
+    "s": 0.174
+   },
+   "INV6": {
+    "match": 1.0,
+    "used": 22,
+    "rank_s": 1.51,
+    "s": 1.612
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 82,
+    "s": 15.335
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "loose",
+    "step": "flat",
+    "drift": "down"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 28,
+    "s": 0.235
+   },
+   "INV6": {
+    "match": 1.0,
+    "used": 1,
+    "rank_s": 1.48,
+    "s": 1.481
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 33,
+    "s": 6.426
+   }
+  }
+ ]
+}
