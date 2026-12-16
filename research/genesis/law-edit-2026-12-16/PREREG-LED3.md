@@ -32,3 +32,12 @@
   - Surrogate accuracy on held-out skeletons (acceptance AUC; per-category accuracy against the majority class).
   - Accuracy on the real T3 laws, which are out of distribution for S.
   - CPU time of the surrogate per candidate.
+
+## Prior art checked (before results)
+- **Surrogate-assisted GP** using phenotypic characterisation: Hildebrandt & Branke 2014; Zaefferer et al. (kernels
+  for GP surrogates).
+- **Learned semantics-aware search operators:** Wyrwiński & Krawiec, arXiv 2502.04568. A GNN over the program and
+  data graph produces a saliency over nodes, i.e. where to edit, and beat tree GP on symbolic regression.
+- **LED-3's difference:** the targets are categorical behaviour of dynamical systems from an oracle, and the test
+  starts from real language-model failures. If LED-3 fails, the next candidate is that line's GNN node-saliency
+  operator over the law graph, not a new invention.
