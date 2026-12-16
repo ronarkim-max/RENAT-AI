@@ -164,6 +164,12 @@ def turn(table: Table, llm: LLM, n: int, cancel: threading.Event, tries: int = 6
     table.req("/api/utterance", {"text": plan["say"], "speak": True, "lang": "ko"})
     table.req("/api/presence", {"nodes": nodes, "doing": "trying", "say": plan["say"]})
     want = {k: plan[k] for k in CATS}
+    # the oracle admits only laws the input steers (law_task: alive, steerable, not a pass-through): a law loosely tied
+    # to its input with no step response asks for what it rejects — keep the person's other wishes, let it follow
+    if want["gain"] == "loose" and want["step"] == "flat":
+        want["gain"] = "up"
+        rec["adjusted"] = "gain loose + step flat cannot be steered: gain up"
+    rec["wanted"] = want
     desc = desc_of(want)
     prompt = __import__("genesis.invent", fromlist=["describe_text"]).describe_text(desc, 1)
     rec["description"] = prompt
