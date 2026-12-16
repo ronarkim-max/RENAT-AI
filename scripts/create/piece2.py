@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.append("/usr/local/lib/python3.13/site-packages")  # torch from the system interpreter (same 3.13 ABI)
 sys.path.insert(0, str(ROOT / "create")); sys.path.insert(0, str(ROOT / "syn")); sys.path.insert(0, str(ROOT))
 import numpy as np  # noqa: E402
 import torch  # noqa: E402
