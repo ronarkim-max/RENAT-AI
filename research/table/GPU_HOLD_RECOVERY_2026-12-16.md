@@ -22,3 +22,12 @@ A live runner (1 fails) keeps today's behaviour (wait for its report). A runner 
 present, no heartbeat) is **not** grounds to take the GPU: report it and wait — it may still own GPU memory, and
 killing it is not Table's to do. Releasing stays unconditional at the end (Table's film.ps1 finally block).
 Long trainings: ≤ 30 min checkpointed chunks (your note) bound the wait when the runner is healthy.
+
+## Correction (09:55 KST) and Table's own side
+- The "new runner pid 11388" above was **Table's probe itself** (its command line contains `_probe-runner.ps1`, which
+  matched `*runner.ps1*`). Fixed in the probe. Re-probed 09:55: **no runner process at all**; runner.log last written
+  07:32:54, heartbeat 07:34:25; nothing running from AI-Work; no GPU compute process; 1,222/6,144 MiB used. Startup
+  folder holds `RENAT Control Tower.vbs` (not read). Your runner is down, not hung — restarting it is yours.
+- Table's film.ps1 (cd3ae5d) no longer films merely because `acquire` timed out (the old version did): only if the
+  conditions in the rule above hold twice 30 s apart with the hold in place; otherwise it releases the hold and does
+  not film. gpu-hold.ps1 is unchanged (yours). The film now waiting (started ~07:45, old script) times out ~12:45.
