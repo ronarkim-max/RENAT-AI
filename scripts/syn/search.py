@@ -135,9 +135,11 @@ class Space:
     def __init__(self, model_dir):
         meta = json.loads(Path(model_dir, "meta.json").read_text()); self.mu, self.sd = meta["mu"], meta["sd"]
         self.net = M.Joint(); self.net.load_state_dict(torch.load(Path(model_dir) / "net.pt")); self.net.eval()
+        shards = os.environ["SYN_MEMORY"].split(",") if os.environ.get("SYN_MEMORY") else meta["shards"]  # memory can differ from training data
+        meta = dict(meta, shards=shards)
         rows, _ = M.load_shards(meta["shards"])
         self.train_progs = [(tuple_(r["expr"]), r["width"]) for r in rows]
-        cache = Path(model_dir) / "train_za.npy"  # embedding 43 k memories costs ~10 CPU-minutes; do it once per model
+        cache = Path(model_dir) / ("train_za.npy" if not os.environ.get("SYN_MEMORY") else f"mem_za_{zlib.crc32(os.environ['SYN_MEMORY'].encode())}.npy")  # embedding 43 k memories costs ~10 CPU-minutes; do it once per model
         if cache.exists():
             self.train_za = torch.tensor(np.load(cache))
         else:
