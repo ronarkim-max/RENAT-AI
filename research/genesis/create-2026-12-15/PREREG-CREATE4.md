@@ -1,4 +1,4 @@
-# CREATE-4: fix the two causes the listener named (pre-registered 12-16 21:03 KST, before any CREATE-4 audio exists)
+# CREATE-4: fix the two causes the listener named (pre-registered 12-16 20:58 KST, before any CREATE-4 audio exists)
 
 Evidence (listening page 3, user, 20:57): all pieces poor (quality 1.6/5, interest 1.4/5).
 1. **"Raw sound, basic waveforms":** CREATE-3 voices are bare oscillators or impulse trains with light processing.
