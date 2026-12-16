@@ -1,0 +1,161 @@
+{
+ "n_test": 8,
+ "summary": {
+  "INV4-r0": 5,
+  "INV6-r0": 1,
+  "INV4-r1": 1,
+  "INV6-r1": 1,
+  "INV4-rand1": 1,
+  "INV6-rand1": 4,
+  "INV4-r1>INV4-r0": [
+   0,
+   4,
+   0.125
+  ],
+  "INV4-r1>INV4-rand1": [
+   1,
+   1,
+   1.0
+  ],
+  "INV6-r1>INV6-r0": [
+   0,
+   0,
+   1.0
+  ],
+  "INV6-r1>INV6-rand1": [
+   0,
+   3,
+   0.25
+  ]
+ },
+ "rows": [
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "irregular",
+    "memory": "short",
+    "gain": "down",
+    "step": "up",
+    "drift": "none"
+   },
+   "INV4-r0": 1.0,
+   "INV6-r0": 0.8333333333333334,
+   "INV4-r1": 0.8333333333333334,
+   "INV6-r1": 0.8333333333333334,
+   "INV4-rand1": 0.8333333333333334,
+   "INV6-rand1": 1.0
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "down",
+    "step": "flat",
+    "drift": "up"
+   },
+   "INV4-r0": 1.0,
+   "INV6-r0": 0.8333333333333334,
+   "INV4-r1": 1.0,
+   "INV6-r1": 0.8333333333333334,
+   "INV4-rand1": 0.8333333333333334,
+   "INV6-rand1": 1.0
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "down",
+    "step": "up",
+    "drift": "up"
+   },
+   "INV4-r0": 1.0,
+   "INV6-r0": 0.8333333333333334,
+   "INV4-r1": 0.8333333333333334,
+   "INV6-r1": 0.8333333333333334,
+   "INV4-rand1": 1.0,
+   "INV6-rand1": 1.0
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "regular",
+    "memory": "long",
+    "gain": "loose",
+    "step": "flat",
+    "drift": "down"
+   },
+   "INV4-r0": 1.0,
+   "INV6-r0": 0.8333333333333334,
+   "INV4-r1": 0.8333333333333334,
+   "INV6-r1": 0.8333333333333334,
+   "INV4-rand1": 0.8333333333333334,
+   "INV6-rand1": 0.8333333333333334
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "regular",
+    "memory": "short",
+    "gain": "up",
+    "step": "up",
+    "drift": "down"
+   },
+   "INV4-r0": 0.8333333333333334,
+   "INV6-r0": 0.8333333333333334,
+   "INV4-r1": 0.8333333333333334,
+   "INV6-r1": 0.8333333333333334,
+   "INV4-rand1": 0.8333333333333334,
+   "INV6-rand1": 0.8333333333333334
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "medium",
+    "gain": "down",
+    "step": "flat",
+    "drift": "down"
+   },
+   "INV4-r0": 0.8333333333333334,
+   "INV6-r0": 0.8333333333333334,
+   "INV4-r1": 0.8333333333333334,
+   "INV6-r1": 0.8333333333333334,
+   "INV4-rand1": 0.6666666666666666,
+   "INV6-rand1": 0.6666666666666666
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "medium",
+    "gain": "loose",
+    "step": "flat",
+    "drift": "up"
+   },
+   "INV4-r0": 0.8333333333333334,
+   "INV6-r0": 0.8333333333333334,
+   "INV4-r1": 0.8333333333333334,
+   "INV6-r1": 0.8333333333333334,
+   "INV4-rand1": 0.8333333333333334,
+   "INV6-rand1": 0.8333333333333334
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "up",
+    "step": "flat",
+    "drift": "down"
+   },
+   "INV4-r0": 1.0,
+   "INV6-r0": 1.0,
+   "INV4-r1": 0.8333333333333334,
+   "INV6-r1": 1.0,
+   "INV4-rand1": 0.8333333333333334,
+   "INV6-rand1": 1.0
+  }
+ ]
+}

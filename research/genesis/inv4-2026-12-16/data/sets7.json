@@ -1,0 +1,246 @@
+{
+ "practice": [
+  [
+   "fast",
+   "regular",
+   "medium",
+   "up",
+   "down",
+   "none"
+  ],
+  [
+   "fast",
+   "somewhat",
+   "medium",
+   "down",
+   "down",
+   "up"
+  ],
+  [
+   "fast",
+   "somewhat",
+   "medium",
+   "down",
+   "up",
+   "up"
+  ],
+  [
+   "fast",
+   "somewhat",
+   "medium",
+   "loose",
+   "up",
+   "up"
+  ],
+  [
+   "fast",
+   "somewhat",
+   "medium",
+   "up",
+   "up",
+   "up"
+  ],
+  [
+   "fast",
+   "somewhat",
+   "short",
+   "down",
+   "up",
+   "none"
+  ],
+  [
+   "moderate",
+   "irregular",
+   "short",
+   "up",
+   "up",
+   "down"
+  ],
+  [
+   "moderate",
+   "regular",
+   "medium",
+   "down",
+   "down",
+   "none"
+  ],
+  [
+   "moderate",
+   "somewhat",
+   "long",
+   "up",
+   "down",
+   "none"
+  ],
+  [
+   "moderate",
+   "somewhat",
+   "medium",
+   "down",
+   "down",
+   "none"
+  ],
+  [
+   "moderate",
+   "somewhat",
+   "short",
+   "loose",
+   "up",
+   "up"
+  ],
+  [
+   "moderate",
+   "somewhat",
+   "short",
+   "up",
+   "down",
+   "up"
+  ],
+  [
+   "slow",
+   "irregular",
+   "medium",
+   "down",
+   "down",
+   "down"
+  ],
+  [
+   "slow",
+   "irregular",
+   "short",
+   "loose",
+   "up",
+   "up"
+  ],
+  [
+   "slow",
+   "irregular",
+   "short",
+   "up",
+   "down",
+   "none"
+  ],
+  [
+   "slow",
+   "irregular",
+   "short",
+   "up",
+   "up",
+   "up"
+  ],
+  [
+   "slow",
+   "somewhat",
+   "short",
+   "down",
+   "up",
+   "down"
+  ]
+ ],
+ "test": [
+  [
+   "fast",
+   "irregular",
+   "short",
+   "down",
+   "up",
+   "none"
+  ],
+  [
+   "fast",
+   "somewhat",
+   "short",
+   "down",
+   "flat",
+   "up"
+  ],
+  [
+   "fast",
+   "somewhat",
+   "short",
+   "down",
+   "up",
+   "up"
+  ],
+  [
+   "moderate",
+   "regular",
+   "long",
+   "loose",
+   "flat",
+   "down"
+  ],
+  [
+   "moderate",
+   "regular",
+   "short",
+   "up",
+   "up",
+   "down"
+  ],
+  [
+   "moderate",
+   "somewhat",
+   "medium",
+   "down",
+   "flat",
+   "down"
+  ],
+  [
+   "moderate",
+   "somewhat",
+   "medium",
+   "loose",
+   "flat",
+   "up"
+  ],
+  [
+   "slow",
+   "somewhat",
+   "short",
+   "up",
+   "flat",
+   "down"
+  ]
+ ],
+ "counts": {
+  "[\"slow\", \"somewhat\", \"short\", \"up\", \"flat\", \"down\"]": 38,
+  "[\"moderate\", \"somewhat\", \"short\", \"loose\", \"up\", \"up\"]": 31,
+  "[\"fast\", \"somewhat\", \"short\", \"down\", \"up\", \"none\"]": 21,
+  "[\"fast\", \"irregular\", \"short\", \"down\", \"up\", \"none\"]": 9,
+  "[\"moderate\", \"irregular\", \"short\", \"up\", \"up\", \"down\"]": 2,
+  "[\"fast\", \"somewhat\", \"medium\", \"down\", \"down\", \"up\"]": 32,
+  "[\"fast\", \"somewhat\", \"short\", \"down\", \"flat\", \"up\"]": 9,
+  "[\"moderate\", \"somewhat\", \"long\", \"up\", \"down\", \"none\"]": 3,
+  "[\"fast\", \"somewhat\", \"medium\", \"up\", \"up\", \"up\"]": 4,
+  "[\"moderate\", \"somewhat\", \"medium\", \"down\", \"down\", \"none\"]": 26,
+  "[\"fast\", \"regular\", \"medium\", \"up\", \"down\", \"none\"]": 9,
+  "[\"moderate\", \"regular\", \"short\", \"up\", \"up\", \"down\"]": 3,
+  "[\"fast\", \"somewhat\", \"short\", \"down\", \"up\", \"up\"]": 3,
+  "[\"slow\", \"irregular\", \"short\", \"loose\", \"up\", \"up\"]": 9,
+  "[\"fast\", \"somewhat\", \"long\", \"down\", \"flat\", \"up\"]": 1,
+  "[\"moderate\", \"somewhat\", \"medium\", \"loose\", \"flat\", \"up\"]": 8,
+  "[\"slow\", \"irregular\", \"short\", \"up\", \"down\", \"none\"]": 3,
+  "[\"moderate\", \"regular\", \"medium\", \"down\", \"down\", \"none\"]": 6,
+  "[\"slow\", \"somewhat\", \"short\", \"down\", \"up\", \"down\"]": 12,
+  "[\"slow\", \"irregular\", \"short\", \"up\", \"up\", \"up\"]": 8,
+  "[\"moderate\", \"somewhat\", \"medium\", \"down\", \"flat\", \"down\"]": 3,
+  "[\"fast\", \"regular\", \"long\", \"up\", \"down\", \"up\"]": 1,
+  "[\"fast\", \"somewhat\", \"medium\", \"down\", \"up\", \"up\"]": 2,
+  "[\"fast\", \"irregular\", \"medium\", \"down\", \"up\", \"none\"]": 1,
+  "[\"slow\", \"irregular\", \"medium\", \"loose\", \"down\", \"up\"]": 1,
+  "[\"moderate\", \"somewhat\", \"short\", \"up\", \"down\", \"up\"]": 7,
+  "[\"fast\", \"somewhat\", \"medium\", \"loose\", \"up\", \"up\"]": 2,
+  "[\"moderate\", \"regular\", \"long\", \"down\", \"down\", \"down\"]": 1,
+  "[\"moderate\", \"irregular\", \"short\", \"loose\", \"down\", \"none\"]": 1,
+  "[\"moderate\", \"regular\", \"long\", \"loose\", \"flat\", \"down\"]": 2,
+  "[\"moderate\", \"regular\", \"long\", \"loose\", \"flat\", \"up\"]": 1,
+  "[\"fast\", \"regular\", \"medium\", \"down\", \"down\", \"up\"]": 1,
+  "[\"moderate\", \"somewhat\", \"medium\", \"up\", \"flat\", \"down\"]": 1,
+  "[\"slow\", \"irregular\", \"medium\", \"down\", \"down\", \"down\"]": 2,
+  "[\"moderate\", \"irregular\", \"short\", \"up\", \"down\", \"down\"]": 1,
+  "[\"moderate\", \"regular\", \"long\", \"down\", \"down\", \"up\"]": 1,
+  "[\"fast\", \"somewhat\", \"long\", \"loose\", \"down\", \"down\"]": 1
+ },
+ "sims": 100000
+}
