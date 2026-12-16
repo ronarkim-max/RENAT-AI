@@ -141,6 +141,38 @@ def plan_messages(ctx: dict) -> list:
     ]
 
 
+def seeded_search(proposals: list, desc: list, budget: int, cancel: threading.Event, seed: int = 0) -> dict:
+    """Mutate the adapter's proposals with RENAT's own operators until the oracle admits laws; keep the one whose
+    measured categories best match the wanted ones."""
+    import random
+    from . import invent
+    rng = random.Random(seed)
+    saved = list(invent.GEN_OPS1)
+    invent.GEN_OPS1[:] = law_task.ops_for(3)
+    want = law_task.categories(desc)
+    pool = [{"n": int(p["n"]), "f": [law_task._tup(f) for f in p["f"]], "out": law_task._tup(p["out"]), "scale": float(p["scale"])} for p in proposals]
+    best, passed, k = None, 0, 0
+    try:
+        for k in range(budget):
+            if cancel.is_set():
+                break
+            cand = invent.mutate(rng.choice(pool), rng)
+            r = invent.evaluate(cand)
+            if r is None:
+                continue
+            passed += 1
+            got = law_task.categories(r["desc"])
+            match = sum(want[q] == got[q] for q in want) / len(want)
+            pool.append(cand)
+            if best is None or match > best[1]["category_match"]:
+                best = (json.loads(json.dumps(cand)), {"oracle": True, "category_match": match, "steer": r["steer"], "got": got})
+            if match >= 0.85:
+                break
+    finally:
+        invent.GEN_OPS1[:] = saved
+    return {"best": best, "evaluated": k + 1, "passed": passed}
+
+
 def turn(table: Table, llm: LLM, n: int, cancel: threading.Event, tries: int = 6, log=print) -> dict:
     rec: dict = {"utterance": n, "models": {"plan": "external base (Qwen3.5-4B, LoRA scale 0)", "invent": "renat-derived T3v3 adapter (research candidate, not promoted) on the same base"}}
     t0 = time.time()
@@ -173,7 +205,7 @@ def turn(table: Table, llm: LLM, n: int, cancel: threading.Event, tries: int = 6
     desc = desc_of(want)
     prompt = __import__("genesis.invent", fromlist=["describe_text"]).describe_text(desc, 1)
     rec["description"] = prompt
-    best = None
+    best, proposals = None, []
     builtin = __import__("numpy").array(list(__import__("genesis.invent", fromlist=["builtin_descriptors"]).builtin_descriptors().values()))
     for k in range(tries):
         out, st = llm.chat([{"role": "system", "content": law_task.system_for(3)}, {"role": "user", "content": prompt}], 1.0, cancel,
@@ -184,10 +216,21 @@ def turn(table: Table, llm: LLM, n: int, cancel: threading.Event, tries: int = 6
             return rec
         v = law_task.verify(law_task._extract(out), desc, builtin, law_task.ops_for(3))
         rec.setdefault("checks", []).append(v)
+        if v.get("grammar"):
+            proposals.append(json.loads(law_task._extract(out)))
         if v.get("oracle") and (best is None or v["category_match"] > best[1]["category_match"]):
             best = (json.loads(law_task._extract(out)), v)
         if best and best[1]["category_match"] >= 0.85:
             break
+    if not best and proposals and not cancel.is_set():
+        # RENAT's system, not the adapter alone: its own law search seeded with the adapter's proposals (the T3
+        # results: search best-10 pass 0.47, best-100 1.00) — the mutation operators and the oracle are RENAT's
+        t2 = time.time()
+        found = seeded_search(proposals, desc, budget=400, cancel=cancel)
+        rec["search"] = {"seconds": round(time.time() - t2, 2), "evaluated": found["evaluated"], "passed": found["passed"]}
+        if found["best"]:
+            best = (found["best"][0], found["best"][1])
+            rec["found_by"] = "RENAT law search seeded with the T3v3 proposals"
     if not best:
         rec["result"] = "no law passed the oracle"
         table.req("/api/utterance", {"text": "아직 살아 있는 법칙을 찾지 못했어요. 다르게 말해 주세요.", "speak": True})
