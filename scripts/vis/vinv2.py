@@ -36,7 +36,9 @@ def train(arm, seed, out, steps=3000):
     torch.manual_seed(seed); torch.set_num_threads(1); rng = np.random.default_rng(seed)
     LP = I4.parts(); VP = VI.parts()
     DL = torch.tensor(LP.desc, dtype=torch.float32); DL = (DL - DL.mean(0)) / (DL.std(0) + 1e-6); DV = VI.desc_t(VP)
-    vis = [json.loads(l) for l in open("var/vis/data.jsonl")]; vis = [r for r in vis if r["cats"]["regularity"] != "irregular"]
+    vis = [json.loads(l) for l in open("var/vis/data.jsonl")]; import os
+    wk, wv = os.environ.get("VINV_WITHHOLD", "regularity:irregular").split(":")  # VIS-INV-3b withholds scale:fine
+    vis = [r for r in vis if r["cats"][wk] != wv]
     TV = torch.tensor(np.stack([tok(r["cats"], "vis") for r in vis])); IV = torch.tensor([vis_idx(r["c"]) for r in vis])
     enc = torch.nn.Linear(30, 18); netV = VI.make_net(len(VP.laws)); mods = [enc, netV]
     if arm != "visonly":
@@ -91,7 +93,8 @@ def tests(out, n=100000, seed=78):
         st, d = V.run(P, V.random_combo(P, rng))
         if d is not None:
             c = V.categories(d)
-            if c["regularity"] == "irregular":
+            wk, wv = __import__("os").environ.get("VINV_WITHHOLD", "regularity:irregular").split(":")
+            if c[wk] == wv:
                 k = V.key(c); cnt[k] = cnt.get(k, 0) + 1
     real = sorted((k for k, v in cnt.items() if v >= 2), key=lambda k: hashlib.sha256(json.dumps(list(k)).encode()).hexdigest())
     json.dump({"tests": real[:30], "n_realisable": len(real)}, open(out, "w"), indent=1); print(len(real))

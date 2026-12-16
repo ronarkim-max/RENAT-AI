@@ -7,7 +7,15 @@ import torch
 import vmed as V, vinv as VI, vinv2 as V2, inv4 as I4
 
 torch.set_num_threads(1)
-LAWLV = {"regular": 0, "somewhat": 1, "irregular": 2}; VISLV = {"periodic": 0, "somewhat": 1, "irregular": 2}
+import os
+REL = os.environ.get("VINV3_REL", "REG")  # REG (VIS-INV-3) or RATE (VIS-INV-3b)
+if REL == "REG":
+    LKEY, VKEY, LIDX, VIDX, VSIGN = "regularity", "regularity", 1, 1, -1.0
+    LAWLV = {"regular": 0, "somewhat": 1, "irregular": 2}; VISLV = {"periodic": 0, "somewhat": 1, "irregular": 2}; TARGET = "irregular"
+else:  # RATE: law pace (descriptor 0: peak frequency) <-> visual scale (descriptor 4: radial spectral centroid)
+    LKEY, VKEY, LIDX, VIDX, VSIGN = "pace", "scale", 0, 4, 1.0
+    LAWLV = {"slow": 0, "moderate": 1, "fast": 2}; VISLV = {"coarse": 0, "medium": 1, "fine": 2}; TARGET = "fine"
+TAG = "" if REL == "REG" else "b"
 
 
 def ranks(x):
@@ -20,14 +28,14 @@ def feats(rk, c):
 
 def train(arm, seed, out, steps=4000):
     torch.manual_seed(seed); rng = np.random.default_rng(seed)
-    rkL = ranks(I4.parts().desc[:, 1]); rkV = ranks(-VI.parts().desc[:, 1])
-    vis = [json.loads(l) for l in open("var/vis/data.jsonl")]; vis = [r for r in vis if r["cats"]["regularity"] != "irregular"]
-    XV = np.stack([feats(rkV, r["c"]) for r in vis]); YV = np.array([VISLV[r["cats"]["regularity"]] for r in vis])
+    rkL = ranks(I4.parts().desc[:, LIDX]); rkV = ranks(VSIGN * VI.parts().desc[:, VIDX])
+    vis = [json.loads(l) for l in open("var/vis/data.jsonl")]; vis = [r for r in vis if r["cats"][VKEY] != TARGET]
+    XV = np.stack([feats(rkV, r["c"]) for r in vis]); YV = np.array([VISLV[r["cats"][VKEY]] for r in vis])
     X, Y = XV, YV
     if arm != "vis":
         law = [json.loads(l) for l in open("var/inv4/data.jsonl")]
         law = [r for r in law if len(r["c"]) == 6 and r["c"][0] != "m"]
-        YL = np.array([LAWLV[r["cats"]["regularity"]] for r in law])
+        YL = np.array([LAWLV[r["cats"][LKEY]] for r in law])
         if arm == "shuf":
             rng.shuffle(YL)
         XL = np.stack([feats(rkL, r["c"]) for r in law]); X = np.concatenate([XV, XL]); Y = np.concatenate([YV, YL])
@@ -45,9 +53,9 @@ def load(d):
 
 
 def bench(out):
-    P = VI.parts(); rkV = ranks(-P.desc[:, 1]); W = [dict(zip(V.KEYS, k)) for k in json.load(open("var/vis/tests2.json"))["tests"]]; rows = []
+    P = VI.parts(); rkV = ranks(VSIGN * P.desc[:, VIDX]); W = [dict(zip(V.KEYS, k)) for k in json.load(open(f"var/vis/tests2{TAG}.json"))["tests"]]; rows = []
     for seed in range(3):
-        prop = V2.Prop(f"var/vis/v2-visonly-{seed}"); experts = {a: load(f"var/vis/v3-{a}-{seed}") for a in ("real", "shuf", "vis")}
+        prop = V2.Prop(f"var/vis/v2{TAG}-visonly-{seed}"); experts = {a: load(f"var/vis/v3{TAG}-{a}-{seed}") for a in ("real", "shuf", "vis")}
         for ti, w in enumerate(W):
             for s in range(2):
                 cands = prop.propose(w, 500, random.Random(97 * ti + s)); X = torch.tensor(np.stack([feats(rkV, c) for c in cands]))
@@ -62,7 +70,7 @@ def bench(out):
                     for k in od[:100]:
                         st, d = V.run(P, cands[k])
                         if d is not None:
-                            c = V.categories(d); hit += c["regularity"] == "irregular"; ok |= int(c == w)
+                            c = V.categories(d); hit += c[VKEY] == TARGET; ok |= int(c == w)
                     r[a] = ok; r[a + "|hit"] = hit / 100
                 rows.append(r)
         print("seed", seed, {a: sum(r[a] for r in rows if r["seed"] == seed) for a in ("none", "real", "shuf", "vis")}, flush=True)
