@@ -35,3 +35,29 @@ test5 (seed 781, 100 new targets), 30 s per arm on one CPU thread, MSS (lower is
 - **Effect on SELF-1:** its trace programs came from the same `program()`, so some (program, sound) pairs were
   mislabelled. SELF-1 stays rejected, but this is a confound and is recorded here.
 - The JTFS re-scoring renders the logged programs, so it measures the fresh sound.
+
+## Independent check: JTFS distance (12-16 ~15:10)
+`scripts/syn/jtfs_eval.py` uses Kymatio main 50d7461. It computes joint time–frequency scattering, J=9, Q=(8,1),
+J_fr=3, mid channel, first 2.048 s at 16 kHz, and log1p L2/√dim. It re-renders each arm's logged program for all
+100 test5 targets. Data: `syn2/jtfs.json`.
+
+| Arm | median JTFS |
+|---|---|
+| evoT | 0.0325 |
+| retr8 | 0.0153 |
+| RC | 0.0146 |
+| RCS | 0.0165 |
+
+- **retr8 < evoT** on 91 targets vs 8 (p = 6e-19), and **RC < evoT** on 95 vs 2 (p = 6e-26). The retrieval gain holds
+  under an independent metric.
+- **RC vs retr8 is not confirmed by JTFS:** 43 vs 37, p = 0.58. The CMA parameter refinement improves the multi-scale
+  spectral distance it optimises (80 vs 2), but not this independent measure. On RC outputs, the Spearman ρ between the
+  fresh MSS and JTFS is only 0.10.
+- **Honest reading:** the confirmed SYN-2 effect has two parts.
+  - Memory retrieval over random evolution is robust.
+  - Continuous refinement over retrieval is, on present evidence, specific to the metric being optimised. It may be
+    partly fitting the MSS, so "SYN-2 confirmed" holds only for the MSS distance.
+  - This applies to SYN-3 as well. Its gains are in MSS, and JTFS remains a reported check.
+- **Next step:** optimise against a distance that agrees with independent measures (for example a multi-resolution
+  distance with JTFS-like modulation features computed cheaply), or a weighted mix of the two, and test refinement
+  again.
