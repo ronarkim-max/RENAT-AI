@@ -218,6 +218,17 @@ class Memory:
         return [(self.rows[i][1], m, self.rows[i][0]) for m, i in scored[:k]]
 
 
+def law2_grammar() -> str:
+    """RENAT's law grammar narrowed before generation to what can work here: two states (one Table law node), and an
+    output that reads the state — `out` of the input or a constant alone is a passthrough or dead by construction
+    (the oracle's verdict on such a law is known without simulating it)."""
+    g = law_task.gbnf(law_task.ops_for(3)).replace("root ::= law2 | law3", "root ::= law2")
+    g = g.replace('"\\"out\\"" ws ":" ws e2', '"\\"out\\"" ws ":" ws outv2')
+    g += ('\noutv2 ::= var2 | "[" ws op1 ws "," ws outv2 ws "]" | "[" ws op2 ws "," ws outv2 ws "," ws e2 ws "]"'
+          ' | "[" ws op2 ws "," ws e2 ws "," ws outv2 ws "]"')
+    return g
+
+
 def oracle_stage(law: dict) -> str:
     from . import invent
     L = {"n": int(law["n"]), "f": [law_task._tup(f) for f in law["f"]], "out": law_task._tup(law["out"]), "scale": float(law["scale"])}
@@ -330,7 +341,7 @@ def deep(table: Table, llm: LLM, mem: "Memory", n: int, first: dict, cancel: thr
     #    (the grammar admits only what one Table law node can run)
     from . import invent
     prompt = invent.describe_text(desc, 1)
-    g2 = law_task.gbnf(law_task.ops_for(3)).replace("root ::= law2 | law3", "root ::= law2")
+    g2 = law2_grammar()
     results: list = [None] * slots
     t1 = time.perf_counter()
 
