@@ -41,5 +41,5 @@
 - **LED-3's difference:** the targets are categorical behaviour of dynamical systems from an oracle, and the test
   starts from real language-model failures. If LED-3 fails, the next candidate is that line's GNN node-saliency
   operator over the law graph, not a new invention.
-- **Amendment before any data existed (17:12):** surrogate data is 12,000 base laws × 9 = 108 k rows instead of
+- **Amendment before any data existed (17:10):** surrogate data is 12,000 base laws × 9 = 108 k rows instead of
   30,000. Generation ran at about 500 laws/min. Nothing else changed.
