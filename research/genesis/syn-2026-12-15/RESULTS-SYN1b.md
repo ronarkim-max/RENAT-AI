@@ -22,3 +22,10 @@
 - More data and hard negatives raised retrieval sharply but did not change this.
 - Whether the predictor ranks near-misses at all is being measured now (`diag_fine.py`: rank correlation with true MSS on 24 mutants per target, for the program predictor and for the audio encoder on rendered audio).
 - **Implication for invention:** new programs must be *rendered and heard* (perception-in-the-loop), with the model as memory and proposal prior, not as a substitute for listening. INV-3 tests the other route to novelty: invented abstractions in the grammar.
+
+## Fine-discrimination diagnosis (`diag_fine.json`, 30 test2 targets × the nearest program + 24 one-step mutants, all rendered)
+- Median Spearman ρ between the score and true −MSS:
+  - **program predictor** (no rendering): **0.46**;
+  - **audio encoder** on the rendered candidates: **0.56**.
+- So the model does rank near-misses, but only moderately, and even its *perception* of rendered audio agrees with MSS at 0.56. Beyond the first few improvements, search driven by this score drifts.
+- Next lever: a sharper perceptual metric. Train the audio encoder directly on mutant pairs to predict MSS ordering (metric learning), or render-in-the-loop with MSS itself. Do not expect better predictor-only search from more of the same data.
