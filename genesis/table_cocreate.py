@@ -88,7 +88,7 @@ class LLM:
         self.url = url.rstrip("/")
 
     def chat(self, messages: list, lora: float, cancel: threading.Event, grammar: str | None = None, schema: dict | None = None,
-             temperature: float = 0.0, max_tokens: int = 600) -> tuple[str | None, dict]:
+             temperature: float = 0.0, max_tokens: int = 600, on_first=None) -> tuple[str | None, dict]:
         body = {"messages": messages, "stream": True, "temperature": temperature, "max_tokens": max_tokens,
                 "lora": [{"id": 0, "scale": lora}], "chat_template_kwargs": {"enable_thinking": False}}
         if grammar:
@@ -96,7 +96,9 @@ class LLM:
         if schema:
             body["response_format"] = {"type": "json_schema", "json_schema": {"schema": schema}}
         r = urllib.request.Request(self.url + "/v1/chat/completions", data=json.dumps(body).encode(), headers={"content-type": "application/json"})
-        t0, first, out, n = time.time(), None, [], 0
+        t0, first, out, n, stats = time.time(), None, [], 0, {}
+        body["timings_per_token"] = False
+        body["cache_prompt"] = True
         with urllib.request.urlopen(r, timeout=900) as f:
             for raw in f:
                 if cancel.is_set():
@@ -106,13 +108,19 @@ class LLM:
                 if not line.startswith("data:") or line == "data: [DONE]":
                     continue
                 d = json.loads(line[5:])
+                if d.get("timings"):
+                    tm = d["timings"]
+                    stats = {"prompt_tokens": tm.get("prompt_n"), "prompt_ms": round(tm.get("prompt_ms") or 0), "cached_tokens": tm.get("cache_n"),
+                             "gen_tokens": tm.get("predicted_n"), "gen_ms": round(tm.get("predicted_ms") or 0)}
                 piece = (d.get("choices") or [{}])[0].get("delta", {}).get("content") or ""
                 if piece:
                     if first is None:
                         first = time.time() - t0
+                        if on_first:
+                            on_first()
                     out.append(piece)
                     n += 1
-        return "".join(out), {"first_token_s": round(first or 0, 3), "total_s": round(time.time() - t0, 3), "tokens": n}
+        return "".join(out), {"first_token_s": round(first or 0, 3), "total_s": round(time.time() - t0, 3), "tokens": n, **stats}
 
 
 PLAN_SCHEMA = {
@@ -326,11 +334,18 @@ def deep(table: Table, llm: LLM, mem: "Memory", n: int, first: dict, cancel: thr
     results: list = [None] * slots
     t1 = time.perf_counter()
 
+    # the first request computes the whole prompt once; the others start when it has (its first token), so the server
+    # reuses that computed prompt for them instead of computing the same tokens four times at once
+    primed = threading.Event()
+
     def one(i):
         results[i] = llm.chat([{"role": "system", "content": law_task.system_for(3)}, {"role": "user", "content": prompt}], 1.0, cancel,
-                              grammar=g2, temperature=0.0 if i == 0 else 0.8, max_tokens=400)
+                              grammar=g2, temperature=0.0 if i == 0 else 0.8, max_tokens=400, on_first=primed.set if i == 0 else None)
+        primed.set()
     th = [threading.Thread(target=one, args=(i,)) for i in range(slots)]
-    for x in th:
+    th[0].start()
+    primed.wait(300)
+    for x in th[1:]:
         x.start()
     for x in th:
         x.join()
@@ -379,6 +394,27 @@ def deep(table: Table, llm: LLM, mem: "Memory", n: int, first: dict, cancel: thr
     table.req("/api/presence", {"nodes": ctx.get("nodes") or [], "doing": "done", "say": plan.get("say") or ""})
 
 
+def prewarm(llm: LLM, slots: int = 4) -> dict:
+    """The fixed prefixes once, before anyone speaks: the plan instructions and the law-invention instructions computed
+    into the server's slots (KV state), so a turn processes only its own few tokens. One request per slot, at once."""
+    from . import invent
+    t0 = time.perf_counter()
+    ev = threading.Event()
+    sys_inv = law_task.system_for(3)
+    jobs = [([{"role": "system", "content": PLAN_SYSTEM}, {"role": "user", "content": "Said: -"}], 0.0)] + \
+           [([{"role": "system", "content": sys_inv}, {"role": "user", "content": invent.describe_text(desc_of(DEFAULTS), 1)}], 1.0)] * slots
+    out = [None] * len(jobs)
+
+    def one(i):
+        out[i] = llm.chat(jobs[i][0], jobs[i][1], ev, max_tokens=1)[1]
+    th = [threading.Thread(target=one, args=(i,)) for i in range(len(jobs))]
+    for x in th:
+        x.start()
+    for x in th:
+        x.join()
+    return {"seconds": round(time.perf_counter() - t0, 2), "requests": out}
+
+
 def turn(table: Table, llm: LLM, mem: "Memory", n: int, cancel: threading.Event) -> dict:
     rec: dict = {"utterance": n, "models": {"fast": "no model: words → categories, RENAT's verified-law memory", "plan": "external base (LoRA scale 0)",
                                             "invent": "renat-derived T3v3 adapter (research candidate)", "search": "RENAT law search + oracle"}}
@@ -398,6 +434,7 @@ def main(argv=None):
     ap.add_argument("--llm", required=True)
     ap.add_argument("--memory", action="append", default=[], help="JSONL of verified laws (RENAT's invention archive)")
     ap.add_argument("--log", default="cocreate.jsonl")
+    ap.add_argument("--prewarm", action="store_true", help="compute the fixed instruction prefixes into the model server's slots before listening")
     ap.add_argument("--once", action="store_true", help="stop after --turns lines")
     ap.add_argument("--turns", type=int, default=1)
     a = ap.parse_args(argv)
@@ -418,6 +455,10 @@ def main(argv=None):
             queue.append(d["n"])
 
     threading.Thread(target=table.events, args=(on, stop), daemon=True).start()
+    if a.prewarm:
+        w = prewarm(llm)
+        with open(a.log, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"prewarm": w}) + "\n")
     table.req("/api/presence", {"doing": "listening", "say": f"RENAT 듣는 중 (기억 {len(mem.rows)}개)"})
     done = 0
     while not stop.is_set():
