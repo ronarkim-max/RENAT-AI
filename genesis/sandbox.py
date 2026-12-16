@@ -32,7 +32,9 @@ except ImportError:  # pragma: no cover
     resource = None
 
 REPO = Path(__file__).resolve().parent.parent
-RUST_BIN = REPO / "rust" / "renat-core" / "target" / "release" / "renat"
+RUST_BIN = REPO / "rust" / "renat-core" / "target" / "release" / ("renat.exe" if os.name == "nt" else "renat")
+if os.environ.get("RENAT_CORE_BIN"):  # a build elsewhere (e.g. a per-worktree target dir)
+    RUST_BIN = Path(os.environ["RENAT_CORE_BIN"])
 
 
 def impl() -> str:

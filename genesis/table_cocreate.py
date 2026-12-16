@@ -26,6 +26,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import numpy as np
+import random
 import threading
 import time
 import urllib.request
@@ -246,6 +248,21 @@ def law2_grammar() -> str:
     return g
 
 
+COMPOSE: dict = {}
+
+
+def law_task_law(d: dict) -> dict:
+    return {"n": int(d["n"]), "f": [law_task._tup(f) for f in d["f"]], "out": law_task._tup(d["out"]), "scale": float(d["scale"])}
+
+
+def load_compose(path: str, budget: int = 60, pool: int = 600):
+    """In the background at start: the composition experience and its forward model (fit: seconds)."""
+    from . import compose as cp
+    t0 = time.perf_counter()
+    parts, fwd = cp.load_state(path)
+    COMPOSE.update(parts=parts, fwd=fwd, budget=budget, pool=pool, ready=True, load_s=round(time.perf_counter() - t0, 1))
+
+
 def oracle_stage(law: dict) -> str:
     from . import invent
     L = {"n": int(law["n"]), "f": [law_task._tup(f) for f in law["f"]], "out": law_task._tup(law["out"]), "scale": float(law["scale"])}
@@ -432,6 +449,22 @@ def deep(table: Table, llm: LLM, mem: "Memory", n: int, first: dict, cancel: thr
     found = seeded_search(props + near, desc, budget=300, cancel=cancel, origins=["adapter"] * len(props) + ["memory"] * len(near), weights=first["w"])
     D["search"] = {"seconds": round(time.perf_counter() - t2, 2), "evaluated": found["evaluated"], "skipped_by_scorer": found.get("skipped_by_scorer"), "passed": found["passed"]}
     best = found["best"]
+    # invention by composition (genesis.compose): verified laws — and the adapter's admitted proposals — as parts;
+    # a learned forward model says which compositions will be valid and on target before any runs
+    if COMPOSE.get("ready") and not cancel.is_set() and (not best or best[1]["category_match"] < 0.999):
+        from . import compose as cp
+        t3 = time.perf_counter()
+        parts, fwd = COMPOSE["parts"], COMPOSE["fwd"]
+        for prop in props:
+            r0 = invent.evaluate(law_task_law(prop))
+            if r0 is not None:
+                parts.laws.append(law_task_law(prop))
+                parts.desc = np.vstack([parts.desc, r0["desc"]])
+        want6 = {q: want[q] for q in cp.KEYS}
+        res = cp.design(parts, fwd, want6, COMPOSE.get("budget", 60), random.Random(n), pool=COMPOSE.get("pool", 600), grow=True)
+        D["compose"] = {"seconds": round(time.perf_counter() - t3, 2), "sims": res.get("used"), "match": res.get("match")}
+        if res.get("law") and (not best or match_of(want, res["got"], first["w"]) > best[1]["category_match"]):
+            best = (res["law"], {"oracle": True, "category_match": match_of(want, res["got"], first["w"]), "got": res["got"], "from": "composition (learned)", "mutations": 0})
     if cancel.is_set():
         D["result"] = "interrupted while searching"
         return
@@ -506,6 +539,7 @@ def main(argv=None):
     ap.add_argument("--llm", required=True)
     ap.add_argument("--memory", action="append", default=[], help="JSONL of verified laws (RENAT's invention archive)")
     ap.add_argument("--log", default="cocreate.jsonl")
+    ap.add_argument("--compose-state", help="RENAT's composition experience (.npz): invention by learned composition in the deep path")
     ap.add_argument("--prewarm", action="store_true", help="compute the fixed instruction prefixes into the model server's slots before listening")
     ap.add_argument("--once", action="store_true", help="stop after --turns lines")
     ap.add_argument("--turns", type=int, default=1)
@@ -527,6 +561,8 @@ def main(argv=None):
             queue.append(d["n"])
 
     threading.Thread(target=table.events, args=(on, stop), daemon=True).start()
+    if a.compose_state:
+        threading.Thread(target=load_compose, args=(a.compose_state,), daemon=True).start()
     if a.prewarm:
         w = prewarm(llm)
         with open(a.log, "a", encoding="utf-8") as f:

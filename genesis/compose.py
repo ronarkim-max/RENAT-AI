@@ -47,7 +47,10 @@ def to_json(law: dict) -> dict:
 class Parts:
     """The verified two-state laws with their measured descriptors: the material compositions are made of."""
 
-    def __init__(self, laws: list):
+    def __init__(self, laws: list, desc: np.ndarray | None = None):
+        if desc is not None:  # measured before (a saved state): no simulation at load
+            self.laws, self.desc = list(laws), np.asarray(desc, float)
+            return
         self.laws, self.desc = [], []
         for L in laws:
             r = invent.evaluate(L)
@@ -180,6 +183,22 @@ class Forward:
         return pv, pc
 
 
+def save_state(path: str, parts: Parts, fwd: Forward):
+    """RENAT's composition experience: the parts (verified laws, their measured descriptors) and every composition
+    run so far (features, valid, categories) — what the forward model learns from, carried across sessions."""
+    np.savez_compressed(path, parts=json.dumps([to_json(L) for L in parts.laws]), desc=parts.desc, X=np.array(fwd.X),
+                        ok=np.array(fwd.ok), C=json.dumps(fwd.C))
+
+
+def load_state(path: str) -> tuple[Parts, Forward]:
+    z = np.load(path, allow_pickle=False)
+    parts = Parts([to_law(d) for d in json.loads(str(z["parts"]))], z["desc"])
+    fwd = Forward()
+    fwd.X, fwd.ok, fwd.C = list(z["X"]), list(z["ok"].astype(bool)), json.loads(str(z["C"]))
+    fwd.fit()
+    return parts, fwd
+
+
 def match(want: dict, got: dict) -> float:
     return sum(want[q] == got[q] for q in KEYS) / len(KEYS)
 
@@ -189,7 +208,7 @@ def soft_match(want: dict, D: np.ndarray) -> np.ndarray:
     return np.array([match(want, law_task.categories(d)) for d in D])
 
 
-def design(parts: Parts, fwd: Forward, want: dict, budget: int, rng, pool: int = 1500, learn: bool = True) -> dict:
+def design(parts: Parts, fwd: Forward, want: dict, budget: int, rng, pool: int = 1500, learn: bool = True, grow: bool = False) -> dict:
     """Compositions ranked by the forward model (valid × on target), simulated best first; every simulation is
     experience (the model is refitted between rounds)."""
     best, sims, rounds = None, 0, 0
@@ -207,6 +226,10 @@ def design(parts: Parts, fwd: Forward, want: dict, budget: int, rng, pool: int =
             stage, d = run(parts, c)
             sims += 1
             fwd.add(X[k], d)
+            if d is not None and grow:
+                # library growth: a verified invention is itself a part for the next ones (laws of laws)
+                parts.laws.append(compose(parts, *c))
+                parts.desc = np.vstack([parts.desc, d])
             if d is not None:
                 got = law_task.categories(d)
                 m = match(want, got)
@@ -310,7 +333,7 @@ def bench(a):
         seeds = [laws[i] for i in near[:8]]
         for name, f in (("mutation", lambda: mutation(seeds, want, a.budget, random.Random(ti))),
                         ("blind_compose", lambda: blind(parts, want, a.budget, random.Random(ti))),
-                        ("learned_compose", lambda: design(parts, fwd, want, a.budget, random.Random(ti)))):
+                        ("learned_compose", lambda: design(parts, fwd, want, a.budget, random.Random(ti), grow=a.grow))):
             t1 = time.time()
             res = f()
             r[name] = {"match": res["match"], "used": res["used"], "s": round(time.time() - t1, 2)}
@@ -333,6 +356,8 @@ def bench(a):
     rep["summary"] = summ
     rep["experience_rows"] = len(fwd.X)
     json.dump({"report": rep, "rows": rows}, open(a.out, "w"), indent=1)
+    if a.save:
+        save_state(a.save, parts, fwd)
     print(json.dumps(rep, indent=1))
 
 
@@ -345,6 +370,8 @@ def main(argv=None):
     b.add_argument("--budget", type=int, default=60)
     b.add_argument("--warm", type=int, default=3000)
     b.add_argument("--seed", type=int, default=0)
+    b.add_argument("--grow", action="store_true", help="verified inventions become parts (library growth)")
+    b.add_argument("--save", help="write the composition experience (.npz) for later sessions")
     b.add_argument("--reachable", help="coverage JSON: restrict targets to combinations known to exist")
     b.add_argument("--out", default="compose-bench.json")
     a = ap.parse_args(argv)
