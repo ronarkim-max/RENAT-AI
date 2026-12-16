@@ -172,6 +172,23 @@ LEX = [  # (category, value, words) — Korean and English; the first match per 
 DEFAULTS = {"pace": "moderate", "regularity": "regular", "memory": "medium", "gain": "up", "step": "flat", "tone": "clean", "drift": "none"}
 
 
+def said_of(text: str) -> set:
+    """The categories the person's words actually named (the rest are defaults): these weigh more in every choice."""
+    t = (text or "").lower()
+    return {cat for cat, _, words in LEX if any(w in t for w in words)}
+
+
+def weight_of(said: set) -> dict:
+    return {q: (3.0 if q in said else 1.0) for q in DEFAULTS}
+
+
+def match_of(want: dict, got: dict, w: dict | None = None) -> float:
+    keys = [q for q in want if q in got]
+    w = w or {}
+    tot = sum(w.get(q, 1.0) for q in keys)
+    return sum(w.get(q, 1.0) for q in keys if want[q] == got[q]) / tot if tot else 0.0
+
+
 def intent_of(text: str) -> dict:
     """The person's wish as behaviour categories by words alone (deterministic, ~0.1 ms): the fast path's reading;
     the model's reading, when it comes, may refine it."""
@@ -212,9 +229,9 @@ class Memory:
             except FileNotFoundError:
                 pass
 
-    def nearest(self, want: dict, k: int = 1) -> list:
-        keys = [q for q in want if q != "tone"]
-        scored = sorted(((sum(c.get(q) == want[q] for q in keys) / len(keys), i) for i, (c, _) in enumerate(self.rows)), reverse=True)
+    def nearest(self, want: dict, k: int = 1, w: dict | None = None) -> list:
+        wanted = {q: v for q, v in want.items() if q != "tone"}
+        scored = sorted(((match_of(wanted, c, w), i) for i, (c, _) in enumerate(self.rows)), reverse=True)
         return [(self.rows[i][1], m, self.rows[i][0]) for m, i in scored[:k]]
 
 
@@ -235,7 +252,8 @@ def oracle_stage(law: dict) -> str:
     return invent.diagnose(L)["stage"]
 
 
-def seeded_search(proposals: list, desc: list, budget: int, cancel: threading.Event, seed: int = 0) -> dict:
+def seeded_search(proposals: list, desc: list, budget: int, cancel: threading.Event, seed: int = 0, origins: list | None = None,
+                  weights: dict | None = None) -> dict:
     """Mutate the adapter's proposals with RENAT's own operators until the oracle admits laws; keep the one whose
     measured categories best match the wanted ones."""
     import random
@@ -245,7 +263,20 @@ def seeded_search(proposals: list, desc: list, budget: int, cancel: threading.Ev
     invent.GEN_OPS1[:] = law_task.ops_for(3)
     want = law_task.categories(desc)
     pool = [{"n": int(p["n"]), "f": [law_task._tup(f) for f in p["f"]], "out": law_task._tup(p["out"]), "scale": float(p["scale"])} for p in proposals]
+    orig = list(origins or ["seed"] * len(pool))
     best, passed, k, skipped = None, 0, 0, 0
+    # the seeds as they are first: an adapter proposal or a remembered law may already be the answer (no search)
+    for i, cand in enumerate(list(pool)):
+        r = invent.evaluate(cand)
+        if r is None:
+            continue
+        got = law_task.categories(r["desc"])
+        match = match_of(want, got, weights)
+        if best is None or match > best[1]["category_match"]:
+            best = (json.loads(json.dumps(cand)), {"oracle": True, "category_match": match, "steer": r["steer"], "got": got, "from": orig[i], "mutations": 0})
+    if best and best[1]["category_match"] >= 0.999:
+        return {"best": best, "evaluated": len(pool), "skipped_by_scorer": 0, "passed": None}
+    depth = [0] * len(pool)
     pre = None
     try:  # RENAT's int8 micro-scorer: candidates it predicts the oracle rejects are not simulated (tc/library-learning)
         from . import micro
@@ -256,7 +287,8 @@ def seeded_search(proposals: list, desc: list, budget: int, cancel: threading.Ev
         for k in range(budget):
             if cancel.is_set():
                 break
-            cand = invent.mutate(rng.choice(pool), rng)
+            j = rng.randrange(len(pool))
+            cand = invent.mutate(pool[j], rng)
             if int(cand["n"]) != 2:
                 continue
             if pre is not None and not pre(cand):
@@ -267,11 +299,13 @@ def seeded_search(proposals: list, desc: list, budget: int, cancel: threading.Ev
                 continue
             passed += 1
             got = law_task.categories(r["desc"])
-            match = sum(want[q] == got[q] for q in want) / len(want)
+            match = match_of(want, got, weights)
             pool.append(cand)
+            orig.append(orig[j])
+            depth.append(depth[j] + 1)
             if best is None or match > best[1]["category_match"]:
-                best = (json.loads(json.dumps(cand)), {"oracle": True, "category_match": match, "steer": r["steer"], "got": got})
-            if match >= 0.85:
+                best = (json.loads(json.dumps(cand)), {"oracle": True, "category_match": match, "steer": r["steer"], "got": got, "from": orig[j], "mutations": depth[j] + 1})
+            if match >= 0.999:
                 break
     finally:
         invent.GEN_OPS1[:] = saved
@@ -298,9 +332,10 @@ def fast(table: Table, mem: "Memory", n: int, rec: dict) -> dict | None:
     t0 = time.perf_counter()
     ctx = table.req(f"/api/context?utterance={n}&probes=0")
     t1 = time.perf_counter()
-    want = intent_of((ctx.get("utterance") or {}).get("text", ""))
+    text = (ctx.get("utterance") or {}).get("text", "")
+    want, w = intent_of(text), weight_of(said_of(text))
     into, inp = choose_ports(ctx)
-    hit = mem.nearest(want, 1)
+    hit = mem.nearest(want, 1, w)
     t2 = time.perf_counter()
     rec["fast"] = {"context_ms": round((t1 - t0) * 1000, 1), "intent_and_memory_ms": round((t2 - t1) * 1000, 2), "wanted": want, "into": into, "input": inp}
     if not into or not hit:
@@ -313,7 +348,7 @@ def fast(table: Table, mem: "Memory", n: int, rec: dict) -> dict | None:
     rec["fast"] |= {"match": match, "got": got, "apply_ms": round((t3 - t2) * 1000, 1), "total_ms": round((t3 - t0) * 1000, 1), "applied": r.get("ok"), "code": r.get("code")}
     if r.get("ok"):
         table.req("/api/utterance", {"text": "우선 비슷한 법칙으로 해 봤어요. 더 맞는 걸 찾는 중이에요.", "speak": True, "lang": "ko"})
-    return {"ctx": ctx, "want": want, "into": into, "input": inp, "node": r.get("node") if r.get("ok") else None, "match": match, "law": law, "head": r.get("head")} if r.get("ok") else None
+    return {"ctx": ctx, "want": want, "w": w, "into": into, "input": inp, "node": r.get("node") if r.get("ok") else None, "match": match, "law": law, "head": r.get("head")} if r.get("ok") else None
 
 
 def deep(table: Table, llm: LLM, mem: "Memory", n: int, first: dict, cancel: threading.Event, rec: dict, slots: int = 4):
@@ -381,8 +416,8 @@ def deep(table: Table, llm: LLM, mem: "Memory", n: int, first: dict, cancel: thr
     table.req("/api/presence", {"nodes": ctx.get("nodes") or [], "doing": "trying", "say": f"후보 {len(props)}개에서 다듬는 중"})
     # 3. RENAT's search from memory's nearest laws and the proposals (micro-scorer prefilter when present)
     t2 = time.perf_counter()
-    seeds = props + [x[0] for x in mem.nearest(want, 8)]
-    found = seeded_search(seeds, desc, budget=300, cancel=cancel)
+    near = [x[0] for x in mem.nearest(want, 8, first["w"])]
+    found = seeded_search(props + near, desc, budget=300, cancel=cancel, origins=["adapter"] * len(props) + ["memory"] * len(near), weights=first["w"])
     D["search"] = {"seconds": round(time.perf_counter() - t2, 2), "evaluated": found["evaluated"], "skipped_by_scorer": found.get("skipped_by_scorer"), "passed": found["passed"]}
     best = found["best"]
     if cancel.is_set():
@@ -394,7 +429,7 @@ def deep(table: Table, llm: LLM, mem: "Memory", n: int, first: dict, cancel: thr
         table.req("/api/presence", {"nodes": ctx.get("nodes") or [], "doing": "done", "say": "처음 법칙이 가장 잘 맞아요"})
         return
     law, v = best
-    D["chosen"] = {"category_match": v["category_match"], "got": v.get("got")}
+    D["chosen"] = {"category_match": v["category_match"], "got": v.get("got"), "from": v.get("from"), "mutations": v.get("mutations")}
     # on the head the first law made, under the fence read at the start: a cut-in or an edit of it since — not applied
     r = apply_law(table, law, first["into"], first["input"], ctx["fence"], first["head"] or ctx["head"], n, "deep", node=first["node"])
     D["applied"], D["code"] = r.get("ok"), r.get("code")

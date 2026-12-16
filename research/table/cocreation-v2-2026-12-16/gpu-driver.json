@@ -1,0 +1,65 @@
+{
+ "ok": true,
+ "steps": [
+  {
+   "step": "the person points at the drone and speaks: RENAT's law is applied to it",
+   "passed": true,
+   "detail": {
+    "seconds": 0.459
+   }
+  },
+  {
+   "step": "…wired into the drone, its law in Table's language, moving",
+   "passed": true,
+   "detail": {
+    "law": "vec3(abs((r.z - r.y)), r.y + 0.03 * ((2.73 * (1.0 - 2.0 / (exp(2.0 * clamp(s1, -20.0, 20.0)) + 1.0))) - (0.35 * r.y)), r.z + 0.03 * ((1.51 * (1.0 - 2.0 / (exp(2.0 * clamp(sign((((-0.88) + r.z) + r.y)), -20.0, 20.0)) + 1.0))) - (0.74 * r.z)))",
+    "edges": [
+     "pulse.out -> renat_law.s1",
+     "renat_law.out -> drone.k1"
+    ],
+    "probe": "renat_law.out control 100/s 12s | rms 7dB peak 3.32 pitch - zc 0Hz | rms/8: 8 8 -5 9 5 2 10 -1 | onsets 9 (0 0.05 3.43 3.76 3.81 7.51 7.72 11.51 11.71)"
+   }
+  },
+  {
+   "step": "RENAT's deeper work on the same wish finished on the same work",
+   "passed": true,
+   "detail": {
+    "seconds_after_line": 10.264,
+    "replaced": true
+   }
+  },
+  {
+   "step": "RENAT said what it would do",
+   "passed": true,
+   "detail": [
+    "우선 비슷한 법칙으로 해 봤어요. 더 맞는 걸 찾는 중이에요.",
+    "이 드론 소리를 숨 쉬듯 천천히 부풀게 하고, 맥박을 따라가되 너무 똑같이 되지 않게 조절하겠습니다."
+   ]
+  },
+  {
+   "step": "the second wish: RENAT's first answer landed at once (from memory)",
+   "passed": true,
+   "detail": {
+    "seconds": 0.056
+   }
+  },
+  {
+   "step": "the person cut in during RENAT's deeper work and edited the law it had placed",
+   "passed": true,
+   "detail": {
+    "while": "thinking",
+    "fence": 1,
+    "human_edit": true
+   }
+  },
+  {
+   "step": "…nothing of the deeper work landed over it: the person's law stands, no other law came",
+   "passed": true,
+   "detail": {
+    "law_now": "vec3(0.77, 0.0, 0.0)",
+    "laws": 2,
+    "waited_s": 20.005
+   }
+  }
+ ]
+}
