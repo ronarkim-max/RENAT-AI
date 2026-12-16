@@ -32,3 +32,20 @@ Six pieces (seeds 22–27, `var/create/r22`–`r27`; specs and decision logs in 
   - The fix belongs to the frame: revise should lower a role that is constant across sections, and the form archive
     should not count such forms as contrasting.
   - Not applied yet; it is an agent-frame change and is logged as such when made.
+
+## Frame v3 re-renders (agent fixes, 12-16 17:20–)
+- **v3b** (quiet section → role levels ×2; constant full-level role ×0.5):
+  - r23, r25 and r27 clean; r22, r24 and r26 not.
+  - r22's level doubling combined with gamma 5.8 exploded: section 0 went from −40 dB to −7.6 dB. Levels above 1
+    under gamma are unstable. Fixed in v3c with a per-section gain applied after gamma.
+- **r24:** peaks stay at about 0.99 while RMS falls from −20 to −26 dB over three master reductions. One voice has a
+  very large crest factor (transients). The critique lowers the master instead of naming the stem. The critique should
+  measure per-stem peaks; not fixed yet.
+- **r26** stays "flat" with the constant layer lowered as well (−20.9/−21.4/−21.3 dB). Each section has 2–3 voices at
+  full level after gain staging, so energy differs by under 2 dB **by design**: this form contrasts **timbre**, not
+  loudness.
+  - The agent-written critique demands loudness contrast from every form. That is a second homogenising pressure,
+    alongside the archive's few-section bias.
+  - A RENAT-side critique should judge contrast in the dimension the form actually uses. Noted for the critique
+    redesign, not patched.
+- **v3c** (per-section gain after gamma) is rendering to `var/create/v3c`.
