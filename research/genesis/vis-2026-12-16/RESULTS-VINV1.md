@@ -30,3 +30,19 @@ Prereg: `PREREG-VINV1.md` (20:04). Code: `scripts/vis/vmed.py`, `scripts/vis/vin
   - This medium is easier than the law medium. Random search alone gets 8/50 here, against 5/30 for mutation-100 on
     laws.
   - Category-level wishes are coarse. Graded or descriptor wishes, and aesthetic intent, are untested.
+
+## B: cross-media transfer of the law network's wish trunk (scored 21:54). **Rejected**
+25 unseen wishes × 2 search seeds, budget 100; training seeds 0/1/2; 1,500 steps for both arms.
+
+| data rows | law-init exact (seeds 0/1/2) | scratch exact (seeds 0/1/2) | law > scratch (units won:lost) |
+|---|---|---|---|
+| 1,000 | 18 / 21 / 15 | 20 / 18 / 20 | 12:16 (one-sided p = 0.83) |
+| 4,000 | 27 / 27 / 24 | 30 / 26 / 29 | 10:17 (p = 0.94) |
+
+- **No transfer**, and slightly worse at 4 k. The law medium's wish trunk does not carry knowledge that helps the
+  visual medium; it acts, if anything, as a mildly bad initialisation.
+- **Reading:** what INV-4 learned is medium-specific (its 18-dim wish vector means law categories). Only the *method*
+  transfers, and A showed that it works in the new medium from scratch.
+- **Cross-media transfer of knowledge needs shared semantics**, for example wishes in a common descriptor space, or
+  concepts such as "periodic" or "regular" mapped across media. Copying weights is not enough. Learning curve for the
+  record: 1 k rows give about 18/50, 4 k about 27/50, and the full 108 k give 46/50.
