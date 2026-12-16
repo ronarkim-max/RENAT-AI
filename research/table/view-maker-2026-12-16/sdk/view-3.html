@@ -1,0 +1,216 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Wave Folder</title>
+<style>
+  body {
+    background-color: #111;
+    color: #eee;
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+  }
+  canvas {
+    border: 2px solid #555;
+    background: #000;
+    width: 100%;
+    max-width: 600px;
+    height: 160px;
+    touch-action: none;
+  }
+  .controls {
+    margin-top: 15px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    background: #222;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid #444;
+  }
+  .label {
+    font-weight: bold;
+    color: #ccc;
+    margin-right: 10px;
+  }
+  .value {
+    color: #4caf50;
+    font-family: monospace;
+    font-size: 1.1em;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div class="controls">
+  <div>
+    <span class="label">Drive</span>
+    <span class="value" id="driveVal">1.0</span>
+  </div>
+  <div>
+    <span class="label">Mix</span>
+    <span class="value" id="mixVal">0.5</span>
+  </div>
+  <div style="margin-left: auto; font-size: 0.9em; color: #888;">
+    Drag to fold the wave harder.
+  </div>
+</div>
+
+<script>
+  // Canvas Setup
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  const width = canvas.width;
+  const height = canvas.height;
+  const centerY = height / 2;
+
+  // Controls State
+  let drive = 1;
+  let mix = 0.5;
+  
+  // UI Elements
+  const driveDisplay = document.getElementById('driveVal');
+  const mixDisplay = document.getElementById('mixVal');
+
+  // Update UI text on parameter changes
+  function updateUI() {
+    driveDisplay.textContent = drive.toFixed(2);
+    mixDisplay.textContent = mix.toFixed(2);
+  }
+
+  // Drawing Logic
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    
+    // Draw background grid lines (faint)
+    ctx.strokeStyle = '#333';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for(let x = 0; x <= width; x += 20) {
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, height);
+    }
+    for(let y = 0; y <= height; y += 20) {
+      ctx.moveTo(0, y);
+      ctx.lineTo(width, y);
+    }
+    ctx.stroke();
+
+    // Draw axes
+    ctx.strokeStyle = '#888';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, centerY);
+    ctx.lineTo(width, centerY);
+    ctx.stroke();
+
+    // Draw the folded wave
+    ctx.strokeStyle = '#4caf50';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    
+    const samples = 200;
+    const sampleWidth = width / samples;
+
+    for (let i = 0; i <= samples; i++) {
+      const x = i * sampleWidth;
+      const inVal = -1 + (2 * i / samples); // Input from -1 to 1
+      const outVal = (1 - mix) * inVal + mix * Math.sin(drive * Math.PI / 2 * inVal);
+      
+      const y = centerY - (outVal * centerY);
+      
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    
+    // Update state immediately for real-time feedback
+    drive = parseFloat(mcpApps.callServerTool({ name: 'set_params', arguments: { values: { drive: drive } } }));
+    mix = parseFloat(mcpApps.callServerTool({ name: 'set_params', arguments: { values: { mix: mix } } }));
+  }
+
+  // Initialize
+  draw();
+
+  // --- MCP APPS INTEGRATION ---
+  const app = new McpApps.App({ name: 'WaveFolder', version: '1.0.0' });
+  
+  // Handle incoming tool results (e.g., if the user drags a slider in a connected app)
+  app.ontoolresult = result => {
+    const p = result.structuredContent.params;
+    if (p.drive !== undefined) drive = p.drive;
+    if (p.mix !== undefined) mix = p.mix;
+    draw();
+    updateUI();
+  };
+
+  // Connect to server to persist values
+  app.connect();
+
+  // --- INTERACTION HANDLERS ---
+  canvas.setPointerCapture = (pointerId) => {
+    canvas.addEventListener('pointermove', handlePointerMove);
+  };
+
+  canvas.releasePointerCapture = (pointerId) => {
+    canvas.removeEventListener('pointermove', handlePointerMove);
+  };
+
+  function handlePointerMove(e) {
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    // Check if click is near a control
+    const driveZone = { left: 50, top: 10, width: 80, height: 10 };
+    const mixZone = { left: 140, top: 10, width: 80, height: 10 };
+
+    // Handle Drive Control
+    if (x > driveZone.left && x < driveZone.left + driveZone.width &&
+        y > driveZone.top && y < driveZone.top + driveZone.height) {
+      
+      // Calculate distance from center of control
+      const center = driveZone.left + driveZone.width / 2;
+      const dist = x - center;
+      // Map distance (approx +/- 40px) to range (0 to 20)
+      const val = Math.max(0, Math.min(20, (dist / 40) * 20 + 1));
+      
+      // Update UI directly for instant response
+      drive = val;
+      driveDisplay.textContent = val.toFixed(2);
+      draw();
+    }
+
+    // Handle Mix Control
+    if (x > mixZone.left && x < mixZone.left + mixZone.width &&
+        y > mixZone.top && y < mixZone.top + mixZone.height) {
+      
+      // Calculate distance from center of control
+      const center = mixZone.left + mixZone.width / 2;
+      const dist = x - center;
+      // Map distance (approx +/- 40px) to range (0 to 1)
+      const val = Math.max(0, Math.min(1, (dist / 40) * 1 + 0.5));
+      
+      // Update UI directly for instant response
+      mix = val;
+      mixDisplay.textContent = val.toFixed(2);
+      draw();
+    }
+  }
+
+  canvas.addEventListener('pointerup', () => {
+    // Commit values to server only when drag ends
+    drive = parseFloat(mcpApps.callServerTool({ name: 'set_params', arguments: { values: { drive: drive } } }));
+    mix = parseFloat(mcpApps.callServerTool({ name: 'set_params', arguments: { values: { mix: mix } } }));
+  });
+
+</script>
+</body>
+</html>

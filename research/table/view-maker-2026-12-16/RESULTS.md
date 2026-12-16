@@ -8,6 +8,7 @@
 |---|---|---|---|---|---|---|---|
 | round 0 (as written) | 6 | 6 | 0 | 1 | 1 | 1 | 6 |
 | round 1 (one revision) | 6 | 6 | 0 | 2 | 1 | 1 | 6 |
+| **with Table's SDK copy** (`--sdk`, same model, same wishes, fresh pages) | 6 | 6 | **3** | **5** | **5** | 1 | 6 |
 
 Round 1 gave each page back once with a static reading of what it got wrong against the protocol (`problems()`). That reading is the development session's; the model did the fixing.
 
@@ -29,3 +30,10 @@ Generation on the PC GPU (through the hold): 35–52 s a page (2 200–3 400 tok
   - (3) a stronger or specialised model;
   - (4) RENAT's adapter trained on working pages (the AI team's decision).
 - This is the first separate measure of RENAT AI-made UIs; everything else in Table so far is `ai:dev-session`.
+
+**Third run: the handshake taken off the model (Table V2-IMPL-104).** Table now inlines the official SDK as `window.McpApps` for views that ask for it. The prompt (`SDK_PROTOCOL`) shows the five calls a page needs. Same model and wishes, fresh pages, 28–43 s each and shorter (1 800–2 700 tokens).
+- The handshake went from 0 to 3 of 6, drawing from 1–2 to 5 of 6, and showing values from 1 to 5 of 6.
+- Working by hand stayed at 1 of 6 (`sdk/view-5`, a pad that set drive and mix together: 1 → 16 and 1 → 0.80 in one edit).
+- What stops the rest: `mcpApps is not defined` (wrong case); `Not connected` (calling before `connect()`); `e is not defined`; a drag that never reaches `callServerTool`.
+
+Taking the protocol off the model's plate is the first lever that moved the numbers. The next is the drag-to-call path, where a running check fed back would help most.

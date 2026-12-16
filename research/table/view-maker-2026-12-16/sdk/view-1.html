@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Fold (Sine Wave Folder)</title>
+<style>
+  body {
+    margin: 0;
+    background-color: #111;
+    color: #eee;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  h2 {
+    margin: 0 0 15px 0;
+    font-weight: 400;
+    font-size: 1.1rem;
+    color: #aaa;
+  }
+  .controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+    align-items: center;
+  }
+  .control-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 80px;
+  }
+  .label {
+    font-size: 0.75rem;
+    color: #888;
+    margin-bottom: 4px;
+  }
+  .val {
+    font-family: monospace;
+    font-size: 0.8rem;
+    color: #fff;
+  }
+  canvas {
+    background: #000;
+    border: 1px solid #333;
+    border-radius: 4px;
+    width: 100%;
+    max-width: 600px;
+    height: 160px;
+    touch-action: none;
+  }
+</style>
+</head>
+<body>
+
+<h2>Fold (Sine Wave Folder)</h2>
+<div class="controls">
+  <div class="control-group">
+    <span class="label">Drive</span>
+    <span class="val" id="drive-val">1</span>
+  </div>
+  <div class="control-group">
+    <span class="label">Mix</span>
+    <span class="val" id="mix-val">1</span>
+  </div>
+</div>
+<canvas id="scope"></canvas>
+
+<script>
+  const canvas = document.getElementById('scope');
+  const ctx = canvas.getContext('2d');
+  const driveEl = document.getElementById('drive-val');
+  const mixEl = document.getElementById('mix-val');
+
+  // Set canvas resolution
+  function resize() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    ctx.scale(dpr, dpr);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // Helper: Normalize
+  const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+
+  // We will simulate the signal by generating a sine wave, applying the fold equation,
+  // and plotting it against a reference sine.
+  // Formula: out = (1 - mix) * in + mix * sin(drive * pi/2 * in)
+  function plotSignal() {
+    const width = canvas.width / (window.devicePixelRatio || 1);
+    const height = canvas.height / (window.devicePixelRatio || 1);
+    const stepX = width / 200; // 200 samples across width
+    const samples = [];
+
+    // Generate 200 samples
+    for (let i = 0; i < 200; i++) {
+      const t = (i / 200) * Math.PI * 2; // normalized phase 0..2pi
+      const inVal = Math.sin(t);
+      const outVal = (1 - mix) * inVal + mix * Math.sin(drive * (Math.PI / 2) * inVal);
+      samples.push({ t, in: inVal, out: outVal });
+    }
+
+    // Normalize y to fit in height
+    const minY = Math.min(...samples.map(s => s.out));
+    const maxY = Math.max(...samples.map(s => s.out));
+    const rangeY = maxY - minY || 1;
+    const center = height / 2;
+
+    const centerY = (h => h - center * (h - minY) / rangeY)(height);
+
+    // Draw
+    ctx.clearRect(0, 0, width, height);
+    ctx.strokeStyle = '#444';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, centerY);
+
+    for (let i = 0; i < 200; i++) {
+      const x = i * stepX;
+      const y = centerY + (samples[i].out - minY) / rangeY * (height - 10) + 5; // +5 to leave top/bottom room
+      ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Draw reference sine (clean input)
+    ctx.strokeStyle = '#666';
+    ctx.beginPath();
+    for (let i = 0; i < 200; i++) {
+      const x = i * stepX;
+      const y = centerY + (samples[i].in - minY) / rangeY * (height - 10) + 5;
+      ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Draw grid
+    ctx.strokeStyle = '#222';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let y = 0; y <= height; y += 10) {
+      ctx.moveTo(0, y);
+      ctx.lineTo(width, y);
+    }
+    ctx.stroke();
+
+    // Draw title
+    ctx.fillStyle = '#aaa';
+    ctx.font = '10px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('Fold (Sine Wave Folder)', 10, 14);
+  }
+
+  // State
+  let drive = 1;
+  let mix = 1;
+
+  function updateUI() {
+    driveEl.textContent = drive.toFixed(1);
+    mixEl.textContent = mix.toFixed(1);
+    plotSignal();
+  }
+
+  // Dragging state
+  let isDragging = false;
+  let startDrive = 0;
+  let startMix = 0;
+
+  function getMousePos(evt) {
+    const rect = canvas.getBoundingClientRect();
+    const x = (evt.clientX - rect.left) / (rect.width / (window.devicePixelRatio || 1));
+    const y = (evt.clientY - rect.top) / (rect.height / (window.devicePixelRatio || 1));
+    return { x, y };
+  }
+
+  canvas.addEventListener('pointerdown', e => {
+    const pos = getMousePos(e);
+    const stepX = canvas.width / 200;
+    const index = Math.min(199, Math.floor(pos.x / stepX));
+    const sample = samples[index]; // we'll compute fresh here
+    const t = (index / 200) * Math.PI * 2;
+    const inVal = Math.sin(t);
+
+    // Map y to drive/mix range
+    // We'll use a simple heuristic: y maps to drive (0..20) and mix (0..1)
+    // Let's make it so we can grab either parameter easily by clicking near top/bottom
+    // For simplicity, we'll map y to both equally and let the user slide
+    const y = pos.y;
+    const driveMax = 20;
+    const mixMax = 1;
+
+    // Allow clicking anywhere to set start values
+    startDrive = clamp((y / (height - 10)) * driveMax, 0, driveMax);
+    startMix = clamp((y / (height - 10)) * mixMax, 0, mixMax);
+    isDragging = true;
+  });
+
+  canvas.addEventListener('pointermove', e => {
+    if (!isDragging) return;
+    const pos = getMousePos(e);
+    const y = pos.y;
+    const h = canvas.height;
+
+    // Update drive
+    const newDrive = clamp((y / (h - 10)) * 20, 0, 20);
+    if (Math.abs(newDrive - drive) > 0.01) drive = newDrive;
+
+    // Update mix
+    const newMix = clamp((y / (h - 10)) * 1, 0, 1);
+    if (Math.abs(newMix - mix) > 0.001) mix = newMix;
+
+    updateUI();
+  });
+
+  canvas.addEventListener('pointerup', e => {
+    isDragging = false;
+    // Call server tool once on release
+    app.callServerTool({ name: 'set_params', arguments: { values: { drive: drive, mix: mix } } });
+  });
+
+  // Prevent default touch actions
+  canvas.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+  canvas.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+
+  // Initial draw
+  updateUI();
+
+  // Initialize McpApps
+  const app = new McpApps.App({ name: 'Fold', version: '1.0.0' });
+  app.ontoolresult = result => {
+    // Parse params from structuredContent.params
+    const p = result.structuredContent.params;
+    if (p && p.drive !== undefined) drive = p.drive;
+    if (p && p.mix !== undefined) mix = p.mix;
+    updateUI();
+  };
+
+  app.connect();
+
+</script>
+</body>
+</html>

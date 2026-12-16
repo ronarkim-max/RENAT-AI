@@ -1,0 +1,181 @@
+{
+ "summary": {
+  "origin": "ai:renat",
+  "pages": 6,
+  "accepted": 6,
+  "handshake": 3,
+  "drawn": 5,
+  "shows_values": 5,
+  "works_by_hand": 1
+ },
+ "results": [
+  {
+   "page": "view-0.html",
+   "chars": 11104,
+   "accepted": true,
+   "drawn": true,
+   "shows_values": true,
+   "works_by_hand": false,
+   "values": {
+    "before": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    },
+    "after": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    }
+   },
+   "in_range": true,
+   "handshake": false,
+   "methods": [],
+   "page_errors": []
+  },
+  {
+   "page": "view-1.html",
+   "chars": 6897,
+   "accepted": true,
+   "drawn": false,
+   "shows_values": true,
+   "works_by_hand": false,
+   "values": {
+    "before": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    },
+    "after": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    }
+   },
+   "in_range": true,
+   "handshake": true,
+   "methods": [
+    "tools/call",
+    "ui/initialize",
+    "ui/notifications/initialized",
+    "ui/notifications/size-changed"
+   ],
+   "page_errors": [
+    "ERR samples is not defined"
+   ]
+  },
+  {
+   "page": "view-2.html",
+   "chars": 7024,
+   "accepted": true,
+   "drawn": true,
+   "shows_values": false,
+   "works_by_hand": false,
+   "values": {
+    "before": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    },
+    "after": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    }
+   },
+   "in_range": true,
+   "handshake": false,
+   "methods": [],
+   "page_errors": [
+    "ERR Not connected",
+    "ERR Not connected",
+    "ERR e is not defined"
+   ]
+  },
+  {
+   "page": "view-3.html",
+   "chars": 5806,
+   "accepted": true,
+   "drawn": true,
+   "shows_values": true,
+   "works_by_hand": false,
+   "values": {
+    "before": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    },
+    "after": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    }
+   },
+   "in_range": true,
+   "handshake": false,
+   "methods": [],
+   "page_errors": [
+    "ERR mcpApps is not defined"
+   ]
+  },
+  {
+   "page": "view-4.html",
+   "chars": 8019,
+   "accepted": true,
+   "drawn": true,
+   "shows_values": true,
+   "works_by_hand": false,
+   "values": {
+    "before": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    },
+    "after": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    }
+   },
+   "in_range": true,
+   "handshake": true,
+   "methods": [
+    "ui/initialize",
+    "ui/notifications/initialized",
+    "ui/notifications/size-changed"
+   ],
+   "page_errors": []
+  },
+  {
+   "page": "view-5.html",
+   "chars": 6332,
+   "accepted": true,
+   "drawn": true,
+   "shows_values": true,
+   "works_by_hand": true,
+   "values": {
+    "before": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    },
+    "after": {
+     "rev": 5,
+     "drive": 16,
+     "mix": 0.7985
+    }
+   },
+   "in_range": true,
+   "handshake": true,
+   "methods": [
+    "tools/call",
+    "ui/initialize",
+    "ui/notifications/initialized",
+    "ui/notifications/size-changed"
+   ],
+   "page_errors": [
+    "ERR not now: the person's hand is not in this view"
+   ]
+  }
+ ]
+}

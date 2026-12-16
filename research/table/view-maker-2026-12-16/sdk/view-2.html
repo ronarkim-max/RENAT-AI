@@ -1,0 +1,238 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Fold Wave Pad</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        canvas {
+            background-color: #252525;
+            border: 2px solid #444;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body>
+<canvas id="visualizer"></canvas>
+
+<script>
+const canvas = document.getElementById('visualizer');
+const ctx = canvas.getContext('2d');
+
+// Set canvas size
+canvas.width = window.innerWidth > 800 ? 800 : window.innerWidth;
+canvas.height = 160;
+
+// State
+let x = canvas.width / 2;
+let y = canvas.height / 2;
+let isDragging = false;
+let lastX = 0;
+let lastY = 0;
+let currentDrive = 1;
+let currentMix = 1;
+
+// Initialize McpApps
+const app = new McpApps.App({ name: 'Fold Module', version: '1.0.0' });
+
+// Handle Tool Results to update state
+app.ontoolresult = result => {
+    const params = result.structuredContent.params;
+    if (params.drive) currentDrive = params.drive.value;
+    if (params.mix) currentMix = params.mix.value;
+};
+
+// Initial call to set defaults (optional, as the app usually has defaults, but ensures state)
+app.callServerTool({ name: 'set_params', arguments: { values: { drive: 1, mix: 1 } } });
+
+// Helper for sound generation (using Web Audio API for visualization)
+const AudioContext = window.AudioContext || window.webkitAudioContext;
+const audioCtx = new AudioContext();
+const gainNode = audioCtx.createGain();
+const osc = audioCtx.createOscillator();
+osc.type = 'sawtooth'; // Sawtooth provides harmonics to show the fold clearly
+osc.connect(gainNode);
+gainNode.connect(audioCtx.destination);
+gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+
+function updateVisuals() {
+    // Normalize current values to 0-100 range for easier drawing
+    const driveNorm = currentDrive / 20;
+    const mixNorm = currentMix;
+
+    // 1. Draw Background Wave (Unfolded)
+    ctx.beginPath();
+    ctx.strokeStyle = '#666';
+    ctx.lineWidth = 2;
+    for (let i = 0; i < canvas.width; i++) {
+        // Standard sine wave
+        const y = canvas.height / 2 + Math.sin(i * 0.02) * 20;
+        if (i === 0) ctx.moveTo(i, y);
+        else ctx.lineTo(i, y);
+    }
+    ctx.stroke();
+
+    // 2. Draw Folded Wave (Mixed)
+    ctx.beginPath();
+    ctx.strokeStyle = '#00ffcc';
+    ctx.lineWidth = 3;
+    for (let i = 0; i < canvas.width; i++) {
+        // Formula: out = (1 - mix) * in + mix * sin(drive * pi/2 * in)
+        // We draw the "folded" part on top
+        
+        // Calculate the folded signal at this x position
+        // To make the visualization clear, we project the folded signal back onto the x-axis visually
+        // or we draw it as a separate layer.
+        // Let's draw the folded wave as a distinct curve.
+        
+        // The "in" signal is the standard sine
+        const inVal = Math.sin(i * 0.02);
+        
+        // The "fold" signal
+        const driveRad = driveNorm * Math.PI / 2;
+        const foldedVal = Math.sin(driveRad * i * 0.02);
+        
+        // Interpolate
+        const y = canvas.height / 2 + (1 - mixNorm) * inVal * 20 + mixNorm * foldedVal * 20;
+        
+        if (i === 0) ctx.moveTo(i, y);
+        else ctx.lineTo(i, y);
+    }
+    ctx.stroke();
+
+    // 3. Draw Controls
+    // X-Axis (Left-Right): Mix (0 to 1)
+    // Y-Axis (Up-Down): Drive (0 to 20)
+    
+    // Draw X-Slider
+    ctx.beginPath();
+    ctx.moveTo(20, canvas.height/2);
+    ctx.lineTo(20, canvas.height/2 - 100);
+    ctx.lineTo(20, canvas.height/2 - 20);
+    ctx.strokeStyle = '#666';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    
+    // X-Hover Area
+    ctx.beginPath();
+    ctx.arc(20, canvas.height/2 - 50, 15, 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(0, 255, 204, 0.2)';
+    ctx.fill();
+    ctx.strokeStyle = '#00ffcc';
+    ctx.stroke();
+
+    // Y-Slider
+    ctx.beginPath();
+    ctx.moveTo(canvas.width/2, 20);
+    ctx.lineTo(canvas.width/2, canvas.height);
+    ctx.lineTo(canvas.width/2, canvas.height/2);
+    ctx.strokeStyle = '#666';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Y-Hover Area
+    ctx.beginPath();
+    ctx.arc(canvas.width/2, canvas.height/2, 15, 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(0, 255, 204, 0.2)';
+    ctx.fill();
+    ctx.strokeStyle = '#00ffcc';
+    ctx.stroke();
+
+    // Labels
+    ctx.fillStyle = '#e0e0e0';
+    ctx.font = '14px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Mix (Fold Amount)', canvas.width/2, 25);
+    ctx.fillText('Drive (Fold Hardness)', canvas.width/2, 50);
+    ctx.fillText('0', canvas.width/2, canvas.height/2 + 10);
+    ctx.fillText('1', canvas.width/2, canvas.height/2 - 30);
+    ctx.fillText('0', 20, canvas.height/2 + 10);
+    ctx.fillText('20', 20, canvas.height/2 - 30);
+    
+    // Current Values Display
+    ctx.textAlign = 'right';
+    ctx.fillText(`${Math.round(currentDrive)} / 20`, canvas.width - 20, 25);
+    ctx.fillText(`${Math.round(currentMix * 100)}%`, canvas.width - 20, 50);
+
+    // Update Audio
+    // Drive affects frequency, Mix affects volume of the new frequency
+    osc.frequency.setValueAtTime(driveNorm * 500, audioCtx.currentTime); // 500Hz base
+    gainNode.gain.setValueAtTime(mixNorm * 0.1, audioCtx.currentTime);
+}
+
+// Pointer Event Handlers
+canvas.addEventListener('pointerdown', e => {
+    isDragging = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+    
+    // Update values on click
+    updateParams(e.clientX, e.clientY);
+    updateVisuals();
+});
+
+canvas.addEventListener('pointermove', e => {
+    if (!isDragging) return;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    
+    // Just update visuals for smooth dragging
+    updateVisuals();
+});
+
+canvas.addEventListener('pointerup', () => {
+    isDragging = false;
+    canvas.releasePointerCapture(e.pointerId);
+});
+
+function updateParams(x, y) {
+    // X: Mix (0 to 1)
+    // Map horizontal position (20 to canvas.width) to 0..1
+    const rangeX = canvas.width - 20;
+    const mixVal = (x - 20) / rangeX;
+    
+    // Clamp
+    if (mixVal < 0) mixVal = 0;
+    if (mixVal > 1) mixVal = 1;
+    currentMix = mixVal;
+
+    // Y: Drive (0 to 20)
+    // Map vertical position (canvas.height/2 - 100 to canvas.height/2) to 0..20
+    const rangeY = canvas.height / 2 - 100;
+    const driveVal = (canvas.height/2 - y) / rangeY;
+    
+    // Clamp
+    if (driveVal < 0) driveVal = 0;
+    if (driveVal > 20) driveVal = 20;
+    currentDrive = driveVal;
+
+    // Call server tool
+    app.callServerTool({
+        name: 'set_params',
+        arguments: {
+            values: {
+                mix: currentMix,
+                drive: currentDrive
+            }
+        }
+    });
+}
+
+// Start
+updateVisuals();
+
+</script>
+</body>
+</html>

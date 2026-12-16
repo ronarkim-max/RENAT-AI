@@ -36,8 +36,24 @@ The exchange, exactly:
 Draw with a <canvas> (100% wide, about 160 px tall), use pointer events (pointerdown / pointermove / pointerup with setPointerCapture), keep values inside min..max, and show the current values as text. Dark background, light lines. Reply with the HTML only, starting with <!doctype html>."""
 
 
-def prompt(wish: str) -> list:
-    return [{"role": "system", "content": PROTOCOL},
+SDK_PROTOCOL = """You write one complete HTML page (no external files, no network, inline <script> only) that runs inside a
+sandboxed iframe in RENAT Table and controls a module. Table has already loaded the MCP Apps SDK into the page as the
+global McpApps. Use it exactly like this:
+
+  const app = new McpApps.App({ name: '<your name>', version: '1.0.0' })
+  app.ontoolresult = result => { const p = result.structuredContent.params  // p.<name> = { value, min, max, label, protected }
+    /* update your drawing from p */ }
+  app.connect()   // once, after setting ontoolresult
+  // to change values, when the person finishes a drag (pointerup), not on every move:
+  app.callServerTool({ name: 'set_params', arguments: { values: { <name>: <number> } } })
+
+Draw with a <canvas> (100% wide, about 160 px tall), use pointer events (pointerdown / pointermove / pointerup with
+canvas.setPointerCapture(e.pointerId)), keep values inside min..max, and show the current values as text. Dark
+background, light lines. Reply with the HTML only, starting with <!doctype html>."""
+
+
+def prompt(wish: str, sdk: bool = False) -> list:
+    return [{"role": "system", "content": SDK_PROTOCOL if sdk else PROTOCOL},
             {"role": "user", "content": f"The module: {json.dumps(MODULE)}\nThe person's wish: {wish}\nWrite the page."}]
 
 
@@ -80,6 +96,7 @@ def main() -> None:
     a.add_argument("--n", type=int, default=6)
     a.add_argument("--temperature", type=float, default=0.7)
     a.add_argument("--max-tokens", type=int, default=7000)
+    a.add_argument("--sdk", action="store_true", help="the page uses Table's copy of the MCP Apps SDK (window.McpApps)")
     a.add_argument("--revise", action="store_true", help="read each view-<k>.html in --out, and where a reading finds problems, give them back to the model once")
     o = a.parse_args()
     out = Path(o.out); out.mkdir(parents=True, exist_ok=True)
@@ -108,7 +125,7 @@ def main() -> None:
     with open(out / "views.jsonl", "w", encoding="utf-8") as log:
         for k in range(o.n):
             wish = WISHES[k % len(WISHES)]
-            msgs = prompt(wish)
+            msgs = prompt(wish, o.sdk)
             t0 = time.time()
             text, stats = chat(o.llm, msgs, o.temperature, o.max_tokens)
             page = html_of(text or "")
@@ -116,7 +133,7 @@ def main() -> None:
             if page:
                 (out / f"view-{k}.html").write_text(page, encoding="utf-8")
             rec = {"k": k, "wish": wish, "seconds": round(time.time() - t0, 1), "html": bool(page), "chars": len(page or ""), "raw_chars": len(text or ""),
-                   "truncated": stats.get("predicted_tokens") == o.max_tokens,
+                   "truncated": stats.get("predicted_tokens") == o.max_tokens, "sdk": o.sdk,
                    "prompt_sha": hashlib.sha256(json.dumps(msgs).encode()).hexdigest()[:12], "stats": stats, "temperature": o.temperature}
             log.write(json.dumps(rec, ensure_ascii=False) + "\n"); log.flush()
             print(json.dumps(rec, ensure_ascii=False), flush=True)
