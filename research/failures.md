@@ -126,3 +126,13 @@
   - do not stack a reconstruction claim on a transcription channel that has not been calibrated on the target timbre class;
   - test structure (notes/onsets) and timbre separately.
 - Record: RENAT-AI `research/genesis/rev-2026-12-17/RESULTS-REV1.md`.
+
+## F-046 (12-17) REV-2a: structure channel alone does not identify ACE pieces
+- Result: 3/6 identified (prereg ≥5/6); the random-instrument arm scored 4/6.
+- The chroma+onset descriptors of the reconstructions carry only weak identity, consistent with transcription F1 0.14.
+
+## F-047 (12-17) REV-2b: timbre inversion fits stems but not pieces
+- Stem fits improved in 24 of 24 role fits, but piece identification was 1/6 and mean d(own) 0.220 vs 0.210.
+- Rule: a local proxy (a solo-demo match per instrument) is not evidence for a global property (piece identity);
+  test the global measure before investing in the local one.
+- Record: RENAT-AI `research/genesis/rev-2026-12-17/RESULTS-REV2.md`.

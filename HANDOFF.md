@@ -854,3 +854,8 @@
   - timbre inversion: search RENAT synth params per stem in the learned space;
   - a structure-only identification test (chroma/onset);
   - item-by-item approval requests for the next external assets (see REVERSE-DESIGN-MAP).
+- 07:45–07:55: **REV-2** preregistered and run.
+  - **2a** (structure channel only) identified 3/6: NOT MET (F-046).
+  - **2b** (timbre inversion) improved every stem fit but identified 1/6: NOT MET (F-047).
+  - Conclusion: piece identity lives in arrangement, mix and performance texture. The next own-network direction is
+    a learned texture and arrangement model.
