@@ -1,4 +1,4 @@
-# SYN-2 results: remembered structure + compile-once CMA is confirmed — the strongest sound→program method so far (12-16 14:00)
+# SYN-2 results: remembered structure + compile-once CMA is confirmed — the strongest sound→program method so far (12-16 12:15)
 test5 (seed 781, 100 new targets), 30 s per arm on one CPU thread, MSS (lower is better).
 
 | Arm | median | mean | exact (MSS < 1.5) | < 3 | renders in 30 s |
