@@ -47,3 +47,19 @@ running under GPU-HOLD while holding back only compute. Backup: `jobs-held/runne
   not shown.
 - `gpu-hold.ps1 acquire` waits for a fresh runner report, which is written between jobs. A long non-GPU job (a large
   fetch) delays acquire until it ends. GPU jobs never start under a hold.
+
+## 12-16 15:41–16:38: edge cases (directive 15:41 §11) and offline enforcement
+- **Tested in the isolated root `renat-pc-test`:**
+  - Corrupt ownership ledger: kept as `owned-procs.json.corrupt-<time>`, a new ledger started, nothing stopped.
+  - GPU-HOLD older than 6 h: ignored and logged once.
+  - Self-update hand-over under GPU-HOLD: the new copy took the lock 1 s later, and the held GPU job kept waiting.
+  - A job with an impossible `min_free_vram_mib`: waits, never fails.
+- **VRAM query failure:** a job that asks for free VRAM now waits when nvidia-smi fails, instead of running blind.
+  Reviewed in code; not reproducible without breaking nvidia-smi.
+- **Offline for all local model runs:** the runner sets `HF_HUB_OFFLINE`, `TRANSFORMERS_OFFLINE`,
+  `HF_DATASETS_OFFLINE` = 1 and `USE_HUB_KERNELS` = NO in its own environment, so every child inherits them.
+  - `train_env_check.py`, `adapter_tools.py` and `clap_embed.py` also set them themselves.
+  - Downloads only go through fetch jobs and the URL allowlist.
+- **Live:** parse check 0 errors; self-update 16:38 (pid 7152).
+- **Own job aborted:** text_embed 7-0007 was stopped at 15:54 with the runner's ABORT file. The few-shot read-out line
+  was closed by the directive.

@@ -1,6 +1,8 @@
 """Print the training environment facts (torch/CUDA/bitsandbytes/transformers/peft) and, with --base, the model config."""
 import json
 import sys
+import os as _os  # noqa: E402
+_os.environ["HF_HUB_OFFLINE"] = "1"; _os.environ["USE_HUB_KERNELS"] = "NO"  # local only (12-16 audit)
 
 out = {"python": sys.version.split()[0]}
 try:

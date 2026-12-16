@@ -6,6 +6,10 @@
   Every job writes .\results\<id>.json ; heartbeat in .\results\heartbeat.json ; log in .\runner.log
 #>
 $ErrorActionPreference = "Stop"
+# 12-16 (user directive 15:41 §11): every local model run is offline. Children inherit these, so a script that forgets
+# its own lines (text_embed 7-0003 did) still cannot reach the Hub or fetch Hub kernels. Downloads go only through
+# fetch jobs and their URL allowlist.
+$env:HF_HUB_OFFLINE = "1"; $env:TRANSFORMERS_OFFLINE = "1"; $env:HF_DATASETS_OFFLINE = "1"; $env:USE_HUB_KERNELS = "NO"
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Jobs = Join-Path $Root "jobs"; $Res = Join-Path $Root "results"; $Done = Join-Path $Root "jobs-done"
 $Tools = Join-Path $Root "tools"
@@ -20,7 +24,11 @@ function Log($m) { $line = "$(Get-Date -Format o) $m"; Add-Content -Path $Log -V
 # It never stops a process because of its name or path; other sessions' servers and scripts are left alone.
 $Owned = Join-Path $Res "owned-procs.json"
 function Proc-Start($procId) { try { (Get-Process -Id $procId -ErrorAction Stop).StartTime.ToUniversalTime().ToString("o") } catch { $null } }
-function Read-Owned { if (-not (Test-Path $Owned)) { return @() }; try { return @(Get-Content $Owned -Raw | ConvertFrom-Json) } catch { return @() } }
+function Read-Owned {
+  if (-not (Test-Path $Owned)) { return @() }
+  try { return @(Get-Content $Owned -Raw | ConvertFrom-Json | Where-Object { $_ -and $_.pid }) }
+  catch { $bad = "$Owned.corrupt-$(Get-Date -Format yyyyMMddHHmmss)"; try { Copy-Item $Owned $bad; Log "ownership ledger unreadable; kept as $bad, starting a new one" } catch {}; return @() }
+}
 function Save-Owned($list) { ConvertTo-Json -InputObject @($list) -Depth 4 | Set-Content $Owned }
 function Track($proc, $kind, $job) {
   if (-not $proc) { return }
@@ -45,11 +53,16 @@ $AllowedUrlPrefixes = @(
   "https://huggingface.co/ibm-granite/granite-4.2-8b-GGUF/", "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF/",
   "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-GGUF/", "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-GGUF/",
   # user approval 2026-12-15 08:30 KST: LAION-CLAP larger_clap_music (Apache-2.0), commit-pinned, sha256-checked
-  "https://huggingface.co/laion/larger_clap_music/"
+  "https://huggingface.co/laion/larger_clap_music/",
+  # user approval 2026-12-16 15:41 KST: Korean streaming Zipformer 174M (Apache-2.0 weights; AI-Hub-trained) for comparison
+  # with Table's SenseVoice only, and the Zeroth-Korean test split (CC BY 4.0, 457 utterances) as the minimal test set
+  "https://huggingface.co/kangkyu/icefall-asr-ko-streaming-zipformer-174m/resolve/",
+  "https://huggingface.co/datasets/kresnik/zeroth_korean/resolve/"
 )
 $AllowedJsonPrefixes = @(
   "https://api.github.com/repos/ggml-org/llama.cpp/releases", "https://api.github.com/repos/microsoft/diskspd/releases",
-  "https://api.github.com/repos/Edge0-AI/Edge0/releases", "https://huggingface.co/api/models/", "https://huggingface.co/api/models?"
+  "https://api.github.com/repos/Edge0-AI/Edge0/releases", "https://huggingface.co/api/models/", "https://huggingface.co/api/models?",
+  "https://huggingface.co/api/datasets/kresnik/zeroth_korean"
 )
 # llama-quantize/imatrix/perplexity: quantization Pareto experiments (user approval 2026-12-12 10:08 KST, "all pending")
 $AllowedTools = @("llama-bench.exe", "llama-server.exe", "llama-cli.exe", "diskspd.exe", "nvidia-smi.exe", "llama-gguf-split.exe",
@@ -292,7 +305,7 @@ function Pick-Job($hold) {
     $gpu = $GpuTypes -contains "$($jj.type)"; if ($null -ne $jj.gpu) { $gpu = [bool]$jj.gpu }
     $why = $null
     if ($gpu -and $hold) { $why = "GPU-HOLD" }
-    elseif ($gpu -and $jj.min_free_vram_mib) { $fv = Free-Vram; if ($null -ne $fv -and $fv -lt [int]$jj.min_free_vram_mib) { $why = "free VRAM $fv MiB < $($jj.min_free_vram_mib)" } }
+    elseif ($gpu -and $jj.min_free_vram_mib) { $fv = Free-Vram; if ($null -eq $fv) { $why = "free VRAM unknown (nvidia-smi failed)" } elseif ($fv -lt [int]$jj.min_free_vram_mib) { $why = "free VRAM $fv MiB < $($jj.min_free_vram_mib)" } }
     if ($why) { if ($script:Deferred[$c.BaseName] -ne $why) { Log "job $($c.BaseName) waits: $why"; $script:Deferred[$c.BaseName] = $why }; continue }
     return $c
   }
@@ -307,6 +320,8 @@ while (-not (Test-Path (Join-Path $Root "STOP"))) {
   if (Test-Path (Join-Path $Root "PAUSED-CASCADE")) { Start-Sleep -Seconds 10; continue }
   $gh = Join-Path $Root "GPU-HOLD"
   $hold = (Test-Path $gh) -and ((Get-Date) - (Get-Item $gh).LastWriteTime).TotalHours -lt 6
+  if ((Test-Path $gh) -and -not $hold -and -not $script:StaleHoldLogged) { Log "GPU-HOLD older than 6 h is ignored (touch it to renew)"; $script:StaleHoldLogged = $true }
+  if (-not (Test-Path $gh)) { $script:StaleHoldLogged = $false }
   if ($hold) {
     if (-not $script:HoldLogged) {
       Log "GPU-HOLD present: GPU jobs paused"; $script:HoldLogged = $true

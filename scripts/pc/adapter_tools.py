@@ -14,6 +14,8 @@ import argparse
 import json
 import os
 from pathlib import Path
+import os as _os  # noqa: E402
+_os.environ["HF_HUB_OFFLINE"] = "1"; _os.environ["USE_HUB_KERNELS"] = "NO"  # local only (12-16 audit)
 
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
