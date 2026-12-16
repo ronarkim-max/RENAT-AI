@@ -16,6 +16,20 @@ foreach ($d in @($Jobs, $Res, $Done, $Tools, $Models)) { New-Item -ItemType Dire
 $Log = Join-Path $Root "runner.log"
 function Log($m) { $line = "$(Get-Date -Format o) $m"; Add-Content -Path $Log -Value $line; Write-Host $line }
 
+# Process ownership (12-16, F-043): the runner records every child it starts as (pid, start time, kind, job, runner).
+# It never stops a process because of its name or path; other sessions' servers and scripts are left alone.
+$Owned = Join-Path $Res "owned-procs.json"
+function Proc-Start($procId) { try { (Get-Process -Id $procId -ErrorAction Stop).StartTime.ToUniversalTime().ToString("o") } catch { $null } }
+function Read-Owned { if (-not (Test-Path $Owned)) { return @() }; try { return @(Get-Content $Owned -Raw | ConvertFrom-Json) } catch { return @() } }
+function Save-Owned($list) { ConvertTo-Json -InputObject @($list) -Depth 4 | Set-Content $Owned }
+function Track($proc, $kind, $job) {
+  if (-not $proc) { return }
+  $l = @(Read-Owned | Where-Object { $_.pid -ne $proc.Id -and $_.start -and (Proc-Start $_.pid) -eq $_.start })
+  $l += [pscustomobject]@{ pid = $proc.Id; start = (Proc-Start $proc.Id); kind = $kind; job = "$job"; runner_pid = $PID; runner_start = (Proc-Start $PID) }
+  Save-Owned $l
+}
+function Owned-Alive { return @(Read-Owned | Where-Object { $_.start -and (Proc-Start $_.pid) -eq $_.start }) }
+
 $AllowedUrlPrefixes = @(
   "https://github.com/ggml-org/llama.cpp/releases/download/",
   "https://github.com/microsoft/diskspd/releases/download/",
@@ -114,6 +128,7 @@ function Job-TrainEnv($a) {
     if ($p.ExitCode -ne 0) { throw "venv failed" } }
   $py = Join-Path $venv "Scripts\python.exe"
   $p = Start-Process -FilePath $py -ArgumentList @("-m", "pip", "install", "--disable-pip-version-check", "-r", "`"$req`"") -NoNewWindow -PassThru -RedirectStandardOutput $outF -RedirectStandardError $errF
+  Track $p "train_env" $a.id
   $code = Wait-Proc $p 5400
   $freeze = (& $py -m pip freeze) -join "`n"
   return @{ exit = $code; tail = (Get-Content $outF -Tail 10) -join "`n"; err = (Get-Content $errF -Tail 10 -ErrorAction SilentlyContinue) -join "`n"; freeze = $freeze }
@@ -121,7 +136,9 @@ function Job-TrainEnv($a) {
 $AllowedPyScripts = @("scripts/pc/qlora_train.py", "scripts/pc/fusion_train.py", "scripts/pc/clap_embed.py", "scripts/pc/train_env_check.py", "third_party/llama.cpp-b12977/convert_lora_to_gguf.py",
   "third_party/llama.cpp-b12977/convert_hf_to_gguf.py",
   # user approval 2026-12-13 17:24 KST: offline CPU adapter merge (merge-base / merge-adapters)
-  "scripts/pc/adapter_tools.py")
+  "scripts/pc/adapter_tools.py",
+  # user approval 2026-12-16 13:02 KST: phrase embeddings from the existing Gemma-4 snapshot (no download), EMB-A2 language generalisation
+  "scripts/pc/text_embed.py")
 function Job-PyScript($a) {
   $rel = "$($a.script)"; if ($AllowedPyScripts -notcontains $rel) { throw "script not allowlisted: $rel" }
   $repo = Inside-Root "renat-ai"; $py = Join-Path (Inside-Root "tools\train-venv") "Scripts\python.exe"
@@ -130,6 +147,7 @@ function Job-PyScript($a) {
   $timeout = 3600; if ($a.timeout_s) { $timeout = [math]::Min(28800, [int]$a.timeout_s) }
   $outF = Join-Path $Res "$($a.id).stdout.txt"; $errF = Join-Path $Res "$($a.id).stderr.txt"
   $p = Start-Process -FilePath $py -ArgumentList (@("`"$(Join-Path $repo $rel)`"") + $argv) -WorkingDirectory $repo -NoNewWindow -PassThru -RedirectStandardOutput $outF -RedirectStandardError $errF
+  Track $p "pyscript" $a.id
   $code = Wait-Proc $p $timeout
   return @{ exit = $code; stdout_tail = (Get-Content $outF -Tail 60 -ErrorAction SilentlyContinue) -join "`n"; stderr_tail = (Get-Content $errF -Tail 40 -ErrorAction SilentlyContinue) -join "`n" }
 }
@@ -148,6 +166,7 @@ function Job-FetchAsync($a) {
   if ($a.min_free_gb -and $free -lt [double]$a.min_free_gb) { throw "not enough free space: $([math]::Round($free,1)) GB" }
   $cerr = Join-Path $Res "$($a.id).curl.txt"
   $cp = Start-Process -FilePath "curl.exe" -ArgumentList @("-sS", "-L", "--fail", "--retry", "5", "--retry-delay", "5", "-C", "-", "-o", "`"$dest`"", "`"$url`"") -NoNewWindow -PassThru -RedirectStandardError $cerr
+  Track $cp "fetch" $a.id
   $null = $cp.Handle  # keep the handle so ExitCode is readable after exit (F-030)
   $script:Async[$a.name] = @{ proc = $cp; dest = $dest; url = $url; started = (Get-Date) }
   return @{ started = $true; pid = $cp.Id; dest = $dest }
@@ -167,6 +186,7 @@ function Job-StudioStart($a) {
   if ($script:Studio -and -not $script:Studio.HasExited) { return @{ already = $true; pid = $script:Studio.Id } }
   $repo = Inside-Root "renat-ai"; $ws = Join-Path $env:USERPROFILE ".renat\studio"
   $script:Studio = Start-Process -FilePath "python" -ArgumentList @("-m", "genesis", "studio", "--workspace", "`"$ws`"", "--port", "7860") -WorkingDirectory $repo -NoNewWindow -PassThru -RedirectStandardOutput (Join-Path $Res "studio.log") -RedirectStandardError (Join-Path $Res "studio.err.log")
+  Track $script:Studio "studio" $a.id
   Start-Sleep 6
   $ok = $false; try { $r = Invoke-WebRequest -UseBasicParsing -TimeoutSec 5 http://127.0.0.1:7860/api/status; $ok = ($r.StatusCode -eq 200) } catch {}
   return @{ ok = $ok; pid = $script:Studio.Id; exited = $script:Studio.HasExited; err = (Get-Content (Join-Path $Res "studio.err.log") -Tail 30 -ErrorAction SilentlyContinue) -join "`n"; url = "http://127.0.0.1:7860/" }
@@ -190,6 +210,7 @@ function Job-Run($a) {
   $timeout = 1800; if ($a.timeout_s) { $timeout = [int]$a.timeout_s }
   $outF = Join-Path $Res "$($a.id).stdout.txt"; $errF = Join-Path $Res "$($a.id).stderr.txt"
   $p = Start-Process -FilePath $exe -ArgumentList $argv -NoNewWindow -PassThru -RedirectStandardOutput $outF -RedirectStandardError $errF
+  Track $p "run" $a.id
   $code = Wait-Proc $p $timeout
   return @{ exit = $code; stdout_tail = (Get-Content $outF -Tail 120 -ErrorAction SilentlyContinue) -join "`n"; stderr_tail = (Get-Content $errF -Tail 60 -ErrorAction SilentlyContinue) -join "`n" }
 }
@@ -201,8 +222,11 @@ function Job-ServerStart($a) {
   $exe = Find-Tool "llama-server.exe" $td; $argv = @(); if ($a.args) { $argv = @($a.args) }; Check-Args $argv
   if ($argv -contains "--host") { throw "host is fixed to 127.0.0.1" }
   $argv = (Resolve-ModelArgs $argv) + @("--host", "127.0.0.1", "--port", "8080")
+  $busy = @(Get-NetTCPConnection -LocalPort 8080 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { $_.OwningProcess })
+  if ($busy.Count -gt 0) { throw "port 8080 is in use by another process (pid $($busy -join ',')); it is not ours, so it is left running" }
   $log = Join-Path $Res "server.log"
   $script:Server = Start-Process -FilePath $exe -ArgumentList $argv -NoNewWindow -PassThru -RedirectStandardOutput $log -RedirectStandardError (Join-Path $Res "server.err.log")
+  Track $script:Server "server" $a.id
   $ready = $false; for ($i = 0; $i -lt 600; $i++) { Start-Sleep 1; if ($script:Server.HasExited) { break }; try { $r = Invoke-WebRequest -UseBasicParsing -TimeoutSec 2 http://127.0.0.1:8080/health; if ($r.StatusCode -eq 200) { $ready = $true; break } } catch {} }
   $vram = ""; try { $vram = (& nvidia-smi.exe --query-gpu=memory.used,memory.total --format=csv,noheader) -join ";" } catch {}
   return @{ ready = $ready; exited = $script:Server.HasExited; pid = $script:Server.Id; seconds_to_ready = $i; vram = $vram; err_tail = (Get-Content (Join-Path $Res "server.err.log") -Tail 80 -ErrorAction SilentlyContinue) -join "`n" }
@@ -210,6 +234,7 @@ function Job-ServerStart($a) {
 function Job-ServerStop() { if ($script:Server -and -not $script:Server.HasExited) { $script:Server.Kill() }; return @{ stopped = $true } }
 
 function Job-Http($a) {
+  if (-not ($script:Server -and -not $script:Server.HasExited)) { throw "no runner-owned model server is running; requests are never sent to another session's server" }
   $path = "$($a.path)"; if ($path -notmatch '^/[A-Za-z0-9_/\.\-]*$') { throw "bad path" }
   $uri = "http://127.0.0.1:8080$path"; $t0 = Get-Date
   if ($a.method -eq "POST") { $body = ($a.body | ConvertTo-Json -Depth 20 -Compress); $r = Invoke-WebRequest -UseBasicParsing -Method Post -Uri $uri -Body ([Text.Encoding]::UTF8.GetBytes($body)) -ContentType "application/json" -TimeoutSec 900 }
@@ -241,43 +266,62 @@ function Job-Genesis($a) {
   $argv = @("-m", "genesis", $sub); if ($a.args) { Check-Args @($a.args); $argv += @($a.args) }
   $outF = Join-Path $Res "$($a.id).stdout.txt"; $errF = Join-Path $Res "$($a.id).stderr.txt"
   $p = Start-Process -FilePath "python" -ArgumentList $argv -WorkingDirectory $repo -NoNewWindow -PassThru -RedirectStandardOutput $outF -RedirectStandardError $errF
+  Track $p "genesis" $a.id
   $code = Wait-Proc $p 7200
   return @{ exit = $code; stdout_tail = (Get-Content $outF -Tail 60) -join "`n"; stderr_tail = (Get-Content $errF -Tail 40 -ErrorAction SilentlyContinue) -join "`n" }
 }
 
-Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $Root "STOP")
-# Only one runner: stop stale runners of THIS root and the children they started (stalled jobs from before a restart).
-try {
-  $stale = @(Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -and (
-      ($_.Name -match '^powershell' -and $_.CommandLine -like "*$Root\runner.ps1*") -or
-      ($_.Name -eq 'llama-server.exe' -and $_.ExecutablePath -like "$Root\tools\*") -or
-      ($_.Name -eq 'python.exe' -and $_.CommandLine -match ' -m genesis ' -and $_.CommandLine -notmatch ' --cli ') -or
-      ($_.ExecutablePath -like "$Root\tools\train-venv\*") ) })
-  foreach ($x in $stale) { try { Stop-Process -Id $x.ProcessId -Force; Log "stopped stale process $($x.ProcessId) $($x.Name)" } catch {} }
-} catch { Log "stale-process check failed: $_" }
+# Only one runner per root, by a named lock (12-16, F-043). A second copy waits up to 90 s (self-update hand-over) and
+# then exits; nothing is killed. Children of an earlier runner that are still alive are reported, not stopped: the
+# per-job VRAM gate below keeps new GPU work off a busy GPU.
+$LockName = "Local\RENAT-PC-runner-" + ([BitConverter]::ToString([Security.Cryptography.SHA1]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($Root.ToLower()))).Replace("-", "").Substring(0, 12))
+$RunLock = New-Object System.Threading.Mutex($false, $LockName); $got = $false
+try { $got = $RunLock.WaitOne(90000) } catch [System.Threading.AbandonedMutexException] { $got = $true }
+if (-not $got) { Log "another runner holds $LockName; this copy (pid $PID) exits without touching it"; exit }
+Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $Root "STOP")  # only the lock holder clears STOP
+$orph = @(Owned-Alive | Where-Object { $_.runner_pid -ne $PID })
+foreach ($x in $orph) { Log "still running from an earlier runner (left alone): pid $($x.pid) $($x.kind) job $($x.job)" }
+Save-Owned $orph
+$GpuTypes = @("server_start", "pyscript", "genesis", "run", "studio_start")
+$Deferred = @{}
+function Free-Vram { try { return [int]((& nvidia-smi.exe --query-gpu=memory.free --format=csv,noheader,nounits | Select-Object -First 1).Trim()) } catch { return $null } }
+# next runnable job: under GPU-HOLD only GPU jobs wait; a job with min_free_vram_mib waits until that much VRAM is free
+function Pick-Job($hold) {
+  foreach ($c in (Get-ChildItem $Jobs -Filter *.json | Sort-Object Name)) {
+    try { $jj = Get-Content $c.FullName -Raw | ConvertFrom-Json } catch { return $c }
+    $gpu = $GpuTypes -contains "$($jj.type)"; if ($null -ne $jj.gpu) { $gpu = [bool]$jj.gpu }
+    $why = $null
+    if ($gpu -and $hold) { $why = "GPU-HOLD" }
+    elseif ($gpu -and $jj.min_free_vram_mib) { $fv = Free-Vram; if ($null -ne $fv -and $fv -lt [int]$jj.min_free_vram_mib) { $why = "free VRAM $fv MiB < $($jj.min_free_vram_mib)" } }
+    if ($why) { if ($script:Deferred[$c.BaseName] -ne $why) { Log "job $($c.BaseName) waits: $why"; $script:Deferred[$c.BaseName] = $why }; continue }
+    return $c
+  }
+  return $null
+}
 Log "runner started at $Root (pid $PID), models at $Models"
 while (-not (Test-Path (Join-Path $Root "STOP"))) {
-  @{ alive = (Get-Date -Format o); pid = $PID; server_running = [bool]($script:Server -and -not $script:Server.HasExited) } | ConvertTo-Json | Set-Content (Join-Path $Res "heartbeat.json")
-  # GPU time-sharing with the Table team (12-15): while .\GPU-HOLD exists (and is < 6 h old) no new job starts;
-  # the running job is never interrupted. Delete the file to release. An older file is ignored (forgotten hold).
+  @{ alive = (Get-Date -Format o); pid = $PID; server_running = [bool]($script:Server -and -not $script:Server.HasExited); owned_alive = @(Owned-Alive).Count; waiting = @($script:Deferred.Keys | Where-Object { Test-Path (Join-Path $Jobs "$_.json") }) } | ConvertTo-Json | Set-Content (Join-Path $Res "heartbeat.json")
+  # GPU time-sharing with the Table team (12-15, revised 12-16): while .\GPU-HOLD exists (and is < 6 h old) no new GPU job
+  # starts; other jobs still run and the running job is never interrupted. Delete the file to release. An older file
+  # is ignored (forgotten hold).
   if (Test-Path (Join-Path $Root "PAUSED-CASCADE")) { Start-Sleep -Seconds 10; continue }
   $gh = Join-Path $Root "GPU-HOLD"
-  if ((Test-Path $gh) -and ((Get-Date) - (Get-Item $gh).LastWriteTime).TotalHours -lt 6) {
+  $hold = (Test-Path $gh) -and ((Get-Date) - (Get-Item $gh).LastWriteTime).TotalHours -lt 6
+  if ($hold) {
     if (-not $script:HoldLogged) {
-      Log "GPU-HOLD present: queue paused"; $script:HoldLogged = $true
+      Log "GPU-HOLD present: GPU jobs paused"; $script:HoldLogged = $true
       # free the VRAM this runner holds between jobs (the resident model server), then report what the GPU holds
       if ($script:Server -and -not $script:Server.HasExited) { try { $script:Server.Kill(); Log "GPU-HOLD: model server stopped" } catch {} }
     }
     $smi = "nvidia-smi"; $used = $null; $apps = @()
     try { $used = [int]((& $smi --query-gpu=memory.used --format=csv,noheader,nounits | Select-Object -First 1).Trim()) } catch {}
     try { $apps = @(& $smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader 2>$null | Where-Object { $_ }) } catch {}
-    $mine = @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object { $_.ExecutablePath -like "$Root\*" -and $_.ProcessId -ne $PID } | ForEach-Object { $_.ProcessId })
+    $mine = @(Owned-Alive)
     @{ hold = $true; runner_idle = $true; runner_child_processes = $mine.Count; vram_used_mib = $used; gpu_compute_app_count = $apps.Count; at = (Get-Date -Format o) } | ConvertTo-Json | Set-Content (Join-Path $Res "gpu-hold.json")
-    Start-Sleep -Seconds 10; continue
   }
-  if ($script:HoldLogged) { Log "GPU-HOLD released"; $script:HoldLogged = $false; @{ hold = $false; at = (Get-Date -Format o) } | ConvertTo-Json | Set-Content (Join-Path $Res "gpu-hold.json") }
+  if ((-not $hold) -and $script:HoldLogged) { Log "GPU-HOLD released"; $script:HoldLogged = $false; @{ hold = $false; at = (Get-Date -Format o) } | ConvertTo-Json | Set-Content (Join-Path $Res "gpu-hold.json") }
   # one job per pass, re-listed every time: jobs added while the queue runs are seen at the next job (F-024)
-  foreach ($f in (Get-ChildItem $Jobs -Filter *.json | Sort-Object Name | Select-Object -First 1)) {
+  foreach ($f in @(Pick-Job $hold | Where-Object { $_ })) {
     $id = $f.BaseName; $t0 = Get-Date
     try {
       $j = Get-Content $f.FullName -Raw | ConvertFrom-Json; $j | Add-Member -NotePropertyName id -NotePropertyValue $id -Force
@@ -323,4 +367,6 @@ while (-not (Test-Path (Join-Path $Root "STOP"))) {
 }
 if ($script:Server -and -not $script:Server.HasExited) { $script:Server.Kill() }
 if ($script:Studio -and -not $script:Studio.HasExited) { $script:Studio.Kill() }
+Save-Owned @(Owned-Alive)
+try { $RunLock.ReleaseMutex() } catch {}
 Log "runner stopped"
