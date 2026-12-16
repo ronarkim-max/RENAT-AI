@@ -182,3 +182,8 @@ Nothing beyond these four items was downloaded or installed.
   recorded).
 - **The two model `.py` files** are executed by the evaluation (`trust_remote_code`-style). They were read from the
   pinned revision. Code review notes go in `research/genesis/emb-2026-12-16/ace/REVIEW.md` before the result is used.
+- **ace-venv built** (job 8-0039, 23:12–23:20, exit 0): **6,330 MB** at `tools\ace-venv`, 69 packages.
+  - Includes torch 2.7.1+cu128, transformers 4.57.6 and torchao 0.16.0, from download.pytorch.org and PyPI.
+  - Every package's version, source host and sha256 is in
+    `research/genesis/emb-2026-12-16/ace/ace-venv-lock.txt`, and the freeze is in `ace-venv-freeze.json`.
+  - `train-venv` and `eval-venv` were not touched.
