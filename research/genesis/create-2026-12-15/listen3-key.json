@@ -1,0 +1,65 @@
+[
+ {
+  "pair": 1,
+  "seed": 22,
+  "A": "v2",
+  "A_orig_rms_db": -16.26,
+  "A_clipped_after_match": 0.0,
+  "B": "v1",
+  "B_orig_rms_db": -25.11,
+  "B_clipped_after_match": 0.0
+ },
+ {
+  "pair": 2,
+  "seed": 23,
+  "A": "v1",
+  "A_orig_rms_db": -19.47,
+  "A_clipped_after_match": 0.0,
+  "B": "v2",
+  "B_orig_rms_db": -19.47,
+  "B_clipped_after_match": 0.0
+ },
+ {
+  "pair": 3,
+  "seed": 24,
+  "A": "v2",
+  "A_orig_rms_db": -23.49,
+  "A_clipped_after_match": 1.6276041666666666e-07,
+  "B": "v1",
+  "B_orig_rms_db": -23.98,
+  "B_clipped_after_match": 3.255208333333333e-07
+ },
+ {
+  "pair": 4,
+  "seed": 25,
+  "A": "v1",
+  "A_orig_rms_db": -22.16,
+  "A_clipped_after_match": 0.0,
+  "B": "v2",
+  "B_orig_rms_db": -22.01,
+  "B_clipped_after_match": 0.0
+ },
+ {
+  "pair": 5,
+  "seed": 26,
+  "A": "v1",
+  "A_orig_rms_db": -22.03,
+  "A_clipped_after_match": 0.0,
+  "B": "v2",
+  "B_orig_rms_db": -20.14,
+  "B_clipped_after_match": 0.0
+ },
+ {
+  "pair": 6,
+  "seed": 27,
+  "A": "v2",
+  "A_orig_rms_db": -19.15,
+  "A_clipped_after_match": 0.0,
+  "B": "v1",
+  "B_orig_rms_db": -20.74,
+  "B_clipped_after_match": 0.0
+ },
+ {
+  "note": "pair with seed 23: v1 and v2 produced identical audio (no revision in either); a catch pair"
+ }
+]

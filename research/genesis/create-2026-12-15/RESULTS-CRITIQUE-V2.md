@@ -73,3 +73,13 @@ computed on the same final audio for comparison only; they did not drive any rev
 - **Recorded:** preference, two 1–5 ratings and a comment.
 - **Reading:** listener preference is the only aesthetic evidence. No verdict is drawn from fewer than 6 answered
   pairs.
+
+## Listening page 3 published (20:42): artifact 6a055db8, db answers3/c{n}, key in `listen3-key.json`
+- **v3f** (critique v1, same staging v2): T1 is clean too (peaks ≤ 0.65).
+- **v1's convention revisions applied:**
+  - master lowpass to 9.6 kHz in r22, r24, r25 and r27, and 5.76 kHz in r27;
+  - gamma sharpening in r22 and r26;
+  - `air` ×0.5 in r26.
+- **r23:** v1 and v2 rendered identical audio, so its pair is a **catch pair** (an honest listener should answer
+  "비슷함", i.e. similar).
+- Loudness was matched to −20 dB RMS with no clipping beyond 3e-7 of samples.
