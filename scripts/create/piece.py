@@ -78,7 +78,8 @@ def program(spec):
         body = Q.s2s(tuple_(v["expr"]))
         dc = "(_ <: _ - " + Q.lp1("20", "_") + ")"
         lines.append(f"{r}_raw = ({body}) : {dc} : max(-1) : min(1);")
-        lines.append(f"{r}_env = {env_expr(bounds, [(x ** spec.get('gamma', 1.0)) * v['gain'] * v.get('mute', 1) for x in lev[r]])};")
+        sg = spec.get("sect_gain") or [1.0] * len(lev[r])  # CREATE-3 frame v3: per-section gain applied after gamma
+        lines.append(f"{r}_env = {env_expr(bounds, [(x ** spec.get('gamma', 1.0)) * v['gain'] * v.get('mute', 1) * g for x, g in zip(lev[r], sg)])};")
         pan = f"({v['pan']:.3f} + {v['pan_depth']:.3f}*os.osc({v['pan_rate']:.4f}))"
         lines.append(f"{r}_pan = max(0,min(1,{pan}));")
     # causal coupling: the motion voice's amplitude follower ducks the ground voice (sidechain)
@@ -181,11 +182,9 @@ def revise(spec, findings, st):
                     if lev[r][k] > 0:
                         spec["voices"][r]["gain"] = round(min(4.0, spec["voices"][r]["gain"] * 1.6), 3)
                 done.append(f"voices active in section {k} ×1.6")
-            else:  # CREATE-3 frame fix (agent, 12-16): raise the quiet section's own levels, not the voices everywhere
-                for r in ROLES:
-                    if lev[r][k] > 0:
-                        lev[r][k] = round(min(3.0, lev[r][k] * 2.0), 3)
-                done.append(f"section {k}: active role levels ×2 (that section only)")
+            else:  # CREATE-3 frame fix (agent, 12-16): raise the quiet section only, after gamma (levels > 1 under gamma exploded: r22 v3b)
+                sg = spec.setdefault("sect_gain", [1.0] * len(lev[ROLES[0]])); sg[k] = round(min(8.0, sg[k] * 2.0), 3)
+                done.append(f"section {k}: section gain ×2 (that section only, after gamma)")
         elif kind == "widen" and "widen" not in [d.split(" ")[0] for d in done]:
             for r in ("body", "air"):
                 spec["voices"][r]["pan_depth"] = round(min(0.5, spec["voices"][r]["pan_depth"] + 0.15), 3)
