@@ -1,4 +1,4 @@
-# Reverse design of external creative work into RENAT-editable structure: technology map (12-17 07:35 KST)
+# Reverse design of external creative work into RENAT-editable structure: technology map (12-17 07:21 KST)
 
 Directive 07:16. The goal is not a MIDI dump or stem splitting. RENAT should *understand* an external work: separate,
 transcribe, recognise and parametrise each layer, reconstruct it as an editable Act/graph structure, and absorb the

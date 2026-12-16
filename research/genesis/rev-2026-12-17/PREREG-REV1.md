@@ -1,4 +1,4 @@
-# REV-1: can RENAT recover the structure of music? Calibration on known ground truth, then ACE (pre-registered 12-17 07:36 KST)
+# REV-1: can RENAT recover the structure of music? Calibration on known ground truth, then ACE (pre-registered 12-17 07:22 KST)
 
 ## A: calibration (ground truth known)
 - **Input:** the 6 CREATE-5 pieces (`var/create/c5/s41`–`s46`). RENAT generated every note, so each role's onset and
