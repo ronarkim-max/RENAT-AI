@@ -1,0 +1,698 @@
+{
+ "p1_rank": 1,
+ "top3": [
+  {
+   "law": "step",
+   "vis": "scale",
+   "dir": 1,
+   "gate": 0.1562,
+   "acc": 0.6922,
+   "maj": 0.536,
+   "transfer": -0.0128,
+   "cells": [
+    0.29,
+    0.286,
+    0.303,
+    0.273,
+    -0.079,
+    -0.139,
+    -0.187,
+    -0.361,
+    -0.19,
+    -0.141,
+    -0.107,
+    -0.101
+   ]
+  },
+  {
+   "law": "gain",
+   "vis": "scale",
+   "dir": 1,
+   "gate": 0.129,
+   "acc": 0.6649,
+   "maj": 0.536,
+   "transfer": -0.0615,
+   "cells": [
+    0.209,
+    0.209,
+    0.244,
+    0.196,
+    -0.146,
+    -0.19,
+    -0.162,
+    -0.376,
+    -0.228,
+    -0.119,
+    -0.176,
+    -0.199
+   ]
+  },
+  {
+   "law": "regularity",
+   "vis": "scale",
+   "dir": -1,
+   "gate": 0.1205,
+   "acc": 0.6564,
+   "maj": 0.536,
+   "transfer": 0.0634,
+   "cells": [
+    0.185,
+    0.177,
+    0.2,
+    0.083,
+    -0.16,
+    -0.102,
+    0.235,
+    -0.09,
+    -0.067,
+    -0.003,
+    0.1,
+    0.202
+   ]
+  }
+ ],
+ "primary_met": true,
+ "table": [
+  {
+   "law": "regularity",
+   "vis": "regularity",
+   "dir": 1,
+   "gate": 0.1868,
+   "acc": 0.7077,
+   "maj": 0.5209
+  },
+  {
+   "law": "step",
+   "vis": "scale",
+   "dir": 1,
+   "gate": 0.1562,
+   "acc": 0.6922,
+   "maj": 0.536,
+   "transfer": -0.0128,
+   "cells": [
+    0.29,
+    0.286,
+    0.303,
+    0.273,
+    -0.079,
+    -0.139,
+    -0.187,
+    -0.361,
+    -0.19,
+    -0.141,
+    -0.107,
+    -0.101
+   ]
+  },
+  {
+   "law": "gain",
+   "vis": "scale",
+   "dir": 1,
+   "gate": 0.129,
+   "acc": 0.6649,
+   "maj": 0.536,
+   "transfer": -0.0615,
+   "cells": [
+    0.209,
+    0.209,
+    0.244,
+    0.196,
+    -0.146,
+    -0.19,
+    -0.162,
+    -0.376,
+    -0.228,
+    -0.119,
+    -0.176,
+    -0.199
+   ]
+  },
+  {
+   "law": "regularity",
+   "vis": "scale",
+   "dir": -1,
+   "gate": 0.1205,
+   "acc": 0.6564,
+   "maj": 0.536,
+   "transfer": 0.0634,
+   "cells": [
+    0.185,
+    0.177,
+    0.2,
+    0.083,
+    -0.16,
+    -0.102,
+    0.235,
+    -0.09,
+    -0.067,
+    -0.003,
+    0.1,
+    0.202
+   ]
+  },
+  {
+   "law": "pace",
+   "vis": "scale",
+   "dir": -1,
+   "gate": 0.0786,
+   "acc": 0.6146,
+   "maj": 0.536
+  },
+  {
+   "law": "gain",
+   "vis": "scale",
+   "dir": -1,
+   "gate": 0.0543,
+   "acc": 0.5903,
+   "maj": 0.536
+  },
+  {
+   "law": "pace",
+   "vis": "regularity",
+   "dir": 1,
+   "gate": 0.0259,
+   "acc": 0.5468,
+   "maj": 0.5209
+  },
+  {
+   "law": "step",
+   "vis": "regularity",
+   "dir": -1,
+   "gate": 0.0075,
+   "acc": 0.5284,
+   "maj": 0.5209
+  },
+  {
+   "law": "pace",
+   "vis": "edges",
+   "dir": -1,
+   "gate": 0.0071,
+   "acc": 0.4883,
+   "maj": 0.4812
+  },
+  {
+   "law": "drift",
+   "vis": "regularity",
+   "dir": -1,
+   "gate": 0.0005,
+   "acc": 0.5214,
+   "maj": 0.5209
+  },
+  {
+   "law": "step",
+   "vis": "scale",
+   "dir": -1,
+   "gate": -0.0178,
+   "acc": 0.5181,
+   "maj": 0.536
+  },
+  {
+   "law": "drift",
+   "vis": "scale",
+   "dir": 1,
+   "gate": -0.0225,
+   "acc": 0.5134,
+   "maj": 0.536
+  },
+  {
+   "law": "gain",
+   "vis": "edges",
+   "dir": 1,
+   "gate": -0.0304,
+   "acc": 0.4507,
+   "maj": 0.4812
+  },
+  {
+   "law": "step",
+   "vis": "edges",
+   "dir": 1,
+   "gate": -0.0377,
+   "acc": 0.4435,
+   "maj": 0.4812
+  },
+  {
+   "law": "gain",
+   "vis": "regularity",
+   "dir": -1,
+   "gate": -0.0429,
+   "acc": 0.478,
+   "maj": 0.5209
+  },
+  {
+   "law": "memory",
+   "vis": "density",
+   "dir": -1,
+   "gate": -0.0473,
+   "acc": 0.6829,
+   "maj": 0.7301
+  },
+  {
+   "law": "memory",
+   "vis": "orientation",
+   "dir": 1,
+   "gate": -0.0476,
+   "acc": 0.822,
+   "maj": 0.8696
+  },
+  {
+   "law": "drift",
+   "vis": "density",
+   "dir": -1,
+   "gate": -0.0515,
+   "acc": 0.6786,
+   "maj": 0.7301
+  },
+  {
+   "law": "gain",
+   "vis": "edges",
+   "dir": -1,
+   "gate": -0.0566,
+   "acc": 0.4245,
+   "maj": 0.4812
+  },
+  {
+   "law": "memory",
+   "vis": "orientation",
+   "dir": -1,
+   "gate": -0.0594,
+   "acc": 0.8102,
+   "maj": 0.8696
+  },
+  {
+   "law": "pace",
+   "vis": "edges",
+   "dir": 1,
+   "gate": -0.0606,
+   "acc": 0.4205,
+   "maj": 0.4812
+  },
+  {
+   "law": "memory",
+   "vis": "density",
+   "dir": 1,
+   "gate": -0.0647,
+   "acc": 0.6654,
+   "maj": 0.7301
+  },
+  {
+   "law": "drift",
+   "vis": "density",
+   "dir": 1,
+   "gate": -0.07,
+   "acc": 0.6602,
+   "maj": 0.7301
+  },
+  {
+   "law": "gain",
+   "vis": "regularity",
+   "dir": 1,
+   "gate": -0.0828,
+   "acc": 0.4381,
+   "maj": 0.5209
+  },
+  {
+   "law": "drift",
+   "vis": "orientation",
+   "dir": 1,
+   "gate": -0.0865,
+   "acc": 0.7832,
+   "maj": 0.8696
+  },
+  {
+   "law": "memory",
+   "vis": "regularity",
+   "dir": -1,
+   "gate": -0.0867,
+   "acc": 0.4343,
+   "maj": 0.5209
+  },
+  {
+   "law": "step",
+   "vis": "edges",
+   "dir": -1,
+   "gate": -0.0887,
+   "acc": 0.3924,
+   "maj": 0.4812
+  },
+  {
+   "law": "drift",
+   "vis": "orientation",
+   "dir": -1,
+   "gate": -0.0915,
+   "acc": 0.7782,
+   "maj": 0.8696
+  },
+  {
+   "law": "regularity",
+   "vis": "edges",
+   "dir": -1,
+   "gate": -0.0947,
+   "acc": 0.3865,
+   "maj": 0.4812
+  },
+  {
+   "law": "drift",
+   "vis": "scale",
+   "dir": -1,
+   "gate": -0.1118,
+   "acc": 0.4242,
+   "maj": 0.536
+  },
+  {
+   "law": "drift",
+   "vis": "regularity",
+   "dir": 1,
+   "gate": -0.1261,
+   "acc": 0.3948,
+   "maj": 0.5209
+  },
+  {
+   "law": "regularity",
+   "vis": "edges",
+   "dir": 1,
+   "gate": -0.1309,
+   "acc": 0.3503,
+   "maj": 0.4812
+  },
+  {
+   "law": "step",
+   "vis": "regularity",
+   "dir": 1,
+   "gate": -0.1342,
+   "acc": 0.3867,
+   "maj": 0.5209
+  },
+  {
+   "law": "memory",
+   "vis": "regularity",
+   "dir": 1,
+   "gate": -0.1406,
+   "acc": 0.3803,
+   "maj": 0.5209
+  },
+  {
+   "law": "pace",
+   "vis": "symmetry",
+   "dir": 1,
+   "gate": -0.1479,
+   "acc": 0.5382,
+   "maj": 0.6861
+  },
+  {
+   "law": "regularity",
+   "vis": "symmetry",
+   "dir": 1,
+   "gate": -0.1696,
+   "acc": 0.5165,
+   "maj": 0.6861
+  },
+  {
+   "law": "drift",
+   "vis": "edges",
+   "dir": -1,
+   "gate": -0.1781,
+   "acc": 0.3031,
+   "maj": 0.4812
+  },
+  {
+   "law": "pace",
+   "vis": "scale",
+   "dir": 1,
+   "gate": -0.1855,
+   "acc": 0.3505,
+   "maj": 0.536
+  },
+  {
+   "law": "memory",
+   "vis": "scale",
+   "dir": 1,
+   "gate": -0.1883,
+   "acc": 0.3477,
+   "maj": 0.536
+  },
+  {
+   "law": "drift",
+   "vis": "edges",
+   "dir": 1,
+   "gate": -0.1909,
+   "acc": 0.2903,
+   "maj": 0.4812
+  },
+  {
+   "law": "memory",
+   "vis": "scale",
+   "dir": -1,
+   "gate": -0.2253,
+   "acc": 0.3107,
+   "maj": 0.536
+  },
+  {
+   "law": "memory",
+   "vis": "edges",
+   "dir": -1,
+   "gate": -0.2453,
+   "acc": 0.2359,
+   "maj": 0.4812
+  },
+  {
+   "law": "pace",
+   "vis": "regularity",
+   "dir": -1,
+   "gate": -0.2594,
+   "acc": 0.2615,
+   "maj": 0.5209
+  },
+  {
+   "law": "memory",
+   "vis": "edges",
+   "dir": 1,
+   "gate": -0.2757,
+   "acc": 0.2054,
+   "maj": 0.4812
+  },
+  {
+   "law": "regularity",
+   "vis": "density",
+   "dir": 1,
+   "gate": -0.2825,
+   "acc": 0.4476,
+   "maj": 0.7301
+  },
+  {
+   "law": "step",
+   "vis": "density",
+   "dir": -1,
+   "gate": -0.284,
+   "acc": 0.4461,
+   "maj": 0.7301
+  },
+  {
+   "law": "step",
+   "vis": "symmetry",
+   "dir": -1,
+   "gate": -0.2895,
+   "acc": 0.3966,
+   "maj": 0.6861
+  },
+  {
+   "law": "step",
+   "vis": "density",
+   "dir": 1,
+   "gate": -0.2962,
+   "acc": 0.434,
+   "maj": 0.7301
+  },
+  {
+   "law": "gain",
+   "vis": "density",
+   "dir": -1,
+   "gate": -0.2963,
+   "acc": 0.4339,
+   "maj": 0.7301
+  },
+  {
+   "law": "gain",
+   "vis": "density",
+   "dir": 1,
+   "gate": -0.2978,
+   "acc": 0.4323,
+   "maj": 0.7301
+  },
+  {
+   "law": "regularity",
+   "vis": "scale",
+   "dir": 1,
+   "gate": -0.3015,
+   "acc": 0.2345,
+   "maj": 0.536
+  },
+  {
+   "law": "gain",
+   "vis": "symmetry",
+   "dir": -1,
+   "gate": -0.3065,
+   "acc": 0.3796,
+   "maj": 0.6861
+  },
+  {
+   "law": "drift",
+   "vis": "symmetry",
+   "dir": -1,
+   "gate": -0.3304,
+   "acc": 0.3557,
+   "maj": 0.6861
+  },
+  {
+   "law": "regularity",
+   "vis": "regularity",
+   "dir": -1,
+   "gate": -0.3395,
+   "acc": 0.1814,
+   "maj": 0.5209
+  },
+  {
+   "law": "regularity",
+   "vis": "density",
+   "dir": -1,
+   "gate": -0.3558,
+   "acc": 0.3743,
+   "maj": 0.7301
+  },
+  {
+   "law": "memory",
+   "vis": "symmetry",
+   "dir": 1,
+   "gate": -0.3563,
+   "acc": 0.3297,
+   "maj": 0.6861
+  },
+  {
+   "law": "memory",
+   "vis": "symmetry",
+   "dir": -1,
+   "gate": -0.3733,
+   "acc": 0.3128,
+   "maj": 0.6861
+  },
+  {
+   "law": "gain",
+   "vis": "symmetry",
+   "dir": 1,
+   "gate": -0.3792,
+   "acc": 0.3069,
+   "maj": 0.6861
+  },
+  {
+   "law": "drift",
+   "vis": "symmetry",
+   "dir": 1,
+   "gate": -0.4006,
+   "acc": 0.2854,
+   "maj": 0.6861
+  },
+  {
+   "law": "step",
+   "vis": "symmetry",
+   "dir": 1,
+   "gate": -0.4123,
+   "acc": 0.2737,
+   "maj": 0.6861
+  },
+  {
+   "law": "step",
+   "vis": "orientation",
+   "dir": 1,
+   "gate": -0.4229,
+   "acc": 0.4467,
+   "maj": 0.8696
+  },
+  {
+   "law": "step",
+   "vis": "orientation",
+   "dir": -1,
+   "gate": -0.426,
+   "acc": 0.4436,
+   "maj": 0.8696
+  },
+  {
+   "law": "regularity",
+   "vis": "orientation",
+   "dir": -1,
+   "gate": -0.44,
+   "acc": 0.4296,
+   "maj": 0.8696
+  },
+  {
+   "law": "gain",
+   "vis": "orientation",
+   "dir": 1,
+   "gate": -0.4563,
+   "acc": 0.4133,
+   "maj": 0.8696
+  },
+  {
+   "law": "gain",
+   "vis": "orientation",
+   "dir": -1,
+   "gate": -0.4571,
+   "acc": 0.4125,
+   "maj": 0.8696
+  },
+  {
+   "law": "regularity",
+   "vis": "orientation",
+   "dir": 1,
+   "gate": -0.4584,
+   "acc": 0.4113,
+   "maj": 0.8696
+  },
+  {
+   "law": "regularity",
+   "vis": "symmetry",
+   "dir": -1,
+   "gate": -0.5005,
+   "acc": 0.1856,
+   "maj": 0.6861
+  },
+  {
+   "law": "pace",
+   "vis": "symmetry",
+   "dir": -1,
+   "gate": -0.5287,
+   "acc": 0.1573,
+   "maj": 0.6861
+  },
+  {
+   "law": "pace",
+   "vis": "density",
+   "dir": 1,
+   "gate": -0.5379,
+   "acc": 0.1923,
+   "maj": 0.7301
+  },
+  {
+   "law": "pace",
+   "vis": "density",
+   "dir": -1,
+   "gate": -0.5595,
+   "acc": 0.1706,
+   "maj": 0.7301
+  },
+  {
+   "law": "pace",
+   "vis": "orientation",
+   "dir": 1,
+   "gate": -0.7917,
+   "acc": 0.078,
+   "maj": 0.8696
+  },
+  {
+   "law": "pace",
+   "vis": "orientation",
+   "dir": -1,
+   "gate": -0.7984,
+   "acc": 0.0712,
+   "maj": 0.8696
+  }
+ ]
+}
