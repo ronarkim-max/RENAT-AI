@@ -24,7 +24,7 @@
 - **Precondition:** the CREATE-1/2 listening databases are still empty. CREATE-3 pieces are made, but no aesthetic claim
   is made until answers exist.
 
-## Fixed before running (12-16 16:12)
+## Fixed before running (12-16 16:08)
 - **Code:** `scripts/create/form_qd.py` and `scripts/create/piece3.py`, seeds 22–27 (new), output `var/create/r22`–`r27`.
 - **Material, roles and the technical frame are as in CREATE-2.** The frame now accepts 3–6 sections
   (`piece.py`: `range(4)` became `range(len(bounds) - 1)`; with 4 sections the behaviour is identical).
