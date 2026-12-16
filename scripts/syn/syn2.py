@@ -26,6 +26,7 @@ import cma  # noqa: E402
 import numpy as np  # noqa: E402
 
 import search as S  # noqa: E402
+import fastmss as M  # noqa: E402
 
 Q = S.Q
 BASE = 900000.0
@@ -103,7 +104,8 @@ class Compiled:
         return put(self.expr), self.width
 
 
-def cma_on(R, tgt, prog, deadline, best):
+def cma_on(R, tgt, prog, deadline, best, dist=None):
+    dist = dist or S.mss
     C = Compiled(R, *prog)
     if not C.ok or not C.free:
         return best
@@ -111,11 +113,33 @@ def cma_on(R, tgt, prog, deadline, best):
     while time.time() < deadline and not es.stop():
         X = es.ask(); F = []
         for x in X:
-            d = S.mss(tgt, C.render(x)); F.append(d)
+            d = dist(tgt, C.render(x)); F.append(d)
             if d < best[0]:
                 best = (d, C.program(x))
             if time.time() >= deadline:
                 break
+        if len(F) == len(X):
+            es.tell(X, F)
+    return best
+
+
+def cma_tiered(R, tgt, prog, deadline, best, pop=24, top=3):
+    """SYN-3 tiered screening: CMA ranks a larger population by the cheap screen distance; only the top few of each
+    generation get the exact distance, which alone decides the returned best."""
+    C = Compiled(R, *prog)
+    if not C.ok or not C.free:
+        return best
+    es = cma.CMAEvolutionStrategy(C.x0(), 0.4, {"popsize": pop, "verbose": -9, "seed": random.randint(1, 10 ** 6)})
+    while time.time() < deadline and not es.stop():
+        X = es.ask(); F = []; A = []
+        for x in X:
+            a = C.render(x); A.append(a); F.append(M.mss_screen(tgt, a))
+            if time.time() >= deadline:
+                break
+        for j in np.argsort(F)[:top]:
+            d = M.mss_exact(tgt, A[j])
+            if d < best[0]:
+                best = (d, C.program(X[j]))
         if len(F) == len(X):
             es.tell(X, F)
     return best
@@ -164,6 +188,11 @@ def run_target(R, SP, t, arms, secs):
             best = min(pool, key=lambda x: x[0])
         else:
             ret = [(S.mss(tgt, R(*p)), p) for p in SP.retrieve(z, 8)]; best = min(ret, key=lambda x: x[0])
+            if arm in ("RC32", "RCT"):
+                top = sorted(ret, key=lambda x: x[0])[:2]; fn = (lambda *a: cma_on(*a, dist=M.mss_exact)) if arm == "RC32" else cma_tiered
+                for j, (_, p) in enumerate(top):
+                    best = fn(R, tgt, p, time.time() + (deadline - time.time()) * (0.5 if j == 0 else 1.0), best)
+                best = (S.mss(tgt, R(*best[1])), best[1])  # report the reference distance of a fresh render, as every arm
             if arm in ("RC", "RCS"):
                 top = sorted(ret, key=lambda x: x[0])[:2]
                 if arm == "RC":

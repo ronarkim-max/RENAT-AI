@@ -1,0 +1,30 @@
+# SYN-3: is the bottleneck in the distance? Exact speedup and tiered screening at equal wall-clock (pre-registered 12-16 ~13:50 KST)
+
+## Finding that motivates it (measured before this prereg)
+I profiled SYN-2 RC on 5 test5 targets × 40 CMA candidates. A Faust render costs 4.6 ms per candidate and the
+reference multi-scale spectral distance (`search.mss`) costs 62.8 ms, so **93% of search time is the distance**.
+`scripts/syn/fastmss.py` adds two functions:
+- `mss_exact`: float32, scipy.fft, both channels in one call, cached windows. On 160 candidates it takes 28.5 ms vs 55.2 ms,
+  with relative error ≤ 4.6e-6 against `search.mss`.
+- `mss_screen`: one scale (1024), hop 512, mid channel, 24 kHz decimation. It takes 1.6 ms (34× cheaper). On 4 targets
+  its Spearman ρ against the reference is 0.78–0.985, and the reference-best candidate is always in the screen's top 8 of 40.
+
+## Arms (30 s wall-clock each, same retrieval: model m2, top 8 retrieved, CMA on the best 2 retrieved programs)
+- **RC**: SYN-2 RC unchanged (reference distance inside CMA, popsize 8).
+- **RC32**: identical algorithm, `mss_exact` inside CMA. This is an engineering speedup only.
+- **RCT**: tiered. CMA popsize 24 ranked by `mss_screen`. The top 3 of each generation get `mss_exact`, and only exact
+  values decide the returned program.
+Every arm reports `search.mss` of a fresh render of its returned program, so the reported number never comes from a cheap tier.
+
+## Data
+- Pilot: test4, first 20 targets.
+- Main: **test7 (seed 783, new; generated after this prereg was written)**, the first 100 valid targets.
+
+## Criteria (main run, paired over targets, two-sided sign test on targets where the arms differ)
+- RCT < RC with p < 0.01 and median improvement ≥ 5% → **tiered screening confirmed**.
+- RC32 < RC with p < 0.01 → the exact speedup alone is worth having (expected, but checked rather than assumed).
+- RCT vs RC32 is reported. If RCT is not better than RC32, the gain is the cheaper exact distance, not the screening,
+  and it is recorded that way.
+- Independent check: JTFS distance (`scripts/syn/jtfs_eval.py`) on the returned programs of RC and RCT. This is reported
+  only; it is not a criterion, because JTFS is too slow for all arms and targets.
+- Renders per arm are reported, so "more evaluations" and "better per evaluation" can be told apart.
