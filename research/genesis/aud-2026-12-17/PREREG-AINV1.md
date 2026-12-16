@@ -1,4 +1,4 @@
-# AUD-INV-1: the same inverse-design method in the third medium (1-D textures) (pre-registered 12-17 03:12 KST)
+# AUD-INV-1: the same inverse-design method in the third medium (1-D textures) (pre-registered 12-17 03:08 KST)
 
 A replication of VIS-INV-1 A in the texture medium (`scripts/aud/amed.py`), code `scripts/aud/ainv.py` (a copy of
 `vinv.py` with the medium swapped).
