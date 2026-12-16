@@ -1,0 +1,382 @@
+```html
+<!doctype html>
+<meta charset="utf-8">
+<style>
+:root {
+  --color-text: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-line: var(--color-line);
+  --color-human: var(--color-human);
+  --color-signal: var(--color-signal);
+  --color-background-secondary: var(--color-background-secondary);
+  --size-text-sm: var(--size-text-sm);
+  --size-space-1: var(--size-space-1);
+  --size-space-2: var(--size-space-2);
+}
+body {
+  margin: 0;
+  background: var(--color-background-secondary);
+  font-family: system-ui, -apple-system, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+/* Container to hold the drawing and the readout */
+.container {
+  width: 90%;
+  max-width: 600px;
+  background: var(--color-background-primary);
+  border-radius: var(--size-radius-lg);
+  padding: var(--size-space-2);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+/* The Canvas */
+canvas {
+  display: block;
+  width: 100%;
+  height: 160px;
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-line);
+  cursor: crosshair;
+  touch-action: none;
+}
+/* The Value Readout */
+.readout {
+  margin-top: var(--size-space-2);
+  font-family: var(--font-mono);
+  font-size: var(--size-text-sm);
+  color: var(--color-text-secondary);
+  background: var(--color-background-ghost);
+  padding: 8px 12px;
+  border-radius: var(--size-radius-md);
+  border: 1px solid var(--color-line);
+}
+.readout .label {
+  color: var(--color-text-inverse);
+  font-size: var(--size-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.readout .value {
+  color: var(--color-human);
+  font-variant-numeric: tabular-nums;
+  font-weight: bold;
+}
+.readout .unit {
+  color: var(--color-text-secondary);
+  margin-left: 4px;
+}
+</style>
+<div class="container">
+  <canvas id="c" tabindex="0" aria-label="Drag to adjust the wavefolder"></div>
+  <div class="readout">
+    <div>
+      <span class="label">Mix (Left/Right)</span>
+      <span class="value"><span id="v-mix">1.0</span><span class="unit">%</span></span>
+    </div>
+    <div style="margin-top: 4px;">
+      <span class="label">Drive (Folds)</span>
+      <span class="value"><span id="v-drive">1.0</span><span class="unit">x</span></span>
+    </div>
+  </div>
+</div>
+
+<script>
+let p = {}, app;
+let state = {
+  // The current values from the server
+  mix: 1,
+  drive: 1,
+  // The current mouse/touch position
+  x: 0,
+  y: 0,
+  // The mapping from pixel coordinates to normalized values (0..1)
+  scaleMix: 0, // px per 1.0 mix (higher = more pixels for full range)
+  scaleDrive: 0
+};
+
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const txtMix = document.getElementById('v-mix');
+const txtDrive = document.getElementById('v-drive');
+
+// Helper to clamp value between min and max
+const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+
+// Helper to get a value from the server state
+const getVal = (id) => p[id] ? p[id].value : 0;
+
+// Helper to update the display text
+const updateText = () => {
+  const mix = getVal('mix');
+  const drive = getVal('drive');
+  txtMix.textContent = mix.toFixed(1);
+  txtDrive.textContent = drive.toFixed(1);
+};
+
+// Helper to draw the wave
+function drawWave() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  const w = canvas.width;
+  const h = canvas.height;
+  const cx = w / 2;
+  const cy = h / 2;
+  const amp = h / 2.5; // Amplitude is slightly less than height
+
+  const mix = getVal('mix');
+  const drive = getVal('drive');
+
+  // Draw base line
+  ctx.beginPath();
+  ctx.strokeStyle = 'var(--color-line)';
+  ctx.lineWidth = 1;
+  ctx.moveTo(0, cy);
+  ctx.lineTo(w, cy);
+  ctx.stroke();
+
+  // Draw the signal
+  ctx.beginPath();
+  ctx.strokeStyle = 'var(--color-signal)';
+  ctx.lineWidth = 2;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  // Calculate the "fold" point (where the wave starts folding back)
+  // mix: 0 = no fold, 1 = fully folded (sine reflected)
+  // drive: higher values mean sharper folds
+  const foldPoint = clamp(mix, 0, 1);
+  const sharpness = clamp(drive, 0, 1); // 0 = smooth, 1 = sharp
+
+  ctx.moveTo(0, cy);
+  let prevX = 0;
+  let prevY = 0;
+
+  // We will iterate over pixels to draw a high-res line
+  const step = 1;
+  for (let x = 0; x < w; x += step) {
+    // Map x to normalized domain -1..1
+    const t = (x - cx) / (w / 2);
+
+    // Standard Sine Wave
+    const sinVal = Math.sin(t * Math.PI / 2);
+
+    // Calculate the folded value
+    // Formula: out = (1 - mix) * in + mix * sin(drive * pi/2 * in)
+    // However, the prompt says "more drive folds the wave back on itself".
+    // Usually a "folder" takes a sine wave and maps it to a new range.
+    // Let's interpret:
+    // 1. We have a standard sine wave.
+    // 2. We "fold" it. The amount of fold depends on mix.
+    // 3. The sharpness of the fold depends on drive.
+    
+    // A common way to visualize a folder:
+    // If mix is 0, we just draw the sine wave.
+    // If mix is 1, we reflect the wave.
+    // Let's do a visual "fold" of the sine wave itself.
+    
+    // The prompt formula: out = (1 - mix) * in + mix * sin(drive * pi/2 * in)
+    // This formula calculates the OUTPUT amplitude for a given input amplitude 'in'.
+    // But for visualization, we want to draw the wave that results from this.
+    // Let's assume 'in' is the normalized position on the x-axis.
+    // Actually, let's just visualize the "folded" version of the sine wave.
+    
+    // Let's create a function that maps the sine wave to the folded shape.
+    // The "fold" is essentially clipping or reflecting the wave.
+    // Let's try:
+    // 1. Calculate the "pure" sine at the current drive: sin(drive * pi/2 * in)
+    // 2. The output is a mix of the input and the folded signal.
+    // But for visualization, let's draw the result of the function:
+    // f(x) = (1 - mix) * x + mix * sin(drive * (pi/2) * x)
+    // Where x is the normalized input (-1 to 1).
+    
+    // Wait, the prompt says: "more drive folds the wave back on itself, more upper partials".
+    // This implies a distortion.
+    // Let's draw the function: y = (1 - mix) * x + mix * sin(drive * (pi/2) * x)
+    // where x is the normalized position.
+    
+    const xVal = t; // -1 to 1
+    const yVal = (1 - mix) * xVal + mix * Math.sin(drive * (Math.PI / 2) * xVal);
+    
+    // Map yVal (-1..1) back to canvas coordinates
+    // Invert y because canvas Y is down
+    const yCanvas = cy + (yVal * h / 2);
+
+    // For smoother drawing, we can just connect points
+    ctx.lineTo(x, yCanvas);
+  }
+  ctx.stroke();
+
+  // Draw the "fold line" (the axis of symmetry if mix is high)
+  if (mix > 0.5) {
+    ctx.beginPath();
+    ctx.strokeStyle = 'var(--color-text-secondary)';
+    ctx.setLineDash([5, 5]);
+    // If mix > 0.5, there is a fold.
+    // The fold typically happens around the peak of the sine wave.
+    // Let's draw a line at the peak.
+    // Peak of sin(drive * pi/2 * x) is at drive * pi/2 * x = pi/2 => x = 1/drive
+    // But this is getting complex.
+    // Let's just draw the axis (y=0) differently.
+    ctx.setLineDash([]);
+    ctx.strokeStyle = '#555';
+    ctx.moveTo(0, cy);
+    ctx.lineTo(w, cy);
+    ctx.stroke();
+  }
+}
+
+function setParams(values) {
+  const args = { values: {} };
+  if (values.mix !== undefined) args.values.mix = values.mix;
+  if (values.drive !== undefined) args.values.drive = values.drive;
+  
+  if (Object.keys(args.values).length > 0) {
+    app.callServerTool({ name: 'set_params', arguments: args }).catch(e => {
+      console.error("Failed to set params", e);
+    });
+  }
+}
+
+// Initial setup
+async function init() {
+  // Calculate scales
+  state.scaleMix = canvas.width / 2; // 0 to 1.0 mix covers 0 to w/2
+  state.scaleDrive = canvas.height / 2; // 0 to 20 drive covers 0 to h/2
+
+  // Load initial values
+  p = {
+    mix: getVal('mix'),
+    drive: getVal('drive')
+  };
+  updateText();
+  draw();
+
+  // Connect to MCP
+  app = new McpApps.App({ name: 'fold-view', version: '1.0.0' });
+  
+  app.ontoolresult = (result) => {
+    const params = result.structuredContent?.params || p;
+    p.mix = params.mix;
+    p.drive = params.drive;
+    updateText();
+    draw();
+  };
+
+  // We need to wait for connect to resolve before we can start drawing
+  // But we already drew initial values.
+  // We'll wait for the first update from the server.
+  app.connect().then(() => {
+    // If the server didn't send initial values immediately, we keep our cached p
+    // But we should try to call set_params if we have values? No, we need to read them first.
+    // The initial draw used getVal, which might be 0 if not set.
+    // We'll assume the server sends the initial state on connect or we need to poll?
+    // The prompt says "Draw from the values Table sends (ontoolresult)".
+    // So we must wait for ontoolresult.
+  });
+}
+
+// Handle Pointer Events (Mouse and Touch)
+canvas.addEventListener('pointerdown', (e) => {
+  if (e.button !== 0) return; // Only left click/touch
+  if (canvas.hasPointerCapture(e.pointerId)) return; // Already active
+  
+  canvas.setPointerCapture(e.pointerId);
+  canvas.focus();
+  
+  state.x = e.offsetX;
+  state.y = e.offsetY;
+  
+  // Calculate initial values from position
+  const mix = clamp(state.x / state.scaleMix, 0, 1);
+  const drive = clamp(state.y / state.scaleDrive, 0, 20);
+  
+  p.mix = mix;
+  p.drive = drive;
+  updateText();
+  
+  // Call server immediately to lock in the value
+  setParams({ mix: mix, drive: drive });
+});
+
+canvas.addEventListener('pointermove', (e) => {
+  if (!canvas.hasPointerCapture(e.pointerId)) return;
+  
+  state.x = e.offsetX;
+  state.y = e.offsetY;
+  
+  // Calculate new values
+  const mix = clamp(state.x / state.scaleMix, 0, 1);
+  const drive = clamp(state.y / state.scaleDrive, 0, 20);
+  
+  p.mix = mix;
+  p.drive = drive;
+  
+  // Update text immediately
+  updateText();
+  
+  // Call server immediately (Table coalesces, but this is safer)
+  setParams({ mix: mix, drive: drive });
+});
+
+canvas.addEventListener('pointerup', (e) => {
+  if (canvas.hasPointerCapture(e.pointerId)) {
+    canvas.releasePointerCapture(e.pointerId);
+  }
+});
+
+// Keyboard support
+canvas.addEventListener('keydown', (e) => {
+  if (document.activeElement !== canvas) return;
+  
+  const step = 0.05; // 5% per key press
+  const tenStep = 0.5; // 50% per shift
+  
+  if (e.key === 'ArrowLeft') {
+    p.drive = clamp(p.drive - step, 0, 20);
+    updateText();
+    setParams({ drive: p.drive });
+  } else if (e.key === 'ArrowRight') {
+    p.drive = clamp(p.drive + step, 0, 20);
+    updateText();
+    setParams({ drive: p.drive });
+  } else if (e.key === 'ArrowUp') {
+    p.drive = clamp(p.drive + step, 0, 20);
+    updateText();
+    setParams({ drive: p.drive });
+  } else if (e.key === 'ArrowDown') {
+    p.drive = clamp(p.drive - step, 0, 20);
+    updateText();
+    setParams({ drive: p.drive });
+  } else if (e.key === 'Shift') {
+    // Shift usually means "faster" or "larger step". 
+    // Let's make it jump 10% of the range or 1 unit?
+    // The prompt says "Shift for ten" (10%?).
+    // Let's make it jump 10% of the current value? No, absolute is better.
+    // Let's do 1.0 step (100% of range? No, max is 20).
+    // Let's do 1.0 step.
+    p.drive += 1.0;
+    p.drive = clamp(p.drive, 0, 20);
+    updateText();
+    setParams({ drive: p.drive });
+  } else if (e.key === 'Control' || e.key === 'Shift') {
+     // For mix
+     p.mix += 0.1;
+     p.mix = clamp(p.mix, 0, 1);
+     updateText();
+     setParams({ mix: p.mix });
+  }
+});
+
+// Initial draw (using cached values, will be updated by ontoolresult)
+draw();
+
+// Start
+init();
+
+</script>
+```

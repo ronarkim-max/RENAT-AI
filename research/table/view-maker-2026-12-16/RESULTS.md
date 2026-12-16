@@ -43,3 +43,18 @@ Taking the protocol off the model's plate is the first lever that moved the numb
 - The handshake went to 5 of 6 and working by hand to 2 of 6. `view-5` set drive 9.4 and mix 0.80 in one edit; `view-1` set both near 0.
 - What remains: `drive.toFixed is not a function` (it treats the `{value, min, max}` record as a number), `rangeX is not defined`, and in two pages a drag that never calls the tool.
 - Progression for the same 4B base model: handshake 0 → 3 → 5 of 6, working controls 1 → 1 → 2 of 6. The two levers that moved it are absorbed infrastructure (the SDK) and Table's measured feedback.
+
+**Fifth and sixth runs (12-17): Table's guide for view authors in the prompt** (`view_maker --guide`, the JSON of Table's `GET /api/views/guide`: contract, ten design rules, token names, a skeleton; Table V2-IMPL-118). Same base 4B model, no adapter, same wishes, fresh pages, PC GPU through the hold (released both times).
+- Pages are 1 900–3 700 tokens, 32–60 s each. Five of six first replies lacked `</html>`, as the skeleton does. The extraction now accepts a page that ends without it (`html_of`), applied to the saved raw replies; no regeneration.
+- Measured by Table (`verify-generated-views.py` at Table `15bff6a`, trying a drag, the keys and the page's slider, with Table's own verdict):
+
+| | pages | accepted | handshake | drawn | shows values | works by hand |
+|---|---|---|---|---|---|---|
+| SDK, no guide (12-16) | 6 | 6 | 3 | 5 | 5 | 1 |
+| SDK + one feedback round (12-16) | 6 | 6 | 5 | 5 | 5 | 2 |
+| **SDK + guide, first reply** | 6 | 6 | 3 | 2 | **6** | **2** |
+| **SDK + guide + one round of Table's observations** | 6 | 6 | **5** | 3 | **6** | **4** |
+
+- What still stops two pages: `(params.mix || 0).toFixed` (a value record read as a number again, view-0) and `Identifier 'x' has already been declared` (a syntax error before `connect()`, view-4). view-5 works while throwing `g is not defined` in its drawing; view-1 to view-3 work by drag.
+- "drawn" fell (2–3 of 6): several pages wrote `:root { --color-text: var(--color-text) }` and similar self-references, which empty those variables. That is a misreading of "use Table's tokens", worth a line in the guide (done for the next run: the tokens are already defined in the frame; do not redefine them).
+- **Reading:** stated contract and design knowledge plus measured observations doubled the working controls for the same model (2 → 4 of 6). Every remaining failure is code the model wrote. Pages in `guide/` and `guide-feedback/`, with `table-measure.json` beside each.

@@ -1,0 +1,298 @@
+{
+ "summary": {
+  "origin": "ai:renat",
+  "pages": 6,
+  "accepted": 6,
+  "handshake": 5,
+  "drawn": 3,
+  "shows_values": 6,
+  "works_by_hand": 4
+ },
+ "results": [
+  {
+   "page": "view-0.html",
+   "chars": 11967,
+   "accepted": true,
+   "drawn": true,
+   "shows_values": true,
+   "works_by": [],
+   "works_by_hand": false,
+   "values": {
+    "before": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    },
+    "after": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    }
+   },
+   "in_range": true,
+   "table_verdict": "a person's hand was in the view 1 time(s) but it never called set_params; it threw: Uncaught TypeError: (params.mix || 0).toFixed is not a function",
+   "table_observed": {
+    "handshake": 1,
+    "held": 1,
+    "calls": 0,
+    "applied": 0,
+    "refused": {},
+    "errors": {
+     "Uncaught TypeError: (params.mix || 0).toFixed is not a function": 12
+    }
+   },
+   "handshake": true,
+   "methods": [
+    "ui/initialize",
+    "ui/notifications/initialized",
+    "ui/notifications/size-changed"
+   ],
+   "page_errors": [
+    "ERR (params.mix || 0).toFixed is not a function",
+    "ERR (params.mix || 0).toFixed is not a function",
+    "ERR (params.mix || 0).toFixed is not a function",
+    "ERR (params.mix || 0).toFixed is not a function",
+    "ERR (params.mix || 0).toFixed is not a function"
+   ],
+   "feedback": [
+    "the page threw: ERR (params.mix || 0).toFixed is not a function",
+    "the page threw: ERR (params.mix || 0).toFixed is not a function",
+    "the page threw: ERR (params.mix || 0).toFixed is not a function",
+    "the page threw: ERR (params.mix || 0).toFixed is not a function",
+    "the page threw: ERR (params.mix || 0).toFixed is not a function",
+    "a person dragged across its canvas, pressed the arrow keys on it and clicked its slider: no tools/call set_params was sent",
+    "Table's own reading: a person's hand was in the view 1 time(s) but it never called set_params; it threw: Uncaught TypeError: (params.mix || 0).toFixed is not a function"
+   ]
+  },
+  {
+   "page": "view-1.html",
+   "chars": 10310,
+   "accepted": true,
+   "drawn": false,
+   "shows_values": true,
+   "works_by": [
+    "drag"
+   ],
+   "works_by_hand": true,
+   "values": {
+    "before": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    },
+    "after": {
+     "rev": 6,
+     "drive": 10,
+     "mix": 0.5
+    }
+   },
+   "in_range": true,
+   "table_verdict": "works: 24 value change(s) applied from 12 call(s)",
+   "table_observed": {
+    "handshake": 3,
+    "held": 3,
+    "calls": 12,
+    "applied": 24,
+    "refused": {},
+    "errors": {}
+   },
+   "handshake": true,
+   "methods": [
+    "tools/call",
+    "ui/initialize",
+    "ui/notifications/initialized",
+    "ui/notifications/size-changed"
+   ],
+   "page_errors": [],
+   "feedback": [
+    "its canvas stayed one colour after the values arrived",
+    "Table's own reading: works: 24 value change(s) applied from 12 call(s)"
+   ]
+  },
+  {
+   "page": "view-2.html",
+   "chars": 7171,
+   "accepted": true,
+   "drawn": true,
+   "shows_values": true,
+   "works_by": [
+    "drag"
+   ],
+   "works_by_hand": true,
+   "values": {
+    "before": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    },
+    "after": {
+     "rev": 6,
+     "drive": 1.0654,
+     "mix": 0.867
+    }
+   },
+   "in_range": true,
+   "table_verdict": "works: 24 value change(s) applied from 12 call(s)",
+   "table_observed": {
+    "handshake": 3,
+    "held": 2,
+    "calls": 12,
+    "applied": 24,
+    "refused": {},
+    "errors": {}
+   },
+   "handshake": true,
+   "methods": [
+    "tools/call",
+    "ui/initialize",
+    "ui/notifications/initialized",
+    "ui/notifications/size-changed"
+   ],
+   "page_errors": [],
+   "feedback": [
+    "Table's own reading: works: 24 value change(s) applied from 12 call(s)"
+   ]
+  },
+  {
+   "page": "view-3.html",
+   "chars": 6198,
+   "accepted": true,
+   "drawn": true,
+   "shows_values": true,
+   "works_by": [
+    "drag"
+   ],
+   "works_by_hand": true,
+   "values": {
+    "before": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    },
+    "after": {
+     "rev": 6,
+     "drive": 10,
+     "mix": 0.49
+    }
+   },
+   "in_range": true,
+   "table_verdict": "works: 24 value change(s) applied from 12 call(s)",
+   "table_observed": {
+    "handshake": 3,
+    "held": 2,
+    "calls": 12,
+    "applied": 24,
+    "refused": {},
+    "errors": {}
+   },
+   "handshake": true,
+   "methods": [
+    "tools/call",
+    "ui/initialize",
+    "ui/notifications/initialized",
+    "ui/notifications/size-changed"
+   ],
+   "page_errors": [],
+   "feedback": [
+    "Table's own reading: works: 24 value change(s) applied from 12 call(s)"
+   ]
+  },
+  {
+   "page": "view-4.html",
+   "chars": 9485,
+   "accepted": true,
+   "drawn": false,
+   "shows_values": true,
+   "works_by": [],
+   "works_by_hand": false,
+   "values": {
+    "before": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    },
+    "after": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    }
+   },
+   "in_range": true,
+   "table_verdict": "shown, but the MCP Apps handshake never completed (app.connect() not reached, or it threw first)",
+   "table_observed": {
+    "handshake": 0,
+    "held": 0,
+    "calls": 0,
+    "applied": 0,
+    "refused": {},
+    "errors": {
+     "Uncaught SyntaxError: Identifier 'x' has already been declared": 1
+    }
+   },
+   "handshake": false,
+   "methods": [],
+   "page_errors": [
+    "ERR Identifier 'x' has already been declared"
+   ],
+   "feedback": [
+    "the page threw: ERR Identifier 'x' has already been declared",
+    "the page never sent ui/initialize (with the SDK: app.connect() was not reached)",
+    "its canvas stayed one colour after the values arrived",
+    "a person dragged across its canvas, pressed the arrow keys on it and clicked its slider: no tools/call set_params was sent",
+    "Table's own reading: shown, but the MCP Apps handshake never completed (app.connect() not reached, or it threw first)"
+   ]
+  },
+  {
+   "page": "view-5.html",
+   "chars": 5893,
+   "accepted": true,
+   "drawn": false,
+   "shows_values": true,
+   "works_by": [
+    "drag"
+   ],
+   "works_by_hand": true,
+   "values": {
+    "before": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    },
+    "after": {
+     "rev": 5,
+     "drive": 3.1295,
+     "mix": 0.8482
+    }
+   },
+   "in_range": true,
+   "table_verdict": "works: 20 value change(s) applied from 10 call(s)",
+   "table_observed": {
+    "handshake": 2,
+    "held": 2,
+    "calls": 10,
+    "applied": 20,
+    "refused": {},
+    "errors": {
+     "g is not defined": 2
+    }
+   },
+   "handshake": true,
+   "methods": [
+    "tools/call",
+    "ui/initialize",
+    "ui/notifications/initialized",
+    "ui/notifications/size-changed"
+   ],
+   "page_errors": [
+    "ERR g is not defined",
+    "ERR g is not defined"
+   ],
+   "feedback": [
+    "the page threw: ERR g is not defined",
+    "the page threw: ERR g is not defined",
+    "its canvas stayed one colour after the values arrived",
+    "Table's own reading: works: 20 value change(s) applied from 10 call(s)"
+   ]
+  }
+ ]
+}

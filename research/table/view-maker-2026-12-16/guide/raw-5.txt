@@ -1,0 +1,213 @@
+```html
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  :root {
+    --color-text: var(--color-text-inverse); /* Dark text on dark bg */
+    --color-text-secondary: var(--color-text-secondary);
+    --color-line: var(--color-text-secondary);
+    --color-human: var(--color-human);
+    --color-signal: var(--color-signal);
+    --color-background-primary: #111;
+    --color-background-secondary: #000;
+    --size-text-sm: 12px;
+    --size-text-md: 14px;
+    --size-radius-md: 8px;
+  }
+  body, html { margin: 0; padding: 0; height: 100%; background: var(--color-background-primary); color: var(--color-text); font-family: system-ui, -apple-system, sans-serif; }
+  .wrap { display: flex; flex-direction: column; height: 100%; align-items: center; justify-content: center; }
+  .title { font-size: var(--size-text-md); font-weight: 600; margin-bottom: var(--size-space-3); color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
+  .panel { display: flex; gap: var(--size-space-4); align-items: flex-end; margin-bottom: var(--size-space-3); width: 100%; max-width: 600px; }
+  .lbl { width: 120px; text-align: right; font-size: var(--size-text-sm); color: var(--color-text-secondary); font-weight: 500; }
+  .val { width: 80px; font-variant-numeric: tabular-nums; font-size: var(--size-text-sm); color: var(--color-human); }
+  .hint { font-size: var(--size-text-sm); color: var(--color-text-secondary); margin-top: var(--size-space-2); text-align: center; opacity: 0.7; }
+  canvas { display: block; width: 100%; height: 160px; touch-action: none; outline: none; background: var(--color-background-secondary); border-radius: var(--size-radius-md); border: 1px solid var(--color-line); }
+</style>
+<div class="wrap">
+  <div class="title">Fold (Sine Wave Folder)</div>
+  <div class="panel">
+    <div>
+      <div class="lbl">Left</div>
+      <div class="val" id="val-mix">0.00</div>
+    </div>
+    <div>
+      <div class="lbl">Up</div>
+      <div class="val" id="val-drive">1.00</div>
+    </div>
+  </div>
+  <canvas id="c"></canvas>
+  <div class="hint">Drag horizontally to adjust mix (fold amount). Drag vertically to adjust drive (sharpness).</div>
+</div>
+
+<script>
+let p = {}, app
+const c = document.getElementById('c'), g = c.getContext('2d')
+const mixId = 'mix'
+const driveId = 'drive'
+
+// Read current values
+function getVal(id) {
+  const v = p[id] && typeof p[id].value === 'number' ? p[id].value : 0
+  return v
+}
+
+// Draw a single sine wave with folding
+function drawWave(x, y, w, h, drive, mix) {
+  const amp = 0.5
+  const phase = Date.now() / 1000 // slight animation
+  g.beginPath()
+  g.moveTo(x, y)
+  for (let px = x; px <= x + w; px += 2) {
+    const t = (px - x) / w
+    // Base sine
+    let val = Math.sin(t * Math.PI * 2)
+    
+    // Apply folding
+    // "out = (1 - mix) * in + mix * sin(drive * pi/2 * in)"
+    // We apply this visually to the amplitude of the sine wave
+    val = (1 - mix) * val + mix * Math.sin(drive * Math.PI / 2 * t)
+    
+    // Clamp to -1 to 1 range for display
+    val = Math.max(-1, Math.min(1, val))
+    
+    // Map to canvas Y
+    const canvasY = y + (val * -amp)
+    g.lineTo(px, canvasY)
+  }
+  g.closePath()
+  // Dark stroke
+  g.strokeStyle = 'var(--color-text-secondary)'
+  g.lineWidth = 1
+  g.stroke()
+  
+  // Highlight current point
+  const cx = x + w/2
+  const cy = y + (val * -amp)
+  g.fillStyle = 'var(--color-human)'
+  g.beginPath()
+  g.arc(cx, cy, 4, 0, Math.PI*2)
+  g.fill()
+}
+
+function draw() {
+  const w = c.clientWidth
+  const h = 160
+  c.width = w
+  c.height = h
+  
+  // Clear
+  g.fillStyle = 'var(--color-background-secondary)'
+  g.fillRect(0, 0, w, h)
+  
+  const mix = getVal(mixId)
+  const drive = getVal(driveId)
+  
+  // Draw grid
+  g.strokeStyle = 'var(--color-line)'
+  g.lineWidth = 1
+  g.beginPath()
+  for(let i=0; i<w; i+=40) { g.moveTo(i,0); g.lineTo(i,h) }
+  for(let i=0; i<h; i+=40) { g.moveTo(0,i); g.lineTo(w,i) }
+  g.stroke()
+  
+  // Draw wave
+  // Offset Y to center the wave vertically
+  const baseY = h/2
+  drawWave(20, baseY, w-40, h-40, drive, mix)
+}
+
+// Update text
+function updateText() {
+  document.getElementById('val-mix').textContent = getVal(mixId).toFixed(2)
+  document.getElementById('val-drive').textContent = getVal(driveId).toFixed(2)
+}
+
+function setParams(vals) {
+  try {
+    await app.callServerTool({
+      name: 'set_params',
+      arguments: {
+        values: {
+          [mixId]: vals[mixId],
+          [driveId]: vals[driveId]
+        }
+      }
+    })
+  } catch (e) {
+    console.error(e)
+  }
+}
+
+// Interaction
+c.addEventListener('pointerdown', e => {
+  c.setPointerCapture(e.pointerId)
+  c.focus()
+})
+
+c.addEventListener('pointermove', e => {
+  if (!c.hasPointerCapture(e.pointerId)) return
+  
+  const rect = c.getBoundingClientRect()
+  const x = e.offsetX
+  const y = e.offsetY
+  
+  const w = c.clientWidth
+  const h = 160
+  
+  // Calculate values based on position
+  // Horizontal (Left-Right) -> Mix (0.0 to 1.0)
+  // Vertical (Up-Down) -> Drive (0 to 20)
+  
+  // Map x to 0..1 (0 is left, 1 is right)
+  let mix = (x - 20) / (w - 40)
+  mix = Math.max(0, Math.min(1, mix))
+  
+  // Map y to 0..20 (0 is top, 20 is bottom)
+  // y is inverted visually because canvas y is 0 at top
+  // We want "Up" to be lower numbers, "Down" to be higher numbers
+  // Center of canvas is y ~ 80.
+  // If we drag down (y > 80), drive goes up.
+  let drive = 0
+  if (y < h) {
+    // Relative distance from top
+    let dist = y
+    // Clamp to reasonable range
+    if (y < 20) dist = 20
+    if (y > 140) dist = 140
+    // Map 20..140 to 0..20
+    drive = (dist - 20) / (140 - 20) * 20
+  }
+  drive = Math.max(0, Math.min(20, drive))
+  
+  setParams({
+    [mixId]: mix,
+    [driveId]: drive
+  })
+})
+
+c.addEventListener('pointerup', e => {
+  c.releasePointerCapture(e.pointerId)
+})
+
+// Keyboard support
+c.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') { setParams({ [mixId]: Math.min(1, p[mixId] + 0.05) }) }
+  if (e.key === 'ArrowLeft') { setParams({ [mixId]: Math.max(0, p[mixId] - 0.05) }) }
+  if (e.key === 'ArrowUp') { setParams({ [driveId]: Math.max(0, p[driveId] - 0.5) }) }
+  if (e.key === 'ArrowDown') { setParams({ [driveId]: Math.min(20, p[driveId] + 0.5) }) }
+  if (e.key === 'Shift') { 
+    setParams({ [mixId]: Math.min(1, p[mixId] + 0.1) }) 
+    setParams({ [driveId]: Math.min(20, p[driveId] + 1) }) 
+  }
+})
+
+// Init
+app = new McpApps.App({ name: 'foldpad', version: '1.0.0' })
+app.ontoolresult = r => {
+  p = r.structuredContent?.params || p
+  draw()
+  updateText()
+}
+app.connect().then(draw)
+</script>
+```

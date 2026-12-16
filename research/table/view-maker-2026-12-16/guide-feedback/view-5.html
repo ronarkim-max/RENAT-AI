@@ -1,0 +1,189 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  :root {
+    --color-text: var(--color-text-inverse);
+    --color-text-secondary: var(--color-text-secondary);
+    --color-line: var(--color-line);
+    --color-human: var(--color-human);
+    --color-signal: var(--color-signal);
+    --color-background-primary: #111;
+    --color-background-secondary: #000;
+    --size-text-sm: 12px;
+    --size-text-md: 14px;
+    --size-radius-md: 8px;
+  }
+  body, html { margin: 0; padding: 0; height: 100%; background: var(--color-background-primary); color: var(--color-text); font-family: system-ui, sans-serif; }
+  .wrap { display: flex; flex-direction: column; height: 100%; align-items: center; justify-content: center; }
+  .title { font-size: var(--size-text-md); font-weight: 600; margin-bottom: 1rem; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
+  .panel { display: flex; gap: 1rem; align-items: flex-end; margin-bottom: 1rem; width: 100%; max-width: 600px; }
+  .lbl { width: 100px; text-align: right; font-size: var(--size-text-sm); color: var(--color-text-secondary); font-weight: 500; }
+  .val { width: 60px; font-variant-numeric: tabular-nums; font-size: var(--size-text-sm); color: var(--color-human); }
+  .hint { font-size: var(--size-text-sm); color: var(--color-text-secondary); margin-top: 0.5rem; text-align: center; opacity: 0.8; }
+  canvas { display: block; width: 100%; height: 160px; touch-action: none; outline: none; background: var(--color-background-secondary); border-radius: var(--size-radius-md); border: 1px solid var(--color-line); cursor: crosshair; }
+</style>
+<div class="wrap">
+  <div class="title">Fold (Sine Wave Folder)</div>
+  <div class="panel">
+    <div>
+      <div class="lbl">Left (Mix)</div>
+      <div class="val" id="val-mix">0.00</div>
+    </div>
+    <div>
+      <div class="lbl">Up (Drive)</div>
+      <div class="val" id="val-drive">1.00</div>
+    </div>
+  </div>
+  <canvas id="c"></canvas>
+  <div class="hint">Drag across canvas to adjust waveform. Drag up/down for drive.</div>
+</div>
+
+<script>
+let p = {}, app
+const c = document.getElementById('c')
+const mixId = 'mix'
+const driveId = 'drive'
+
+// Helper to safely get value
+function getVal(id) {
+  const val = p[id] && typeof p[id].value === 'number' ? p[id].value : 0
+  return val
+}
+
+// Draw the wave
+function drawWave(x, y, w, h, drive, mix) {
+  const amp = 0.5
+  const phase = Date.now() / 1000
+  g.beginPath()
+  g.moveTo(x, y)
+  for (let px = x; px <= x + w; px += 2) {
+    const t = (px - x) / w
+    // Base sine
+    let val = Math.sin(t * Math.PI * 2)
+    
+    // Apply folding formula: out = (1 - mix) * in + mix * sin(drive * pi/2 * in)
+    val = (1 - mix) * val + mix * Math.sin(drive * Math.PI / 2 * t)
+    
+    // Clamp to -1..1 for visual range
+    val = Math.max(-1, Math.min(1, val))
+    
+    // Map to canvas Y
+    const canvasY = y + (val * -amp)
+    g.lineTo(px, canvasY)
+  }
+  g.closePath()
+  g.strokeStyle = 'var(--color-text-secondary)'
+  g.lineWidth = 1
+  g.stroke()
+}
+
+function draw() {
+  const w = c.clientWidth
+  const h = 160
+  
+  // Clear
+  g.fillStyle = 'var(--color-background-secondary)'
+  g.fillRect(0, 0, w, h)
+  
+  const mix = getVal(mixId)
+  const drive = getVal(driveId)
+  
+  // Draw grid
+  g.strokeStyle = 'var(--color-line)'
+  g.lineWidth = 1
+  g.beginPath()
+  for(let i=0; i<w; i+=40) { g.moveTo(i,0); g.lineTo(i,h) }
+  for(let i=0; i<h; i+=40) { g.moveTo(0,i); g.lineTo(w,i) }
+  g.stroke()
+  
+  // Draw wave
+  const baseY = h/2
+  drawWave(20, baseY, w-40, h-40, drive, mix)
+}
+
+function updateText() {
+  document.getElementById('val-mix').textContent = getVal(mixId).toFixed(2)
+  document.getElementById('val-drive').textContent = getVal(driveId).toFixed(2)
+}
+
+async function setParams(vals) {
+  try {
+    await app.callServerTool({
+      name: 'set_params',
+      arguments: {
+        values: {
+          [mixId]: vals[mixId],
+          [driveId]: vals[driveId]
+        }
+      }
+    })
+  } catch (e) {
+    console.error(e)
+  }
+}
+
+// Interaction
+c.addEventListener('pointerdown', e => {
+  c.setPointerCapture(e.pointerId)
+  c.focus()
+})
+
+c.addEventListener('pointermove', e => {
+  if (!c.hasPointerCapture(e.pointerId)) return
+  
+  const rect = c.getBoundingClientRect()
+  const x = e.offsetX
+  const y = e.offsetY
+  const w = c.clientWidth
+  const h = 160
+  
+  // Calculate Mix (0.0 - 1.0) based on horizontal position
+  // Assuming canvas width is proportional to view width
+  let mix = (x - 20) / (w - 40)
+  mix = Math.max(0, Math.min(1, mix))
+  
+  // Calculate Drive (0 - 20) based on vertical position
+  // Center of canvas is approx y = 80
+  // We map the drag area to the drive range
+  let drive = 0
+  if (y < h) {
+    // Map y (0..h) to drive (0..20)
+    // Top of canvas -> low drive (0)
+    // Bottom of canvas -> high drive (20)
+    // Use a range that covers most of the canvas
+    let distFromTop = y
+    // Clamp to usable area to avoid extreme values at very top/bottom
+    if (distFromTop < 10) distFromTop = 10
+    if (distFromTop > 150) distFromTop = 150
+    
+    drive = (distFromTop - 10) / (150 - 10) * 20
+  }
+  drive = Math.max(0, Math.min(20, drive))
+  
+  setParams({
+    [mixId]: mix,
+    [driveId]: drive
+  })
+})
+
+c.addEventListener('pointerup', e => {
+  c.releasePointerCapture(e.pointerId)
+})
+
+// Keyboard
+c.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') { setParams({ [mixId]: Math.min(1, p[mixId] + 0.05) }) }
+  if (e.key === 'ArrowLeft') { setParams({ [mixId]: Math.max(0, p[mixId] - 0.05) }) }
+  if (e.key === 'ArrowUp') { setParams({ [driveId]: Math.max(0, p[driveId] - 0.5) }) }
+  if (e.key === 'ArrowDown') { setParams({ [driveId]: Math.min(20, p[driveId] + 0.5) }) }
+})
+
+// Initialize SDK
+app = new McpApps.App({ name: 'foldpad', version: '1.0.0' })
+app.ontoolresult = r => {
+  p = r.structuredContent?.params || p
+  draw()
+  updateText()
+}
+app.connect().then(draw)
+</script>

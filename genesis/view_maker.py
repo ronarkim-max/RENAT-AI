@@ -52,8 +52,21 @@ canvas.setPointerCapture(e.pointerId)), keep values inside min..max, and show th
 background, light lines. Reply with the HTML only, starting with <!doctype html>."""
 
 
+GUIDE: dict | None = None   # Table's own guide for a view's author (GET /api/views/guide), when given with --guide
+
+
+def guide_text(g: dict) -> str:
+    """Table's contract and design rules as Table states them (knowledge Table serves; the model still writes)."""
+    c = g.get("contract", {})
+    return ("\n\nRENAT Table's own guide for views (follow it):\n" + "\n".join(f"- {k}: {v}" for k, v in c.items())
+            + "\nDesign rules:\n" + "\n".join(f"- {r}" for r in g.get("rules", []))
+            + "\nCSS variables you can use: " + ", ".join(sorted(g.get("tokens", {}).get("table", {}).keys()))
+            + "\nA starting skeleton (change it to fit the wish):\n" + g.get("skeleton", ""))
+
+
 def prompt(wish: str, sdk: bool = False) -> list:
-    return [{"role": "system", "content": SDK_PROTOCOL if sdk else PROTOCOL},
+    system = (SDK_PROTOCOL if sdk else PROTOCOL) + (guide_text(GUIDE) if GUIDE else "")
+    return [{"role": "system", "content": system},
             {"role": "user", "content": f"The module: {json.dumps(MODULE)}\nThe person's wish: {wish}\nWrite the page."}]
 
 
@@ -69,7 +82,11 @@ def chat(url: str, messages: list, temperature: float, max_tokens: int) -> tuple
 
 def html_of(text: str) -> str | None:
     m = re.search(r"<!doctype html>.*?</html>", text, re.S | re.I)
-    return m.group(0) if m else None
+    if m:
+        return m.group(0)
+    # a page may end without </html> (valid HTML; Table's skeleton does): up to the closing code fence, or the end
+    m = re.search(r"<!doctype html>.*?(?=\n```|\Z)", text, re.S | re.I)
+    return m.group(0).rstrip() if m and "</script>" in m.group(0) else None
 
 
 def problems(page: str) -> list[str]:
@@ -99,7 +116,11 @@ def main() -> None:
     a.add_argument("--sdk", action="store_true", help="the page uses Table's copy of the MCP Apps SDK (window.McpApps)")
     a.add_argument("--feedback", help="a JSON file {view-<k>.html: [what Table saw running it]}: revise each page from that (Table's own observation, not a reading)")
     a.add_argument("--revise", action="store_true", help="read each view-<k>.html in --out, and where a reading finds problems, give them back to the model once")
+    a.add_argument("--guide", help="Table's guide for a view's author (JSON from GET /api/views/guide): added to the system prompt")
     o = a.parse_args()
+    global GUIDE
+    if o.guide:
+        GUIDE = json.loads(Path(o.guide).read_text(encoding="utf-8"))
     out = Path(o.out); out.mkdir(parents=True, exist_ok=True)
     if o.feedback:
         seen = json.loads(Path(o.feedback).read_text(encoding="utf-8"))

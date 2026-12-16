@@ -1,0 +1,384 @@
+```html
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  :root {
+    --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", "Cascadia Code", monospace;
+    --color-text: var(--color-text-primary);
+    --color-text-secondary: var(--color-text-secondary);
+    --color-text-inverse: var(--color-text-inverse);
+    --color-line: var(--color-line);
+    --color-human: var(--color-human);
+    --color-signal: var(--color-signal);
+    --color-surface: var(--color-surface);
+    --color-background-secondary: var(--color-background-secondary);
+    --size-text-md: var(--size-text-md);
+    --size-text-sm: var(--size-text-sm);
+    --size-space-1: var(--size-space-1);
+    --size-space-2: var(--size-space-2);
+    --size-radius-md: var(--size-radius-md);
+  }
+
+  body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #111;
+    font-family: var(--font-sans);
+  }
+
+  .container {
+    width: 100%;
+    max-width: 600px;
+    padding: var(--size-space-2);
+    box-sizing: border-box;
+  }
+
+  h1 {
+    font-size: var(--size-text-lg);
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 0 0 var(--size-space-2) 0;
+  }
+
+  .desc {
+    font-size: var(--size-text-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--size-space-3);
+  }
+
+  .panel {
+    background: var(--color-background-secondary);
+    border: 1px solid var(--color-line);
+    border-radius: var(--size-radius-md);
+    padding: var(--size-space-2);
+    margin-bottom: var(--size-space-4);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .controls {
+    display: flex;
+    gap: var(--size-space-2);
+  }
+
+  .control-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .control-group label {
+    font-size: var(--size-text-sm);
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: var(--size-space-1);
+  }
+
+  .slider-row {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  input[type=range] {
+    width: 100%;
+    height: 8px;
+    accent-color: var(--color-signal);
+    background: transparent;
+    outline: none;
+    border-radius: 4px;
+  }
+
+  .value-display {
+    font-family: var(--font-mono);
+    font-size: var(--size-text-sm);
+    color: var(--color-text-secondary);
+    margin-top: 4px;
+    text-align: right;
+  }
+
+  canvas {
+    width: 100%;
+    height: 200px;
+    display: block;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--size-radius-md);
+    touch-action: none;
+    outline: none;
+    cursor: crosshair;
+  }
+
+  .status {
+    margin-top: var(--size-space-2);
+    font-size: var(--size-text-sm);
+    color: var(--color-text-secondary);
+    font-family: var(--font-mono);
+  }
+</style>
+
+<div class="container">
+  <h1>Fold (Sine Wave Folder)</h1>
+  <div class="desc">Drag on the graph to set the <strong>Drive</strong>. <br>The curve folds back on itself. Dragging creates a "grainy" transition.</div>
+
+  <div class="panel">
+    <div class="controls">
+      <div class="control-group">
+        <label for="drive">Drive (Folding)</label>
+        <div class="slider-row">
+          <input type="range" id="drive" min="0" max="20" step="0.1" value="1">
+          <div class="value-display" id="drive-val">1.0</div>
+        </div>
+      </div>
+      <div class="control-group">
+        <label for="mix">Mix (Clean/Broken)</label>
+        <div class="slider-row">
+          <input type="range" id="mix" min="0" max="1" step="0.01" value="1">
+          <div class="value-display" id="mix-val">1.00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <canvas id="c"></canvas>
+  </div>
+
+  <div class="status" id="status">Ready</div>
+</div>
+
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const driveSlider = document.getElementById('drive');
+const mixSlider = document.getElementById('mix');
+const driveVal = document.getElementById('drive-val');
+const mixVal = document.getElementById('mix-val');
+const status = document.getElementById('status');
+
+// State
+let params = {};
+let isDragging = false;
+let dragTarget = null;
+
+// Resize canvas
+function resize() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  canvas.width = rect.width;
+  canvas.height = 200;
+}
+window.addEventListener('resize', resize);
+resize();
+
+// Audio Context for the signal (only if user interacts)
+let audioCtx = null;
+let gainNode = null;
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    gainNode = audioCtx.createGain();
+  }
+}
+
+function updateSignal() {
+  if (!audioCtx || !gainNode) return;
+  
+  const drive = parseFloat(driveSlider.value);
+  const mix = parseFloat(mixSlider.value);
+
+  // Clamp mix to valid range for math
+  mix = Math.max(0, Math.min(1, mix));
+
+  // The formula: out = (1 - mix) * in + mix * sin(drive * pi/2 * in)
+  // We render a visualization of this function over time [0, 2PI]
+  const width = canvas.width;
+  const height = canvas.height;
+  const step = (2 * Math.PI) / width;
+  
+  // Clear background
+  ctx.fillStyle = '#1a1a1a'; // Dark background
+  ctx.fillRect(0, 0, width, height);
+
+  ctx.beginPath();
+  ctx.strokeStyle = '#4a4a4a'; // Base line
+  ctx.lineWidth = 2;
+
+  // Draw the "Clean" part (flat line)
+  ctx.moveTo(0, height/2);
+  ctx.lineTo(width, height/2);
+
+  // Draw the "Folded" part
+  // We need to map x (time) to y (amplitude)
+  // To make it look like a waveform, we invert Y visually
+  for (let x = 0; x < width; x += 1) {
+    const t = x * step;
+    const amp = Math.sin(drive * (Math.PI / 2) * t);
+    
+    // Calculate Y based on amplitude (center at height/2)
+    // Negative amplitude goes down, positive goes up
+    const y = height/2 + (amp * height/2);
+    
+    // If we are mixing, we draw a line from the straight path to the folded path
+    const cleanY = height/2;
+    
+    // We'll use a gradient fill to show the "transfer curve"
+    // Gradient stops: 0 (clean) -> 1 (folded)
+    // But for the line drawing, let's just draw the folded curve on top with opacity
+    ctx.lineTo(x, y);
+  }
+  
+  ctx.closePath();
+  ctx.stroke();
+
+  // Draw the gradient fill representing the mix
+  // We create a linear gradient from the straight line (clean) to the sine curve (folded)
+  const grad = ctx.createLinearGradient(0, 0, 0, height);
+  grad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+  grad.addColorStop(1, `rgba(255, 255, 255, ${mix})`);
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // Draw the straight line overlay
+  ctx.beginPath();
+  ctx.strokeStyle = `rgba(255, 255, 255, ${1 - mix})`;
+  ctx.moveTo(0, height/2);
+  ctx.lineTo(width, height/2);
+  ctx.stroke();
+
+  // Draw the "Drive" label
+  ctx.fillStyle = '#aaa';
+  ctx.font = '12px monospace';
+  ctx.fillText(`Drive: ${drive.toFixed(1)}`, 10, 15);
+  ctx.fillText(`Mix: ${mix.toFixed(2)}`, 10, 30);
+}
+
+// Drawing Logic
+function draw() {
+  updateSignal();
+}
+
+// Interaction Logic
+function getPointForEvent(e) {
+  const rect = canvas.getBoundingClientRect();
+  const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+  const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+  return { x, y };
+}
+
+function pointInCurve(x, y) {
+  // Simple heuristic: check if y is close to the calculated sine wave value
+  const step = (2 * Math.PI) / canvas.width;
+  const t = x * step;
+  const amp = Math.sin(drive * (Math.PI / 2) * t);
+  const expectedY = canvas.height/2 + (amp * canvas.height/2);
+  const dist = Math.abs(y - expectedY);
+  return dist < 20; // Tolerance
+}
+
+function updateValues() {
+  // Clamp values
+  const d = parseFloat(driveSlider.value);
+  const m = parseFloat(mixSlider.value);
+  
+  // Send to server
+  if (params.drive !== d || params.mix !== m) {
+    app.callServerTool({
+      name: 'set_params',
+      arguments: {
+        values: {
+          drive: d,
+          mix: m
+        }
+      }
+    });
+  }
+}
+
+// Pointer Events
+canvas.addEventListener('pointerdown', e => {
+  const pt = getPointForEvent(e);
+  isDragging = true;
+  canvas.setPointerCapture(e.pointerId);
+  
+  // Check if we are clicking on the curve to set Drive
+  if (pointInCurve(pt.x, pt.y)) {
+    // Set Drive
+    updateValues();
+    dragTarget = 'drive';
+  } else {
+    // Default to setting Mix
+    updateValues();
+    dragTarget = 'mix';
+  }
+});
+
+canvas.addEventListener('pointermove', e => {
+  if (!isDragging || !dragTarget) return;
+  
+  const pt = getPointForEvent(e);
+  
+  if (dragTarget === 'drive') {
+    // Map X position to Drive value (0 to 20)
+    const val = (pt.x / canvas.width) * 20;
+    // Snap to nearest 0.1 for slider feel
+    const snapped = Math.round(val * 10) / 10;
+    driveSlider.value = snapped;
+    updateValues();
+  } else {
+    // Map Y position to Mix value (0 to 1)
+    // Invert Y because canvas Y is bottom-up
+    const val = 1 - (pt.y / canvas.height);
+    const snapped = Math.max(0, Math.min(1, val));
+    mixSlider.value = snapped;
+    updateValues();
+  }
+});
+
+canvas.addEventListener('pointerup', () => {
+  isDragging = false;
+  dragTarget = null;
+});
+
+// Keyboard support
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') {
+    if (params.drive !== undefined) {
+      driveSlider.value = Math.min(20, parseFloat(driveSlider.value) + 0.1);
+    }
+  } else if (e.key === 'ArrowLeft') {
+    if (params.drive !== undefined) {
+      driveSlider.value = Math.max(0, parseFloat(driveSlider.value) - 0.1);
+    }
+  } else if (e.key === 'ArrowUp') {
+    if (params.mix !== undefined) {
+      mixSlider.value = Math.min(1, parseFloat(mixSlider.value) + 0.01);
+    }
+  } else if (e.key === 'ArrowDown') {
+    if (params.mix !== undefined) {
+      mixSlider.value = Math.max(0, parseFloat(mixSlider.value) - 0.01);
+    }
+  }
+  updateValues();
+});
+
+// Initialize
+app = new McpApps.App({ name: 'fold', version: '1.0.0' });
+app.ontoolresult = result => {
+  params = result.structuredContent.params;
+  // Sync sliders with params
+  if (params.drive !== undefined) driveSlider.value = params.drive;
+  if (params.mix !== undefined) mixSlider.value = params.mix;
+  draw();
+};
+app.connect();
+
+// Initial draw
+draw();
+
+</script>
+```

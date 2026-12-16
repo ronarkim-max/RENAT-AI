@@ -1,0 +1,41 @@
+{
+ "view-0.html": [
+  "the page threw: Permissions policy violation: focus-without-user-activation is not allowed in this document.",
+  "a person dragged across its canvas, pressed the arrow keys on it and clicked its slider: no tools/call set_params was sent",
+  "Table's own reading: a person's hand was in the view 1 time(s) but it never called set_params"
+ ],
+ "view-1.html": [
+  "its canvas stayed one colour after the values arrived",
+  "Table's own reading: works: 24 value change(s) applied from 12 call(s)"
+ ],
+ "view-2.html": [
+  "the page threw: ERR draw is not defined",
+  "the page threw: ERR Cannot read properties of undefined (reading 'toFixed')",
+  "the page threw: ERR Cannot read properties of undefined (reading 'toFixed')",
+  "the page threw: ERR Cannot read properties of undefined (reading 'toFixed')",
+  "the page threw: ERR Cannot read properties of undefined (reading 'toFixed')",
+  "the page never sent ui/initialize (with the SDK: app.connect() was not reached)",
+  "its canvas stayed one colour after the values arrived",
+  "a person dragged across its canvas, pressed the arrow keys on it and clicked its slider: no tools/call set_params was sent",
+  "Table's own reading: shown, but the MCP Apps handshake never completed (app.connect() not reached, or it threw first)"
+ ],
+ "view-3.html": [
+  "the page threw: ERR Failed to execute 'setPointerCapture' on 'Element': No active pointer with the given id is found.",
+  "the page threw: ERR Failed to execute 'setPointerCapture' on 'Element': No active pointer with the given id is found.",
+  "Table's own reading: works: 24 value change(s) applied from 12 call(s)"
+ ],
+ "view-4.html": [
+  "the page threw: ERR Identifier 'x' has already been declared",
+  "the page never sent ui/initialize (with the SDK: app.connect() was not reached)",
+  "its canvas stayed one colour after the values arrived",
+  "a person dragged across its canvas, pressed the arrow keys on it and clicked its slider: no tools/call set_params was sent",
+  "Table's own reading: shown, but the MCP Apps handshake never completed (app.connect() not reached, or it threw first)"
+ ],
+ "view-5.html": [
+  "the page threw: ERR await is only valid in async functions and the top level bodies of modules",
+  "the page never sent ui/initialize (with the SDK: app.connect() was not reached)",
+  "its canvas stayed one colour after the values arrived",
+  "a person dragged across its canvas, pressed the arrow keys on it and clicked its slider: no tools/call set_params was sent",
+  "Table's own reading: shown, but the MCP Apps handshake never completed (app.connect() not reached, or it threw first)"
+ ]
+}

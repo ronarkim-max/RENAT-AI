@@ -1,0 +1,24 @@
+﻿tar : genesis/candidates/hidden_width.py: Can't create '\\\\?\\C:\\Users\\User\\Documents\\Codex\\renat-cocreate-ai\\ge
+nesis\\candidates\\hidden_width.py': No such file or directory
+위치 C:\Users\User\Documents\Codex\renat-table-v2-wsltest\scripts\windows\_views-guide.ps1:14 문자:3
++   tar -xf (Join-Path $dir '_renat-ai-cocreate.tar') -C $ai
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (genesis/candida...le or directory:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+genesis/candidates/__init__.py: Can't create '\\\\?\\C:\\Users\\User\\Documents\\Codex\\renat-cocreate-ai\\genesis\\can
+didates\\__init__.py': No such file or directory
+genesis/candidates/seq_predict.py: Can't create '\\\\?\\C:\\Users\\User\\Documents\\Codex\\renat-cocreate-ai\\genesis\\
+candidates\\seq_predict.py': No such file or directory
+tar.exe: Error exit delayed from previous errors
+acquired after 0.3 min; GPU used 1126/6144 MiB
+gpu-hold acquire exit: 0
+model on: GPU
+model server up: True after 4 s
+{"k": 0, "wish": "a control that shows how the fold bends the wave, and lets me drag to fold harder", "seconds": 59.6, "html": true, "chars": 13151, "raw_chars": 13163, "truncated": false, "sdk": true, "prompt_sha": "d12f85a77665", "stats": {"prompt_tokens": 1928, "predicted_tokens": 3393, "tokens_per_s": 65.6}, "temperature": 0.7}
+{"k": 1, "wish": "something I can grab to go from clean to broken, seeing the transfer curve change", "seconds": 50.6, "html": false, "chars": 0, "raw_chars": 10322, "truncated": false, "sdk": true, "prompt_sha": "99beab2b90d1", "stats": {"prompt_tokens": 151, "predicted_tokens": 3233, "tokens_per_s": 65.0}, "temperature": 0.7}
+{"k": 2, "wish": "a pad: left-right is how much of the fold I hear, up-down is how hard it folds", "seconds": 58.3, "html": false, "chars": 0, "raw_chars": 11645, "truncated": false, "sdk": true, "prompt_sha": "ae3000e544b7", "stats": {"prompt_tokens": 156, "predicted_tokens": 3691, "tokens_per_s": 64.2}, "temperature": 0.7}
+{"k": 3, "wish": "a control that shows how the fold bends the wave, and lets me drag to fold harder", "seconds": 32.4, "html": false, "chars": 0, "raw_chars": 5771, "truncated": false, "sdk": true, "prompt_sha": "d12f85a77665", "stats": {"prompt_tokens": 4, "predicted_tokens": 2088, "tokens_per_s": 64.8}, "temperature": 0.7}
+{"k": 4, "wish": "something I can grab to go from clean to broken, seeing the transfer curve change", "seconds": 50.7, "html": false, "chars": 0, "raw_chars": 9819, "truncated": false, "sdk": true, "prompt_sha": "99beab2b90d1", "stats": {"prompt_tokens": 151, "predicted_tokens": 3201, "tokens_per_s": 64.1}, "temperature": 0.7}
+{"k": 5, "wish": "a pad: left-right is how much of the fold I hear, up-down is how hard it folds", "seconds": 36.3, "html": false, "chars": 0, "raw_chars": 6534, "truncated": false, "sdk": true, "prompt_sha": "ae3000e544b7", "stats": {"prompt_tokens": 156, "predicted_tokens": 2288, "tokens_per_s": 64.5}, "temperature": 0.7}
+released
