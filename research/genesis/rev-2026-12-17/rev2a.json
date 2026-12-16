@@ -1,0 +1,86 @@
+{
+ "n_windows": 15,
+ "recon": {
+  "hits": 3,
+  "pieces": {
+   "a1": {
+    "d_own": 0.0695,
+    "d_other_min": 0.0983,
+    "d_other_mean": 0.114,
+    "identified": true
+   },
+   "a2": {
+    "d_own": 0.0899,
+    "d_other_min": 0.0831,
+    "d_other_mean": 0.1159,
+    "identified": false
+   },
+   "a3": {
+    "d_own": 0.1084,
+    "d_other_min": 0.0993,
+    "d_other_mean": 0.1048,
+    "identified": false
+   },
+   "a4": {
+    "d_own": 0.1172,
+    "d_other_min": 0.0991,
+    "d_other_mean": 0.1085,
+    "identified": false
+   },
+   "a5": {
+    "d_own": 0.0792,
+    "d_other_min": 0.0996,
+    "d_other_mean": 0.1158,
+    "identified": true
+   },
+   "a6": {
+    "d_own": 0.0709,
+    "d_other_min": 0.0967,
+    "d_other_mean": 0.1175,
+    "identified": true
+   }
+  }
+ },
+ "randinst": {
+  "hits": 4,
+  "pieces": {
+   "a1": {
+    "d_own": 0.0387,
+    "d_other_min": 0.0932,
+    "d_other_mean": 0.1139,
+    "identified": true
+   },
+   "a2": {
+    "d_own": 0.0737,
+    "d_other_min": 0.0669,
+    "d_other_mean": 0.1064,
+    "identified": false
+   },
+   "a3": {
+    "d_own": 0.1222,
+    "d_other_min": 0.1254,
+    "d_other_mean": 0.1308,
+    "identified": true
+   },
+   "a4": {
+    "d_own": 0.0924,
+    "d_other_min": 0.0734,
+    "d_other_mean": 0.0862,
+    "identified": false
+   },
+   "a5": {
+    "d_own": 0.0553,
+    "d_other_min": 0.0622,
+    "d_other_mean": 0.0761,
+    "identified": true
+   },
+   "a6": {
+    "d_own": 0.066,
+    "d_other_min": 0.0822,
+    "d_other_mean": 0.0906,
+    "identified": true
+   }
+  }
+ },
+ "primary_met": false
+}
