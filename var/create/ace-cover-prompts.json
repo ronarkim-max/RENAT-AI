@@ -1,0 +1,56 @@
+[
+ {
+  "id": "cov41",
+  "task": "cover",
+  "src_audio": "var/create/c5/s41/final.wav",
+  "cover_strength": 0.6,
+  "caption": "instrumental electronic, polished modern production",
+  "duration": 64,
+  "seed": 51
+ },
+ {
+  "id": "cov42",
+  "task": "cover",
+  "src_audio": "var/create/c5/s42/final.wav",
+  "cover_strength": 0.6,
+  "caption": "instrumental electronic, polished modern production",
+  "duration": 64,
+  "seed": 52
+ },
+ {
+  "id": "cov43",
+  "task": "cover",
+  "src_audio": "var/create/c5/s43/final.wav",
+  "cover_strength": 0.6,
+  "caption": "instrumental electronic, polished modern production",
+  "duration": 64,
+  "seed": 53
+ },
+ {
+  "id": "cov44",
+  "task": "cover",
+  "src_audio": "var/create/c5/s44/final.wav",
+  "cover_strength": 0.6,
+  "caption": "instrumental electronic, polished modern production",
+  "duration": 64,
+  "seed": 54
+ },
+ {
+  "id": "cov45",
+  "task": "cover",
+  "src_audio": "var/create/c5/s45/final.wav",
+  "cover_strength": 0.6,
+  "caption": "instrumental electronic, polished modern production",
+  "duration": 64,
+  "seed": 55
+ },
+ {
+  "id": "cov46",
+  "task": "cover",
+  "src_audio": "var/create/c5/s46/final.wav",
+  "cover_strength": 0.6,
+  "caption": "instrumental electronic, polished modern production",
+  "duration": 64,
+  "seed": 56
+ }
+]

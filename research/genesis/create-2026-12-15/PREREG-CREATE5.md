@@ -21,3 +21,15 @@ Everything else is CREATE-4: instruments, QD choice and form plane. Seeds 41–4
   method).
 - The listener's earlier pages (4, 5) are read first. If they reject the CREATE-4 direction outright, page 6 is not
   published, and that decision is recorded.
+
+## Addendum 03:22: structure vs rendering diagnostic (ACE "cover", evaluation only)
+- **Question:** is CREATE's shortfall in its *structure* (form, notes, arrangement) or in its *rendering* (sound and
+  production)?
+- **Method:** ACE-Step re-renders each CREATE-5 piece's audio with its cover task (structure from the source, strength
+  0.6, the caption "instrumental electronic, polished modern production", 64 s, seeds 51–56). This is evaluation use
+  of the approved model.
+- **Labels:** the outputs are **ACE renderings of RENAT structure**. They are never presented as RENAT's work and
+  never used to train RENAT.
+- **Reading, fixed now, from a later blind page** (CREATE-5 original vs its ACE cover):
+  - If the covers are rated ≥ 3 while the originals are < 3, the structure is acceptable and rendering is the gap.
+  - If the covers are also < 3, the structure itself is the gap.

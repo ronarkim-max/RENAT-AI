@@ -52,7 +52,10 @@ def main(zp, ckpt, work, prompts, out):
         (out / "report.json").write_text(json.dumps(rep, indent=1)); sys.exit(2)
     for p in json.loads(Path(prompts).read_text(encoding="utf-8")):
         torch.cuda.reset_peak_memory_stats(); t1 = time.time()
-        gp = GenerationParams(task_type="text2music", thinking=False, caption=p["caption"], lyrics="[Instrumental]", instrumental=True,
+        extra = {}
+        if p.get("task") == "cover":  # re-render a source piece's structure (evaluation of structure vs rendering; not RENAT's work)
+            extra = {"src_audio": str(Path(p["src_audio"]).resolve()), "audio_cover_strength": float(p.get("cover_strength", 0.5))}
+        gp = GenerationParams(task_type=p.get("task", "text2music"), thinking=False, caption=p["caption"], lyrics="[Instrumental]", instrumental=True, **extra,
                               bpm=p.get("bpm"), keyscale=p.get("keyscale", ""), timesignature=p.get("timesignature", "4"), duration=p.get("duration", 60),
                               inference_steps=8, seed=p.get("seed", 1), use_cot_metas=False, use_cot_caption=False, use_cot_language=False)
         res = generate_music(h, None, params=gp, config=GenerationConfig(batch_size=1, audio_format="wav"), save_dir=str(out / p["id"]))
