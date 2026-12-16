@@ -27,9 +27,9 @@ def main():
     ap.add_argument("--json-prompt", default="", help="if set: also generate (greedy, <= 96 tokens) an answer to this prompt ({p} = phrase); stored as text")
     ap.add_argument("--prompts", default="", help="json file {eol_prompt, json_prompt}: prompts with quotes/newlines (the runner refuses them as arguments)")
     ap.add_argument("--cpu-modules", default="embed_tokens_per_layer,vision_tower,audio_tower,embed_vision,embed_audio")
-    a = ap.parse_args()
+    a = ap.parse_args(); a.json_chat = False
     if a.prompts:
-        pj = json.loads(Path(a.prompts).read_text(encoding="utf-8")); a.eol_prompt = pj.get("eol_prompt", a.eol_prompt); a.json_prompt = pj.get("json_prompt", a.json_prompt)
+        pj = json.loads(Path(a.prompts).read_text(encoding="utf-8")); a.eol_prompt = pj.get("eol_prompt", a.eol_prompt); a.json_prompt = pj.get("json_prompt", a.json_prompt); a.json_chat = bool(pj.get("json_chat", False))
     import numpy as np
     import torch
     from accelerate import init_empty_weights
@@ -106,7 +106,13 @@ def main():
                     row.append(float(torch.log_softmax(lg, -1).gather(1, tgt.view(-1, 1).to("cuda")).sum()))
                 LP.append(row)
             if a.json_prompt:  # the structured channel: the model writes its reading as text (cost recorded)
-                t_g = time.time(); jp = tok(a.json_prompt.replace("{p}", p), return_tensors="pt").to("cuda")
+                t_g = time.time(); q_ = a.json_prompt.replace("{p}", p)
+                if a.json_chat:  # instruction-tuned model: wrap in its own chat template (LAT-1a S-v2)
+                    ids_ = tok.apply_chat_template([{"role": "user", "content": q_}], add_generation_prompt=True, return_tensors="pt")
+                    ids_ = ids_["input_ids"] if hasattr(ids_, "keys") else ids_
+                    jp = {"input_ids": ids_.to("cuda"), "attention_mask": torch.ones_like(ids_).to("cuda")}
+                else:
+                    jp = tok(q_, return_tensors="pt").to("cuda")
                 g = model.generate(**jp, max_new_tokens=96, do_sample=False)
                 GEN.append(tok.decode(g[0][jp["input_ids"].shape[1]:], skip_special_tokens=True)); GEN_T.append(time.time() - t_g)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)

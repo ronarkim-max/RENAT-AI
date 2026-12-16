@@ -1,0 +1,1 @@
+{"eol_prompt": "요청: \"{p}\"\n이 요청이 원하는 움직임을 한 단어로 요약하면:", "json_prompt": "다음 요청이 원하는 법칙의 움직임을 JSON 객체 하나로만 답하라. 설명 없이 JSON만. 키와 허용값: pace(slow|moderate|fast), regularity(regular|somewhat|irregular), memory(short|medium|long), gain(up|down|loose), step(up|down|flat), drift(up|down|none).\n요청: {p}", "json_chat": true}

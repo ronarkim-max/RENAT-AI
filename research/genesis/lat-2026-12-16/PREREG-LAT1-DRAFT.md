@@ -66,3 +66,13 @@ receiver and come later.
   - **C1:** L > L-deranged on exact success (sign test, p < 0.05). The receiver uses the latent's content.
   - **C2:** L vs S. Report fidelity, success and cost. **L is preferred only if its success is ≥ S − 2 at a lower
     sender cost.** Otherwise the structured channel stays.
+
+## Amendment 20:36, before any S-v2 output exists: the S channel failed for a harness reason
+- **What happened:** job 8-0016 produced **0 of 60** answers containing JSON. The instruction-tuned model was prompted
+  as a raw completion, without its chat template, and echoed the wish.
+- **Fix:** this is a harness error, not a measurement of the structured channel, so C2 is not scored against S-v1.
+  - **S-v2** uses the model's own chat template (`json_chat`), a "JSON only" instruction, and the same keys and
+    values; greedy decoding as before. Job 8-0017, prompt `var/inv4/prompts-structured2.json`.
+  - C2 is scored against S-v2.
+- **C1 (L vs L-deranged) is unaffected** and is scored now.
+- **S-v1 numbers are reported as they are.**
