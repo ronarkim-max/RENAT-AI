@@ -703,3 +703,33 @@
 - **INV-4 running** (`var/inv4/run.sh`, prereg `inv4-2026-12-16/PREREG-INV4.md`): RENAT's own network for
   wish → composition, trained on hindsight-relabelled, replay-audited experience with benchmark, eval and locked
   combinations excluded.
+
+## 11-zg. 12-16 18:40–19:45 KST
+- **ASR-1** (`emb-2026-12-16/asr/RESULTS-ASR1.md`): Zeroth test, 457 utterances, 4,287 s, 10 speakers, same pipeline.
+  - CER: SenseVoice (Table's identical model) 5.42%, Zipformer 174M 5.53%; per-utterance Wilcoxon p = 0.76.
+  - Compute per audio second: 398.6 ms vs 57.5 ms. The cost is Table's 0.6 s whole-utterance re-decode for partials.
+  - After-end latency p50/p95: 54/143 ms vs 63/75 ms.
+  - Zipformer stays comparison-only (rights). Sent to Table via `TABLE-COORDINATION.md`.
+- **INV-4 PASS.** RENAT's own 435 k-parameter network: wish → composition of 1,061 parts.
+  - Strict 30: 14 exact vs shuffled 1 (p = 0.0002), mutation-100 5 (p = 0.012). learned_compose gets 16.
+  - 0.43 s per wish, 31× less than learned_compose. mutation-4000 gets 19.
+  - Data: 119,799 hindsight rows with excluded combinations removed; replay audit 0/1000.
+- **INV-5 rejected.** Near-miss refiner: 14 vs 14, shuffled 16.
+- **INV-6 PASS.** INV-4 proposes 500, Table's linearisation forward model ranks them.
+  - 22/30 exact, 44.6 sims, 1.6 s. vs INV4 8:0 (p = 0.0078); vs learned_compose 16 (7:1); vs mutation-4000 19
+    using 50× fewer sims.
+- **Critique v2** (`create-2026-12-15/RESULTS-CRITIQUE-V2.md`): relative to the plan.
+  - 5 of 6 pieces clean, where v1 would have forced changes on 5.
+  - r24 still overloads (peak 0.987).
+  - Gap: unplanned loudness variation is not checked; any v3 rule is to be declared before use.
+  - No listening page until all six are clean.
+- **LAT-1a pre-registered** (`lat-2026-12-16/PREREG-LAT1-DRAFT.md`). PC jobs 8-0015 (latent, 1,260 wishes) and 8-0016
+  (structured JSON, 60 test wishes) are queued or running.
+- **INV-7 pre-registered and running** (`inv4-2026-12-16/PREREG-INV7.md`, `var/inv4/run7.sh`): expert iteration.
+  - Practise on realisable held-out combinations, keep the experience, retrain from scratch.
+  - Test on held-out combinations that were never practised. Control: an equal volume of random rows.
+- **Next:**
+  - Score LAT-1a and INV-7.
+  - Distil the forward verifier into RENAT's network.
+  - Run a second medium (cross-media).
+  - Fix r24's overload.
