@@ -68,7 +68,9 @@ def main(out, seed, md, libp, n_cand=160):
     Zr = {r: elites[i]["z"].numpy() for r, i in pick.items()}
     best = None
     for trial in range(400):
-        form = list(P.FORMS)[trial % 3]; bounds, lev = P.FORMS[form]
+        # one base form per piece (seed), searched only in its levels: with a free choice the contrast objective picked
+        # the same form for all 6 CREATE-2 pieces (homogenisation by the objective, 12-16)
+        form = ["accumulate", "arch", "contrast"][seed % 3]; bounds, lev = P.FORMS[form]
         L = {r: np.clip(np.array(lev[r]) + rng.normal(0, 0.35, 4) * (trial > 2), 0, 1) for r in P.ROLES}
         if any(sum(L[r][k] for r in P.ROLES) < 0.4 for k in range(4)):
             continue
