@@ -64,7 +64,24 @@ def load_local(d):
     return model
 
 
+def _pkg_resources_shim():
+    """resampy 0.4.2 (pulled in by basic-pitch) still does `import pkg_resources`, which the setuptools in rev-venv no
+    longer ships. Provide only resource_filename, resolved inside the already-installed package; nothing is installed."""
+    if "pkg_resources" in sys.modules:
+        return
+    try:
+        import pkg_resources  # noqa: F401
+        return
+    except ImportError:
+        pass
+    import types
+    m = types.ModuleType("pkg_resources")
+    m.resource_filename = lambda pkg, rel: os.path.join(os.path.dirname(importlib.import_module(pkg).__file__), rel)
+    sys.modules["pkg_resources"] = m
+
+
 def run(weights, items, out):
+    _pkg_resources_shim()
     import numpy as np
     import soundfile as sf
     import torch
