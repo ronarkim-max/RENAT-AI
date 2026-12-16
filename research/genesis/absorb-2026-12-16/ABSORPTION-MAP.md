@@ -34,3 +34,24 @@ Each line: what exists → what we take or decline → the measured or planned R
 - **Thinking Machines interaction models:** 200 ms micro-turns plus an asynchronous background model sharing context. Mirrored by EMB: fast path ≤ 2 ms resolver + slow research path.
 - **Korean streaming ASR:** sherpa-onnx streaming Zipformer Korean (k2-fsa), or `icefall-asr-ko-streaming-zipformer-174m` (Apache-2.0, KsponSpeech + AIHub, int8 ONNX for CPU). Download needs approval.
 - **MediaPipe Hand Landmarker** (Apache-2.0): Table E1 (browser side).
+
+## Additions 12-16 14:30 (directives 2, 4 and 5 of 13:02)
+- **Form homogenisation (CREATE-2: all 6 pieces chose "contrast").** The closest working systems are Jónsson, Erdem,
+  Fasciani and Glette's sound Innovation Engines (arXiv 2606.09780, Jun 2026) and their study of automatic vs manual
+  behaviour spaces for sonic QD (arXiv 2512.02783).
+  - **What to absorb:** the form itself becomes a behaviour axis of a MAP-Elites archive, not a variable set per seed.
+    Behaviour descriptors should be learned unsupervised from RENAT's own sensory digest (AURORA-style), not hand-named
+    forms, so that new forms can be found rather than picked from a list. The concept/intent text conditions which cells
+    are eligible; quality is RENAT's own critique plus listener answers.
+  - Audiobox and JTFS stay as observation axes only.
+  - **First experiment (CREATE-3, not yet pre-registered):** compare the number of distinct forms and listener
+    preference at an equal render budget against the current piece2 pipeline.
+- **Long-horizon structure:** MusicSwarm (arXiv 2509.11973) gets structure from interaction rules and shared memory, not
+  fine-tuning. Libretto (arXiv 2606.22708) gives LLM agents an explicit structure representation. To be read for which
+  part carries the gain before any absorption; neither is adopted yet.
+- **Latent collaboration:** LatentMAS (Zou et al., ICML 2026; code Gen-Verse/LatentMAS) is training-free and passes
+  last-layer hidden states and KV working memory between agents of the same model.
+  - **Relevance to the FUSION-1 failure:** FUSION passed a learned latent from a different sender, and the receiver
+    ignored it. LatentMAS avoids the translation problem by sharing the same model's own working memory.
+  - **Cheapest probe:** Gemma-4 planner → Gemma-4 critic, sharing KV, vs a text hand-off on WM-3 edit tasks. It needs
+    the PC runner, which is down (F-043).
