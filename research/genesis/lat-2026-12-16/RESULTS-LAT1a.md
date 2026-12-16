@@ -64,3 +64,22 @@ Raw output: `lat1a-run1.json`.
     receiver.
 - **Cost note:** S's 8.6 s per wish is the GTX 1660 SUPER with CPU offload. What the network did at a 31× lower search
   cost (INV-4) is a separate matter from how much it costs to read the wish.
+
+## LAT-1b: phrasing-diverse fitting (scored 23:55). C1b and C2b not met
+- **Paraphrases:**
+  - 300 train wishes gave 883 parsed rewrites, of which 846 were used (job 8-0018, 10.9 s per wish).
+  - Recorded flaws: many rewrites switch language (English → Korean), and some drop or alter attributes (for example
+    the pace phrase). Labels still come from the source wish, so part of the fitting set is mislabelled.
+- **Latents:** job 8-0041, 883 paraphrases, about 1.5 s each.
+- **Fidelity on the same 60 test wishes, L-b per key:**
+  - pace 0.50, regularity **0.53** (L 0.37), memory 0.45, gain 0.38, step 0.30, drift **0.63** (L 0.52);
+  - all six correct: 0.00.
+- **Receiver exact:** L-b **9** (L 8), L-deranged 4, L-zero 5, S-v2 21, oracle 27.
+  - C1b: L-b > deranged 8:3, p = 0.23. **Not met.**
+  - C2b: S beats L-b 16:4. **Not met.**
+- **Reading:**
+  - Sender-written diversity helped two attributes a little and did not move the outcome.
+  - A frozen read-out from this sender does not hold the wish's attributes in a form that a small adapter can read
+    across phrasings.
+  - That points to the *receiver-side, jointly trained fusion* in the absorption map (C2C-style), not to more
+    read-out tuning.

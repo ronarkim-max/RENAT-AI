@@ -1,0 +1,1804 @@
+{
+ "fidelity": {
+  "S": {
+   "per_key": [
+    0.917,
+    0.617,
+    0.95,
+    0.7,
+    1.0,
+    0.933
+   ],
+   "all6": 0.4166666666666667,
+   "unparsed_keys": 0
+  },
+  "L": {
+   "per_key": [
+    0.5,
+    0.533,
+    0.45,
+    0.383,
+    0.3,
+    0.633
+   ],
+   "all6": 0.0
+  }
+ },
+ "sender_s": {
+  "S_generate": 8.56557846069336
+ },
+ "summary": {
+  "oracle": {
+   "exact": 27,
+   "mean_match": 0.906
+  },
+  "S": {
+   "exact": 21,
+   "mean_match": 0.881
+  },
+  "L": {
+   "exact": 9,
+   "mean_match": 0.806
+  },
+  "L-deranged": {
+   "exact": 4,
+   "mean_match": 0.783
+  },
+  "L-zero": {
+   "exact": 5,
+   "mean_match": 0.819
+  },
+  "L>L-deranged": {
+   "wins": 8,
+   "losses": 3,
+   "p": 0.2265625
+  },
+  "L>S": {
+   "wins": 4,
+   "losses": 16,
+   "p": 0.01181793212890625
+  }
+ },
+ "rows": [
+  {
+   "text": "순간에만 반응하는 무언가가 필요해. 중간 템포로 그리고 고르게. 입력을 따라 커지고, 계단 입력에 올라가고. 그리고 기준선이 변하지 않는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 1.0,
+    "used": 17,
+    "s": 0.565
+   },
+   "S": {
+    "match": 1.0,
+    "used": 17,
+    "s": 0.523
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.83
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.783
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.816
+   }
+  },
+  {
+   "text": "순간에만 반응하는 무언가가 필요해. 급하게 그리고 고르게. 입력을 따라 커지고, 계단 입력에 올라가고. 그리고 기준선이 변하지 않는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 1.0,
+    "used": 17,
+    "s": 0.549
+   },
+   "S": {
+    "match": 1.0,
+    "used": 17,
+    "s": 0.587
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 1.007
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 1.003
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.784
+   }
+  },
+  {
+   "text": "순간에만 반응하는 무언가가 필요해. 급하게 그리고 예측할 수 없게. 입력과 거의 무관하게 움직이고, 계단 입력에 올라가고. 그리고 기준선이 변하지 않는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 1.0,
+    "used": 16,
+    "s": 0.469
+   },
+   "S": {
+    "match": 1.0,
+    "used": 16,
+    "s": 0.491
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.811
+   },
+   "L-deranged": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.781
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.794
+   }
+  },
+  {
+   "text": "순간에만 반응하는 무언가가 필요해. 급하게 그리고 고르게. 입력을 따라 커지고, 계단 입력에 내려가고. 그리고 기준선이 변하지 않는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.778
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.78
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.827
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.825
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.798
+   }
+  },
+  {
+   "text": "순간에만 반응하는 무언가가 필요해. 중간 템포로 그리고 고르게. 입력을 따라 커지고, 계단 입력에 올라가고. 그리고 조금씩 상승하는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.794
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.845
+   },
+   "L": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.788
+   },
+   "L-deranged": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.778
+   },
+   "L-zero": {
+    "match": 1.0,
+    "used": 61,
+    "s": 0.57
+   }
+  },
+  {
+   "text": "과거를 오래 끌고 가는 무언가가 필요해. 급하게 그리고 고르게. 입력을 따라 커지고, 계단 입력에 내려가고. 그리고 기준선이 변하지 않는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 1.0,
+    "used": 94,
+    "s": 0.807
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.77
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.789
+   },
+   "L-deranged": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.904
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.811
+   }
+  },
+  {
+   "text": "과거를 오래 끌고 가는 무언가가 필요해. 중간 템포로 그리고 가끔 흔들리며. 입력과 반대로 움직이고, 계단 입력에 내려가고. 그리고 조금씩 하강하는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.793
+   },
+   "S": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.789
+   },
+   "L": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.864
+   },
+   "L-deranged": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.821
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.83
+   }
+  },
+  {
+   "text": "과거를 오래 끌고 가는 무언가가 필요해. 급하게 그리고 가끔 흔들리며. 입력과 반대로 움직이고, 계단 입력에 평평하게 남고. 그리고 기준선이 변하지 않는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 1.0,
+    "used": 82,
+    "s": 0.735
+   },
+   "S": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.733
+   },
+   "L": {
+    "match": 1.0,
+    "used": 26,
+    "s": 0.617
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.818
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.788
+   }
+  },
+  {
+   "text": "순간에만 반응하는 무언가가 필요해. 느긋하게 그리고 예측할 수 없게. 입력과 반대로 움직이고, 계단 입력에 올라가고. 그리고 기준선이 변하지 않는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.796
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.782
+   },
+   "L": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.836
+   },
+   "L-deranged": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.815
+   },
+   "L-zero": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.878
+   }
+  },
+  {
+   "text": "과거를 오래 끌고 가는 무언가가 필요해. 급하게 그리고 가끔 흔들리며. 입력과 반대로 움직이고, 계단 입력에 내려가고. 그리고 기준선이 변하지 않는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 1.0,
+    "used": 5,
+    "s": 0.507
+   },
+   "S": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.859
+   },
+   "L": {
+    "match": 1.0,
+    "used": 16,
+    "s": 0.605
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.948
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.861
+   }
+  },
+  {
+   "text": "순간에만 반응하는 무언가가 필요해. 느긋하게 그리고 가끔 흔들리며. 입력과 거의 무관하게 움직이고, 계단 입력에 내려가고. 그리고 조금씩 상승하는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.901
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.828
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.817
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.803
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.75
+   }
+  },
+  {
+   "text": "순간에만 반응하는 무언가가 필요해. 급하게 그리고 가끔 흔들리며. 입력과 거의 무관하게 움직이고, 계단 입력에 평평하게 남고. 그리고 조금씩 상승하는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.826
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.808
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.745
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.827
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.786
+   }
+  },
+  {
+   "text": "순간에만 반응하는 무언가가 필요해. 급하게 그리고 가끔 흔들리며. 입력과 거의 무관하게 움직이고, 계단 입력에 올라가고. 그리고 조금씩 상승하는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.769
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.809
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.772
+   },
+   "L-deranged": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.761
+   },
+   "L-zero": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.796
+   }
+  },
+  {
+   "text": "잠시 기억하는 무언가가 필요해. 느긋하게 그리고 고르게. 입력과 반대로 움직이고, 계단 입력에 내려가고. 그리고 조금씩 상승하는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 1.0,
+    "used": 11,
+    "s": 0.532
+   },
+   "S": {
+    "match": 1.0,
+    "used": 9,
+    "s": 0.512
+   },
+   "L": {
+    "match": 1.0,
+    "used": 34,
+    "s": 0.582
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.889
+   },
+   "L-zero": {
+    "match": 1.0,
+    "used": 9,
+    "s": 0.541
+   }
+  },
+  {
+   "text": "과거를 오래 끌고 가는 무언가가 필요해. 중간 템포로 그리고 고르게. 입력을 따라 커지고, 계단 입력에 올라가고. 그리고 기준선이 변하지 않는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 1.0,
+    "used": 34,
+    "s": 0.635
+   },
+   "S": {
+    "match": 1.0,
+    "used": 34,
+    "s": 0.571
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.822
+   },
+   "L-deranged": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.835
+   },
+   "L-zero": {
+    "match": 1.0,
+    "used": 95,
+    "s": 0.864
+   }
+  },
+  {
+   "text": "잠시 기억하는 무언가가 필요해. 중간 템포로 그리고 가끔 흔들리며. 입력과 반대로 움직이고, 계단 입력에 내려가고. 그리고 조금씩 하강하는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.876
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.82
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.799
+   },
+   "L-deranged": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.745
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.972
+   }
+  },
+  {
+   "text": "잠시 기억하는 무언가가 필요해. 중간 템포로 그리고 고르게. 입력과 거의 무관하게 움직이고, 계단 입력에 올라가고. 그리고 기준선이 변하지 않는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 1.0,
+    "used": 61,
+    "s": 0.819
+   },
+   "S": {
+    "match": 1.0,
+    "used": 61,
+    "s": 0.729
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.921
+   },
+   "L-deranged": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.81
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.842
+   }
+  },
+  {
+   "text": "순간에만 반응하는 무언가가 필요해. 느긋하게 그리고 가끔 흔들리며. 입력과 거의 무관하게 움직이고, 계단 입력에 내려가고. 그리고 조금씩 하강하는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.807
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.696
+   },
+   "L": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.84
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.884
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.859
+   }
+  },
+  {
+   "text": "과거를 오래 끌고 가는 무언가가 필요해. 급하게 그리고 고르게. 입력과 반대로 움직이고, 계단 입력에 평평하게 남고. 그리고 조금씩 하강하는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.99
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.927
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 1.011
+   },
+   "L-deranged": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.879
+   },
+   "L-zero": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.773
+   }
+  },
+  {
+   "text": "순간에만 반응하는 무언가가 필요해. 중간 템포로 그리고 예측할 수 없게. 입력을 따라 커지고, 계단 입력에 평평하게 남고. 그리고 조금씩 하강하는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.717
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.807
+   },
+   "L": {
+    "match": 0.5,
+    "used": 100,
+    "s": 0.797
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.782
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.793
+   }
+  },
+  {
+   "text": "잠시 기억하는 무언가가 필요해. 느긋하게 그리고 가끔 흔들리며. 입력을 따라 커지고, 계단 입력에 평평하게 남고. 그리고 조금씩 상승하는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 1.0,
+    "used": 48,
+    "s": 0.71
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.721
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.772
+   },
+   "L-deranged": {
+    "match": 1.0,
+    "used": 11,
+    "s": 0.517
+   },
+   "L-zero": {
+    "match": 1.0,
+    "used": 47,
+    "s": 0.602
+   }
+  },
+  {
+   "text": "과거를 오래 끌고 가는 무언가가 필요해. 급하게 그리고 고르게. 입력을 따라 커지고, 계단 입력에 평평하게 남고. 그리고 조금씩 상승하는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.673
+   },
+   "S": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.728
+   },
+   "L": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.679
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.809
+   },
+   "L-zero": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.995
+   }
+  },
+  {
+   "text": "잠시 기억하는 무언가가 필요해. 느긋하게 그리고 가끔 흔들리며. 입력과 반대로 움직이고, 계단 입력에 올라가고. 그리고 조금씩 상승하는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.588
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.906
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.66
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.859
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.811
+   }
+  },
+  {
+   "text": "순간에만 반응하는 무언가가 필요해. 급하게 그리고 예측할 수 없게. 입력과 반대로 움직이고, 계단 입력에 평평하게 남고. 그리고 기준선이 변하지 않는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.79
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.828
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.797
+   },
+   "L-deranged": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.824
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.854
+   }
+  },
+  {
+   "text": "순간에만 반응하는 무언가가 필요해. 중간 템포로 그리고 가끔 흔들리며. 입력과 반대로 움직이고, 계단 입력에 평평하게 남고. 그리고 조금씩 상승하는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 1.0,
+    "used": 6,
+    "s": 0.485
+   },
+   "S": {
+    "match": 1.0,
+    "used": 6,
+    "s": 0.509
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.876
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.882
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 1.317
+   }
+  },
+  {
+   "text": "잠시 기억하는 무언가가 필요해. 중간 템포로 그리고 가끔 흔들리며. 입력과 반대로 움직이고, 계단 입력에 평평하게 남고. 그리고 기준선이 변하지 않는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.951
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.909
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.643
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.817
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.802
+   }
+  },
+  {
+   "text": "잠시 기억하는 무언가가 필요해. 중간 템포로 그리고 가끔 흔들리며. 입력과 거의 무관하게 움직이고, 계단 입력에 올라가고. 그리고 조금씩 상승하는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.788
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.805
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.872
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.805
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.808
+   }
+  },
+  {
+   "text": "순간에만 반응하는 무언가가 필요해. 급하게 그리고 고르게. 입력을 따라 커지고, 계단 입력에 평평하게 남고. 그리고 기준선이 변하지 않는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 1.0,
+    "used": 87,
+    "s": 0.72
+   },
+   "S": {
+    "match": 1.0,
+    "used": 87,
+    "s": 0.685
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.8
+   },
+   "L-deranged": {
+    "match": 1.0,
+    "used": 64,
+    "s": 0.695
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.879
+   }
+  },
+  {
+   "text": "과거를 오래 끌고 가는 무언가가 필요해. 중간 템포로 그리고 가끔 흔들리며. 입력과 거의 무관하게 움직이고, 계단 입력에 평평하게 남고. 그리고 기준선이 변하지 않는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 1.0,
+    "used": 12,
+    "s": 0.794
+   },
+   "S": {
+    "match": 1.0,
+    "used": 12,
+    "s": 0.729
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.971
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.845
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.755
+   }
+  },
+  {
+   "text": "순간에만 반응하는 무언가가 필요해. 느긋하게 그리고 가끔 흔들리며. 입력과 거의 무관하게 움직이고, 계단 입력에 평평하게 남고. 그리고 조금씩 하강하는 것.",
+   "lang": "ko",
+   "oracle": {
+    "match": 1.0,
+    "used": 28,
+    "s": 0.5
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.8
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.766
+   },
+   "L-deranged": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.824
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.864
+   }
+  },
+  {
+   "text": "Picture a motion that is reacting only to the moment: neither fast nor slow, evenly, following the input upward, stepping up with a step input, staying put overall.",
+   "lang": "en",
+   "oracle": {
+    "match": 1.0,
+    "used": 7,
+    "s": 0.408
+   },
+   "S": {
+    "match": 1.0,
+    "used": 41,
+    "s": 0.63
+   },
+   "L": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.767
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.814
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.785
+   }
+  },
+  {
+   "text": "Picture a motion that is reacting only to the moment: at a rapid pace, evenly, following the input upward, stepping up with a step input, staying put overall.",
+   "lang": "en",
+   "oracle": {
+    "match": 1.0,
+    "used": 20,
+    "s": 0.549
+   },
+   "S": {
+    "match": 1.0,
+    "used": 67,
+    "s": 0.681
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.834
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.86
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.676
+   }
+  },
+  {
+   "text": "Picture a motion that is reacting only to the moment: at a rapid pace, unpredictably, nearly independent of the input, stepping up with a step input, staying put overall.",
+   "lang": "en",
+   "oracle": {
+    "match": 1.0,
+    "used": 34,
+    "s": 0.604
+   },
+   "S": {
+    "match": 1.0,
+    "used": 34,
+    "s": 0.666
+   },
+   "L": {
+    "match": 1.0,
+    "used": 77,
+    "s": 0.73
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.826
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.803
+   }
+  },
+  {
+   "text": "Picture a motion that is reacting only to the moment: at a rapid pace, evenly, following the input upward, stepping down with a step input, staying put overall.",
+   "lang": "en",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.848
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.802
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.876
+   },
+   "L-deranged": {
+    "match": 1.0,
+    "used": 62,
+    "s": 0.65
+   },
+   "L-zero": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.863
+   }
+  },
+  {
+   "text": "Picture a motion that is reacting only to the moment: neither fast nor slow, evenly, following the input upward, stepping up with a step input, creeping up.",
+   "lang": "en",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.869
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.823
+   },
+   "L": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.817
+   },
+   "L-deranged": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.721
+   },
+   "L-zero": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.78
+   }
+  },
+  {
+   "text": "Picture a motion that is carrying the past for long: at a rapid pace, evenly, following the input upward, stepping down with a step input, staying put overall.",
+   "lang": "en",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.721
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.681
+   },
+   "L": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.796
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.778
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.783
+   }
+  },
+  {
+   "text": "Picture a motion that is carrying the past for long: neither fast nor slow, with occasional wobbles, moving against the input, stepping down with a step input, creeping down.",
+   "lang": "en",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.819
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.945
+   },
+   "L": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.993
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.877
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.761
+   }
+  },
+  {
+   "text": "Picture a motion that is carrying the past for long: at a rapid pace, with occasional wobbles, moving against the input, flat under a step input, staying put overall.",
+   "lang": "en",
+   "oracle": {
+    "match": 1.0,
+    "used": 12,
+    "s": 0.482
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.631
+   },
+   "L": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.655
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.673
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.818
+   }
+  },
+  {
+   "text": "Picture a motion that is reacting only to the moment: lazily, unpredictably, moving against the input, stepping up with a step input, staying put overall.",
+   "lang": "en",
+   "oracle": {
+    "match": 1.0,
+    "used": 12,
+    "s": 0.521
+   },
+   "S": {
+    "match": 1.0,
+    "used": 12,
+    "s": 0.523
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.782
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.783
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.811
+   }
+  },
+  {
+   "text": "Picture a motion that is carrying the past for long: at a rapid pace, with occasional wobbles, moving against the input, stepping down with a step input, staying put overall.",
+   "lang": "en",
+   "oracle": {
+    "match": 1.0,
+    "used": 23,
+    "s": 0.547
+   },
+   "S": {
+    "match": 1.0,
+    "used": 39,
+    "s": 0.609
+   },
+   "L": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.751
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.792
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.788
+   }
+  },
+  {
+   "text": "Picture a motion that is reacting only to the moment: lazily, with occasional wobbles, nearly independent of the input, stepping down with a step input, creeping up.",
+   "lang": "en",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.787
+   },
+   "S": {
+    "match": 1.0,
+    "used": 20,
+    "s": 0.545
+   },
+   "L": {
+    "match": 1.0,
+    "used": 11,
+    "s": 0.523
+   },
+   "L-deranged": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.846
+   },
+   "L-zero": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.751
+   }
+  },
+  {
+   "text": "Picture a motion that is reacting only to the moment: at a rapid pace, with occasional wobbles, nearly independent of the input, flat under a step input, creeping up.",
+   "lang": "en",
+   "oracle": {
+    "match": 1.0,
+    "used": 65,
+    "s": 0.663
+   },
+   "S": {
+    "match": 1.0,
+    "used": 55,
+    "s": 0.653
+   },
+   "L": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.816
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.819
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.809
+   }
+  },
+  {
+   "text": "Picture a motion that is reacting only to the moment: at a rapid pace, with occasional wobbles, nearly independent of the input, stepping up with a step input, creeping up.",
+   "lang": "en",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.777
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.776
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.913
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.849
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.911
+   }
+  },
+  {
+   "text": "Picture a motion that is with some lingering: lazily, evenly, moving against the input, stepping down with a step input, creeping up.",
+   "lang": "en",
+   "oracle": {
+    "match": 1.0,
+    "used": 13,
+    "s": 0.508
+   },
+   "S": {
+    "match": 1.0,
+    "used": 65,
+    "s": 0.839
+   },
+   "L": {
+    "match": 1.0,
+    "used": 58,
+    "s": 0.814
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 1.06
+   },
+   "L-zero": {
+    "match": 1.0,
+    "used": 11,
+    "s": 0.584
+   }
+  },
+  {
+   "text": "Picture a motion that is carrying the past for long: neither fast nor slow, evenly, following the input upward, stepping up with a step input, staying put overall.",
+   "lang": "en",
+   "oracle": {
+    "match": 1.0,
+    "used": 44,
+    "s": 0.748
+   },
+   "S": {
+    "match": 1.0,
+    "used": 37,
+    "s": 0.712
+   },
+   "L": {
+    "match": 1.0,
+    "used": 36,
+    "s": 0.716
+   },
+   "L-deranged": {
+    "match": 1.0,
+    "used": 52,
+    "s": 0.735
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.974
+   }
+  },
+  {
+   "text": "Picture a motion that is with some lingering: neither fast nor slow, with occasional wobbles, moving against the input, stepping down with a step input, creeping down.",
+   "lang": "en",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.857
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.791
+   },
+   "L": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.74
+   },
+   "L-deranged": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.815
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.808
+   }
+  },
+  {
+   "text": "Picture a motion that is with some lingering: neither fast nor slow, evenly, nearly independent of the input, stepping up with a step input, staying put overall.",
+   "lang": "en",
+   "oracle": {
+    "match": 1.0,
+    "used": 49,
+    "s": 0.614
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.861
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.828
+   },
+   "L-deranged": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.791
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.739
+   }
+  },
+  {
+   "text": "Picture a motion that is reacting only to the moment: lazily, with occasional wobbles, nearly independent of the input, stepping down with a step input, creeping down.",
+   "lang": "en",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.802
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.793
+   },
+   "L": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.79
+   },
+   "L-deranged": {
+    "match": 0.5,
+    "used": 100,
+    "s": 0.813
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.665
+   }
+  },
+  {
+   "text": "Picture a motion that is carrying the past for long: at a rapid pace, evenly, moving against the input, flat under a step input, creeping down.",
+   "lang": "en",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.665
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.76
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.907
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.793
+   },
+   "L-zero": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.781
+   }
+  },
+  {
+   "text": "Picture a motion that is reacting only to the moment: neither fast nor slow, unpredictably, following the input upward, flat under a step input, creeping down.",
+   "lang": "en",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.768
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.844
+   },
+   "L": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.836
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.766
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.812
+   }
+  },
+  {
+   "text": "Picture a motion that is with some lingering: lazily, with occasional wobbles, following the input upward, flat under a step input, creeping up.",
+   "lang": "en",
+   "oracle": {
+    "match": 1.0,
+    "used": 12,
+    "s": 0.52
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.856
+   },
+   "L": {
+    "match": 1.0,
+    "used": 48,
+    "s": 0.689
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.822
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.941
+   }
+  },
+  {
+   "text": "Picture a motion that is carrying the past for long: at a rapid pace, evenly, following the input upward, flat under a step input, creeping up.",
+   "lang": "en",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.872
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 1.014
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.827
+   },
+   "L-deranged": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.856
+   },
+   "L-zero": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.812
+   }
+  },
+  {
+   "text": "Picture a motion that is with some lingering: lazily, with occasional wobbles, moving against the input, stepping up with a step input, creeping up.",
+   "lang": "en",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.928
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.815
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.851
+   },
+   "L-deranged": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.817
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.779
+   }
+  },
+  {
+   "text": "Picture a motion that is reacting only to the moment: at a rapid pace, unpredictably, moving against the input, flat under a step input, staying put overall.",
+   "lang": "en",
+   "oracle": {
+    "match": 1.0,
+    "used": 46,
+    "s": 0.593
+   },
+   "S": {
+    "match": 1.0,
+    "used": 46,
+    "s": 0.622
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.89
+   },
+   "L-deranged": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.748
+   },
+   "L-zero": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.731
+   }
+  },
+  {
+   "text": "Picture a motion that is reacting only to the moment: neither fast nor slow, with occasional wobbles, moving against the input, flat under a step input, creeping up.",
+   "lang": "en",
+   "oracle": {
+    "match": 1.0,
+    "used": 80,
+    "s": 0.821
+   },
+   "S": {
+    "match": 1.0,
+    "used": 21,
+    "s": 0.596
+   },
+   "L": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.919
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.807
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.745
+   }
+  },
+  {
+   "text": "Picture a motion that is with some lingering: neither fast nor slow, with occasional wobbles, moving against the input, flat under a step input, staying put overall.",
+   "lang": "en",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.805
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.82
+   },
+   "L": {
+    "match": 1.0,
+    "used": 97,
+    "s": 0.692
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.842
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.846
+   }
+  },
+  {
+   "text": "Picture a motion that is with some lingering: neither fast nor slow, with occasional wobbles, nearly independent of the input, stepping up with a step input, creeping up.",
+   "lang": "en",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.811
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.85
+   },
+   "L": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.774
+   },
+   "L-deranged": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.8
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.794
+   }
+  },
+  {
+   "text": "Picture a motion that is reacting only to the moment: at a rapid pace, evenly, following the input upward, flat under a step input, staying put overall.",
+   "lang": "en",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.767
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.807
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.84
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.859
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.815
+   }
+  },
+  {
+   "text": "Picture a motion that is carrying the past for long: neither fast nor slow, with occasional wobbles, nearly independent of the input, flat under a step input, staying put overall.",
+   "lang": "en",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.881
+   },
+   "S": {
+    "match": 1.0,
+    "used": 68,
+    "s": 0.791
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.817
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.793
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.963
+   }
+  },
+  {
+   "text": "Picture a motion that is reacting only to the moment: lazily, with occasional wobbles, nearly independent of the input, flat under a step input, creeping down.",
+   "lang": "en",
+   "oracle": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.85
+   },
+   "S": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.771
+   },
+   "L": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.778
+   },
+   "L-deranged": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.814
+   },
+   "L-zero": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.81
+   }
+  }
+ ]
+}
