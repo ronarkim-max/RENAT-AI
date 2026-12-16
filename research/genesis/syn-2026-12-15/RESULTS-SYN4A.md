@@ -1,4 +1,4 @@
-# SYN-4 stage A (12-16 16:57 KST): residual-conditioned localisation misses its threshold; stage B not run
+# SYN-4 stage A (12-16 16:53 KST): residual-conditioned localisation misses its threshold; stage B not run
 
 Held-out corruption pairs ep3 (3,000 pairs, seed 903). Heads on frozen m2 encoders, trained on ep1+ep2 (6,000 pairs).
 
