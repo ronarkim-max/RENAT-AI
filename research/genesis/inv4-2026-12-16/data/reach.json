@@ -1,0 +1,47 @@
+{
+ "base": {
+  "sims": 200000,
+  "valid": 103362,
+  "unseen8_hits": 163,
+  "per_combo": {
+   "('fast', 'somewhat', 'short', 'down', 'flat', 'up')": 23,
+   "('slow', 'somewhat', 'short', 'up', 'flat', 'down')": 91,
+   "('moderate', 'somewhat', 'medium', 'down', 'flat', 'down')": 6,
+   "('moderate', 'regular', 'short', 'up', 'up', 'down')": 2,
+   "('moderate', 'somewhat', 'medium', 'loose', 'flat', 'up')": 18,
+   "('fast', 'irregular', 'short', 'down', 'up', 'none')": 16,
+   "('fast', 'somewhat', 'short', 'down', 'up', 'up')": 3,
+   "('moderate', 'regular', 'long', 'loose', 'flat', 'down')": 4
+  }
+ },
+ "grown": {
+  "sims": 200000,
+  "valid": 118491,
+  "unseen8_hits": 273,
+  "per_combo": {
+   "('fast', 'somewhat', 'short', 'down', 'flat', 'up')": 58,
+   "('slow', 'somewhat', 'short', 'up', 'flat', 'down')": 114,
+   "('fast', 'irregular', 'short', 'down', 'up', 'none')": 41,
+   "('fast', 'somewhat', 'short', 'down', 'up', 'up')": 27,
+   "('moderate', 'somewhat', 'medium', 'down', 'flat', 'down')": 10,
+   "('moderate', 'regular', 'short', 'up', 'up', 'down')": 6,
+   "('moderate', 'somewhat', 'medium', 'loose', 'flat', 'up')": 12,
+   "('moderate', 'regular', 'long', 'loose', 'flat', 'down')": 5
+  }
+ },
+ "grown_lib_only_first": {
+  "sims": 200000,
+  "valid": 127665,
+  "unseen8_hits": 388,
+  "per_combo": {
+   "('fast', 'somewhat', 'short', 'down', 'up', 'up')": 40,
+   "('fast', 'irregular', 'short', 'down', 'up', 'none')": 54,
+   "('slow', 'somewhat', 'short', 'up', 'flat', 'down')": 159,
+   "('fast', 'somewhat', 'short', 'down', 'flat', 'up')": 78,
+   "('moderate', 'regular', 'short', 'up', 'up', 'down')": 14,
+   "('moderate', 'regular', 'long', 'loose', 'flat', 'down')": 8,
+   "('moderate', 'somewhat', 'medium', 'loose', 'flat', 'up')": 20,
+   "('moderate', 'somewhat', 'medium', 'down', 'flat', 'down')": 15
+  }
+ }
+}
