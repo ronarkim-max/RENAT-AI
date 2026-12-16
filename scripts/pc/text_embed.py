@@ -90,17 +90,14 @@ def main():
             q = shots + f'소리 편집 지시 "{p}"의 뜻을 한 단어로 말하면:'
             ids = tok(q, return_tensors="pt").to("cuda"); hs = model(**ids, output_hidden_states=True).hidden_states
             eolm.append(hs[len(hs) // 2][0, -1].float().cpu().numpy()); eoll.append(hs[-1][0, -1].float().cpu().numpy())
-            if labels:  # zero-shot: log P(label tokens | prompt), all labels in one padded batch
-                pre = tok(q, return_tensors="pt")["input_ids"][0]; seqs = [torch.cat([pre, tok(" " + l, add_special_tokens=False, return_tensors="pt")["input_ids"][0]]) for l in labels]
-                L = max(len(x) for x in seqs); pad = tok.pad_token_id or 0
-                X = torch.full((len(seqs), L), pad); M = torch.zeros((len(seqs), L), dtype=torch.long)
-                for i, x in enumerate(seqs):
-                    X[i, :len(x)] = x; M[i, :len(x)] = 1
-                lg = torch.log_softmax(model(input_ids=X.to("cuda"), attention_mask=M.to("cuda")).logits.float(), -1)
-                row = []
-                for i, x in enumerate(seqs):
-                    tgt = x[len(pre):]; pos = torch.arange(len(pre) - 1, len(x) - 1)
-                    row.append(float(lg[i, pos, :].gather(1, tgt.view(-1, 1).to("cuda")).sum()))
+            if labels:  # log P(label tokens | prompt), one label at a time, logits only at the label positions (12-16: the
+                # first version kept full-vocabulary logits for every position of 10 long few-shot prompts and ran out of VRAM)
+                pre = tok(q, return_tensors="pt")["input_ids"][0]; row = []
+                for l in labels:
+                    tgt = tok(" " + l, add_special_tokens=False, return_tensors="pt")["input_ids"][0]
+                    x = torch.cat([pre, tgt])[None].to("cuda")
+                    lg = model(input_ids=x, logits_to_keep=len(tgt) + 1).logits[0, :-1].float()
+                    row.append(float(torch.log_softmax(lg, -1).gather(1, tgt.view(-1, 1).to("cuda")).sum()))
                 LP.append(row)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     extra = {"labels": np.array(labels), "label_logp": np.array(LP, dtype=np.float32)} if labels else {}

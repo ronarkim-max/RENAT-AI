@@ -9,6 +9,7 @@ import json
 import random
 import sys
 import time
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -186,7 +187,7 @@ def repair_eval(policy_dir, out, tries, seeds):
             other = rows[(j + 1 + s) % len(rows)]
             r = {"id": eid, "seed": s}
             for arm in ("RAND", "LED", "LED-shuf"):
-                rng = random.Random(hash((eid, s, "edits")) & 0xFFFFFFFF)  # the same edit randomness stream per arm
+                rng = random.Random(zlib.crc32(f"{eid}:{s}:edits".encode()))  # the same edit randomness stream per arm
                 if arm == "RAND":
                     ch = prior
                 elif arm == "LED":
