@@ -101,3 +101,23 @@ def run(P, c):
 
 def random_combo(P, rng):
     n = len(P.laws); return (rng.randrange(n), rng.randrange(2), rng.randrange(n), rng.randrange(2), rng.randrange(6), rng.randrange(3))
+
+
+def key(c):
+    return tuple(c[k] for k in KEYS)
+
+
+def match(w, g):
+    return sum(w[k] == g[k] for k in KEYS) / len(KEYS)
+
+
+def cat_vec(c):
+    v = np.zeros(18, np.float32)
+    for q, k in enumerate(KEYS):
+        v[3 * q + VALS[k].index(c[k])] = 1
+    return v
+
+
+def is_heldout(k):
+    import hashlib, json
+    return hashlib.sha256(json.dumps(list(k)).encode()).digest()[0] % 8 == 0
