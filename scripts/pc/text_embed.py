@@ -33,7 +33,7 @@ def main():
         if Path(a.base, fn).stat().st_size != size:
             sys.exit(json.dumps({"error": "size mismatch", "file": fn}))
     t0 = time.time()
-    phrases = json.loads(Path(a.phrases).read_text())
+    phrases = json.loads(Path(a.phrases).read_text(encoding="utf-8"))
     tok = AutoTokenizer.from_pretrained(a.base); cfg = AutoConfig.from_pretrained(a.base); cdt = torch.float16
     cpu_mods = [x for x in a.cpu_modules.split(",") if x]
     with init_empty_weights():

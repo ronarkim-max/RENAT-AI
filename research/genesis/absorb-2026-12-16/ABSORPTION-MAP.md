@@ -35,7 +35,7 @@ Each line: what exists → what we take or decline → the measured or planned R
 - **Korean streaming ASR:** sherpa-onnx streaming Zipformer Korean (k2-fsa), or `icefall-asr-ko-streaming-zipformer-174m` (Apache-2.0, KsponSpeech + AIHub, int8 ONNX for CPU). Download needs approval.
 - **MediaPipe Hand Landmarker** (Apache-2.0): Table E1 (browser side).
 
-## Additions 12-16 14:30 (directives 2, 4 and 5 of 13:02)
+## Additions 12-16 (before 14:00) (directives 2, 4 and 5 of 13:02)
 - **Form homogenisation (CREATE-2: all 6 pieces chose "contrast").** The closest working systems are Jónsson, Erdem,
   Fasciani and Glette's sound Innovation Engines (arXiv 2606.09780, Jun 2026) and their study of automatic vs manual
   behaviour spaces for sonic QD (arXiv 2512.02783).

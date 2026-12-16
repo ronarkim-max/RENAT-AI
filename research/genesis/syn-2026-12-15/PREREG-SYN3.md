@@ -1,4 +1,4 @@
-# SYN-3: is the bottleneck in the distance? Exact speedup and tiered screening at equal wall-clock (pre-registered 12-16 ~13:50 KST)
+# SYN-3: is the bottleneck in the distance? Exact speedup and tiered screening at equal wall-clock (pre-registered 12-16, after 13:02 KST)
 
 ## Finding that motivates it (measured before this prereg)
 I profiled SYN-2 RC on 5 test5 targets × 40 CMA candidates. A Faust render costs 4.6 ms per candidate and the

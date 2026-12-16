@@ -20,7 +20,7 @@ test5 (seed 781, 100 new targets), 30 s per arm on one CPU thread, MSS (lower is
 - It is a real fusion of a learned perceptual memory (neural; which structure) with exact numerical optimisation (CMA; DIFF-1 already showed CMA > gradient here) and real execution feedback.
 - The neural part does not imitate the optimiser; each does what it is good at. This is the 12-16 directive's "neural + algorithm, not tool calls" in measured form.
 
-## Correction (12-16 ~14:25): logged programs did not always reproduce the reported distance
+## Correction (12-16, between 13:02 and 14:00): logged programs did not always reproduce the reported distance
 - **Bug:** `Compiled.program()` wrote slider values back without the clamp that the slider applies (`setx` clipped,
   Faust `hslider` clamps to its range) and rounded to 4 decimals. A logged RC program could therefore sound different
   from the one that was scored. It was found during SYN-3, when the new arms re-render their returned program.
@@ -36,7 +36,7 @@ test5 (seed 781, 100 new targets), 30 s per arm on one CPU thread, MSS (lower is
   mislabelled. SELF-1 stays rejected, but this is a confound and is recorded here.
 - The JTFS re-scoring renders the logged programs, so it measures the fresh sound.
 
-## Independent check: JTFS distance (12-16 ~15:10)
+## Independent check: JTFS distance (12-16, before 14:00)
 `scripts/syn/jtfs_eval.py` uses Kymatio main 50d7461. It computes joint time–frequency scattering, J=9, Q=(8,1),
 J_fr=3, mid channel, first 2.048 s at 16 kHz, and log1p L2/√dim. It re-renders each arm's logged program for all
 100 test5 targets. Data: `syn2/jtfs.json`.
