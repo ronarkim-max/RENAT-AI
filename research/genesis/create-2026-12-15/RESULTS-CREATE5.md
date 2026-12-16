@@ -18,3 +18,13 @@ Prereg: `PREREG-CREATE5.md` (02:27). Pieces: `var/create/c5/s41`–`s46`. All T1
 - Text-to-music had worked in fp16, so the source-audio path is the problem.
 - **Attempt 2 (job 8-0044):** one piece on the **CPU in float32**, no VRAM. `ace_eval.py` gained a device argument;
   CUDA calls are guarded.
+
+## Structure vs rendering diagnostic, attempt 2 (jobs 8-0044/45, 03:23–03:50): done
+- All 6 covers were made on the **CPU in float32**, 204–266 s each, with no GPU use (Table unaffected).
+- cov46's earlier "invalid source" did not recur.
+- **Spectrogram check (cov41 vs s41):** the cover keeps the source's section structure (the energy change at about
+  42 s) with a different, denser rendering, including drums.
+- **Pages built, not published:**
+  - **page 6:** CREATE-5 vs CREATE-4, order seed 8, key `listen6-key.json`;
+  - **page 7:** CREATE-5 original vs ACE cover, order seed 12, key `listen7-key.json`.
+  - Under the CREATE-5 prereg they wait for the answers to pages 4 and 5 (none as of 03:55).

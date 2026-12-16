@@ -1,0 +1,47 @@
+[
+ {
+  "pair": 1,
+  "A": "c4",
+  "A_src": "var/create/c4/s31/final.wav",
+  "B": "c5",
+  "B_src": "var/create/c5/s41/final.wav"
+ },
+ {
+  "pair": 2,
+  "A": "c4",
+  "A_src": "var/create/c4/s32/final.wav",
+  "B": "c5",
+  "B_src": "var/create/c5/s42/final.wav"
+ },
+ {
+  "pair": 3,
+  "A": "c5",
+  "A_src": "var/create/c5/s43/final.wav",
+  "B": "c4",
+  "B_src": "var/create/c4/s33/final.wav"
+ },
+ {
+  "pair": 4,
+  "A": "c4",
+  "A_src": "var/create/c4/s34/final.wav",
+  "B": "c5",
+  "B_src": "var/create/c5/s44/final.wav"
+ },
+ {
+  "pair": 5,
+  "A": "c5",
+  "A_src": "var/create/c5/s45/final.wav",
+  "B": "c4",
+  "B_src": "var/create/c4/s35/final.wav"
+ },
+ {
+  "pair": 6,
+  "A": "c5",
+  "A_src": "var/create/c5/s46/final.wav",
+  "B": "c4",
+  "B_src": "var/create/c4/s36/final.wav"
+ },
+ {
+  "note": "order seed 8: balanced 3/3, no run>2, not strictly alternating"
+ }
+]

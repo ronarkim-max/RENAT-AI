@@ -1,0 +1,47 @@
+[
+ {
+  "pair": 1,
+  "A": "acecover",
+  "A_src": "var/create/acecov/cov41.wav",
+  "B": "renat",
+  "B_src": "var/create/c5/s41/final.wav"
+ },
+ {
+  "pair": 2,
+  "A": "renat",
+  "A_src": "var/create/c5/s42/final.wav",
+  "B": "acecover",
+  "B_src": "var/create/acecov/cov42.wav"
+ },
+ {
+  "pair": 3,
+  "A": "renat",
+  "A_src": "var/create/c5/s43/final.wav",
+  "B": "acecover",
+  "B_src": "var/create/acecov/cov43.wav"
+ },
+ {
+  "pair": 4,
+  "A": "acecover",
+  "A_src": "var/create/acecov/cov44.wav",
+  "B": "renat",
+  "B_src": "var/create/c5/s44/final.wav"
+ },
+ {
+  "pair": 5,
+  "A": "renat",
+  "A_src": "var/create/c5/s45/final.wav",
+  "B": "acecover",
+  "B_src": "var/create/acecov/cov45.wav"
+ },
+ {
+  "pair": 6,
+  "A": "acecover",
+  "A_src": "var/create/acecov/cov46.wav",
+  "B": "renat",
+  "B_src": "var/create/c5/s46/final.wav"
+ },
+ {
+  "note": "order seed 12: balanced 3/3, no run>2, not strictly alternating"
+ }
+]
