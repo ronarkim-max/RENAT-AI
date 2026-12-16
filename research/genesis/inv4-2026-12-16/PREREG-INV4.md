@@ -1,4 +1,4 @@
-# INV-4: internalise inverse design into RENAT's own network. Target behaviour → law composition, amortised (pre-registered 12-16 18:33 KST)
+# INV-4: internalise inverse design into RENAT's own network. Target behaviour → law composition, amortised (pre-registered 12-16 18:31 KST)
 
 ## Why (user directive 18:25 §2, §3, §7)
 - **The Table session's learned composition** (`genesis/compose.py`, `research/table/compose-2026-12-16`) solves
