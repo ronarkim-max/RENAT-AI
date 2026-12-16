@@ -1,4 +1,4 @@
-# INV-8: RENAT's own forward model (a learned dynamics surrogate) in place of Table's verifier (pre-registered 12-16 21:55 KST)
+# INV-8: RENAT's own forward model (a learned dynamics surrogate) in place of Table's verifier (pre-registered 12-16 21:52 KST)
 
 INV-6R showed that Table's linearisation forward model helps on the strict 30 but not on unseen combinations. It was
 fitted on only 6,000 warm-up random compositions. INV-8 internalises the simulator: an MLP trained on RENAT's own
