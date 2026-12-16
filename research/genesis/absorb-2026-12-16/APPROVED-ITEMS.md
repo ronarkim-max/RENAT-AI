@@ -166,3 +166,19 @@ Nothing beyond these four items was downloaded or installed.
   - backup: `jobs-held/runner.ps1.bak-20261216f`;
   - parse check: 0 errors;
   - jobs 8-0019 to 8-0038.
+- **Downloaded 23:00–23:12; every LFS file matched its pinned sha256.** Weights total 6,332,084,623 bytes (DiT 4,787,825,604 + VAE 337,431,388 + Qwen3-Embedding 1,191,586,416 + tokenizer 11,423,705 + silence latent 3,841,215 + small files). Recorded
+  hashes:
+  - code zip `108e45dffc7eb62af98d781c4159aa63a2b7a241186734e3e065279da7fc198d` (9,148,700 B); licence file: MIT,
+    "Copyright (c) 2026 ACEStep";
+  - `config.json` = `acestep-v15-turbo/config.json` `74745ff7…d400a`;
+  - `configuration_acestep_v15.py` `b89870c5…96dc5`;
+  - `modeling_acestep_v15_turbo.py` `c1ab0dd5…82444`;
+  - `vae/config.json` `14e01990…0ccd2`;
+  - Qwen3-Embedding files: config `bb23c160…59420`, vocab `ca10d7e9…10910`, merges `8831e4f1…904d5`,
+    tokenizer_config `443bfa62…7fa0`, special_tokens_map `76862e76…a1ecd`, added_tokens `c0284b58…3c680`,
+    chat_template `87a2728c…396b5`;
+  - README `69d69b89…451a0`.
+- **Disk:** D: had 88.3 GB free after the code download. The eval venv is being built by job 8-0039 (size to be
+  recorded).
+- **The two model `.py` files** are executed by the evaluation (`trust_remote_code`-style). They were read from the
+  pinned revision. Code review notes go in `research/genesis/emb-2026-12-16/ace/REVIEW.md` before the result is used.
