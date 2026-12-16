@@ -34,3 +34,14 @@
   - A gain on one metric only counts as failure.
 - **Also reported:** edit-localisation accuracy on held-out corruption pairs (top-1 and top-5 node), against a uniform
   random choice of node.
+
+## Stage A, fixed before the pair data were finished (12-16 ~14:55)
+- **Data:** ep1–ep3 (5 k pairs each, seeds 901–903) to train; ep4 (seed 904) held out. Targets come from m2's
+  training memory, never from test sets.
+- **Heads on the frozen m2 encoders, 6 epochs:**
+  - ED: real residual (AudEnc of target minus AudEnc of current, plus AudEnc of current).
+  - ED-shuf: residual taken from another pair in the batch.
+- **Criterion A:** on ep4, ED top-1 node accuracy beats ED-shuf by ≥ 10 points and beats uniform. That would show
+  localisation comes from the observed residual, not from a structural prior.
+  - Only if A passes is stage B (the search comparison above) run.
+- **Smoke test** (200 pairs, trained and tested on the same pairs; a code check, not evidence): top-1 0.56 vs uniform 0.28.
