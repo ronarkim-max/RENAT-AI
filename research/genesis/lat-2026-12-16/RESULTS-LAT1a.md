@@ -83,3 +83,19 @@ Raw output: `lat1a-run1.json`.
     across phrasings.
   - That points to the *receiver-side, jointly trained fusion* in the absorption map (C2C-style), not to more
     read-out tuning.
+
+## Diagnostic (02:30): other read-outs do not fix it
+- The adapter was refitted on the same train wishes and tested on held-out phrasings, mean per-key accuracy:
+  - EOL mid+last 0.444 (the LAT-1a choice);
+  - mean-pooled mid+last 0.403;
+  - mid 0.431;
+  - last 0.400.
+- None generalises across phrasings.
+- **Conclusion for the LAT line:** this frozen sender holds the wish's attributes in its *computation* (the
+  chat-template JSON gets 0.42 of wishes fully right), not in a static read-out that a small receiver can decode.
+- A fair test of a non-verbal channel therefore needs one of two things:
+  - **(a)** a **trainable sender side**: a small adapter or LoRA on the sender, trained jointly with RENAT's receiver
+    on the task loss, as C2C trains its projector, which makes it GPU training on the PC;
+  - **(b)** the sender's states **at its answer positions** (cheaper than a free-form answer if the answer is forced
+    to a few tokens).
+- Parked here with that design recorded. It is not pursued blind; it needs a PC GPU block.
