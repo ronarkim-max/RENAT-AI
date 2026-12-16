@@ -34,3 +34,16 @@ Every arm reports `search.mss` of a fresh render of its returned program, so the
   96.1 and 83.0). The cause was the `program()` clamp bug (see the RESULTS-SYN2 correction), not the arms.
 - Those 3 pilot targets are kept in `var/syn/syn3-pilot-buggy.*` and are not used.
 - The pilot and main run restarted from scratch with the fix. Arms and criteria are unchanged.
+
+## Pilot (test4, 20 targets, fixed code); the main run on test7 continues unchanged
+| Arm | median MSS | renders |
+|---|---|---|
+| RC | 4.541 | 450 |
+| RC32 | 4.383 | 739 |
+| RCT | 4.386 | 1951 |
+
+- RCT < RC: 8 vs 10 (p = 0.81). RC32 < RC: 10 vs 6 (p = 0.45). RCT < RC32: 4 vs 11.
+- A 4.3× evaluation budget buys only about 3% in median distance. CMA inside a retrieved structure is close to
+  saturation, so making the distance cheaper does not translate into better results.
+- Together with the SYN-2 JTFS check (refinement is not confirmed by an independent metric), the evidence points to
+  structure and the metric as the limit, not evaluation throughput.
