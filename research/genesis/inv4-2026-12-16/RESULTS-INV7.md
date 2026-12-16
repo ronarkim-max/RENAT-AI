@@ -1,4 +1,4 @@
-# INV-7 results: expert iteration. Rejected; the design was underpowered and dominated by training-seed variance (12-16 20:00 KST)
+# INV-7 results: expert iteration. Rejected; the design was underpowered and dominated by training-seed variance (12-16 19:59 KST)
 
 Prereg: `PREREG-INV7.md` (19:41). Scripts: `scripts/laws/inv7.py`, `var/inv4/run7.sh`. Data in `data/` (test7,
 diag7, sets7, practice7-stats).
