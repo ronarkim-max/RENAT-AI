@@ -1,0 +1,8 @@
+{
+ "kept": 119799,
+ "dropped_excluded": 36838,
+ "excluded_combos": 70,
+ "bench_combos": 30,
+ "sims": 300000,
+ "seconds": 1166
+}

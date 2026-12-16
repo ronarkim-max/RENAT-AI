@@ -1,0 +1,1208 @@
+{
+ "warmup_sims": 6000,
+ "warmup_s": 56.2,
+ "summary": {
+  "mutation": {
+   "exact": 5,
+   "mean_match": 0.833,
+   "mean_sims": 92.2,
+   "mean_s": 0.22
+  },
+  "learned_compose": {
+   "exact": 16,
+   "mean_match": 0.911,
+   "mean_sims": 66.3,
+   "mean_s": 13.424
+  },
+  "INV4": {
+   "exact": 14,
+   "mean_match": 0.906,
+   "mean_sims": 70.6,
+   "mean_s": 0.43
+  },
+  "INV4-shuf": {
+   "exact": 1,
+   "mean_match": 0.767,
+   "mean_sims": 97.6,
+   "mean_s": 0.545
+  },
+  "mutation-4000": {
+   "exact": 19,
+   "mean_match": 0.939,
+   "mean_sims": 2229.4,
+   "mean_s": 5.455
+  }
+ },
+ "rows": [
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "regular",
+    "memory": "short",
+    "gain": "up",
+    "step": "up",
+    "drift": "none"
+   },
+   "mutation": {
+    "match": 1.0,
+    "used": 14,
+    "s": 0.031
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 1,
+    "s": 3.492
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 17,
+    "propose_s": 0.193,
+    "distinct_parts": 108,
+    "s": 0.262
+   },
+   "INV4-shuf": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.133,
+    "distinct_parts": 108,
+    "s": 0.527
+   },
+   "mutation-4000": {
+    "match": 1.0,
+    "used": 14,
+    "s": 0.027
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "regular",
+    "memory": "short",
+    "gain": "up",
+    "step": "up",
+    "drift": "none"
+   },
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.209
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 2,
+    "s": 3.214
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 17,
+    "propose_s": 0.12,
+    "distinct_parts": 111,
+    "s": 0.189
+   },
+   "INV4-shuf": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.13,
+    "distinct_parts": 78,
+    "s": 0.539
+   },
+   "mutation-4000": {
+    "match": 1.0,
+    "used": 1979,
+    "s": 4.605
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "irregular",
+    "memory": "short",
+    "gain": "loose",
+    "step": "up",
+    "drift": "none"
+   },
+   "mutation": {
+    "match": 1.0,
+    "used": 56,
+    "s": 0.14
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 15,
+    "s": 3.144
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 16,
+    "propose_s": 0.139,
+    "distinct_parts": 76,
+    "s": 0.221
+   },
+   "INV4-shuf": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.127,
+    "distinct_parts": 109,
+    "s": 0.565
+   },
+   "mutation-4000": {
+    "match": 1.0,
+    "used": 56,
+    "s": 0.159
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "regular",
+    "memory": "short",
+    "gain": "up",
+    "step": "down",
+    "drift": "none"
+   },
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.269
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 17.582
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.123,
+    "distinct_parts": 116,
+    "s": 0.562
+   },
+   "INV4-shuf": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "propose_s": 0.147,
+    "distinct_parts": 88,
+    "s": 0.579
+   },
+   "mutation-4000": {
+    "match": 1.0,
+    "used": 1678,
+    "s": 4.477
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "regular",
+    "memory": "short",
+    "gain": "up",
+    "step": "up",
+    "drift": "up"
+   },
+   "mutation": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.178
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 16.818
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.119,
+    "distinct_parts": 91,
+    "s": 0.54
+   },
+   "INV4-shuf": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "propose_s": 0.129,
+    "distinct_parts": 102,
+    "s": 0.536
+   },
+   "mutation-4000": {
+    "match": 0.8333333333333334,
+    "used": 4000,
+    "s": 8.992
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "regular",
+    "memory": "long",
+    "gain": "up",
+    "step": "down",
+    "drift": "none"
+   },
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.236
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 62,
+    "s": 12.892
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 94,
+    "propose_s": 0.119,
+    "distinct_parts": 113,
+    "s": 0.477
+   },
+   "INV4-shuf": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.12,
+    "distinct_parts": 80,
+    "s": 0.502
+   },
+   "mutation-4000": {
+    "match": 1.0,
+    "used": 1365,
+    "s": 2.972
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "long",
+    "gain": "down",
+    "step": "down",
+    "drift": "down"
+   },
+   "mutation": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.259
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 16.341
+   },
+   "INV4": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "propose_s": 0.122,
+    "distinct_parts": 84,
+    "s": 0.553
+   },
+   "INV4-shuf": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "propose_s": 0.122,
+    "distinct_parts": 87,
+    "s": 0.485
+   },
+   "mutation-4000": {
+    "match": 0.8333333333333334,
+    "used": 4000,
+    "s": 10.526
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "somewhat",
+    "memory": "long",
+    "gain": "down",
+    "step": "flat",
+    "drift": "none"
+   },
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.245
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 82,
+    "s": 15.968
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 82,
+    "propose_s": 0.146,
+    "distinct_parts": 90,
+    "s": 0.481
+   },
+   "INV4-shuf": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.128,
+    "distinct_parts": 84,
+    "s": 0.543
+   },
+   "mutation-4000": {
+    "match": 0.8333333333333334,
+    "used": 4000,
+    "s": 10.511
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "irregular",
+    "memory": "short",
+    "gain": "down",
+    "step": "up",
+    "drift": "none"
+   },
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.241
+   },
+   "learned_compose": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 17.212
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.152,
+    "distinct_parts": 75,
+    "s": 0.572
+   },
+   "INV4-shuf": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "propose_s": 0.135,
+    "distinct_parts": 90,
+    "s": 0.544
+   },
+   "mutation-4000": {
+    "match": 0.8333333333333334,
+    "used": 4000,
+    "s": 9.887
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "somewhat",
+    "memory": "long",
+    "gain": "down",
+    "step": "down",
+    "drift": "none"
+   },
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.284
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 1,
+    "s": 4.13
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 5,
+    "propose_s": 0.111,
+    "distinct_parts": 92,
+    "s": 0.127
+   },
+   "INV4-shuf": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "propose_s": 0.126,
+    "distinct_parts": 123,
+    "s": 0.566
+   },
+   "mutation-4000": {
+    "match": 1.0,
+    "used": 251,
+    "s": 0.669
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "loose",
+    "step": "down",
+    "drift": "up"
+   },
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.213
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 1,
+    "s": 3.686
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.144,
+    "distinct_parts": 120,
+    "s": 0.558
+   },
+   "INV4-shuf": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.117,
+    "distinct_parts": 94,
+    "s": 0.574
+   },
+   "mutation-4000": {
+    "match": 1.0,
+    "used": 1004,
+    "s": 2.503
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "loose",
+    "step": "flat",
+    "drift": "up"
+   },
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.268
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 21.65
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.134,
+    "distinct_parts": 91,
+    "s": 0.521
+   },
+   "INV4-shuf": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.158,
+    "distinct_parts": 78,
+    "s": 0.587
+   },
+   "mutation-4000": {
+    "match": 1.0,
+    "used": 1161,
+    "s": 2.936
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "loose",
+    "step": "up",
+    "drift": "up"
+   },
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.318
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 19.645
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.134,
+    "distinct_parts": 88,
+    "s": 0.522
+   },
+   "INV4-shuf": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.12,
+    "distinct_parts": 127,
+    "s": 0.512
+   },
+   "mutation-4000": {
+    "match": 1.0,
+    "used": 669,
+    "s": 1.916
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "regular",
+    "memory": "medium",
+    "gain": "down",
+    "step": "down",
+    "drift": "up"
+   },
+   "mutation": {
+    "match": 1.0,
+    "used": 44,
+    "s": 0.109
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 20,
+    "s": 3.657
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 11,
+    "propose_s": 0.15,
+    "distinct_parts": 120,
+    "s": 0.207
+   },
+   "INV4-shuf": {
+    "match": 1.0,
+    "used": 27,
+    "propose_s": 0.149,
+    "distinct_parts": 78,
+    "s": 0.277
+   },
+   "mutation-4000": {
+    "match": 1.0,
+    "used": 44,
+    "s": 0.105
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "regular",
+    "memory": "long",
+    "gain": "up",
+    "step": "up",
+    "drift": "none"
+   },
+   "mutation": {
+    "match": 1.0,
+    "used": 87,
+    "s": 0.238
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 81,
+    "s": 21.589
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 34,
+    "propose_s": 0.128,
+    "distinct_parts": 70,
+    "s": 0.257
+   },
+   "INV4-shuf": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.153,
+    "distinct_parts": 80,
+    "s": 0.595
+   },
+   "mutation-4000": {
+    "match": 1.0,
+    "used": 87,
+    "s": 0.235
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "medium",
+    "gain": "down",
+    "step": "down",
+    "drift": "down"
+   },
+   "mutation": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.243
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 18.509
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.126,
+    "distinct_parts": 88,
+    "s": 0.565
+   },
+   "INV4-shuf": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "propose_s": 0.155,
+    "distinct_parts": 66,
+    "s": 0.575
+   },
+   "mutation-4000": {
+    "match": 0.8333333333333334,
+    "used": 4000,
+    "s": 9.811
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "regular",
+    "memory": "medium",
+    "gain": "loose",
+    "step": "up",
+    "drift": "none"
+   },
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.19
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 20.017
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 61,
+    "propose_s": 0.12,
+    "distinct_parts": 59,
+    "s": 0.348
+   },
+   "INV4-shuf": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.122,
+    "distinct_parts": 113,
+    "s": 0.552
+   },
+   "mutation-4000": {
+    "match": 0.8333333333333334,
+    "used": 4000,
+    "s": 9.681
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "loose",
+    "step": "down",
+    "drift": "down"
+   },
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.254
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 20.656
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.148,
+    "distinct_parts": 119,
+    "s": 0.557
+   },
+   "INV4-shuf": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "propose_s": 0.116,
+    "distinct_parts": 69,
+    "s": 0.546
+   },
+   "mutation-4000": {
+    "match": 0.8333333333333334,
+    "used": 4000,
+    "s": 9.748
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "regular",
+    "memory": "long",
+    "gain": "down",
+    "step": "flat",
+    "drift": "down"
+   },
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.249
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 90,
+    "s": 19.909
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.111,
+    "distinct_parts": 75,
+    "s": 0.558
+   },
+   "INV4-shuf": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "propose_s": 0.122,
+    "distinct_parts": 77,
+    "s": 0.559
+   },
+   "mutation-4000": {
+    "match": 1.0,
+    "used": 2406,
+    "s": 6.46
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "irregular",
+    "memory": "short",
+    "gain": "up",
+    "step": "flat",
+    "drift": "down"
+   },
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.194
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 18.471
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.158,
+    "distinct_parts": 76,
+    "s": 0.677
+   },
+   "INV4-shuf": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "propose_s": 0.152,
+    "distinct_parts": 144,
+    "s": 0.569
+   },
+   "mutation-4000": {
+    "match": 0.8333333333333334,
+    "used": 4000,
+    "s": 9.887
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "somewhat",
+    "memory": "medium",
+    "gain": "up",
+    "step": "flat",
+    "drift": "up"
+   },
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.197
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 46,
+    "s": 11.214
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 48,
+    "propose_s": 0.12,
+    "distinct_parts": 154,
+    "s": 0.32
+   },
+   "INV4-shuf": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.146,
+    "distinct_parts": 61,
+    "s": 0.616
+   },
+   "mutation-4000": {
+    "match": 1.0,
+    "used": 568,
+    "s": 1.384
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "regular",
+    "memory": "long",
+    "gain": "up",
+    "step": "flat",
+    "drift": "up"
+   },
+   "mutation": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.221
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 17.98
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.136,
+    "distinct_parts": 64,
+    "s": 0.598
+   },
+   "INV4-shuf": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "propose_s": 0.135,
+    "distinct_parts": 112,
+    "s": 0.537
+   },
+   "mutation-4000": {
+    "match": 0.8333333333333334,
+    "used": 4000,
+    "s": 10.424
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "somewhat",
+    "memory": "medium",
+    "gain": "down",
+    "step": "up",
+    "drift": "up"
+   },
+   "mutation": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.216
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 16.491
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.144,
+    "distinct_parts": 126,
+    "s": 0.545
+   },
+   "INV4-shuf": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.142,
+    "distinct_parts": 88,
+    "s": 0.544
+   },
+   "mutation-4000": {
+    "match": 1.0,
+    "used": 3112,
+    "s": 6.519
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "irregular",
+    "memory": "short",
+    "gain": "down",
+    "step": "flat",
+    "drift": "none"
+   },
+   "mutation": {
+    "match": 1.0,
+    "used": 66,
+    "s": 0.149
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 3,
+    "s": 3.171
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.125,
+    "distinct_parts": 97,
+    "s": 0.541
+   },
+   "INV4-shuf": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "propose_s": 0.128,
+    "distinct_parts": 92,
+    "s": 0.527
+   },
+   "mutation-4000": {
+    "match": 1.0,
+    "used": 66,
+    "s": 0.15
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "down",
+    "step": "flat",
+    "drift": "up"
+   },
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.247
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 61,
+    "s": 13.741
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 6,
+    "propose_s": 0.12,
+    "distinct_parts": 90,
+    "s": 0.145
+   },
+   "INV4-shuf": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.134,
+    "distinct_parts": 118,
+    "s": 0.59
+   },
+   "mutation-4000": {
+    "match": 1.0,
+    "used": 2798,
+    "s": 6.733
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "medium",
+    "gain": "down",
+    "step": "flat",
+    "drift": "none"
+   },
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.225
+   },
+   "learned_compose": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 17.032
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.122,
+    "distinct_parts": 120,
+    "s": 0.561
+   },
+   "INV4-shuf": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.117,
+    "distinct_parts": 95,
+    "s": 0.521
+   },
+   "mutation-4000": {
+    "match": 0.8333333333333334,
+    "used": 4000,
+    "s": 9.338
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "medium",
+    "gain": "loose",
+    "step": "up",
+    "drift": "up"
+   },
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.268
+   },
+   "learned_compose": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 17.365
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.135,
+    "distinct_parts": 86,
+    "s": 0.556
+   },
+   "INV4-shuf": {
+    "match": 0.5,
+    "used": 100,
+    "propose_s": 0.149,
+    "distinct_parts": 122,
+    "s": 0.685
+   },
+   "mutation-4000": {
+    "match": 0.8333333333333334,
+    "used": 4000,
+    "s": 10.085
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "regular",
+    "memory": "short",
+    "gain": "up",
+    "step": "flat",
+    "drift": "none"
+   },
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.254
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 10,
+    "s": 3.461
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 87,
+    "propose_s": 0.133,
+    "distinct_parts": 130,
+    "s": 0.476
+   },
+   "INV4-shuf": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.128,
+    "distinct_parts": 102,
+    "s": 0.594
+   },
+   "mutation-4000": {
+    "match": 1.0,
+    "used": 591,
+    "s": 1.537
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "long",
+    "gain": "loose",
+    "step": "flat",
+    "drift": "none"
+   },
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.285
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 82,
+    "s": 17.289
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 12,
+    "propose_s": 0.136,
+    "distinct_parts": 83,
+    "s": 0.191
+   },
+   "INV4-shuf": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.144,
+    "distinct_parts": 143,
+    "s": 0.52
+   },
+   "mutation-4000": {
+    "match": 1.0,
+    "used": 1547,
+    "s": 3.933
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "loose",
+    "step": "flat",
+    "drift": "down"
+   },
+   "mutation": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.182
+   },
+   "learned_compose": {
+    "match": 1.0,
+    "used": 33,
+    "s": 6.409
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 28,
+    "propose_s": 0.12,
+    "distinct_parts": 132,
+    "s": 0.22
+   },
+   "INV4-shuf": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "propose_s": 0.098,
+    "distinct_parts": 98,
+    "s": 0.474
+   },
+   "mutation-4000": {
+    "match": 1.0,
+    "used": 3487,
+    "s": 7.431
+   }
+  }
+ ]
+}
