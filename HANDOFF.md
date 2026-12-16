@@ -808,3 +808,19 @@
 - **CREATE:** listening pages 4 (1c1e4c7f) and 5 (a6984172; ACE reference vs CREATE-4) have no answers yet.
 - **ACE:** 6/6 reference pieces generated (a5/a6 in job 8-0042).
 - **Pending approval request:** Demucs and Basic Pitch (reverse design).
+
+## 11-zl. 12-17 01:55–03:08 KST
+- **Cross-media:**
+  - VIS-INV-8 rejected: a third medium does not license transfer, because correspondences are pairwise.
+  - VIS-INV-9 met 10/12, but the rule "pass-through operators transfer, combining operators do not" gets 12/12.
+  - **The robust finding:** pass-through knowledge transfers across media; combination rules transfer only for
+    genuinely shared relations (gate per media edge).
+- **New third medium:** `scripts/aud/amed.py` (1-D textures, same grammar).
+- **Law:**
+  - Reachability: the grown library is 1.5–1.9× more reachable; the learner is the limit.
+  - INV-12 rejected. INV-8's strict-set gain replicates (154 vs 122).
+  - **Law line paused** with the open problem stated (`RESULTS-INV12.md`).
+- **LAT:** pooled read-outs do not help; a trainable sender side is needed (parked; needs a PC GPU block).
+- **CREATE-5 built** (`var/create/c5`, band allocation, drums, drop-outs). Its proxies show no improvement.
+  - Page 6 waits for answers to pages 4 and 5; none yet as of 03:08.
+- **Pending:** Demucs and Basic Pitch approval.
