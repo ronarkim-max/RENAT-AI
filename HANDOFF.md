@@ -824,3 +824,13 @@
 - **CREATE-5 built** (`var/create/c5`, band allocation, drums, drop-outs). Its proxies show no improvement.
   - Page 6 waits for answers to pages 4 and 5; none yet as of 03:08.
 - **Pending:** Demucs and Basic Pitch approval.
+
+## 11-zm. 12-17 03:08–04:50 KST
+- **AUD-INV-1 PASS at ceiling:** 80/80 in each of 3 seeds. The method is now shown in 3 media.
+- **Structure vs rendering:**
+  - ACE cover of CREATE-5 failed in fp16 on Turing (NaN). It ran on the CPU in fp32 at 204–266 s per piece; all 6
+    done (`var/create/acecov`).
+  - **Pages 6** (C5 vs C4) **and 7** (C5 vs ACE cover) are built in `var/create/listen6`/`listen7` and **held** until
+    pages 4/5 are answered (none as of 04:50).
+- **INV-13 (categorical behaviour planning) rejected,** worse on unseen (13 vs 32). The law line stays paused; the
+  next design must plan in a continuous descriptor space.
