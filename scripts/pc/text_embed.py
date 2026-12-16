@@ -6,15 +6,22 @@ Output: npz with `phrases` (list), `mid` (mean-pooled hidden states of the middl
 """
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
+
+# local only, like fusion_train.py: no Hub calls and no Hub kernels (12-16: the first run lacked these lines and
+# transformers contacted the Hub for kernels-community at model load)
+os.environ["USE_HUB_KERNELS"] = "NO"
+os.environ["HF_HUB_OFFLINE"] = "1"
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", required=True); ap.add_argument("--revision", required=True)
     ap.add_argument("--phrases", required=True); ap.add_argument("--out", required=True)
+    ap.add_argument("--labels", default="", help="json list of label phrases: also score log P(label | phrase prompt) per phrase")
     ap.add_argument("--cpu-modules", default="embed_tokens_per_layer,vision_tower,audio_tower,embed_vision,embed_audio")
     a = ap.parse_args()
     import numpy as np
@@ -69,15 +76,34 @@ def main():
         if getattr(model.model, tower, None) is not None:
             setattr(model.model, tower, torch.nn.Identity())
     model.eval()
-    mids, lasts = [], []
+    labels = json.loads(Path(a.labels).read_text(encoding="utf-8")) if a.labels else []
+    mids, lasts, eolm, eoll, LP = [], [], [], [], []
     with torch.no_grad():
         for p in phrases:
             ids = tok(p, return_tensors="pt").to("cuda")
             out = model(**ids, output_hidden_states=True)
             hs = out.hidden_states; m = ids["attention_mask"][0].bool()
             mids.append(hs[len(hs) // 2][0][m].float().mean(0).cpu().numpy()); lasts.append(hs[-1][0][m].float().mean(0).cpu().numpy())
+            # PromptEOL-style read-out (12-16): the state at the end of a prompt that asks for the phrase's meaning
+            q = f'소리 편집 지시 "{p}"의 뜻을 한 단어로 말하면:'
+            ids = tok(q, return_tensors="pt").to("cuda"); hs = model(**ids, output_hidden_states=True).hidden_states
+            eolm.append(hs[len(hs) // 2][0, -1].float().cpu().numpy()); eoll.append(hs[-1][0, -1].float().cpu().numpy())
+            if labels:  # zero-shot: log P(label tokens | prompt), all labels in one padded batch
+                pre = tok(q, return_tensors="pt")["input_ids"][0]; seqs = [torch.cat([pre, tok(" " + l, add_special_tokens=False, return_tensors="pt")["input_ids"][0]]) for l in labels]
+                L = max(len(x) for x in seqs); pad = tok.pad_token_id or 0
+                X = torch.full((len(seqs), L), pad); M = torch.zeros((len(seqs), L), dtype=torch.long)
+                for i, x in enumerate(seqs):
+                    X[i, :len(x)] = x; M[i, :len(x)] = 1
+                lg = torch.log_softmax(model(input_ids=X.to("cuda"), attention_mask=M.to("cuda")).logits.float(), -1)
+                row = []
+                for i, x in enumerate(seqs):
+                    tgt = x[len(pre):]; pos = torch.arange(len(pre) - 1, len(x) - 1)
+                    row.append(float(lg[i, pos, :].gather(1, tgt.view(-1, 1).to("cuda")).sum()))
+                LP.append(row)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-    np.savez(a.out, phrases=np.array(phrases), mid=np.stack(mids).astype(np.float16), last=np.stack(lasts).astype(np.float16))
+    extra = {"labels": np.array(labels), "label_logp": np.array(LP, dtype=np.float32)} if labels else {}
+    np.savez(a.out, phrases=np.array(phrases), mid=np.stack(mids).astype(np.float16), last=np.stack(lasts).astype(np.float16),
+             eol_mid=np.stack(eolm).astype(np.float16), eol_last=np.stack(eoll).astype(np.float16), **extra)
     print(json.dumps({"n": len(phrases), "dim": int(mids[0].shape[0]), "seconds": round(time.time() - t0, 1),
                       "vram_peak_mib": int(torch.cuda.max_memory_allocated() / 2 ** 20), "revision": a.revision}))
 

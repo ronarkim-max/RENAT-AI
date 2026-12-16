@@ -13,6 +13,7 @@ Arms: R = deterministic late fusion (keyword rules + nearest object at the deict
 """
 import json
 import math
+import os
 import random
 import sys
 import time
@@ -201,13 +202,25 @@ def build_vocab(cases):
     return v
 
 
+PHR = {}  # EMB-G: phrase -> frozen pretrained vector (COREF_EMB=npz[:layer]); empty = original model
+
+
+def load_phrase_vectors():
+    spec = os.environ.get("COREF_EMB")
+    if not spec or PHR:
+        return
+    path, layer = (spec.split(":") + ["mid"])[:2]; z = np.load(path, allow_pickle=True)
+    V = z[layer].astype(np.float32); V /= np.linalg.norm(V, axis=1, keepdims=True) + 1e-8
+    PHR.update({str(p): v for p, v in zip(z["phrases"], V)})
+
+
 def encode(c, vocab, hybrid):
     """tokens: words (char-bag + time), pointer samples (xy + time + valid, every 4th), candidates (pos, voice features,
     history flags, and for H the rule evidence: distance to pointer at each word time, rule target vote)."""
     W = []
     for w, t in c["words"]:
         ids = [vocab.get(ch, 1) for ch in w.replace(" ", "_")][:8]
-        W.append((ids + [0] * (8 - len(ids)), t))
+        W.append((ids + [0] * (8 - len(ids)), t, PHR.get(w) if PHR else None))
     ts = c["ptr_t"]; P = []
     for i in range(0, len(ts), 4):
         p = c["ptr"][i]
@@ -235,9 +248,10 @@ def model_cls():
     import torch.nn as nn
 
     class Net(nn.Module):
-        def __init__(self, nv, cdim, d=96):
+        def __init__(self, nv, cdim, d=96, edim=0):
             super().__init__()
             self.ch = nn.Embedding(nv, 32, padding_idx=0); self.wp = nn.Linear(32 * 8 + 1, d)
+            self.ep = nn.Linear(edim, d) if edim else None
             self.pp = nn.Linear(4, d); self.cp = nn.Linear(cdim, d); self.typ = nn.Embedding(3, d)
             enc = nn.TransformerEncoderLayer(d, 4, 2 * d, dropout=0.1, batch_first=True)
             self.tf = nn.TransformerEncoder(enc, 2)
@@ -246,6 +260,8 @@ def model_cls():
         def forward(self, b):
             import torch
             w = self.ch(b["wid"]).flatten(2); w = self.wp(torch.cat([w, b["wt"].unsqueeze(-1)], -1)) + self.typ.weight[0]
+            if self.ep is not None:
+                w = w + self.ep(b["we"])
             p = self.pp(b["p"]) + self.typ.weight[1]; c = self.cp(b["c"]) + self.typ.weight[2]
             x = torch.cat([w, p, c], 1); m = torch.cat([b["wm"], b["pm"], b["cm"]], 1)
             h = self.tf(x, src_key_padding_mask=~m)
@@ -261,22 +277,24 @@ def collate(items):
     B = len(items); nw = max(len(i[0]) for i in items); npp = max(len(i[1]) for i in items); nc = max(len(i[2]) for i in items); cd = len(items[0][2][0])
     wid = torch.zeros(B, nw, 8, dtype=torch.long); wt = torch.zeros(B, nw); wm = torch.zeros(B, nw, dtype=torch.bool)
     p = torch.zeros(B, npp, 4); pm = torch.zeros(B, npp, dtype=torch.bool); c = torch.zeros(B, nc, cd); cm = torch.zeros(B, nc, dtype=torch.bool)
-    pr = torch.zeros(B)
+    pr = torch.zeros(B); ed = next((len(x[2]) for i in items for x in i[0] if x[2] is not None), 0); we = torch.zeros(B, nw, ed)
     for b, (W, P, C, ratio) in enumerate(items):
-        for i, (ids, t) in enumerate(W):
+        for i, (ids, t, e) in enumerate(W):
             wid[b, i] = torch.tensor(ids); wt[b, i] = t; wm[b, i] = True
+            if e is not None:
+                we[b, i] = torch.from_numpy(e)
         p[b, :len(P)] = torch.tensor(P); pm[b, :len(P)] = True
         c[b, :len(C)] = torch.tensor(C); cm[b, :len(C)] = True; pr[b] = math.log(ratio)
-    return {"wid": wid, "wt": wt, "wm": wm, "p": p, "pm": pm, "c": c, "cm": cm, "pinch": pr}
+    return {"we": we, "wid": wid, "wt": wt, "wm": wm, "p": p, "pm": pm, "c": c, "cm": cm, "pinch": pr}
 
 
 def train(out, path, hybrid, epochs=30, seed=0):
     import torch
     torch.manual_seed(seed); random.seed(seed); torch.set_num_threads(1)
-    cases = [json.loads(l) for l in open(path)]; vocab = build_vocab(cases)
+    load_phrase_vectors(); cases = [json.loads(l) for l in open(path)]; vocab = build_vocab(cases)
     X = [encode(c, vocab, hybrid) for c in cases]
     Y = [(c["gold"]["target"], ATTR.index(c["gold"]["attr"]) * 2 + (0 if c["gold"]["dir"] > 0 else 1), math.log(c["gold"]["mag"])) for c in cases]
-    Net = model_cls(); net = Net(len(vocab), len(X[0][2][0])); opt = torch.optim.AdamW(net.parameters(), 2e-3, weight_decay=1e-4)
+    Net = model_cls(); edim = len(next(iter(PHR.values()))) if PHR else 0; net = Net(len(vocab), len(X[0][2][0]), edim=edim); opt = torch.optim.AdamW(net.parameters(), 2e-3, weight_decay=1e-4)
     idx = list(range(len(X)))
     for ep in range(epochs):
         random.shuffle(idx); tot = 0
@@ -290,7 +308,7 @@ def train(out, path, hybrid, epochs=30, seed=0):
         if ep % 10 == 9:
             print(json.dumps({"epoch": ep, "loss": round(tot / (len(idx) / 64), 4)}), flush=True)
     Path(out).mkdir(parents=True, exist_ok=True)
-    torch.save(net.state_dict(), Path(out) / "net.pt"); Path(out, "meta.json").write_text(json.dumps({"vocab": vocab, "hybrid": hybrid, "cdim": len(X[0][2][0])}))
+    torch.save(net.state_dict(), Path(out) / "net.pt"); Path(out, "meta.json").write_text(json.dumps({"vocab": vocab, "hybrid": hybrid, "cdim": len(X[0][2][0]), "edim": edim, "emb": os.environ.get("COREF_EMB", "")}))
 
 
 def nn_ce(a, b):
@@ -306,8 +324,12 @@ def evaluate(model_dir, path, out):
     for c in cases:
         t0 = time.perf_counter(); p, _ = rules(c); res["R_lat_ms"].append((time.perf_counter() - t0) * 1000); res["R"].append(score(p, c["gold"]))
     for md in model_dir.split(","):
-        meta = json.loads(Path(md, "meta.json").read_text()); Net = model_cls(); net = Net(len(meta["vocab"]), meta["cdim"])
-        net.load_state_dict(torch.load(Path(md) / "net.pt")); net.eval(); name = "H" if meta["hybrid"] else "L"; res[name] = []; res[name + "_lat_ms"] = []
+        meta = json.loads(Path(md, "meta.json").read_text()); Net = model_cls(); net = Net(len(meta["vocab"]), meta["cdim"], edim=meta.get("edim", 0))
+        if meta.get("emb"):
+            PHR.clear(); os.environ["COREF_EMB"] = meta["emb"]; load_phrase_vectors()
+        else:
+            PHR.clear()
+        net.load_state_dict(torch.load(Path(md) / "net.pt")); net.eval(); name = Path(md).name; res[name] = []; res[name + "_lat_ms"] = []
         for c in cases:
             t0 = time.perf_counter()
             with torch.no_grad():
