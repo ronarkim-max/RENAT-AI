@@ -160,6 +160,11 @@ function Job-EvalEnv($a) {
   $p = Start-Process -FilePath $py -ArgumentList $pipArgs -NoNewWindow -PassThru -RedirectStandardOutput $outF -RedirectStandardError $errF
   Track $p "eval_env" $a.id
   $code = Wait-Proc $p 3600
+  # Basic Pitch 0.4.0 pins tensorflow<2.15.1 for Python>=3.11, which has no Python 3.12 wheel. Its ONNX backend needs no
+  # tensorflow, so on the rev venv it is installed WITHOUT dependencies (they are listed explicitly in requirements-rev).
+  if (("$($a.env)" -eq "rev") -and ($code -eq 0)) {
+    $p2 = Start-Process -FilePath $py -ArgumentList @("-m", "pip", "install", "--disable-pip-version-check", "--only-binary", ":all:", "--no-deps", "--report", "`"$rep.bp.json`"", "basic-pitch==0.4.0") -NoNewWindow -PassThru -RedirectStandardOutput "$outF.bp.txt" -RedirectStandardError "$errF.bp.txt"
+    Track $p2 "eval_env" $a.id; $code = Wait-Proc $p2 900 }
   $freeze = (& $py -m pip freeze) -join "`n"
   $mb = [math]::Round(((Get-ChildItem -Recurse -File $venv -ErrorAction SilentlyContinue | Measure-Object -Property Length -Sum).Sum) / 1MB, 1)
   return @{ exit = $code; venv_mb = $mb; freeze = $freeze; tail = (Get-Content $outF -Tail 10) -join "`n"; err = (Get-Content $errF -Tail 10 -ErrorAction SilentlyContinue) -join "`n" }
