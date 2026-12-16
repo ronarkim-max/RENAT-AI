@@ -175,11 +175,17 @@ def revise(spec, findings, st):
         elif kind == "gain":
             spec["voices"][fd["fix"][1]]["gain"] = round(spec["voices"][fd["fix"][1]]["gain"] * fd["fix"][2], 3); done.append(f"{fd['fix'][1]} gain ×{fd['fix'][2]}")
         elif kind == "boost_section":
-            k = fd["fix"][1]
-            for r in ROLES:
-                if FORMS[spec["form"]][1][r][k] > 0:
-                    spec["voices"][r]["gain"] = round(min(4.0, spec["voices"][r]["gain"] * 1.6), 3)
-            done.append(f"voices active in section {k} ×1.6")
+            k = fd["fix"][1]; lev = FORMS[spec["form"]][1]
+            if not spec.get("frame_v3"):  # CREATE-1/2 behaviour unchanged
+                for r in ROLES:
+                    if lev[r][k] > 0:
+                        spec["voices"][r]["gain"] = round(min(4.0, spec["voices"][r]["gain"] * 1.6), 3)
+                done.append(f"voices active in section {k} ×1.6")
+            else:  # CREATE-3 frame fix (agent, 12-16): raise the quiet section's own levels, not the voices everywhere
+                for r in ROLES:
+                    if lev[r][k] > 0:
+                        lev[r][k] = round(min(3.0, lev[r][k] * 2.0), 3)
+                done.append(f"section {k}: active role levels ×2 (that section only)")
         elif kind == "widen" and "widen" not in [d.split(" ")[0] for d in done]:
             for r in ("body", "air"):
                 spec["voices"][r]["pan_depth"] = round(min(0.5, spec["voices"][r]["pan_depth"] + 0.15), 3)
@@ -191,6 +197,11 @@ def revise(spec, findings, st):
         elif kind in ("follow_plan", "contrast"):
             if "contrast" not in [d.split(":")[0] for d in done]:
                 spec["gamma"] = round(spec.get("gamma", 1.0) * 1.8, 3); done.append(f"contrast: section levels sharpened (gamma {spec['gamma']})")
+            lev = FORMS[spec["form"]][1]
+            if spec.get("frame_v3") and "constant layer" not in " ".join(done):  # CREATE-3 frame fix (agent, 12-16)
+                for r in ROLES:
+                    if min(lev[r]) >= 0.9:
+                        spec["voices"][r]["gain"] = round(spec["voices"][r]["gain"] * 0.5, 4); done.append(f"constant layer: {r} ×0.5 (full level in every section)")
     return spec, sorted(set(done))
 
 

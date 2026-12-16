@@ -92,12 +92,12 @@ def main(out_root, md, libp, seeds):
     for m in mats:
         out = Path(out_root) / f"r{m['seed']}"; out.mkdir(parents=True, exist_ok=True); rng = m["rng"]; elites, pick = m["elites"], m["pick"]
         P.FORMS["searched"] = m["form"]
-        spec = {"seed": m["seed"], "form": "searched", "duck": round(float(rng.uniform(0.3, 0.8)), 3), "master": 0.9, "norm": {r: 1.0 for r in P.ROLES},
+        spec = {"seed": m["seed"], "form": "searched", "frame_v3": True, "duck": round(float(rng.uniform(0.3, 0.8)), 3), "master": 0.9, "norm": {r: 1.0 for r in P.ROLES},
                 "hall": {"t60": round(float(rng.uniform(1.5, 6)), 2), "send": round(float(rng.uniform(0.15, 0.45)), 3)},
                 "voices": {r: {"expr": elites[i]["expr"], "src": "invented", "gain": 1.0, "pan": round(float(rng.uniform(0.2, 0.8)), 3),
                                "pan_depth": round(float(rng.uniform(0, 0.3)), 3), "pan_rate": round(float(10 ** rng.uniform(-2, -0.5)), 4),
                                "measured": elites[i]["desc"]} for r, i in pick.items()}}
-        log = m["log"] + [{"who": "agent", "what": "duck amount, pan, hall drawn at random (not yet decided by RENAT)"}]
+        log = m["log"] + [{"who": "agent", "what": "duck amount, pan, hall drawn at random (not yet decided by RENAT)"}, {"who": "agent", "what": "frame v3 revise: a quiet section raises its own role levels; a role at full level in every section is lowered"}]
         meas = P.stage_gains(spec, out); log.append({"who": "agent", "what": "stem-measured gain staging (CREATE-1 rule)", "stems_db": meas})
         import soundfile as sf
         crit = []
