@@ -1,4 +1,4 @@
-# ASR-1 (12-16 19:18 KST): Table's SenseVoice vs Korean streaming Zipformer 174M, same runtime and conditions
+# ASR-1 (12-16 19:17 KST): Table's SenseVoice vs Korean streaming Zipformer 174M, same runtime and conditions
 
 - **Data:** Zeroth-Korean test (457 utterances, 4,287 s, 10 speakers; the mirror matches OpenSLR's counts).
 - **Runtime:** sherpa-onnx 2.0.4 (= Table's), 1 thread, PC CPU, audio fed in 0.1 s chunks with 1 s of trailing silence.
