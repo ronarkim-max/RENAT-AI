@@ -757,3 +757,15 @@
   - **CREATE-4 pre-registered and running** (`var/create/run4.sh`): processed instrument families, note events,
     automation and risers. The scaffold is agent rules, labelled as such. Listening page 4 follows.
 - **PC:** 8-0015, 8-0016 and 8-0017 finished; the runner is idle; Table's GPU-HOLD from 19:56 was released at 20:43.
+
+## 11-zi. 12-16 21:02–22:02 KST
+- **INV-6R PASS** on the strict 30: 59:9, p = 4e-10, ahead in every seed. No effect on unseen-8 (14:18).
+- **VIS-INV-1 B rejected:** law-trunk initialisation is no better than scratch. What transfers is the method, not the
+  knowledge.
+- **LAT-1a C2:** S-v2 21/60 vs L 8, so the structured channel stays.
+  - LAT-1b pre-registered: sender paraphrases. PC job 8-0018 has been running since 21:54; a second latent job
+    follows.
+- **CREATE-4 built** (`var/create/c4`). Listening page 4: artifact 1c1e4c7f, `answers4`. No answers yet.
+- **INV-8 running:** an own forward model (`var/inv4/inv8.json`).
+- **Asked the user:** ACE-Step 1.5 download approval (`absorb-2026-12-16/ABSORPTION-MAP.md`).
+- **Interim report** sent at 22:02.
