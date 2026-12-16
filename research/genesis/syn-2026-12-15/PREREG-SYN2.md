@@ -22,3 +22,7 @@ Absorbed patterns: Synth-JEPA / CTAG (retrieve, then refine), DawDreamer paramet
 - **Structure + parameter beats blind evolution at equal time:** RC < evoT, p < 0.01.
 - **Discrete synthesis adds to it:** RCS < RC, p < 0.05.
 - Renders per second per arm are reported (the efficiency claim is measured, not assumed).
+
+## Amendment before the main run (12-16 12:05, after the pilot gate)
+- Pilot (test4, 20 targets, 30 s): RC median 4.32 < retr8 5.08 < evoT 5.53. Gate passed.
+- Main run changed **before it started**: **test5 (seed 781, new), 100 targets, 30 s per arm**, not 60 s. Reason: 4 arms × 60 s × 100 targets = 6.7 CPU-hours. The pilot shows the effect at 30 s. Verdicts unchanged.
