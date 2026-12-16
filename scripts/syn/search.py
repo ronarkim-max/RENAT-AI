@@ -135,10 +135,14 @@ class Space:
     def __init__(self, model_dir):
         meta = json.loads(Path(model_dir, "meta.json").read_text()); self.mu, self.sd = meta["mu"], meta["sd"]
         self.net = M.Joint(); self.net.load_state_dict(torch.load(Path(model_dir) / "net.pt")); self.net.eval()
-        rows, _ = M.load_shards(meta["shards"]); X = np.concatenate([np.load(p + ".npy") for p in meta["shards"]])  # float16; chunks cast below
+        rows, _ = M.load_shards(meta["shards"])
         self.train_progs = [(tuple_(r["expr"]), r["width"]) for r in rows]
-        with torch.no_grad():
-            self.train_za = torch.cat([self.net.za(torch.tensor((X[i:i + 256].astype(np.float32) - self.mu) / self.sd)) for i in range(0, len(X), 256)])
+        Z = []
+        with torch.no_grad():  # one memory-mapped shard at a time (the full float16 stack OOM-killed 3 runs on 12-16)
+            for p in meta["shards"]:
+                X = np.load(p + ".npy", mmap_mode="r")
+                Z += [self.net.za(torch.tensor((np.asarray(X[i:i + 256], dtype=np.float32) - self.mu) / self.sd)) for i in range(0, len(X), 256)]
+        self.train_za = torch.cat(Z)
 
     def za_audio(self, a):
         m = G.features(a).astype(np.float32)
