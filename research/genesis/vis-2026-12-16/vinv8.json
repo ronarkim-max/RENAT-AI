@@ -1,0 +1,90 @@
+{
+ "spearman": -0.224,
+ "sign_right": 4,
+ "cells": [
+  {
+   "rel": "REG",
+   "op": 0,
+   "n": 5052,
+   "gate": -0.0051,
+   "transfer_vinv4": 0.3443
+  },
+  {
+   "rel": "REG",
+   "op": 1,
+   "n": 4855,
+   "gate": -0.0198,
+   "transfer_vinv4": 0.331
+  },
+  {
+   "rel": "REG",
+   "op": 2,
+   "n": 5101,
+   "gate": -0.0359,
+   "transfer_vinv4": 0.0602
+  },
+  {
+   "rel": "REG",
+   "op": 3,
+   "n": 5195,
+   "gate": 0.0137,
+   "transfer_vinv4": 0.1534
+  },
+  {
+   "rel": "REG",
+   "op": 4,
+   "n": 5033,
+   "gate": 0.0113,
+   "transfer_vinv4": 0.0593
+  },
+  {
+   "rel": "REG",
+   "op": 5,
+   "n": 4764,
+   "gate": -0.0638,
+   "transfer_vinv4": 0.016
+  },
+  {
+   "rel": "RATE",
+   "op": 0,
+   "n": 5052,
+   "gate": 0.1623,
+   "transfer_vinv4": -0.1144
+  },
+  {
+   "rel": "RATE",
+   "op": 1,
+   "n": 4855,
+   "gate": 0.1462,
+   "transfer_vinv4": -0.1268
+  },
+  {
+   "rel": "RATE",
+   "op": 2,
+   "n": 5101,
+   "gate": -0.0033,
+   "transfer_vinv4": -0.4808
+  },
+  {
+   "rel": "RATE",
+   "op": 3,
+   "n": 5195,
+   "gate": 0.0308,
+   "transfer_vinv4": -0.4609
+  },
+  {
+   "rel": "RATE",
+   "op": 4,
+   "n": 5033,
+   "gate": -0.0101,
+   "transfer_vinv4": -0.5594
+  },
+  {
+   "rel": "RATE",
+   "op": 5,
+   "n": 4764,
+   "gate": 0.0025,
+   "transfer_vinv4": -0.5448
+  }
+ ]
+}
