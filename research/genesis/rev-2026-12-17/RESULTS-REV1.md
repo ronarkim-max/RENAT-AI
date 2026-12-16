@@ -36,7 +36,33 @@ distributions. Consequence for B: notes transcribed from ACE are a noisy, mostly
 a faithful score. Any B result must be read as "coarse structure carries over", not as transcription.
 
 ## B: ACE a1–a6 reconstruction
-(pending; `var/create/rev1b/rev1b.json`)
+`scripts/create/rev1.py recon`; per-window (15 × 4 s) cosine distance in RENAT's learned sound space (var/syn/m2).
+Instruments: nearest of a fixed 16-candidate pool per role to the stem's 3 loudest windows. Levels: the stem's own
+RMS arc. Audio output stays local (`var/create/rev1b`).
+
+| piece | d(own) | min d(other ACE) | mean d(other) | identified | d(random C5 piece, own) | random-instrument d(own) / identified |
+|---|---|---|---|---|---|---|
+| a1 | 0.343 | 0.113 | 0.187 | no | 0.379 | 0.303 / no |
+| a2 | 0.213 | 0.195 | 0.232 | no | 0.138 | 0.149 / yes |
+| a3 | 0.189 | 0.158 | 0.249 | no | 0.247 | 0.187 / yes |
+| a4 | 0.102 | 0.142 | 0.267 | yes | 0.221 | 0.184 / no |
+| a5 | 0.205 | 0.223 | 0.261 | yes | 0.206 | 0.213 / no |
+| a6 | 0.212 | 0.202 | 0.244 | no | 0.207 | 0.174 / yes |
+
+**Primary: 2/6 identified (needed ≥5/6) → NOT MET.**
+
+Diagnostics (not preregistered, not claims):
+- own < mean(other) in 5/6, so there is a weak piece-specific pull, but it does not survive the min criterion;
+- the random-instrument control identifies 3/6, so choosing instruments in RENAT's space added nothing;
+- an unrelated CREATE-5 piece is as close to each ACE original as the reconstruction (0.21 vs 0.21 on the mean),
+  so the reconstruction mostly lands "somewhere in RENAT's own sound region", not near the source.
+
+**Reading.** This is consistent with A: a note skeleton at F1 ≈ 0.15 plus a per-stem energy arc does not carry enough of
+a piece's identity into RENAT's renderer. The bottleneck is in two places. Transcription on synthetic timbres is
+weak (A), and RENAT's instrument pool cannot reach ACE's timbres: every role collapsed to pad or bell or perc in 5/6
+pieces. Next: (1) timbre inversion (match RENAT synth parameters to each stem by search in the learned space, cf.
+DDSP / CMA-ES inversion in REVERSE-DESIGN-MAP) before re-testing; (2) judge the structure channel separately from
+timbre, e.g. by identification on chroma/onset descriptors rather than the timbre-dominated sound space.
 
 Stem facts already measured (ACE report): every ACE piece has a near-silent vocal stem (−54 to −67 dB), so the
 preregistered mapping vocals→air feeds the air role with bleed notes; this mapping was fixed in code before any ACE

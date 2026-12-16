@@ -1,0 +1,134 @@
+{
+ "n_windows": 15,
+ "pieces": {
+  "a1": {
+   "instruments": {
+    "ground": "pad",
+    "body": "pad",
+    "motion": "perc",
+    "air": "pad"
+   },
+   "notes": {
+    "ground": 99,
+    "body": 129,
+    "motion": 124,
+    "air": 144
+   },
+   "d_own": 0.3428,
+   "d_other_min": 0.1134,
+   "d_other_mean": 0.1865,
+   "identified": false,
+   "d_ref_c5_to_orig": 0.3792,
+   "randinst_d_own": 0.3031,
+   "randinst_identified": false
+  },
+  "a2": {
+   "instruments": {
+    "ground": "pad",
+    "body": "pad",
+    "motion": "bell",
+    "air": "pad"
+   },
+   "notes": {
+    "ground": 132,
+    "body": 229,
+    "motion": 183,
+    "air": 87
+   },
+   "d_own": 0.2131,
+   "d_other_min": 0.1947,
+   "d_other_mean": 0.2324,
+   "identified": false,
+   "d_ref_c5_to_orig": 0.1384,
+   "randinst_d_own": 0.1485,
+   "randinst_identified": true
+  },
+  "a3": {
+   "instruments": {
+    "ground": "pad",
+    "body": "pad",
+    "motion": "perc",
+    "air": "pad"
+   },
+   "notes": {
+    "ground": 55,
+    "body": 168,
+    "motion": 132,
+    "air": 54
+   },
+   "d_own": 0.1888,
+   "d_other_min": 0.1577,
+   "d_other_mean": 0.2488,
+   "identified": false,
+   "d_ref_c5_to_orig": 0.2469,
+   "randinst_d_own": 0.1871,
+   "randinst_identified": true
+  },
+  "a4": {
+   "instruments": {
+    "ground": "bass",
+    "body": "keys",
+    "motion": "perc",
+    "air": "pad"
+   },
+   "notes": {
+    "ground": 133,
+    "body": 118,
+    "motion": 115,
+    "air": 53
+   },
+   "d_own": 0.1015,
+   "d_other_min": 0.1421,
+   "d_other_mean": 0.2667,
+   "identified": true,
+   "d_ref_c5_to_orig": 0.2206,
+   "randinst_d_own": 0.1836,
+   "randinst_identified": false
+  },
+  "a5": {
+   "instruments": {
+    "ground": "pad",
+    "body": "pad",
+    "motion": "bell",
+    "air": "pad"
+   },
+   "notes": {
+    "ground": 98,
+    "body": 373,
+    "motion": 255,
+    "air": 85
+   },
+   "d_own": 0.2051,
+   "d_other_min": 0.2226,
+   "d_other_mean": 0.2608,
+   "identified": true,
+   "d_ref_c5_to_orig": 0.2063,
+   "randinst_d_own": 0.2133,
+   "randinst_identified": false
+  },
+  "a6": {
+   "instruments": {
+    "ground": "pad",
+    "body": "pad",
+    "motion": "bell",
+    "air": "pad"
+   },
+   "notes": {
+    "ground": 46,
+    "body": 255,
+    "motion": 179,
+    "air": 112
+   },
+   "d_own": 0.2124,
+   "d_other_min": 0.2019,
+   "d_other_mean": 0.2437,
+   "identified": false,
+   "d_ref_c5_to_orig": 0.2072,
+   "randinst_d_own": 0.1735,
+   "randinst_identified": true
+  }
+ },
+ "primary_hits": 2,
+ "primary_met": false,
+ "diag_randinst_hits": 3
+}
