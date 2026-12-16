@@ -1,0 +1,56 @@
+[
+ {
+  "pair": 1,
+  "create1_piece": 2,
+  "create2_piece": 12,
+  "A": "create2",
+  "B": "create1",
+  "A_orig_rms_db": -23.91,
+  "B_orig_rms_db": -22.94
+ },
+ {
+  "pair": 2,
+  "create1_piece": 3,
+  "create2_piece": 13,
+  "A": "create1",
+  "B": "create2",
+  "A_orig_rms_db": -22.19,
+  "B_orig_rms_db": -21.03
+ },
+ {
+  "pair": 3,
+  "create1_piece": 4,
+  "create2_piece": 14,
+  "A": "create2",
+  "B": "create1",
+  "A_orig_rms_db": -25.78,
+  "B_orig_rms_db": -22.84
+ },
+ {
+  "pair": 4,
+  "create1_piece": 5,
+  "create2_piece": 15,
+  "A": "create1",
+  "B": "create2",
+  "A_orig_rms_db": -21.51,
+  "B_orig_rms_db": -21.95
+ },
+ {
+  "pair": 5,
+  "create1_piece": 6,
+  "create2_piece": 16,
+  "A": "create1",
+  "B": "create2",
+  "A_orig_rms_db": -23.74,
+  "B_orig_rms_db": -21.86
+ },
+ {
+  "pair": 6,
+  "create1_piece": 7,
+  "create2_piece": 17,
+  "A": "create2",
+  "B": "create1",
+  "A_orig_rms_db": -20.17,
+  "B_orig_rms_db": -22.79
+ }
+]

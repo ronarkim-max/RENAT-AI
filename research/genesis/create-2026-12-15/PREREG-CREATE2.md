@@ -15,3 +15,4 @@ User 12-16: separate what the development agent wrote from what RENAT judged and
 - The user's blind listening: CREATE-2 (6 pieces) vs CREATE-1 revised (6 pieces), loudness-matched, randomised pairs.
 - **Verdict (aesthetic, only from the listener):** CREATE-2 preferred in ≥ 5 of 6 pairs.
 - An automatic novelty or contrast score is **not** accepted as aesthetic evidence. It is reported as a description only.
+- Listening page 2 published (12-16 10:36): artifact 713abc0b, db answers2/c{n}; key in `listen2-key.json`. Observation: the arrangement search chose the 'contrast' base form for all 6 pieces — a homogenisation sign, to fix before scaling (add a diversity term or sample forms).

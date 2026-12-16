@@ -1,0 +1,242 @@
+{
+ "decisions": [
+  {
+   "who": "agent",
+   "what": "frame: one Faust program, 4 roles, 4 sections, sidechain, pan, hall, technical critique (CREATE-1 code)"
+  },
+  {
+   "who": "renat",
+   "what": "material prior = 12 macros RENAT abstracted from its own solved sound-matching problems (INV-3), p=0.5"
+  },
+  {
+   "who": "renat",
+   "what": "138 valid candidates -> 16 quality-diversity elites (4x4 brightness x flux), most novel per cell vs RENAT's memory"
+  },
+  {
+   "who": "renat",
+   "what": "roles = best (role fit [agent rule] + 1.5 x novelty [renat space]) among elites",
+   "novelty": {
+    "ground": 0.1118,
+    "body": 0.0654,
+    "motion": 0.0432,
+    "air": 0.0637
+   }
+  },
+  {
+   "who": "renat",
+   "what": "section levels searched in the learned space (400 trials): base form contrast, contrast 0.3613, coherence 0.8844",
+   "levels": {
+    "ground": [
+     1.0,
+     0.0,
+     1.0,
+     0.332
+    ],
+    "body": [
+     0.0,
+     0.398,
+     0.0,
+     0.618
+    ],
+    "motion": [
+     1.0,
+     0.148,
+     0.754,
+     0.0
+    ],
+    "air": [
+     0.0,
+     1.0,
+     0.0,
+     0.981
+    ]
+   }
+  },
+  {
+   "who": "agent",
+   "what": "duck amount, pan, hall drawn at random (not yet decided by RENAT)"
+  },
+  {
+   "who": "agent",
+   "what": "stem-measured gain staging (CREATE-1 rule)",
+   "stems_db": {
+    "ground": -5.88,
+    "body": -36.6,
+    "motion": -38.07,
+    "air": -27.73
+   }
+  }
+ ],
+ "critique": [
+  {
+   "round": 0,
+   "sections": [
+    {
+     "rms_db": -22.45,
+     "peak": 0.966,
+     "near_clip": 0.0,
+     "centroid_hz": 3683.9,
+     "low_share": 0.006,
+     "side_mid_db": -8.34
+    },
+    {
+     "rms_db": -22.05,
+     "peak": 0.7,
+     "near_clip": 0.0,
+     "centroid_hz": 3275.1,
+     "low_share": 0.001,
+     "side_mid_db": -6.76
+    },
+    {
+     "rms_db": -23.07,
+     "peak": 0.879,
+     "near_clip": 0.0,
+     "centroid_hz": 4166.1,
+     "low_share": 0.005,
+     "side_mid_db": -12.4
+    },
+    {
+     "rms_db": -20.54,
+     "peak": 0.553,
+     "near_clip": 0.0,
+     "centroid_hz": 3287.8,
+     "low_share": 0.007,
+     "side_mid_db": -6.86
+    }
+   ],
+   "findings": [
+    "dynamic form does not follow the plan (levels [-22.45, -22.05, -23.07, -20.54] vs plan energy [2.0, 1.546, 1.754, 1.931])",
+    "flat dynamics across sections (< 3 dB range)"
+   ],
+   "revisions": [
+    "contrast: section levels sharpened (gamma 1.8)"
+   ]
+  },
+  {
+   "round": 1,
+   "sections": [
+    {
+     "rms_db": -22.47,
+     "peak": 0.966,
+     "near_clip": 0.0,
+     "centroid_hz": 3683.9,
+     "low_share": 0.006,
+     "side_mid_db": -8.36
+    },
+    {
+     "rms_db": -23.34,
+     "peak": 0.6,
+     "near_clip": 0.0,
+     "centroid_hz": 3360.3,
+     "low_share": 0.001,
+     "side_mid_db": -6.26
+    },
+    {
+     "rms_db": -23.84,
+     "peak": 0.797,
+     "near_clip": 0.0,
+     "centroid_hz": 4348.2,
+     "low_share": 0.005,
+     "side_mid_db": -12.2
+    },
+    {
+     "rms_db": -22.26,
+     "peak": 0.492,
+     "near_clip": 0.0,
+     "centroid_hz": 3340.4,
+     "low_share": 0.005,
+     "side_mid_db": -6.5
+    }
+   ],
+   "findings": [
+    "flat dynamics across sections (< 3 dB range)"
+   ],
+   "revisions": [
+    "contrast: section levels sharpened (gamma 3.24)"
+   ]
+  },
+  {
+   "round": 2,
+   "sections": [
+    {
+     "rms_db": -22.47,
+     "peak": 0.966,
+     "near_clip": 0.0,
+     "centroid_hz": 3683.9,
+     "low_share": 0.006,
+     "side_mid_db": -8.36
+    },
+    {
+     "rms_db": -23.79,
+     "peak": 0.571,
+     "near_clip": 0.0,
+     "centroid_hz": 3423.7,
+     "low_share": 0.0,
+     "side_mid_db": -6.03
+    },
+    {
+     "rms_db": -24.41,
+     "peak": 0.616,
+     "near_clip": 0.0,
+     "centroid_hz": 4760.1,
+     "low_share": 0.005,
+     "side_mid_db": -11.86
+    },
+    {
+     "rms_db": -23.77,
+     "peak": 0.451,
+     "near_clip": 0.0,
+     "centroid_hz": 3402.9,
+     "low_share": 0.003,
+     "side_mid_db": -6.02
+    }
+   ],
+   "findings": [
+    "harsh: loud and bright (centroid 4760.1 Hz)",
+    "flat dynamics across sections (< 3 dB range)"
+   ],
+   "revisions": [
+    "contrast: section levels sharpened (gamma 5.832)",
+    "tone: master lowpass to 9600 Hz, air \u00d70.8"
+   ]
+  },
+  {
+   "round": 3,
+   "sections": [
+    {
+     "rms_db": -22.53,
+     "peak": 0.965,
+     "near_clip": 0.0,
+     "centroid_hz": 3374.0,
+     "low_share": 0.006,
+     "side_mid_db": -8.38
+    },
+    {
+     "rms_db": -25.72,
+     "peak": 0.55,
+     "near_clip": 0.0,
+     "centroid_hz": 3238.5,
+     "low_share": 0.001,
+     "side_mid_db": -6.0
+    },
+    {
+     "rms_db": -23.89,
+     "peak": 0.321,
+     "near_clip": 0.0,
+     "centroid_hz": 4130.7,
+     "low_share": 0.007,
+     "side_mid_db": -11.58
+    },
+    {
+     "rms_db": -26.57,
+     "peak": 0.339,
+     "near_clip": 0.0,
+     "centroid_hz": 3252.1,
+     "low_share": 0.003,
+     "side_mid_db": -5.77
+    }
+   ],
+   "findings": []
+  }
+ ]
+}

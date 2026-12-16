@@ -1,0 +1,200 @@
+{
+ "decisions": [
+  {
+   "who": "agent",
+   "what": "frame: one Faust program, 4 roles, 4 sections, sidechain, pan, hall, technical critique (CREATE-1 code)"
+  },
+  {
+   "who": "renat",
+   "what": "material prior = 12 macros RENAT abstracted from its own solved sound-matching problems (INV-3), p=0.5"
+  },
+  {
+   "who": "renat",
+   "what": "130 valid candidates -> 16 quality-diversity elites (4x4 brightness x flux), most novel per cell vs RENAT's memory"
+  },
+  {
+   "who": "renat",
+   "what": "roles = best (role fit [agent rule] + 1.5 x novelty [renat space]) among elites",
+   "novelty": {
+    "ground": 0.0844,
+    "body": 0.069,
+    "motion": 0.0411,
+    "air": 0.0736
+   }
+  },
+  {
+   "who": "renat",
+   "what": "section levels searched in the learned space (400 trials): base form contrast, contrast 0.1535, coherence 0.9417",
+   "levels": {
+    "ground": [
+     0.993,
+     0.0,
+     0.0,
+     1.0
+    ],
+    "body": [
+     0.041,
+     0.876,
+     0.104,
+     1.0
+    ],
+    "motion": [
+     0.773,
+     0.0,
+     0.895,
+     0.0
+    ],
+    "air": [
+     0.0,
+     0.366,
+     0.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "who": "agent",
+   "what": "duck amount, pan, hall drawn at random (not yet decided by RENAT)"
+  },
+  {
+   "who": "agent",
+   "what": "stem-measured gain staging (CREATE-1 rule)",
+   "stems_db": {
+    "ground": -14.95,
+    "body": -11.84,
+    "motion": -15.23,
+    "air": -9.94
+   }
+  }
+ ],
+ "critique": [
+  {
+   "round": 0,
+   "sections": [
+    {
+     "rms_db": -23.14,
+     "peak": 0.256,
+     "near_clip": 0.0,
+     "centroid_hz": 5242.5,
+     "low_share": 0.009,
+     "side_mid_db": -7.42
+    },
+    {
+     "rms_db": -23.33,
+     "peak": 0.221,
+     "near_clip": 0.0,
+     "centroid_hz": 5553.4,
+     "low_share": 0.064,
+     "side_mid_db": -16.11
+    },
+    {
+     "rms_db": -22.76,
+     "peak": 0.286,
+     "near_clip": 0.0,
+     "centroid_hz": 5048.1,
+     "low_share": 0.028,
+     "side_mid_db": -7.81
+    },
+    {
+     "rms_db": -18.58,
+     "peak": 0.436,
+     "near_clip": 0.0,
+     "centroid_hz": 5757.7,
+     "low_share": 0.032,
+     "side_mid_db": -11.41
+    }
+   ],
+   "findings": [
+    "harsh: loud and bright (centroid 5242.5 Hz)",
+    "harsh: loud and bright (centroid 5553.4 Hz)",
+    "harsh: loud and bright (centroid 5048.1 Hz)",
+    "harsh: loud and bright (centroid 5757.7 Hz)"
+   ],
+   "revisions": [
+    "tone: master lowpass to 9600 Hz, air \u00d70.8"
+   ]
+  },
+  {
+   "round": 1,
+   "sections": [
+    {
+     "rms_db": -23.23,
+     "peak": 0.248,
+     "near_clip": 0.0,
+     "centroid_hz": 4418.4,
+     "low_share": 0.01,
+     "side_mid_db": -7.42
+    },
+    {
+     "rms_db": -23.64,
+     "peak": 0.212,
+     "near_clip": 0.0,
+     "centroid_hz": 4696.9,
+     "low_share": 0.077,
+     "side_mid_db": -15.89
+    },
+    {
+     "rms_db": -22.84,
+     "peak": 0.268,
+     "near_clip": 0.0,
+     "centroid_hz": 4115.9,
+     "low_share": 0.032,
+     "side_mid_db": -7.8
+    },
+    {
+     "rms_db": -19.26,
+     "peak": 0.409,
+     "near_clip": 0.0,
+     "centroid_hz": 4980.5,
+     "low_share": 0.039,
+     "side_mid_db": -11.1
+    }
+   ],
+   "findings": [
+    "harsh: loud and bright (centroid 4696.9 Hz)",
+    "harsh: loud and bright (centroid 4980.5 Hz)"
+   ],
+   "revisions": [
+    "tone: master lowpass to 5760 Hz, air \u00d70.8"
+   ]
+  },
+  {
+   "round": 2,
+   "sections": [
+    {
+     "rms_db": -23.57,
+     "peak": 0.249,
+     "near_clip": 0.0,
+     "centroid_hz": 3805.8,
+     "low_share": 0.012,
+     "side_mid_db": -7.43
+    },
+    {
+     "rms_db": -24.02,
+     "peak": 0.204,
+     "near_clip": 0.0,
+     "centroid_hz": 3789.9,
+     "low_share": 0.103,
+     "side_mid_db": -15.7
+    },
+    {
+     "rms_db": -23.03,
+     "peak": 0.26,
+     "near_clip": 0.0,
+     "centroid_hz": 3260.2,
+     "low_share": 0.038,
+     "side_mid_db": -7.78
+    },
+    {
+     "rms_db": -20.37,
+     "peak": 0.368,
+     "near_clip": 0.0,
+     "centroid_hz": 4295.3,
+     "low_share": 0.052,
+     "side_mid_db": -10.98
+    }
+   ],
+   "findings": []
+  }
+ ]
+}
