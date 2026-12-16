@@ -114,7 +114,7 @@ Each line: what exists → what we take or decline → the measured or planned R
   - First step: check the SocialFX, SAFE and Audealize licences and data availability. Nothing has been downloaded;
     each download needs approval.
 
-## 12-16 16:15: latent exchange between networks — the external causal audits answer our question (no probe run needed)
+## 12-16 16:05: latent exchange between networks — the external causal audits answer our question (no probe run needed)
 - **"When Does Latent Communication Pay? A Causal Audit of Relayed KV Caches in Multi-Agent LLMs"** (arXiv 2608.04893)
   used deranged, zeroed, random and no-private controls on Qwen3-4B/8B/14B, Mistral-Nemo and phi-4:
   - Same-model relay (LatentMAS-style) transfers example-specific content **only when the receiver needs information
