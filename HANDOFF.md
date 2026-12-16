@@ -769,3 +769,24 @@
 - **INV-8 running:** an own forward model (`var/inv4/inv8.json`).
 - **Asked the user:** ACE-Step 1.5 download approval (`absorb-2026-12-16/ABSORPTION-MAP.md`).
 - **Interim report** sent at 22:02.
+
+## 11-zj. 12-16 22:02–23:57 KST (directive 22:02: ACE-Step approved for local evaluation; aggressive absorption)
+- **ACE-Step 1.5 2B turbo:**
+  - Downloaded (pinned revision and commit, all LFS sha256 matched, 6.33 GB).
+  - `tools\ace-venv` built (6.3 GB, 69 packages with hashes); train-venv and eval-venv untouched.
+  - Code reviewed (`emb-2026-12-16/ace/REVIEW.md`); downloaders disabled.
+  - **Runs offline:** 66 s per 60 s piece, VRAM 4.8 GB, fp16, DiT-only. 4 of 6 prompts done; a5/a6 ran out of memory
+    and are queued again as 8-0042.
+  - Records: `APPROVED-ITEMS.md` §7.
+- **Runner:** allowlist (exact revisions), `env: "ace"` venv, `ace_eval.py` only in it. Backup
+  `runner.ps1.bak-20261216f`; parse check 0 errors.
+- **INV-8 not met:** own forward model is +26% over INV4 on the strict set but below Table's verifier (12:30), and
+  gives no gain on unseen combinations. INV-9 (test-time learning) is running.
+- **VIS-INV-2 not met:** shared tokens give real 59 vs shuffled 48 vs vis-only 47.
+- **VIS-INV-3 not met:** relational expert reranking gives real 75, shuffled 66, none 47, vis-only 16; real vs
+  shuffled 14:5, p = 0.064.
+- **LAT-1b not met:** L-b 9, structured 21.
+- **CREATE:** listening page 4 has no answers yet. Post-hoc observation: ACE has sparse spectra and large dynamics,
+  where CREATE fills the band.
+- **Absorption map:** extended with music internals, cross-media relational work, C2C/LCF/vec2vec, program
+  synthesis, world models and visual encoders.
