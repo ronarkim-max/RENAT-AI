@@ -674,3 +674,14 @@
 - **Runner:** offline environment for all children; self-update 16:38; edge-case tests recorded.
 - **Voice:** Zipformer 174M chunk-32 and the Zeroth test parquet downloaded and hash-verified. The comparison needs
   approval for the runtime (sherpa-onnx), SenseVoice model files and pyarrow.
+
+## 11-ze. 12-16 17:07–17:40
+- **LED-3 rejected:** the symbolic structure → behaviour surrogate predicts acceptance (AUC 0.78), but gain, step and
+  drift no better than the majority class. SUR 13.6% vs LED2 16.1%.
+  - Static-structure "imagination" has now failed in two domains (SYN-1b audio, LED-3 laws).
+  - Next: an execution-aware model (a GNN over the program-and-data graph, after Wyrwiński & Krawiec, or a learned
+    short-horizon dynamics model), with simulated steps counted in the budget.
+- **CREATE-3 frame v3** (agent fixes): per-section gain after gamma, and a constant-layer reduction.
+  - v3c: 3 of 6 pieces clean. The rest are blocked by critique norms: loudness contrast demanded of timbral forms,
+    and master-only peak handling.
+  - Next: a form-relative critique, then the listening page.
