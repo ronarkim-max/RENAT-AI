@@ -685,3 +685,21 @@
   - v3c: 3 of 6 pieces clean. The rest are blocked by critique norms: loudness contrast demanded of timbral forms,
     and master-only peak handling.
   - Next: a form-relative critique, then the listening page.
+
+## 11-zf. 12-16 18:25 directive (installs approved; research directions)
+- **Eval venv** (isolated, runner job `eval_env`): sherpa-onnx 2.0.4, pyarrow 26.0.1 and dependencies, with
+  versions, licences and hashes in `APPROVED-ITEMS.md` §6 and `scripts/pc/requirements-eval.lock.txt`. `train-venv`
+  is untouched.
+- **SenseVoice:** the identical model Table runs, recovered from Table's pinned v2.0.4 WASM archive.
+- **ASR comparison** `scripts/pc/asr_eval.py`, same conditions (VAD 0.35 s, 1 thread, 0.1 s chunks).
+  - Smoke test on 5 utterances: SenseVoice CER 0.21 at 509 ms compute per audio second; Zipformer CER 0.16 at 59 ms.
+  - Full run on 457 utterances: job 8-0012, started 18:42.
+  - Two bugs fixed on the way: the VAD segment must be copied before `pop()`; the Zipformer stream must be reset
+    after each endpoint.
+- **Table session's law composition brought in** (unchanged, from `claude/table-act-faust-2026-12-12`):
+  `genesis/compose.py`, `compose_data.py`, `research/table/compose-2026-12-16`, including the 10,000-row handoff.
+  - Their learned composition solves 15/30 unseen behaviours vs 5/30 for mutation at 100 simulations, but loses per
+    second.
+- **INV-4 running** (`var/inv4/run.sh`, prereg `inv4-2026-12-16/PREREG-INV4.md`): RENAT's own network for
+  wish → composition, trained on hindsight-relabelled, replay-audited experience with benchmark, eval and locked
+  combinations excluded.
