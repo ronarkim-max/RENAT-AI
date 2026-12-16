@@ -6,6 +6,7 @@ pieces take cells far apart from each other. Every decision is logged with who m
   /home/claude/venv-diff/bin/python scripts/create/piece3.py <out_root> <model_dir> <library.json> <seed> [<seed> ...]
 """
 import json
+import os
 import random
 import sys
 from pathlib import Path
@@ -100,13 +101,23 @@ def main(out_root, md, libp, seeds):
         log = m["log"] + [{"who": "agent", "what": "duck amount, pan, hall drawn at random (not yet decided by RENAT)"}, {"who": "agent", "what": "frame v3 revise: a quiet section raises its own role levels; a role at full level in every section is lowered"}]
         meas = P.stage_gains(spec, out); log.append({"who": "agent", "what": "stem-measured gain staging (CREATE-1 rule)", "stems_db": meas})
         import soundfile as sf
-        crit = []
+        crit = []; v2 = os.environ.get("CREATE_CRITIQUE") == "v2"
+        if v2:
+            import critique2 as C2
+            b_, l_ = m["form"]; planned = []
+            for j in range(len(b_) - 1):
+                v = sum(l_[r][j] * m["Zr"][r] for r in P.ROLES); planned.append(v / (np.linalg.norm(v) + 1e-9))
+            log.append({"who": "agent", "what": "critique v2 (PREREG-CRITIQUE-V2): technical T1/T2 + form-relative F1/F2; harsh/bassy/mono are observations only"})
         for rnd in range(4):
             dsp = P.program(spec); a = P.render(dsp); st = P.sect_stats(a, P.FORMS["searched"][0])
-            fds = P.critique(st, spec); crit.append({"round": rnd, "sections": st, "findings": [x["issue"] for x in fds]})
-            if not fds or rnd == 3:
+            if v2:
+                fds, obs, meas = C2.critique(st, spec, a, SP, planned)
+                crit.append({"round": rnd, "sections": st, "findings": [x["issue"] for x in fds], "observations": obs, "measures": meas, "v1_findings": [x["issue"] for x in P.critique(st, spec)]})
+            else:
+                fds = P.critique(st, spec); crit.append({"round": rnd, "sections": st, "findings": [x["issue"] for x in fds]})
+            if not fds or rnd == 3 or (v2 and all(x["fix"][0] == "none" for x in fds)):
                 break
-            spec, done = P.revise(spec, fds, st); crit[-1]["revisions"] = done
+            spec, done = (C2.revise(spec, fds, st) if v2 else P.revise(spec, fds, st)); crit[-1]["revisions"] = done
         (out / "final.dsp").write_text(dsp); sf.write(out / "final.wav", a.T.astype(np.float32), P.SR, subtype="PCM_16")
         spec["form_def"] = {"bounds": m["form"][0], "levels": m["form"][1]}
         (out / "spec.json").write_text(json.dumps(spec, indent=1, default=float))
