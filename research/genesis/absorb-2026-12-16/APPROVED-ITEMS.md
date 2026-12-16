@@ -77,3 +77,18 @@ Nothing beyond these four items was downloaded or installed.
   - no attribution text beyond the KsponSpeech reference paper.
 - The nationals-only rule governs access to the raw data; whether it reaches overseas use of derivative models is not
   stated. Integration stays on hold. Pages 109 and 132 are still to be checked.
+- **Downloaded 12-16 15:54–15:55** (runner jobs 7-0010 to 7-0015, sha256 checked by the runner):
+  - encoder chunk-32 int8: 156,838,446 B, `d07cbf51…`
+  - decoder: 1,544,210 B, `f5dfa6c8…`
+  - joiner: 1,270,777 B, `64efd9ae…`
+  - tokens.txt: 20,844 B, `435dfb9e…`, which matches the repo's own SHA256SUMS
+  - SHA256SUMS: `1892e8a5…`
+  - Zeroth test parquet: 59,847,930 B, `2f6382b9…`
+  - Location: `D:\renat-models\asr-zipformer-ko-174m\`, `D:\renat-models\eval-zeroth-korean\`
+- **Blocked before the comparison can run:**
+  - Reading the parquet needs pyarrow. Its install in the sandbox was refused by the auto-mode classifier, and the PC
+    venv does not have it.
+  - Running both models needs the sherpa-onnx runtime (the Python wheel, or Table's WASM builds) and SenseVoice Small
+    int8 model files outside a WASM bundle.
+  - These are installs and downloads that need the user's approval.
+  - The 457-utterance and 10-speaker check of the mirror is pending for the same reason.
