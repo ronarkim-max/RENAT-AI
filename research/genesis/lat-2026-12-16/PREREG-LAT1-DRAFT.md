@@ -76,3 +76,14 @@ receiver and come later.
   - C2 is scored against S-v2.
 - **C1 (L vs L-deranged) is unaffected** and is scored now.
 - **S-v1 numbers are reported as they are.**
+
+## LAT-1b (pre-registered 21:57, before any paraphrase exists): phrasing-diverse fitting
+- **Sender-written paraphrases:** the same frozen Gemma, chat template, writes 3 rewrites each of 300 train wishes
+  (random.Random(11)). Job 8-0018.
+- **Labels** come from the wish generator's categories. The paraphrase never sees them, so there is no answer
+  leakage. Test wishes are never paraphrased.
+- **Second job:** EOL latents of the paraphrases. The adapter is then refitted on train wishes plus paraphrases.
+- **Criteria (same test set as LAT-1a):**
+  - C1b: L-b > L-deranged, p < 0.05;
+  - C2b: L-b ≥ S-v2 − 2 exact, at lower sender cost.
+- **Also reported:** test per-key fidelity of L-b vs L.
