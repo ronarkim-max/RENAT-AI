@@ -46,3 +46,21 @@ Raw output: `lat1a-run1.json`.
   - paraphrases written by the sender itself, with no answer leakage (the categories come from the wish generator, not
     from the paraphrase);
   - or a receiver-side encoder trained jointly (LAT-1b).
+
+## C2 scored against S-v2 (chat template), 21:00
+- **S-v2:** 60 of 60 outputs are valid JSON.
+  - Per-key fidelity: 0.92 / 0.62 / 0.95 / 0.70 / **1.00** / 0.93; all six keys correct for 0.42 of wishes.
+  - Cost: 8.6 s per wish.
+- **Receiver exact:** S-v2 **21**/60, against L 8, L-zero 5 and oracle 27. S beats L 18:5 (p = 0.011).
+- **C2: L is not preferred.**
+  - L is cheaper (1.98 s vs 8.6 s per wish), but its success is far below S − 2.
+  - **The structured channel stays.** S-v2 reaches 21 of the receiver's 27-wish ceiling.
+- **Overall verdict:** with this sender and these phrasings, language is a far better channel than its latent.
+  - The latent channel is cheaper and carries content within phrasings like those it was fitted on, but it does not
+    generalise to new phrasings.
+  - This is a negative result for "latent beats language" here. It is not a statement about latent channels in
+    general.
+  - What would test them fairly is LAT-1b: phrasing-diverse fitting with no answer leakage, or joint training with the
+    receiver.
+- **Cost note:** S's 8.6 s per wish is the GTX 1660 SUPER with CPU offload. What the network did at a 31× lower search
+  cost (INV-4) is a separate matter from how much it costs to read the wish.
