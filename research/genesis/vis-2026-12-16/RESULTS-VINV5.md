@@ -26,3 +26,11 @@ Prereg: `PREREG-VINV5.md` (00:40). Script: `scripts/vis/vinv5.py`.
     rank → level functions on the shared operators measured *without* visual training (law-only expert applied to
     visual seen-operator rows), or LABC-style contrast.
   - It is the next design; it is not run blind.
+
+## Rerun complete (01:23): per-composition statistics
+- The rerun with the same seeds reproduced the run-1 numbers.
+- **Criterion 1:** 7 of 12. Not met.
+- **Criterion 2 (REG gated > vis-only):** 8,307:4,697, p ≈ 1e-222. Met. Most of the gain comes from op a, where the
+  gate kept some law weight.
+- **Criterion 3 (RATE not worse):** gated is worse than vis-only, 4,512:21,691. **Failed badly.**
+- **Overall: rejected**, as stated above.
