@@ -113,3 +113,30 @@ Each line: what exists → what we take or decline → the measured or planned R
     itself.
   - First step: check the SocialFX, SAFE and Audealize licences and data availability. Nothing has been downloaded;
     each download needs approval.
+
+## 12-16 16:15: latent exchange between networks — the external causal audits answer our question (no probe run needed)
+- **"When Does Latent Communication Pay? A Causal Audit of Relayed KV Caches in Multi-Agent LLMs"** (arXiv 2608.04893)
+  used deranged, zeroed, random and no-private controls on Qwen3-4B/8B/14B, Mistral-Nemo and phi-4:
+  - Same-model relay (LatentMAS-style) transfers example-specific content **only when the receiver needs information
+    only the sender has**. In a private-registry task, the true relay beat a deranged one by about 75 points.
+  - On GSM8K, ARC and MedQA the pairing effect stays within ±2.8 points. Large "gains" from the channel there are
+    generic sender computation, not content.
+  - C2C (learned cross-model projector) showed no detectable example-specific transfer. KVComm showed partial transfer,
+    about a tenth of the ceiling.
+  - Their rule: require a mismatched-cache control before crediting a channel.
+- **Related:**
+  - Zhang & Emu, "Do latent channels actually communicate?" (arXiv 2607.26773).
+  - A negative result on cross-model activation transfer (arXiv 2606.03280).
+  - "Close Enough is Nowhere Near" (arXiv 2610.22016), whose C2C projection ablation collapses.
+  - Working heterogeneous methods to compare before building anything: Dery et al. KV alignment (arXiv 2601.06123),
+    Latent Cache Flow (arXiv 2605.22863), dense heterogeneous alignment (arXiv 2606.13594), XKV dual-cache
+    (arXiv 2608.20617), and a closed-form linear KV map within model families (arXiv 2608.03893).
+- **What this means for RENAT:**
+  - It explains FUSION-1 without new compute. The sender held little that the receiver lacked: the probe showed type
+    plus latent at about 0.45, roughly the type alone.
+  - Latent exchange is worth building only where there is real **information asymmetry**: for example, a sensory or
+    execution network that has seen the render, or the law's simulation, that the language model has not.
+  - The planned "Gemma planner → Gemma critic, shared KV" probe is dropped: it is a same-model, no-asymmetry setting
+    that the audit already measured.
+  - The next fusion test, when built, is the observation → policy channel. LED-1's policy reads the oracle and
+    simulation observation, which the LLM never sees; it would be tested with the audit's deranged and zeroed controls.
