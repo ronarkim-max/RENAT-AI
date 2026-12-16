@@ -66,7 +66,9 @@ $AllowedUrlPrefixes = @(
   "https://huggingface.co/ACE-Step/Ace-Step1.5/resolve/19671f406d603126926c1b7e2adc169acbcade22/",
   "https://codeload.github.com/ACE-Step/ACE-Step-1.5/zip/ca1e85fe9430179831e6bc6be790c332190a3866",
   # user approval 2026-12-17 07:16 KST: Demucs + Basic Pitch official code/weights for isolated, offline LOCAL EVALUATION
-  "https://huggingface.co/adefossez/HTDemucs/resolve/cbc8a9b1a87023b7fd74e7b3412e6321c0eab003/"
+  "https://huggingface.co/adefossez/HTDemucs/resolve/cbc8a9b1a87023b7fd74e7b3412e6321c0eab003/",
+  # user approval 2026-12-17 08:12 KST: allin1 (All-In-One structure analyzer, MIT) official weights, LOCAL EVALUATION only
+  "https://huggingface.co/taejunkim/allinone/resolve/379e5fd010b3fdd0ee8381ff8cbcfa51d70b5c19/"
 )
 $AllowedJsonPrefixes = @(
   "https://api.github.com/repos/ggml-org/llama.cpp/releases", "https://api.github.com/repos/microsoft/diskspd/releases",
