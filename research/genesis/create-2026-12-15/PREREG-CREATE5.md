@@ -22,7 +22,7 @@ Everything else is CREATE-4: instruments, QD choice and form plane. Seeds 41–4
 - The listener's earlier pages (4, 5) are read first. If they reject the CREATE-4 direction outright, page 6 is not
   published, and that decision is recorded.
 
-## Addendum 03:22: structure vs rendering diagnostic (ACE "cover", evaluation only)
+## Addendum 03:15: structure vs rendering diagnostic (ACE "cover", evaluation only)
 - **Question:** is CREATE's shortfall in its *structure* (form, notes, arrangement) or in its *rendering* (sound and
   production)?
 - **Method:** ACE-Step re-renders each CREATE-5 piece's audio with its cover task (structure from the source, strength
