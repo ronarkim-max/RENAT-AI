@@ -1,4 +1,4 @@
-# INV-4 results (12-16 19:25 KST): RENAT's own network internalises inverse design. All three pre-registered criteria pass
+# INV-4 results (12-16 19:13 KST): RENAT's own network internalises inverse design. All three pre-registered criteria pass
 
 - **Data:** 300,000 simulated random compositions plus the Table handoff's accepted train-split compositions.
   - 119,799 hindsight-relabelled rows over 334 behaviour combinations.
