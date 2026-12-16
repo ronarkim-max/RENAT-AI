@@ -67,7 +67,7 @@ receiver and come later.
   - **C2:** L vs S. Report fidelity, success and cost. **L is preferred only if its success is ≥ S − 2 at a lower
     sender cost.** Otherwise the structured channel stays.
 
-## Amendment 20:36, before any S-v2 output exists: the S channel failed for a harness reason
+## Amendment 20:30, before any S-v2 output exists: the S channel failed for a harness reason
 - **What happened:** job 8-0016 produced **0 of 60** answers containing JSON. The instruction-tuned model was prompted
   as a raw completion, without its chat template, and echoed the wish.
 - **Fix:** this is a harness error, not a measurement of the structured channel, so C2 is not scored against S-v1.
