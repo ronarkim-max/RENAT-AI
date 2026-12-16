@@ -41,3 +41,35 @@ computed on the same final audio for comparison only; they did not drive any rev
 - **Rerun:** all six pieces with the same seeds, critique v2 and staging v2 → `var/create/v3e`. v3d results keep their
   label.
   - Listening-page rule unchanged: T1 and T2 must be clean in all six.
+
+## v3e result (staging v2 + critique v2), 20:17
+| piece | final peak | v3e section RMS dB | v3d section RMS dB | F1 r | F2 ρ | v2 findings left |
+|---|---|---|---|---|---|---|
+| r22 | 0.53 | −23.5 / −10.9 / −25.6 | −20.9 / −3.0 / −16.7 | (flat plan) | 1.00 | none |
+| r23 | 0.62 | −25.9 / −26.4 / −18.6 / −19.2 | | 0.94 | 0.83 | none |
+| r24 | 0.70 | −22.6 / −32.7 / −31.4 | | 0.95 | **−0.50** | F2 |
+| r25 | 0.56 | −30.2 / −19.2 / −21.0 | | 0.68 | 1.00 | none |
+| r26 | 0.66 | −22.0 / −19.9 / −22.0 | | **−0.98** | 0.50 | **F1** |
+| r27 | 0.45 | −18.3 / −18.8 / −27.4 / −20.7 | | 0.76 | 0.71 | none |
+
+- **T1 and T2 are clean in all six:** r24's overload is gone (peak 0.987 → 0.70).
+- **Stems with crest factors of 47–51 dB** (r22 and r24 `body`, a compressor with a −76 dB threshold) are now held at
+  −6 dBFS. They are near-inaudible clicks: a material-selection weakness, recorded and not hidden.
+- **New failures, recorded as failures:**
+  - **r26 F1:** the planned loudness contour [3.3, 2.0, 3.6] comes out inverted (r = −0.98). The revise lever, raising
+    gamma 1.8 → 5.8, does not move it, so this revision rule is ineffective here.
+  - **r22:** the plan is flat, but the result has a 12.7 dB unplanned jump. This is the v2 gap; a v3 rule is still
+    to be declared before use.
+  - **r24 F2 (timbre trajectory, ρ −0.50):** unchanged.
+
+## Listening page 3: pre-registered here (20:18), before rendering the comparison
+- **Question (directive 5):** do the convention-driven v1 revisions make the pieces better or worse than revisions
+  relative to the piece's own form (v2)?
+- **Pairs:** each seed 22–27 rendered twice with the same material, form and staging v2.
+  - **v3e:** critique v2.
+  - **v3f:** critique v1, which applies "harsh / flat / bassy / mono" revisions.
+- **Blinding:** loudness matched to −20 dB RMS; A/B order by a fixed RNG (seed 3); key in `listen3-key.json`, never in
+  the page.
+- **Recorded:** preference, two 1–5 ratings and a comment.
+- **Reading:** listener preference is the only aesthetic evidence. No verdict is drawn from fewer than 6 answered
+  pairs.
