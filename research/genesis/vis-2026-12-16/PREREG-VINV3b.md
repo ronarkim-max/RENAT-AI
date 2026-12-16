@@ -1,4 +1,4 @@
-# VIS-INV-3b: replication on a second relation, RATE (pre-registered 12-17 00:18 KST)
+# VIS-INV-3b: replication on a second relation, RATE (pre-registered 12-17 00:16 KST)
 
 VIS-INV-3 (REG) gave real 75 vs shuffled 66 (14:5, p = 0.064). This repeats **the identical protocol** on an
 independent relation, as replication and to add power.
