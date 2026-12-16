@@ -83,3 +83,31 @@ computed on the same final audio for comparison only; they did not drive any rev
 - **r23:** v1 and v2 rendered identical audio, so its pair is a **catch pair** (an honest listener should answer
   "비슷함", i.e. similar).
 - Loudness was matched to −20 dB RMS with no clipping beyond 3e-7 of samples.
+
+## Listening page 3: answers (user, 20:54–20:57), unblinded with `listen3-key.json`
+
+| pair (seed) | choice | means | quality A/B | interest A/B | comment (summary) |
+|---|---|---|---|---|---|
+| 1 (r22) | A | **v2** | 2/1 | 2/1 | both very poor |
+| 2 (r23, catch) | similar | correct (same audio) | 2/2 | 2/2 | too repetitive, no flow; raw unprocessed sound, especially high frequencies |
+| 3 (r24) | A | **v2** | 1/1 | 1/1 | raw sound; the basic-waveform feel is too strong |
+| 4 (r25) | A | **v1** | 2/2 | 2/1 | raw sound again; the basic waveforms should go |
+| 5 (r26) | similar | — | 1/1 | 1/1 | same reasons: no flow, heavy raw sound |
+| 6 (r27) | A | **v2** | 3/2 | 2/2 | at least somewhat processed, but monotonous and repetitive; no professional-quality, varied, interesting staging |
+
+- **Relative question:** v2 (critique relative to the piece's own form) was chosen 3 times and v1 (convention
+  revisions) once; one non-catch pair was "similar".
+  - The listener answered the catch pair correctly.
+  - The direction favours v2, but with n = 4 decisive pairs it is not significant (p = 0.63).
+- **Absolute verdict (more important, and recorded without softening):** every piece is poor. Quality averages 1.6/5,
+  interest 1.4/5.
+- **The two causes the listener named:**
+  1. **"Raw sound / basic waveforms":** the material (invented macros: pluck, marimba, impulse, simple distortion)
+     sounds like an unprocessed oscillator. Neither critique v1 nor v2 measures this.
+  2. **"No flow, repetitive, monotonous":** sections are static loops with level changes. The form search optimises
+     contrast and coherence **between** sections, but nothing makes a section evolve **within** itself, or creates
+     events, development or staging.
+- **Consequence:** CREATE's current frame cannot reach good or professional quality by changing critique rules. The
+  bottleneck is (a) material quality and transformation depth, and (b) time structure within sections. The next
+  CREATE work targets these two, with listener judgement as the evidence. Any automatic proxy is declared before use
+  and reported as a proxy, not a verdict.
