@@ -1,4 +1,4 @@
-# LED-3: a learned forward model of laws (structure → behaviour) used to imagine edits before running them (pre-registered 12-16 17:08 KST)
+# LED-3: a learned forward model of laws (structure → behaviour) used to imagine edits before running them (pre-registered 12-16 17:05 KST)
 
 ## Motivation (LED-2)
 - The policy learned which operator removes which failure, and acceptance rose, but full success did not.
