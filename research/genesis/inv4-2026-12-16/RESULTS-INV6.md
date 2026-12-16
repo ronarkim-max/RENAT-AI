@@ -1,4 +1,4 @@
-# INV-6 results (12-16 19:45 KST): own proposer + execution-aware verifier solves 22/30 unseen behaviours. Both criteria pass
+# INV-6 results (12-16 19:40 KST): own proposer + execution-aware verifier solves 22/30 unseen behaviours. Both criteria pass
 
 Strict 30 unseen behaviour combinations, budget 100 simulations, the same machine and run:
 
