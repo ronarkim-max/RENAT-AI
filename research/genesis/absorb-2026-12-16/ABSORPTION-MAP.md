@@ -89,3 +89,27 @@ Each line: what exists → what we take or decline → the measured or planned R
     verified by a render.
   - Compared at an equal render budget against RC and random structural mutation (RCS), and judged by both MSS and
     JTFS, so that a gain on one metric alone does not count.
+
+## 12-16 16:20: creative-language grounding (directive 15:41 §3). EMB is not continued with embedding variants
+- **Measured failure (EMB-G):** a frozen LM's text space does not carry what a word does to a work.
+  - 먹먹하게 → darker is grounded in a sensory change, not in co-occurrence.
+  - The few-shot read-out (job 7-0007, 87 phrases × 11 passes of ~600 tokens on a CPU-offloaded Gemma) runs past its
+    90 min limit. It is abandoned for cost, and that layer/read-out line is closed per the directive.
+- **Human grounding data that already exists (word → measured transformation):**
+  - SocialFX (Zheng, Seetharaman, Pardo): 4,297 terms from 1,233 people, mapped to EQ, reverb and compression
+    settings, listened before and after.
+  - SAFE (De Man et al.) and Audealize (Interactive Audio Lab): Audealize includes an API with crowd-sourced
+    word→EQ/reverb maps.
+  - Analyses show words cluster into general vs effect-specific terms, with strong feature–descriptor correlations.
+- **Open-vocabulary bridge already built:** Text2FX (arXiv 2409.18847) optimises effect parameters through CLAP
+  text–audio similarity, without a closed vocabulary.
+  - A 2025 study (arXiv 2510.14249) tests whether CLAP-type embeddings encode SocialFX timbre semantics.
+- **What RENAT needs beyond these:** meaning that depends on the work and the intent, plus Korean and other languages,
+  and the same grounding for motion, light, form and laws, not just audio effects.
+- **Direction:** learn concept meaning as an operator, i.e. the change it causes in RENAT's own sensory and behaviour
+  descriptors, across media. This uses the human word→transformation data where licensed, the law domain's behaviour
+  categories, and the user's own corrections in Table sessions.
+  - Language enters through a multilingual encoder only as an index into these grounded operators, not as the meaning
+    itself.
+  - First step: check the SocialFX, SAFE and Audealize licences and data availability. Nothing has been downloaded;
+    each download needs approval.
