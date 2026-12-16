@@ -27,3 +27,24 @@ Prereg: `PREREG-CREATE4.md` (20:58). Code: `scripts/create/music4.py` and `piece
 - **Targets (pre-registered):**
   - (a) CREATE-4 preferred in at least 5 of 6 pairs;
   - (b) mean quality ≥ 3 **and** interest ≥ 3. (b) is the real bar.
+
+## ACE-Step 1.5 2B turbo as a quality reference: first local outputs (23:43–23:48, offline, PC GTX 1660 SUPER)
+- **Run:** fp16 (Turing; the code chose float16 although torch reports bf16 "supported"), DiT + text encoder + VAE
+  offloaded to CPU between stages, no LM.
+  - **About 66 s per 60 s piece** (RTF ≈ 1.1 on this GPU); VRAM peak 4.7–4.9 GB; initialisation 9.5 s.
+  - 4 of 6 prompts succeeded. a5 and a6 ran out of CUDA memory (another process held VRAM) and are queued again as
+    job 8-0042, which waits for 5 GB free.
+- **Exploratory, post-hoc measurements** (not pre-registered; they describe what differs and do not judge quality).
+  Data: `proxy-occupancy-dynamics.json`.
+
+  | | spectral occupancy (share of bins within 30 dB of the frame peak, ≤ 10 kHz) | frame-level dynamics (p95 − p10, dB) |
+  |---|---|---|
+  | ACE a1–a4 | 0.06 / 0.17 / 0.10 / 0.12 | 15 / 28 / 48 / 52 |
+  | CREATE-4 s31–s36 | 0.14–0.19 | 8–17 |
+  | CREATE-3 v3e r22–r27 | 0.15–0.53 | 5–19 |
+
+  - The spectrograms (ACE a2 and a3 vs CREATE-4 s32) show clean transients separated by space, sparse spectra and a
+    clear section change in ACE.
+  - CREATE-4 fills the whole band all the time.
+  - **A hypothesis for CREATE-5, to be pre-registered:** spectral sparsity and transient/sustain contrast are what is
+    missing, beyond the "raw waveform" fix. The listener decides.
