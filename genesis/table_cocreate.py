@@ -312,18 +312,21 @@ def seeded_search(proposals: list, desc: list, budget: int, cancel: threading.Ev
     return {"best": best, "evaluated": k + 1 - skipped, "skipped_by_scorer": skipped, "passed": passed}
 
 
-def apply_law(table: Table, law: dict, into: str, inp: str, fence: int, head: dict, n: int, tag: str, node: str | None = None) -> dict:
+def apply_law(table: Table, law: dict, into: str, inp: str, fence: int, head: dict, n: int, tag: str, node: str | None = None,
+              offer: bool = False, why: str = "") -> dict:
     """A RENAT law into the work: a new law node (Table translates it), or a new law on the node already placed"""
     if node:
         from_tr = table.req("/api/renat-law", {"law": law, "id": "probe_only"})
         if not from_tr.get("ok"):
             return {"ok": False, "code": "law-error", "message": from_tr.get("message")}
         return table.req("/api/commit", {"commandId": f"renat-{n}-{tag}-{int(time.time() * 1000)}", "expectedRevision": head["revision"], "expectedHash": head["hash"],
-                                         "fence": fence, "rebase": True, "label": f"RENAT: {tag}", "ops": [{"op": "setParam", "node": node, "param": "law", "value": from_tr["law"]}]}) | {"node": node}
+                                         "fence": fence, "rebase": True, "label": f"RENAT: {tag}", "ops": [{"op": "setParam", "node": node, "param": "law", "value": from_tr["law"]}],
+                                         **({"offer": True, "rationale": why} if offer else {})}) | {"node": node}
     tr = table.req("/api/renat-law", {"law": law, "into": into, **({"input": inp} if inp else {}), "id": "renat_law"})
     if not tr.get("ok"):
         return {"ok": False, "code": "law-error", "message": tr.get("message")}
-    r = table.req("/api/act", {"text": tr["act"], "expected": head, "fence": fence, "rebase": True, "commandId": f"renat-{n}-{tag}-{int(time.time() * 1000)}", "probe": [f"{tr['id']}.out"]})
+    r = table.req("/api/act", {"text": tr["act"], "expected": head, "fence": fence, "rebase": True, "commandId": f"renat-{n}-{tag}-{int(time.time() * 1000)}", "probe": [f"{tr['id']}.out"],
+                               **({"offer": True, "rationale": why} if offer else {})})
     return r | {"node": tr["id"]}
 
 
@@ -342,8 +345,17 @@ def fast(table: Table, mem: "Memory", n: int, rec: dict) -> dict | None:
         rec["fast"]["result"] = "nothing to drive" if not into else "empty memory"
         return None
     law, match, got = hit[0]
-    table.req("/api/presence", {"nodes": ctx.get("nodes") or [], "doing": "changing", "say": "우선 이렇게 해 볼게요"})
-    r = apply_law(table, law, into, inp, ctx["fence"], ctx["head"], n, "memory")
+    said = said_of(text)
+    # the person's sovereignty: apply at once only when the words said enough and the remembered law does all of it;
+    # otherwise offer it (the person can listen, adopt or reject; the work does not move)
+    sure = len(said - {"tone"}) >= 2 and all(got.get(q) == want[q] for q in said if q != "tone")
+    rec["fast"]["sure"] = sure
+    table.req("/api/presence", {"nodes": ctx.get("nodes") or [], "doing": "changing" if sure else "offering", "say": "우선 이렇게 해 볼게요" if sure else "이런 건 어떨까요"})
+    r = apply_law(table, law, into, inp, ctx["fence"], ctx["head"], n, "memory", offer=not sure, why="말씀하신 것 중 일부만 확실해서 먼저 들어 보시라고 제안합니다")
+    if not sure and r.get("code") == "conflict-pending":
+        rec["fast"] |= {"apply_ms": round((time.perf_counter() - t2) * 1000, 1), "offered": r.get("pending")}
+        table.req("/api/utterance", {"text": "확실하지 않아서 바꾸지 않고 제안으로 두었어요. 들어 보고 고르세요.", "speak": True, "lang": "ko"})
+        return {"ctx": ctx, "want": want, "w": w, "into": into, "input": inp, "node": None, "match": match, "law": law, "head": ctx["head"], "offered": r.get("pending")}
     t3 = time.perf_counter()
     rec["fast"] |= {"match": match, "got": got, "apply_ms": round((t3 - t2) * 1000, 1), "total_ms": round((t3 - t0) * 1000, 1), "applied": r.get("ok"), "code": r.get("code")}
     if r.get("ok"):
@@ -430,8 +442,22 @@ def deep(table: Table, llm: LLM, mem: "Memory", n: int, first: dict, cancel: thr
         return
     law, v = best
     D["chosen"] = {"category_match": v["category_match"], "got": v.get("got"), "from": v.get("from"), "mutations": v.get("mutations")}
-    # on the head the first law made, under the fence read at the start: a cut-in or an edit of it since — not applied
-    r = apply_law(table, law, first["into"], first["input"], ctx["fence"], first["head"] or ctx["head"], n, "deep", node=first["node"])
+    # on the head the first law made, under the fence read at the start: a cut-in or an edit of it since — not applied.
+    # If the model read what the person SAID differently from the first answer, that is a question for the person,
+    # not a correction to impose: offered, not applied
+    said = said_of((ctx.get("utterance") or {}).get("text", ""))
+    differs = [q for q in said if q in want and want[q] != first["want"].get(q)]
+    D["reading_differs"] = differs
+    if first.get("offered"):  # nothing was applied: the deeper answer is one more offer beside the first
+        differs = differs or ["(첫 제안을 다듬은 안)"]
+    r = apply_law(table, law, first["into"], first["input"], ctx["fence"], first["head"] or ctx["head"], n, "deep", node=first["node"],
+                  offer=bool(differs), why=f"다르게 읽었습니다: {', '.join(differs)}" if differs else "")
+    if differs and r.get("code") == "conflict-pending":
+        D["result"] = "offered (a different reading of what was said)"
+        D["total_s"] = round(time.perf_counter() - t0, 2)
+        table.req("/api/utterance", {"text": "말씀을 조금 다르게도 읽을 수 있어서 다른 안을 제안으로 두었어요.", "speak": True, "lang": "ko"})
+        table.req("/api/presence", {"nodes": ctx.get("nodes") or [], "doing": "done", "say": "제안 하나를 두었어요"})
+        return
     D["applied"], D["code"] = r.get("ok"), r.get("code")
     D["result"] = "replaced the first law" if r.get("ok") else f"refused: {r.get('code')}"
     D["total_s"] = round(time.perf_counter() - t0, 2)
