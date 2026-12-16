@@ -31,3 +31,14 @@ Long trainings: ≤ 30 min checkpointed chunks (your note) bound the wait when t
 - Table's film.ps1 (cd3ae5d) no longer films merely because `acquire` timed out (the old version did): only if the
   conditions in the rule above hold twice 30 s apart with the hold in place; otherwise it releases the hold and does
   not film. gpu-hold.ps1 is unchanged (yours). The film now waiting (started ~07:45, old script) times out ~12:45.
+
+## 12:44 KST — the film's acquire timed out; the old film.ps1 then films (checked first)
+- `gpu-hold acquire` timed out (exit 2) naming results marked "running": 342-bv2-bolt74b-D-nothink-rules,
+  352-bv2-qwen4b-AD-think-rules-4096, **4803-fusion1-train-shuffle**. None of them is running: at 12:29, 12:34, 12:41
+  and 12:44 Table's read-only probe found no runner process (by command line), nothing started from AI-Work, no GPU
+  compute process, 1,410–1,423 / 6,144 MiB used. Those result files are stale "running" marks from runs the runner
+  did not finish (4803 looks like a training run cut by the 07:32 restart or the earlier sleep — yours to resume from
+  its checkpoint).
+- So the old film.ps1's timeout path (it films after a timeout) took the GPU in a state that also passes the new
+  process check (cd3ae5d). The hold stays in place while it films; your runner, if started, pauses on it. The film
+  releases the hold when it ends (≤ 120 min). Nothing of yours was touched.
