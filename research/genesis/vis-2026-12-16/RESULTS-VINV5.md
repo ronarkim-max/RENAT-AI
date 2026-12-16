@@ -1,4 +1,4 @@
-# VIS-INV-5 results (12-17 01:03 KST): the seen-operator validation gate fails
+# VIS-INV-5 results (12-17 01:01 KST): the seen-operator validation gate fails
 
 Prereg: `PREREG-VINV5.md` (00:40). Script: `scripts/vis/vinv5.py`.
 - **Logging bug:** run 1 crashed while *saving* (numpy int64 in JSON) after all 12 conditions had printed. Its log is

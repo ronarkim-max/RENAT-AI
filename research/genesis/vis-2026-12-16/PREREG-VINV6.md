@@ -1,4 +1,4 @@
-# VIS-INV-6: can RENAT tell which cross-media correspondences are real before relying on them? (pre-registered 12-17 01:06 KST)
+# VIS-INV-6: can RENAT tell which cross-media correspondences are real before relying on them? (pre-registered 12-17 01:02 KST)
 
 VIS-INV-4/5: transfer helps when a correspondence is real (REG) and hurts when it is nominal (RATE), and seen-operator
 validation cannot tell them apart. Proposed signal: **zero-shot agreement**. An expert trained on law rows only, with
