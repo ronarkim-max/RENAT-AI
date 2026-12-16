@@ -19,3 +19,16 @@
 - Here the targets are independent random programs, so "experience" can only teach general skill, not task overlap. That is the realistic setting for creation, and one round at this scale is too small.
 - **Kept:** the trace capture and fine-tune path (53 s per round).
 - **Next round should store the search *outcomes*** (target sound → best program after CMA) as memory. Those are the hard-won solutions; ~15 % of all intermediate renders is mostly noise around them. Run it when there is real creative demand (user targets), not as another synthetic round.
+
+## Contamination audit (12-16 ~14:30): SELF-1 training data was partly mislabelled; data and m3 quarantined
+- **Cause:** traces stored `Compiled.program(x)`, which before the 12-16 fix skipped the slider clamp and rounded to
+  4 decimals. The stored features belong to the sound actually rendered (the slider version), so some pairs are wrong.
+- **Audit** (`scripts/syn/trace_audit.py`, 400 random pairs per file): each stored program was re-rendered and its
+  features compared with the stored ones (mean absolute difference).
+  - Noise baseline: the same program rendered twice and stored as float16 has a median of 0.0012 and is never above 0.05.
+  - trace10: 29.5% of pairs above 0.05 and 9.8% above 0.2.
+  - trace11: 31.3% above 0.05 and 14.3% above 0.2.
+- **Consequence:** about 30% of the 4,471 hindsight pairs are noticeably mislabelled. The SELF-1 verdict ("rejected")
+  is therefore not a clean test of hindsight learning; it is recorded as **inconclusive because of contaminated data**.
+- `trace10/11` and `m3` are marked `QUARANTINED` and are not reused. Any new hindsight data must be regenerated with the
+  fixed `syn2.py` and must pass this audit (at most 1% of pairs above 0.05).
