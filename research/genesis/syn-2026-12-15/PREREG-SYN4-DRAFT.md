@@ -45,3 +45,6 @@
   localisation comes from the observed residual, not from a structural prior.
   - Only if A passes is stage B (the search comparison above) run.
 - **Smoke test** (200 pairs, trained and tested on the same pairs; a code check, not evidence): top-1 0.56 vs uniform 0.28.
+- **Amendment before any pair data existed (~15:00):** pair generation costs about 0.5 s per pair, because each new
+  structure needs a Faust compile. The data are therefore ep1–ep2 (3 k pairs each) for training and ep3 (3 k, seed
+  903) held out, instead of 3×5 k + 5 k. Criteria unchanged.
