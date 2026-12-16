@@ -180,3 +180,66 @@ Each line: what exists → what we take or decline → the measured or planned R
   2. A teacher for RENAT's own material and arrangement networks (distillation of features or latents). It would not
      be a permanent route for the work itself.
 - Nothing has been downloaded.
+
+## 12-16 22:30: the 22:02 directive (absorb creative intelligence itself), first map and concrete next experiments
+Facts below are from the cited primary pages (fetched 22:10–22:25). Nothing beyond ACE-Step has been downloaded.
+
+### Music (directive §2, §6)
+- **ACE-Step 1.5** (arXiv 2602.00744; MIT).
+  - **The split it learned:** an LM (Qwen3-based, 0.6–4B) acts as a "composer agent". It writes a structured song
+    blueprint (metadata, duration, lyrics, captions, chain-of-thought) and 5 Hz semantic tokens. A DiT (2B, VAE
+    latent) is the acoustic renderer.
+  - Distillation takes the DiT from 50 to 4–8 steps.
+  - The data, as described: 27 M tracks annotated, filtered by reward models.
+  - **What RENAT can absorb:**
+    - (a) **the blueprint level:** form and arrangement plans are explicit and editable, which matches RENAT's Act/form
+      layer;
+    - (b) **DiT conditioning on reference audio and repaint/extract:** a teacher for timbre and production;
+    - (c) **its latents as a perceptual target:** align RENAT's sound space to the ACE VAE or DiT features.
+  - The approved scope is evaluation only; distillation will be decided separately.
+- **Symbolic music models** (editable structure; a path to "reverse-design into an editable form"):
+  - EleutherAI **Aria** (code Apache-2.0; 1B LLaMA-3.2 arch; about 60 k h of piano transcriptions; weights licence to
+    check);
+  - **MIDI-LLM** (Llama-3.2 Community licence; AMT tokens);
+  - **Anticipatory Music Transformer** (Apache-2.0 tokenisation);
+  - **MIDI-RWKV** (infilling);
+  - **YuE2** (weights CC BY-NC: evaluation only).
+- **Reverse design of audio into editable structure:** stem separation plus transcription (for example Demucs, MIT;
+  Basic Pitch, Apache-2.0; licences to verify). ACE output → stems → notes → RENAT instruments and Act graph.
+  - This turns a teacher's finished audio into RENAT-editable structure, and makes it measurable how much of the
+    teacher's quality survives in RENAT's own rendering.
+
+### Cross-media transfer (directive §3; VIS-INV-1 B failed)
+- **Relational bottleneck / Abstractor** (Webb et al., Altabaa et al.): feed downstream reasoning only relations,
+  which gives faster learning and systematic generalisation of relational patterns. This fits RENAT exactly: what
+  should transfer is "periodic / regular / contrast / symmetry" as relations, not media features.
+- **Learning analogies by contrasting abstract relational structure** (LABC, Hill et al. 2019): the training scheme is
+  the key that makes abstract relations transfer to unfamiliar target domains.
+- **Planned test, VIS-INV-2:**
+  - Both media expose the *same relation tokens* (for example regularity, contrast, symmetry or stability, each
+    computed from the medium's own measurements). They share a relational trunk, with medium-specific part encoders
+    and decoders.
+  - Train on law plus visual with some relation-value combinations withheld in one medium, and test whether the other
+    medium's experience fills them.
+
+### Latent communication (directive §5)
+- **Cache-to-Cache** (ICLR 2026; github thu-nics/C2C, licence to check): fuse a sharer's KV cache into a receiver.
+  Reported +3–5 points over text and about 2× lower latency.
+- **Latent Cache Flow** (arXiv 2605.22863, CC BY 4.0 paper): compressed cache transfer across differing contexts.
+- **vec2vec** (NeurIPS 2025): unsupervised translation between embedding spaces (the strong Platonic representation
+  hypothesis). This is a route to translating the receiver's own space without paired data.
+- **Implication for LAT-1:** LAT-1a's failure was a fitting set limited to two phrasings (an adapter on frozen
+  read-outs). C2C-style *trained fusion inside the receiver* is the next fair test. RENAT's receiver is small, so the
+  fusion adapter can be co-trained.
+
+### Program synthesis / law inverse design (directive §4)
+- **Execution-guided neural program synthesis** (ExeDec, LambdaBeam/AbstractBeam): decompose in *execution space*,
+  so the network predicts intermediate behaviours rather than whole programs. This outperforms test-time fine-tuning
+  on compositional generalisation in ARC (Ouellette 2025).
+- **Library learning** (DreamCoder, LILO with Stitch compression): RENAT's 1,061 parts are a fixed library; learned
+  abstractions from solved wishes are the missing loop.
+- **Planned test, INV-9 (execution-guided):** the network proposes the *first part* and observes its simulated
+  behaviour, then proposes the second conditioned on that behaviour (two-step execution decomposition). Tested on
+  unseen combinations, where INV-4/6 stalled.
+- **Rule kept:** a gain from Table's verifier or from search alone is not counted as network intelligence. INV-8
+  (RENAT's own forward model) and INV-9 are network-side.
