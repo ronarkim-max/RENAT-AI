@@ -82,7 +82,10 @@ class Compiled:
         self.R.n += 1
         try:
             self.setx(x); self.R.eng.render(S.DUR); a = self.R.eng.get_audio().astype(np.float64)
-            return a if np.isfinite(a).all() else None
+            a = a if np.isfinite(a).all() else None
+            if TRACE.prefix:
+                TRACE.add(self.program(x), a)
+            return a
         except Exception:  # noqa: BLE001
             return None
 
@@ -116,6 +119,33 @@ def cma_on(R, tgt, prog, deadline, best):
         if len(F) == len(X):
             es.tell(X, F)
     return best
+
+
+class Trace:
+    """SOAR/CodeIt-style hindsight: every rendered (program, sound) pair is a correct example for its own sound.
+    Kept (subsampled) as training data near the real target distribution (env SYN_TRACE=<prefix>)."""
+    def __init__(self, prefix, keep=0.15):
+        self.prefix, self.keep, self.rows, self.mels = prefix, keep, [], []
+
+    def add(self, prog, a):
+        if self.prefix and a is not None and random.random() < self.keep and np.isfinite(a).all() and np.sqrt(np.mean(a ** 2)) > 1e-3:
+            import gen as G
+            self.rows.append({"expr": prog[0], "width": prog[1], "ok": True, "k": len(self.mels)}); self.mels.append(G.features(a).astype(np.float16))
+
+    def flush(self):
+        if self.prefix and self.mels:
+            with open(self.prefix + ".jsonl", "w") as f:
+                for r in self.rows:
+                    f.write(json.dumps(r) + "\n")
+            np.save(self.prefix + ".npy", np.stack(self.mels))
+
+
+TRACE = Trace(os.environ.get("SYN_TRACE"))
+
+
+class TracingRenderer(S.Renderer):
+    def __call__(self, expr, width):
+        a = super().__call__(expr, width); TRACE.add((S.tuple_(expr), width), a); return a
 
 
 def run_target(R, SP, t, arms, secs):
@@ -153,7 +183,7 @@ def run_target(R, SP, t, arms, secs):
 
 
 def main(md, tp, out, first, count, secs, arms):
-    R = S.Renderer(); SP = S.Space(md) if any(a != "evoT" for a in arms) else None
+    R = TracingRenderer(); SP = S.Space(md) if any(a != "evoT" for a in arms) else None
     T = [json.loads(l) for l in open(tp)]; T = [t for t in T if t["ok"]][first:first + count]
     res = json.loads(Path(out).read_text())["items"] if Path(out).exists() else []
     done = {r["i"] for r in res}
@@ -162,7 +192,7 @@ def main(md, tp, out, first, count, secs, arms):
             continue
         row = run_target(R, SP, t, arms, secs); res.append(row)
         print(json.dumps({k: v for k, v in row.items() if not k.endswith("_prog")}), flush=True)
-        Path(out).write_text(json.dumps({"arms": arms, "seconds": secs, "items": res}))
+        Path(out).write_text(json.dumps({"arms": arms, "seconds": secs, "items": res})); TRACE.flush()
 
 
 if __name__ == "__main__":
