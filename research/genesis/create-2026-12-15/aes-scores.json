@@ -1,0 +1,110 @@
+{
+ "var/create/p2/naive.wav": {
+  "CE": 2.645,
+  "CU": 6.029,
+  "PC": 2.077,
+  "PQ": 6.578
+ },
+ "var/create/p3/naive.wav": {
+  "CE": 2.346,
+  "CU": 5.206,
+  "PC": 1.839,
+  "PQ": 5.828
+ },
+ "var/create/p4/naive.wav": {
+  "CE": 2.561,
+  "CU": 6.074,
+  "PC": 2.129,
+  "PQ": 6.393
+ },
+ "var/create/p5/naive.wav": {
+  "CE": 2.738,
+  "CU": 6.576,
+  "PC": 1.907,
+  "PQ": 7.141
+ },
+ "var/create/p6/naive.wav": {
+  "CE": 1.859,
+  "CU": 5.176,
+  "PC": 1.698,
+  "PQ": 6.451
+ },
+ "var/create/p7/naive.wav": {
+  "CE": 2.539,
+  "CU": 5.968,
+  "PC": 1.973,
+  "PQ": 6.797
+ },
+ "var/create/p2/v2.wav": {
+  "CE": 3.104,
+  "CU": 7.131,
+  "PC": 2.04,
+  "PQ": 7.435
+ },
+ "var/create/p3/v3.wav": {
+  "CE": 2.632,
+  "CU": 6.22,
+  "PC": 1.907,
+  "PQ": 6.601
+ },
+ "var/create/p4/v2.wav": {
+  "CE": 2.909,
+  "CU": 7.103,
+  "PC": 1.974,
+  "PQ": 7.629
+ },
+ "var/create/p5/v1.wav": {
+  "CE": 2.934,
+  "CU": 6.694,
+  "PC": 1.988,
+  "PQ": 7.289
+ },
+ "var/create/p6/v3.wav": {
+  "CE": 2.057,
+  "CU": 5.833,
+  "PC": 1.865,
+  "PQ": 6.752
+ },
+ "var/create/p7/v2.wav": {
+  "CE": 2.757,
+  "CU": 6.869,
+  "PC": 1.985,
+  "PQ": 7.419
+ },
+ "var/create/q12/final.wav": {
+  "CE": 2.568,
+  "CU": 5.52,
+  "PC": 2.511,
+  "PQ": 5.734
+ },
+ "var/create/q13/final.wav": {
+  "CE": 2.712,
+  "CU": 5.684,
+  "PC": 3.084,
+  "PQ": 4.954
+ },
+ "var/create/q14/final.wav": {
+  "CE": 3.247,
+  "CU": 7.273,
+  "PC": 2.262,
+  "PQ": 7.703
+ },
+ "var/create/q15/final.wav": {
+  "CE": 3.163,
+  "CU": 6.702,
+  "PC": 2.109,
+  "PQ": 7.161
+ },
+ "var/create/q16/final.wav": {
+  "CE": 3.519,
+  "CU": 7.508,
+  "PC": 2.585,
+  "PQ": 7.993
+ },
+ "var/create/q17/final.wav": {
+  "CE": 2.785,
+  "CU": 5.421,
+  "PC": 3.054,
+  "PQ": 5.705
+ }
+}

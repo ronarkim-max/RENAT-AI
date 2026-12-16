@@ -1,0 +1,35 @@
+# Items approved 2026-12-16 13:02 KST: version, source, licence, scope, hash
+
+Nothing beyond these four items was downloaded or installed.
+
+## 1. Kymatio (JTFS), sandbox only
+- PyPI `kymatio==0.3.0` was tried first (wheel sha256 `e517113bc98a52795144eb80549f0686ee8a57dbbd9839b935f10dbceba0ec6b`).
+  It has **no JTFS**, and `kymatio.numpy` fails to import with current scipy (`sph_harm` was removed).
+- Replaced by a source install of GitHub `kymatio/kymatio` main, commit `50d7461db6111eb4b20d32e670a5556d4da6134f`
+  (2026-06-09), BSD-3-Clause, `pip install --no-deps .`. Dependencies were already present; nothing else was installed.
+  `TimeFrequencyScatteringNumPy` works.
+- Cost: on CPU, 4.4 s for a 2 s clip at 16 kHz with the light configuration in `scripts/syn/jtfs_eval.py`. That is too slow
+  to use inside search, so it serves as an independent final check only.
+- Alternatives found, not installed: WaveSpin (OverLordGoldDragon, `dafx2022-jtfs` branch) and jtfs-gpu (cyrusvahidi).
+  The Kymatio torch backend on the PC GPU would be the first path to try if JTFS is ever needed inside a loop.
+
+## 2. `scripts/pc/text_embed.py`, PC runner
+- Runs locally with the existing Gemma-4 snapshot `MODEL:gemma4-hf`, revision `4ecc2ba63bcac23ba4a767fc87025b1450f84c9c`.
+  It downloads nothing.
+- Added to `$AllowedPyScripts` in the PC `runner.ps1` with the approval comment. Backup: `jobs-held/runner.ps1.bak-20261216b`.
+- Input `var/emb/phrases.json` holds 87 phrases from the EMB fixtures. Output is a float16 npz.
+- Status: the job is queued as `7-0002`, but **not run**. The runner is down; see F-043.
+
+## 3. Audiobox Aesthetics (Meta, CC-BY-4.0), independent evaluation only
+- Code is vendored in `third_party/audiobox_aesthetics` (12-12 commit 444a2af).
+- Checkpoint: the existing copy from 12-12 (`D:\renat-models\aes\checkpoint.pt`, 415,520,834 bytes) was reused.
+  No new download was made.
+- Sandbox copy sha256: `a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32`. It came from the runner fetch
+  under the allowlisted prefix `https://huggingface.co/facebook/audiobox-aesthetics/`.
+- Use: an observation channel only. It is never an objective or a reward. A1 (12-12) found that it hears defects but
+  rates a boring control highest.
+
+## 4. Korean streaming Zipformer int8 ONNX, not downloaded yet
+- The user directive says not to build a separate ASR, and to compare against Table's sherpa-onnx and SenseVoice. That
+  Table implementation is not in any pushed Table branch or PR head as of 13:30. The download waits until it is located,
+  so that only the model Table actually needs comes down.
