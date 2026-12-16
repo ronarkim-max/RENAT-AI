@@ -9,6 +9,7 @@ program search inside it.
   train:  python3 scripts/syn/model.py train <out_dir> <shard_prefix>...   (shards = gen.py outputs)
 """
 import json
+import os
 import math
 import sys
 import time
@@ -130,10 +131,17 @@ def train(out, prefixes, epochs=12, bs=128, seed=0):
     X = np.concatenate([arrs[p] for p in prefixes])  # float16 kept: 45 k rows as float32 would be ~4 GB (OOM 12-16)
     sub = X[np.random.default_rng(1).choice(len(X), min(2000, len(X)), replace=False)].astype(np.float32)
     mu, sd = float(sub.mean()), float(sub.std()); del arrs
+    init = os.environ.get("SYN_INIT")  # fine-tune from an earlier model: keep its normalisation
+    if init:
+        im = json.loads(Path(init, "meta.json").read_text()); mu, sd = im["mu"], im["sd"]
     trees = [flatten(r["expr"], r["width"]) for r in rows]
     n = len(rows); nv = max(256, n // 20); perm = np.random.permutation(n); va, tr = perm[:nv], perm[nv:]
-    net = Joint(); opt = torch.optim.AdamW(net.parameters(), 1e-3, weight_decay=1e-4); log = []; t0 = time.time()
-    steps = epochs * (len(tr) // bs); sched = torch.optim.lr_scheduler.OneCycleLR(opt, 1e-3, total_steps=steps)
+    net = Joint()
+    if init:
+        net.load_state_dict(torch.load(Path(init) / "net.pt"))
+    lr = float(os.environ.get("SYN_LR", "1e-3"))
+    opt = torch.optim.AdamW(net.parameters(), lr, weight_decay=1e-4); log = []; t0 = time.time()
+    steps = epochs * (len(tr) // bs) + 10; sched = torch.optim.lr_scheduler.OneCycleLR(opt, lr, total_steps=steps)
 
     def step(b, train_=True):
         m = torch.tensor((X[b].astype(np.float32) - mu) / sd); B = batch_trees([trees[i] for i in b])
@@ -177,5 +185,5 @@ def train(out, prefixes, epochs=12, bs=128, seed=0):
 
 
 if __name__ == "__main__" and sys.argv[1] == "train":
-    torch.set_num_threads(int(__import__("os").environ.get("SYN_THREADS", "1")))
-    train(sys.argv[2], sys.argv[3:])
+    torch.set_num_threads(int(os.environ.get("SYN_THREADS", "1")))
+    train(sys.argv[2], sys.argv[3:], epochs=int(os.environ.get("SYN_EPOCHS", "12")))
