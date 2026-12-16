@@ -1,4 +1,4 @@
-# LED-3 results (12-16 17:39 KST): the symbolic structure → behaviour surrogate does not predict the behaviour that matters; **rejected**
+# LED-3 results (12-16 17:38 KST): the symbolic structure → behaviour surrogate does not predict the behaviour that matters; **rejected**
 
 - **Surrogate:** 209 k-parameter MLP over 540 symbolic features. Trained on 86 k simulated laws and edits; 22 k on
   held-out skeletons.
