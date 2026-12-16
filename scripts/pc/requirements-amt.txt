@@ -1,0 +1,7 @@
+# Anticipatory Music Transformer evaluation venv (approval 2026-12-17 08:45). Separate torch; nothing shared.
+torch==2.7.1+cu128
+transformers==4.46.3
+safetensors
+mido==1.3.3
+numpy<2.3
+tqdm
