@@ -1,4 +1,4 @@
-# VIS-INV-1: inverse design in a second medium, and transfer from the law medium (pre-registered 12-16 20:15 KST)
+# VIS-INV-1: inverse design in a second medium, and transfer from the law medium (pre-registered 12-16 20:04 KST)
 
 User directive 18:25 §3 and §6: unseen structures, cross-media transfer, and media beyond audio.
 
