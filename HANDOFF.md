@@ -834,3 +834,23 @@
     pages 4/5 are answered (none as of 04:50).
 - **INV-13 (categorical behaviour planning) rejected,** worse on unseen (13 vs 32). The law line stays paused; the
   next design must plan in a continuous descriptor space.
+
+## 11-zn. 12-17 07:16–07:42 KST
+- **User 07:16:** approved downloading the official Demucs and Basic Pitch code and weights, isolated envs and local
+  offline evaluation. The rights to code, weights, training data and outputs are recorded separately; product
+  integration and distillation remain separate decisions. Directives: reverse design and absorption across all media,
+  cross-media fusion, fundamental quality.
+- **Running pipeline:**
+  - rev-venv: demucs 4.1.0 and basic-pitch 0.4.0 (ONNX).
+  - Demucs HF weights load via a custom sidecar loader. Hashes are in APPROVED-ITEMS §8 addendum.
+  - resampy needs a pkg_resources shim.
+- **REV-1 A** (calibration on bit-identical regenerated CREATE-5 truth):
+  - note F1 is 0.144 (0.173 with a +30 ms shift);
+  - only bass→ground is reliable.
+- **REV-1 B:** ACE reconstruction identification was 2/6, so it is **NOT MET** (F-045). The random-instrument
+  control got 3/6.
+- **Listening:** pages 4 and 5 are still unanswered at 07:35; pages 6 and 7 are held.
+- **Next:**
+  - timbre inversion: search RENAT synth params per stem in the learned space;
+  - a structure-only identification test (chroma/onset);
+  - item-by-item approval requests for the next external assets (see REVERSE-DESIGN-MAP).

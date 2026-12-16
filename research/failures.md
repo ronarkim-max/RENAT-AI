@@ -113,3 +113,16 @@
 - **Rule from now on:** model-versus-model law claims use at least 3 training seeds and several search seeds.
   Re-check the INV-6 vs INV-4 margin that way.
 - Record: `inv4-2026-12-16/RESULTS-INV7.md`.
+
+## F-045 (12-17 07:40) REV-1 B: ACE pieces not re-identifiable from their reconstruction
+- **Prereg:** the RENAT reconstruction (Demucs stems, Basic Pitch notes, RENAT instruments) of each ACE piece is closer to
+  its own original than to every other ACE piece, in ≥5/6.
+- **Result:** 2/6. The random-instrument control got 3/6. An unrelated CREATE-5 piece is as close to the originals as
+  the reconstructions are.
+- **Cause (supported by REV-1 A):**
+  - transcription recovers only about 1 in 7 notes even on RENAT's own audio (F1 0.144);
+  - RENAT's instrument pool cannot reach ACE timbres (most roles became pad or bell).
+- **Rule:**
+  - do not stack a reconstruction claim on a transcription channel that has not been calibrated on the target timbre class;
+  - test structure (notes/onsets) and timbre separately.
+- Record: RENAT-AI `research/genesis/rev-2026-12-17/RESULTS-REV1.md`.
