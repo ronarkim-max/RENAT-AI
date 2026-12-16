@@ -1,4 +1,4 @@
-# CREATE critique v2: judge a piece against its own form and intent, not against one convention (pre-registered 12-16 19:05 KST)
+# CREATE critique v2: judge a piece against its own form and intent, not against one convention (pre-registered 12-16 18:57 KST)
 
 User directive 18:25 §5: Claude-designed frames and critique rules must not limit diversity or impose one aesthetic.
 Critique changes must be kept apart from earlier evaluations, with criteria stated beforehand.
