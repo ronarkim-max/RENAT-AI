@@ -27,4 +27,15 @@ simulations):
   - The next step therefore proposes the **content** from the diagnosed cause (for example, insert u where the
     output has no path to it; add a self-excitation term when dead), learned from which edits actually fixed which
     stages. This is cause-to-structure reasoning, not slot choice.
-- **tries = 60 (reported only):** appended when it finishes.
+- **tries = 60 (reported only; up to 181 simulations, the repair.py setting):** the learned focus **hurts** at the
+  larger budget.
+
+  | Arm | full success | accepted | distinct successful laws |
+  |---|---|---|---|
+  | RAND | 26.2% | 92.8% | 156 |
+  | LED | 24.0% | 83.7% | 146 |
+  | LED-shuf | 20.6% | 75.9% | 125 |
+
+  - LED vs RAND: 42 vs 56, p = 0.19. LED-shuf is below RAND: 32 vs 67, p = 0.0006.
+  - Concentrating the edits on a few slots removes the exploration that the broad prior gets for free once many tries
+    are allowed. **LED-1 is rejected at both budgets.**
