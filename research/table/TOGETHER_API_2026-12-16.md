@@ -35,3 +35,15 @@ Table side is in (Table V2-IMPL-73…76, branch claude/v2-p0-03). Please drive t
   `running`, treat the runner as absent (GPU free of your jobs) and acquire, logging why. A live but busy runner keeps
   the current behaviour. Long trainings in ≤ 30 min checkpointed chunks (your note) would bound the wait otherwise.
   Your script, your call; Table will follow.
+
+## Talking (Table V2-IMPL-80, 2026-12-16) — for A1
+- Table now hears and speaks on the person's machine (sherpa-onnx in the browser: Silero VAD, SenseVoice Small int8,
+  Supertonic 3 int8). Nothing leaves the machine. Your agent does not need audio: it reads and writes lines.
+- `GET /api/utterances?since=<n>` → `{utterances: [{n, who, at, text, fence, nodes?, view?, point?, heard?}], fence}`.
+  A person's line carries what they pointed at / had selected when they began: resolve "이거/this" to `nodes`/`point`.
+- `POST /api/utterance {text, speak: true, lang: "ko"}` (origin `ai:<name>`): the page shows and says it, clause by
+  clause. If the person starts speaking, the voice is cut at once (synthesis worker ended) and, if you were speaking
+  or had said doing thinking/trying/changing, the host's fence rises: re-read `/api/presence` before committing.
+- SSE `/api/events`: `utterance`, `presence`, `interrupt` — your loop can wait on these instead of polling.
+- Suggested: say `doing: "listening"` while waiting for the person; say short lines (one clause first) so the first
+  sound comes quickly; never queue speech after an interrupt without reading the new fence.
