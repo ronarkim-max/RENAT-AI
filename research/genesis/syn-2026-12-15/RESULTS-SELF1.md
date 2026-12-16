@@ -32,3 +32,21 @@
   is therefore not a clean test of hindsight learning; it is recorded as **inconclusive because of contaminated data**.
 - `trace10/11` and `m3` are marked `QUARANTINED` and are not reused. Any new hindsight data must be regenerated with the
   fixed `syn2.py` and must pass this audit (at most 1% of pairs above 0.05).
+
+## Scope audit of the `program()` bug across all data and evaluations (12-16 15:50, user directive 15:41)
+Only `scripts/syn/syn2.py` (`Compiled`) writes programs back from slider values. Every other path logs the program that
+the plain renderer actually rendered.
+
+| Data / record | Source of the logged program | Affected? |
+|---|---|---|
+| SYN-2 RC / RCS `_prog` | `Compiled.program` | **yes**: 10 / 3 of 100 do not reproduce; the verdict was re-checked on fresh renders and holds |
+| SYN-2 retr8 / evoT | plain renderer | no (0 / 100 mismatches) |
+| SELF-1 traces trace10/11 and m3 | `Compiled.program` | **yes**: ~30% of pairs; quarantined |
+| SYN-2 JTFS re-scoring | fresh renders of the logged programs | consistent with the logged program (measures that sound) |
+| SYN-3 pilot (first run) | `Compiled.program` | yes; discarded before scoring |
+| SYN-3 main | fixed code | no |
+| INV-3 library lib1 | `eval-m2-*.json` (SYN-1b, `search.py` BEST from plain renders) | no |
+| CREATE-2 pieces (library prior lib1) | lib1 | no |
+| SYN-1/1b, diag_fine, table_check | `search.py` / plain renderer | no |
+
+No other training set used `syn2.py` outputs.
