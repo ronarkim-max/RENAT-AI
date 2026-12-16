@@ -1,4 +1,4 @@
-# INV-11: library learning with the sleep phase (the proposer is retrained on the grown library) (pre-registered 12-17 00:14 KST)
+# INV-11: library learning with the sleep phase (the proposer is retrained on the grown library) (pre-registered 12-17 00:12 KST)
 
 INV-10 grew the library without retraining, and it hurt. DreamCoder's recognition model is retrained after each
 library update. INV-11 does exactly that, with the INV-4 recipe unchanged.
