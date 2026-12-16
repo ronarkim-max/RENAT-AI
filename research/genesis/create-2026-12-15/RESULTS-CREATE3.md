@@ -26,3 +26,9 @@ Six pieces (seeds 22–27, `var/create/r22`–`r27`; specs and decision logs in 
   the page.
 - **Not RENAT's yet, logged:** the cell-choice rule (spread), duck, pan, hall, and the role-fit rule. The concept and
   intent → region mapping still needs listener answers; both earlier listening databases are empty.
+- **Cause of r26's flat dynamics:** "air" is at level 1.0 in all three sections and has the highest gain after staging
+  (1.66). This constant layer sets the loudness: sections measure −19.35, −19.41 and −19.49 dB whatever the gamma
+  sharpening does (1.8 → 5.8).
+  - The fix belongs to the frame: revise should lower a role that is constant across sections, and the form archive
+    should not count such forms as contrasting.
+  - Not applied yet; it is an agent-frame change and is logged as such when made.
