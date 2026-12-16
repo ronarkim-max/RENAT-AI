@@ -42,6 +42,28 @@ def probe(out):
     Path(out).mkdir(parents=True, exist_ok=True); (Path(out) / "probe.json").write_text(json.dumps(rep, indent=1)); print(json.dumps({k: v for k, v in rep.items() if not k.endswith("_src")}, indent=1))
 
 
+def load_local(d):
+    """demucs 4.1 HF layout: <sig>.safetensors with class/init args in its metadata and the <sig>.json sidecar.
+    The installed demucs LocalRepo only scans .th files, so the model is built here from the sidecar, locally."""
+    import fractions
+    import inspect as _i
+    import importlib as _im
+    from safetensors.torch import load_file
+    sig = (d / "htdemucs.yaml").read_text().split("[")[1].split("]")[0].strip().strip("'\"")
+    meta = json.loads((d / f"{sig}.json").read_text())
+
+    def fx(o):
+        if isinstance(o, dict):
+            return fractions.Fraction(o["numerator"], o["denominator"]) if o.get("_type") == "fraction" else {k: fx(v) for k, v in o.items()}
+        if isinstance(o, list):
+            return [fx(v) for v in o]
+        return o
+    mod, cls = meta["klass"].rsplit(".", 1); klass = getattr(_im.import_module(mod), cls)
+    kw = fx(json.loads(meta["kwargs"])); ps = _i.signature(klass).parameters; kw = {k: v for k, v in kw.items() if k in ps}
+    model = klass(*json.loads(meta["args"]), **kw); missing = model.load_state_dict(load_file(str(d / f"{sig}.safetensors")), strict=True)
+    return model
+
+
 def run(weights, items, out):
     import numpy as np
     import soundfile as sf
@@ -50,7 +72,7 @@ def run(weights, items, out):
     from demucs.pretrained import get_model
     from basic_pitch.inference import predict
     from basic_pitch import ICASSP_2022_MODEL_PATH
-    t0 = time.time(); model = get_model(name="htdemucs", repo=Path(weights)); model.eval(); dev = "cuda" if torch.cuda.is_available() else "cpu"; model.to(dev)
+    t0 = time.time(); model = load_local(Path(weights)); model.eval(); dev = "cuda" if torch.cuda.is_available() else "cpu"; model.to(dev)
     rep = {"load_s": round(time.time() - t0, 1), "device": dev, "sources": list(model.sources), "items": []}
     for it in json.loads(Path(items).read_text(encoding="utf-8")):
         o = Path(out) / it["id"]; (o / "stems").mkdir(parents=True, exist_ok=True); r = {"id": it["id"]}
