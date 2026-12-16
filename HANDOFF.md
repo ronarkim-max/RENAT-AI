@@ -613,3 +613,25 @@
 - **Time-label correction:** the 12-16 report sent at about 14:00 used guessed clock times (14:25, 15:10, 15:20) that
   were later than the real time. All of that work was done between 13:02 and about 14:00. The labels are corrected in
   the documents.
+
+## 11-zb. 12-16 14:01–14:45 KST (directive at 14:01)
+- **PC runner fixed and restored** (`research/genesis/pc-ops/RUNNER-OWNERSHIP-2026-12-16.md`):
+  - exact ownership ledger (pid + start time);
+  - no name- or path-based killing;
+  - single-instance lock (90 s self-update hand-over, tested live);
+  - a foreign server on 8080 is refused, never killed;
+  - GPU-HOLD and `min_free_vram_mib` hold only GPU jobs.
+  - Verified in an isolated test root and live. Table's llama-servers (13:15, 14:06) were untouched, and Table's hold
+    from 14:19 to 14:23 was honoured.
+- **Gemma embeddings ran** (7-0003, 7-0005). **EMB-G rejected:** testB 0.127 vs 0.122. Mean, EOL and zero-shot
+  read-outs map only 35% of Korean sound-editing paraphrases to the right attribute. Few-shot (7-0006) is running.
+- **text_embed was missing the offline flags** and contacted the Hub kernels check; fixed. No new kernel was downloaded
+  today (the cache dates from 12-10).
+- **SELF-1 contamination:** about 30% of hindsight pairs were mislabelled. SELF-1 is now inconclusive; trace10/11 and
+  m3 are quarantined (`var/syn/trace1-QUARANTINED.NOTE`).
+- **ASR:** Table's stack is the base. The Korean Zipformers are KsponSpeech/AIHub-trained with no stated licence, so
+  they are not downloaded; a measurement plan is written.
+- **Coordination note to Table:** `emb-2026-12-16/TABLE-COORDINATION.md` asks for the AI-side trace of the 148 s turn.
+- **Absorption:** visual-program edit networks (Ganeshan et al.), AutoSynth, learned mutation operators. **SYN-4
+  (edit network on the Faust DSL) is the next pre-registration.**
+- **SYN-3 main** was restarted after a sandbox restart at about 14:08 (3 targets were done), via `var/syn/syn3b.sh` with nice.
