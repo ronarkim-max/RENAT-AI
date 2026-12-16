@@ -70,12 +70,24 @@ def msst(tgt, a):
     return d
 
 
+_SPEC_CACHE = {"id": None, "S": {}}
+
+
+def _spec_t(a, n):
+    """the target's spectra are reused across hundreds of candidates in one search (cache keyed by array identity)."""
+    if _SPEC_CACHE["id"] != id(a):
+        _SPEC_CACHE.update(id=id(a), S={})
+    if n not in _SPEC_CACHE["S"]:
+        _SPEC_CACHE["S"][n] = spec(a, n)
+    return _SPEC_CACHE["S"][n]
+
+
 def mss(a, b):
     if a is None or b is None:
         return 99.0
     d = 0.0
     for n in (256, 1024, 4096):
-        for w, (A, B) in zip((1.0, 0.5), zip(spec(a, n), spec(b, n))):
+        for w, (A, B) in zip((1.0, 0.5), zip(_spec_t(a, n), spec(b, n))):
             eps = 1e-3 * max(A.max(), B.max(), 1e-6)  # -60 dB floor relative to the louder: near-silent bins (e.g. a mono side) do not dominate
             d += w * (np.mean(np.abs(np.log(A + eps) - np.log(B + eps))) + np.linalg.norm(A - B) / (np.linalg.norm(A) + 1e-9))
     return float(d)
