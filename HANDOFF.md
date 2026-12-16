@@ -586,3 +586,18 @@
   - Fine-tune via `SYN_INIT` / `SYN_LR` / `SYN_EPOCHS`.
   - Never edit a running bash script (bash reads it incrementally); restart it instead.
 - 12:15 **SYN-2 main confirmed:** RC beats retr8 on 82/82 (p=4e-15) and evoT on 94/100. RCS (random structure moves) rejected. MSS target-spectra cache added.
+
+## 11-za. 12-16 13:55 KST (approvals 13:02)
+- Approvals recorded with version, source, licence and hash in `research/genesis/absorb-2026-12-16/APPROVED-ITEMS.md`.
+  - **Kymatio:** PyPI 0.3.0 has no JTFS, so the source install is main `50d7461` (BSD-3).
+  - **text_embed.py:** allowlisted on the PC and queued as 7-0002, but not run.
+  - **Audiobox:** the existing checkpoint was reused, sha256 `a4931a7a…`.
+  - **Zipformer:** waits for Table's sherpa-onnx code to be located.
+- **F-043:** the PC runner has been dead since 07:34 for an unknown reason. A foreign llama-server started at 13:09.
+  The runner was not restarted, because its startup sweep would kill that server. **User decision needed.**
+- **Audiobox observation of CREATE** (`create-2026-12-15/AES-OBSERVATION.md`): revised > naive on CE/CU/PQ in 6/6
+  pieces, which reflects the technical cleanup only. q13 and q17 score low PQ with high PC.
+- **SYN-3 (prereg `syn-2026-12-15/PREREG-SYN3.md`):** the distance takes 93% of search time (62.8 ms vs a 4.6 ms render).
+  - Arms: RC, RC32 (exact float32 distance, 2× faster) and RCT (34× cheaper screening tier).
+  - Running: pilot on test4 (20 targets), then main on test7 (seed 783, 106 valid targets), via `var/syn/syn3.sh`.
+- **JTFS re-scoring of SYN-2:** `var/syn/syn2-jtfs.json`, running, 35 of 100 done at 13:50.

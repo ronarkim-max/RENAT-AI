@@ -88,3 +88,20 @@
   - `clap_embed.py` now catches errors per file (recorded under `errors`), refuses clips shorter than 0.1 s, and checkpoints every 500 files.
   - Re-queued as `6-4807s-clap-sens2b`.
 - **Lesson:** any batch job longer than a few minutes must checkpoint and handle errors per item. When reading runner results, check `result.exit`, not only the log status.
+
+## F-043. PC runner stopped silently after the 07:32 self-update (12-16; found 13:15)
+- **Observed:**
+  - `runner.log` ends at `07:32:54 runner started ... (pid 2836)`.
+  - `results/heartbeat.json` last says `alive 07:34:25`, and pid 2836 is no longer in the process list (13:12 check).
+  - Jobs `7-0001-self-update` and `7-0002-text-embed-emb`, queued at ~13:12, were not picked up.
+  - The summary written at 12:50 called the runner "idle". That was read from the log and was wrong: it had already been
+    dead for about 5 hours.
+- **Not established:** why pid 2836 exited. No error line was written. The cause is not recorded as fact.
+- **Also observed:** a `llama-server.exe` from `renat-pc\tools\llama` (Qwen3.5-4B + t3v3 LoRA) started at 13:09:50.
+  Its parent is a `powershell.exe` (pid 31720, started 13:09:49) that is not the runner. It belongs to another session
+  on the PC.
+- **Decision:** the runner was **not restarted**. Its startup code stops any `llama-server.exe` under `renat-pc\tools`
+  as stale (runner.ps1 l.255–258), so a restart would force-kill that other session's server. That would break the
+  instruction "진행 중인 작업을 강제 종료하지 마라". The user must decide, after that session is done.
+- **Lesson:** "idle" must be checked as heartbeat age, not inferred from the last log line. The runner's stale-process
+  sweep should only stop processes the runner itself started; this is a proposed fix and is not applied yet.
