@@ -129,6 +129,21 @@ def compose_events(rng, form, key, steps_per_sec, levels_density):
                         step = int(rng.choice([-2, -1, 1, 2, 0]))
                         deg = int(round((prev - root - 12) / 12 * 7)) + step
                         out[r]["note"][s, 0] = degree_midi(root, mode, max(0, min(13, deg)), 1); out[r]["onset"][s] = 1
+    if key.get("c5"):  # CREATE-5 (agent rules, common practice): a drum kit on the grid, gated by the motion role's level, a fill
+        # in the last bar of a section, and a one-beat drop-out (silence) of everything before an energy rise
+        kick, snare, hat = np.zeros(n), np.zeros(n), np.zeros(n); pat = int(rng.integers(3))
+        K = [[0, 8], [0, 6, 8], [0, 10]][pat]; S = [4, 12]; H = [2, 6, 10, 14] if rng.random() < 0.5 else list(range(0, 16, 2))
+        for s in range(n):
+            j = sec_of[s]; L = lev["motion"][j]
+            if L <= 0.25:
+                continue
+            i = s % bar_steps; last_bar = (bounds[j + 1] * steps_per_sec - s) <= bar_steps
+            kick[s] = i in K; snare[s] = i in S or (last_bar and i >= 12 and rng.random() < 0.7); hat[s] = (i in H) and L > 0.5
+        drop = np.ones(n)
+        for j in range(1, len(bounds) - 1):
+            if sum(lev[r][j] for r in ROLES) > sum(lev[r][j - 1] for r in ROLES) + 0.3:
+                s1 = int(bounds[j] * steps_per_sec); drop[max(0, s1 - 4):s1] = 0.0
+        key["drums"] = {"kick": kick, "snare": snare, "hat": hat, "drop": drop}
     hold = {"ground": 3, "body": 14, "motion": 1, "air": 5}
     for r in ROLES:  # fill held notes forward from each onset for that role's typical length
         cur = np.zeros(3); left = 0
@@ -162,13 +177,26 @@ def program4(spec):
             L.append(voice_dsp(f"{r}{v}", p, f"{r}_f{v}", f"{r}_g", "bright")); sigs.append(f"{r}{v}_dry")
         g = spec["gains"][r] * spec["voices_mute"].get(r, 1)
         L.append(f"{r}_env = {P.env_expr(bounds, [x * g for x in lev[r]])};")
-        L.append(f"{r}_sig = ({'+'.join(sigs)})/{nv} * {r}_env;")
+        band = {"ground": "fi.lowpass(2, 220)", "body": "fi.highpass(2, 180) : fi.lowpass(2, 3200)", "motion": "fi.highpass(2, 600)", "air": "fi.highpass(2, 2500)"}[r] if spec.get("c5") else "_"
+        L.append(f"{r}_sig = (({'+'.join(sigs)})/{nv} : {band}) * {r}_env * drop;")
+    dr = ev.get("drums")
+    if dr:
+        L.append(f"drop = ({tbl(dr['drop'])}, stp) : rdtable : si.smoo;")
+        for nm in ("kick", "snare", "hat"):
+            L.append(f"{nm}_on = ({tbl(dr[nm])}, stp) : rdtable;"); L.append(f"{nm}_t = {nm}_on * (ph < 0.06) : ba.impulsify;")
+        g = spec["gains"].get("drums", 0.5)
+        L.append("kick = os.osc(45 + 110*en.ar(0, 0.04, kick_t)) * en.ar(0.001, 0.32, kick_t);")
+        L.append("snare = (no.noise : fi.resonbp(1900, 1.2, 1)) * en.ar(0.001, 0.14, snare_t) + 0.4*os.osc(190)*en.ar(0.001, 0.07, snare_t);")
+        L.append("hat = (no.noise : fi.highpass(3, 7500)) * en.ar(0.001, 0.035, hat_t);")
+        L.append(f"drums = (kick*1.0 + snare*0.55 + hat*0.25) * {g:.4f} * drop;")
+    else:
+        L.append("drop = 1.0;"); L.append("drums = 0.0;")
     L.append(f"duck(x, key) = x * (1 - {spec['duck']:.3f} * min(1, an.amp_follower(0.08, key)*4));")
-    L.append("ground_out = duck(ground_sig, motion_sig);")
+    L.append("ground_out = duck(ground_sig, motion_sig + drums);")
     L.append("rise = no.noise * riser * 0.25 : fi.resonbp(300 + 6000*riser, 2, 1);")
     L.append("place(x, p) = x*sqrt(1-p), x*sqrt(p);")
     pans = spec["pans"]
-    L.append("dry = (" + ", ".join(f"place({'ground_out' if r == 'ground' else r + '_sig'}, {pans[r]:.3f})" for r in ROLES) + ", place(rise, 0.5)) :> _, _;")
+    L.append("dry = (" + ", ".join(f"place({'ground_out' if r == 'ground' else r + '_sig'}, {pans[r]:.3f})" for r in ROLES) + ", place(rise, 0.5), place(drums, 0.5)) :> _, _;")
     h = spec["hall"]
     L.append(f"hall = re.zita_rev1_stereo(0, 200, 3000, {h['t60']:.2f}, {h['t60'] * 0.8:.2f}, 48000);")
     L.append(f"master(l, r) = l, r <: (_, _), (hall : *({h['send']:.3f}), *({h['send']:.3f})) :> *({spec['master']:.3f}), *({spec['master']:.3f}) : ma.tanh, ma.tanh;")

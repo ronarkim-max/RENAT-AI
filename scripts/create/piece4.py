@@ -4,6 +4,7 @@ Form: CREATE-3's shared learned form plane (form_qd). Time: music4 events/automa
 Staging v2 (RMS target with -6 dBFS stem peak cap); technical critique T1 only (master trimmed on overload).
   /home/claude/venv-diff/bin/python scripts/create/piece4.py <out_root> <model_dir> <seed> [<seed> ...]"""
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -82,10 +83,12 @@ def main(out_root, md, seeds):
         key = keys[int(np.argmax([min(np.hypot(k[0] - t[0], k[1] - t[1]) for t in taken) for k in keys]))] if taken else max(keys, key=lambda k: cells[k][0])
         taken.append(key); b, l = C[cells[key][1]][0], C[cells[key][1]][1]
         rng = m["rng"]; mode = str(rng.choice(list(M.MODES))); bpm = int(rng.integers(84, 129)); root = int(rng.integers(40, 52))
-        sps = bpm / 60 * 4; key_ = {"root": root, "mode": mode, "bpm": bpm}
+        sps = bpm / 60 * 4; key_ = {"root": root, "mode": mode, "bpm": bpm, "c5": bool(os.environ.get("CREATE5"))}
         ev, br, ri, info = M.compose_events(rng, (b, l), key_, sps, {r: 1.0 for r in M.ROLES})
-        spec = {"seed": m["seed"], "key": key_, "form": (b, l), "steps_per_sec": sps,
-                "events": {"bright": br.tolist(), "riser": ri.tolist(), "roles": {r: {k: v.tolist() for k, v in ev[r].items()} for r in M.ROLES}},
+        drums = key_.pop("drums", None)
+        spec = {"seed": m["seed"], "key": key_, "c5": key_["c5"], "form": (b, l), "steps_per_sec": sps,
+                "events": {"bright": br.tolist(), "riser": ri.tolist(), "roles": {r: {k: v.tolist() for k, v in ev[r].items()} for r in M.ROLES},
+                           **({"drums": {k: v.tolist() for k, v in drums.items()}} if drums else {})},
                 "instruments": m["pick"], "gains": {r: 0.5 for r in M.ROLES}, "voices_mute": {}, "duck": round(float(rng.uniform(0.2, 0.6)), 3),
                 "hall": {"t60": round(float(rng.uniform(1.5, 4.5)), 2), "send": round(float(rng.uniform(0.15, 0.35)), 3)}, "master": 0.9,
                 "pans": {"ground": 0.5, "body": round(float(rng.uniform(0.35, 0.65)), 3), "motion": round(float(rng.uniform(0.25, 0.75)), 3), "air": round(float(rng.uniform(0.25, 0.75)), 3)}}
@@ -93,11 +96,16 @@ def main(out_root, md, seeds):
                           {"who": "agent", "what": f"scaffold (common practice): {mode} on midi {root}, {bpm} bpm, progressions {info['progressions']}, brightness shapes {info['shapes']}"}]
         stems = {}
         for r in M.ROLES:  # staging v2: RMS target where active, capped so the stem alone stays under -6 dBFS
-            sp = json.loads(json.dumps(spec, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o))); sp["voices_mute"] = {o: (1 if o == r else 0) for o in M.ROLES}; sp["hall"]["send"] = 0.0; sp["duck"] = 0.0
+            sp = json.loads(json.dumps(spec, default=lambda o: o.tolist() if hasattr(o, "tolist") else float(o))); sp["voices_mute"] = {o: (1 if o == r else 0) for o in M.ROLES}; sp["hall"]["send"] = 0.0; sp["duck"] = 0.0; sp["gains"]["drums"] = 0.0
             a = render(M.program4(sp).replace("ma.tanh, ma.tanh;", "_, _;"), M.DUR); act = [k for k in range(len(b) - 1) if l[r][k] > 0.5]
             rms = np.mean([np.sqrt(np.mean(a[:, int(b[k] * 48000):int(b[k + 1] * 48000)] ** 2)) for k in act]) if act else 1e-4; pk = float(np.abs(a).max()) + 1e-9
             g = min(0.5 * 10 ** (-24 / 20) / (rms + 1e-9), 0.5 * 0.5 / pk); spec["gains"][r] = round(float(np.clip(g, 0.01, 8.0)), 4)
             stems[r] = {"rms_db": round(20 * np.log10(rms + 1e-12), 1), "peak": round(pk, 3)}
+        if spec["events"].get("drums"):  # the drum kit staged like a role: RMS -22 dB where it plays, peak cap -6 dBFS
+            sp = json.loads(json.dumps(spec)); sp["voices_mute"] = {o: 0 for o in M.ROLES}; sp["hall"]["send"] = 0.0; sp["gains"]["drums"] = 0.5
+            a = render(M.program4(sp).replace("ma.tanh, ma.tanh;", "_, _;"), M.DUR); on = np.abs(a).max(0) > 1e-4
+            rms = float(np.sqrt(np.mean(a[:, on] ** 2))) if on.any() else 1e-4; pk = float(np.abs(a).max()) + 1e-9
+            spec["gains"]["drums"] = round(float(np.clip(min(0.5 * 10 ** (-22 / 20) / rms, 0.5 * 0.5 / pk), 0.01, 8.0)), 4); stems["drums"] = {"rms_db": round(20 * np.log10(rms), 1), "peak": round(pk, 3)}
         log.append({"who": "agent", "what": "staging v2 (RMS -24 dB where active, stem peak cap -6 dBFS)", "stems": stems})
         for rnd in range(3):
             a = render(M.program4(spec), M.DUR); st = P.sect_stats(a, b)
