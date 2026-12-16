@@ -48,14 +48,17 @@ def subtrees(e):
             yield from subtrees(x)
 
 
-def learn(programs, k=12, min_ops=2):
+def learn(programs, k=12, min_ops=2, groups=None):
+    """groups[i] = the task (target) program i solved; a pattern counts once per *task*, so near-copies found by
+    several arms for the same target do not look like a recurring rule."""
     occ = defaultdict(set); vals = defaultdict(list); size = {}
+    groups = groups or list(range(len(programs)))
     for pi, p in enumerate(programs):
         for st in subtrees(tup(p)):
             m = n_ops(st)
             if m < min_ops:
                 continue
-            h = []; sk = skeleton(st, h); occ[sk].add(pi); vals[sk].append(h); size[sk] = m
+            h = []; sk = skeleton(st, h); occ[sk].add(groups[pi]); vals[sk].append(h); size[sk] = m
     scored = sorted(((len(occ[s]) - 1) * (size[s] - 1), s) for s in occ if len(occ[s]) >= 2)[::-1]
     lib, used = [], set()
     for util, s in scored:
@@ -115,12 +118,13 @@ def install(lib, p=0.3):
 if __name__ == "__main__" and sys.argv[1] == "learn":
     k = int(sys.argv[sys.argv.index("--k") + 1]) if "--k" in sys.argv else 12
     files = [a for a in sys.argv[3:] if a.endswith(".json")]
-    progs = []
+    progs, grp = [], []
     for f in files:
         for row in json.load(open(f))["items"]:
             for key, v in row.items():
                 if key.endswith("_prog"):
-                    progs.append(v[0])
-    lib = learn(progs, k)
-    Path(sys.argv[2]).write_text(json.dumps({"n_programs": len(progs), "sources": files, "macros": lib}, indent=1))
+                    progs.append(v[0]); grp.append(row["i"])
+    n_raw = len(progs); n_tasks = len(set(grp))
+    lib = learn(progs, k, groups=grp)
+    Path(sys.argv[2]).write_text(json.dumps({"n_programs_raw": n_raw, "n_programs": len(progs), "n_tasks": n_tasks, "sources": files, "macros": lib}, indent=1))
     print(json.dumps({"n_programs": len(progs), "macros": [(m["uses"], m["ops"], json.dumps(m["skeleton"])[:120]) for m in lib]}, indent=1))
