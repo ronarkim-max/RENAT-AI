@@ -137,12 +137,17 @@ class Space:
         self.net = M.Joint(); self.net.load_state_dict(torch.load(Path(model_dir) / "net.pt")); self.net.eval()
         rows, _ = M.load_shards(meta["shards"])
         self.train_progs = [(tuple_(r["expr"]), r["width"]) for r in rows]
-        Z = []
-        with torch.no_grad():  # one memory-mapped shard at a time (the full float16 stack OOM-killed 3 runs on 12-16)
-            for p in meta["shards"]:
-                X = np.load(p + ".npy", mmap_mode="r")
-                Z += [self.net.za(torch.tensor((np.asarray(X[i:i + 256], dtype=np.float32) - self.mu) / self.sd)) for i in range(0, len(X), 256)]
-        self.train_za = torch.cat(Z)
+        cache = Path(model_dir) / "train_za.npy"  # embedding 43 k memories costs ~10 CPU-minutes; do it once per model
+        if cache.exists():
+            self.train_za = torch.tensor(np.load(cache))
+        else:
+            Z = []
+            with torch.no_grad():  # one memory-mapped shard at a time (the full float16 stack OOM-killed 3 runs on 12-16)
+                for p in meta["shards"]:
+                    X = np.load(p + ".npy", mmap_mode="r")
+                    Z += [self.net.za(torch.tensor((np.asarray(X[i:i + 256], dtype=np.float32) - self.mu) / self.sd)) for i in range(0, len(X), 256)]
+            self.train_za = torch.cat(Z)
+            np.save(str(cache) + ".tmp.npy", self.train_za.numpy()); Path(str(cache) + ".tmp.npy").replace(cache)
 
     def za_audio(self, a):
         m = G.features(a).astype(np.float32)
