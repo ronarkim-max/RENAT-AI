@@ -1,4 +1,4 @@
-# SYN-3 results (12-16 16:05 KST): stopped early; the exact float32 distance helps a little, tiered screening does not
+# SYN-3 results (12-16 ~16:00 KST): stopped early; the exact float32 distance helps a little, tiered screening does not
 
 - **Run:** test7 (seed 783), stopped at 69 of 100 targets. Two sandbox restarts froze the process.
   - Under the pre-scoring exclusion rule, 13 targets are excluded (any arm < 50 renders):
