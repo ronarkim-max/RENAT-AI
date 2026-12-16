@@ -55,3 +55,37 @@ Each line: what exists → what we take or decline → the measured or planned R
     ignored it. LatentMAS avoids the translation problem by sharing the same model's own working memory.
   - **Cheapest probe:** Gemma-4 planner → Gemma-4 critic, sharing KV, vs a text hand-off on WM-3 edit tasks. It needs
     the PC runner, which is down (F-043).
+
+## 12-16 14:40, directive 3 (14:01): structural residual reasoning instead of more search
+- **Closest working method:** "Learning to Edit Visual Programs with Self-Supervision" (Ganeshan, Jones, Ritchie;
+  arXiv 2406.02383).
+  - An edit network takes the current program, the program's executed output and the target, and proposes one local
+    edit (modify, add or remove a subtree). This is applied repeatedly inside a small search.
+  - It is trained purely self-supervised: corrupt a program, then learn the edit that undoes the corruption, given both
+    renders.
+  - This is exactly "infer from the sensory residual which structure to add, remove or change". It needs no new labels:
+    our `gen.py` neighbourhood groups (base + mutants) already supply corruption pairs.
+- **Competitor and amortised end:** AutoSynth (Wu, Chin, Lin, Zhang, Xia; arXiv 2610.10774) generates whole editable
+  Helm programs autoregressively from audio or text.
+  - Trained on about 2 M rendered pairs, then GRPO with a mixed reward (CLAP, Basic Pitch, Audiobox CE/CU, spectral and
+    MFCC).
+  - It does no inference-time refinement, and editing is done by an external LLM. It beats DDSynth-RL and Synth
+    Permutations in a 10-professional listening study.
+  - **Lessons:** (a) amortised one-shot generation scales with rendered pairs, which we can produce cheaply
+    (compile-once rendering); (b) a mixed perceptual reward rather than one metric is their answer to the MSS-vs-JTFS
+    problem we measured.
+  - Code is stated open (auto-synth.github.io); no weights or licence stated. To be checked before any use.
+- **Learned mutation operators:** "Continuous Program Search" (Siper, Nasir, Khalifa, Soros, Azhang, Togelius; arXiv
+  2602.07659) trains a flow-based mutation operator on logged mutation outcomes. Under an identical (μ+λ) ES it reports
+  an order of magnitude fewer evaluations.
+  - Our 4,471 SELF-1 traces were meant for this, but they are contaminated (see RESULTS-SELF1). They need to be
+    regenerated first.
+- **Perceptual metric:** Han, Lostanlen, Lagrange, "Learning to solve inverse problems for perceptual sound matching"
+  (TASLP 2024), uses JTFS-based perceptual-neighbourhood (PNP) weighting.
+- **SYN-4 plan (next pre-registration):** an edit network on the Faust DSL.
+  - Input: m2's ProgEnc tokens of the current program, plus m2 AudEnc of its render, plus AudEnc of the target.
+  - Output: edit operator × node.
+  - Trained on corruption pairs from the neighbourhood generator; inference is a beam over proposed edits, each
+    verified by a render.
+  - Compared at an equal render budget against RC and random structural mutation (RCS), and judged by both MSS and
+    JTFS, so that a gain on one metric alone does not count.
