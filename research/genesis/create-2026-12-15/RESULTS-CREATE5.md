@@ -9,3 +9,12 @@ Prereg: `PREREG-CREATE5.md` (02:27). Pieces: `var/create/c5/s41`–`s46`. All T1
   - The smoke piece s41 (26 dB) was not typical.
   - Recorded as is; the listener decides whether the pieces *sound* better.
 - **Listening page 6 waits:** under the prereg, the answers to pages 4 and 5 are read first.
+
+## Structure vs rendering diagnostic, attempt 1 (job 8-0043, 03:16–03:21): failed technically
+- **cov41–44:** ACE's cover task produced **NaN latents in fp16** on the GTX 1660 SUPER (Turing, pre-Ampere). The
+  code's own hint is "float16 overflow on pre-Ampere GPU".
+- **cov45:** CUDA out of memory.
+- **cov46:** source audio reported as invalid or silent (to check).
+- Text-to-music had worked in fp16, so the source-audio path is the problem.
+- **Attempt 2 (job 8-0044):** one piece on the **CPU in float32**, no VRAM. `ace_eval.py` gained a device argument;
+  CUDA calls are guarded.

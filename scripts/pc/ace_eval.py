@@ -17,7 +17,7 @@ import zipfile
 from pathlib import Path
 
 
-def main(zp, ckpt, work, prompts, out):
+def main(zp, ckpt, work, prompts, out, device="cuda"):
     work = Path(work); out = Path(out); out.mkdir(parents=True, exist_ok=True)
     root = work / "ACE-Step-1.5-ca1e85fe9430179831e6bc6be790c332190a3866"
     if not root.exists():
@@ -45,13 +45,15 @@ def main(zp, ckpt, work, prompts, out):
     rep = {"torch": torch.__version__, "cuda": torch.cuda.is_available(), "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
            "bf16": bool(torch.cuda.is_available() and torch.cuda.is_bf16_supported()), "runs": []}
     t0 = time.time(); h = AceStepHandler()
-    msg, ok = h.initialize_service(project_root=str(root), config_path="acestep-v15-turbo", device="cuda", offload_to_cpu=True, offload_dit_to_cpu=True)
+    msg, ok = h.initialize_service(project_root=str(root), config_path="acestep-v15-turbo", device=device, offload_to_cpu=(device == "cuda"), offload_dit_to_cpu=(device == "cuda"))  # cpu: float32, for tasks that overflow in fp16 on Turing
     rep.update(init_s=round(time.time() - t0, 1), init_ok=ok, init_msg=str(msg)[-800:], dtype=str(getattr(h, "dtype", "")))
     print(json.dumps({k: v for k, v in rep.items() if k != "runs"}), flush=True)
     if not ok:
         (out / "report.json").write_text(json.dumps(rep, indent=1)); sys.exit(2)
     for p in json.loads(Path(prompts).read_text(encoding="utf-8")):
-        torch.cuda.reset_peak_memory_stats(); t1 = time.time()
+        if torch.cuda.is_available():
+            torch.cuda.reset_peak_memory_stats()
+        t1 = time.time()
         extra = {}
         if p.get("task") == "cover":  # re-render a source piece's structure (evaluation of structure vs rendering; not RENAT's work)
             extra = {"src_audio": str(Path(p["src_audio"]).resolve()), "audio_cover_strength": float(p.get("cover_strength", 0.5))}
@@ -59,11 +61,11 @@ def main(zp, ckpt, work, prompts, out):
                               bpm=p.get("bpm"), keyscale=p.get("keyscale", ""), timesignature=p.get("timesignature", "4"), duration=p.get("duration", 60),
                               inference_steps=8, seed=p.get("seed", 1), use_cot_metas=False, use_cot_caption=False, use_cot_language=False)
         res = generate_music(h, None, params=gp, config=GenerationConfig(batch_size=1, audio_format="wav"), save_dir=str(out / p["id"]))
-        r = {"id": p["id"], "ok": bool(res.success), "s": round(time.time() - t1, 1), "vram_peak_mib": int(torch.cuda.max_memory_allocated() / 2 ** 20),
+        r = {"id": p["id"], "ok": bool(res.success), "s": round(time.time() - t1, 1), "vram_peak_mib": int(torch.cuda.max_memory_allocated() / 2 ** 20) if torch.cuda.is_available() else 0,
              "files": [a.get("path") for a in (res.audios or [])], "msg": str(res.status_message)[-300:]}
         rep["runs"].append(r); print(json.dumps(r), flush=True)
     (out / "report.json").write_text(json.dumps(rep, indent=1))
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:6])
+    main(*sys.argv[1:7])
