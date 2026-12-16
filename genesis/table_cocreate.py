@@ -136,12 +136,12 @@ def plan_messages(ctx: dict) -> list:
             "the input), tone clean|rich (its response to a periodic push), drift up|down|none; `say` = one short sentence "
             "to the person in their language saying what you will do.")},
         {"role": "user", "content": f"The person said: {u.get('text', '')}\nThey pointed at: {', '.join(ctx.get('nodes') or []) or '(nothing)'}\n"
-                                    f"The work around it (Act):\n{ctx.get('act', '')[:3000]}\nIts outputs now:\n" +
+                                    f"The work around it (Act):\n{ctx.get('act', '')[:1500]}\nIts inputs you may drive: {', '.join(ctx.get('targets') or [])}\nSignals in the work: {', '.join(ctx.get('sources') or [])}\nIts outputs now:\n" +
                                     "\n".join(f"{k}: {v}" for k, v in (ctx.get("outputs") or {}).items())},
     ]
 
 
-def turn(table: Table, llm: LLM, n: int, cancel: threading.Event, tries: int = 3, log=print) -> dict:
+def turn(table: Table, llm: LLM, n: int, cancel: threading.Event, tries: int = 6, log=print) -> dict:
     rec: dict = {"utterance": n, "models": {"plan": "external base (Qwen3.5-4B, LoRA scale 0)", "invent": "renat-derived T3v3 adapter (research candidate, not promoted) on the same base"}}
     t0 = time.time()
     ctx = table.req(f"/api/context?utterance={n}")
@@ -149,7 +149,12 @@ def turn(table: Table, llm: LLM, n: int, cancel: threading.Event, tries: int = 3
     fence, head = ctx["fence"], ctx["head"]
     nodes = ctx.get("nodes") or []
     table.req("/api/presence", {"nodes": nodes, "doing": "thinking", "say": "듣고 있어요"})
-    txt, st = llm.chat(plan_messages(ctx), 0.0, cancel, schema=PLAN_SCHEMA, max_tokens=300)
+    # the parameter and the input chosen among the work's real ports (Table lists them): the schema admits only those
+    schema = json.loads(json.dumps(PLAN_SCHEMA))
+    if ctx.get("targets"):
+        schema["properties"]["into"] = {"type": "string", "enum": ctx["targets"]}
+    schema["properties"]["input"] = {"type": "string", "enum": list(ctx.get("sources") or []) + [""]}
+    txt, st = llm.chat(plan_messages(ctx), 0.0, cancel, schema=schema, max_tokens=300)
     rec["plan_llm"] = st
     if txt is None:
         rec["result"] = "interrupted while planning"
