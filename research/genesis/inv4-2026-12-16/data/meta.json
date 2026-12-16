@@ -1,7 +1,6 @@
 {
- "rows": 119799,
- "combos": 334,
- "params": 435474,
- "train_s": 52,
- "epochs": 8
+ "pairs": 400000,
+ "params": 667410,
+ "train_s": 559,
+ "epochs": 4
 }

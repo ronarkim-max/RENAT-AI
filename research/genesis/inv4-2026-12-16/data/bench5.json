@@ -1,0 +1,893 @@
+{
+ "summary": {
+  "INV4": {
+   "exact": 14,
+   "mean_match": 0.906,
+   "mean_s": 0.412
+  },
+  "INV5": {
+   "exact": 14,
+   "mean_match": 0.906,
+   "mean_s": 0.555,
+   "refine_rounds": 137,
+   "rounds_improving": 6
+  },
+  "INV5-shuf": {
+   "exact": 16,
+   "mean_match": 0.917,
+   "mean_s": 0.615
+  }
+ },
+ "rows": [
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "regular",
+    "memory": "short",
+    "gain": "up",
+    "step": "up",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 17,
+    "s": 0.217
+   },
+   "INV5": {
+    "match": 1.0,
+    "used": 17,
+    "rounds": 0,
+    "improved": 0,
+    "s": 0.201
+   },
+   "INV5-shuf": {
+    "match": 1.0,
+    "used": 17,
+    "rounds": 0,
+    "improved": 0,
+    "s": 0.211
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "regular",
+    "memory": "short",
+    "gain": "up",
+    "step": "up",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 17,
+    "s": 0.18
+   },
+   "INV5": {
+    "match": 1.0,
+    "used": 17,
+    "rounds": 0,
+    "improved": 0,
+    "s": 0.189
+   },
+   "INV5-shuf": {
+    "match": 1.0,
+    "used": 17,
+    "rounds": 0,
+    "improved": 0,
+    "s": 0.191
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "irregular",
+    "memory": "short",
+    "gain": "loose",
+    "step": "up",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 16,
+    "s": 0.194
+   },
+   "INV5": {
+    "match": 1.0,
+    "used": 16,
+    "rounds": 0,
+    "improved": 0,
+    "s": 0.182
+   },
+   "INV5-shuf": {
+    "match": 1.0,
+    "used": 16,
+    "rounds": 0,
+    "improved": 0,
+    "s": 0.19
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "regular",
+    "memory": "short",
+    "gain": "up",
+    "step": "down",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.469
+   },
+   "INV5": {
+    "match": 0.8333333333333334,
+    "used": 70,
+    "rounds": 5,
+    "improved": 0,
+    "s": 0.549
+   },
+   "INV5-shuf": {
+    "match": 0.8333333333333334,
+    "used": 86,
+    "rounds": 9,
+    "improved": 0,
+    "s": 0.797
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "regular",
+    "memory": "short",
+    "gain": "up",
+    "step": "up",
+    "drift": "up"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.498
+   },
+   "INV5": {
+    "match": 0.8333333333333334,
+    "used": 90,
+    "rounds": 9,
+    "improved": 0,
+    "s": 0.819
+   },
+   "INV5-shuf": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "rounds": 13,
+    "improved": 0,
+    "s": 1.063
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "regular",
+    "memory": "long",
+    "gain": "up",
+    "step": "down",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 94,
+    "s": 0.481
+   },
+   "INV5": {
+    "match": 0.8333333333333334,
+    "used": 82,
+    "rounds": 8,
+    "improved": 0,
+    "s": 0.821
+   },
+   "INV5-shuf": {
+    "match": 0.8333333333333334,
+    "used": 93,
+    "rounds": 10,
+    "improved": 0,
+    "s": 0.923
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "long",
+    "gain": "down",
+    "step": "down",
+    "drift": "down"
+   },
+   "INV4": {
+    "match": 0.6666666666666666,
+    "used": 100,
+    "s": 0.535
+   },
+   "INV5": {
+    "match": 0.6666666666666666,
+    "used": 74,
+    "rounds": 6,
+    "improved": 0,
+    "s": 0.658
+   },
+   "INV5-shuf": {
+    "match": 0.6666666666666666,
+    "used": 73,
+    "rounds": 7,
+    "improved": 0,
+    "s": 0.848
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "somewhat",
+    "memory": "long",
+    "gain": "down",
+    "step": "flat",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 82,
+    "s": 0.447
+   },
+   "INV5": {
+    "match": 1.0,
+    "used": 31,
+    "rounds": 1,
+    "improved": 1,
+    "s": 0.325
+   },
+   "INV5-shuf": {
+    "match": 1.0,
+    "used": 31,
+    "rounds": 1,
+    "improved": 1,
+    "s": 0.302
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "irregular",
+    "memory": "short",
+    "gain": "down",
+    "step": "up",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.519
+   },
+   "INV5": {
+    "match": 1.0,
+    "used": 38,
+    "rounds": 1,
+    "improved": 1,
+    "s": 0.331
+   },
+   "INV5-shuf": {
+    "match": 1.0,
+    "used": 38,
+    "rounds": 1,
+    "improved": 1,
+    "s": 0.339
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "somewhat",
+    "memory": "long",
+    "gain": "down",
+    "step": "down",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 5,
+    "s": 0.171
+   },
+   "INV5": {
+    "match": 1.0,
+    "used": 5,
+    "rounds": 0,
+    "improved": 0,
+    "s": 0.143
+   },
+   "INV5-shuf": {
+    "match": 1.0,
+    "used": 5,
+    "rounds": 0,
+    "improved": 0,
+    "s": 0.142
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "loose",
+    "step": "down",
+    "drift": "up"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.503
+   },
+   "INV5": {
+    "match": 0.8333333333333334,
+    "used": 90,
+    "rounds": 8,
+    "improved": 0,
+    "s": 0.804
+   },
+   "INV5-shuf": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "rounds": 9,
+    "improved": 0,
+    "s": 0.892
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "loose",
+    "step": "flat",
+    "drift": "up"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.516
+   },
+   "INV5": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "rounds": 10,
+    "improved": 0,
+    "s": 0.905
+   },
+   "INV5-shuf": {
+    "match": 1.0,
+    "used": 100,
+    "rounds": 8,
+    "improved": 1,
+    "s": 0.851
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "loose",
+    "step": "up",
+    "drift": "up"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.546
+   },
+   "INV5": {
+    "match": 0.8333333333333334,
+    "used": 91,
+    "rounds": 10,
+    "improved": 0,
+    "s": 0.923
+   },
+   "INV5-shuf": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "rounds": 13,
+    "improved": 0,
+    "s": 1.028
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "regular",
+    "memory": "medium",
+    "gain": "down",
+    "step": "down",
+    "drift": "up"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 11,
+    "s": 0.17
+   },
+   "INV5": {
+    "match": 1.0,
+    "used": 11,
+    "rounds": 0,
+    "improved": 0,
+    "s": 0.164
+   },
+   "INV5-shuf": {
+    "match": 1.0,
+    "used": 11,
+    "rounds": 0,
+    "improved": 0,
+    "s": 0.167
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "regular",
+    "memory": "long",
+    "gain": "up",
+    "step": "up",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 34,
+    "s": 0.238
+   },
+   "INV5": {
+    "match": 0.8333333333333334,
+    "used": 85,
+    "rounds": 10,
+    "improved": 0,
+    "s": 0.852
+   },
+   "INV5-shuf": {
+    "match": 1.0,
+    "used": 79,
+    "rounds": 5,
+    "improved": 1,
+    "s": 0.636
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "medium",
+    "gain": "down",
+    "step": "down",
+    "drift": "down"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.556
+   },
+   "INV5": {
+    "match": 0.8333333333333334,
+    "used": 73,
+    "rounds": 7,
+    "improved": 0,
+    "s": 0.719
+   },
+   "INV5-shuf": {
+    "match": 0.8333333333333334,
+    "used": 79,
+    "rounds": 10,
+    "improved": 0,
+    "s": 0.898
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "regular",
+    "memory": "medium",
+    "gain": "loose",
+    "step": "up",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 61,
+    "s": 0.384
+   },
+   "INV5": {
+    "match": 0.8333333333333334,
+    "used": 83,
+    "rounds": 8,
+    "improved": 0,
+    "s": 0.802
+   },
+   "INV5-shuf": {
+    "match": 0.8333333333333334,
+    "used": 89,
+    "rounds": 10,
+    "improved": 0,
+    "s": 0.851
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "loose",
+    "step": "down",
+    "drift": "down"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.497
+   },
+   "INV5": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "rounds": 8,
+    "improved": 0,
+    "s": 0.93
+   },
+   "INV5-shuf": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "rounds": 8,
+    "improved": 0,
+    "s": 0.851
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "regular",
+    "memory": "long",
+    "gain": "down",
+    "step": "flat",
+    "drift": "down"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.59
+   },
+   "INV5": {
+    "match": 0.8333333333333334,
+    "used": 80,
+    "rounds": 7,
+    "improved": 0,
+    "s": 0.815
+   },
+   "INV5-shuf": {
+    "match": 0.8333333333333334,
+    "used": 83,
+    "rounds": 8,
+    "improved": 0,
+    "s": 0.851
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "irregular",
+    "memory": "short",
+    "gain": "up",
+    "step": "flat",
+    "drift": "down"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.513
+   },
+   "INV5": {
+    "match": 1.0,
+    "used": 37,
+    "rounds": 1,
+    "improved": 1,
+    "s": 0.304
+   },
+   "INV5-shuf": {
+    "match": 1.0,
+    "used": 36,
+    "rounds": 1,
+    "improved": 1,
+    "s": 0.305
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "somewhat",
+    "memory": "medium",
+    "gain": "up",
+    "step": "flat",
+    "drift": "up"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 48,
+    "s": 0.331
+   },
+   "INV5": {
+    "match": 1.0,
+    "used": 40,
+    "rounds": 1,
+    "improved": 1,
+    "s": 0.316
+   },
+   "INV5-shuf": {
+    "match": 1.0,
+    "used": 58,
+    "rounds": 3,
+    "improved": 2,
+    "s": 0.518
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "regular",
+    "memory": "long",
+    "gain": "up",
+    "step": "flat",
+    "drift": "up"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.559
+   },
+   "INV5": {
+    "match": 0.8333333333333334,
+    "used": 78,
+    "rounds": 7,
+    "improved": 0,
+    "s": 0.731
+   },
+   "INV5-shuf": {
+    "match": 0.8333333333333334,
+    "used": 98,
+    "rounds": 14,
+    "improved": 0,
+    "s": 1.154
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "somewhat",
+    "memory": "medium",
+    "gain": "down",
+    "step": "up",
+    "drift": "up"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.504
+   },
+   "INV5": {
+    "match": 1.0,
+    "used": 38,
+    "rounds": 1,
+    "improved": 1,
+    "s": 0.324
+   },
+   "INV5-shuf": {
+    "match": 1.0,
+    "used": 38,
+    "rounds": 1,
+    "improved": 1,
+    "s": 0.316
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "irregular",
+    "memory": "short",
+    "gain": "down",
+    "step": "flat",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.546
+   },
+   "INV5": {
+    "match": 1.0,
+    "used": 48,
+    "rounds": 2,
+    "improved": 1,
+    "s": 0.472
+   },
+   "INV5-shuf": {
+    "match": 1.0,
+    "used": 47,
+    "rounds": 2,
+    "improved": 1,
+    "s": 0.419
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "down",
+    "step": "flat",
+    "drift": "up"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 6,
+    "s": 0.152
+   },
+   "INV5": {
+    "match": 1.0,
+    "used": 6,
+    "rounds": 0,
+    "improved": 0,
+    "s": 0.165
+   },
+   "INV5-shuf": {
+    "match": 1.0,
+    "used": 6,
+    "rounds": 0,
+    "improved": 0,
+    "s": 0.161
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "medium",
+    "gain": "down",
+    "step": "flat",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.62
+   },
+   "INV5": {
+    "match": 0.8333333333333334,
+    "used": 85,
+    "rounds": 7,
+    "improved": 0,
+    "s": 0.791
+   },
+   "INV5-shuf": {
+    "match": 0.8333333333333334,
+    "used": 96,
+    "rounds": 13,
+    "improved": 0,
+    "s": 1.124
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "medium",
+    "gain": "loose",
+    "step": "up",
+    "drift": "up"
+   },
+   "INV4": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "s": 0.584
+   },
+   "INV5": {
+    "match": 0.8333333333333334,
+    "used": 100,
+    "rounds": 13,
+    "improved": 0,
+    "s": 1.153
+   },
+   "INV5-shuf": {
+    "match": 0.8333333333333334,
+    "used": 97,
+    "rounds": 9,
+    "improved": 0,
+    "s": 0.872
+   }
+  },
+  {
+   "want": {
+    "pace": "fast",
+    "regularity": "regular",
+    "memory": "short",
+    "gain": "up",
+    "step": "flat",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 87,
+    "s": 0.458
+   },
+   "INV5": {
+    "match": 0.8333333333333334,
+    "used": 76,
+    "rounds": 7,
+    "improved": 0,
+    "s": 0.838
+   },
+   "INV5-shuf": {
+    "match": 0.8333333333333334,
+    "used": 97,
+    "rounds": 13,
+    "improved": 0,
+    "s": 1.108
+   }
+  },
+  {
+   "want": {
+    "pace": "moderate",
+    "regularity": "somewhat",
+    "memory": "long",
+    "gain": "loose",
+    "step": "flat",
+    "drift": "none"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 12,
+    "s": 0.172
+   },
+   "INV5": {
+    "match": 1.0,
+    "used": 12,
+    "rounds": 0,
+    "improved": 0,
+    "s": 0.18
+   },
+   "INV5-shuf": {
+    "match": 1.0,
+    "used": 12,
+    "rounds": 0,
+    "improved": 0,
+    "s": 0.205
+   }
+  },
+  {
+   "want": {
+    "pace": "slow",
+    "regularity": "somewhat",
+    "memory": "short",
+    "gain": "loose",
+    "step": "flat",
+    "drift": "down"
+   },
+   "INV4": {
+    "match": 1.0,
+    "used": 28,
+    "s": 0.215
+   },
+   "INV5": {
+    "match": 1.0,
+    "used": 28,
+    "rounds": 0,
+    "improved": 0,
+    "s": 0.238
+   },
+   "INV5-shuf": {
+    "match": 1.0,
+    "used": 28,
+    "rounds": 0,
+    "improved": 0,
+    "s": 0.249
+   }
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "pairs": 400000,
+ "params": 667410,
+ "train_s": 559,
+ "epochs": 4
+}
