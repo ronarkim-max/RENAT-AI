@@ -1,4 +1,4 @@
-# LED-2: learn which structural edit fixes which observed failure, from the system's own experience (pre-registered 12-16 16:35 KST)
+# LED-2: learn which structural edit fixes which observed failure, from the system's own experience (pre-registered 12-16 16:32 KST)
 
 ## Motivation (LED-1)
 - Choosing *where* to edit helped little (14.7% vs 12.6%, n.s.). The content of every edit was random.
