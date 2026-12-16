@@ -790,3 +790,21 @@
   where CREATE fills the band.
 - **Absorption map:** extended with music internals, cross-media relational work, C2C/LCF/vec2vec, program
   synthesis, world models and visual encoders.
+
+## 11-zk. 12-17 00:00–01:55 KST
+- **Law axis:** every new design failed to reach unseen combinations.
+  - INV-9 (test-time learning) hurt: 18 vs 32.
+  - INV-10 (zero-shot library) hurt: 24/18 vs 32.
+  - INV-11 (sleep retrain over 1,960 parts) gave 25 vs 32.
+  - The reachability diagnostic (`scripts/laws/reach.py`, `var/inv4/reach.json`) is running.
+- **Cross-media axis:**
+  - VIS-INV-3b replication failed: the relational gains are within-medium.
+  - **VIS-INV-4: operator knowledge transfers for the real shared relation (REG +0.16 vs vis-only) and harms for the
+    nominal one (RATE −0.38).**
+  - VIS-INV-5: the seen-operator gate failed.
+  - **VIS-INV-6: the zero-shot agreement gate gets the transfer sign right 6/6** (ρ 0.49, so not met overall).
+  - **VIS-INV-7: self-discovery ranks the real pair 1st of 72**; primary met narrowly (+0.063). Pass-through
+    operators transfer; combining operators do not.
+- **CREATE:** listening pages 4 (1c1e4c7f) and 5 (a6984172; ACE reference vs CREATE-4) have no answers yet.
+- **ACE:** 6/6 reference pieces generated (a5/a6 in job 8-0042).
+- **Pending approval request:** Demucs and Basic Pitch (reverse design).
