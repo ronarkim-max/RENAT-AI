@@ -230,3 +230,34 @@ Nothing beyond these four items was downloaded or installed.
 - README.md b34c13f1b6c3473bf44978f70b5c62666ee309514d6d50b34cf44827f9a38104
 - Basic Pitch weights: bundled in the PyPI wheel basic-pitch==0.4.0 (Apache-2.0), ONNX `nmp.onnx` used; no separate fetch.
 - Generated stems and transcriptions of ACE pieces stay local (D:\renat-models\demucs-4.1\out-ace and the sandbox); not committed.
+
+## §9 allin1 (All-In-One music structure analyzer), approved 12-17 08:12 KST: download, isolated environment, local offline evaluation
+- **Rights:**
+  - **Code:** github.com/mir-aidj/all-in-one, MIT, pinned commit 18e78903c0365147a2c5d4e5e57ebf88cb7d800e (package
+    version 1.1.0). It was cloned for review into the sandbox only and is not vendored into the repo.
+  - **Weights:** HF taejunkim/allinone, MIT, revision 379e5fd010b3fdd0ee8381ff8cbcfa51d70b5c19. Only the 8
+    harmonix-fold* files were fetched (1,400,571 B each), each sha256-verified by the runner (jobs 9-0016–9-0023)
+    and again at load time:
+    - fold0 0db596df…, fold1 607b4864…, fold2 67c28ec7…, fold3 446d0567…
+    - fold4 96327222…, fold5 c87f162a…, fold6 13e7e639…, fold7 b888b7fb…
+    - full hashes are in scripts/a1/run_a1.py.
+  - **Pickle safety:** the checkpoints hold only OrderedDict, FloatStorage and _rebuild_tensor_v2 (checked with
+    pickletools). They load with torch.load(weights_only=True).
+  - **Training data:** the Harmonix Set annotations (public). The audio is commercial pop and is not distributed
+    with the model. RENAT never trains on allin1 outputs here; evaluation only.
+  - **Outputs:** analyses of RENAT's own audio and the locally generated ACE pieces. They stay local or in
+    research JSON (beats, sections), with no third-party audio.
+- **Isolated environment:**
+  - The sandbox venv `/home/claude/venv-a1` sees system torch through a .pth file; the existing training envs are
+    unchanged.
+  - Added packages: madmom (built from git main @ 27f032e8, BSD code; no madmom NN model files are loaded on this
+    path, only spectrogram and DBN decoding), omegaconf 2.3.0, hydra-core 1.3.2, scipy 1.18.1, allin1 (--no-deps).
+  - Freeze: rev-2026-12-17/a1-venv-freeze.txt.
+- **NATTEN:**
+  - No wheel is available, so RENAT's own pure-PyTorch implementation stands in (scripts/a1/natten). It passed
+    brute-force checks (2283 window cases plus 1-D and 2-D tensor equivalence) and the end-to-end beat/BPM check
+    (REV-3 part 3).
+  - demucs.separate is stubbed. allin1 receives the htdemucs stems already produced under §8, the same model allin1
+    itself uses.
+- **Runner:** allowlist line added for the pinned HF revision prefix only.
+- **Not approved:** product integration and distillation stay separate.
