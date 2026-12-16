@@ -587,7 +587,7 @@
   - Never edit a running bash script (bash reads it incrementally); restart it instead.
 - 12:15 **SYN-2 main confirmed:** RC beats retr8 on 82/82 (p=4e-15) and evoT on 94/100. RCS (random structure moves) rejected. MSS target-spectra cache added.
 
-## 11-za. 12-16 13:55 KST (approvals 13:02)
+## 11-za. 12-16 13:02–14:00 KST (approvals 13:02)
 - Approvals recorded with version, source, licence and hash in `research/genesis/absorb-2026-12-16/APPROVED-ITEMS.md`.
   - **Kymatio:** PyPI 0.3.0 has no JTFS, so the source install is main `50d7461` (BSD-3).
   - **text_embed.py:** allowlisted on the PC and queued as 7-0002, but not run.
@@ -600,8 +600,8 @@
 - **SYN-3 (prereg `syn-2026-12-15/PREREG-SYN3.md`):** the distance takes 93% of search time (62.8 ms vs a 4.6 ms render).
   - Arms: RC, RC32 (exact float32 distance, 2× faster) and RCT (34× cheaper screening tier).
   - Running: pilot on test4 (20 targets), then main on test7 (seed 783, 106 valid targets), via `var/syn/syn3.sh`.
-- **JTFS re-scoring of SYN-2:** `var/syn/syn2-jtfs.json`, running, 35 of 100 done at 13:50.
-- **15:20.** SYN-2 checked against JTFS: the retrieval gain holds (p = 6e-19); refinement over retrieval is not confirmed
+- **JTFS re-scoring of SYN-2:** `var/syn/syn2-jtfs.json`, running, 35 of 100 done at the first check.
+- **Before 14:00.** SYN-2 checked against JTFS: the retrieval gain holds (p = 6e-19); refinement over retrieval is not confirmed
   (43 vs 37, p = 0.58).
 - **Bug fixed:** `program()` was missing a clamp, so 10 of 100 RC programs did not reproduce. The SYN-2 verdict still
   holds on fresh renders.
@@ -610,3 +610,6 @@
 - **Next:** structure-level search (mutation and library at the program level) under a distance that agrees with JTFS;
   CREATE-3 form QD; the LatentMAS probe and text_embed, once the runner is back (F-043).
 - Table's sherpa-onnx/SenseVoice code was not found in the PC Table working tree or in the local branches paseo-dev/p0.
+- **Time-label correction:** the 12-16 report sent at about 14:00 used guessed clock times (14:25, 15:10, 15:20) that
+  were later than the real time. All of that work was done between 13:02 and about 14:00. The labels are corrected in
+  the documents.
