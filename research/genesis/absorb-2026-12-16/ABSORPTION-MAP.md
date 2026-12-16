@@ -161,3 +161,22 @@ Each line: what exists → what we take or decline → the measured or planned R
     RENAT grammar, not as a replacement.
 - **Order:** INV-4 (amortised wish → composition, own network) → INV-5 (CrossBeam-style conditioning on executions in
   the search) → ODEFormer as a cross-check proposer after a licence check.
+
+## 12-16 21:05: CREATE quality bottleneck, external candidate (not downloaded; approval needed)
+- **Listening page 3:** every CREATE-3 piece was rated poor (quality 1.6/5). CREATE-4 tries classical synthesis and
+  arrangement practice first. The strongest legal external route is a music foundation model.
+- **ACE-Step 1.5** (ACE Studio + StepFun):
+  - Code and weights are MIT-licensed according to the HF model cards and GitHub. v1-3.5B is Apache-2.0.
+  - The README recommends the "2B turbo" DiT for GPUs with **≤ 6 GB** of VRAM, so it fits the GTX 1660 SUPER (6 GB)
+    in principle. Speed on that card is unmeasured.
+  - It offers LoRA personalisation, repaint, cover and extract (stem) modes, and reports quality-scoring tools.
+- **Still to check before any use:**
+  - training-data provenance and any usage restrictions beyond MIT;
+  - exact file sizes and hashes;
+  - whether it runs offline on Turing (fp16, no bf16);
+  - rights of generated outputs.
+- **Intended use, if approved:**
+  1. A blind quality reference for listening page 4, so the bar is measured.
+  2. A teacher for RENAT's own material and arrangement networks (distillation of features or latents). It would not
+     be a permanent route for the work itself.
+- Nothing has been downloaded.
