@@ -1,4 +1,4 @@
-# LED-2 results (12-16 17:06 KST): the policy learned cause → operator mappings from experience, but full success does not rise; **rejected on the primary criterion**
+# LED-2 results (12-16 17:05 KST): the policy learned cause → operator mappings from experience, but full success does not rise; **rejected on the primary criterion**
 
 - **Policy:** 26,369-parameter MLP, P(improve | observation, operator, slot). Trained on 228 k hindsight-labelled
   edits of random laws (7.2% of edits improve). Held-out skeleton AUC **0.83**.
