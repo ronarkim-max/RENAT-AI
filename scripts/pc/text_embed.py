@@ -22,6 +22,7 @@ def main():
     ap.add_argument("--base", required=True); ap.add_argument("--revision", required=True)
     ap.add_argument("--phrases", required=True); ap.add_argument("--out", required=True)
     ap.add_argument("--labels", default="", help="json list of label phrases: also score log P(label | phrase prompt) per phrase")
+    ap.add_argument("--fewshot", default="", help="json list of [phrase, label] training examples put before each question (train split only)")
     ap.add_argument("--cpu-modules", default="embed_tokens_per_layer,vision_tower,audio_tower,embed_vision,embed_audio")
     a = ap.parse_args()
     import numpy as np
@@ -77,6 +78,7 @@ def main():
             setattr(model.model, tower, torch.nn.Identity())
     model.eval()
     labels = json.loads(Path(a.labels).read_text(encoding="utf-8")) if a.labels else []
+    shots = "".join(f'소리 편집 지시 "{x}"의 뜻을 한 단어로 말하면: {y}\n' for x, y in json.loads(Path(a.fewshot).read_text(encoding="utf-8"))) if a.fewshot else ""
     mids, lasts, eolm, eoll, LP = [], [], [], [], []
     with torch.no_grad():
         for p in phrases:
@@ -85,7 +87,7 @@ def main():
             hs = out.hidden_states; m = ids["attention_mask"][0].bool()
             mids.append(hs[len(hs) // 2][0][m].float().mean(0).cpu().numpy()); lasts.append(hs[-1][0][m].float().mean(0).cpu().numpy())
             # PromptEOL-style read-out (12-16): the state at the end of a prompt that asks for the phrase's meaning
-            q = f'소리 편집 지시 "{p}"의 뜻을 한 단어로 말하면:'
+            q = shots + f'소리 편집 지시 "{p}"의 뜻을 한 단어로 말하면:'
             ids = tok(q, return_tensors="pt").to("cuda"); hs = model(**ids, output_hidden_states=True).hidden_states
             eolm.append(hs[len(hs) // 2][0, -1].float().cpu().numpy()); eoll.append(hs[-1][0, -1].float().cpu().numpy())
             if labels:  # zero-shot: log P(label tokens | prompt), all labels in one padded batch

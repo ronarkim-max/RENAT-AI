@@ -29,3 +29,26 @@
   - In 7-0004 the Hub answered 429 (rate limit), so the job failed at load.
 - The HF cache shows no kernel directory created on 12-16. All three (`activation`, `einops`, `fla`) date from 12-10 12:49–12:50, so no new code was downloaded today.
 - The two lines are now in the script, matching `fusion_train.py` and `qlora_train.py`.
+
+## Reading through the model's interface (7-0005, 504 s, VRAM peak 4,025 MiB; npz sha256 `24520e98…`)
+Results on the 20 test-only paraphrases, using nearest train phrase or zero-shot label (chance: attribute 0.20,
+attribute + direction 0.10):
+
+| Read-out | attribute | attribute + direction |
+|---|---|---|
+| mean, middle layer | 0.35 | 0.25 |
+| PromptEOL state, middle layer | 0.35 | 0.30 |
+| zero-shot log P(label), raw | 0.35 | 0.20 |
+| zero-shot, mean-calibrated | 0.35 | 0.25 |
+
+- **Train phrases, for comparison:** calibrated zero-shot gets 0.83 / 0.70. The model knows the plain words
+  (밝게, 길게, 크게).
+- **Paraphrases it does not map:** domain idioms such as 먹먹하게 (muffled → darker), 여운 길게 (longer tail),
+  키 내려 (lower key) and 볼륨 내려 (volume down).
+  - Raw zero-shot answers are dominated by a "더 크게 / 더 빠르게" prior.
+- **Conclusion so far:** this local Gemma-4 snapshot does not carry the needed Korean sound-editing semantics in any of
+  the read-outs tried. Language generalisation is not free from it.
+- **Last cheap test, running as 7-0006:** in-context use of the training lexicon (22 train phrase → label pairs as
+  few-shot examples; no test phrase or label is ever shown).
+  - If that also fails, the honest options are a larger or different local LM (Table's Qwen3.5-4B is already on the PC),
+    or collecting real paraphrases from users. Picking an encoder is not the answer.
