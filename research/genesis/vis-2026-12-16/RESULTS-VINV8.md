@@ -1,4 +1,4 @@
-# VIS-INV-8 results (12-17 02:12 KST): the third-medium gate fails, and the failure is informative
+# VIS-INV-8 results (12-17 02:04 KST): the third-medium gate fails, and the failure is informative
 
 Prereg: `PREREG-VINV8.md` (02:03). Script: `scripts/vis/vinv8.py`. Data: `vinv8.json`.
 
