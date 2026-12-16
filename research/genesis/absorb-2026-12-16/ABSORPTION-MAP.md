@@ -181,8 +181,8 @@ Each line: what exists → what we take or decline → the measured or planned R
      be a permanent route for the work itself.
 - Nothing has been downloaded.
 
-## 12-16 22:30: the 22:02 directive (absorb creative intelligence itself), first map and concrete next experiments
-Facts below are from the cited primary pages (fetched 22:10–22:25). Nothing beyond ACE-Step has been downloaded.
+## 12-16 22:06: the 22:02 directive (absorb creative intelligence itself), first map and concrete next experiments
+Facts below are from the cited primary pages (fetched 22:03–22:06). Nothing beyond ACE-Step has been downloaded.
 
 ### Music (directive §2, §6)
 - **ACE-Step 1.5** (arXiv 2602.00744; MIT).
