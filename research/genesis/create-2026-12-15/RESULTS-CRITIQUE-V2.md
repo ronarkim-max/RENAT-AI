@@ -25,3 +25,19 @@ computed on the same final audio for comparison only; they did not drive any rev
   - A v3 rule would also flag unplanned loudness variation. It would be declared before use, like v2.
 - **No listening page yet**, under the pre-registered rule (T1 clean in all six; r24 is not). r24's overload survives
   three stem reductions; the next diagnostic is per-stem crest factor in section 0.
+
+## Addendum 20:10: cause of r24's overload, and staging v2 (declared before the rerun)
+- **Diagnosis** (each stem rendered alone): `body` reaches peak 0.944 on its own in section 0, while its RMS is
+  −49.9 dB.
+  - Its expression is a compressor with a −75.9 dB threshold, so it is almost silent apart from clicks: crest factor
+    about 50 dB.
+  - The CREATE-1 staging rule matches stems by RMS, so it raised `body`'s gain to the 8.0 cap. The clicks then drive the
+    master tanh into saturation.
+  - The ×0.6 reductions cannot fix this: the clicks still saturate.
+  - So the cause is the **staging rule**, not the form or the critique.
+- **Staging v2** (`CREATE_STAGING=peak`, an engineering rule that protects T1, not an aesthetic one): the existing RMS
+  target is kept, but a stem may not exceed −6 dBFS on its own before the master.
+  - Each stem's peak and crest factor are logged in `stems_db`.
+- **Rerun:** all six pieces with the same seeds, critique v2 and staging v2 → `var/create/v3e`. v3d results keep their
+  label.
+  - Listening-page rule unchanged: T1 and T2 must be clean in all six.

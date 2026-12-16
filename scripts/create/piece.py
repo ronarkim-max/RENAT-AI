@@ -136,8 +136,15 @@ def stage_gains(spec, out):
         a = render(program(sp)); st = sect_stats(a, bounds)
         act = [st[k]["rms_db"] for k in range(len(bounds) - 1) if lev[r][k] > 0.5]
         meas[r] = round(float(np.mean(act)) if act else -60.0, 2)
+        if os.environ.get("CREATE_STAGING") == "peak":  # staging v2 (RESULTS-CRITIQUE-V2 addendum): also cap by the stem's own peak
+            raw = sp; raw["master"] = 1.0
+            pk = float(np.abs(render(program(raw).replace("ma.tanh, ma.tanh", "_, _"))).max()) + 1e-9
+            meas[r + "_peak"] = round(pk, 4); meas[r + "_crest_db"] = round(20 * np.log10(pk) - meas[r], 1)
     for r in ROLES:
-        spec["voices"][r]["gain"] = round(float(np.clip(spec["voices"][r]["gain"] * 10 ** ((-24 - meas[r]) / 20), 0.02, 8.0)), 4)
+        g = spec["voices"][r]["gain"] * 10 ** ((-24 - meas[r]) / 20)
+        if r + "_peak" in meas:  # a stem may not exceed -6 dBFS on its own before the master, whatever its RMS
+            g = min(g, spec["voices"][r]["gain"] * 0.5 / meas[r + "_peak"])
+        spec["voices"][r]["gain"] = round(float(np.clip(g, 0.02, 8.0)), 4)
     return meas
 
 
