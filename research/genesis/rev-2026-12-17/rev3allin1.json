@@ -1,0 +1,211 @@
+{
+ "c5s41": {
+  "true_bpm": 105,
+  "est_bpm": 105,
+  "bpm_ok": true,
+  "beat_F": 0.194,
+  "beat_F_offbeat_check": 0.0,
+  "downbeats": 3,
+  "bound_hits": "1/2",
+  "labels": [
+   "start",
+   "intro",
+   "intro",
+   "intro",
+   "intro"
+  ]
+ },
+ "c5s42": {
+  "true_bpm": 122,
+  "est_bpm": 122,
+  "bpm_ok": true,
+  "beat_F": 0.992,
+  "beat_F_offbeat_check": 0.0,
+  "downbeats": 32,
+  "bound_hits": "2/3",
+  "labels": [
+   "start",
+   "intro",
+   "intro",
+   "intro",
+   "inst"
+  ]
+ },
+ "c5s43": {
+  "true_bpm": 117,
+  "est_bpm": 118,
+  "bpm_ok": true,
+  "beat_F": 1.0,
+  "beat_F_offbeat_check": 0.0,
+  "downbeats": 32,
+  "bound_hits": "2/4",
+  "labels": [
+   "intro",
+   "inst",
+   "inst",
+   "intro",
+   "intro"
+  ]
+ },
+ "c5s44": {
+  "true_bpm": 95,
+  "est_bpm": 95,
+  "bpm_ok": true,
+  "beat_F": 1.0,
+  "beat_F_offbeat_check": 0.0,
+  "downbeats": 26,
+  "bound_hits": "2/2",
+  "labels": [
+   "intro",
+   "intro",
+   "intro",
+   "solo"
+  ]
+ },
+ "c5s45": {
+  "true_bpm": 119,
+  "est_bpm": 120,
+  "bpm_ok": true,
+  "beat_F": 0.924,
+  "beat_F_offbeat_check": 0.0,
+  "downbeats": 28,
+  "bound_hits": "1/2",
+  "labels": [
+   "start",
+   "chorus",
+   "outro",
+   "end"
+  ]
+ },
+ "c5s46": {
+  "true_bpm": 93,
+  "est_bpm": 94,
+  "bpm_ok": true,
+  "beat_F": 0.701,
+  "beat_F_offbeat_check": 0.0,
+  "downbeats": 13,
+  "bound_hits": "1/2",
+  "labels": [
+   "intro",
+   "intro",
+   "intro"
+  ]
+ },
+ "a1": {
+  "prompt_bpm": 96,
+  "est_bpm": 97,
+  "bpm_ok": true,
+  "labels": [
+   "start",
+   "solo",
+   "outro",
+   "end"
+  ],
+  "bounds": [
+   0.0,
+   0.0,
+   30.3,
+   57.1
+  ]
+ },
+ "a2": {
+  "prompt_bpm": 110,
+  "est_bpm": 109,
+  "bpm_ok": true,
+  "labels": [
+   "intro",
+   "outro",
+   "end"
+  ],
+  "bounds": [
+   0.0,
+   26.2,
+   58.3
+  ]
+ },
+ "a3": {
+  "prompt_bpm": 124,
+  "est_bpm": 122,
+  "bpm_ok": true,
+  "labels": [
+   "intro",
+   "intro",
+   "intro",
+   "intro",
+   "intro"
+  ],
+  "bounds": [
+   0.0,
+   0.1,
+   15.4,
+   31.2,
+   46.7
+  ]
+ },
+ "a4": {
+  "prompt_bpm": 126,
+  "est_bpm": 125,
+  "bpm_ok": true,
+  "labels": [
+   "start",
+   "intro",
+   "intro",
+   "outro",
+   "end"
+  ],
+  "bounds": [
+   0.0,
+   0.6,
+   23.7,
+   42.4,
+   57.9
+  ]
+ },
+ "a5": {
+  "prompt_bpm": 100,
+  "est_bpm": 100,
+  "bpm_ok": true,
+  "labels": [
+   "start",
+   "intro",
+   "intro",
+   "outro",
+   "end"
+  ],
+  "bounds": [
+   0.0,
+   1.1,
+   19.7,
+   38.9,
+   58.1
+  ]
+ },
+ "a6": {
+  "prompt_bpm": 90,
+  "est_bpm": 90,
+  "bpm_ok": true,
+  "labels": [
+   "start",
+   "intro",
+   "solo",
+   "outro",
+   "end"
+  ],
+  "bounds": [
+   0.0,
+   0.0,
+   24.1,
+   45.4,
+   57.7
+  ]
+ },
+ "primary": {
+  "beatF>=0.8": 4,
+  "bpm_ok_c5": 6,
+  "met": true
+ },
+ "secondary": {
+  "bpm_ok_ace": 6,
+  "c5_bound_hits": "9/15"
+ }
+}

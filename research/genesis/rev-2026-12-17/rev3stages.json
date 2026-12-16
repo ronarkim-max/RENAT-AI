@@ -1,0 +1,189 @@
+{
+ "s41": {
+  "sep_sisdr": {
+   "ground": [
+    "bass",
+    19.1
+   ],
+   "body": [
+    "other",
+    0.1
+   ],
+   "motion": [
+    "other",
+    -1.1
+   ],
+   "air": [
+    "vocals",
+    -21.0
+   ],
+   "drums": [
+    "drums",
+    10.8
+   ]
+  },
+  "trans_oracle_f1": {
+   "ground": 0.574,
+   "body": 0.042,
+   "motion": 0.0,
+   "air": 0.167
+  },
+  "trans_oracle_union_f1": 0.306
+ },
+ "s42": {
+  "sep_sisdr": {
+   "ground": [
+    "bass",
+    -1.0
+   ],
+   "body": [
+    "other",
+    -0.8
+   ],
+   "motion": [
+    "other",
+    -6.5
+   ],
+   "air": [
+    "other",
+    -4.3
+   ],
+   "drums": [
+    "drums",
+    16.9
+   ]
+  },
+  "trans_oracle_f1": {
+   "ground": 0.228,
+   "body": 0.123,
+   "motion": 0.945,
+   "air": 0.0
+  },
+  "trans_oracle_union_f1": 0.391
+ },
+ "s43": {
+  "sep_sisdr": {
+   "ground": [
+    "bass",
+    7.9
+   ],
+   "body": [
+    "other",
+    5.2
+   ],
+   "motion": [
+    "drums",
+    -6.0
+   ],
+   "air": [
+    "other",
+    -9.0
+   ],
+   "drums": [
+    "drums",
+    5.3
+   ]
+  },
+  "trans_oracle_f1": {
+   "ground": 0.174,
+   "body": 0.315,
+   "motion": 0.0,
+   "air": 0.667
+  },
+  "trans_oracle_union_f1": 0.195
+ },
+ "s44": {
+  "sep_sisdr": {
+   "ground": [
+    "bass",
+    10.6
+   ],
+   "body": [
+    "other",
+    5.9
+   ],
+   "motion": [
+    "other",
+    -7.5
+   ],
+   "air": [
+    "other",
+    -19.7
+   ],
+   "drums": [
+    "drums",
+    16.0
+   ]
+  },
+  "trans_oracle_f1": {
+   "ground": 0.142,
+   "body": 0.188,
+   "motion": 0.204,
+   "air": 0.296
+  },
+  "trans_oracle_union_f1": 0.2
+ },
+ "s45": {
+  "sep_sisdr": {
+   "ground": [
+    "bass",
+    5.0
+   ],
+   "body": [
+    "vocals",
+    -0.0
+   ],
+   "motion": [
+    "other",
+    2.3
+   ],
+   "air": [
+    "other",
+    -10.0
+   ],
+   "drums": [
+    "drums",
+    19.9
+   ]
+  },
+  "trans_oracle_f1": {
+   "ground": 0.237,
+   "body": 0.035,
+   "motion": 0.007,
+   "air": 0.814
+  },
+  "trans_oracle_union_f1": 0.112
+ },
+ "s46": {
+  "sep_sisdr": {
+   "ground": [
+    "bass",
+    9.2
+   ],
+   "body": [
+    "other",
+    -5.0
+   ],
+   "motion": [
+    "other",
+    -0.0
+   ],
+   "air": [
+    "other",
+    -6.1
+   ],
+   "drums": [
+    "drums",
+    15.4
+   ]
+  },
+  "trans_oracle_f1": {
+   "ground": 0.165,
+   "body": 0.1,
+   "motion": 0.0,
+   "air": 0.868
+  },
+  "trans_oracle_union_f1": 0.24
+ },
+ "mean_trans_oracle_union_f1": 0.241
+}

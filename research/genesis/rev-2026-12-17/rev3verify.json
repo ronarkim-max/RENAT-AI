@@ -1,0 +1,51 @@
+{
+ "dropped_kwargs": [],
+ "n_params": 41984456,
+ "st_metadata_keys": [
+  "args",
+  "klass",
+  "kwargs"
+ ],
+ "st_meta_matches_sidecar": {
+  "klass": true,
+  "args": true,
+  "kwargs": true
+ },
+ "remix": [
+  {
+   "id": "a1",
+   "drums": 1.12,
+   "bass": 35.37,
+   "other": 31.95,
+   "vocals": -2.56
+  },
+  {
+   "id": "a2",
+   "drums": 30.66,
+   "bass": 24.42,
+   "other": 21.24,
+   "vocals": 0.12
+  },
+  {
+   "id": "a3",
+   "drums": 23.58,
+   "bass": 21.26,
+   "other": 15.79,
+   "vocals": -2.51
+  }
+ ],
+ "resampy_filter_file": "C:\\Users\\User\\AI-Work\\renat-pc\\tools\\rev-venv\\Lib\\site-packages\\resampy\\data",
+ "resampy_filter_files": [
+  "kaiser_best.npz",
+  "kaiser_fast.npz"
+ ],
+ "resampy": {
+  "calls_44k": 0,
+  "calls_22k": 0,
+  "n44": 348,
+  "n22": 349,
+  "jaccard_exact": 0.91,
+  "librosa": "1.0.1",
+  "resampy": "0.4.2"
+ }
+}
