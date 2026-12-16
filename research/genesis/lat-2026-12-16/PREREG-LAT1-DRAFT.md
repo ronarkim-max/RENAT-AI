@@ -1,4 +1,4 @@
-# LAT-1 (draft, 12-16 19:02 KST): latent vs structured communication between heterogeneous networks with real information asymmetry
+# LAT-1 (draft, 12-16 18:58 KST): latent vs structured communication between heterogeneous networks with real information asymmetry
 
 Follows the external causal audits (arXiv 2608.04893: content transfers only under information asymmetry) and user
 directive 18:25 §4.
