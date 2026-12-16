@@ -84,7 +84,7 @@ Raw output: `lat1a-run1.json`.
   - That points to the *receiver-side, jointly trained fusion* in the absorption map (C2C-style), not to more
     read-out tuning.
 
-## Diagnostic (02:30): other read-outs do not fix it
+## Diagnostic (02:20): other read-outs do not fix it
 - The adapter was refitted on the same train wishes and tested on held-out phrasings, mean per-key accuracy:
   - EOL mid+last 0.444 (the LAT-1a choice);
   - mean-pooled mid+last 0.403;

@@ -25,7 +25,7 @@ Prereg: `PREREG-INV11.md` (00:12). Script: `scripts/laws/inv11.py`. Summary: `da
       learning cannot help, and the problem is the composition grammar (more states, more operators), not the
       learner.
 
-## Reachability diagnostic (02:27; `data/reach.json`, 200 k random compositions per arm)
+## Reachability diagnostic (02:16; `data/reach.json`, 200 k random compositions per arm)
 | arm | unseen-8 hits per 10 k valid | per-combination hits (sorted) |
 |---|---|---|
 | base library | 15.8 | 2, 3, 4, 6, 16, 18, 23, 91 |

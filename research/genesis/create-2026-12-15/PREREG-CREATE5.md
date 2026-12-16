@@ -1,4 +1,4 @@
-# CREATE-5: space and contrast (pre-registered 12-17 02:40 KST, before the six pieces exist; smoke s41 discarded)
+# CREATE-5: space and contrast (pre-registered 12-17 02:27 KST, before the six pieces exist; smoke s41 discarded)
 
 Based on the post-hoc ACE vs CREATE contrast (`RESULTS-CREATE4.md`): ACE leaves spectral space and has large
 dynamics; CREATE-3/4 fill the band at constant density. Three common-practice changes, labelled as agent rules in each
