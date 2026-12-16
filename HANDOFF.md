@@ -569,7 +569,7 @@
 - **CREATE-1:** no listening answers yet (db empty at 08:00).
 - **Sandbox:** restarted twice. Background jobs must be resumable (shards, per-epoch checkpoints, search skips finished targets).
 
-## 11-z. 12-16 12:40 KST (strategy overhaul directive, 10:42)
+## 11-z. 12-16 11:00 KST (strategy overhaul directive, 10:42)
 - Absorption map: `research/genesis/absorb-2026-12-16/ABSORPTION-MAP.md` (CTAG, PNP/JTFS, SOAR/CodeIt, TRM, TransNAR/LatentMAS, Audiobox Aesthetics, Korean streaming ASR).
 - **Measured 10× lever:** DawDreamer compile-once slider rendering is 12–51× faster per candidate.
   - **SYN-2 pilot:** RC 4.32 < retr8 5.08 < evoT 5.53 (20 targets, 30 s each).
@@ -585,3 +585,4 @@
   - SYN memory can be overridden (`SYN_MEMORY`).
   - Fine-tune via `SYN_INIT` / `SYN_LR` / `SYN_EPOCHS`.
   - Never edit a running bash script (bash reads it incrementally); restart it instead.
+- 12:15 **SYN-2 main confirmed:** RC beats retr8 on 82/82 (p=4e-15) and evoT on 94/100. RCS (random structure moves) rejected. MSS target-spectra cache added.
