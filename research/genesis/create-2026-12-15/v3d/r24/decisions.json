@@ -1,0 +1,275 @@
+{
+ "decisions": [
+  {
+   "who": "renat",
+   "what": "material: 12 invented macros as prior; 127 valid candidates -> 15 QD elites (brightness x flux), most novel vs memory"
+  },
+  {
+   "who": "renat",
+   "what": "roles = best (role fit [agent rule] + 1.5 x novelty [renat space]) among elites"
+  },
+  {
+   "who": "renat",
+   "what": "form archive: 2769 candidate forms in a learned 2-D behaviour plane (PCA 0.40 of variance, shared by all pieces), 36/36 cells occupied; best coherence+contrast per cell"
+  },
+  {
+   "who": "agent",
+   "what": "cell choice rule: far from the cells of earlier pieces (spread), cell (0, 0); intent-to-region mapping not learned yet"
+  },
+  {
+   "who": "renat",
+   "what": "form: 3 sections at [0.0, np.float64(46.5), np.float64(54.9), 64.0], contrast 0.200, coherence 0.917",
+   "levels": {
+    "ground": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "body": [
+     1.0,
+     0.0,
+     0.6
+    ],
+    "motion": [
+     0.0,
+     0.6,
+     0.6
+    ],
+    "air": [
+     1.0,
+     0.3,
+     0.6
+    ]
+   }
+  },
+  {
+   "who": "agent",
+   "what": "duck amount, pan, hall drawn at random (not yet decided by RENAT)"
+  },
+  {
+   "who": "agent",
+   "what": "frame v3 revise: a quiet section raises its own role levels; a role at full level in every section is lowered"
+  },
+  {
+   "who": "agent",
+   "what": "stem-measured gain staging (CREATE-1 rule)",
+   "stems_db": {
+    "ground": -14.51,
+    "body": -49.89,
+    "motion": -42.96,
+    "air": -28.96
+   }
+  },
+  {
+   "who": "agent",
+   "what": "critique v2 (PREREG-CRITIQUE-V2): technical T1/T2 + form-relative F1/F2; harsh/bassy/mono are observations only"
+  }
+ ],
+ "critique": [
+  {
+   "round": 0,
+   "sections": [
+    {
+     "rms_db": -19.71,
+     "peak": 1.0,
+     "near_clip": 0.00011,
+     "centroid_hz": 5910.6,
+     "low_share": 0.016,
+     "side_mid_db": -10.74
+    },
+    {
+     "rms_db": -23.86,
+     "peak": 0.969,
+     "near_clip": 0.0,
+     "centroid_hz": 5970.0,
+     "low_share": 0.012,
+     "side_mid_db": -8.64
+    },
+    {
+     "rms_db": -22.88,
+     "peak": 0.996,
+     "near_clip": 3e-05,
+     "centroid_hz": 5905.3,
+     "low_share": 0.014,
+     "side_mid_db": -8.64
+    }
+   ],
+   "findings": [
+    "overload in section 0 (peak 1.0)",
+    "overload in section 2 (peak 0.996)",
+    "planned timbre trajectory not realised (Spearman -0.50)"
+   ],
+   "observations": [
+    "section 0: loud and bright (centroid 5910.6 Hz)",
+    "section 1: loud and bright (centroid 5970.0 Hz)",
+    "section 2: loud and bright (centroid 5905.3 Hz)"
+   ],
+   "measures": {
+    "F1_r": 0.977,
+    "F2_rho": -0.5,
+    "plan_energy_range": 0.7
+   },
+   "v1_findings": [
+    "saturating master (tanh at the ceiling)",
+    "harsh: loud and bright (centroid 5910.6 Hz)",
+    "harsh: loud and bright (centroid 5970.0 Hz)",
+    "saturating master (tanh at the ceiling)",
+    "harsh: loud and bright (centroid 5905.3 Hz)"
+   ],
+   "revisions": [
+    "stem_peak: body \u00d70.6 (highest stem peak in section 0)"
+   ]
+  },
+  {
+   "round": 1,
+   "sections": [
+    {
+     "rms_db": -19.72,
+     "peak": 0.999,
+     "near_clip": 4e-05,
+     "centroid_hz": 5827.2,
+     "low_share": 0.014,
+     "side_mid_db": -10.76
+    },
+    {
+     "rms_db": -23.87,
+     "peak": 0.914,
+     "near_clip": 0.0,
+     "centroid_hz": 5975.8,
+     "low_share": 0.012,
+     "side_mid_db": -8.64
+    },
+    {
+     "rms_db": -22.91,
+     "peak": 0.958,
+     "near_clip": 0.0,
+     "centroid_hz": 5783.5,
+     "low_share": 0.013,
+     "side_mid_db": -8.62
+    }
+   ],
+   "findings": [
+    "overload in section 0 (peak 0.999)",
+    "planned timbre trajectory not realised (Spearman -0.50)"
+   ],
+   "observations": [
+    "section 0: loud and bright (centroid 5827.2 Hz)",
+    "section 1: loud and bright (centroid 5975.8 Hz)",
+    "section 2: loud and bright (centroid 5783.5 Hz)"
+   ],
+   "measures": {
+    "F1_r": 0.976,
+    "F2_rho": -0.5,
+    "plan_energy_range": 0.7
+   },
+   "v1_findings": [
+    "saturating master (tanh at the ceiling)",
+    "harsh: loud and bright (centroid 5827.2 Hz)",
+    "harsh: loud and bright (centroid 5975.8 Hz)",
+    "harsh: loud and bright (centroid 5783.5 Hz)"
+   ],
+   "revisions": [
+    "stem_peak: body \u00d70.6 (highest stem peak in section 0)"
+   ]
+  },
+  {
+   "round": 2,
+   "sections": [
+    {
+     "rms_db": -19.74,
+     "peak": 0.987,
+     "near_clip": 0.0,
+     "centroid_hz": 5740.4,
+     "low_share": 0.013,
+     "side_mid_db": -10.76
+    },
+    {
+     "rms_db": -23.87,
+     "peak": 0.914,
+     "near_clip": 0.0,
+     "centroid_hz": 5978.8,
+     "low_share": 0.012,
+     "side_mid_db": -8.63
+    },
+    {
+     "rms_db": -22.95,
+     "peak": 0.92,
+     "near_clip": 0.0,
+     "centroid_hz": 5715.9,
+     "low_share": 0.013,
+     "side_mid_db": -8.59
+    }
+   ],
+   "findings": [
+    "overload in section 0 (peak 0.987)",
+    "planned timbre trajectory not realised (Spearman -0.50)"
+   ],
+   "observations": [
+    "section 0: loud and bright (centroid 5740.4 Hz)",
+    "section 1: loud and bright (centroid 5978.8 Hz)",
+    "section 2: loud and bright (centroid 5715.9 Hz)"
+   ],
+   "measures": {
+    "F1_r": 0.974,
+    "F2_rho": -0.5,
+    "plan_energy_range": 0.7
+   },
+   "v1_findings": [
+    "saturating master (tanh at the ceiling)",
+    "harsh: loud and bright (centroid 5740.4 Hz)",
+    "harsh: loud and bright (centroid 5978.8 Hz)",
+    "harsh: loud and bright (centroid 5715.9 Hz)"
+   ],
+   "revisions": [
+    "stem_peak: motion \u00d70.6 (highest stem peak in section 0)"
+   ]
+  },
+  {
+   "round": 3,
+   "sections": [
+    {
+     "rms_db": -19.74,
+     "peak": 0.987,
+     "near_clip": 0.0,
+     "centroid_hz": 5740.4,
+     "low_share": 0.013,
+     "side_mid_db": -10.76
+    },
+    {
+     "rms_db": -26.28,
+     "peak": 0.756,
+     "near_clip": 0.0,
+     "centroid_hz": 5968.9,
+     "low_share": 0.013,
+     "side_mid_db": -8.56
+    },
+    {
+     "rms_db": -24.66,
+     "peak": 0.818,
+     "near_clip": 0.0,
+     "centroid_hz": 5781.0,
+     "low_share": 0.014,
+     "side_mid_db": -8.67
+    }
+   ],
+   "findings": [
+    "overload in section 0 (peak 0.987)",
+    "planned timbre trajectory not realised (Spearman -0.50)"
+   ],
+   "observations": [
+    "section 0: loud and bright (centroid 5740.4 Hz)",
+    "section 2: loud and bright (centroid 5781.0 Hz)"
+   ],
+   "measures": {
+    "F1_r": 0.98,
+    "F2_rho": -0.5,
+    "plan_energy_range": 0.7
+   },
+   "v1_findings": [
+    "saturating master (tanh at the ceiling)",
+    "harsh: loud and bright (centroid 5740.4 Hz)",
+    "harsh: loud and bright (centroid 5781.0 Hz)"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "decisions": [
+  {
+   "who": "renat",
+   "what": "material: 12 invented macros as prior; 129 valid candidates -> 16 QD elites (brightness x flux), most novel vs memory"
+  },
+  {
+   "who": "renat",
+   "what": "roles = best (role fit [agent rule] + 1.5 x novelty [renat space]) among elites"
+  },
+  {
+   "who": "renat",
+   "what": "form archive: 2796 candidate forms in a learned 2-D behaviour plane (PCA 0.40 of variance, shared by all pieces), 36/36 cells occupied; best coherence+contrast per cell"
+  },
+  {
+   "who": "agent",
+   "what": "cell choice rule: far from the cells of earlier pieces (spread), cell (5, 1); intent-to-region mapping not learned yet"
+  },
+  {
+   "who": "renat",
+   "what": "form: 3 sections at [0.0, np.float64(41.4), np.float64(57.2), 64.0], contrast 0.501, coherence 0.767",
+   "levels": {
+    "ground": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "body": [
+     0.0,
+     0.3,
+     0.0
+    ],
+    "motion": [
+     0.6,
+     0.0,
+     1.0
+    ],
+    "air": [
+     1.0,
+     0.0,
+     0.3
+    ]
+   }
+  },
+  {
+   "who": "agent",
+   "what": "duck amount, pan, hall drawn at random (not yet decided by RENAT)"
+  },
+  {
+   "who": "agent",
+   "what": "frame v3 revise: a quiet section raises its own role levels; a role at full level in every section is lowered"
+  },
+  {
+   "who": "agent",
+   "what": "stem-measured gain staging (CREATE-1 rule)",
+   "stems_db": {
+    "ground": -5.48,
+    "body": -60.0,
+    "motion": -42.95,
+    "air": -27.24
+   }
+  },
+  {
+   "who": "agent",
+   "what": "critique v2 (PREREG-CRITIQUE-V2): technical T1/T2 + form-relative F1/F2; harsh/bassy/mono are observations only"
+  }
+ ],
+ "critique": [
+  {
+   "round": 0,
+   "sections": [
+    {
+     "rms_db": -19.47,
+     "peak": 0.834,
+     "near_clip": 0.0,
+     "centroid_hz": 2277.7,
+     "low_share": 0.007,
+     "side_mid_db": -16.02
+    },
+    {
+     "rms_db": -1.1,
+     "peak": 0.994,
+     "near_clip": 0.00501,
+     "centroid_hz": 6483.0,
+     "low_share": 0.06,
+     "side_mid_db": -23.08
+    },
+    {
+     "rms_db": -13.65,
+     "peak": 0.886,
+     "near_clip": 0.0,
+     "centroid_hz": 1561.2,
+     "low_share": 0.064,
+     "side_mid_db": -15.13
+    }
+   ],
+   "findings": [
+    "overload in section 1 (peak 0.994)"
+   ],
+   "observations": [
+    "section 1: loud and bright (centroid 6483.0 Hz)"
+   ],
+   "measures": {
+    "F1_r": null,
+    "F2_rho": 1.0,
+    "plan_energy_range": 0.187
+   },
+   "v1_findings": [
+    "saturating master (tanh at the ceiling)",
+    "harsh: loud and bright (centroid 6483.0 Hz)",
+    "dynamic form does not follow the plan (levels [-19.47, -1.1, -13.65] vs plan energy [np.float64(1.6), np.float64(1.3), np.float64(1.3)])"
+   ],
+   "revisions": [
+    "stem_peak: body \u00d70.6 (highest stem peak in section 1)"
+   ]
+  },
+  {
+   "round": 1,
+   "sections": [
+    {
+     "rms_db": -20.88,
+     "peak": 0.701,
+     "near_clip": 0.0,
+     "centroid_hz": 2277.7,
+     "low_share": 0.007,
+     "side_mid_db": -16.33
+    },
+    {
+     "rms_db": -3.01,
+     "peak": 0.946,
+     "near_clip": 0.0,
+     "centroid_hz": 6312.3,
+     "low_share": 0.06,
+     "side_mid_db": -20.22
+    },
+    {
+     "rms_db": -16.69,
+     "peak": 0.886,
+     "near_clip": 0.0,
+     "centroid_hz": 1578.5,
+     "low_share": 0.048,
+     "side_mid_db": -14.63
+    }
+   ],
+   "findings": [],
+   "observations": [
+    "section 1: loud and bright (centroid 6312.3 Hz)"
+   ],
+   "measures": {
+    "F1_r": null,
+    "F2_rho": 1.0,
+    "plan_energy_range": 0.187
+   },
+   "v1_findings": [
+    "harsh: loud and bright (centroid 6312.3 Hz)",
+    "dynamic form does not follow the plan (levels [-20.88, -3.01, -16.69] vs plan energy [np.float64(1.6), np.float64(1.3), np.float64(1.3)])"
+   ]
+  }
+ ]
+}
