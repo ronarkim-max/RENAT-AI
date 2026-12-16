@@ -1,4 +1,4 @@
-# ACE-Step 1.5 code review before the offline evaluation (12-16 23:16 KST)
+# ACE-Step 1.5 code review before the offline evaluation (12-16 23:14 KST)
 
 Pinned code: commit ca1e85fe. Weights: HF revision 19671f40. Evaluation driver: `scripts/pc/ace_eval.py`.
 
