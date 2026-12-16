@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fold Module</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        canvas {
+            background: #1e1e1e;
+            border: 2px solid #333;
+            border-radius: 8px;
+            cursor: crosshair;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .label {
+            position: absolute;
+            pointer-events: none;
+            color: #666;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<script>
+    // --- Module Parameters ---
+    const params = {
+        drive: { min: 0, max: 20, default: 1, label: "Drive" },
+        mix: { min: 0, max: 1, default: 1, label: "Mix" }
+    };
+
+    // --- State ---
+    let currentValues = { drive: 1, mix: 1 };
+    let isDragging = false;
+    let activeParamId = null;
+    let canvas = document.getElementById('canvas');
+    let ctx = canvas.getContext('2d');
+    let width, height;
+
+    // --- Initialization ---
+    function resize() {
+        width = canvas.width = canvas.offsetWidth;
+        height = canvas.height = canvas.offsetHeight;
+        draw();
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // --- UI Logic (MCP Protocol) ---
+    function sendRequest(method, params, id) {
+        const msg = {
+            jsonrpc: "2.0",
+            id: id,
+            method: method,
+            params: params
+        };
+        window.parent.postMessage(msg, '*');
+    }
+
+    function sendNotification(method, params) {
+        const msg = {
+            jsonrpc: "2.0",
+            method: method,
+            params: params
+        };
+        window.parent.postMessage(msg, '*');
+    }
+
+    // --- Drawing & Interaction ---
+    function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Draw Grid
+        ctx.strokeStyle = '#333';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let x = 0; x < width; x += 50) { ctx.moveTo(x, 0); ctx.lineTo(x, height); }
+        for (let y = 0; y < height; y += 50) { ctx.moveTo(0, y); ctx.lineTo(width, y); }
+        ctx.stroke();
+
+        // Draw Sine Wave
+        ctx.strokeStyle = '#444';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        const centerY = height / 2;
+        const amp = height / 3;
+        ctx.moveTo(0, centerY);
+        for (let x = 0; x < width; x += 1) {
+            const y = centerY + amp * Math.sin(x * 0.05);
+            ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Draw Folded Curve (The Visualizer)
+        const drive = currentValues.drive;
+        const mix = currentValues.mix;
+        
+        // Formula: out = (1 - mix) * in + mix * sin(drive * pi/2 * in)
+        // We visualize the 'in' signal (straight line) vs 'out' signal (folded)
+        // If mix is 0, we see the straight line (Clean). If mix is 1, we see the folded line (Broken).
+        
+        ctx.beginPath();
+        ctx.strokeStyle = '#00ffcc'; // Light cyan for the folded wave
+        ctx.lineWidth = 2;
+        
+        // The "Clean" signal is just a straight diagonal for visualization purposes in this specific demo
+        // Or we can draw the 'out' signal as the folded sine wave.
+        // Let's draw the 'out' signal (the result of the mix).
+        
+        for (let x = 0; x < width; x += 1) {
+            const inVal = x * 0.05;
+            const outVal = (1 - mix) * inVal + mix * Math.sin(drive * (Math.PI/2) * inVal);
+            const y = centerY - outVal * amp * 0.5; // Scale down slightly for visibility
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Draw Highlight on the curve where the user is dragging
+        if (isDragging && activeParamId) {
+            const x = activeParamId === 'drive' ? width * 0.3 : width * 0.7;
+            const y = centerY;
+            
+            ctx.strokeStyle = '#ff0055'; // Red for active
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(x, centerY - 10);
+            ctx.lineTo(x, centerY + 10);
+            ctx.stroke();
+        }
+
+        // Draw Labels
+        ctx.fillStyle = '#666';
+        ctx.font = '12px sans-serif';
+        ctx.textAlign = 'center';
+        
+        const labelX = width * 0.3;
+        const labelY = centerY + 20;
+        ctx.fillText("Clean (Straight)", labelX, labelY);
+
+        const labelX2 = width * 0.7;
+        const labelY2 = centerY + 20;
+        ctx.fillText("Folded (Broken)", labelX2, labelY2);
+    }
+
+    function updateParam(id, val) {
+        if (id === 'drive') currentValues.drive = val;
+        if (id === 'mix') currentValues.mix = val;
+        
+        // Clamp values
+        if (currentValues.drive < params.drive.min) currentValues.drive = params.drive.min;
+        if (currentValues.drive > params.drive.max) currentValues.drive = params.drive.max;
+        if (currentValues.mix < params.mix.min) currentValues.mix = params.mix.min;
+        if (currentValues.mix > params.mix.max) currentValues.mix = params.mix.max;
+
+        draw();
+        
+        // Send notification to parent module if initialized
+        if (window.parent && window.parent.addEventListener) {
+            // We assume the parent will handle the tool-result notification
+            // But we need to trigger the "update" logic here.
+            // The protocol says: "Table then sends ... with the current values".
+            // Since we are the UI, we need to tell the parent what changed?
+            // Actually, usually the UI updates its own display, and sends a request when dragging ends.
+            // However, for a real-time visualizer, we might want to notify the parent of the current state.
+            // Let's wait for the request phase (pointerup) to send the values.
+        }
+    }
+
+    // --- Event Listeners ---
+    canvas.addEventListener('pointerdown', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const midX = width / 2;
+        const leftX = width * 0.3;
+        const rightX = width * 0.7;
+
+        // Determine which zone
+        if (x < midX) {
+            activeParamId = 'drive';
+            isDragging = true;
+            setPointerCapture(e.pointerId);
+        } else {
+            activeParamId = 'mix';
+            isDragging = true;
+            setPointerCapture(e.pointerId);
+        }
+        draw();
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+        if (isDragging && activeParamId) {
+            const rect = canvas.getBoundingClientRect();
+            let x = e.clientX - rect.left;
+            let y = e.clientY - rect.top;
+
+            // Keep within canvas bounds
+            x = Math.max(0, Math.min(width, x));
+            y = Math.max(0, Math.min(height, y));
+
+            // Map Y position to value (0 to 1)
+            const val = (1 - (y / height)) * 1; // Invert so top is high value? 
+            // Actually, let's map top (0) to max (1) and bottom (height) to min (0)
+            // drive: 0 to 20. mix: 0 to 1.
+            
+            let rawVal = 1 - (y / height); // Top is 1, Bottom is 0
+            
+            if (activeParamId === 'drive') {
+                rawVal = rawVal * 20;
+            } else {
+                rawVal = rawVal * 1;
+            }
+            
+            updateParam(activeParamId, rawVal);
+        }
+    });
+
+    canvas.addEventListener('pointerup', () => {
+        if (isDragging && activeParamId) {
+            // Send request to parent to set values
+            const id = Math.random().toString(36).substr(2, 9);
+            sendRequest(
+                'tools/call', 
+                {
+                    name: 'set_params',
+                    arguments: {
+                        values: {
+                            [activeParamId]: currentValues[activeParamId]
+                        }
+                    }
+                },
+                id
+            );
+            isDragging = false;
+            activeParamId = null;
+        }
+    });
+
+    canvas.addEventListener('pointerleave', () => {
+        isDragging = false;
+        activeParamId = null;
+    });
+
+    // --- MCP Protocol Handlers ---
+    window.addEventListener('message', (e) => {
+        const msg = e.data;
+        if (!msg || msg.jsonrpc !== '2.0') return;
+
+        // 1. Initialization Response
+        if (msg.method === 'ui/notifications/initialized') {
+            // The parent has initialized. Now we need to send the initial tool result.
+            sendNotification('ui/notifications/tool-result', {
+                structuredContent: {
+                    params: {
+                        drive: { value: currentValues.drive, min: params.drive.min, max: params.drive.max, label: params.drive.label, protected: false },
+                        mix: { value: currentValues.mix, min: params.mix.min, max: params.mix.max, label: params.mix.label, protected: false }
+                    }
+                }
+            });
+        }
+
+        // 2. Tool Result (from parent)
+        if (msg.method === 'result') {
+            // Handle the response from 'set_params'
+            console.log('Received tool result:', msg.result);
+        }
+
+        // 3. Error
+        if (msg.error) {
+            console.error('Error:', msg.error);
+        }
+    });
+
+</script>
+</body>
+</html>

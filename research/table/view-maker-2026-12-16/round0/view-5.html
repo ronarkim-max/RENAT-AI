@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fold Module</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #eee;
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        
+        h2 {
+            color: #a0a0a0;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+        
+        .controls {
+            margin-bottom: 20px;
+            color: #666;
+            font-size: 0.9em;
+            text-align: center;
+        }
+
+        canvas {
+            border: 2px solid #444;
+            border-radius: 8px;
+            background: #000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            cursor: crosshair;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Fold</h2>
+    <div class="controls">Left-Right: Mix (Fold Amount) | Up-Down: Drive (Sharpness)</div>
+    <canvas id="canvas"></canvas>
+
+<script>
+(function() {
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    
+    let state = {
+        drive: 1,
+        mix: 1
+    };
+    
+    let dragging = null; // { x, y, id, type }
+    let animationFrameId;
+
+    // Resize canvas
+    function resize() {
+        canvas.width = canvas.parentElement.clientWidth;
+        canvas.height = canvas.parentElement.clientHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // Generate sine wave data based on parameters
+    function getWaveData() {
+        const width = canvas.width;
+        const height = canvas.height;
+        const cx = width / 2;
+        const cy = height / 2;
+        const amp = 50;
+        
+        // Calculate fold points
+        // mix: 0 to 1. 1 = full sine, 0 = flat line.
+        // Drive: 0 to 20.
+        
+        const drive = state.drive / 20; // Normalize 0-1
+        const mix = state.mix;
+        
+        const points = [];
+        const step = 10; // Resolution
+
+        for (let x = 0; x <= width; x += step) {
+            // Standard Sine Wave Equation: sin(drive * pi/2 * in)
+            // 'in' is normalized position 0..1
+            const inVal = x / width;
+            const angle = drive * (Math.PI / 2) * inVal;
+            
+            // Calculate Y relative to center
+            // Base sine wave
+            let y = Math.sin(angle) * amp;
+            
+            // Fold effect logic:
+            // As mix increases, we want the amplitude to stay same but "fold" shape more?
+            // Or does mix control how much of the original sine we keep vs the folded part?
+            // The prompt says: "more mix... more upper partials". 
+            // Let's interpret: 
+            // At mix=0: Flat line (0 frequency).
+            // At mix=1: Full Sine.
+            // As drive increases, the sine compresses into itself.
+            
+            // A simple visualization for "folding":
+            // We draw a sine wave that gets compressed vertically based on drive.
+            // And the "mix" controls the amplitude scaling or perhaps the depth of the fold.
+            
+            // Let's try this:
+            // Drive controls the frequency of the sine (0=flat, high=complex).
+            // Mix controls the "mix" between the base signal and the folded signal.
+            // But the prompt implies the user sees the fold.
+            
+            // Let's implement a visualizer where:
+            // X is the time (input).
+            // Y is the output amplitude.
+            // Drive controls the sharpness/frequency of the sine.
+            // Mix controls the "fold" depth.
+            // Actually, looking at the formula: sin(drive * pi/2 * in)
+            // If drive=0, y=0.
+            // If drive=1, y=sin(pi/2 * in) -> Normal Sine.
+            // If drive=2, y=sin(pi * in) -> Full wave rect (folds back).
+            // If drive=20, y=sin(10 * pi * in) -> Very high frequency.
+            // The "fold" is the compression of the waveform into the [-1, 1] range.
+            
+            // So:
+            // Drive controls the "tightness" of the sine wave (how many peaks fit in the circle).
+            // Mix controls the amplitude of the output? 
+            // "more mix... more upper partials".
+            // Let's visualize:
+            // We draw a line from cx to x.
+            // The Y value is sin(drive * inVal).
+            // We scale the Y by 'mix'.
+            // If mix=0, line is flat.
+            // If mix=1, line is full sine.
+            // This perfectly matches "mix is how much of the fold I hear".
+            
+            points.push({
+                x: x,
+                y: (Math.sin(angle) * amp) * mix,
+                raw: Math.sin(angle) * amp // For debugging/visual flair
+            });
+        }
+        return points;
+    }
+
+    function draw() {
+        // Clear background
+        ctx.fillStyle = '#111';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const points = getWaveData();
+
+        // Draw grid
+        ctx.strokeStyle = '#333';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        // Horizontal lines (frequency domain)
+        for(let y = 0; y < canvas.height; y += 20) {
+            ctx.moveTo(0, y);
+            ctx.lineTo(canvas.width, y);
+        }
+        // Vertical lines (time domain)
+        for(let x = 0; x < canvas.width; x += 20) {
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, canvas.height);
+        }
+        ctx.stroke();
+
+        // Draw Waveform
+        ctx.strokeStyle = '#00ffcc';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        
+        if (points.length > 0) {
+            ctx.moveTo(points[0].x, points[0].y);
+            for (let i = 1; i < points.length; i++) {
+                ctx.lineTo(points[i].x, points[i].y);
+            }
+            ctx.stroke();
+        }
+
+        // Draw current values text
+        ctx.fillStyle = '#aaa';
+        ctx.font = '12px sans-serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        
+        // Calculate center of canvas for text placement
+        const cx = canvas.width - 30;
+        const cy = canvas.height / 2;
+
+        ctx.fillText(`Drive: ${state.drive.toFixed(1)}`, cx, cy - 15);
+        ctx.fillText(`Mix: ${state.mix.toFixed(1)}`, cx, cy + 15);
+    }
+
+    // Interaction Logic
+    function handlePointer(e) {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        if (!dragging) {
+            // Start Drag
+            dragging = { x, y, id: e.pointerId, type: 'move' };
+            canvas.setPointerCapture(e.pointerId);
+        } else {
+            // Update Drag
+            if (dragging.x !== x || dragging.y !== y) {
+                dragging.x = x;
+                dragging.y = y;
+                draw(); // Redraw immediately for smoothness
+            }
+        }
+    }
+
+    function handleRelease(e) {
+        if (dragging && e.pointerId === dragging.id) {
+            canvas.releasePointerCapture(e.pointerId);
+            
+            // Calculate new values
+            // Drive: Up-Down (Y axis). 
+            // Map canvas height to 0-20.
+            // Top is 20, Bottom is 0.
+            const maxDrive = 20;
+            let newDrive = 0;
+            if (state.drive === 0) newDrive = 0;
+            else {
+                const normalizedY = (y / canvas.height);
+                // Invert Y: top is high drive
+                newDrive = normalizedY * maxDrive;
+            }
+
+            // Mix: Left-Right (X axis).
+            // Map canvas width to 0-1.
+            // Left is 1, Right is 0.
+            const newMix = 1 - (dragging.x / canvas.width);
+
+            // Clamp values
+            state.drive = Math.max(0, Math.min(maxDrive, newDrive));
+            state.mix = Math.max(0, Math.min(1, newMix));
+
+            // Send JSON-RPC request
+            sendRequest({
+                "jsonrpc": "2.0",
+                "id": Date.now(),
+                "method": "tools/call",
+                "params": {
+                    "name": "set_params",
+                    "arguments": {
+                        "values": {
+                            "drive": state.drive,
+                            "mix": state.mix
+                        }
+                    }
+                }
+            });
+
+            dragging = null;
+        }
+    }
+
+    // Event Listeners
+    canvas.addEventListener('pointerdown', handlePointer);
+    canvas.addEventListener('pointermove', handlePointer);
+    window.addEventListener('pointerup', handleRelease);
+    
+    // Also support touch for mobile
+    canvas.addEventListener('touchstart', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const touch = e.changedTouches[0];
+        handlePointer({ pointerId: touch.identifier, clientX: touch.clientX, clientY: touch.clientY });
+        canvas.setPointerCapture(touch.identifier);
+    });
+    canvas.addEventListener('touchmove', (e) => {
+        if(!dragging) return;
+        const rect = canvas.getBoundingClientRect();
+        const touch = e.changedTouches[0];
+        handlePointer({ pointerId: touch.identifier, clientX: touch.clientX, clientY: touch.clientY });
+    });
+    canvas.addEventListener('touchend', handleRelease);
+    canvas.addEventListener('touchcancel', handleRelease);
+
+    // Initial Draw
+    draw();
+
+    // Communication Loop
+    // 1. Initialize
+    window.addEventListener('message', (e) => {
+        try {
+            const msg = e.data;
+            
+            // Check for initialization
+            if (msg.method === 'ui/initialize') {
+                const result = {
+                    result: {
+                        appId: "fold_module",
+                        protocolVersion: "2026-01-26",
+                        appCapabilities: {
+                            "supportsTouch": true
+                        },
+                        clientInfo: {
+                            name: "Fold Module",
+                            version: "1.0.0"
+                        }
+                    }
+                };
+                window.parent.postMessage(result, '*');
+                
+                // Send notification
+                window.parent.postMessage({
+                    "jsonrpc": "2.0",
+                    "method": "ui/notifications/initialized",
+                    "params": {}
+                }, '*');
+                
+                // Send first tool result
+                const firstResult = {
+                    "jsonrpc": "2.0",
+                    "method": "ui/notifications/tool-result",
+                    "params": {
+                        "structuredContent": {
+                            "params": {
+                                "drive": {
+                                    "value": state.drive,
+                                    "min": 0,
+                                    "max": 20,
+                                    "label": "Drive",
+                                    "protected": false
+                                },
+                                "mix": {
+                                    "value": state.mix,
+                                    "min": 0,
+                                    "max": 1,
+                                    "label": "Mix",
+                                    "protected": false
+                                }
+                            }
+                        }
+                    }
+                };
+                window.parent.postMessage(firstResult, '*');
+            }
+            
+            // Check for tool response
+            else if (msg.method === 'tools/return') {
+                // Success or Error handled internally, but we could log here
+                console.log("Tool response:", msg);
+            }
+        } catch (err) {
+            console.error("Message handler error:", err);
+        }
+    });
+
+})();
+</script>
+</body>
+</html>

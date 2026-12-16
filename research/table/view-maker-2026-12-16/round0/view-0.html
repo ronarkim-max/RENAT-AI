@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sine Fold Visualizer</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  h2 {
+    margin-bottom: 10px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 14px;
+    color: #888;
+  }
+  .controls {
+    margin-bottom: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  .value-display {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: #4caf50;
+  }
+  label {
+    font-size: 12px;
+    color: #aaa;
+  }
+  canvas {
+    background: #000;
+    border: 1px solid #333;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    cursor: crosshair;
+  }
+</style>
+</head>
+<body>
+
+<h2>Module: Fold (Sine Wave Folder)</h2>
+<div class="controls">
+  <div>
+    <label for="drive">Drive</label>
+    <input type="text" id="drive-display" class="value-display" readonly>
+  </div>
+  <div>
+    <label for="mix">Mix (Hardness)</label>
+    <input type="text" id="mix-display" class="value-display" readonly>
+  </div>
+</div>
+<canvas id="canvas"></canvas>
+
+<script>
+  // Configuration
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  const driveInput = document.getElementById('drive');
+  const driveDisplay = document.getElementById('drive-display');
+  const mixInput = document.getElementById('mix');
+  const mixDisplay = document.getElementById('mix-display');
+
+  // Parameters
+  let params = {
+    drive: 1,
+    mix: 1
+  };
+
+  // State for drawing
+  let width, height;
+  let isDragging = false;
+  let dragTarget = null; // 'drive' or 'mix'
+  let touchOffsetX = 0;
+  let touchOffsetY = 0;
+
+  // Setup Canvas
+  function resize() {
+    width = canvas.width = canvas.parentElement.offsetWidth;
+    height = canvas.height = canvas.parentElement.offsetHeight - 40; //留出一点空间给controls
+    canvas.style.width = width + 'px';
+    canvas.style.height = height + 'px';
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // Audio Context for playback (optional, to verify values)
+  let audioCtx;
+  let source;
+  let gainNode;
+  let analyser;
+
+  function initAudio() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+      gainNode = audioCtx.createGain();
+      gainNode.connect(audioCtx.destination);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 256;
+      source = audioCtx.createBufferSource();
+    }
+  }
+
+  function playSound() {
+    if (!audioCtx) return;
+    if (!source) {
+      initAudio();
+      source = audioCtx.createOscillator();
+      source.connect(analyser);
+      analyser.connect(gainNode);
+      source.type = 'sine';
+      source.frequency.value = 440;
+    }
+    source.start();
+    source.stop(audioCtx.currentTime + 0.5);
+  }
+
+  // Drawing Logic
+  function drawWave() {
+    // Clear canvas
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, width, height);
+
+    // Grid background (light lines)
+    ctx.strokeStyle = '#222';
+    ctx.lineWidth = 1;
+    const gridSize = 20;
+    ctx.beginPath();
+    for (let x = 0; x < width; x += gridSize) {
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, height);
+    }
+    for (let y = 0; y < height; y += gridSize) {
+      ctx.moveTo(0, y);
+      ctx.lineTo(width, y);
+    }
+    ctx.stroke();
+
+    // Draw Axes
+    ctx.strokeStyle = '#555';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, height/2);
+    ctx.lineTo(width, height/2);
+    ctx.moveTo(width/2, 0);
+    ctx.lineTo(width/2, height);
+    ctx.stroke();
+
+    // Calculate frequency based on drive (to make it visible)
+    const freq = 1 + (params.drive / 10); // 1 to 2.1 Hz
+
+    // Draw the wave
+    ctx.beginPath();
+    ctx.strokeStyle = '#4caf50';
+    ctx.lineWidth = 2;
+    ctx.shadowBlur = 10;
+    ctx.shadowColor = '#4caf50';
+
+    const amplitude = height / 2;
+    const centerY = height / 2;
+    const period = width / (freq * 5); // Speed up slightly for visual clarity
+
+    for (let x = 0; x < width; x += 2) {
+      const t = (x / width) * 10; // Time
+      let y = 0;
+
+      // Formula: out = (1 - mix) * in + mix * sin(drive * pi/2 * in)
+      // Note: 'in' is time/t, 'mix' is the depth of the fold
+      
+      const rawSin = Math.sin(t * Math.PI / 2);
+      
+      // Apply fold
+      let folded = (1 - params.mix) * rawSin + params.mix * rawSin * Math.sin(params.drive * (Math.PI / 2) * t);
+      
+      // Normalize to -1 to 1 for visual scaling
+      y = (folded + 1) / 2 * amplitude;
+      
+      ctx.lineTo(x, centerY + y);
+    }
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.shadowColor = 'transparent';
+
+    // Draw Control Line
+    ctx.strokeStyle = '#ff9800';
+    ctx.setLineDash([5, 5]);
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, centerY);
+    ctx.lineTo(width, centerY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Draw value labels
+    ctx.fillStyle = '#aaa';
+    ctx.font = '10px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    
+    // Drive Label
+    ctx.fillText(`Drive: ${params.drive.toFixed(1)}`, width / 2, 10);
+    // Mix Label
+    ctx.fillText(`Mix: ${params.mix.toFixed(1)}`, width / 2, height - 10);
+  }
+
+  // Interaction Logic
+  function onPointerDown(e) {
+    initAudio(); // Ensure audio context is ready
+    isDragging = true;
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    
+    touchOffsetX = clientX - rect.left;
+    touchOffsetY = clientY - rect.top;
+
+    // Determine target based on position
+    const centerY = height / 2;
+    const threshold = 20; // pixels to consider it a vertical control
+
+    if (Math.abs(clientY - centerY) < threshold) {
+      // Horizontal axis -> Drive
+      dragTarget = 'drive';
+      driveInput.style.cursor = 'grabbing';
+    } else {
+      // Vertical axis -> Mix
+      dragTarget = 'mix';
+      mixInput.style.cursor = 'grabbing';
+    }
+  }
+
+  function onPointerMove(e) {
+    if (!isDragging || !dragTarget) return;
+    
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    
+    // Update input values
+    if (dragTarget === 'drive') {
+      // Map X position to 0-20 range
+      const min = rect.left;
+      const max = rect.right;
+      let val = ((clientX - min) / (max - min)) * 20;
+      val = Math.max(0, Math.min(20, val));
+      params.drive = val;
+      updateUI('drive');
+    } else if (dragTarget === 'mix') {
+      // Map Y position to 0-1 range
+      const min = rect.top;
+      const max = rect.bottom;
+      let val = ((clientY - min) / (max - min)) * 1;
+      val = Math.max(0, Math.min(1, val));
+      params.mix = val;
+      updateUI('mix');
+    }
+    
+    drawWave();
+  }
+
+  function onPointerUp(e) {
+    if (isDragging) {
+      isDragging = false;
+      dragTarget = null;
+      driveInput.style.cursor = 'pointer';
+      mixInput.style.cursor = 'pointer';
+      
+      // Send update to Table
+      sendUpdate();
+    }
+  }
+
+  function updateUI(type) {
+    if (type === 'drive') {
+      driveDisplay.value = params.drive.toFixed(1);
+    } else if (type === 'mix') {
+      mixDisplay.value = params.mix.toFixed(1);
+    }
+  }
+
+  function sendUpdate() {
+    // We only send updates when the pointer releases
+    const msg = {
+      jsonrpc: "2.0",
+      method: "ui/notifications/tool-result",
+      params: {
+        structuredContent: {
+          params: {
+            drive: {
+              "value": params.drive,
+              "min": 0,
+              "max": 20,
+              "label": "Drive",
+              "protected": false
+            },
+            mix: {
+              "value": params.mix,
+              "min": 0,
+              "max": 1,
+              "label": "Mix",
+              "protected": false
+            }
+          }
+        }
+      }
+    };
+    window.parent.postMessage(msg, '*');
+  }
+
+  // Event Listeners
+  canvas.addEventListener('pointerdown', onPointerDown);
+  canvas.addEventListener('pointermove', onPointerMove);
+  canvas.addEventListener('pointerup', onPointerUp);
+  canvas.addEventListener('pointerleave', onPointerUp);
+
+  // MCP Protocol Initialization
+  window.addEventListener('message', (e) => {
+    const msg = e.data;
+    
+    if (msg.jsonrpc === "2.0" && msg.method === "ui/initialize") {
+      // Initialization received
+      // We don't strictly need to wait for the full result to start drawing,
+      // but we acknowledge the protocol version.
+      window.parent.postMessage({
+        jsonrpc: "2.0",
+        method: "ui/notifications/initialized",
+        params: {}
+      }, '*');
+    }
+    
+    // Listen for tool-result updates from the Table (step 3)
+    if (msg.jsonrpc === "2.0" && msg.method === "ui/notifications/tool-result") {
+      const structuredContent = msg.params.structuredContent.params;
+      if (structuredContent.drive) params.drive = structuredContent.drive.value;
+      if (structuredContent.mix) params.mix = structuredContent.mix.value;
+      drawWave();
+    }
+  });
+
+  // Initial Draw
+  drawWave();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fold (Sine Wavefolder)</title>
+<style>
+  :root {
+    --bg: #111;
+    --fg: #eee;
+    --grid: #333;
+    --line: #ccc;
+    --text: #ddd;
+    --text-dim: #999;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+  }
+  .panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 600px;
+    padding: 16px;
+  }
+  .info {
+    font-size: 14px;
+    color: var(--text-dim);
+    text-align: center;
+    max-width: 420px;
+  }
+  canvas {
+    background: #000;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    touch-action: none;
+    pointer-events: auto;
+    box-shadow: 0 0 0 1px #222, 0 8px 20px rgba(0,0,0,0.4);
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    max-width: 420px;
+  }
+  .control {
+    display: flex;
+    flex-direction: column;
+  }
+  label {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+  }
+  .value {
+    font-size: 13px;
+    color: var(--text);
+    margin-bottom: 4px;
+    text-align: right;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--line);
+  }
+  .tip {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="panel">
+  <div class="info">
+    Fold (sine wave folder)<br/>
+    out = (1 - mix) * in + mix * sin(drive * π/2 * in)<br/>
+    Drag to fold harder. Adjust <code>mix</code> to blend flat and folded.
+  </div>
+  <canvas id="c"></canvas>
+  <div class="controls">
+    <div class="control">
+      <label>Drive</label>
+      <div class="value" id="val-drive">1</div>
+      <input type="range" id="in-drive" min="0" max="20" step="0.1" value="1" />
+      <div class="tip">Higher drive = more partials</div>
+    </div>
+    <div class="control">
+      <label>Mix</label>
+      <div class="value" id="val-mix">1</div>
+      <input type="range" id="in-mix" min="0" max="1" step="0.01" value="1" />
+      <div class="tip">0 = flat, 1 = fully folded</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d');
+  
+  const drive = { value: 1, min: 0, max: 20, label: 'Drive', protected: false };
+  const mix = { value: 1, min: 0, max: 1, label: 'Mix', protected: false };
+
+  let isDragging = false;
+  let currentX = 0;
+  let lastX = 0;
+  let isTouch = false;
+  let activeId = null;
+  let pointerId = null;
+
+  // Resize canvas
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width || 1000;
+    canvas.height = rect.height || 160;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // Input listeners
+  document.getElementById('in-drive').addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse' && e.buttons === 0) return;
+    currentX = e.clientX || e.pageX;
+    lastX = currentX;
+  });
+  document.getElementById('in-drive').addEventListener('pointerup', e => {
+    if (e.pointerType === 'mouse' && e.buttons !== 0) return;
+    pointerup(e);
+  });
+
+  document.getElementById('in-mix').addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse' && e.buttons === 0) return;
+    currentX = e.clientX || e.pageX;
+    lastX = currentX;
+  });
+  document.getElementById('in-mix').addEventListener('pointerup', e => {
+    if (e.pointerType === 'mouse' && e.buttons !== 0) return;
+    pointerup(e);
+  });
+
+  function pointerup(e) {
+    if (!isDragging) return;
+    isDragging = false;
+    lastX = currentX;
+    activeId = null;
+    if (pointerId !== null) {
+      window.parent.postMessage({
+        jsonrpc: "2.0",
+        id: e.id,
+        method: "tools/call",
+        params: {
+          name: "set_params",
+          arguments: {
+            values: {
+              drive: drive.value,
+              mix: mix.value
+            }
+          }
+        }
+      }, '*');
+      pointerId = null;
+    }
+  }
+
+  function updateDisplay() {
+    document.getElementById('val-drive').textContent = drive.value.toFixed(1);
+    document.getElementById('val-mix').textContent = mix.value.toFixed(2);
+  }
+
+  function draw() {
+    const w = canvas.width;
+    const h = canvas.height;
+
+    // Clear
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, w, h);
+
+    // Grid
+    ctx.strokeStyle = '#222';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let x = 0; x <= w; x += 40) {
+      ctx.moveTo(x, 0); ctx.lineTo(x, h);
+    }
+    for (let y = 0; y <= h; y += 40) {
+      ctx.moveTo(0, y); ctx.lineTo(w, y);
+    }
+    ctx.stroke();
+
+    // Axes
+    ctx.strokeStyle = '#555';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(w/2, 0); ctx.lineTo(w/2, h);
+    ctx.moveTo(0, h/2); ctx.lineTo(w, h/2);
+    ctx.stroke();
+
+    // Wave
+    const amp = h / 2;
+    const freq = drive.value; // drive as frequency multiplier
+    const mixVal = mix.value;
+
+    ctx.strokeStyle = '#ccc';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+
+    for (let x = 0; x <= w; x++) {
+      const t = (x - w/2) / 40; // normalized time
+      const inVal = Math.sin(t);
+      // folded output: mix * sin(drive * pi/2 * in) + (1 - mix) * in
+      const outVal = mixVal * Math.sin(drive.value * (Math.PI/2) * inVal) + (1 - mixVal) * inVal;
+      const y = h/2 - outVal * amp;
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Drag line
+    if (isDragging) {
+      const dx = Math.abs(currentX - lastX);
+      const dy = Math.abs(currentX - lastX);
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(currentX, 0); ctx.lineTo(currentX, h);
+      ctx.moveTo(0, currentX); ctx.lineTo(w, currentX);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+  }
+
+  // Events
+  canvas.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && e.buttons !== 0) return;
+    isDragging = true;
+    currentX = e.clientX || e.pageX;
+    lastX = currentX;
+    activeId = null;
+    if (pointerId !== null) {
+      // release old
+      window.parent.postMessage({
+        jsonrpc: "2.0",
+        id: pointerId,
+        method: "tools/call",
+        params: {
+          name: "set_params",
+          arguments: {
+            values: {
+              drive: drive.value,
+              mix: mix.value
+            }
+          }
+        }
+      }, '*');
+    }
+    pointerId = e.id;
+    window.parent.postMessage({
+      jsonrpc: "2.0",
+      id: e.id,
+      method: "tools/call",
+      params: {
+        name: "set_params",
+        arguments: {
+          values: {
+            drive: drive.value,
+            mix: mix.value
+          }
+        }
+      }
+    }, '*');
+  });
+
+  canvas.addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse' && e.buttons === 0) return;
+    currentX = e.clientX || e.pageX;
+    lastX = currentX;
+  });
+
+  canvas.addEventListener('pointerup', e => {
+    if (e.pointerType === 'mouse' && e.buttons !== 0) return;
+    pointerup(e);
+  });
+
+  // Listen for tool results from parent
+  window.addEventListener('message', e => {
+    const msg = e.data;
+    if (msg.method === 'ui/notifications/tool-result') {
+      // update params from result
+      const params = msg.params.structuredContent?.params || {};
+      if (params.drive !== undefined) drive.value = params.drive.value;
+      if (params.mix !== undefined) mix.value = params.mix.value;
+      updateDisplay();
+    }
+  });
+
+  // Initial draw
+  draw();
+  updateDisplay();
+
+  // Step 1: Initialize the module
+  // We wait a short moment to ensure DOM is ready and we have the canvas
+  setTimeout(() => {
+    window.parent.postMessage({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "ui/initialize",
+      params: {
+        protocolVersion: "2026-01-26",
+        appCapabilities: {},
+        clientInfo: {
+          name: "Sine Wave Folder Visualizer",
+          version: "1.0.0"
+        }
+      },
+      to: "*"
+    }, '*');
+  }, 50);
+
+})();
+</script>
+</body>
+</html>

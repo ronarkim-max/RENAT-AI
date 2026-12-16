@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fold Module</title>
+<style>
+  body {
+    margin: 0;
+    background-color: #111;
+    color: #eee;
+    font-family: system-ui, -apple-system, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  canvas {
+    background: #1a1a1a;
+    border: 1px solid #444;
+    cursor: grab;
+    touch-action: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+  canvas:active {
+    cursor: grabbing;
+  }
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+
+<script>
+(function() {
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  
+  // State
+  let width, height;
+  let dragX = 0;
+  let dragY = 0;
+  let isDragging = false;
+  let lastDragX = 0;
+  let lastDragY = 0;
+  
+  // Module Parameters
+  let params = {
+    drive: 1,
+    mix: 1
+  };
+  
+  // Resize handling
+  function resize() {
+    width = canvas.width = canvas.offsetWidth;
+    height = canvas.height = canvas.offsetHeight;
+    if (!isDragging && !dragX) {
+      dragX = width / 2;
+      dragY = height / 2;
+    }
+  }
+  window.addEventListener('resize', resize);
+  resize();
+  
+  // Canvas drawing
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    
+    // Background gradient
+    const grad = ctx.createLinearGradient(0, 0, 0, height);
+    grad.addColorStop(0, '#222');
+    grad.addColorStop(1, '#111');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, height);
+    
+    // Calculate Y position for the knob
+    const knobRadius = 30;
+    const knobY = height / 2 - knobRadius + 5;
+    
+    // Draw a subtle circle behind knob
+    ctx.beginPath();
+    ctx.arc(dragX, knobY, knobRadius, 0, Math.PI * 2);
+    ctx.strokeStyle = '#333';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    
+    // Draw the sine wave
+    const sampleRate = 44100;
+    const amp = 100;
+    const freq = 100; // 100 Hz
+    const pixelsPerSample = width / sampleRate;
+    
+    ctx.beginPath();
+    ctx.moveTo(dragX, knobY + amp);
+    
+    let x = dragX;
+    for (let y = 0; y < height; y += 1) {
+      const time = y * 0.001; // Slow down the visual time
+      // out = (1 - mix) * in + mix * sin(drive * pi/2 * in)
+      const inSignal = Math.sin(time * 2 * Math.PI * freq);
+      const outSignal = (1 - params.mix) * inSignal + params.mix * Math.sin(drive * (Math.PI/2) * inSignal);
+      
+      const pixelX = dragX + (outSignal * pixelsPerSample);
+      const pixelY = knobY - (outSignal * amp);
+      
+      if (y === 0) {
+        ctx.moveTo(pixelX, pixelY);
+      } else {
+        ctx.lineTo(pixelX, pixelY);
+      }
+    }
+    ctx.lineTo(dragX, knobY + amp);
+    ctx.closePath();
+    
+    // Wave style
+    ctx.strokeStyle = '#888';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    
+    // Highlight the "folded" parts (where the curve goes back)
+    ctx.beginPath();
+    ctx.strokeStyle = '#444';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([5, 5]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    
+    // Draw the knob
+    ctx.beginPath();
+    ctx.arc(dragX, knobY, knobRadius, 0, Math.PI * 2);
+    ctx.fillStyle = '#222';
+    ctx.fill();
+    ctx.strokeStyle = '#666';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    
+    // Inner circle
+    ctx.beginPath();
+    ctx.arc(dragX, knobY, knobRadius * 0.6, 0, Math.PI * 2);
+    ctx.fillStyle = '#333';
+    ctx.fill();
+    ctx.strokeStyle = '#888';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    
+    // Value text
+    ctx.fillStyle = '#eee';
+    ctx.font = '12px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(params.drive.toFixed(1) + '/20', dragX, knobY + knobRadius * 0.6);
+    ctx.fillText((params.mix * 100).toFixed(0) + '%', dragX, knobY + knobRadius * 1.3);
+    
+    // Label
+    ctx.fillStyle = '#aaa';
+    ctx.font = '10px system-ui, sans-serif';
+    ctx.fillText('DRIVE', dragX, knobY - knobRadius - 10);
+    ctx.fillText('MIX', dragX, knobY + knobRadius + knobRadius * 1.5);
+  }
+  
+  // Pointer events
+  canvas.addEventListener('pointerdown', e => {
+    if (e.button !== 0) return;
+    isDragging = true;
+    dragX = e.clientX;
+    dragY = e.clientY;
+    lastDragX = e.clientX;
+    lastDragY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  
+  canvas.addEventListener('pointermove', e => {
+    if (!isDragging) return;
+    const dx = e.clientX - dragX;
+    const dy = e.clientY - dragY;
+    
+    // Clamp to bounds
+    const minX = canvas.width / 2 - 100;
+    const maxX = canvas.width / 2 + 100;
+    const minY = canvas.height / 2 - 50;
+    const maxY = canvas.height / 2 + 50;
+    
+    dragX = Math.max(minX, Math.min(maxX, dragX + dx));
+    dragY = Math.max(minY, Math.min(maxY, dragY + dy));
+  });
+  
+  canvas.addEventListener('pointerup', e => {
+    if (!isDragging) return;
+    isDragging = false;
+    canvas.releasePointerCapture(e.pointerId);
+    // Send result on pointerup
+    sendToolResult();
+  });
+  
+  canvas.addEventListener('pointerleave', e => {
+    if (!isDragging) return;
+    isDragging = false;
+    canvas.releasePointerCapture(e.pointerId);
+    // Send result on pointerleave
+    sendToolResult();
+  });
+  
+  // Communication
+  function sendToolResult() {
+    const msg = {
+      jsonrpc: "2.0",
+      method: "ui/notifications/tool-result",
+      params: {
+        structuredContent: {
+          params: {
+            drive: {
+              value: params.drive,
+              min: 0,
+              max: 20,
+              label: "drive",
+              protected: false
+            },
+            mix: {
+              value: params.mix,
+              min: 0,
+              max: 1,
+              label: "mix",
+              protected: false
+            }
+          }
+        }
+      }
+    };
+    window.parent.postMessage(msg, '*');
+  }
+  
+  function setParams(name, value) {
+    if (name === 'drive') {
+      params.drive = Math.min(Math.max(value, 0), 20);
+    } else if (name === 'mix') {
+      params.mix = Math.min(Math.max(value, 0), 1);
+    }
+    sendToolResult();
+  }
+  
+  // Handle messages from Table
+  window.addEventListener('message', e => {
+    if (e.data && e.data.jsonrpc === '2.0') {
+      if (e.data.method === 'ui/notifications/tool-result') {
+        // Initial values from Table
+        if (e.data.params.structuredContent.params.drive.value !== undefined) {
+          params.drive = e.data.params.structuredContent.params.drive.value;
+        }
+        if (e.data.params.structuredContent.params.mix.value !== undefined) {
+          params.mix = e.data.params.structuredContent.params.mix.value;
+        }
+        sendToolResult();
+      } else if (e.data.method === 'ui/initialize') {
+        // Send initialized notification
+        const initMsg = {
+          jsonrpc: "2.0",
+          method: "ui/notifications/initialized",
+          params: {}
+        };
+        window.parent.postMessage(initMsg, '*');
+      }
+    }
+  });
+  
+  // Initial draw
+  draw();
+  
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fold Module</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            color: #eee;
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        
+        h2 {
+            color: #a0a0a0;
+            font-weight: 300;
+            margin-bottom: 10px;
+        }
+        
+        .controls {
+            margin-bottom: 20px;
+            color: #666;
+            font-size: 0.9em;
+            text-align: center;
+        }
+
+        canvas {
+            border: 2px solid #444;
+            border-radius: 8px;
+            background: #000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            cursor: crosshair;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Fold</h2>
+    <div class="controls">Left-Right: Mix (Fold Amount) | Up-Down: Drive (Sharpness)</div>
+    <canvas id="canvas"></canvas>
+
+<script>
+(function() {
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    
+    let state = {
+        drive: 1,
+        mix: 1
+    };
+    
+    let dragging = null; // { x, y, id, type }
+    let animationFrameId;
+
+    // Resize canvas
+    function resize() {
+        canvas.width = canvas.parentElement.clientWidth;
+        canvas.height = canvas.parentElement.clientHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // Generate sine wave data based on parameters
+    function getWaveData() {
+        const width = canvas.width;
+        const height = canvas.height;
+        const cx = width / 2;
+        const cy = height / 2;
+        const amp = 50;
+        
+        const drive = state.drive / 20; // Normalize 0-1
+        const mix = state.mix;
+        
+        const points = [];
+        const step = 10; 
+
+        for (let x = 0; x <= width; x += step) {
+            const inVal = x / width;
+            const angle = drive * (Math.PI / 2) * inVal;
+            
+            let y = Math.sin(angle) * amp;
+            
+            points.push({
+                x: x,
+                y: (Math.sin(angle) * amp) * mix,
+                raw: Math.sin(angle) * amp 
+            });
+        }
+        return points;
+    }
+
+    function draw() {
+        ctx.fillStyle = '#111';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const points = getWaveData();
+
+        // Draw grid
+        ctx.strokeStyle = '#333';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for(let y = 0; y < canvas.height; y += 20) {
+            ctx.moveTo(0, y);
+            ctx.lineTo(canvas.width, y);
+        }
+        for(let x = 0; x < canvas.width; x += 20) {
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, canvas.height);
+        }
+        ctx.stroke();
+
+        // Draw Waveform
+        ctx.strokeStyle = '#00ffcc';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        
+        if (points.length > 0) {
+            ctx.moveTo(points[0].x, points[0].y);
+            for (let i = 1; i < points.length; i++) {
+                ctx.lineTo(points[i].x, points[i].y);
+            }
+            ctx.stroke();
+        }
+
+        // Draw current values text
+        ctx.fillStyle = '#aaa';
+        ctx.font = '12px sans-serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+        
+        const cx = canvas.width - 30;
+        const cy = canvas.height / 2;
+
+        ctx.fillText(`Drive: ${state.drive.toFixed(1)}`, cx, cy - 15);
+        ctx.fillText(`Mix: ${state.mix.toFixed(1)}`, cx, cy + 15);
+    }
+
+    // Interaction Logic
+    function handlePointer(e) {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        if (!dragging) {
+            dragging = { x, y, id: e.pointerId, type: 'move' };
+            canvas.setPointerCapture(e.pointerId);
+        } else {
+            if (dragging.x !== x || dragging.y !== y) {
+                dragging.x = x;
+                dragging.y = y;
+                draw(); 
+            }
+        }
+    }
+
+    function handleRelease(e) {
+        if (dragging && e.pointerId === dragging.id) {
+            canvas.releasePointerCapture(e.pointerId);
+            
+            // Calculate new values
+            const maxDrive = 20;
+            let newDrive = 0;
+            if (state.drive === 0) newDrive = 0;
+            else {
+                const normalizedY = (y / canvas.height);
+                newDrive = normalizedY * maxDrive;
+            }
+
+            const newMix = 1 - (dragging.x / canvas.width);
+
+            // Clamp values
+            state.drive = Math.max(0, Math.min(maxDrive, newDrive));
+            state.mix = Math.max(0, Math.min(1, newMix));
+
+            // Send JSON-RPC request
+            sendRequest({
+                "jsonrpc": "2.0",
+                "id": Date.now(),
+                "method": "tools/call",
+                "params": {
+                    "name": "set_params",
+                    "arguments": {
+                        "values": {
+                            "drive": state.drive,
+                            "mix": state.mix
+                        }
+                    }
+                }
+            });
+
+            dragging = null;
+        }
+    }
+
+    // Event Listeners
+    canvas.addEventListener('pointerdown', handlePointer);
+    canvas.addEventListener('pointermove', handlePointer);
+    window.addEventListener('pointerup', handleRelease);
+    
+    // Touch support
+    canvas.addEventListener('touchstart', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const touch = e.changedTouches[0];
+        handlePointer({ pointerId: touch.identifier, clientX: touch.clientX, clientY: touch.clientY });
+        canvas.setPointerCapture(touch.identifier);
+    });
+    canvas.addEventListener('touchmove', (e) => {
+        if(!dragging) return;
+        const rect = canvas.getBoundingClientRect();
+        const touch = e.changedTouches[0];
+        handlePointer({ pointerId: touch.identifier, clientX: touch.clientX, clientY: touch.clientY });
+    });
+    canvas.addEventListener('touchend', handleRelease);
+    canvas.addEventListener('touchcancel', handleRelease);
+
+    // Initial Draw
+    draw();
+
+    // Communication Loop
+    window.addEventListener('message', (e) => {
+        try {
+            const msg = e.data;
+            
+            // Table sends ui/initialize
+            if (msg.method === 'ui/initialize') {
+                const result = {
+                    result: {
+                        appId: "fold_module",
+                        protocolVersion: "2026-01-26",
+                        appCapabilities: {
+                            "supportsTouch": true
+                        },
+                        clientInfo: {
+                            name: "Fold Module",
+                            version: "1.0.0"
+                        }
+                    }
+                };
+                // Send result TO Table
+                window.parent.postMessage(result, '*');
+                
+                // Send notification TO Table
+                window.parent.postMessage({
+                    "jsonrpc": "2.0",
+                    "method": "ui/notifications/initialized",
+                    "params": {}
+                }, '*');
+                
+                // Send first tool result TO Table
+                const firstResult = {
+                    "jsonrpc": "2.0",
+                    "method": "ui/notifications/tool-result",
+                    "params": {
+                        "structuredContent": {
+                            "params": {
+                                "drive": {
+                                    "value": state.drive,
+                                    "min": 0,
+                                    "max": 20,
+                                    "label": "Drive",
+                                    "protected": false
+                                },
+                                "mix": {
+                                    "value": state.mix,
+                                    "min": 0,
+                                    "max": 1,
+                                    "label": "Mix",
+                                    "protected": false
+                                }
+                            }
+                        }
+                    }
+                };
+                window.parent.postMessage(firstResult, '*');
+            }
+            
+            // Check for tool response
+            else if (msg.method === 'tools/return') {
+                console.log("Tool response:", msg);
+            }
+        } catch (err) {
+            console.error("Message handler error:", err);
+        }
+    });
+
+    // Helper to send requests
+    function sendRequest(msg) {
+        window.parent.postMessage(msg, '*');
+    }
+
+})();
+</script>
+</body>
+</html>

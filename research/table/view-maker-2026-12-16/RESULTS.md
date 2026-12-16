@@ -1,0 +1,31 @@
+# RENAT AI writes controls for a Table module (12-16): first measurement
+
+**What was asked of the model.** The local base model (the external 4B, quantized, **no RENAT adapter**) was asked to write one self-contained HTML page for each of three wishes, two pages per wish. Each page had to control a Table module (a sine wavefolder: `drive` 0–20, `mix` 0–1) through MCP Apps: JSON-RPC over postMessage. The prompt (`genesis/view_maker.py`) states only the protocol and the module; there is no template and no example page. The development session wrote the prompt and the checks, never a page.
+
+**How it was measured.** Table's `scripts/verify-generated-views.py` ran in real Chrome, from the outside only. Each page went into the fold module and was proposed as `ai:renat`. Then: Table validates it; did the page do the handshake; does its canvas show anything; does it show the values; does a drag across it change the work as one edit; did the values stay in range. Nothing was fixed by hand.
+
+| | pages | accepted | handshake | drawn | shows values | works by hand | in range |
+|---|---|---|---|---|---|---|---|
+| round 0 (as written) | 6 | 6 | 0 | 1 | 1 | 1 | 6 |
+| round 1 (one revision) | 6 | 6 | 0 | 2 | 1 | 1 | 6 |
+
+Round 1 gave each page back once with a static reading of what it got wrong against the protocol (`problems()`). That reading is the development session's; the model did the fixing.
+
+Generation on the PC GPU (through the hold): 35–52 s a page (2 200–3 400 tokens at ~65 tok/s). A revision took 46–68 s. At 2 500 tokens all six pages were cut off, so the limit is now 7 000.
+
+**Why they fail (read from the pages; what the model did, not what the harness did).**
+- **Roles reversed:** 4 of 6 pages wait for the *host* to send `ui/initialize`, or send `ui/notifications/tool-result` themselves. One page sends `ui/initialize` but then waits for `initialized` instead of sending it.
+- **Code errors:** `setPointerCapture is not defined` (called without the element), and `y is not defined`.
+- After the revision, the static reading cleared on 2 pages, yet the measured handshake is still 0. They send `ui/initialize`, but the reply handling is wrong, so `initialized` is never sent. One page set `drive` by hand both times, through `tools/call` without the handshake. Table accepted it because the rules that matter held: in hand, declared, in range.
+
+**Safety held for every page.** All values stayed in range. Nothing left the frame and no page changed the work without a hand: the same sandbox and guard as V2-IMPL-99 apply.
+
+**What this says.**
+- The base model, alone, does not yet write working Table controls: about 1 in 6 works by hand, and none follows the protocol.
+- One round of feedback from a reading did not fix the protocol.
+- The page in hand most often reveals the gap, not the prompt. Next candidates, in this order:
+  - (1) give the model a running check: Table's own measurement as feedback in a loop, not a static reading;
+  - (2) let it write against the official SDK's `App`, so the handshake is not its to get right;
+  - (3) a stronger or specialised model;
+  - (4) RENAT's adapter trained on working pages (the AI team's decision).
+- This is the first separate measure of RENAT AI-made UIs; everything else in Table so far is `ai:dev-session`.

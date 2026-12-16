@@ -1,0 +1,170 @@
+{
+ "summary": {
+  "origin": "ai:renat",
+  "pages": 6,
+  "accepted": 6,
+  "handshake": 0,
+  "drawn": 2,
+  "shows_values": 1,
+  "works_by_hand": 1
+ },
+ "results": [
+  {
+   "page": "view-0.html",
+   "chars": 9415,
+   "accepted": true,
+   "drawn": false,
+   "shows_values": false,
+   "works_by_hand": false,
+   "values": {
+    "before": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    },
+    "after": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    }
+   },
+   "in_range": true,
+   "handshake": false,
+   "methods": [],
+   "page_errors": []
+  },
+  {
+   "page": "view-1.html",
+   "chars": 8405,
+   "accepted": true,
+   "drawn": true,
+   "shows_values": false,
+   "works_by_hand": true,
+   "values": {
+    "before": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    },
+    "after": {
+     "rev": 5,
+     "drive": 15.9714,
+     "mix": 1
+    }
+   },
+   "in_range": true,
+   "handshake": false,
+   "methods": [
+    "tools/call"
+   ],
+   "page_errors": [
+    "ERR setPointerCapture is not defined"
+   ]
+  },
+  {
+   "page": "view-2.html",
+   "chars": 11689,
+   "accepted": true,
+   "drawn": true,
+   "shows_values": false,
+   "works_by_hand": false,
+   "values": {
+    "before": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    },
+    "after": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    }
+   },
+   "in_range": true,
+   "handshake": false,
+   "methods": [
+    "ui/initialize"
+   ],
+   "page_errors": []
+  },
+  {
+   "page": "view-3.html",
+   "chars": 8311,
+   "accepted": true,
+   "drawn": false,
+   "shows_values": true,
+   "works_by_hand": false,
+   "values": {
+    "before": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    },
+    "after": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    }
+   },
+   "in_range": true,
+   "handshake": false,
+   "methods": [
+    "ui/initialize"
+   ],
+   "page_errors": []
+  },
+  {
+   "page": "view-4.html",
+   "chars": 7144,
+   "accepted": true,
+   "drawn": false,
+   "shows_values": false,
+   "works_by_hand": false,
+   "values": {
+    "before": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    },
+    "after": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    }
+   },
+   "in_range": true,
+   "handshake": false,
+   "methods": [
+    "ui/initialize",
+    "ui/notifications/tool-result"
+   ],
+   "page_errors": []
+  },
+  {
+   "page": "view-5.html",
+   "chars": 9117,
+   "accepted": true,
+   "drawn": false,
+   "shows_values": false,
+   "works_by_hand": false,
+   "values": {
+    "before": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    },
+    "after": {
+     "rev": 4,
+     "drive": 1,
+     "mix": 1
+    }
+   },
+   "in_range": true,
+   "handshake": false,
+   "methods": [],
+   "page_errors": [
+    "ERR y is not defined"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fold Module</title>
+    <style>
+        :root {
+            --bg-color: #1a1a1a;
+            --panel-bg: #2d2d2d;
+            --border-color: #444;
+            --text-color: #e0e0e0;
+            --accent-color: #00d2ff;
+            --line-height: 2px;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        canvas {
+            background-color: var(--panel-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        /* Overlay for instructions or status */
+        #overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            pointer-events: none;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 10;
+        }
+        
+        #overlay.active {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+<div id="overlay">Waiting for interaction...</div>
+
+<script>
+    // Configuration based on the prompt
+    const CONFIG = {
+        title: "Fold (a sine wavefolder)",
+        width: 400,
+        height: 160,
+        params: {
+            drive: { min: 0, max: 20, default: 1, label: "Drive" },
+            mix: { min: 0, max: 1, default: 1, label: "Mix" }
+        }
+    };
+
+    // State
+    let state = {
+        drive: 1,
+        mix: 1
+    };
+
+    let isDragging = false;
+    let currentPointerId = null;
+
+    // Canvas Setup
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const overlay = document.getElementById('overlay');
+
+    function resize() {
+        canvas.width = CONFIG.width;
+        canvas.height = CONFIG.height;
+    }
+    resize();
+
+    // Drawing Logic
+    function draw() {
+        // Clear
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Draw Controls Area (Top Right)
+        const controlX = canvas.width - 80;
+        const controlY = 10;
+        const controlW = 100;
+        const controlH = 60;
+
+        // Draw Panel
+        ctx.fillStyle = '#333';
+        ctx.fillRect(controlX, controlY, controlW, controlH);
+        
+        // Panel Border
+        ctx.strokeStyle = '#555';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(controlX, controlY, controlW, controlH);
+
+        // Draw Labels
+        ctx.font = '12px sans-serif';
+        ctx.fillStyle = '#aaa';
+        ctx.textAlign = 'left';
+
+        // Drive Slider
+        ctx.fillText(CONFIG.params.drive.label, controlX + 10, controlY + 30);
+        
+        // Mix Slider
+        ctx.fillText(CONFIG.params.mix.label, controlX + 10, controlY + 50);
+
+        // Draw Sliders (Visual)
+        drawSlider(controlX + 15, controlY + 25, controlW - 30, 10, 'drive', state.drive);
+        drawSlider(controlX + 15, controlY + 45, controlW - 30, 10, 'mix', state.mix);
+
+        // Draw Main Visualization (Left)
+        drawWaveform(0, 40, canvas.width - 100, 80);
+
+        // Draw Connection Lines
+        // Drive Input (from left)
+        ctx.beginPath();
+        ctx.moveTo(10, 70);
+        ctx.lineTo(100, 70); // Connector
+        ctx.lineTo(100, 50); // Connector to control
+        ctx.lineTo(controlX + 15, 50); // To slider
+        ctx.strokeStyle = '#555';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Mix Input (from left)
+        ctx.beginPath();
+        ctx.moveTo(10, 40);
+        ctx.lineTo(100, 40);
+        ctx.lineTo(100, 30);
+        ctx.lineTo(controlX + 15, 30);
+        ctx.stroke();
+
+        // Output (Right)
+        ctx.beginPath();
+        ctx.moveTo(controlX + controlW - 15, 50);
+        ctx.lineTo(canvas.width, 50);
+        ctx.stroke();
+    }
+
+    function drawSlider(x, y, w, h, name, value) {
+        // Background Track
+        ctx.fillStyle = '#444';
+        ctx.fillRect(x, y, w, h);
+        
+        // Highlight
+        const trackWidth = 40;
+        const trackCenter = y + h/2;
+        const valPercent = ((value - CONFIG.params[name].min) / (CONFIG.params[name].max - CONFIG.params[name].min)) * (w - trackWidth);
+        const highlightX = x + trackWidth + valPercent;
+        const highlightW = w - trackWidth - valPercent;
+
+        if (highlightW > 0) {
+            ctx.fillStyle = '#00d2ff';
+            ctx.fillRect(highlightX, y, highlightW, h);
+        }
+
+        // Thumb
+        ctx.beginPath();
+        ctx.arc(highlightX + w/2, trackCenter, 8, 0, Math.PI * 2);
+        ctx.fillStyle = '#fff';
+        ctx.fill();
+        ctx.strokeStyle = '#00d2ff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Value Text
+        ctx.fillStyle = '#fff';
+        ctx.textAlign = 'center';
+        ctx.fillText(value.toFixed(1), highlightX + w/2, trackCenter + 15);
+    }
+
+    function drawWaveform(startX, startY, endX, endY) {
+        ctx.beginPath();
+        ctx.strokeStyle = '#00d2ff';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 5]);
+
+        let y = startY;
+        const amp = 30; // Amplitude of the sine wave base
+        const freq = 0.02; // Frequency
+        const driveFactor = state.drive * 0.005; // Drive increases folding
+        
+        // The formula: out = (1 - mix) * in + mix * sin(drive * pi/2 * in)
+        // We normalize 'in' from 0 to 1 across the canvas width
+        for (let x = startX; x <= endX; x += 2) {
+            const t = (x - startX) / (endX - startX); // 0 to 1
+            
+            // Base signal: linear ramp 0 -> 1
+            let base = t;
+            
+            // Folded signal: sin(drive * pi/2 * t)
+            // Drive range 0-20.
+            // If drive=1, sin(0.5 * t) -> goes up to 1 at t=pi, folds down.
+            // We need to map drive 0-20 to a frequency that works nicely.
+            // Let's use drive * 0.1 for the argument of sin (radians)
+            const driveArg = state.drive * 0.1; 
+            
+            let folded = Math.sin(driveArg * t);
+            
+            // Apply Mix
+            let out = (1 - state.mix) * base + state.mix * folded;
+            
+            // Clamp visual values to -1 to 1 for drawing
+            if (out > 1) out = 1;
+            if (out < -1) out = -1;
+
+            // Map to Y coordinates
+            // Center of canvas is (startY + endY) / 2
+            const centerY = (startY + endY) / 2;
+            // Invert Y because canvas Y grows down
+            const visualY = centerY - (out * amp);
+
+            if (x === startX) {
+                ctx.moveTo(x, visualY);
+            } else {
+                ctx.lineTo(x, visualY);
+            }
+        }
+        
+        ctx.stroke();
+        ctx.setLineDash([]);
+    }
+
+    // Interaction Handlers
+    function getPointerPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.clientX || e.touches[0].clientX;
+        const clientY = e.clientY || e.touches[0].clientY;
+        return {
+            x: clientX - rect.left,
+            y: clientY - rect.top
+        };
+    }
+
+    function handleInput(e) {
+        e.preventDefault();
+        const pos = getPointerPos(e);
+        
+        // Check if mouse is over a control
+        const controlX = canvas.width - 80;
+        const controlY = 10;
+        const controlW = 100;
+        const controlH = 60;
+
+        if (pos.x >= controlX && pos.x <= controlX + controlW && 
+            pos.y >= controlY && pos.y <= controlY + controlH) {
+            
+            isDragging = true;
+            currentPointerId = e.pointerId || e.touches[0].identifier;
+            canvas.setPointerCapture(currentPointerId);
+            overlay.classList.add('active');
+        }
+    }
+
+    function handleMove(e) {
+        if (!isDragging) return;
+        e.preventDefault();
+        const pos = getPointerPos(e);
+        const controlX = canvas.width - 80;
+        const controlY = 10;
+        const controlW = 100;
+        const controlH = 60;
+
+        // Calculate delta
+        const dx = pos.x - (controlX + 15);
+        const dy = pos.y - (controlY + 30);
+
+        // Update Drive (Vertical)
+        if (dx < 0) {
+            state.drive = Math.max(CONFIG.params.drive.min, Math.min(CONFIG.params.drive.max, state.drive - 0.05));
+            // Clamp visual position
+            if (state.drive === CONFIG.params.drive.max) state.drive = CONFIG.params.drive.max;
+        }
+
+        // Update Mix (Horizontal)
+        if (dy < 0) {
+            state.mix = Math.max(CONFIG.params.mix.min, Math.min(CONFIG.params.mix.max, state.mix - 0.005));
+        }
+        
+        // Draw immediately
+        draw();
+    }
+
+    function handleEnd(e) {
+        isDragging = false;
+        currentPointerId = null;
+        canvas.releasePointerCapture(currentPointerId);
+        overlay.classList.remove('active');
+        sendParams();
+    }
+
+    function sendParams() {
+        // Check if user is interacting to avoid spamming
+        const controls = document.querySelectorAll('canvas');
+        const cursor = document.activeElement;
+        if (cursor && (cursor.hasPointerDown || cursor.hasPointerMove || cursor.hasPointerUp)) return;
+
+        // Construct message
+        const msg = {
+            "jsonrpc": "2.0",
+            "id": Date.now(),
+            "method": "tools/call",
+            "params": {
+                "name": "set_params",
+                "arguments": {
+                    "values": {
+                        "drive": state.drive,
+                        "mix": state.mix
+                    }
+                }
+            }
+        };
+
+        window.parent.postMessage(msg, '*');
+    }
+
+    // Event Listeners
+    canvas.addEventListener('pointerdown', handleInput);
+    canvas.addEventListener('pointermove', handleMove);
+    canvas.addEventListener('pointerup', handleEnd);
+    canvas.addEventListener('pointerleave', handleEnd);
+
+    // Touch support
+    canvas.addEventListener('touchstart', (e) => { e.preventDefault(); handleInput(e); }, {passive: false});
+    canvas.addEventListener('touchmove', (e) => { e.preventDefault(); handleMove(e); }, {passive: false});
+    canvas.addEventListener('touchend', handleEnd);
+
+    // MCP Protocol Communication
+    window.addEventListener('message', (event) => {
+        const msg = event.data;
+        
+        if (msg.method === 'ui/notifications/tool-result') {
+            // Table sends back the current values
+            if (msg.params && msg.params.structuredContent && msg.params.structuredContent.params) {
+                state.drive = msg.params.structuredContent.params.drive.value;
+                state.mix = msg.params.structuredContent.params.mix.value;
+                // Ensure they are within bounds if they drift
+                state.drive = Math.max(CONFIG.params.drive.min, Math.min(CONFIG.params.drive.max, state.drive));
+                state.mix = Math.max(CONFIG.params.mix.min, Math.min(CONFIG.params.mix.max, state.mix));
+                draw();
+            }
+        }
+    });
+
+    // Initialization
+    // 1. Initialize
+    const initMsg = {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "ui/initialize",
+        "params": {
+            "protocolVersion": "2026-01-26",
+            "appCapabilities": {},
+            "clientInfo": {
+                "name": "FoldPad",
+                "version": "1.0.0"
+            }
+        }
+    };
+    window.parent.postMessage(initMsg, '*');
+
+    // 2. Wait for initialized
+    let initialized = false;
+    window.addEventListener('message', (event) => {
+        if (event.data.method === 'ui/notifications/initialized') {
+            initialized = true;
+        }
+    });
+
+    // Initial Draw
+    draw();
+
+</script>
+</body>
+</html>
