@@ -16,3 +16,13 @@
    - It no longer stops any process it did not start. The llama-servers Table started at 13:09, 13:15 and 14:06 were
      left running.
    - A Table hold from 14:19 to 14:23 was honoured, and the queue resumed after it.
+
+## 12-16 19:17: measured voice finding for Table (ASR-1)
+- On Zeroth-Korean (457 utterances) with Table's exact SenseVoice and VAD settings, the listener needs about 399 ms of
+  CPU per second of audio. Most of that comes from decoding the **whole utterance again every 0.6 s** for partial
+  text.
+- A streaming Korean Zipformer reaches the same accuracy at 58 ms (CER 5.53% vs 5.42%, n.s.). It cannot be integrated
+  while its AI-Hub data rights are open.
+- **Change that needs no new model:** decode partials on a sliding window (for example the last 3 s), or less often.
+  The final text stays as it is.
+- Details: `research/genesis/emb-2026-12-16/asr/RESULTS-ASR1.md`.
