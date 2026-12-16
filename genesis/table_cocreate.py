@@ -123,22 +123,97 @@ PLAN_SCHEMA = {
 }
 
 
+PLAN_SCHEMA_CATS = {"type": "object", "additionalProperties": False, "required": ["pace", "regularity", "memory", "gain", "step", "tone", "drift", "say"],
+                    "properties": {"say": {"type": "string"}, **{k: {"type": "string", "enum": v} for k, v in CATS.items()}}}
+
+
+PLAN_SYSTEM = (
+    "You help a person shape a living artwork in RENAT Table. They point at a part of the work and say how it should "
+    "behave; a control-rate law will drive it. Read their wish and answer with ONE JSON object of categories: pace "
+    "slow|moderate|fast; regularity regular|somewhat|irregular; memory short|medium|long; gain up|down|loose (how it "
+    "follows its input's level); step up|down|flat (after its input steps up); tone clean|rich (its answer to a "
+    "periodic push); drift up|down|none; and `say`: one short sentence to the person, in their language, saying what "
+    "you will do — your own words, not theirs.")
+
+
 def plan_messages(ctx: dict) -> list:
+    """A fixed system prefix (the server keeps its computed state between turns) and a short line: what was said and
+    what is pointed at — not the whole Act text (the deep path does not need the Faust code to read a wish)."""
     u = ctx.get("utterance") or {}
-    return [
-        {"role": "system", "content": (
-            "You help a person shape a living artwork in RENAT Table. The person points at a part of the work and says how it "
-            "should behave. Answer with ONE JSON object: `into` = the parameter to drive, as node.param, chosen from the "
-            "pointed node's numeric parameters in the Act text; `input` = the signal that drives it, as node.port, chosen "
-            "from the outputs in the Act text (an envelope, a take, a sensor), or \"\" if none fits; the wanted behaviour of "
-            "the driving law as categories: pace slow|moderate|fast, regularity regular|somewhat|irregular, memory "
-            "short|medium|long, gain up|down|loose (how it follows the input level), step up|down|flat (after a step up of "
-            "the input), tone clean|rich (its response to a periodic push), drift up|down|none; `say` = one short sentence "
-            "to the person in their language saying what you will do.")},
-        {"role": "user", "content": f"The person said: {u.get('text', '')}\nThey pointed at: {', '.join(ctx.get('nodes') or []) or '(nothing)'}\n"
-                                    f"The work around it (Act):\n{ctx.get('act', '')[:1500]}\nIts inputs you may drive: {', '.join(ctx.get('targets') or [])}\nSignals in the work: {', '.join(ctx.get('sources') or [])}\nIts outputs now:\n" +
-                                    "\n".join(f"{k}: {v}" for k, v in (ctx.get("outputs") or {}).items())},
-    ]
+    return [{"role": "system", "content": PLAN_SYSTEM},
+            {"role": "user", "content": f"Said: {u.get('text', '')}\nPointing at: {', '.join(ctx.get('nodes') or []) or 'nothing'} ({', '.join(ctx.get('targets') or [])})"}]
+
+
+# ---------------------------------------------------------------- the fast path (no model: milliseconds)
+LEX = [  # (category, value, words) — Korean and English; the first match per category wins, in this order
+    ("pace", "slow", ["천천히", "느리", "느긋", "숨 쉬", "숨쉬", "잔잔", "slow", "gentle", "breath"]),
+    ("pace", "fast", ["빠르", "빨리", "떨리", "떨림", "급하", "재빠", "fast", "quick", "tremble", "jitter"]),
+    ("regularity", "irregular", ["불규칙", "제멋대로", "혼란", "요동", "들쭉", "chaotic", "irregular", "erratic"]),
+    ("regularity", "somewhat", ["너무 똑같지", "똑같지는 않", "자연스럽", "조금씩 다르", "살짝", "natural", "not too"]),
+    ("regularity", "regular", ["규칙", "일정", "맥박", "박자", "regular", "steady", "pulse"]),
+    ("memory", "long", ["오래", "여운", "잔향", "남아", "linger", "long"]),
+    ("memory", "short", ["즉각", "바로", "짧게", "곧바로", "instant", "short"]),
+    ("gain", "down", ["반대로", "거꾸로", "커지면 작아", "inverse", "opposite"]),
+    ("gain", "up", ["따라", "맞춰", "따르", "follow", "with the"]),
+    ("step", "up", ["부풀", "올라", "커지", "swell", "rise"]),
+    ("tone", "rich", ["거칠", "일그러", "지글", "풍부", "rough", "distort", "gritty"]),
+    ("tone", "clean", ["깨끗", "맑", "부드럽", "clean", "smooth", "soft"]),
+    ("drift", "up", ["점점 커", "점점 올라", "갈수록 커", "grow"]),
+    ("drift", "down", ["점점 줄", "사라지", "갈수록 작", "fade", "die away"]),
+]
+DEFAULTS = {"pace": "moderate", "regularity": "regular", "memory": "medium", "gain": "up", "step": "flat", "tone": "clean", "drift": "none"}
+
+
+def intent_of(text: str) -> dict:
+    """The person's wish as behaviour categories by words alone (deterministic, ~0.1 ms): the fast path's reading;
+    the model's reading, when it comes, may refine it."""
+    t = (text or "").lower()
+    got = {}
+    for cat, val, words in LEX:
+        if cat not in got and any(w in t for w in words):
+            got[cat] = val
+    w = {**DEFAULTS, **got}
+    if w["gain"] == "loose" and w["step"] == "flat":
+        w["gain"] = "up"
+    return w
+
+
+def choose_ports(ctx: dict) -> tuple[str, str]:
+    """The parameter to drive (the pointed node's first control input, not its audio inputs) and a signal to drive it
+    (a control signal of the work: a take, an oscillator, a law) — deterministic."""
+    targets = [t for t in (ctx.get("targets") or []) if not t.split(".")[-1].startswith("in")]
+    sources = [x for x in (ctx.get("sources") or []) if not x.split(".")[-1].startswith("out_")]
+    return (targets[0] if targets else ""), (sources[0] if sources else "")
+
+
+class Memory:
+    """Verified laws RENAT found before (its invention archive: oracle-admitted, categories measured), two-state only
+    (what one Table law node holds). Retrieval by category agreement: the SYN-1 finding — memory finds better starts
+    than blind search at an eighth of the evaluations."""
+
+    def __init__(self, paths: list[str]):
+        self.rows = []
+        for p in paths:
+            try:
+                for line in open(p, encoding="utf-8"):
+                    r = json.loads(line)
+                    law = json.loads(r["messages"][-1]["content"])
+                    if int(law["n"]) != 2:
+                        continue
+                    self.rows.append((json.loads(r["provenance"]["combo"]), law))
+            except FileNotFoundError:
+                pass
+
+    def nearest(self, want: dict, k: int = 1) -> list:
+        keys = [q for q in want if q != "tone"]
+        scored = sorted(((sum(c.get(q) == want[q] for q in keys) / len(keys), i) for i, (c, _) in enumerate(self.rows)), reverse=True)
+        return [(self.rows[i][1], m, self.rows[i][0]) for m, i in scored[:k]]
+
+
+def oracle_stage(law: dict) -> str:
+    from . import invent
+    L = {"n": int(law["n"]), "f": [law_task._tup(f) for f in law["f"]], "out": law_task._tup(law["out"]), "scale": float(law["scale"])}
+    return invent.diagnose(L)["stage"]
 
 
 def seeded_search(proposals: list, desc: list, budget: int, cancel: threading.Event, seed: int = 0) -> dict:
@@ -151,12 +226,23 @@ def seeded_search(proposals: list, desc: list, budget: int, cancel: threading.Ev
     invent.GEN_OPS1[:] = law_task.ops_for(3)
     want = law_task.categories(desc)
     pool = [{"n": int(p["n"]), "f": [law_task._tup(f) for f in p["f"]], "out": law_task._tup(p["out"]), "scale": float(p["scale"])} for p in proposals]
-    best, passed, k = None, 0, 0
+    best, passed, k, skipped = None, 0, 0, 0
+    pre = None
+    try:  # RENAT's int8 micro-scorer: candidates it predicts the oracle rejects are not simulated (tc/library-learning)
+        from . import micro
+        pre = micro.prefilter()
+    except Exception:  # noqa: BLE001
+        pre = None
     try:
         for k in range(budget):
             if cancel.is_set():
                 break
             cand = invent.mutate(rng.choice(pool), rng)
+            if int(cand["n"]) != 2:
+                continue
+            if pre is not None and not pre(cand):
+                skipped += 1
+                continue
             r = invent.evaluate(cand)
             if r is None:
                 continue
@@ -170,90 +256,138 @@ def seeded_search(proposals: list, desc: list, budget: int, cancel: threading.Ev
                 break
     finally:
         invent.GEN_OPS1[:] = saved
-    return {"best": best, "evaluated": k + 1, "passed": passed}
+    return {"best": best, "evaluated": k + 1 - skipped, "skipped_by_scorer": skipped, "passed": passed}
 
 
-def turn(table: Table, llm: LLM, n: int, cancel: threading.Event, tries: int = 6, log=print) -> dict:
-    rec: dict = {"utterance": n, "models": {"plan": "external base (Qwen3.5-4B, LoRA scale 0)", "invent": "renat-derived T3v3 adapter (research candidate, not promoted) on the same base"}}
-    t0 = time.time()
-    ctx = table.req(f"/api/context?utterance={n}")
-    rec["context_s"] = round(time.time() - t0, 3)
-    fence, head = ctx["fence"], ctx["head"]
-    nodes = ctx.get("nodes") or []
-    table.req("/api/presence", {"nodes": nodes, "doing": "thinking", "say": "듣고 있어요"})
-    # the parameter and the input chosen among the work's real ports (Table lists them): the schema admits only those
-    schema = json.loads(json.dumps(PLAN_SCHEMA))
-    if ctx.get("targets"):
-        schema["properties"]["into"] = {"type": "string", "enum": ctx["targets"]}
-    schema["properties"]["input"] = {"type": "string", "enum": list(ctx.get("sources") or []) + [""]}
-    txt, st = llm.chat(plan_messages(ctx), 0.0, cancel, schema=schema, max_tokens=300)
-    rec["plan_llm"] = st
+def apply_law(table: Table, law: dict, into: str, inp: str, fence: int, head: dict, n: int, tag: str, node: str | None = None) -> dict:
+    """A RENAT law into the work: a new law node (Table translates it), or a new law on the node already placed"""
+    if node:
+        from_tr = table.req("/api/renat-law", {"law": law, "id": "probe_only"})
+        if not from_tr.get("ok"):
+            return {"ok": False, "code": "law-error", "message": from_tr.get("message")}
+        return table.req("/api/commit", {"commandId": f"renat-{n}-{tag}-{int(time.time() * 1000)}", "expectedRevision": head["revision"], "expectedHash": head["hash"],
+                                         "fence": fence, "rebase": True, "label": f"RENAT: {tag}", "ops": [{"op": "setParam", "node": node, "param": "law", "value": from_tr["law"]}]}) | {"node": node}
+    tr = table.req("/api/renat-law", {"law": law, "into": into, **({"input": inp} if inp else {}), "id": "renat_law"})
+    if not tr.get("ok"):
+        return {"ok": False, "code": "law-error", "message": tr.get("message")}
+    r = table.req("/api/act", {"text": tr["act"], "expected": head, "fence": fence, "rebase": True, "commandId": f"renat-{n}-{tag}-{int(time.time() * 1000)}", "probe": [f"{tr['id']}.out"]})
+    return r | {"node": tr["id"]}
+
+
+def fast(table: Table, mem: "Memory", n: int, rec: dict) -> dict | None:
+    """The fast path: words → categories, the pointed part → ports, memory → a verified law, applied. No model."""
+    t0 = time.perf_counter()
+    ctx = table.req(f"/api/context?utterance={n}&probes=0")
+    t1 = time.perf_counter()
+    want = intent_of((ctx.get("utterance") or {}).get("text", ""))
+    into, inp = choose_ports(ctx)
+    hit = mem.nearest(want, 1)
+    t2 = time.perf_counter()
+    rec["fast"] = {"context_ms": round((t1 - t0) * 1000, 1), "intent_and_memory_ms": round((t2 - t1) * 1000, 2), "wanted": want, "into": into, "input": inp}
+    if not into or not hit:
+        rec["fast"]["result"] = "nothing to drive" if not into else "empty memory"
+        return None
+    law, match, got = hit[0]
+    table.req("/api/presence", {"nodes": ctx.get("nodes") or [], "doing": "changing", "say": "우선 이렇게 해 볼게요"})
+    r = apply_law(table, law, into, inp, ctx["fence"], ctx["head"], n, "memory")
+    t3 = time.perf_counter()
+    rec["fast"] |= {"match": match, "got": got, "apply_ms": round((t3 - t2) * 1000, 1), "total_ms": round((t3 - t0) * 1000, 1), "applied": r.get("ok"), "code": r.get("code")}
+    if r.get("ok"):
+        table.req("/api/utterance", {"text": "우선 비슷한 법칙으로 해 봤어요. 더 맞는 걸 찾는 중이에요.", "speak": True, "lang": "ko"})
+    return {"ctx": ctx, "want": want, "into": into, "input": inp, "node": r.get("node") if r.get("ok") else None, "match": match, "law": law, "head": r.get("head")} if r.get("ok") else None
+
+
+def deep(table: Table, llm: LLM, mem: "Memory", n: int, first: dict, cancel: threading.Event, rec: dict, slots: int = 4):
+    """The deep path, on the same state: the model reads the wish, RENAT's adapter invents (in parallel), RENAT's search
+    refines from memory and from the inventions; a better law replaces the first one under the same fence — or nothing
+    lands if the person cut in or changed it meanwhile."""
+    D: dict = {}
+    rec["deep"] = D
+    t0 = time.perf_counter()
+    ctx = first["ctx"]
+    table.req("/api/presence", {"nodes": ctx.get("nodes") or [], "doing": "thinking", "say": "더 맞는 법칙을 찾는 중"})
+    # 1. the model's reading (a fixed prefix the server's prompt cache keeps; the line last)
+    txt, st = llm.chat(plan_messages(ctx), 0.0, cancel, schema=PLAN_SCHEMA_CATS, max_tokens=120)
+    D["plan_llm"] = st
     if txt is None:
-        rec["result"] = "interrupted while planning"
-        return rec
+        D["result"] = "interrupted while planning"
+        return
     plan = json.loads(txt)
-    rec["plan"] = plan
-    table.req("/api/utterance", {"text": plan["say"], "speak": True, "lang": "ko"})
-    table.req("/api/presence", {"nodes": nodes, "doing": "trying", "say": plan["say"]})
-    want = {k: plan[k] for k in CATS}
-    # the oracle admits only laws the input steers (law_task: alive, steerable, not a pass-through): a law loosely tied
-    # to its input with no step response asks for what it rejects — keep the person's other wishes, let it follow
+    want = {k: plan.get(k, first["want"][k]) for k in CATS}
     if want["gain"] == "loose" and want["step"] == "flat":
         want["gain"] = "up"
-        rec["adjusted"] = "gain loose + step flat cannot be steered: gain up"
-    rec["wanted"] = want
+    D["wanted"], D["say"] = want, plan.get("say")
     desc = desc_of(want)
-    prompt = __import__("genesis.invent", fromlist=["describe_text"]).describe_text(desc, 1)
-    rec["description"] = prompt
-    best, proposals = None, []
-    builtin = __import__("numpy").array(list(__import__("genesis.invent", fromlist=["builtin_descriptors"]).builtin_descriptors().values()))
-    for k in range(tries):
-        out, st = llm.chat([{"role": "system", "content": law_task.system_for(3)}, {"role": "user", "content": prompt}], 1.0, cancel,
-                           grammar=law_task.gbnf(law_task.ops_for(3)), temperature=0.0 if k == 0 else 0.7)
-        rec.setdefault("invent_llm", []).append(st)
-        if out is None:
-            rec["result"] = "interrupted while inventing"
-            return rec
-        v = law_task.verify(law_task._extract(out), desc, builtin, law_task.ops_for(3))
-        rec.setdefault("checks", []).append(v)
-        if v.get("grammar"):
-            proposals.append(json.loads(law_task._extract(out)))
-        if v.get("oracle") and (best is None or v["category_match"] > best[1]["category_match"]):
-            best = (json.loads(law_task._extract(out)), v)
-        if best and best[1]["category_match"] >= 0.85:
-            break
-    if not best and proposals and not cancel.is_set():
-        # RENAT's system, not the adapter alone: its own law search seeded with the adapter's proposals (the T3
-        # results: search best-10 pass 0.47, best-100 1.00) — the mutation operators and the oracle are RENAT's
-        t2 = time.time()
-        found = seeded_search(proposals, desc, budget=400, cancel=cancel)
-        rec["search"] = {"seconds": round(time.time() - t2, 2), "evaluated": found["evaluated"], "passed": found["passed"]}
-        if found["best"]:
-            best = (found["best"][0], found["best"][1])
-            rec["found_by"] = "RENAT law search seeded with the T3v3 proposals"
-    if not best:
-        rec["result"] = "no law passed the oracle"
-        table.req("/api/utterance", {"text": "아직 살아 있는 법칙을 찾지 못했어요. 다르게 말해 주세요.", "speak": True})
-        return rec
-    law, v = best
-    rec["law"], rec["check"] = law, v
-    tr = table.req("/api/renat-law", {"law": law, "into": plan["into"], **({"input": plan["input"]} if plan["input"] else {}), "id": "renat_law"})
-    rec["translate"] = {k: tr.get(k) for k in ("ok", "message", "id")}
-    if not tr.get("ok"):
-        rec["result"] = "Table could not take the law"
-        return rec
+    # 2. RENAT's adapter: `slots` proposals at once (parallel slots of one server: one batched decode), two-state only
+    #    (the grammar admits only what one Table law node can run)
+    from . import invent
+    prompt = invent.describe_text(desc, 1)
+    g2 = law_task.gbnf(law_task.ops_for(3)).replace("root ::= law2 | law3", "root ::= law2")
+    results: list = [None] * slots
+    t1 = time.perf_counter()
+
+    def one(i):
+        results[i] = llm.chat([{"role": "system", "content": law_task.system_for(3)}, {"role": "user", "content": prompt}], 1.0, cancel,
+                              grammar=g2, temperature=0.0 if i == 0 else 0.8, max_tokens=400)
+    th = [threading.Thread(target=one, args=(i,)) for i in range(slots)]
+    for x in th:
+        x.start()
+    for x in th:
+        x.join()
+    D["invent_s"] = round(time.perf_counter() - t1, 2)
+    D["invent_llm"] = [r[1] if r else None for r in results]
     if cancel.is_set():
-        rec["result"] = "interrupted before applying"
-        return rec
-    table.req("/api/presence", {"nodes": nodes, "doing": "changing", "say": plan["say"]})
-    t1 = time.time()
-    r = table.req("/api/act", {"text": tr["act"], "expected": head, "fence": fence, "rebase": True, "commandId": f"renat-{n}-{int(t0)}",
-                               "probe": [f"{tr['id']}.out"]})
-    rec["apply_s"] = round(time.time() - t1, 3)
-    rec["applied"] = {k: r.get(k) for k in ("ok", "code", "message", "probes", "digest")}
-    rec["result"] = "applied" if r.get("ok") else f"refused: {r.get('code')}"
-    rec["turn_s"] = round(time.time() - t0, 3)
-    table.req("/api/presence", {"nodes": nodes, "doing": "done", "say": plan["say"] if r.get("ok") else "멈췄어요"})
+        D["result"] = "interrupted while inventing"
+        return
+    props, stages = [], []
+    for out, _ in [r for r in results if r]:
+        if out is None:
+            continue
+        try:
+            law = json.loads(law_task._extract(out))
+        except Exception:  # noqa: BLE001
+            stages.append("unparsed")
+            continue
+        stages.append(oracle_stage(law))
+        props.append(law)
+    D["proposal_stages"] = stages
+    D["proposals"] = props
+    table.req("/api/presence", {"nodes": ctx.get("nodes") or [], "doing": "trying", "say": f"후보 {len(props)}개에서 다듬는 중"})
+    # 3. RENAT's search from memory's nearest laws and the proposals (micro-scorer prefilter when present)
+    t2 = time.perf_counter()
+    seeds = props + [x[0] for x in mem.nearest(want, 8)]
+    found = seeded_search(seeds, desc, budget=300, cancel=cancel)
+    D["search"] = {"seconds": round(time.perf_counter() - t2, 2), "evaluated": found["evaluated"], "skipped_by_scorer": found.get("skipped_by_scorer"), "passed": found["passed"]}
+    best = found["best"]
+    if cancel.is_set():
+        D["result"] = "interrupted while searching"
+        return
+    if not best or best[1]["category_match"] <= first["match"] - 1e-9 and want == first["want"]:
+        D["result"] = "kept the first law (nothing better)"
+        D["total_s"] = round(time.perf_counter() - t0, 2)
+        table.req("/api/presence", {"nodes": ctx.get("nodes") or [], "doing": "done", "say": "처음 법칙이 가장 잘 맞아요"})
+        return
+    law, v = best
+    D["chosen"] = {"category_match": v["category_match"], "got": v.get("got")}
+    # on the head the first law made, under the fence read at the start: a cut-in or an edit of it since — not applied
+    r = apply_law(table, law, first["into"], first["input"], ctx["fence"], first["head"] or ctx["head"], n, "deep", node=first["node"])
+    D["applied"], D["code"] = r.get("ok"), r.get("code")
+    D["result"] = "replaced the first law" if r.get("ok") else f"refused: {r.get('code')}"
+    D["total_s"] = round(time.perf_counter() - t0, 2)
+    if r.get("ok"):
+        table.req("/api/utterance", {"text": plan.get("say") or "더 맞는 법칙으로 바꿨어요.", "speak": True, "lang": "ko"})
+    table.req("/api/presence", {"nodes": ctx.get("nodes") or [], "doing": "done", "say": plan.get("say") or ""})
+
+
+def turn(table: Table, llm: LLM, mem: "Memory", n: int, cancel: threading.Event) -> dict:
+    rec: dict = {"utterance": n, "models": {"fast": "no model: words → categories, RENAT's verified-law memory", "plan": "external base (LoRA scale 0)",
+                                            "invent": "renat-derived T3v3 adapter (research candidate)", "search": "RENAT law search + oracle"}}
+    t0 = time.perf_counter()
+    first = fast(table, mem, n, rec)
+    if first and not cancel.is_set():
+        deep(table, llm, mem, n, first, cancel, rec)
+    rec["turn_s"] = round(time.perf_counter() - t0, 2)
+    rec["result"] = (rec.get("deep") or {}).get("result") or (rec.get("fast") or {}).get("result") or ("first law applied" if first else "nothing applied")
     return rec
 
 
@@ -262,35 +396,40 @@ def main(argv=None):
     ap.add_argument("--table", required=True)
     ap.add_argument("--token-file", required=True)
     ap.add_argument("--llm", required=True)
+    ap.add_argument("--memory", action="append", default=[], help="JSONL of verified laws (RENAT's invention archive)")
     ap.add_argument("--log", default="cocreate.jsonl")
     ap.add_argument("--once", action="store_true", help="stop after --turns lines")
     ap.add_argument("--turns", type=int, default=1)
     a = ap.parse_args(argv)
     table = Table(a.table, json.load(open(a.token_file, encoding="utf-8"))["token"])
     llm = LLM(a.llm)
-    stop, cancel, queue, busy = threading.Event(), threading.Event(), [], threading.Lock()
+    mem = Memory(a.memory)
+    stop, queue = threading.Event(), []
+    state = {"cancel": threading.Event()}
 
     def on(ev, d):
         if ev == "interrupt":
-            cancel.set()
+            state["cancel"].set()
             with open(a.log, "a", encoding="utf-8") as f:
                 f.write(json.dumps({"interrupt": d, "at": time.time()}) + "\n")
         elif ev == "utterance" and d.get("who") == "human":
+            # a new line from the person ends the deep work on the last one (the newer wish wins)
+            state["cancel"].set()
             queue.append(d["n"])
 
     threading.Thread(target=table.events, args=(on, stop), daemon=True).start()
-    table.req("/api/presence", {"doing": "listening", "say": "RENAT 듣는 중"})
+    table.req("/api/presence", {"doing": "listening", "say": f"RENAT 듣는 중 (기억 {len(mem.rows)}개)"})
     done = 0
     while not stop.is_set():
         if not queue:
-            time.sleep(0.05)
+            time.sleep(0.01)
             continue
         n = queue.pop(0)
-        cancel.clear()
-        rec = turn(table, llm, n, cancel)
+        state["cancel"] = threading.Event()
+        rec = turn(table, llm, mem, n, state["cancel"])
         with open(a.log, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-        print(json.dumps({k: rec.get(k) for k in ("utterance", "result", "turn_s")}), flush=True)
+        print(json.dumps({k: rec.get(k) for k in ("utterance", "result", "turn_s")} | {"fast_ms": (rec.get("fast") or {}).get("total_ms")}), flush=True)
         done += 1
         if a.once and done >= a.turns:
             stop.set()
