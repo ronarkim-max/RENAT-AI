@@ -1,0 +1,137 @@
+{
+ "right": 10,
+ "cells": [
+  {
+   "rel": "REG",
+   "op": 0,
+   "transfer": 0.2245,
+   "per_seed": [
+    0.1873,
+    0.2617
+   ],
+   "pred_positive": false,
+   "right": false
+  },
+  {
+   "rel": "REG",
+   "op": 1,
+   "transfer": 0.2448,
+   "per_seed": [
+    0.215,
+    0.2747
+   ],
+   "pred_positive": false,
+   "right": false
+  },
+  {
+   "rel": "REG",
+   "op": 2,
+   "transfer": -0.239,
+   "per_seed": [
+    -0.2347,
+    -0.2433
+   ],
+   "pred_positive": false,
+   "right": true
+  },
+  {
+   "rel": "REG",
+   "op": 3,
+   "transfer": -0.1582,
+   "per_seed": [
+    -0.2333,
+    -0.083
+   ],
+   "pred_positive": false,
+   "right": true
+  },
+  {
+   "rel": "REG",
+   "op": 4,
+   "transfer": -0.1143,
+   "per_seed": [
+    -0.087,
+    -0.1417
+   ],
+   "pred_positive": false,
+   "right": true
+  },
+  {
+   "rel": "REG",
+   "op": 5,
+   "transfer": -0.1518,
+   "per_seed": [
+    -0.1027,
+    -0.201
+   ],
+   "pred_positive": false,
+   "right": true
+  },
+  {
+   "rel": "RATE",
+   "op": 0,
+   "transfer": 0.0687,
+   "per_seed": [
+    0.0993,
+    0.038
+   ],
+   "pred_positive": true,
+   "right": true
+  },
+  {
+   "rel": "RATE",
+   "op": 1,
+   "transfer": 0.0298,
+   "per_seed": [
+    0.0477,
+    0.012
+   ],
+   "pred_positive": true,
+   "right": true
+  },
+  {
+   "rel": "RATE",
+   "op": 2,
+   "transfer": -0.2475,
+   "per_seed": [
+    -0.2633,
+    -0.2317
+   ],
+   "pred_positive": false,
+   "right": true
+  },
+  {
+   "rel": "RATE",
+   "op": 3,
+   "transfer": -0.2435,
+   "per_seed": [
+    -0.1003,
+    -0.3867
+   ],
+   "pred_positive": false,
+   "right": true
+  },
+  {
+   "rel": "RATE",
+   "op": 4,
+   "transfer": -0.3008,
+   "per_seed": [
+    -0.312,
+    -0.2897
+   ],
+   "pred_positive": false,
+   "right": true
+  },
+  {
+   "rel": "RATE",
+   "op": 5,
+   "transfer": -0.3103,
+   "per_seed": [
+    -0.326,
+    -0.2947
+   ],
+   "pred_positive": false,
+   "right": true
+  }
+ ]
+}
