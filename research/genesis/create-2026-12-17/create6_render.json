@@ -1,0 +1,60 @@
+{
+ "s41": {
+  "amt_notes_body": 16,
+  "amt_notes_motion": 26,
+  "amt_drum_hits": 0,
+  "amt_instruments": [
+   38,
+   80
+  ]
+ },
+ "s42": {
+  "amt_notes_body": 230,
+  "amt_notes_motion": 289,
+  "amt_drum_hits": 197,
+  "amt_instruments": [
+   24,
+   25,
+   33,
+   128
+  ]
+ },
+ "s43": {
+  "amt_notes_body": 63,
+  "amt_notes_motion": 67,
+  "amt_drum_hits": 0,
+  "amt_instruments": [
+   38,
+   80
+  ]
+ },
+ "s44": {
+  "amt_notes_body": 42,
+  "amt_notes_motion": 52,
+  "amt_drum_hits": 305,
+  "amt_instruments": [
+   33,
+   73,
+   128
+  ]
+ },
+ "s45": {
+  "amt_notes_body": 45,
+  "amt_notes_motion": 46,
+  "amt_drum_hits": 0,
+  "amt_instruments": [
+   38,
+   80
+  ]
+ },
+ "s46": {
+  "amt_notes_body": 12,
+  "amt_notes_motion": 13,
+  "amt_drum_hits": 7,
+  "amt_instruments": [
+   38,
+   80,
+   128
+  ]
+ }
+}

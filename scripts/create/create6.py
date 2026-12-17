@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT))
 
 
 def midi_notes(path):
+    sys.path.append("/home/claude/venv-a1/lib/python3.13/site-packages")  # mido only (pure python)
     import mido
     mf = mido.MidiFile(path); out = []; tempo = 500000
     for tr in mf.tracks:
