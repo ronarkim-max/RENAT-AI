@@ -39,7 +39,7 @@ self-improvement, internalising system-discovered intelligence in a network, inv
   - **R** (nearest-combination retrieval of training laws).
   - **L0** (LoRA LLM, temperature 1.0, chunks of 25).
   - **L1** (one self-improvement round):
-    - Sample 40 laws per training prompt and execute them.
+    - Sample 50 laws per training prompt (2 chunks of 25; set before any result after the smoke showed 40 gave 1 chunk) and execute them.
     - Relabel only onto TRAINING combinations, so no evaluation combination is used.
     - Train 1 epoch on the new laws plus an equal-size replay.
     - Evaluate with fresh search seeds 5–9.

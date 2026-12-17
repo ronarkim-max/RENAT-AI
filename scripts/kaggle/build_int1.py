@@ -28,7 +28,7 @@ for mode in ("smoke", "full"):
     d = out / f"k-{mode}"; d.mkdir(exist_ok=True)
     s = src.replace('MODE = "full"', f'MODE = "{mode}"'); assert f'MODE = "{mode}"' in s
     (d / "int1_kernel.py").write_text(s)
-    slug = "renat-int1-smoke" if mode == "smoke" else "renat-int1"
+    slug = "renat-int1-smoke" if mode == "smoke" else "renat-int1-full"  # "renat-int1" push returned 409 Conflict
     (d / "kernel-metadata.json").write_text(json.dumps({"id": f"ronarkim/{slug}", "title": slug, "code_file": "int1_kernel.py", "language": "python",
         "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_tpu": False, "enable_internet": False, "machine_shape": "NvidiaTeslaT4",
         "dataset_sources": ["ronarkim/renat-int1"], "competition_sources": [], "kernel_sources": [], "model_sources": [MODEL]}, indent=1))

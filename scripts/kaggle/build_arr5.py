@@ -19,7 +19,8 @@ if __name__ == "__main__" and Path("/kaggle").exists():
     import torch
     T_START = time.time(); SESSION_S = 12 * 3600; DEADLINE_S = SESSION_S - 30 * 60  # stop by itself 30 min before the session limit
     print("ENV python", platform.python_version(), "torch", torch.__version__, "cuda", torch.version.cuda, "gpu",
-          torch.cuda.get_device_name(0) if torch.cuda.is_available() else None, "tf32", torch.backends.cuda.matmul.allow_tf32, flush=True)
+          torch.cuda.get_device_name(0) if torch.cuda.is_available() else None, "tf32", torch.backends.cuda.matmul.allow_tf32,
+          "precision FP32", "T4 cards visible", torch.cuda.device_count(), "used 1", flush=True)
     try:
         print(subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total,driver_version", "--format=csv"], capture_output=True, text=True).stdout, flush=True)
     except Exception as e:
@@ -37,7 +38,8 @@ if __name__ == "__main__" and Path("/kaggle").exists():
         ck = Path(out) / "ckpt.pt"
         if ck.exists():
             ck.unlink()  # thin output: keep json + selected weights only
-    print("ARR5 DONE", round(time.time() - T_START), "s", flush=True)
+    print("ARR5 DONE", round(time.time() - T_START), "s; used_hours", round((time.time() - T_START) / 3600, 3), "; precision FP32 (TF32 off); T4 cards visible",
+          torch.cuda.device_count(), "used 1", flush=True)
 '''
 
 src = (ROOT / "scripts/pc/arr_train.py").read_text()

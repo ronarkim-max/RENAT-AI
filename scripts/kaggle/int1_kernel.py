@@ -22,7 +22,7 @@ from pathlib import Path
 
 MODE = "full"
 CFG = {"smoke": dict(n_dev=6, searches=2, epochs=1, max_pairs=600, chunk=10, budget=20, r1_per_combo=4, r1_epochs=1),
-       "full": dict(n_dev=105, searches=5, epochs=2, max_pairs=None, chunk=25, budget=100, r1_per_combo=40, r1_epochs=1)}[MODE]
+       "full": dict(n_dev=105, searches=5, epochs=2, max_pairs=None, chunk=25, budget=100, r1_per_combo=50, r1_epochs=1)}[MODE]
 SEED = 3407; LR = 2e-4; R = 32; BS = 16; MAXNEW = 200
 WORK = Path("/kaggle/working/int1"); T0 = time.time(); DEADLINE = 11.5 * 3600 - 1800
 
@@ -106,7 +106,9 @@ def main():
     import numpy as np
     import torch
     code = setup(); _init(code); import int1_data as D  # noqa: F401
-    rep = {"mode": MODE, "cfg": CFG, "torch": torch.__version__, "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None}
+    rep = {"mode": MODE, "cfg": CFG, "torch": torch.__version__, "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
+           "t4_cards_visible": torch.cuda.device_count(), "t4_cards_used": 1, "precision": "FP16 autocast forward/backward, LoRA weights FP32, base FP16; eval FP16"}
+    log("ENV", json.dumps(rep))
     pairs = [json.loads(l) for l in open(code / "data/pairs.jsonl")]
     if CFG["max_pairs"]:
         pairs = pairs[:CFG["max_pairs"]]
@@ -135,6 +137,9 @@ def main():
     rowsR, _ = run_search("R", dev, r_sampler, pool, seeds0); rep["R"] = summarize(rowsR, seen_laws); log("R", rep["R"])
 
     # ---- LoRA training ----
+    import peft.import_utils as _piu
+    import peft.tuners.lora.torchao as _pta
+    _piu.is_torchao_available = _pta.is_torchao_available = lambda: False  # image torchao 0.10 < peft's 0.16 floor; no torchao layers are used
     from peft import LoraConfig, get_peft_model
     from transformers import AutoModelForCausalLM, AutoTokenizer
     mdir = Path(sorted(glob.glob("/kaggle/input/**/config.json", recursive=True), key=len)[0]).parent; rep["model_dir"] = str(mdir)
@@ -176,8 +181,8 @@ def main():
     def l_sampler(tag):
         def f(reqs):
             model.eval(); out = []
-            for k in range(0, len(reqs), 8):  # 8 searches x chunk samples per generate call
-                grp = reqs[k:k + 8]; prompts = [prompt(w) for w, s, d in grp for _ in range(CFG["chunk"])]
+            for k in range(0, len(reqs), 16):  # 16 searches x chunk samples per generate call
+                grp = reqs[k:k + 16]; prompts = [prompt(w) for w, s, d in grp for _ in range(CFG["chunk"])]
                 enc = tok(prompts, return_tensors="pt", padding=True, add_special_tokens=False).to("cuda")
                 torch.manual_seed(zlib.crc32(repr((tag, [(w, s, d) for w, s, d in grp])).encode()))
                 with torch.no_grad(), torch.autocast("cuda", dtype=torch.float16):
@@ -191,7 +196,7 @@ def main():
     t = time.time(); rowsL0, stL0 = run_search("L0", dev, l_sampler("L0"), pool, seeds0); rep["L0"] = summarize(rowsL0, seen_laws); rep["L0"]["seconds"] = round(time.time() - t); log("L0", rep["L0"])
 
     # ---- self-improvement round (SOAR / CodeIt-style hindsight on TRAINING prompts only) ----
-    t = time.time(); tc = sorted(train_combos); reqs = [(c, 100 + s, 0) for c in tc for s in range(max(1, CFG["r1_per_combo"] // CFG["chunk"]))]
+    t = time.time(); tc = sorted(train_combos); reqs = [(c, 100 + s, 0) for c in tc for s in range(-(-CFG["r1_per_combo"] // CFG["chunk"]))]
     texts = l_sampler("R1")(reqs); flat = [x for ts in texts for x in ts]; res = list(pool.map(_exec, flat, chunksize=8))
     new = {}
     for x, r in zip(flat, res):
@@ -206,7 +211,7 @@ def main():
     seen1 = seen_laws | set(new)
     seeds1 = [5 + s for s in seeds0]
     t = time.time(); rowsL1, _ = run_search("L1", dev, l_sampler("L1"), pool, seeds1); rep["L1"] = summarize(rowsL1, seen1); rep["L1"]["seconds"] = round(time.time() - t); log("L1", rep["L1"])
-    rep["total_s"] = round(time.time() - T0)
+    rep["total_s"] = round(time.time() - T0); rep["used_hours"] = round(rep["total_s"] / 3600, 3); log("USED", rep["used_hours"], "h on", rep["t4_cards_used"], "T4, precision", rep["precision"])
     with open(WORK / "rows.jsonl", "w") as f:
         for r in rowsR + rowsL0 + rowsL1:
             f.write(json.dumps(r) + "\n")

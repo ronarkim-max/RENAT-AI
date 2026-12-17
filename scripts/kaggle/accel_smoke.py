@@ -171,6 +171,8 @@ def main():
         rep["vram_ratio"] = round(u["peak_vram_mib"] / b["peak_vram_mib"], 3)
         rep["loss_mean_abs_diff"] = round(sum(abs(x - y) for x, y in zip(b["losses"], u["losses"])) / len(b["losses"]), 4)
     rep["total_s"] = round(time.time() - T0, 1)
+    rep["used_hours"] = round(rep["total_s"] / 3600, 3); rep["t4_cards_used"] = 1  # CUDA_VISIBLE_DEVICES=0
+    rep["precision"] = "FP16 autocast + GradScaler, LoRA FP32 (LLM arms); FP16 autocast (compile arm)"
     json.dump(rep, open(os.path.join(OUT, "accel1.json"), "w"), indent=1); print(json.dumps({k: v for k, v in rep.items() if k != "pip_freeze_before"}, indent=1)[:6000])
 
 
