@@ -225,6 +225,72 @@ function Job-PyScript($a) {
   return @{ exit = $code; stdout_tail = (Get-Content $outF -Tail 60 -ErrorAction SilentlyContinue) -join "`n"; stderr_tail = (Get-Content $errF -Tail 40 -ErrorAction SilentlyContinue) -join "`n" }
 }
 
+# Kaggle free compute (user approval 2026-12-17 17:50 KST; rules HARDWARE.md "Kaggle 무료 컴퓨트"). Calls only the WSL2
+# Kaggle CLI (~/.local/bin/kaggle) with a fixed set of subcommands. The runner never reads, copies or prints the token
+# (~/.kaggle/access_token): the CLI reads it itself. Kernels must be private, internet off, with an explicit
+# machine_shape; datasets are created private (never --public) from .\kaggle\datasets\<name> with an open licence.
+$KaggleUser = "ronarkim"
+$KaggleShapes = @("NvidiaTeslaT4", "TpuV5E8")
+$KaggleLicences = @("CC-BY-4.0", "CC0-1.0", "CC-BY-SA-4.0", "Apache 2.0", "MIT")
+function To-WslPath($p) { $f = [IO.Path]::GetFullPath($p); if ($f -notmatch '^([A-Za-z]):\\(.*)$') { throw "not a drive path: $f" }; return "/mnt/$($Matches[1].ToLower())/$($Matches[2] -replace '\\','/')" }
+function Kaggle-Dir($kind, $name) {
+  if ("$name" -notmatch '^[a-z0-9][a-z0-9\-]{2,49}$') { throw "bad kaggle $kind name: $name" }
+  $d = Inside-Root "kaggle\$kind\$name"; if (-not (Test-Path $d)) { throw "missing $d" }; return $d
+}
+function Check-KernelDir($d) {
+  $mf = Join-Path $d "kernel-metadata.json"; $m = Get-Content $mf -Raw | ConvertFrom-Json
+  if ("$($m.id)" -notmatch "^$KaggleUser/[a-z0-9][a-z0-9\-]{2,49}$") { throw "kernel id must be $KaggleUser/<slug>: $($m.id)" }
+  if ("$($m.is_private)" -ne "True" -and "$($m.is_private)" -ne "true") { throw "kernel must be private (is_private true)" }
+  if ("$($m.enable_internet)" -ne "False" -and "$($m.enable_internet)" -ne "false") { throw "kernel must have internet off (enable_internet false)" }
+  if ($KaggleShapes -notcontains "$($m.machine_shape)") { throw "machine_shape must be one of $($KaggleShapes -join ', '): '$($m.machine_shape)'" }
+  foreach ($k in @("competition_sources", "kernel_sources", "model_sources")) { if (@($m.$k | Where-Object { $_ }).Count -gt 0) { throw "$k must be empty" } }
+  foreach ($s in @($m.dataset_sources | Where-Object { $_ })) { if ("$s" -notmatch "^$KaggleUser/[a-z0-9\-]+$") { throw "only own private datasets allowed: $s" } }
+  $code = "$($m.code_file)"; if ($code -notmatch '^[A-Za-z0-9_\-]+\.(py|ipynb)$') { throw "bad code_file: $code" }
+  foreach ($f in (Get-ChildItem $d -File)) { if (@("kernel-metadata.json", $code, "README.md") -notcontains $f.Name) { throw "unexpected file in kernel dir: $($f.Name)" } }
+  if ((Get-Item (Join-Path $d $code)).Length -gt 2MB) { throw "code_file over 2 MB" }
+  return $m
+}
+function Check-DatasetDir($d) {
+  $m = Get-Content (Join-Path $d "dataset-metadata.json") -Raw | ConvertFrom-Json
+  if ("$($m.id)" -notmatch "^$KaggleUser/[a-z0-9][a-z0-9\-]{2,49}$") { throw "dataset id must be $KaggleUser/<slug>: $($m.id)" }
+  $lic = @($m.licenses | ForEach-Object { "$($_.name)" }); if ($lic.Count -lt 1 -or @($lic | Where-Object { $KaggleLicences -notcontains $_ }).Count) { throw "licence not allowed: $($lic -join ',')" }
+  $tot = 0
+  foreach ($f in (Get-ChildItem $d -File -Recurse)) {
+    if ($f.Extension -notin @(".npz", ".npy", ".json", ".jsonl", ".md", ".txt", ".csv", ".py", ".gz", ".mid")) { throw "file type not allowed: $($f.Name)" }
+    if ($f.FullName -match '(?i)sealed|holdout|locked|hidden|e1-final|access_token|kaggle\.json|\.env') { throw "refused (locked/credential-like name): $($f.Name)" }
+    $tot += $f.Length
+  }
+  if ($tot -gt 4GB) { throw "dataset over 4 GB" }
+  return $m
+}
+function Job-Kaggle($a) {
+  $wsl = Join-Path $env:WINDIR "System32\wsl.exe"; if (-not (Test-Path $wsl)) { $wsl = Join-Path $env:WINDIR "Sysnative\wsl.exe" }
+  if (-not (Test-Path $wsl)) { throw "wsl.exe not found" }
+  $op = "$($a.op)"; $slugRe = "^$KaggleUser/[a-z0-9][a-z0-9\-]{2,49}$"; $timeout = 600; $meta = $null
+  if ($op -eq "version") { $kargs = @("--version") }
+  elseif ($op -eq "quota") { $kargs = @("quota") }
+  elseif ($op -eq "list_mine") { $kargs = @("kernels", "list", "--mine") }
+  elseif ($op -eq "push") { $d = Kaggle-Dir "kernels" $a.name; $meta = Check-KernelDir $d; $kargs = @("kernels", "push", "-p", (To-WslPath $d)) }
+  elseif ($op -eq "status") { if ("$($a.slug)" -notmatch $slugRe) { throw "bad slug" }; $kargs = @("kernels", "status", "$($a.slug)") }
+  elseif ($op -eq "output") {
+    if ("$($a.slug)" -notmatch $slugRe) { throw "bad slug" }; $o = Inside-Root "results\kaggle\$(($a.slug -split '/')[1])"; New-Item -ItemType Directory -Force -Path $o | Out-Null
+    $kargs = @("kernels", "output", "$($a.slug)", "-p", (To-WslPath $o), "-o"); $timeout = 1800
+  }
+  elseif ($op -eq "dataset_create") { $d = Kaggle-Dir "datasets" $a.name; $meta = Check-DatasetDir $d; $kargs = @("datasets", "create", "-p", (To-WslPath $d)); $timeout = 3600 }
+  elseif ($op -eq "dataset_version") {
+    $d = Kaggle-Dir "datasets" $a.name; $meta = Check-DatasetDir $d; if ("$($a.message)" -notmatch '^[A-Za-z0-9 _\-\.,]{1,120}$') { throw "bad message" }
+    $kargs = @("datasets", "version", "-p", (To-WslPath $d), "-m", "`"$($a.message)`""); $timeout = 3600
+  }
+  elseif ($op -eq "dataset_status") { if ("$($a.slug)" -notmatch $slugRe) { throw "bad slug" }; $kargs = @("datasets", "status", "$($a.slug)") }
+  else { throw "kaggle op not allowed: $op" }
+  $outF = Join-Path $Res "$($a.id).stdout.txt"; $errF = Join-Path $Res "$($a.id).stderr.txt"
+  $p = Start-Process -FilePath $wsl -ArgumentList (@("--cd", "~", "-e", "./.local/bin/kaggle") + $kargs) -NoNewWindow -PassThru -RedirectStandardOutput $outF -RedirectStandardError $errF
+  Track $p "kaggle" $a.id
+  $code = Wait-Proc $p $timeout
+  return @{ exit = $code; op = $op; argv = ($kargs -join " "); kernel_id = $(if ($meta) { "$($meta.id)" } else { $null }); machine_shape = $(if ($meta -and $op -eq "push") { "$($meta.machine_shape)" } else { $null })
+            stdout_tail = (Get-Content $outF -Tail 80 -ErrorAction SilentlyContinue) -join "`n"; stderr_tail = (Get-Content $errF -Tail 40 -ErrorAction SilentlyContinue) -join "`n" }
+}
+
 # Keep the PC awake while a job runs (two overnight stalls looked like sleep: server log stopped mid-generation and the
 # 2 h job timeout never fired). ES_CONTINUOUS|ES_SYSTEM_REQUIRED only; the display may still turn off.
 Add-Type -Namespace RenatPower -Name Native -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint esFlags);' -ErrorAction SilentlyContinue
@@ -421,6 +487,7 @@ while (-not (Test-Path (Join-Path $Root "STOP"))) {
       elseif ($t -eq "fetch_finalize") { $out = Job-FetchFinalize $j }
       elseif ($t -eq "studio_start") { $out = Job-StudioStart $j }
       elseif ($t -eq "studio_stop") { $out = Job-StudioStop }
+      elseif ($t -eq "kaggle") { $out = Job-Kaggle $j }
       elseif ($t -eq "ls_models") { $out = @(Get-ChildItem -Recurse $Models -File -ErrorAction SilentlyContinue | ForEach-Object { @{ path = $_.FullName.Substring($Models.Length); bytes = $_.Length } }) }
       else { throw "unknown job type: $t" }
       $sec = [math]::Round(((Get-Date) - $t0).TotalSeconds, 1)

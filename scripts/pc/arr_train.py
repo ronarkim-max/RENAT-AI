@@ -33,9 +33,12 @@ def pos_feats(l):
     b = np.arange(l); return np.stack([b % 4 / 3, b % 8 / 7, b % 16 / 15, b / max(1, l - 1)], 1).astype(np.float32)
 
 
-def run(data, out_dir, max_songs=None, epochs=6, n_plans=200, variant=3, train_seed=None, samp_seeds=None):
+def run(data, out_dir, max_songs=None, epochs=6, n_plans=200, variant=3, train_seed=None, samp_seeds=None, arch=None):
+    # ARR-5 (PREREG-ARR5.md): arch = {E, H, NL, cap, lr, deadline_s, select, resume, tag}. None = ARR-4 behaviour exactly.
+    A = {"E": 48, "H": 192, "NL": 1, "cap": 1_500_000, "lr": 2e-3, "deadline_s": 0, "select": "last", "resume": 0, "tag": None}
+    A.update(arch or {})
     import torch
-    aux_w = AUX_W if variant == 3 else 0.0; tag = f"arr{variant}"; print("variant", variant, "aux_w", aux_w, flush=True)
+    aux_w = AUX_W if variant == 3 else 0.0; tag = A["tag"] or f"arr{variant}"; print("variant", variant, "aux_w", aux_w, flush=True)
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     torch.set_num_threads(2); torch.manual_seed(0); rng = np.random.default_rng(0)
     out = Path(out_dir); out.mkdir(parents=True, exist_ok=True); t00 = time.time()
@@ -106,8 +109,8 @@ def run(data, out_dir, max_songs=None, epochs=6, n_plans=200, variant=3, train_s
         return (torch.arange(x.shape[1], device=x.device)[None, :] >= L - 1)  # [1,T]
 
     class Net(torch.nn.Module):
-        def __init__(s, V, E=48, H=192):
-            super().__init__(); s.emb = torch.nn.Embedding(V, E); s.gru = torch.nn.GRU(R * E + 4 + len(LAGS), H, batch_first=True); s.proj = torch.nn.Linear(H, R * E)
+        def __init__(s, V, E=48, H=192, NL=1):
+            super().__init__(); s.emb = torch.nn.Embedding(V, E); s.gru = torch.nn.GRU(R * E + 4 + len(LAGS), H, num_layers=NL, batch_first=True, dropout=0.1 if NL > 1 else 0.0); s.proj = torch.nn.Linear(H, R * E)
             s.bias = torch.nn.Parameter(torch.zeros(R, V)); s.V = V; s.E = E
             s.gate = torch.nn.Linear(H, R * (len(LAGS) + 1))      # ARR-2 per-role copy gates
             s.joint = torch.nn.Linear(H, 1 + len(LAGS))           # ARR-3 joint: generate | repeat bar t-L (all roles)
@@ -153,8 +156,8 @@ def run(data, out_dir, max_songs=None, epochs=6, n_plans=200, variant=3, train_s
 
     if train_seed is not None:  # ARR-4R: reseed AFTER k-means/tokens (vocab unchanged); None = old behaviour
         torch.manual_seed(train_seed); rng = np.random.default_rng(train_seed); print("train_seed", train_seed, flush=True)
-    net = Net(V).to(dev); npar = sum(p.numel() for p in net.parameters()); print("params", npar, flush=True); assert npar <= 1_500_000, npar
-    opt = torch.optim.Adam(net.parameters(), 2e-3)
+    net = Net(V, A["E"], A["H"], A["NL"]).to(dev); npar = sum(p.numel() for p in net.parameters()); print("params", npar, "arch", A, flush=True); assert npar <= A["cap"], npar
+    opt = torch.optim.Adam(net.parameters(), A["lr"])
 
     def batches(sl, bs=64, shuffle=True):
         idx = rng.permutation(len(sl)) if shuffle else np.arange(len(sl))
@@ -203,7 +206,13 @@ def run(data, out_dir, max_songs=None, epochs=6, n_plans=200, variant=3, train_s
         net.train(); return list(xs.cpu().numpy()), cnt
 
     t0 = time.time(); nbatch = (len(seqs["train"]) + 63) // 64
-    for ep in range(epochs):
+    ck = out / "ckpt.pt"; ep0 = 0; best = (float("inf"), -1, None); val_curve = []; stopped = None
+    if A["resume"] and ck.exists():  # --resume: continue from the last finished epoch (same out_dir)
+        st = torch.load(ck, map_location=dev, weights_only=False); net.load_state_dict(st["net"]); opt.load_state_dict(st["opt"])
+        ep0 = st["ep"] + 1; best = st["best"]; val_curve = st["val_curve"]; rng = st["rng"]; torch.set_rng_state(st["trng"]); print("resumed at epoch", ep0, flush=True)
+    for ep in range(ep0, epochs):
+        if A["deadline_s"] and time.time() - t00 > A["deadline_s"]:
+            stopped = ep; print("self-deadline reached before epoch", ep, flush=True); break
         for bi_, (x, m, p) in enumerate(batches(seqs["train"])):
             lpb, lpi, eq, mm = step_terms(x, m, p)
             nll = -(lpb * mm).sum() / mm.sum()
@@ -213,7 +222,13 @@ def run(data, out_dir, max_songs=None, epochs=6, n_plans=200, variant=3, train_s
             opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step()
             if bi_ % 25 == 0:
                 print(f"ep {ep} batch {bi_}/{nbatch} nll {nll.item():.3f} bce {bce.item():.3f} {round(time.time() - t0)}s", flush=True)
-        print("epoch", ep, "val bits", round(gru_bits(seqs["val"]), 4), round(time.time() - t0), flush=True)
+        vb = gru_bits(seqs["val"]); val_curve.append(round(vb, 4)); print("epoch", ep, "val bits", round(vb, 4), round(time.time() - t0), flush=True)
+        if A["select"] == "val" and vb < best[0]:
+            best = (vb, ep, {k: v.detach().clone() for k, v in net.state_dict().items()})
+        if A["resume"] or A["deadline_s"]:
+            torch.save({"net": net.state_dict(), "opt": opt.state_dict(), "ep": ep, "best": best, "val_curve": val_curve, "rng": rng, "trng": torch.get_rng_state()}, ck)
+    if A["select"] == "val" and best[2] is not None:  # validation-only epoch choice (no test number used)
+        net.load_state_dict(best[2]); print("selected epoch", best[1], "val bits", round(best[0], 4), flush=True)
     tau_curve = None
     if variant == 4:  # ---- ARR-4 calibration of tau on VALIDATION only ----
         val32 = [s[:32] for s in seqs["val"] if len(s) >= 32]
@@ -229,7 +244,9 @@ def run(data, out_dir, max_songs=None, epochs=6, n_plans=200, variant=3, train_s
         diag_bits = {sn: round(v[0], 4) for sn, v in diag.items()}
         diag_pi = {sn: {"gen": round(v[1][0], 4), **{str(L): round(v[1][j + 1], 4) for j, L in enumerate(LAGS)}} for sn, v in diag.items()}
         net.tau = best_tau; print("chosen tau", best_tau, "tau1 bits", diag_bits, flush=True)
-    res = {"experiment": "ARR-3" if variant == 3 else "ARR-4", "params": int(npar), "vocab": V, "n_songs": {k: len(v) for k, v in seqs.items()}, "device": str(dev)}
+    res = {"experiment": "ARR-3" if variant == 3 else "ARR-4", "params": int(npar), "vocab": V, "n_songs": {k: len(v) for k, v in seqs.items()}, "device": str(dev),
+           "arch": A, "val_curve": val_curve, "selected_epoch": best[1] if A["select"] == "val" else len(val_curve) - 1, "deadline_stop_before_epoch": stopped,
+           "env": {"torch": torch.__version__, "cuda": torch.version.cuda, "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None, "dtype": "float32"}}
     for sname in ("test", "ood"):
         b = {nm: baseline_bits(nm, seqs[sname]) for nm in ("uni", "repeat", "markov")}; g, pi = gru_bits(seqs[sname], True); best = min(b.values())
         res[sname] = {"baselines_bits": {k: round(v, 4) for k, v in b.items()}, "gru_bits": round(g, 4), "gain_vs_best": round(1 - g / best, 4),
@@ -322,9 +339,10 @@ def run(data, out_dir, max_songs=None, epochs=6, n_plans=200, variant=3, train_s
 if __name__ == "__main__":
     kw = {v.split("=")[0]: v.split("=")[1] for v in sys.argv[1:] if "=" in v}; a = [v for v in sys.argv[1:] if "=" not in v]
     var = int(kw.get("variant", 3)); assert var in (3, 4), var
+    arch = {k: (float(kw[k]) if k == "lr" else (kw[k] if k in ("select", "tag") else int(kw[k]))) for k in ("E", "H", "NL", "cap", "lr", "deadline_s", "select", "resume", "tag") if k in kw} or None
     samp = [int(v) for v in kw["samp"].split(",")] if "samp" in kw else None
     if "seeds" in kw:  # ARR-4R: several training seeds in one job, each into <out>/seed<N>
         for sd in [int(v) for v in kw["seeds"].split(",")]:
-            run(a[0], str(Path(a[1]) / f"seed{sd}"), *(int(v) for v in a[2:5]), variant=var, train_seed=sd, samp_seeds=samp)
+            run(a[0], str(Path(a[1]) / f"seed{sd}"), *(int(v) for v in a[2:5]), variant=var, train_seed=sd, samp_seeds=samp, arch=arch)
     else:
-        run(a[0], a[1], *(int(v) for v in a[2:5]), variant=var, samp_seeds=samp)
+        run(a[0], a[1], *(int(v) for v in a[2:5]), variant=var, samp_seeds=samp, arch=arch)
