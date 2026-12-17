@@ -241,7 +241,10 @@ function Check-KernelDir($d) {
   $mf = Join-Path $d "kernel-metadata.json"; $m = Get-Content $mf -Raw | ConvertFrom-Json
   if ("$($m.id)" -notmatch "^$KaggleUser/[a-z0-9][a-z0-9\-]{2,49}$") { throw "kernel id must be $KaggleUser/<slug>: $($m.id)" }
   if ("$($m.is_private)" -ne "True" -and "$($m.is_private)" -ne "true") { throw "kernel must be private (is_private true)" }
-  if ("$($m.enable_internet)" -ne "False" -and "$($m.enable_internet)" -ne "false") { throw "kernel must have internet off (enable_internet false)" }
+  # one exception (user approval 2026-12-17 20:20 KST): the ACCEL-1 smoke kernel may have internet on, for pinned pip
+  # installs and the public model/data download only
+  $netOk = "$($m.id)" -eq "$KaggleUser/renat-accel-smoke"
+  if (-not $netOk -and "$($m.enable_internet)" -ne "False" -and "$($m.enable_internet)" -ne "false") { throw "kernel must have internet off (enable_internet false)" }
   if ($KaggleShapes -notcontains "$($m.machine_shape)") { throw "machine_shape must be one of $($KaggleShapes -join ', '): '$($m.machine_shape)'" }
   foreach ($k in @("competition_sources", "kernel_sources", "model_sources")) { if (@($m.$k | Where-Object { $_ }).Count -gt 0) { throw "$k must be empty" } }
   foreach ($s in @($m.dataset_sources | Where-Object { $_ })) { if ("$s" -notmatch "^$KaggleUser/[a-z0-9\-]+$") { throw "only own private datasets allowed: $s" } }
