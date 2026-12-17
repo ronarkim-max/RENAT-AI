@@ -27,7 +27,7 @@ MODE = os.environ.get("INT2_MODE", "full")
 CFG = {"dry": dict(n_dev=2, searches=1, epochs=1, max_pairs=16, max_refine=16, chunk=4, budget=12, maxnew=48, gen_group=2),
        "smoke": dict(n_dev=6, searches=2, epochs=1, max_pairs=600, max_refine=600, chunk=10, budget=30, maxnew=200, gen_group=16),
        "full": dict(n_dev=105, searches=5, epochs=2, max_pairs=None, max_refine=None, chunk=25, budget=100, maxnew=200, gen_group=16)}[MODE]
-SEED = 3407; LR = 2e-4; R = 32; BS = 16; SAMPLE_CHUNKS = 1; PARENT = "rex"; REX_C = 20
+SEED = 3407; LR = 2e-4; R = 32; BS = 16; SAMPLE_CHUNKS = 2; PARENT = "rex"; REX_C = 20
 KEYS = ["pace", "regularity", "memory", "gain", "step", "drift"]
 LOCAL = os.environ.get("INT2_LOCAL") == "1"
 WORK = Path(os.environ.get("INT2_WORK", "/kaggle/working/int2")); T0 = time.time()

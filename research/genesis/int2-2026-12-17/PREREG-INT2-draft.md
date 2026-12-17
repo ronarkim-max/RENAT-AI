@@ -46,7 +46,7 @@ number. Finalise after INT-1's result and before running; items marked [FIX] mus
   - Every later chunk refines. Each sample picks a parent among this search's executed valid laws by REX
     (C=20, h = matches/6).
   - If there is no valid parent, that chunk is sampled.
-  - [FIX] SAMPLE_CHUNKS = 1 (caller's design) or 2 (SOAR's 50/50).
+  - DECIDED 12-17 21:15 (before any INT-2 number): SAMPLE_CHUNKS = 2, i.e. SOAR's 50/50 sample/refine split (50 sampled, then 50 refined).
 - References (not tested):
   - INT-1 L0 and L1.
   - E1 A 0.2286, A0 0.1524 on the same protocol.
