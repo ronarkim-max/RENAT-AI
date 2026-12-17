@@ -177,3 +177,8 @@
 - Suspected, untested: the auxiliary BCE inflates π, and repeat flags chain repeats during free sampling.
 - **Rule:** after adding a structural decision, calibrate its rate to the data before judging structure.
 - Record: RENAT-AI arr-2026-12-17/RESULTS-ARR3.md (subagent run, job 9-1001).
+
+## F-053 (12-17) XMED-1: ALIFE-2's model-guided goal search does not transfer to law composition
+- G/ME was 1.051 (4/5); 1.10 was needed. G also lost to MAP-Elites with 2-field mutation (0.944) and to its own
+  no-model ablation (0.954).
+- The abstraction stays Lenia-specific. Record: xmedia-2026-12-17/RESULTS-XMED1.md.

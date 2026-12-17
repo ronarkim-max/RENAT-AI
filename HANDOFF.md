@@ -960,3 +960,16 @@
 - **XMED-1 running:** does the ALIFE-2 search abstraction transfer to law composition? If yes, it becomes the first
   shared-library candidate.
 - **E1:** final evaluation running in two streams (1,237 rows at 17:16).
+
+## 11-zu. 12-17 17:20–17:50 KST
+- **ARR-4R MET** (subagent): 3 training × 5 sampling seeds; all criteria hold, with 14/15 single runs passing.
+  - Sampling SE is about 0.01 per run; ARR-4's lag-8 overshoot was noise.
+  - Use ≥ 5 sampling seeds whenever a margin is below 0.02.
+- **XMED-1 NOT MET** (F-053).
+- **Now running (subagents):** CREATE-7 (ARR-4 plans in the RENAT composer; the listening page is held) and XMED-2
+  (shared-operator test across Lenia and laws).
+- **Kaggle:** connected by the user (HARDWARE.md 7fc4d80). It is a bonus resource; T4 was unlocked at 17:41.
+  - This session cannot reach the WSL CLI. A runner change to bridge it was proposed and **rejected by the user**,
+    so it is not applied.
+  - Kaggle use needs an explicit path decision from the user.
+- **E1:** E1-final evaluation at 3.3k rows (17:48), about 5 h remaining.
