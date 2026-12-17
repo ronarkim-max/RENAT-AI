@@ -13,6 +13,9 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import feats  # noqa: E402
 
+import os
+COPY = os.environ.get("ARR_COPY") == "1"   # ARR-2
+LAGS = [1, 2, 4, 8, 16]
 HOLD_GENRE = "folk"  # largest genre outside the top 2 (classical, NA), fixed in the prereg before training
 MAXN = 24000
 
@@ -120,10 +123,21 @@ def run(data, out_dir):
         def __init__(s, V, E=48, H=192):
             super().__init__(); s.emb = torch.nn.Embedding(V, E); s.gru = torch.nn.GRU(R * E + 4, H, batch_first=True); s.proj = torch.nn.Linear(H, R * E)
             s.bias = torch.nn.Parameter(torch.zeros(R, V)); s.V = V; s.E = E
+            if COPY:
+                s.gate = torch.nn.Linear(H, R * (len(LAGS) + 1))
 
         def forward(s, x, p):
             e = s.emb(x).flatten(2); h, _ = s.gru(torch.cat([e, p], -1)); q = s.proj(h).view(*x.shape[:2], R, s.E)
-            return q @ s.emb.weight.T + s.bias
+            lg = q @ s.emb.weight.T + s.bias
+            if not COPY:
+                return lg
+            # ARR-2 pointer/copy: mixture of generator and the same role's token 1,2,4,8,16 bars back (x[:, t] is bar t)
+            gates = s.gate(h).view(*x.shape[:2], R, len(LAGS) + 1).softmax(-1); mix = gates[..., :1] * lg.softmax(-1)
+            for j, L in enumerate(LAGS):
+                src = torch.cat([torch.zeros_like(x[:, :L - 1]), x[:, :x.shape[1] - L + 1]], 1) if L > 1 else x  # token at bar t-L+1 predicts bar t+1 at lag L
+                valid = (torch.arange(x.shape[1])[None, :, None] >= L - 1).float()
+                mix = mix.scatter_add(-1, src[..., None], gates[..., j + 1:j + 2] * valid[..., None])
+            return (mix + 1e-6).log()
     net = Net(V); npar = sum(p.numel() for p in net.parameters()); print("params", npar, flush=True); assert npar <= 1_500_000, npar
     opt = torch.optim.Adam(net.parameters(), 2e-3)
 
