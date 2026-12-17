@@ -92,3 +92,13 @@ number. Finalise after INT-1's result and before running; items marked [FIX] mus
 - Rerun after the Unsloth change (12-17 ~21:35, HF path, run as `child`): OK in 29 s, parity 1.0, 2 steps no NaN, S and SR
   ran (8 refine samples), sampler log written. The Unsloth path itself cannot run on CPU. It was checked statically against
   `unsloth_offline_smoke.py`. The parent's missing-wheels error path was tested (exit 2, error in int2.json).
+
+## Smoke result (12-17 21:43 KST, kernel ronarkim/renat-int2-smoke v1; infrastructure only, no criterion uses it)
+- Offline Unsloth install: rc 0 in 53 s (27 wheels). Parity 1.0. Run total 0.076 T4-h on 1 of 2 visible T4s, FP16 autocast with LoRA in FP32.
+- Training, 1,200 mixed examples: **2,957 tok/s** (INT-1 HF path 2,477). Unsloth gains only about 1.2× here because the batches are short and padded; ACCEL-1's 2.9× was on fixed 512-token rows. Peak VRAM 5,684 MiB, no NaN, grad scale 65,536.
+- Generation through `unsloth_for_inference` worked (batched probe passed). Arm S did 12 searches × 30 samples in 12 s. INT-1's HF smoke did 12 × 20 in 46 s, so sampling is about 5× faster (estimate from two smokes).
+- **Effective sampler confirmed** from the model's generation_config.json (sha256 e558847a…, the same file INT-1 loaded):
+  - top_k 20, repetition_penalty 1.1, eos [151645, 151643]
+  - temperature 1.0 and top_p 1.0 passed explicitly
+  - INT-1 therefore sampled with top_k 20 and repetition penalty 1.1, not with plain temperature 1.0.
+- The SR refine path ran: 120 refine samples, 0% parent copies, 29% valid, 5% better than parent. Hit rates are not meaningful on 6 smoke combinations.
