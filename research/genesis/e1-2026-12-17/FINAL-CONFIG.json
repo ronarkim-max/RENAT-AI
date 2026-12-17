@@ -1,0 +1,87 @@
+{
+ "fixed_at": "2026-12-17 15:15 KST, before opening E1-final",
+ "search_CFG": {
+  "beam": 4,
+  "per_state": 6,
+  "k_sub": 4,
+  "eps": 0.25,
+  "a_round": 20,
+  "a_pool": 500,
+  "bc_samples": 300,
+  "budget": 100
+ },
+ "training": {
+  "A0/A epochs": 6,
+  "B/C/G epochs": 60,
+  "seeds": [
+   10,
+   11,
+   12
+  ],
+  "threads_train": 2,
+  "threads_eval": 1
+ },
+ "F": "var/e1/models/F.pt (frozen, step 3)",
+ "final_eval": {
+  "sets": [
+   "final",
+   "lapx_final",
+   "strict30"
+  ],
+  "T3_arms_final": [
+   "A0",
+   "A",
+   "B",
+   "C",
+   "B-noexec",
+   "C-noexec",
+   "C-shuf",
+   "A-wall:0.85",
+   "mutation-wall:0.85"
+  ],
+  "T3_arms_lapx_strict": [
+   "A0",
+   "A",
+   "B",
+   "C"
+  ],
+  "T1E_arms": [
+   "A0",
+   "A",
+   "B",
+   "C"
+  ],
+  "search_seeds": 5,
+  "A-wall/mutation-wall wall clock": "0.85 s = C's dev-3 median per wish",
+  "cost_rule": "wall-clock judgement (5.3-6) from an uncontended re-timing: 20 final combinations x 1 seed x arms A,B,C, run alone"
+ },
+ "power": {
+  "n_final": 114,
+  "A_beta": [
+   0.132,
+   0.434
+  ],
+  "A_mean": 0.2337,
+  "tseed_sd": 0.0945,
+  "het_sd": 0.2746,
+  "sims": 2000,
+  "power": 1.0,
+  "power_with_ci": 0.9895,
+  "p_meet_GO_1to3_incl_observed_ge10pp": 0.668,
+  "definition": "power = P(Holm-adjusted sign-flip p < 0.05) at a true +10pp effect (PREREG-E1 6.2); the other two are reported for context"
+ },
+ "sets_sha256": "07cc4900c8618bcf2596f13f9ae04c1e9e69e64d071297335324d39f79a37457",
+ "code_sha256": {
+  "scripts/laws/e1_core.py": "2b4f2d1b0ef6d251fbe8844f14be9c617ec72c2b06a3f47d39febe5e24077ddb",
+  "scripts/laws/e1_data.py": "18344272aae506253f2497a4044ba231b831d60ff180ffc99c60605412769ea7",
+  "scripts/laws/e1_models.py": "a08417b3f6952641362202a3e8130bc166c7d1628f258ea2d8ca0cb39ca39651",
+  "scripts/laws/e1_probe.py": "49f823543fc52693d8e3789f0ea4fc6bd80dacd1e0773754d02409a6672b0227",
+  "scripts/laws/e1_run.py": "dc6fefc4393372f95ec199a20020d6c1e8a09613253bea96253b728acb7bb325",
+  "scripts/laws/e1_search.py": "2c37531d0c485adbbb7bb6bb866b0444db6f3e1a2e15b8abda7112cc66528a78",
+  "scripts/laws/e1_stats.py": "0b6f7345d9e7661f693771e490072dea39a2257dc7040370fcdc4e36a232c8a6",
+  "scripts/laws/inv4.py": "5758006f4d102a89c569ed9b96280e12251d5180fb6b9dbfb102faf690bbd35d",
+  "genesis/compose.py": "c1245253422ac7c3a1313ae884fc59be09543d7306ca048a7089124670e2ebdd",
+  "genesis/invent.py": "3b0d7103c362aefde2b151619f53ec546af0c77f3e6abe0f37870712efb83850",
+  "genesis/law_task.py": "bf3fa4a0fe4bdde1ce9e738cd4727cdc3ad820adf54c4db1cbd2b57cbf0c5d91"
+ }
+}

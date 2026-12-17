@@ -1,0 +1,15 @@
+{
+ "n_final": 114,
+ "A_beta": [
+  0.132,
+  0.434
+ ],
+ "A_mean": 0.2337,
+ "tseed_sd": 0.0945,
+ "het_sd": 0.2746,
+ "sims": 2000,
+ "power": 1.0,
+ "power_with_ci": 0.9895,
+ "p_meet_GO_1to3_incl_observed_ge10pp": 0.668,
+ "definition": "power = P(Holm-adjusted sign-flip p < 0.05) at a true +10pp effect (PREREG-E1 6.2); the other two are reported for context"
+}

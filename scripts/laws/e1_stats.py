@@ -86,7 +86,8 @@ def power(dev_path, setname, n_final, out, sims=2000, n_perm=2000, seed=0):
     training-seed spread from dev, +10pp effect with between-combination heterogeneity; full §5.2 procedure
     (sign-flip test with n_perm permutations, Holm over 2 tests with the second at null, cluster bootstrap CI)."""
     rows = [json.loads(l) for l in open(dev_path)]; T = table(rows, setname); pa = np.array(list(per_combo(T, "A").values()))
-    tseed_sd = float(np.mean([np.std([np.mean(v) for v in d.values()]) for d in T["A"].values()])) if T["A"] else 0.05
+    multi = [d for d in T["A"].values() if len(d) >= 2]  # training-seed spread only where >= 2 seeds exist (dev 3: dev_sub)
+    tseed_sd = float(np.mean([np.std([np.mean(v) for v in d.values()], ddof=1) for d in multi])) if multi else 0.05
     m, v = pa.mean(), pa.var() + 1e-4; k = max(0.5, m * (1 - m) / v - 1); al, be = max(0.05, m * k), max(0.05, (1 - m) * k)
     het = float(np.std([per_combo(T, a).get(c, 0) - per_combo(T, "A").get(c, 0) for a in ("B", "C") if a in T for c in per_combo(T, "A")])) or 0.1
     rng = np.random.default_rng(seed); det = det_ci = det_all = 0

@@ -108,3 +108,36 @@ the reranker.
 - A is trained with seeds 1 and 2 for the training-seed variance.
 - Evaluation: unseen-8 plus the **full** dev_new (105) for A0, A, B and C (seed 0); A seeds 1–2 on dev_sub. These
   feed the power estimate (§6.2).
+
+## Dev iteration 3 (13:00–15:05): unseen-8 and full dev_new (105), training seed 0; A seeds 1 and 2 on dev_sub
+| arm | unseen-8 | dev_new (105) | median s |
+|---|---|---|---|
+| A0 | 0.175 | 0.152 | 1.4 |
+| **A** | 0.425 | **0.229** | 5.5–5.7 |
+| B | 0.075 | 0.091 | 0.8 |
+| C | 0.125 | 0.074 | 0.8–0.9 |
+
+dev_new comparisons (dev values; not a judgement):
+
+| comparison | Δ | p | CI |
+|---|---|---|---|
+| A − A0 | +7.6pp | 0.0005 | [3.4, 12.0] |
+| B − A | −13.7pp | | |
+| C − B | −1.7pp | | |
+
+A's training-seed spread on dev_sub: seed 0 = 0.117, seed 1 = 0.158, seed 2 = 0.142.
+
+## Step 5: power (§6.2)
+- Inputs:
+  - A's per-combination rates on dev_new, Beta(0.13, 0.43), mean 0.234;
+  - training-seed SD 0.095 (from dev_sub seeds 0–2);
+  - heterogeneity SD 0.275 (per-combination B/C − A).
+- Simulated n_final = 114 with a true +10pp effect: **power = 1.00** (Holm-adjusted sign-flip p < 0.05, 2,000
+  simulations). With the cluster-bootstrap CI also required: 0.99.
+- For context, the chance that a true +10pp effect also *shows* Δ ≥ 10pp is 0.67. That is a property of rule 5.3-1,
+  not of power.
+- **≥ 0.8, so no amendment is needed.** E1 proceeds as preregistered.
+
+## Step 6: final configuration
+Committed as FINAL-CONFIG.json, with code sha256 for every E1 script and the core genesis modules, before
+FINAL-OPENED is created.
