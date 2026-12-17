@@ -32,7 +32,7 @@ MODE = os.environ.get("INTS_MODE", "full")
 VARIATION = "3b-instruct"  # Kaggle variation of qwen-lm/qwen2.5/transformers/<variation>/1 (builder may override)
 CFG = {"dry": dict(n_dev=2, chunk=4, budget=8, k=3, maxnew=48, gen_group=2, passes=[("FS-k", 0), ("FS-0", 0)]),
        "smoke": dict(n_dev=4, chunk=25, budget=50, k=16, maxnew=200, gen_group=2, passes=[("FS-k", 0), ("FS-0", 0), ("FS-k-nopen", 0)]),
-       "full": dict(n_dev=105, chunk=25, budget=100, k=16, maxnew=200, gen_group=2,
+       "full": dict(n_dev=105, chunk=25, budget=100, k=16, maxnew=200, gen_group=1,  # retry after OOM in full v1 (12-18 07:59), per PREREG-INTS failure handling
                     passes=[("FS-k", 0), ("FS-k", 1), ("FS-k", 2), ("FS-0", 0), ("FS-0", 1), ("FS-0", 2)])}[MODE]
 LOCAL = os.environ.get("INTS_LOCAL") == "1"
 WORK = Path(os.environ.get("INTS_WORK", "/kaggle/working/ints")); T0 = time.time()

@@ -132,3 +132,7 @@ free compute.
 - Measured: 0.65 samples/s on the 3B model, peak 12.0 GB of the T4.
 - One FS-k pass is about 4.5 h, so within 11.5 h only about 2 FS-k seeds complete. The primary uses the complete passes, as pre-specified.
 - Full run pushed 07:10 (renat-ints-full).
+
+## Full v1 OOM and retry (12-18 08:05)
+- renat-ints-full v1 ran out of GPU memory at 2,919 s, during the first FS-k pass and before any FS-k number. The shared-prefix generation tried to allocate 930 MiB with 692 MiB free.
+- The pre-specified failure rule applies (one infrastructure retry before any FS-k number; on OOM gen_group → 1). Full v2 is pushed with gen_group 1. Nothing else changes.
