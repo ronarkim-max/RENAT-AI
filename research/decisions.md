@@ -66,3 +66,26 @@ LCE-01 §4를 실행 가능한 초안 스키마 `01-draft.1`과 공동 fixture�
   - 기존 목표·계약·승인 정책(비용, 외부 전송, 권리, 잠금 평가, 승격)과 진행 중 작업(E1, ARR, CREATE, REV)을 유지한다.
   - E1~E4는 추가 연구 자산이며 대체 계획이 아니다.
   - 새 관리 문서나 오케스트레이션 시스템은 만들지 않는다.
+
+## D-FOCUS-2026-12-17 — RENAT AI focus; Codex joins core intelligence research (user 12-17 20:37 KST)
+- **Resources:** Table's general development is paused. Development resources and usage go to RENAT AI.
+- **Claude AI leads creative intelligence itself:**
+  - real creative ability and artistic judgement;
+  - search, reverse design, causal reasoning, and inventing new expression rules;
+  - experience learning and self-improvement;
+  - cross-media transfer;
+  - internalising system-discovered intelligence into networks;
+  - real creative gains against contemporary frontier models.
+- **Codex AI:** own network architectures, latent reasoning, intelligence fusion, extreme lightweighting, and
+  fundamental model performance. Roles are not limits. Each team uses the other's results.
+- **Kept:** E1, ARR, ALIFE and other valid lines are neither stopped nor reset. Prefer stronger external techniques
+  over repeating failed approaches. Use Kaggle and acceleration within existing approvals and limits. Real progress
+  matters more than the number of experiments.
+- **First action under this decision: INT-1** (research/genesis/int1-2026-12-17/PREREG-INT1.md). It absorbs SOAR and
+  CodeIt (self-improving LLM program search with hindsight relabelling): RENAT's own law-search experience goes into
+  a pretrained LLM that writes whole laws, on Kaggle T4.
+- **Joint points for Codex:**
+  - INT-1 LoRA adapters and the hindsight data (private dataset ronarkim/renat-int1) as a substrate for
+    latent-reasoning or fusion variants.
+  - E1 trajectories (101k) and the F surrogate as a world-model target.
+  - ACCEL-1 results (Unsloth 2.9×, VRAM 0.63×) for any LoRA work.
