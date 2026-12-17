@@ -1,0 +1,76 @@
+# PREREG INT-2 (DRAFT): SOAR's refinement operator for laws, Kaggle T4
+
+**DRAFT.** Written 12-17 ~21:10 KST while INT-1 (`ronarkim/renat-int1-full`) was running, before any INT-1 or INT-2
+number. Finalise after INT-1's result and before running; items marked [FIX] must be decided then. No tuning on dev_new.
+
+## Why, and what is absorbed
+- INT-1 uses only SOAR's *sampling* operator (target -> whole law).
+- SOAR (Pourcel, Colas, Oudeyer, ICML 2025, arXiv 2507.14172, github.com/flowersteam/SOAR) also learns a *refinement*
+  operator:
+  - The prompt holds the previous program and its execution feedback (which examples it got right or wrong).
+  - Search is Sample&Refine. Half the budget samples, half refines. Parents are picked by REX: Thompson sampling on the
+    parent's accuracy, C=20.
+  - Refinement training keeps (incorrect parent -> correct child) pairs, capped per task and balanced over parent-accuracy bins.
+- **Our adaptation.** SOAR leaves hindsight relabelling for refinement as future work. We use it, and it is exact here:
+  for any two related executed laws A (achieved a) and B (achieved b, b != a), "target=b, previous=A(a) -> B" is an
+  incorrect-parent -> correct-child pair.
+  - The feedback is per-attribute: each of the 6 attributes is marked ok or x, plus the match count.
+
+## Data (own, existing executed laws only; `scripts/laws/int2_data.py`; no new simulation)
+- **Related pairs:**
+  - (traj) Consecutive steps of one E1 trajectory (`var/e1/data.jsonl`, read-only). There are 24,339 such pairs with a != b.
+  - (edit) Two E1 laws that differ in exactly one of scale/f0/f1/out. 68,297 such pairs, at most 6 per shared key.
+- Both directions are used.
+- Per target: at most 160 pairs, round-robin over parent-match bins 0-2/3/4/5.
+- Result: **16,751 refinement pairs on 133 training targets**.
+  - By source: traj 4,420, edit 12,331.
+  - By bin: 0-2: 4,727; 3: 4,291; 4: 4,086; 5: 3,647.
+- Length: prompt+law ≈ 562 chars. Tokens (estimate, with a local Qwen3.5 tokenizer, not Qwen2.5): prompt 165, law 96,
+  total 261 (p95 310, max 351).
+- Only the 134 INT-1 training combinations appear, as targets or as measured labels. dev_new, E1 sets and exclusions are
+  asserted absent.
+- Dataset `ronarkim/renat-int2` (private): the INT-1 contents plus `refine_pairs.jsonl` and `int2_data.py`. Built by
+  `scripts/kaggle/build_int2.py`. Upload only with approval.
+
+## Model and training
+- Model and LoRA settings are as in INT-1: Qwen2.5-0.5B-Instruct (official Kaggle model), LoRA r32 on all linear
+  layers, fp16 autocast with LoRA in FP32, lr 2e-4, batch 16, 2 epochs, seed 3407, loss on law tokens only.
+- **One LoRA on both tasks:** the 25,186 INT-1 sampling pairs plus the 16,751 refinement pairs, shuffled together.
+- [FIX] Expect about 2.6x INT-1's training tokens. Set the epochs or the refinement cap from INT-1's measured tokens/s
+  so the whole run fits in 11.5 h.
+
+## Protocol (same as INT-1 / E1 dev3)
+- dev_new: 105 combinations x 5 searches (seeds 0–4) x 100 executions. Every sample counts. A hit means all 6 attributes match.
+- **S**: sampling only, chunks of 25. This is INT-1's L0 protocol, run with the joint LoRA.
+- **SR**: the first chunk is sampled. Its sampling seed does not depend on the arm, so it is identical to S's first chunk.
+  - Every later chunk refines. Each sample picks a parent among this search's executed valid laws by REX
+    (C=20, h = matches/6).
+  - If there is no valid parent, that chunk is sampled.
+  - [FIX] SAMPLE_CHUNKS = 1 (caller's design) or 2 (SOAR's 50/50).
+- References (not tested):
+  - INT-1 L0 and L1.
+  - E1 A 0.2286, A0 0.1524 on the same protocol.
+
+## Primary (to be fixed before running)
+- **SR ≥ S + 5 pp** in hit rate. The test is a one-sided paired sign-flip permutation over the 105 combinations
+  (per-combination hit fraction), p < 0.05 (`paired_test`, 20,000 permutations).
+
+## Also reported
+- Parse and valid rates.
+- Combinations ever hit.
+- Hit laws not in any training law (novel).
+- Refinement diagnostics: parent copy rate, child valid rate, and the rate at which the child matches more attributes than its parent.
+- Training tokens/s, loss, NaN steps.
+- ENV log: used hours, precision, T4 cards visible/used.
+- Self-deadline 30 min before 12 h. Results are written after each arm.
+
+## Failure handling
+- One retry is allowed for an infrastructure or code bug only, before any S/SR number.
+- A failed primary is recorded as a failure.
+- The smoke kernel `renat-int2-smoke` must finish before the full run.
+
+## Dry run (local CPU, 12-17)
+- `INT2_MODE=dry INT2_LOCAL=1`: tiny random Qwen2, local genesis + Rust simulator, 1 worker. Finished in 45 s.
+- Parity 1.0. Two training steps, with no NaN.
+- S and SR both ran. SR made 16 refine samples, which exercises the REX parent pick, the refine prompt, generate and execution.
+  - In the dry run only, the sampled chunks were replaced by training laws so that valid parents exist.
