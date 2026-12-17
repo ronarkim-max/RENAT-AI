@@ -920,3 +920,15 @@
 - **ARR-2 NOT MET (F-051):** −10.7% bits on unseen songs and −13% on the unseen genre, but sampled return structure
   is unchanged.
 - **Approval needed:** none at present.
+
+## 11-zr. 12-17 10:55–15:05 KST: E1 steps 1–6 done, step 7 running
+- **Probes:** 600k in 35 min. Sets sealed: dev 105 / final 114 / L-approx 6.
+- **Data:** 400k sims, audit 0/1000. F is weak (all-6 exact 0.17).
+- **Dev 1–3:**
+  - A (grow) is best: dev_new 0.229 vs A0 0.152 (+7.6pp, p = 0.0005).
+  - B 0.091 and C 0.074 are below A, and 10× training does not help.
+- **Power:** 1.00 at n = 114, so no amendment. FINAL-CONFIG committed (bc4788e).
+- **Step 7:** final training (4 arms × seeds 10–12) and final evaluation run in var/e1/pipeline_final.sh: two
+  streams, then an uncontended re-timing for the cost rule. Estimated about 7 h.
+- **Listening:** pages 4 and 5 still unanswered at 15:05.
+- **Approval needed:** none.
