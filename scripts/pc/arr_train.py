@@ -5,7 +5,13 @@ variant=3 (default) reproduces ARR-3 unchanged.
 Self-contained copy of the needed parts of scripts/arr/arr1.py (data, tokens, baselines, T1-T3), so it runs on the PC.
   python arr_train.py <data.npz> <out_dir> [max_songs_per_split epochs n_plans] [variant=3|4] [seeds=101,102] [samp=1001,1002]
   (ints only for smoke tests; seeds/samp = ARR-4R training seeds (out_dir/seed<N>) and extra test sampling seeds)
-Writes out_dir/arr3.json (arr4.json for variant 4) (arr1.json fields + ARR-3 fields), arr3_gru.pt, rhythm_centers.npy."""
+Writes out_dir/arr3.json (arr4.json for variant 4) (arr1.json fields + ARR-3 fields), arr3_gru.pt, rhythm_centers.npy.
+ARR-6 options (PREREG-ARR6.md; defaults unchanged):
+  centers=<rhythm_centers.npy>  reuse saved centres (no k-means iterations; the k-means rng draws are still made so the
+                                rng stream is identical) and fix V to ARR-1's 3360 (raised only if a token >= 3360 occurs)
+  eval_names=<arr1.npz>         primary val/test/ood = the songs of the data npz whose names are in that npz's
+                                val/test/ood split (all must be found); the data's own full test/ood is reported as
+                                "secondary_all"; data split "trainleak" (and any other non-standard split) is ignored."""
 import json
 import sys
 import time
@@ -33,7 +39,10 @@ def pos_feats(l):
     b = np.arange(l); return np.stack([b % 4 / 3, b % 8 / 7, b % 16 / 15, b / max(1, l - 1)], 1).astype(np.float32)
 
 
-def run(data, out_dir, max_songs=None, epochs=6, n_plans=200, variant=3, train_seed=None, samp_seeds=None, arch=None):
+V_ARR1 = 3360  # vocab of arr1.npz with ARR-1's centres (arr1..arr4.json "vocab")
+
+
+def run(data, out_dir, max_songs=None, epochs=6, n_plans=200, variant=3, train_seed=None, samp_seeds=None, arch=None, centers=None, eval_names=None):
     # ARR-5 (PREREG-ARR5.md): arch = {E, H, NL, cap, lr, deadline_s, select, resume, tag}. None = ARR-4 behaviour exactly.
     A = {"E": 48, "H": 192, "NL": 1, "cap": 1_500_000, "lr": 2e-3, "deadline_s": 0, "select": "last", "resume": 0, "tag": None}
     A.update(arch or {})
@@ -45,23 +54,42 @@ def run(data, out_dir, max_songs=None, epochs=6, n_plans=200, variant=3, train_s
     print("device", dev, flush=True)
     D = np.load(data); F, M, lens, split = D["F"], D["M"], D["lens"], D["split"]; starts = np.concatenate([[0], np.cumsum(lens)[:-1]])
     songs = {s: [(starts[i], lens[i]) for i in np.where(split == s)[0]] for s in ("train", "val", "test", "ood")}
+    print("songs by split", {str(k): int(v) for k, v in zip(*np.unique(split, return_counts=True))}, "(only train/val/test/ood used)", flush=True)
+    sec_all = None; ev_info = None
+    if eval_names:  # ARR-6: primary eval = ARR-1's val/test/ood songs, matched by name, in data order
+        names = D["names"]; En = np.load(eval_names); sec_all = {s: songs[s] for s in ("test", "ood")}; ev_info = {"file": str(eval_names)}
+        trn = set(names[split == "train"].tolist())
+        for s in ("val", "test", "ood"):
+            want = set(En["names"][En["split"] == s].tolist()); idx = [i for i in range(len(names)) if names[i] in want]
+            assert len(idx) == len(want), (s, len(want) - len(idx), "eval songs missing from data")
+            assert not (want & trn), (s, "eval song in train split")
+            songs[s] = [(starts[i], lens[i]) for i in idx]; ev_info[s] = len(idx)
+        print("eval_names", ev_info, flush=True)
     if max_songs:
         songs = {s: v[:max_songs] for s, v in songs.items()}
     tr_rows = np.concatenate([np.arange(a, a + l) for a, l in songs["train"]]); act = F[tr_rows][..., 0] > 0
     B = ((M[tr_rows][act][:, None] >> np.arange(16)) & 1).astype(np.float32); B = B[rng.choice(len(B), min(200000, len(B)), replace=False)]
     C = B[rng.choice(len(B), 32, replace=False)].copy()
-    for _ in range(25):  # k-means, train split only (same code/seed as ARR-1/2); chunked to bound memory, same result
+    for _ in range(0 if centers else 25):  # k-means, train split only (same code/seed as ARR-1/2); chunked to bound memory, same result
         a = np.concatenate([((B[i:i + 20000, None] - C[None]) ** 2).sum(-1).argmin(1) for i in range(0, len(B), 20000)])
         for k in range(32):
             if (a == k).any():
                 C[k] = B[a == k].mean(0)
+    if centers:  # ARR-6: ARR-1's saved centres (same tokenisation as ARR-1..5)
+        C = np.load(centers).astype(np.float32); assert C.shape == (32, 16), C.shape
     if max_songs:  # smoke test: tokenise only the rows used
         rows = np.concatenate([np.arange(a, a + l) for v in songs.values() for a, l in v]); T = np.zeros(F.shape[:2], np.int64)
         T[rows] = tokens(F[rows], M[rows], C); V = 3360
     else:
         T = tokens(F, M, C); V = int(T.max()) + 1
+        if centers:
+            V = max(V_ARR1, V)
+    if sec_all is not None and max_songs:
+        sec_all = {s: v[:max_songs] for s, v in sec_all.items()}
     print("vocab", V, "kmeans s", round(time.time() - t00), flush=True)
     seqs = {s: [T[a:a + l] for a, l in v] for s, v in songs.items()}
+    if sec_all is not None and max_songs:  # smoke: secondary rows may be untokenised; tokenise them
+        rr = np.concatenate([np.arange(a, a + l) for v in sec_all.values() for a, l in v]); T[rr] = tokens(F[rr], M[rr], C)
 
     # ---- baselines (fit on train), identical to arr1.py ----
     uni = np.ones((R, V)); same = np.zeros(R); tot = np.zeros(R); bi = [dict() for _ in range(R)]
@@ -245,6 +273,7 @@ def run(data, out_dir, max_songs=None, epochs=6, n_plans=200, variant=3, train_s
         diag_pi = {sn: {"gen": round(v[1][0], 4), **{str(L): round(v[1][j + 1], 4) for j, L in enumerate(LAGS)}} for sn, v in diag.items()}
         net.tau = best_tau; print("chosen tau", best_tau, "tau1 bits", diag_bits, flush=True)
     res = {"experiment": "ARR-3" if variant == 3 else "ARR-4", "params": int(npar), "vocab": V, "n_songs": {k: len(v) for k, v in seqs.items()}, "device": str(dev),
+           "centers": str(centers) if centers else None, "eval_names": ev_info,
            "arch": A, "val_curve": val_curve, "selected_epoch": best[1] if A["select"] == "val" else len(val_curve) - 1, "deadline_stop_before_epoch": stopped,
            "env": {"torch": torch.__version__, "cuda": torch.version.cuda, "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else None, "dtype": "float32"}}
     for sname in ("test", "ood"):
@@ -252,6 +281,9 @@ def run(data, out_dir, max_songs=None, epochs=6, n_plans=200, variant=3, train_s
         res[sname] = {"baselines_bits": {k: round(v, 4) for k, v in b.items()}, "gru_bits": round(g, 4), "gain_vs_best": round(1 - g / best, 4),
                       "mean_pi": {"gen": round(pi[0], 4), **{str(L): round(pi[j + 1], 4) for j, L in enumerate(LAGS)}}}
         print(sname, res[sname], round(time.time() - t00), flush=True)
+    if sec_all is not None:  # ARR-6 secondary: the data's own full test/ood (all meters), GRU bits at the chosen tau
+        res["secondary_all"] = {s: {"n_songs": len(v), "gru_bits": round(gru_bits([T[a:a + l] for a, l in v]), 4)} for s, v in sec_all.items()}
+        print("secondary_all", res["secondary_all"], flush=True)
     res["T1_met"] = res["test"]["gain_vs_best"] >= 0.05; res["T2_met"] = res["ood"]["gain_vs_best"] >= 0.03
 
     # ---- T3 ----
@@ -341,8 +373,9 @@ if __name__ == "__main__":
     var = int(kw.get("variant", 3)); assert var in (3, 4), var
     arch = {k: (float(kw[k]) if k == "lr" else (kw[k] if k in ("select", "tag") else int(kw[k]))) for k in ("E", "H", "NL", "cap", "lr", "deadline_s", "select", "resume", "tag") if k in kw} or None
     samp = [int(v) for v in kw["samp"].split(",")] if "samp" in kw else None
+    ex = {k: kw[k] for k in ("centers", "eval_names") if k in kw}
     if "seeds" in kw:  # ARR-4R: several training seeds in one job, each into <out>/seed<N>
         for sd in [int(v) for v in kw["seeds"].split(",")]:
-            run(a[0], str(Path(a[1]) / f"seed{sd}"), *(int(v) for v in a[2:5]), variant=var, train_seed=sd, samp_seeds=samp, arch=arch)
+            run(a[0], str(Path(a[1]) / f"seed{sd}"), *(int(v) for v in a[2:5]), variant=var, train_seed=sd, samp_seeds=samp, arch=arch, **ex)
     else:
-        run(a[0], a[1], *(int(v) for v in a[2:5]), variant=var, samp_seeds=samp, arch=arch)
+        run(a[0], a[1], *(int(v) for v in a[2:5]), variant=var, samp_seeds=samp, arch=arch, **ex)

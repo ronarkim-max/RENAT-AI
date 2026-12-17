@@ -1,4 +1,4 @@
-"""ARR-6 bar features for every time signature (draft prereg: research/genesis/arr-2026-12-17/PREREG-ARR6-draft.md).
+"""ARR-6 bar features for every time signature (prereg: research/genesis/arr-2026-12-17/PREREG-ARR6.md).
 
 Generalises feats.frames (ARR-1). For a song that is entirely 4/4 (or has no time-signature event) the output F and M
 are identical to ARR-1's (checked by `parity`). Differences only matter for other meters:
