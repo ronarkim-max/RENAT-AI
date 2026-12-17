@@ -1,0 +1,15 @@
+{
+ "combos_observed": 504,
+ "candidates": 219,
+ "lapx": 6,
+ "dev_new": 105,
+ "final": 114,
+ "lapx_dev": 2,
+ "lapx_final": 4,
+ "sets_sha256": "07cc4900c8618bcf2596f13f9ae04c1e9e69e64d071297335324d39f79a37457",
+ "observations_per_depth": {
+  "1": 103403,
+  "2": 119869,
+  "3": 125221
+ }
+}
