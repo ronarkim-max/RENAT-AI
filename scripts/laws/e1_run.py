@@ -5,6 +5,7 @@
   t1e <set> <arms,> <tag> <tseeds,> <nsearch> <out.jsonl>    T1E (0 sims to build K=10, then scored)
 Sets: dev_new, unseen8, strict30, final, lapx_dev, lapx_final (final/lapx_final only when E1-final is opened)."""
 import json
+from pathlib import Path
 import pickle
 import random
 import sys
@@ -122,6 +123,13 @@ def run_one(arm, M, lib, want, rng, F, other):
 def evaluate(setname, arms, tag, tseeds, nsearch, out, t1e=False):
     torch.set_num_threads(1)  # inference is tiny; 2+ threads oversubscribe the 2 cores (10-30x slower measured 12-17)
     lib = E.Lib(); W = wishes(setname); F = loadF(); orc = oracle_traj(lib, W) if "C-oracle" in arms else {}
+    done = set()  # resume after an interrupted run: each run has its own seeded rng, so skipping finished keys gives identical rows
+    if Path(out).exists():
+        for line in open(out):
+            try:
+                d = json.loads(line); done.add((d["set"], d["arm"], d["tseed"], tuple(d["combo"]), d["sseed"], d["t1e"]))
+            except Exception:
+                pass
     with open(out, "a") as f:
         for ts in tseeds:
             cache = {}
@@ -133,6 +141,8 @@ def evaluate(setname, arms, tag, tseeds, nsearch, out, t1e=False):
                 for ci, k in enumerate(W):
                     want = dict(zip(E.KEYS, k)); other = {"shuf": dict(zip(E.KEYS, W[(ci + 1) % len(W)])), "oracle": orc.get(k)}
                     for ss in range(nsearch):
+                        if (setname, arm, ts, tuple(k), ss, t1e) in done:
+                            continue
                         rng = random.Random(7919 * ss + 104729 * ci + 13 * ts)
                         if t1e:
                             o = S.arm_A(M, lib, want, rng, grow=base == "A", Ftool=F, t1e_k=10) if base in ("A0", "A") else S.arm_BC(base, M, lib, want, rng, Ftool=F, t1e_k=10)
