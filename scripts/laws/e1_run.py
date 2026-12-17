@@ -91,6 +91,7 @@ def run_one(arm, M, lib, want, rng, F, other):
 
 
 def evaluate(setname, arms, tag, tseeds, nsearch, out, t1e=False):
+    torch.set_num_threads(1)  # inference is tiny; 2+ threads oversubscribe the 2 cores (10-30x slower measured 12-17)
     lib = E.Lib(); W = wishes(setname); F = loadF(); orc = oracle_traj(lib, W) if "C-oracle" in arms else {}
     with open(out, "a") as f:
         for ts in tseeds:

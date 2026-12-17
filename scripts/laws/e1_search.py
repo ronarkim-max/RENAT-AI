@@ -19,7 +19,7 @@ from genesis import law_task
 Fn = torch.nn.functional
 BUDGET = 100
 SAMPLES = 2000
-CFG = {"beam": 4, "per_state": 6, "k_sub": 4, "eps": 0.25, "a_round": 20}   # dev-tunable (§6.1)
+CFG = {"beam": 4, "per_state": 6, "k_sub": 4, "eps": 0.25, "a_round": 20, "a_pool": 500, "bc_samples": 300}   # dev-tunable (§6.1)
 
 
 def feat2(lawA, dA, lawB, dB, a, b, o, s):
@@ -107,10 +107,10 @@ def a_propose(M, lib, want, grown, n, g):
         tt = t.expand(n, -1); ei = Ca[ia]; l2 = torch.log_softmax(net.q2(torch.cat([tt, ei, E_.mean(0).expand_as(ei)], 1)) @ Ch.T, -1)
         jb = torch.multinomial(l2.exp(), 1, generator=g)[:, 0]; ej = Ch[jb]; l3 = torch.log_softmax(net.h3(torch.cat([tt, ei, ej, ei * ej, E_.mean(0).expand_as(ei)], 1)), -1)
         os_ = torch.multinomial(l3.exp(), 1, generator=g)[:, 0]
-    out = set()
+    cnt = {}
     for a_, b_, c_ in zip(ia.tolist(), jb.tolist(), os_.tolist()):
-        out.add((a_ // 2, a_ % 2, b_ // 2, b_ % 2, c_ // 3, c_ % 3))
-    return list(out)
+        k = (a_ // 2, a_ % 2, b_ // 2, b_ % 2, c_ // 3, c_ % 3); cnt[k] = cnt.get(k, 0) + 1
+    return [k for k, _ in sorted(cnt.items(), key=lambda x: -x[1])]
 
 
 def arm_A(M, lib, want, rng, grow, budget=BUDGET, wall=None, Ftool=None, t1e_k=None):
@@ -120,7 +120,7 @@ def arm_A(M, lib, want, rng, grow, budget=BUDGET, wall=None, Ftool=None, t1e_k=N
     while True:
         if t1e_k is None and (sims >= budget and wall is None or wall is not None and time.time() - t0 > wall):
             break
-        C_ = [c for c in a_propose(M, lib, want, grown if grow else [], SAMPLES, g) if c not in tried]
+        C_ = [c for c in a_propose(M, lib, want, grown if grow else [], SAMPLES, g) if c not in tried][:CFG["a_pool"]]
         if not C_:
             break
         X, laws, depths = [], [], []
@@ -179,10 +179,10 @@ def gen_steps(arm, models, lib, state, want, wvec, g, n_out, shuf_w=None, oracle
     N = models["N"]; S = models["S"]; Ch = models["Ch"]
     cur = torch.tensor(N(state["d"]) if state["d"] is not None else np.zeros(9, np.float32)); isn = torch.tensor(1.0 if state["d"] is None else 0.0)
     if arm == "B":
-        return [s for s, _ in Mm.stepnet_sample(S, Ch, cur, isn, wvec, SAMPLES, g)][:n_out]
+        return [s for s, _ in Mm.stepnet_sample(S, Ch, cur, isn, wvec, CFG["bc_samples"], g)][:n_out]
     w_for_g = torch.tensor(I4.cat_vec(shuf_w)) if shuf_w is not None else wvec
     subs = [torch.tensor(N(oracle[len(state["steps"])]))] if oracle is not None and len(state["steps"]) < len(oracle) else list(models["G"].sample(cur, isn, w_for_g, CFG["k_sub"], g))
-    per = max(1, SAMPLES // len(subs)); cand = {}
+    per = max(1, CFG["bc_samples"] // len(subs)); cand = {}
     for d_hat in subs:
         goal = torch.nn.functional.pad(d_hat.float(), (0, 9))
         for s, v in Mm.stepnet_sample(S, Ch, cur, isn, goal, per, g)[: max(1, n_out // len(subs) + 1)]:
@@ -200,10 +200,18 @@ def arm_BC(arm, models, lib, want, rng, execute=True, budget=BUDGET, Ftool=None,
         for depth in (1, 2, 3):
             new = []
             for stt in beam:
-                for step in gen_steps(arm, models, lib, stt, want, wvec, g, CFG["per_state"], shuf_w, oracle):
+                steps_ = [st_ for st_ in gen_steps(arm, models, lib, stt, want, wvec, g, CFG["per_state"], shuf_w, oracle) if tuple(stt["steps"]) + (st_,) not in tried]
+                if not (execute and t1e_k is None) and steps_:
+                    if stt["d"] is None:
+                        d1s = [P.desc[x[0]] for x in steps_]; d2s = [P.desc[x[2]] for x in steps_]; tails = [(x[1], x[3], x[4], x[5]) for x in steps_]
+                        X = np.array([np.concatenate([Ftool.N(a_), Ftool.N(b_), Mm.onehots(*t_)]) for a_, b_, t_ in zip(d1s, d2s, tails)], np.float32)
+                    else:
+                        X = np.array([np.concatenate([Ftool.N(stt["d"]), Ftool.N(P.desc[x[1]]), Mm.onehots(x[0], x[2], x[3], x[4])]) for x in steps_], np.float32)
+                    with torch.no_grad():
+                        pdz, pvz = Ftool.net(torch.tensor(X))
+                    PD = Ftool.N.inv(pdz.numpy()); PV = torch.sigmoid(pvz).numpy()
+                for si, step in enumerate(steps_):
                     keyc = tuple(stt["steps"]) + (step,)
-                    if keyc in tried:
-                        continue
                     tried.add(keyc); progressed = True; L = chain_law(lib, stt["law"], step)
                     if execute and t1e_k is None:
                         if sims >= budget:
@@ -215,10 +223,8 @@ def arm_BC(arm, models, lib, want, rng, execute=True, budget=BUDGET, Ftool=None,
                         if m == 1.0:
                             return {"hit": True, "sims": sims, "depth": depth, "s": time.time() - t0}
                     else:
-                        d1 = P.desc[step[0]] if stt["d"] is None else stt["d"]; d2 = P.desc[step[2]] if stt["d"] is None else P.desc[step[1]]
-                        tail = (step[1], step[3], step[4], step[5]) if stt["d"] is None else (step[0], step[2], step[3], step[4])
-                        pd, pv = Ftool.predict(d1, [d2], [tail]); d = pd[0]
-                        if pv[0] < 0.5:
+                        d = PD[si]
+                        if PV[si] < 0.5:
                             continue
                         m = E.C.match(want, law_task.categories(d)); finals.append((m, depth, L))
                     new.append({"d": d, "steps": stt["steps"] + [step], "law": L, "m": m, "cats": E.key(law_task.categories(d))})
@@ -235,7 +241,7 @@ def arm_BC(arm, models, lib, want, rng, execute=True, budget=BUDGET, Ftool=None,
             break
         if t1e_k is not None and len(finals) >= 3 * t1e_k:
             break
-        if not execute and t1e_k is None and len(finals) >= 3 * budget:
+        if not execute and t1e_k is None and len(finals) >= budget:
             break
     if t1e_k is not None or not execute:
         finals.sort(key=lambda x: (-x[0], x[1])); k = t1e_k if t1e_k is not None else budget; hit = False; used = 0
