@@ -1,7 +1,10 @@
 """ARR-3 (research/genesis/arr-2026-12-17/PREREG-ARR3.md): joint whole-bar return decision on top of ARR-2.
+ARR-4 (PREREG-ARR4.md), selected with the extra argument variant=4: same model, auxiliary BCE removed, and one
+post-hoc temperature on the joint pi fitted on the VALIDATION split (sampled vs real val self-similarity, lags 1-16).
+variant=3 (default) reproduces ARR-3 unchanged.
 Self-contained copy of the needed parts of scripts/arr/arr1.py (data, tokens, baselines, T1-T3), so it runs on the PC.
-  python arr_train.py <data.npz> <out_dir> [max_songs_per_split epochs n_plans]   (extra args only for smoke tests)
-Writes out_dir/arr3.json (arr1.json fields + ARR-3 fields), arr3_gru.pt, rhythm_centers.npy."""
+  python arr_train.py <data.npz> <out_dir> [max_songs_per_split epochs n_plans] [variant=3|4]   (ints only for smoke tests)
+Writes out_dir/arr3.json (arr4.json for variant 4) (arr1.json fields + ARR-3 fields), arr3_gru.pt, rhythm_centers.npy."""
 import json
 import sys
 import time
@@ -11,7 +14,8 @@ import numpy as np
 
 LAGS = [1, 2, 4, 8, 16]
 R = 5
-AUX_W = 0.5
+AUX_W = 0.5  # ARR-3; ARR-4 uses 0
+TAU_GRID = [0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 2.0]
 
 
 def tokens(F, M, centers, chunk=20000):
@@ -28,8 +32,9 @@ def pos_feats(l):
     b = np.arange(l); return np.stack([b % 4 / 3, b % 8 / 7, b % 16 / 15, b / max(1, l - 1)], 1).astype(np.float32)
 
 
-def run(data, out_dir, max_songs=None, epochs=6, n_plans=200):
+def run(data, out_dir, max_songs=None, epochs=6, n_plans=200, variant=3):
     import torch
+    aux_w = AUX_W if variant == 3 else 0.0; tag = f"arr{variant}"; print("variant", variant, "aux_w", aux_w, flush=True)
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     torch.set_num_threads(2); torch.manual_seed(0); rng = np.random.default_rng(0)
     out = Path(out_dir); out.mkdir(parents=True, exist_ok=True); t00 = time.time()
@@ -105,6 +110,7 @@ def run(data, out_dir, max_songs=None, epochs=6, n_plans=200):
             s.bias = torch.nn.Parameter(torch.zeros(R, V)); s.V = V; s.E = E
             s.gate = torch.nn.Linear(H, R * (len(LAGS) + 1))      # ARR-2 per-role copy gates
             s.joint = torch.nn.Linear(H, 1 + len(LAGS))           # ARR-3 joint: generate | repeat bar t-L (all roles)
+            s.tau = 1.0                                           # ARR-4 post-hoc temperature on pi (1.0 = ARR-3)
 
         def rep_feats(s, x):
             """whole-bar return indicators of each INPUT bar: equals the bar L earlier."""
@@ -120,6 +126,8 @@ def run(data, out_dir, max_songs=None, epochs=6, n_plans=200):
             jl = s.joint(h)
             inval = torch.stack([~valid_mask(x, L).expand(x.shape[0], -1) for L in LAGS], -1)
             jl = torch.cat([jl[..., :1], jl[..., 1:].masked_fill(inval, -1e9)], -1)
+            if s.tau != 1.0:  # softmax(log pi / tau) == softmax(logits / tau)
+                jl = jl / s.tau
             return h, lg, jl.log_softmax(-1)
 
         def role_mix(s, x, h, lg, tgt):
@@ -167,6 +175,30 @@ def run(data, out_dir, max_songs=None, epochs=6, n_plans=200):
                 pis += (lpi.exp() * mm[..., None]).sum((0, 1)); nb += mm.sum().item()
         net.train(); return (tb / n, (pis / nb).tolist()) if want_pi else tb / n
 
+    def sample_batch(n, gen, L=32):
+        """ARR-4 batched sampler (same generative story as sample_gru): z ~ pi_tau; repeat -> copy bar t-L for all
+        roles; generate -> the 5 roles from the ARR-2 per-role mixture at temperature 1. Returns (plans, joint counts)."""
+        out_ = np.zeros((n, L, R), np.int64); cnt = np.zeros(1 + len(LAGS), np.int64)
+        for k in range(n):
+            out_[k, 0] = seqs["train"][rng.integers(len(seqs["train"]))][0]
+        xs = torch.tensor(out_, device=dev); pp = torch.tensor(pos_feats(L)[None], device=dev).expand(n, -1, -1); net.eval()
+        with torch.no_grad():
+            for t in range(1, L):
+                x = xs[:, :t]; h, lg, lpi = net.core(x, pp[:, 1:t + 1])
+                z = torch.multinomial(lpi[:, -1].exp(), 1, generator=gen)[:, 0]
+                gates = net.gate(h[:, -1]).view(n, R, len(LAGS) + 1).softmax(-1)
+                mix = gates[..., :1] * lg[:, -1].softmax(-1)
+                for j, Lg in enumerate(LAGS):
+                    if t >= Lg:
+                        mix = mix.scatter_add(-1, xs[:, t - Lg][..., None], gates[..., j + 1:j + 2])
+                gtok = torch.multinomial((mix + 1e-6).view(n * R, -1), 1, generator=gen).view(n, R)
+                rep_bar = torch.stack([xs[:, max(t - Lg, 0)] for Lg in LAGS], 1)  # [n, lags, R]
+                zz = (z - 1).clamp_min(0); src = rep_bar[torch.arange(n, device=dev), zz]
+                assert all(t >= LAGS[int(v) - 1] for v in z[z > 0].tolist())
+                xs[:, t] = torch.where((z > 0)[:, None], src, gtok)
+                cnt += np.bincount(z.cpu().numpy(), minlength=1 + len(LAGS))
+        net.train(); return list(xs.cpu().numpy()), cnt
+
     t0 = time.time(); nbatch = (len(seqs["train"]) + 63) // 64
     for ep in range(epochs):
         for bi_, (x, m, p) in enumerate(batches(seqs["train"])):
@@ -174,12 +206,27 @@ def run(data, out_dir, max_songs=None, epochs=6, n_plans=200):
             nll = -(lpb * mm).sum() / mm.sum()
             pl = lpi[..., 1:].exp().clamp(1e-6, 1 - 1e-6); vm = torch.stack([valid_mask(x[:, :-1], L).expand_as(mm) for L in LAGS], -1).float() * mm[..., None]
             bce = -((eq * pl.log() + (1 - eq) * (1 - pl).log()) * vm).sum() / vm.sum().clamp_min(1)
-            loss = nll + AUX_W * bce
+            loss = nll + aux_w * bce
             opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step()
             if bi_ % 25 == 0:
                 print(f"ep {ep} batch {bi_}/{nbatch} nll {nll.item():.3f} bce {bce.item():.3f} {round(time.time() - t0)}s", flush=True)
         print("epoch", ep, "val bits", round(gru_bits(seqs["val"]), 4), round(time.time() - t0), flush=True)
-    res = {"experiment": "ARR-3", "params": int(npar), "vocab": V, "n_songs": {k: len(v) for k, v in seqs.items()}, "device": str(dev)}
+    tau_curve = None
+    if variant == 4:  # ---- ARR-4 calibration of tau on VALIDATION only ----
+        val32 = [s[:32] for s in seqs["val"] if len(s) >= 32]
+        ssv = {lag: float(np.mean([np.mean([(pl[t] == pl[t - lag]).all() for t in range(lag, len(pl))]) for pl in val32])) for lag in LAGS}
+        gcal = torch.Generator(device=dev); gcal.manual_seed(1); tau_curve = []
+        for tau in TAU_GRID:
+            net.tau = tau; pls, _ = sample_batch(n_plans, gcal)
+            ss = {lag: float(np.mean([np.mean([(pl[t] == pl[t - lag]).all() for t in range(lag, len(pl))]) for pl in pls])) for lag in LAGS}
+            obj = float(np.mean([abs(ss[l] - ssv[l]) for l in LAGS])); tau_curve.append({"tau": tau, "objective": round(obj, 5), "selfsim_val_sampled": ss})
+            print("tau", tau, "obj", round(obj, 4), {l: round(v, 3) for l, v in ss.items()}, round(time.time() - t00), flush=True)
+        best_tau = min(tau_curve, key=lambda d: (d["objective"], abs(d["tau"] - 1)))["tau"]; net.tau = 1.0
+        diag = {sn: gru_bits(seqs[sn], True) for sn in ("test", "ood")}  # diagnostic: BCE removal alone (tau 1)
+        diag_bits = {sn: round(v[0], 4) for sn, v in diag.items()}
+        diag_pi = {sn: {"gen": round(v[1][0], 4), **{str(L): round(v[1][j + 1], 4) for j, L in enumerate(LAGS)}} for sn, v in diag.items()}
+        net.tau = best_tau; print("chosen tau", best_tau, "tau1 bits", diag_bits, flush=True)
+    res = {"experiment": "ARR-3" if variant == 3 else "ARR-4", "params": int(npar), "vocab": V, "n_songs": {k: len(v) for k, v in seqs.items()}, "device": str(dev)}
     for sname in ("test", "ood"):
         b = {nm: baseline_bits(nm, seqs[sname]) for nm in ("uni", "repeat", "markov")}; g, pi = gru_bits(seqs[sname], True); best = min(b.values())
         res[sname] = {"baselines_bits": {k: round(v, 4) for k, v in b.items()}, "gru_bits": round(g, 4), "gain_vs_best": round(1 - g / best, 4),
@@ -227,7 +274,17 @@ def run(data, out_dir, max_songs=None, epochs=6, n_plans=200):
         ss = {lag: float(np.mean([np.mean([(pl[t] == pl[t - lag]).all() for t in range(lag, len(pl))]) for pl in plans])) for lag in lags}
         return float(cp), ss
     test32 = [s[:32] for s in seqs["test"] if len(s) >= 32]; _, sst = stats(test32, (1, 2, 4, 8, 16))
-    gplans = [sample_gru() for _ in range(n_plans)]; cg, ssg = stats(gplans, (1, 2, 4, 8, 16)); cm, ssm = stats([sample_markov() for _ in range(n_plans)])
+    if variant == 3:
+        gplans = [sample_gru() for _ in range(n_plans)]
+    else:
+        gt = torch.Generator(device=dev); gt.manual_seed(2); gplans, c = sample_batch(n_plans, gt)
+        njoint.update({"gen": int(c[0]), **{str(L): int(c[j + 1]) for j, L in enumerate(LAGS)}})
+        tsv = net.tau; net.tau = 1.0; gd = torch.Generator(device=dev); gd.manual_seed(3); dpl, dc = sample_batch(n_plans, gd); net.tau = tsv
+        _, ssd = stats(dpl, (1, 2, 4, 8, 16))
+        res["ARR4_calibration"] = {"tau_grid": TAU_GRID, "tau_curve": tau_curve, "selfsim_val_real": ssv, "chosen_tau": best_tau,
+                                   "diag_tau1": {"bits": diag_bits, "mean_pi_raw": diag_pi, "selfsim_test_sampled": ssd, "copy_rate": round(stats(dpl, ())[0], 4),
+                                                 "joint_choices_sampled": {"gen": int(dc[0]), **{str(L): int(dc[j + 1]) for j, L in enumerate(LAGS)}}}}
+    cg, ssg = stats(gplans, (1, 2, 4, 8, 16)); cm, ssm = stats([sample_markov() for _ in range(n_plans)])
     for pl in gplans:
         assert pl.dtype.kind == "i" and pl.shape == (32, R)
     arr2_gap = {4: 0.0834, 8: 0.0459}
@@ -235,19 +292,22 @@ def run(data, out_dir, max_songs=None, epochs=6, n_plans=200):
     res["T3"] = {"copy_rate_gru": round(cg, 4), "copy_rate_markov": round(cm, 4), "selfsim_test": sst, "selfsim_gru": ssg, "selfsim_markov": ssm,
                  "met": bool(cg <= 0.05 and all(abs(ssg[l] - sst[l]) < abs(ssm[l] - sst[l]) for l in (4, 8))),
                  "joint_choices_sampled": njoint}
-    res["ARR3_primary"] = {
-        "c1_test_bits": res["test"]["gru_bits"], "c1_test_max": round(3.2747 * 1.02, 4), "c1_ood_bits": res["ood"]["gru_bits"], "c1_ood_max": round(2.9245 * 1.02, 4),
-        "c1_met": bool(res["test"]["gru_bits"] <= 3.2747 * 1.02 and res["ood"]["gru_bits"] <= 2.9245 * 1.02),
+    ref_t, ref_o = (3.2747, 2.9245) if variant == 3 else (3.0859, 2.6520)  # ARR-4: within 2% of ARR-3
+    pk = "ARR3_primary" if variant == 3 else "ARR4_primary"
+    res[pk] = {
+        "c1_test_bits": res["test"]["gru_bits"], "c1_test_max": round(ref_t * 1.02, 4), "c1_ood_bits": res["ood"]["gru_bits"], "c1_ood_max": round(ref_o * 1.02, 4),
+        "c1_met": bool(res["test"]["gru_bits"] <= ref_t * 1.02 and res["ood"]["gru_bits"] <= ref_o * 1.02),
         "c2_gap": {str(l): round(gap[l], 4) for l in (4, 8)}, "c2_gap_arr2": {str(l): arr2_gap[l] for l in (4, 8)},
         "c2_reduction": {str(l): round(1 - gap[l] / arr2_gap[l], 4) for l in (4, 8)},
         "c2_met": bool(all(gap[l] <= 0.5 * arr2_gap[l] for l in (4, 8))),
         "c3_copy_rate": round(cg, 4), "c3_met": bool(cg <= 0.05)}
-    res["ARR3_primary"]["all_met"] = bool(res["ARR3_primary"]["c1_met"] and res["ARR3_primary"]["c2_met"] and res["ARR3_primary"]["c3_met"])
+    res[pk]["all_met"] = bool(res[pk]["c1_met"] and res[pk]["c2_met"] and res[pk]["c3_met"])
     res["seconds"] = round(time.time() - t00)
-    torch.save(net.state_dict(), out / "arr3_gru.pt"); np.save(out / "rhythm_centers.npy", C)
-    json.dump(res, open(out / "arr3.json", "w"), indent=1, default=float); print(json.dumps(res, indent=1, default=float), flush=True)
+    torch.save(net.state_dict(), out / f"{tag}_gru.pt"); np.save(out / "rhythm_centers.npy", C)
+    json.dump(res, open(out / f"{tag}.json", "w"), indent=1, default=float); print(json.dumps(res, indent=1, default=float), flush=True)
 
 
 if __name__ == "__main__":
-    a = sys.argv[1:]
-    run(a[0], a[1], *(int(v) for v in a[2:5]))
+    a = [v for v in sys.argv[1:] if not v.startswith("variant=")]
+    var = int(next((v.split("=")[1] for v in sys.argv[1:] if v.startswith("variant=")), 3)); assert var in (3, 4), var
+    run(a[0], a[1], *(int(v) for v in a[2:5]), variant=var)
