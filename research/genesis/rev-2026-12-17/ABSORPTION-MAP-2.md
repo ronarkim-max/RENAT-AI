@@ -67,3 +67,47 @@ One loop, shared across media; each medium keeps its own executor:
 3. MuScriptor small/medium (CC BY-NC, gated): evaluation only. It requires the user to accept the gate on HF
    themselves.
 4. ASAL++ code and a pinned ASAL-equivalent: an ALife search experiment, to keep the media balanced.
+
+## F. 12-17 (late): LLM program search, test-time hindsight and cross-media program writing (for INT-3)
+Checked 12-17 from the official pages. Nothing was downloaded. "Take" means method or code to adapt inside the INT
+kernels; no new dependency is planned.
+
+| work (date) | public code, licence | take / decline for RENAT | expected effect on the measured bottleneck | T4 cost |
+|---|---|---|---|---|
+| [SOAR](https://arxiv.org/abs/2507.14172) (07-2025; [code](https://github.com/flowersteam/SOAR) MIT) | test-time iterations: select by execution, hindsight-relabel, re-fine-tune the sampler. Qwen-2.5-Coder-7B SOAR-6k 36.25 % vs Sample&Refine 14.25 % on ARC-test; test-time iterations alone about +5 % | **take** the test-time step (INT-3). Our hindsight is exact (simulator labels) | E1 A 0.229 on unseen combos: the only lever that learns from the unseen targets themselves | 2–3 T4-h (estimate) |
+| [TTT for few-shot](https://arxiv.org/abs/2411.07279) (11-2024) | temporary LoRA updates at inference; up to 6× fine-tuned baselines on ARC (8B) | take: per-world LoRA, discarded afterwards | as SOAR | in INT-3 |
+| [ThetaEvolve](https://arxiv.org/abs/2511.23473) (11-2025; [code](https://github.com/ypwang61/ThetaEvolve), licence not stated) | test-time RL inside an AlphaEvolve-style loop, 8B open model, new bounds on 2 AlphaEvolve problems; lazy penalties against stagnation | take the claim and the lazy-penalty idea; **decline** RL at 8B (too heavy for T4) | supports test-time learning over inference-only | – |
+| [ShinkaEvolve](https://arxiv.org/abs/2509.19349) (09-2025, ICLR 2026; [code](https://github.com/SakanaAI/ShinkaEvolve) Apache-2.0) | parent sampling, code-novelty rejection, bandit over LLMs; SOTA circle packing in 150 samples | take **novelty rejection** (XMED-1 duplicated genomes: 2,020/3,000 unique) as a cheap filter in later INT search; decline the framework (API/agent-oriented) | fewer wasted executions per budget | negligible |
+| [OpenEvolve](https://github.com/algorithmicsuperintelligence/openevolve) (Apache-2.0) / [AlphaEvolve](https://arxiv.org/abs/2506.13131) (06-2025, closed) | MAP-Elites + islands + evaluator feedback around an LLM endpoint | decline as a system (needs a served LLM; we already run the loop in-kernel); the MAP-Elites archive idea is already ours (ALIFE/CREATE) | – | – |
+| [FunSearch](https://github.com/google-deepmind/funsearch) (Nature 2023, Apache-2.0) | skeleton + single-threaded evolutionary loop only; no LLM, no sandbox | decline (superseded by the above) | – | – |
+| [LLM-SR](https://arxiv.org/abs/2404.18400) (ICLR 2025; [code](https://github.com/deep-symbolic-mathematics/LLM-SR) MIT) | the LLM writes equation **skeletons**, constants are fitted numerically | candidate for a later INT arm: LLM writes structure, a small local search tunes the law's constants per target | could raise near-misses (5/6 matches) to hits | small |
+| [CodeIt](https://arxiv.org/abs/2402.04858) (2024; [code](https://github.com/Qualcomm-AI-research/codeit)) | prioritised hindsight replay, 15 % ARC eval | already absorbed in INT-1 | – | – |
+| [QDAIF](https://arxiv.org/abs/2310.13032) / [OMNI-EPIC](https://arxiv.org/abs/2405.15568) / [LLMatic](https://arxiv.org/abs/2306.01102) | an LM as mutator and as quality/diversity judge; code-written environments; QD over code | not now: our bottleneck is hitting declared targets, not judging. QDAIF is the reference when CREATE needs an AI judge for text-like media | – | – |
+| [ASAL](https://arxiv.org/abs/2412.17799) ([code](https://github.com/SakanaAI/asal) Apache-2.0, JAX + CLIP) / [VLM-guided ALife](https://arxiv.org/abs/2509.22447) (09-2025) | foundation-model-scored search over Lenia and other substrates; target proposal by Gemma-3 | decline for now (CLIP download, JAX). Our ALIFE descriptors are own; ASAL's target/illumination framing is used in rec. 2 | – | – |
+| [Decomposer](https://arxiv.org/abs/2607.01849) (07-2026; code and licence not stated) | symbolic music → **Strudel programs**, SFT on synthetic program–MIDI pairs, then RL on unpaired MIDI; reported more faithful than closed LLMs | watch for ARR: synthetic program-rendered pairs are unlimited, licence-clean data, which addresses F-054 (data-limited). Needs a Strudel renderer; none in repo → not now | ARR data limit | – |
+| [Programmable CA](https://arxiv.org/abs/2609.06102) (09-2026) | CA rules as Python local/global functions, evolved | supports writing Lenia rules as programs (rec. 2) | – | – |
+
+### Recommendations (at most 2; directions stay E1, INT, ARR)
+1. **INT-3: test-time hindsight self-improvement on dev_new** (draft:
+   `research/genesis/int3-2026-12-17/PREREG-INT3-draft.md`).
+   - Round 1 is shared by all arms. A per-world LoRA is then trained on the world's own executed and relabelled laws.
+   - Primary: **TP ≥ P + 3 pp**, where P is pool lookup without learning. This separates internalisation from
+     memory.
+   - Evidence: SOAR's test-time iterations add about +5 % on ARC-test; TTT for few-shot learning reports up to 6×
+     the accuracy of fine-tuned baselines.
+2. **INT-XL (cross-media inside INT, after INT-3): the same LLM writes Lenia programs.**
+   - **Medium:** a small text DSL over the in-repo numpy Lenia (`scripts/alife/lenia.py`): growth centre and width,
+     ring weights, growth-function family, initial patch. Execution uses the same simulator and the ALIFE-1
+     descriptor cells. No new download.
+   - **Data:** every executed Lenia program is hindsight-labelled with its cell.
+   - **Arms:**
+     - J: one LoRA on law pairs + Lenia pairs;
+     - M: Lenia pairs only, the same Lenia data;
+     - ME and G: ALIFE-1/2 genome search references.
+   - **Primary:** hit rate on held-out cells, J ≥ M + 5 pp.
+   - **Why it differs from F-053 (XMED-1):** XMED-1 ported a *search procedure* whose model depended on Lenia's
+     smooth 6-d genome. INT-XL transfers a *program-writing policy and a shared hindsight format*. That is the
+     SOAR/CodeIt claim, and it is untested across media.
+   - **Cost estimate:** about 0.5 CPU-h of Lenia generation inside the kernel plus about 3 T4-h.
+   - **Risk:** the LoRA may not share anything between ODE text and Lenia text. The M arm makes that a clean
+     negative.
