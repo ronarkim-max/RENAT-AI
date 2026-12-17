@@ -1,0 +1,79 @@
+{
+ "set": "dev_sub",
+ "T1E": {
+  "rates": {
+   "A0": 0.0333,
+   "A": 0.0417,
+   "B": 0.0,
+   "C": 0.025
+  },
+  "median_s": {
+   "A0": 1.044,
+   "A": 3.106,
+   "B": 0.219,
+   "C": 0.239
+  },
+  "primary": {
+   "B-A": {
+    "n_combos": 24,
+    "delta_pp": -4.17,
+    "p_perm": 1.0,
+    "ci": [
+     -10.83,
+     0.0
+    ],
+    "ci_level": 0.975,
+    "seed_deltas_pp": {
+     "0": -4.17
+    },
+    "p_holm": 1.0,
+    "GO_1to4": false
+   },
+   "C-B": {
+    "n_combos": 24,
+    "delta_pp": 2.5,
+    "p_perm": 0.24944,
+    "ci": [
+     0.0,
+     7.5
+    ],
+    "ci_level": 0.975,
+    "seed_deltas_pp": {
+     "0": 2.5
+    },
+    "p_holm": 0.49888,
+    "GO_1to4": false
+   }
+  },
+  "auxiliary": {
+   "C-A": {
+    "n_combos": 24,
+    "delta_pp": -1.67,
+    "p_perm": 0.81189,
+    "ci": [
+     -6.67,
+     3.33
+    ],
+    "ci_level": 0.95,
+    "seed_deltas_pp": {
+     "0": -1.67
+    },
+    "p_holm_reported_only": 0.99914
+   },
+   "A-A0": {
+    "n_combos": 24,
+    "delta_pp": 0.83,
+    "p_perm": 0.49957,
+    "ci": [
+     -4.17,
+     7.5
+    ],
+    "ci_level": 0.95,
+    "seed_deltas_pp": {
+     "0": 0.83
+    },
+    "p_holm_reported_only": 0.99914
+   }
+  }
+ }
+}

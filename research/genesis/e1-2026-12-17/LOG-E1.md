@@ -48,3 +48,40 @@
   - **all-6 exact 0.17**.
 - **Consequence (prereg §7, "F 오차 큼"):** F is a weak stand-in for execution. T1E and the noexec controls are read
   as "limited by surrogate quality", and the H-X effect will partly measure F's error.
+
+## Step 4: dev iteration 1 (11:30–13:10), training seed 0, 5 search seeds, unseen-8 + dev_sub (24)
+**Training**
+
+| arm | parameters | training time |
+|---|---|---|
+| A0 | 0.524 M | 534 s |
+| A | 0.524 M | 671 s |
+| B | 0.326 M | 41 s, 6 epochs, loss still falling |
+| C | 0.384 M (S_C + G) | 43 s, loss still falling |
+
+**T3: exact-match rate per combination (mean over search seeds); median seconds per wish**
+
+| arm | unseen-8 | dev_sub | median s |
+|---|---|---|---|
+| A0 | 0.175 | 0.125 | 1.4 |
+| **A** | **0.425** | **0.167** | 5.5–5.7 |
+| B | 0.100 | 0.050 | 0.8 |
+| C | 0.100 | 0.125 | 0.8 |
+| B-noexec | 0.100 | 0.025 | |
+| C-noexec | 0.125 | 0.108 | |
+| C-shuf | 0.025 | 0.050 | |
+| C-oracle | 0.225 | 0.158 | |
+
+**Required iteration-1 measurement, A0 vs A (grow effect):**
+- +25.0pp on unseen-8 (p = 0.06, CI [5, 45]) and +4.2pp on dev_sub.
+- Grow helps. On unseen-8, 13 of A's 17 hits are at depth 2–3.
+- For reference, the best earlier INV design on unseen-8 was 36/120 = 30%.
+
+**Dev reading (not a judgement):**
+- B and C are below A. Their training was about 15× shorter (6 epochs, still falling), so iteration 2 changes only
+  the B/C/G epochs (6 → 60).
+- C-shuf is below C, so the subgoal content is used. C-oracle is above C, so subgoal prediction is part of the
+  bottleneck.
+
+**T1E** (0 sims to build, K = 10 scored): A0 0.05/0.03, A 0.03/0.04, B 0/0, C 0/0.03. The near-zero values are
+limited by F (all-6 exact 0.17).
