@@ -131,13 +131,27 @@ def run(data, out_dir):
             lg = q @ s.emb.weight.T + s.bias
             if not COPY:
                 return lg
-            # ARR-2 pointer/copy: mixture of generator and the same role's token 1,2,4,8,16 bars back (x[:, t] is bar t)
-            gates = s.gate(h).view(*x.shape[:2], R, len(LAGS) + 1).softmax(-1); mix = gates[..., :1] * lg.softmax(-1)
+            return s.mixture(x, h, lg, None)
+
+        def mixture(s, x, h, lg, tgt):
+            """ARR-2 pointer/copy: gated mixture of the generator and the same role's token 1,2,4,8,16 bars back.
+            tgt None -> full log-distribution (sampling); tgt given -> log p(tgt) only (cheap training/eval)."""
+            gates = s.gate(h).view(*x.shape[:2], R, len(LAGS) + 1).softmax(-1)
+            if tgt is None:
+                mix = gates[..., :1] * lg.softmax(-1)
+            else:
+                mix = gates[..., 0] * lg.log_softmax(-1).gather(-1, tgt[..., None])[..., 0].exp()
             for j, L in enumerate(LAGS):
-                src = torch.cat([torch.zeros_like(x[:, :L - 1]), x[:, :x.shape[1] - L + 1]], 1) if L > 1 else x  # token at bar t-L+1 predicts bar t+1 at lag L
+                src = torch.cat([torch.zeros_like(x[:, :L - 1]), x[:, :x.shape[1] - L + 1]], 1) if L > 1 else x
                 valid = (torch.arange(x.shape[1])[None, :, None] >= L - 1).float()
-                mix = mix.scatter_add(-1, src[..., None], gates[..., j + 1:j + 2] * valid[..., None])
+                g = gates[..., j + 1] * valid
+                mix = mix.scatter_add(-1, src[..., None], g[..., None]) if tgt is None else mix + g * (src == tgt).float()
             return (mix + 1e-6).log()
+
+        def logp_target(s, x, p, tgt):
+            e = s.emb(x).flatten(2); h, _ = s.gru(torch.cat([e, p], -1)); q = s.proj(h).view(*x.shape[:2], R, s.E)
+            lg = q @ s.emb.weight.T + s.bias
+            return s.mixture(x, h, lg, tgt) if COPY else lg.log_softmax(-1).gather(-1, tgt[..., None])[..., 0]
     net = Net(V); npar = sum(p.numel() for p in net.parameters()); print("params", npar, flush=True); assert npar <= 1_500_000, npar
     opt = torch.optim.Adam(net.parameters(), 2e-3)
 
@@ -154,15 +168,13 @@ def run(data, out_dir):
         with torch.no_grad():
             for x, m, p in batches(sl, 128, False):
                 pin = torch.cat([p[:, 1:], p[:, -1:]], 1)                  # position of the bar being predicted
-                lo = net(x[:, :-1], pin[:, :-1]).log_softmax(-1); tgt = x[:, 1:]
-                lp = lo.gather(-1, tgt[..., None])[..., 0]; mm = m[:, 1:, None].expand_as(lp)
+                tgt = x[:, 1:]; lp = net.logp_target(x[:, :-1], pin[:, :-1], tgt); mm = m[:, 1:, None].expand_as(lp)
                 tb -= (lp * mm).sum().item() / np.log(2); n += mm.sum().item()
         net.train(); return tb / n
     t0 = time.time()
     for ep in range(6):
         for x, m, p in batches(seqs["train"]):
-            pin = torch.cat([p[:, 1:], p[:, -1:]], 1); lo = net(x[:, :-1], pin[:, :-1]).log_softmax(-1)
-            lp = lo.gather(-1, x[:, 1:, :, None])[..., 0]; mm = m[:, 1:, None].expand_as(lp); loss = -(lp * mm).sum() / mm.sum()
+            pin = torch.cat([p[:, 1:], p[:, -1:]], 1); lp = net.logp_target(x[:, :-1], pin[:, :-1], x[:, 1:]); mm = m[:, 1:, None].expand_as(lp); loss = -(lp * mm).sum() / mm.sum()
             opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step()
         print("epoch", ep, "val bits", round(gru_bits(seqs["val"]), 4), round(time.time() - t0), flush=True)
     res = {"params": int(npar), "vocab": V, "n_songs": {k: len(v) for k, v in seqs.items()}}
