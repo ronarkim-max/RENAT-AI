@@ -932,3 +932,16 @@
   streams, then an uncontended re-timing for the cost rule. Estimated about 7 h.
 - **Listening:** pages 4 and 5 still unanswered at 15:05.
 - **Approval needed:** none.
+
+## 11-zs. 12-17 15:16–16:50 KST
+- **User 15:16 / 16:39:** use up to 2 subagents at once, as much as possible, including for non-GPU work.
+- **ARR-3** (subagent, PC GPU, 81 s): bits −5.8% and OOD 2.652, but it overshoots repetition about 1.5×, so NOT MET
+  (F-052). Next: ARR-4 calibration.
+- **ALIFE-1** (subagent; own numpy Lenia, no downloads):
+  - MAP-Elites + learned filter vs random: 5/5 seeds, ratio 1.46, so P1 PASS.
+  - L vs ME: FAIL. All of the gain is MAP-Elites; the kNN filter only picks survivors.
+  - 22,500 non-music traces were saved for the shared abstraction library.
+  - Approval candidate: ASAL code plus a pinned CLIP checkpoint, and a runner allowlist entry.
+- **E1:** final training 11/12 at 16:49; evaluation follows.
+- **Memory:** one OOM kill (a subagent's smoke run, 5.3 GB). E1 was unaffected. Subagents are now capped at about
+  1.5 GB RAM.

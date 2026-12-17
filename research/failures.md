@@ -169,3 +169,11 @@
 - The sampled lag-4/8 self-similarity gap shrank only 3.5% / 9% (needed 50%).
 - **Rule:** structural properties of *generated* output must be targeted by the generation procedure, here a joint
   bar-repeat decision or hierarchical planning. Likelihood gains do not imply them.
+
+## F-052 (12-17) ARR-3: a joint whole-bar repeat decision overshoots return structure
+- Test bits 3.0859 (−5.8% vs ARR-2) and OOD bits 2.6520 were met; the copy rate (0.1%) was met.
+- Sampled self-similarity overshoots real by about 1.5×: lag 4 0.168 vs 0.115, lag 8 0.117 vs 0.071. The gap shrank
+  only 36% at lag 4 and 0% at lag 8 (50% needed), so the primary is **NOT MET**.
+- Suspected, untested: the auxiliary BCE inflates π, and repeat flags chain repeats during free sampling.
+- **Rule:** after adding a structural decision, calibrate its rate to the data before judging structure.
+- Record: RENAT-AI arr-2026-12-17/RESULTS-ARR3.md (subagent run, job 9-1001).
