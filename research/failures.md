@@ -45,7 +45,7 @@ F-001(같은 프로세스 복구 한정)은 Genesis 편집 왕복 경로에 한�
 - **Next:** INT-3 (test-time hindsight on target worlds) and INT-2 (refinement); hybrid with E1's reranker as a candidate.
 - **Record:** research/genesis/int1-2026-12-17/RESULTS-INT1.md.
 
-## F-056 INT-2: SOAR refinement adds +2.9 pp, below the preregistered +5 pp (12-18)
+## F-056 INT-2 (exploratory; the prereg final text was committed late): SOAR refinement adds +2.9 pp, below the preregistered +5 pp (12-18)
 - **What failed:** SR 0.080 vs S 0.051 on dev_new (margin-5 p = 0.97). Descriptively, refinement is better at margin 0 (p = 0.012). Both arms stay far below E1 A (0.229).
 - **What worked:** 8 combinations reached that neither E1 nor INT-1 ever reached. All hits are new laws.
 - **Record problem:** the final prereg text was committed after the result (rename commit missed the edit). The decided values were already in the pushed kernel; disclosed in RESULTS-INT2.md.

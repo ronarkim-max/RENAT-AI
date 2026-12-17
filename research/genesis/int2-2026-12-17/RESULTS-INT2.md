@@ -1,6 +1,6 @@
-# RESULTS: INT-2, SOAR's refinement operator for laws (Kaggle T4, 12-18 00:00–02:08 KST)
+# RESULTS (탐색적 실험 / EXPLORATORY): INT-2, SOAR's refinement operator for laws (Kaggle T4, 12-18 00:00–02:08 KST)
 
-**Verdict: NOT MET.** SR − S = +2.9 pp against the preregistered +5 pp. Paired sign-flip test with the 5 pp margin:
+**Status: exploratory experiment** (user ruling 12-18 06:46). The final prereg wording was committed after the result, so this is not a confirmatory test. **Against the pre-specified criterion: NOT MET.** SR − S = +2.9 pp against the preregistered +5 pp. Paired sign-flip test with the 5 pp margin:
 p = 0.97. Kernel `ronarkim/renat-int2-full` v1; scored with `int1_score.paired`.
 
 **Record note.** The finalisation text of PREREG-INT2.md (epochs 2, all pairs, header FINAL) was written at 23:59,
@@ -45,3 +45,17 @@ The primary criterion (SR ≥ S + 5 pp) was unchanged from the draft commit c136
 **Next:** INT-3, test-time hindsight on the target worlds. The user allows the adapter upload (option b) after this result; the file list and sha256 are reported before upload. INT-3 results must state how the evaluation targets were exposed, and must not be read as a same-condition comparison with E1 arm A.
 
 Raw data: `var/int2/full/` (not committed); PC `results\kaggle\renat-int2-full`.
+
+## Target-coverage analysis (zero cost, 12-18 07:00; descriptive, mixed conditions)
+- Sets compared: E1 arm A hits on dev_new (dev3, 5 searches), INT-1 (L0+L1) and INT-2 (S+SR). Each ran with different seeds, models and exposure, so this is not a same-condition comparison.
+
+| set | targets hit (of 105) |
+|---|---|
+| E1 A | 44 |
+| INT-1 ∪ INT-2 | 39 (INT-1 24, INT-2 29, overlap 14) |
+| A ∩ (INT-1 ∪ INT-2) | 26 |
+| only INT, not A | 13 |
+| only A, not INT | 18 |
+| **union A ∪ INT** | **57** |
+
+- The LLM line adds 13 targets that A did not reach. The union covers 57/105, against A alone at 44.
