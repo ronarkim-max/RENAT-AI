@@ -22,17 +22,14 @@ def main(wdir, code_zip, items, out):
     from anticipation.tokenize import extract_instruments
     from anticipation.config import TIME_RESOLUTION
     dev = "cuda" if torch.cuda.is_available() else "cpu"; t0 = time.time()
-    model = AutoModelForCausalLM.from_pretrained(wdir, local_files_only=True)
+    # eager attention: the SDPA path of newer transformers does not apply scale_attn_by_inverse_layer_idx (config: true)
+    model = AutoModelForCausalLM.from_pretrained(wdir, local_files_only=True, attn_implementation="eager")
     # The checkpoint stores the bare GPT2Model (keys without "transformer."); transformers 4.46 then silently leaves the
     # blocks randomly initialised (9-0039: NLL 5-11 nats/token). Load it into model.transformer explicitly and re-tie.
     sd = torch.load(str(Path(wdir) / "pytorch_model.bin"), map_location="cpu", weights_only=True)
     miss, unexp = model.transformer.load_state_dict({k: v for k, v in sd.items() if not k.endswith(".attn.bias") and not k.endswith(".attn.masked_bias")}, strict=False)
     assert not [m for m in miss if not m.endswith(".attn.bias") and not m.endswith(".attn.masked_bias")], miss
-    # The Levanter export keeps an UNTIED output embedding ("token_out_embeddings") although config.json says tied;
-    # transformers ties lm_head to wte and drops it (9-0040). Use it as lm_head.
-    W = sd["token_out_embeddings"]; W = W if W.shape[0] == model.config.vocab_size else W.T
-    model.config.tie_word_embeddings = False; model.lm_head = torch.nn.Linear(W.shape[1], W.shape[0], bias=False); model.lm_head.weight = torch.nn.Parameter(W.clone().float())
-    model = model.to(dev).eval(); load_info = {"missing": list(miss), "unexpected": list(unexp), "lm_head_from": "token_out_embeddings", "shape": list(W.shape)}
+    model.tie_weights(); model = model.to(dev).eval(); load_info = {"missing": list(miss), "unexpected": list(unexp), "token_out_embeddings": repr(type(sd.get("token_out_embeddings"))), "attn": model.config._attn_implementation}
     # fp32 on purpose: fp16 on this Turing GPU produced invalid sampled tokens (runs 9-0035/9-0036 asserted in convert)
     if Path(items).name == "diag":  # weight-loading and likelihood check
         mk = set(model.transformer.state_dict().keys())
