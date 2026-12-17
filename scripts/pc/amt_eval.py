@@ -23,8 +23,7 @@ def main(wdir, code_zip, items, out):
     from anticipation.config import TIME_RESOLUTION
     dev = "cuda" if torch.cuda.is_available() else "cpu"; t0 = time.time()
     model = AutoModelForCausalLM.from_pretrained(wdir, local_files_only=True).to(dev).eval()
-    if dev == "cuda":
-        model = model.half()
+    # fp32 on purpose: fp16 on this Turing GPU produced invalid sampled tokens (runs 9-0035/9-0036 asserted in convert)
     rep = {"device": dev, "load_s": round(time.time() - t0, 1), "n_params": int(sum(p.numel() for p in model.parameters())), "items": []}
     Path(out).mkdir(parents=True, exist_ok=True)
     for it in json.loads(Path(items).read_text(encoding="utf-8")):
@@ -35,7 +34,8 @@ def main(wdir, code_zip, items, out):
             else:
                 allev = midi_to_events(it["controls_midi"]); _, controls = extract_instruments(allev, it["control_programs"])
                 ev = generate(model, 0, T, inputs=[], controls=controls, top_p=top_p)
-        dt = time.time() - t1; full = ops.combine(ev, controls) if controls else ev
+        dt = time.time() - t1
+        full = ops.combine(ev, controls) if controls else ev
         events_to_midi(full).save(str(Path(out) / f"{it['id']}.mid")); events_to_midi(ev).save(str(Path(out) / f"{it['id']}_gen.mid"))
         r = {"id": it["id"], "mode": it["mode"], "seconds": T, "gen_s": round(dt, 1), "rt_factor": round(dt / T, 2), "gen_events": len(ev) // 3,
              "instruments": sorted(int(x) for x in ops.get_instruments(ev).keys())}
