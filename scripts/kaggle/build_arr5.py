@@ -26,7 +26,7 @@ if __name__ == "__main__" and Path("/kaggle").exists():
         print("nvidia-smi", e)
     torch.backends.cuda.matmul.allow_tf32 = False; torch.backends.cudnn.allow_tf32 = False  # float32 throughout (same precision as the PC runs)
     data = sorted(glob.glob("/kaggle/input/**/arr1.npz", recursive=True))[0]; print("data", data, flush=True)
-    CFG = {json.dumps(CFG)}
+    CFG = {CFG!r}
     for sd in CFG["seeds"]:
         left = DEADLINE_S - (time.time() - T_START)
         if left < 600:
