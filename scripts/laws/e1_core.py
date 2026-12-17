@@ -19,7 +19,8 @@ import inv4 as I4  # noqa: E402
 
 SALT = "E1-2026-12"
 KEYS = C.KEYS
-OUTDIR = ROOT / "var" / "e1"
+import os
+OUTDIR = Path(os.environ.get("E1_OUT", str(ROOT / "var" / "e1")))
 
 
 def key(cats):

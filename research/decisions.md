@@ -49,3 +49,20 @@ RENAT AI와 Renat Table V2를 Live Creative Extensibility 방향으로 통합 �
 
 ## D-LCE-AI-L1-2026-12-05 — 구현 판단(사용자 지시 범위)
 LCE-01 §4를 실행 가능한 초안 스키마 `01-draft.1`과 공동 fixture로 구현. 모듈은 새 IR 키 없이 `assets(kind=module)`로 참조하고, 잠금 grader 파일(world/laws/compile/bench)은 건드리지 않는다. RENAT Studio는 standalone 경로로만 유지하고 편집 UI 기능은 추가하지 않는다(Table 소유). 계약 버전 고정은 Table 측 같은 fixture 실행 후. [검토](genesis/lce/LCE-gap-2026-12-05.md)
+
+## D-OPS-2026-12-17 — 연구·개발 운영 체계 개편 (사용자 12-17 10:30)
+- **역할:**
+  - 김재희: 소유자, 최종 결정.
+  - GPT: 총괄. 현황·전략 종합, 사용자 명령·승인 전달.
+  - Gemini·Claude 설계팀: 조사, 설계, 반증. 1일 1회 토론, 필요 시 집중 검토.
+  - Claude AI·Codex AI·Claude Table: 자율 개발팀.
+- **이 저장소(Claude AI)에 적용하는 방식:**
+  - 기존 승인 범위 안에서는 연구 방향·실험·구현·검증을 자율로 진행하고, 지시를 기다리지 않는다.
+  - GitHub가 단일 정본이다. 상태와 실패는 HANDOFF.md, failures.md, RESULTS-*, 이 decisions.md에 남긴다.
+  - 보고는 짧게 GitHub 경로·커밋으로 한다.
+  - 병목, 새 가능성, 승인 필요 사항은 HANDOFF의 해당 회차 '다음/승인 필요' 줄에 명확히 남긴다.
+  - 자기 검증을 독립 감사로 간주하지 않는다. 중요한 성과는 다른 팀의 교차 검증 대상으로 표시한다.
+- **유지:**
+  - 기존 목표·계약·승인 정책(비용, 외부 전송, 권리, 잠금 평가, 승격)과 진행 중 작업(E1, ARR, CREATE, REV)을 유지한다.
+  - E1~E4는 추가 연구 자산이며 대체 계획이 아니다.
+  - 새 관리 문서나 오케스트레이션 시스템은 만들지 않는다.
