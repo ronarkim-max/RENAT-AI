@@ -973,3 +973,15 @@
     so it is not applied.
   - Kaggle use needs an explicit path decision from the user.
 - **E1:** E1-final evaluation at 3.3k rows (17:48), about 5 h remaining.
+
+### 11-zu addendum, 12-17 18:05 KST: Kaggle in use (user approval 17:50)
+- The runner `kaggle` job type is live (self_update 9-0046; backup `runner.ps1.bak-20261217k`). It runs only fixed ops
+  through the WSL2 CLI (Kaggle CLI 2.2.5): version, quota, push, status, output, list_mine, dataset create, version
+  and status. Pushes are allowed only for private kernels with internet off and an explicit machine_shape. The token
+  is never read. Note: the earlier "rejected by user" runner change is superseded by this approval.
+- Quota at 18:00: GPU 29.97 h of 30 h, TPU 20 h; refreshes 12-19 09:00 KST.
+- Private dataset `ronarkim/renat-pdmx-arr1` (arr1.npz, PDMX CC BY 4.0, no licence-conflict rows).
+- ARR-5 (PREREG-ARR5): the PC regression reproduces ARR-4 (3.0872/2.6566).
+  - Local smoke OK; exit code 0xC0000409 at Windows teardown after all outputs were written (Windows only, watch it).
+  - Kaggle smoke v1 failed with my bug (PC entry point ran first); v2 COMPLETE on T4.
+  - Full run `ronarkim/renat-arr5` pushed at 18:03. Retrieve it with an `output` job into results\kaggle\renat-arr5.
