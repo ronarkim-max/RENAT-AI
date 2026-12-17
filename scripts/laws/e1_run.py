@@ -26,6 +26,10 @@ def wishes(name):
         if name in ("final", "lapx_final") and not (E.OUTDIR / "FINAL-OPENED").exists():
             raise SystemExit("E1-final is sealed: create var/e1/FINAL-OPENED only at step 7 after the final config commit")
         return [tuple(k) for k in json.load(open(E.OUTDIR / "sets.json"))[name]]
+    if name == "dev_sub":  # dev iterations 1-2: fixed 24-combination subset of dev_new (LOG-E1 step 1)
+        import hashlib
+        D = [tuple(k) for k in json.load(open(E.OUTDIR / "sets.json"))["dev_new"]]
+        return sorted(D, key=lambda k: hashlib.sha256("|".join(k).encode()).hexdigest())[:24]
     if name == "unseen8":
         return [tuple(k) for k in json.load(open(E.ROOT / "var/inv4/sets7.json"))["test"]]
     if name == "strict30":
