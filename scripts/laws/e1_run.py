@@ -77,8 +77,33 @@ def oracle_traj(lib, combos):
     return out
 
 
+def mutation_wall(lib, want, rng, wall):
+    """mutation-wall reference: RENAT's mutation search from the 8 nearest memory laws, same wall clock (no sim cap)."""
+    from genesis import invent, law_task
+    laws, cats = E.C.memory_laws(I4.MEM); near = sorted(range(len(cats)), key=lambda i: -E.C.match(want, cats[i])); pool = [laws[i] for i in near[:8]]
+    saved = list(invent.GEN_OPS1); invent.GEN_OPS1[:] = law_task.ops_for(3); t0 = time.time(); sims = 0
+    try:
+        while time.time() - t0 < wall:
+            cand = invent.mutate(rng.choice(pool), rng)
+            if int(cand["n"]) != 2:
+                continue
+            sims += 1; r = invent.evaluate(cand)
+            if r is None:
+                continue
+            pool.append(cand)
+            if E.C.match(want, law_task.categories(r["desc"])) == 1.0:
+                return {"hit": True, "sims": sims, "s": time.time() - t0}
+    finally:
+        invent.GEN_OPS1[:] = saved
+    return {"hit": False, "sims": sims, "s": time.time() - t0}
+
+
 def run_one(arm, M, lib, want, rng, F, other):
-    if arm in ("A0", "A", "A-wall"):
+    if arm.startswith("mutation-wall"):
+        return mutation_wall(lib, want, rng, float(arm.split(":")[1]))
+    if arm.startswith("A-wall"):
+        return S.arm_A(M, lib, want, rng, grow=True, wall=float(arm.split(":")[1]))
+    if arm in ("A0", "A"):
         return S.arm_A(M, lib, want, rng, grow=arm != "A0", wall=other.get("wall"))
     base = arm.split("-")[0]
     if arm.endswith("noexec"):
@@ -97,10 +122,10 @@ def evaluate(setname, arms, tag, tseeds, nsearch, out, t1e=False):
         for ts in tseeds:
             cache = {}
             for arm in arms:
-                base = {"A-wall": "A", "B-noexec": "B", "C-noexec": "C", "C-shuf": "C", "C-oracle": "C"}.get(arm, arm)
-                if base not in cache:
+                base = {"B-noexec": "B", "C-noexec": "C", "C-shuf": "C", "C-oracle": "C"}.get(arm, "A" if arm.startswith("A-wall") else arm)
+                if base not in cache and not arm.startswith("mutation-wall"):
                     cache[base] = load(tag, base, ts, lib)
-                M = cache[base]
+                M = cache.get(base)
                 for ci, k in enumerate(W):
                     want = dict(zip(E.KEYS, k)); other = {"shuf": dict(zip(E.KEYS, W[(ci + 1) % len(W)])), "oracle": orc.get(k)}
                     for ss in range(nsearch):
@@ -108,8 +133,6 @@ def evaluate(setname, arms, tag, tseeds, nsearch, out, t1e=False):
                         if t1e:
                             o = S.arm_A(M, lib, want, rng, grow=base == "A", Ftool=F, t1e_k=10) if base in ("A0", "A") else S.arm_BC(base, M, lib, want, rng, Ftool=F, t1e_k=10)
                         else:
-                            if arm == "A-wall":
-                                other["wall"] = 5.0
                             o = run_one(arm, M, lib, want, rng, F, other)
                         f.write(json.dumps({"set": setname, "arm": arm, "tseed": ts, "combo": list(k), "sseed": ss, "t1e": t1e, **{x: (round(y, 3) if isinstance(y, float) else y) for x, y in o.items()}}) + "\n"); f.flush()
                 print(setname, ts, arm, flush=True)
