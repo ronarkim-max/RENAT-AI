@@ -1,0 +1,110 @@
+# Kaggle 무료 컴퓨트 실행·결과 회수 (초안, 미시험).
+# 트리거: 수동(workflow_dispatch) 또는 태그 kaggle-run-<이름> (커널 폴더 = kaggle_kernels/<이름>).
+# 필요한 시크릿: KAGGLE_API_TOKEN (GitHub Secrets). 값은 로그·파일·산출물에 남기지 않는다.
+# 규칙: 가속기가 막혀 있으면 재시도하지 않고 실패로 끝낸다. 로컬/CPU 스모크 통과 후에만 쓴다.
+name: kaggle-run
+
+on:
+  workflow_dispatch:
+    inputs:
+      kernel_dir:
+        description: kernel-metadata.json이 있는 폴더
+        required: true
+      kaggle_cli_version:
+        description: 고정할 kaggle 패키지 버전 (WSL2에서 확인한 값)
+        required: true
+  push:
+    tags:
+      - "kaggle-run-*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kaggle-run
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      KERNEL_DIR: ${{ github.event.inputs.kernel_dir }}
+      KAGGLE_CLI_VERSION: ${{ github.event.inputs.kaggle_cli_version }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 입력 확인 (태그 실행이면 커널 폴더를 태그에서 얻는다)
+        run: |
+          set +x
+          if [ "${GITHUB_EVENT_NAME}" = "push" ]; then
+            KERNEL_DIR="kaggle_kernels/${GITHUB_REF_NAME#kaggle-run-}"
+            echo "KERNEL_DIR=${KERNEL_DIR}" >> "$GITHUB_ENV"
+            test -f kaggle_kernels/requirements-kaggle.txt || { echo "태그 실행에는 kaggle_kernels/requirements-kaggle.txt(kaggle==버전)가 필요하다"; exit 1; }
+          fi
+          test -n "${KERNEL_DIR}" || { echo "kernel_dir 없음"; exit 1; }
+          test -f "${KERNEL_DIR}/kernel-metadata.json" || { echo "kernel-metadata.json 없음"; exit 1; }
+          test -n "${KAGGLE_API_TOKEN}" || { echo "시크릿 KAGGLE_API_TOKEN 미설정"; exit 1; }
+
+      - name: machine_shape 명시 확인
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          m = json.load(open(os.environ.get("KERNEL_DIR", "") + "/kernel-metadata.json"))
+          if not m.get("machine_shape"):
+              sys.exit("kernel-metadata.json에 machine_shape가 없다 (NvidiaTeslaT4 또는 TpuV5E8을 명시)")
+          print("machine_shape =", m["machine_shape"])
+          PY
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: kaggle CLI 설치 (버전 고정)
+        run: |
+          set +x
+          if [ -n "${KAGGLE_CLI_VERSION}" ]; then
+            python -m pip install "kaggle==${KAGGLE_CLI_VERSION}"
+          else
+            python -m pip install -r kaggle_kernels/requirements-kaggle.txt
+          fi
+
+      - name: 토큰 배치 (출력 금지, 권한 600)
+        run: |
+          set +x
+          umask 077
+          mkdir -p "$HOME/.kaggle"
+          printf '%s' "${KAGGLE_API_TOKEN}" > "$HOME/.kaggle/access_token"
+          chmod 600 "$HOME/.kaggle/access_token"
+
+      - name: 잔여 할당량 확인
+        run: kaggle quota
+
+      - name: 푸시 (재시도 없음)
+        run: kaggle kernels push -p "${KERNEL_DIR}"
+
+      - name: 완료까지 대기 (1분 간격, 상한은 job timeout)
+        run: |
+          SLUG=$(python3 -c "import json,os;print(json.load(open(os.environ['KERNEL_DIR']+'/kernel-metadata.json'))['id'])")
+          while true; do
+            OUT=$(kaggle kernels status "$SLUG" 2>&1) || true
+            echo "$OUT"
+            echo "$OUT" | grep -qiE 'complete' && break
+            echo "$OUT" | grep -qiE 'error|cancel|fail' && { echo "커널 실패"; exit 1; }
+            sleep 60
+          done
+          echo "SLUG=$SLUG" >> "$GITHUB_ENV"
+
+      - name: 결과만 회수
+        run: kaggle kernels output "$SLUG" -p kaggle_out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kaggle-out
+          path: kaggle_out
+          retention-days: 14
+
+      - name: 토큰 삭제
+        if: always()
+        run: rm -f "$HOME/.kaggle/access_token"
