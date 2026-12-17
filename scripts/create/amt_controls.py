@@ -16,7 +16,7 @@ def role_notes(R, sps, t0, t1):
             out.append((cur[0], t, cur[1])); cur = None
         if on and held and R["note"][s][0] > 0:
             cur = (t, int(round(R["note"][s][0])))
-    return [(a - t0, min(b, t1) - t0, p) for a, b, p in out if t0 <= a < t1]
+    return [(a - t0, min(b, t1, a + 4.0) - t0, p) for a, b, p in out if t0 <= a < t1]  # AMT max note duration is 10 s
 
 
 def write(tracks, path):
