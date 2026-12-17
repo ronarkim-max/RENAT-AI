@@ -89,7 +89,7 @@ kernels; no new dependency is planned.
 
 ### Recommendations (at most 2; directions stay E1, INT, ARR)
 1. **INT-3: test-time hindsight self-improvement on dev_new** (draft:
-   `research/genesis/int3-2026-12-17/PREREG-INT3-draft.md`).
+   `research/genesis/int3-2026-12-17/PREREG-INT3.md`).
    - Round 1 is shared by all arms. A per-world LoRA is then trained on the world's own executed and relabelled laws.
    - Primary: **TP ≥ P + 3 pp**, where P is pool lookup without learning. This separates internalisation from
      memory.

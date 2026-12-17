@@ -1,10 +1,10 @@
-"""INT-3 (research/genesis/int3-2026-12-17/PREREG-INT3-draft.md, DRAFT): test-time hindsight self-improvement on dev_new,
+"""INT-3 (research/genesis/int3-2026-12-17/PREREG-INT3.md, FINAL): test-time hindsight self-improvement on dev_new,
 one Kaggle T4, internet off. Derived from int1_kernel.py / int2_kernel.py (same execution, search, sampler and logging).
 Inputs:
   - private dataset ronarkim/renat-int1 (unchanged: genesis law simulator subset + Rust binary + INT-1 pairs, training combos, dev_new)
-  - INT-1's L0 adapter (lora0), from EITHER source (the kernel takes whichever is attached, preference in this order):
-      a) kernel output of ronarkim/renat-int1-full (smoke: renat-int1-smoke) via kernel_sources: .../int1/lora0/adapter_*
-      b) private dataset ronarkim/renat-int1-lora0: renat-int1-lora0.tar.gz (lora0/ + int1.json), or Kaggle's auto-extracted copy
+  - INT-1's L0 adapter (lora0), ONLY from the private dataset ronarkim/renat-int1-lora0: renat-int1-lora0.tar.gz
+    (lora0/adapter_config.json + lora0/adapter_model.safetensors; no int1.json), or Kaggle's auto-extracted copy of it.
+    No kernel_sources (runner unchanged). The safetensors sha256 must equal L0_SHA256.
   - private dataset ronarkim/renat-unsloth-wheels (27 pinned wheels, offline install as INT-2)
   - official model qwen-lm/qwen2.5/transformers/0.5b-instruct/1
 Protocol: worlds = search seeds 10-14; each world = 105 dev_new searches, budget 100 executions, chunks of 25, stop at the
@@ -37,6 +37,9 @@ LOOKUP_EXACT = 3       # pool laws whose achieved combination == target, re-exec
 LOOKUP_HAMMING1 = 0    # draft said 3; 0 because the simulator is deterministic (parity 1.0): re-executing a law measured at
                        # Hamming 1 can never hit, it only spends budget. Hamming-1 pool laws still enter TP's fit (relabelled).
 MIN_L0_VALID = 0.30    # prereg [FIX]: INT-1 L0 valid rate on dev_new below this -> round-1 pool too thin, do not run (full mode)
+INT1_L0_VALID = 0.636  # measured, fixed: INT-1 full, arm L0, valid rate on dev_new
+INT1_L0_VALID_SRC = "RESULTS-INT1.md (int1.json not uploaded)"
+L0_SHA256 = "0348446857150503e46dd23b9e5d7df370596859f134c45d3efe252dd4a6b20b"  # INT-1 L0 adapter_model.safetensors (dataset renat-int1-lora0)
 KEYS = ["pace", "regularity", "memory", "gain", "step", "drift"]
 TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 LOCAL = os.environ.get("INT3_LOCAL") == "1"
@@ -83,28 +86,25 @@ def setup():
 
 
 def find_adapter():
-    """-> (adapter dir, source tag, int1.json or None). Kernel output first, then the dataset fallback."""
+    """-> (adapter dir, source tag, candidates). Only the private dataset renat-int1-lora0 (tar, or Kaggle's extracted copy);
+    any lora0 under a kernel-output path is ignored (no kernel_sources are attached)."""
     cands = []
-    for p in sorted(glob.glob(str(INPUT / "**/lora0/adapter_config.json"), recursive=True)):
-        tag = "kernel_output" if any(k in p for k in ADAPTER_KERNELS) else "dataset_extracted"
-        cands.append((Path(p).parent, tag))
     for tg in sorted(glob.glob(str(INPUT / "**/renat-int1-lora0.tar.gz"), recursive=True)):
         d = WORK / "lora0_ds"
         with tarfile.open(tg) as t:
+            names = sorted(m.name for m in t.getmembers() if m.isfile())
+            assert names == ["lora0/adapter_config.json", "lora0/adapter_model.safetensors"], f"unexpected tar content {names}"
             t.extractall(d, filter="data")
-        for p in sorted(d.rglob("lora0/adapter_config.json")):
-            cands.append((p.parent, "dataset_tar"))
+        cands.append((d / "lora0", "dataset_tar"))
+    for p in sorted(glob.glob(str(INPUT / "**/lora0/adapter_config.json"), recursive=True)):
+        if not any(k in p for k in ADAPTER_KERNELS):
+            cands.append((Path(p).parent, "dataset_extracted"))
     if not cands:
-        return None, None, None, []
-    cands.sort(key=lambda c: {"kernel_output": 0, "dataset_tar": 1, "dataset_extracted": 2}[c[1]])
-    adir, tag = cands[0]
-    j = None  # INT-1 summary next to the adapter (kernel output: int1/int1.json; dataset: int1.json beside lora0/)
-    for q in (adir.parent / "int1.json", adir.parent.parent / "int1.json"):
-        if q.exists():
-            j = json.loads(q.read_text()); break
+        return None, None, []
     allc = [{"dir": str(c[0]), "source": c[1], "sha256": sha((c[0] / "adapter_model.safetensors").read_bytes())
              if (c[0] / "adapter_model.safetensors").exists() else None} for c in cands]
-    return adir, tag, j, allc
+    adir, tag = cands[0]
+    return adir, tag, allc
 
 
 def model_dir():
@@ -256,7 +256,10 @@ def load_adapter(model, adir):
     cfg = json.loads((adir / "adapter_config.json").read_text())
     assert cfg.get("r") == R and cfg.get("lora_alpha") == R and set(cfg.get("target_modules") or []) == set(TARGETS), \
         f"adapter config differs from INT-1 L0 settings: r {cfg.get('r')} alpha {cfg.get('lora_alpha')} targets {cfg.get('target_modules')}"
-    raw = (adir / "adapter_model.safetensors").read_bytes(); sd = load_file(str(adir / "adapter_model.safetensors"))
+    raw = (adir / "adapter_model.safetensors").read_bytes()
+    want = os.environ.get("INT3_DRY_EXPECT_SHA") if MODE == "dry" else L0_SHA256  # dry: the fake adapter's own sha, same check
+    assert sha(raw) == want, f"adapter sha256 {sha(raw)} != expected {want}"
+    sd = load_file(str(adir / "adapter_model.safetensors"))
     res = set_peft_model_state_dict(model, sd)
     miss = [k for k in getattr(res, "missing_keys", []) if "lora_" in k]; unexp = list(getattr(res, "unexpected_keys", []))
     assert not miss and not unexp, f"adapter keys mismatch: missing lora {miss[:3]} ({len(miss)}), unexpected {unexp[:3]} ({len(unexp)})"
@@ -336,21 +339,18 @@ def parent():
 
 
 def make_dry_adapter(tok_dir):
-    """Dry run only: a tiny-Qwen2 'L0' with random non-zero LoRA weights, laid out as INT-1's kernel output and as the dataset tar."""
+    """Dry run only: a tiny-Qwen2 'L0' with random non-zero LoRA weights, laid out as the dataset tar (lora0/ only, no int1.json)."""
     import torch
     tok, model, _ = load_model(tok_dir); g = torch.Generator().manual_seed(1)
     for n, p in model.named_parameters():
         if "lora_" in n:
             p.data = torch.randn(p.shape, generator=g) * 0.02
-    which = os.environ.get("INT3_DRY_ADAPTER", "kernel")
-    if which == "kernel":
-        d = INPUT / "renat-int1-full/int1"; model.save_pretrained(d / "lora0")
-        (d / "int1.json").write_text(json.dumps({"L0": {"valid_rate": 0.5}, "note": "dry fake"}))
-    else:
-        tmp = WORK / "dry_ds_src"; model.save_pretrained(tmp / "lora0"); (tmp / "int1.json").write_text(json.dumps({"L0": {"valid_rate": 0.5}, "note": "dry fake"}))
-        (INPUT / "renat-int1-lora0").mkdir(parents=True, exist_ok=True)
-        with tarfile.open(INPUT / "renat-int1-lora0/renat-int1-lora0.tar.gz", "w:gz") as t:
-            t.add(tmp / "lora0", arcname="lora0"); t.add(tmp / "int1.json", arcname="int1.json")
+    tmp = WORK / "dry_ds_src"; model.save_pretrained(tmp / "lora0")
+    os.environ["INT3_DRY_EXPECT_SHA"] = sha((tmp / "lora0/adapter_model.safetensors").read_bytes())
+    (INPUT / "renat-int1-lora0").mkdir(parents=True, exist_ok=True)
+    with tarfile.open(INPUT / "renat-int1-lora0/renat-int1-lora0.tar.gz", "w:gz") as t:  # same layout as the real dataset
+        for f in ("adapter_config.json", "adapter_model.safetensors"):
+            t.add(tmp / "lora0" / f, arcname=f"lora0/{f}")
     del model
 
 
@@ -396,13 +396,13 @@ def main():
     tok_dir = sorted(glob.glob("/mnt/user-data/uploads/renat-models/*/tokenizer.json"))[0].rsplit("/", 1)[0] if MODE == "dry" else None
     if MODE == "dry":
         make_dry_adapter(tok_dir)
-    adir, src, int1j, allc = find_adapter(); rep["adapter_candidates"] = allc
+    adir, src, allc = find_adapter(); rep["adapter_candidates"] = allc
     if adir is None:
-        rep["error"] = "INT-1 L0 adapter not found: attach kernel ronarkim/renat-int1-full (kernel_sources) or dataset ronarkim/renat-int1-lora0"
+        rep["error"] = "INT-1 L0 adapter not found: attach private dataset ronarkim/renat-int1-lora0"
         save(); log("ERROR", rep["error"]); sys.exit(2)
     rep["adapter_source"] = src
-    rep["int1_L0_valid_rate"] = (int1j or {}).get("L0", {}).get("valid_rate"); log("ADAPTER", src, adir, "INT-1 L0 valid rate", rep["int1_L0_valid_rate"])
-    if MODE == "full" and rep["int1_L0_valid_rate"] is not None and rep["int1_L0_valid_rate"] < MIN_L0_VALID:
+    rep["int1_L0_valid_rate"] = INT1_L0_VALID; rep["int1_L0_valid_rate_source"] = INT1_L0_VALID_SRC; log("ADAPTER", src, adir, "INT-1 L0 valid rate", rep["int1_L0_valid_rate"], "from", INT1_L0_VALID_SRC)
+    if MODE == "full" and rep["int1_L0_valid_rate"] < MIN_L0_VALID:
         rep["stopped"] = f"INT-1 L0 valid rate {rep['int1_L0_valid_rate']} < {MIN_L0_VALID}: round-1 pool too thin (prereg); not run"
         save(); log(rep["stopped"]); return
 

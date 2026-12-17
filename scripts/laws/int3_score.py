@@ -1,4 +1,4 @@
-"""INT-3 scorer (research/genesis/int3-2026-12-17/PREREG-INT3-draft.md). Same test as int1_score.py (imported, not copied):
+"""INT-3 scorer (research/genesis/int3-2026-12-17/PREREG-INT3.md). Same test as int1_score.py (imported, not copied):
 per-combination hit fraction, paired one-sided sign-flip, margin subtracted before flipping, 100,000 permutations,
 numpy default_rng(seed=0), p = (1 + #{T* >= T_obs}) / (1 + 100,000).
 
