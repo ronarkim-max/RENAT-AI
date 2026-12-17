@@ -108,3 +108,12 @@ python scripts/arr/feats6.py merge chunks/ arr6.npz               # leak rows ->
 python scripts/arr/feats6.py parity arr1.npz <pdmx_root> n=50     # must print 50/50 before the run
 python scripts/kaggle/build_arr6.py <out_dir> smoke|s|l            # kernel files only; push is a separate step
 ```
+
+## ARR-6L launch (12-18 08:30, user approval 08:13)
+- Private dataset ronarkim/renat-pdmx-arr6 uploaded:
+  - arr6.npz, sha256 fda79055…2fba, 33,764 licence-clean songs; token/PII scan 0;
+  - rhythm_centers.npy, sha256 e0f86fa8…bc9b, ARR-4 run4;
+  - README with the PDMX CC BY 4.0 attribution.
+- Kaggle smoke (renat-arr6-smoke) passed: FP32, 1 of 2 T4s, eval_names 405/359/286 matched, centres loaded.
+- ARR-6L full pushed as renat-arr6l, in its own Kaggle session, separate from INT-S. Estimated 3 h.
+- Quota before launch: 21.66 h remaining. INT-S needs ≤ 11.5 h and ARR-6L about 3 h.
