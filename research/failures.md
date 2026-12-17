@@ -163,3 +163,9 @@
   sanity check on real data before generating. Do not judge an absorbed model on outputs alone.
 - **Also:** the runner's cascade guard paused the queue after 3 fast failures. It was resumed by moving
   PAUSED-CASCADE to _to_delete/ (no delete).
+
+## F-051 (12-17) ARR-2: copy heads improve likelihood but not the return structure of samples
+- Test bits fell 10.7% and OOD bits 13%.
+- The sampled lag-4/8 self-similarity gap shrank only 3.5% / 9% (needed 50%).
+- **Rule:** structural properties of *generated* output must be targeted by the generation procedure, here a joint
+  bar-repeat decision or hierarchical planning. Likelihood gains do not imply them.
