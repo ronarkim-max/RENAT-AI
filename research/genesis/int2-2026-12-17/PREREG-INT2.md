@@ -1,6 +1,6 @@
-# PREREG INT-2 (DRAFT): SOAR's refinement operator for laws, Kaggle T4
+# PREREG INT-2: SOAR's refinement operator for laws, Kaggle T4
 
-**DRAFT.** Written 12-17 ~21:10 KST while INT-1 (`ronarkim/renat-int1-full`) was running, before any INT-1 or INT-2
+**FINAL 12-17 23:59 KST** (finalised after INT-1 NOT MET, F-055; before any INT-2 full number; only infrastructure smoke numbers seen). Drafted 12-17 ~21:10 KST while INT-1 (`ronarkim/renat-int1-full`) was running, before any INT-1 or INT-2
 number. Finalise after INT-1's result and before running; items marked [FIX] must be decided then. No tuning on dev_new.
 
 ## Why, and what is absorbed
@@ -51,10 +51,7 @@ number. Finalise after INT-1's result and before running; items marked [FIX] mus
   stays a valid reference on either path.
 - **The first INT-2 Kaggle run must be the smoke kernel `renat-int2-smoke`** (checks the offline install, Unsloth training
   on padded batches, the generation path and the sampler log). The full run starts only after the smoke passes.
-- [FIX] Expect about 2.6x INT-1's training tokens. Set the epochs or the refinement cap from INT-1's measured tokens/s
-  so the whole run fits in 11.5 h.
-
-## Protocol (same as INT-1 / E1 dev3)
+- DECIDED: epochs 2, all 16,751 refinement pairs and all 25,186 sampling pairs. About 7.1 M tokens per epoch at the smoke-measured 2,957 tok/s gives about 80 min of training. The whole run, with Unsloth generation about 5x faster than INT-1, is estimated at 2.5-3 T4-h, under the 11.5 h self-deadline.
 - dev_new: 105 combinations x 5 searches (seeds 0–4) x 100 executions. Every sample counts. A hit means all 6 attributes match.
 - **S**: sampling only, chunks of 25. This is INT-1's L0 protocol, run with the joint LoRA.
 - **SR**: the first chunk is sampled. Its sampling seed does not depend on the arm, so it is identical to S's first chunk.
