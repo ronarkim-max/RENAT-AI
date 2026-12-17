@@ -37,3 +37,10 @@ F-001(같은 프로세스 복구 한정)은 Genesis 편집 왕복 경로에 한�
   this data size.
 - **Next:** more licence-clean data (full PDMX, all time signatures) before more capacity.
 - **Record:** research/genesis/arr-2026-12-17/RESULTS-ARR5.md.
+
+## F-055 INT-1: an LLM writing whole laws from hindsight experience is 4× below E1 A (12-17)
+- **What failed:** Qwen2.5-0.5B with LoRA on 25,186 hindsight pairs scored 0.059 hits on dev_new; the bar was 0.279. E1 A scored 0.229. One SOAR-style self-improvement round on training prompts gave 0.053, so no gain.
+- **What worked:** all hits were new laws; retrieval of training laws scored 0. Two combinations were reached that no E1 arm ever reached.
+- **Cause (reading):** the syntax was learned (parse 0.95), but not the attribute-to-dynamics mapping. Relabelling only onto training combinations adds no new pairings.
+- **Next:** INT-3 (test-time hindsight on target worlds) and INT-2 (refinement); hybrid with E1's reranker as a candidate.
+- **Record:** research/genesis/int1-2026-12-17/RESULTS-INT1.md.
