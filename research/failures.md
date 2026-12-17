@@ -28,3 +28,12 @@ F-001(같은 프로세스 복구 한정)은 Genesis 편집 왕복 경로에 한�
 | F-G2-03 | 작업 실수 | 코퍼스 빌드 재시작 직후 출력 폴더를 지워 경합 발생 | 작업 중지 후 깨끗이 재실행, 결과 검증 |
 | F-G2-04 | 내보내기 순서 버그 | 큐레이션 0건일 때 빈 train.jsonl을 먼저 쓰고 거부 | 거부를 먼저 수행 |
 | F-G2-05 | 데이터 접근 | MoMA CC0 데이터가 Git LFS라 이 환경에서 미수신, Hugging Face 접근 불가 | PC에서 git lfs / 승인 다운로드 |
+
+## F-054 ARR-5: 15× capacity on Kaggle T4 is worse than ARR-4 (12-17)
+- **What failed:** 7.2 M-parameter ARR-4 trained 30 epochs with val-epoch selection. Test 3.123 and OOD 2.667 vs
+  ARR-4's 3.087 and 2.657. The prereg needed ≥ 2% better; 0 of 3 seeds passed. T3 repetition and copy criteria
+  still held.
+- **Cause (from the val curve):** overfitting after epoch 4–5 on 7,088 songs. Capacity is not the bottleneck at
+  this data size.
+- **Next:** more licence-clean data (full PDMX, all time signatures) before more capacity.
+- **Record:** research/genesis/arr-2026-12-17/RESULTS-ARR5.md.
