@@ -111,3 +111,9 @@ kernels; no new dependency is planned.
    - **Cost estimate:** about 0.5 CPU-h of Lenia generation inside the kernel plus about 3 T4-h.
    - **Risk:** the LoRA may not share anything between ODE text and Lenia text. The M arm makes that a clean
      negative.
+
+## G. 12-18 pointer: after INT-1/INT-2/E1 misses
+- Full survey, Codex status and paths: [EXTERNAL-ALTERNATIVES.md](../analysis-2026-12-18/EXTERNAL-ALTERNATIVES.md). Research only; nothing started.
+- Key external evidence: hybrids beat either part. [HySynth](https://arxiv.org/abs/2405.15880): 58% vs unguided 40% vs LLM alone 6%. [PTB-Search](https://www.alphaxiv.org/abs/2607.04108.md): 73.2% vs 49.2%. Both use the LLM as a vocabulary/prior for search, not as the generator.
+- New f-terms: residual fit + sparse distillation ([UDE](https://arxiv.org/pdf/2001.04385), PySR Apache-2.0). Library reuse must be audited ([Library Learning Doesn't](https://arxiv.org/html/2410.20274v1)).
+- Proposed CPU-only paths for design review: P1 INT as A's vocabulary/prior; P2 near-miss constant fit → new-term distillation; P3 proposer portfolio inside A. New surrogate F and latent search are left to Codex.
