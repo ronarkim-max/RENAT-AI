@@ -1,6 +1,6 @@
-# PREREG INT-S (DRAFT): scale vs internalised experience, Kaggle T4
+# PREREG INT-S: scale vs internalised experience, Kaggle T4
 
-**DRAFT.** Written 12-17 ~21:30 KST while INT-1 (`ronarkim/renat-int1-full`) was running, before any INT-1 full or
+**FINAL 12-18 06:50 KST**, finalised after INT-1 (NOT MET, L0 0.059, F-055) and INT-2 (F-056), before any INT-S number. Drafted 12-17 ~21:30 KST while INT-1 (`ronarkim/renat-int1-full`) was running, before any INT-1 full or
 INT-S number. **Finalise after INT-1's result and before running.** Items marked [FIX] are decided then (and the
 smoke-based rule below). No tuning on dev_new hits.
 
@@ -71,7 +71,7 @@ free compute.
 - **Full:** ≤ 11.5 T4-h out of the shared weekly quota. Check `kaggle quota` first.
 
 ## Smoke-based rule (format only, decided now)
-- HF `repetition_penalty` (0.5B config, expected 1.1 [to verify in gen05]) penalises every token in the prompt.
+- HF `repetition_penalty` (0.5B config: confirmed 1.1, with top_k 20, from generation_config.json sha256 e558847a… in the INT-2 SAMPLER log) penalises every token in the prompt.
   - With 16 in-context laws this penalises the law alphabet itself (digits, parentheses, operator names). That is a
     confound against FS-k that L0's ~30-token prompt does not have.
 - Smoke runs FS-k-nopen (penalty 1.0) as a diagnostic.
@@ -119,3 +119,8 @@ free compute.
   - Checkpoints written.
   - The `compare` path was exercised on synthetic rows.
   - The embedded-source import was checked from the built kernel (same sha256).
+
+## Finalisation note (12-18 06:50)
+- The primary, the smoke rule and the arms are unchanged from the draft (commit 23b0caf).
+- INT-1 L0 rows for the comparison: `var/int1/full/rows.jsonl` (L0, sseeds 0-4).
+- Quota before smoke: about 24 T4-h remaining (kaggle quota, 12-18 06:50).
