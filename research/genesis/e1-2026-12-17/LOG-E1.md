@@ -30,3 +30,21 @@
 - The dev budget (≤ 4.5 h for 3 iterations) cannot cover 113 dev combinations × 5 seeds × 8 arms each time.
   Iterations 1 and 2 therefore use unseen-8 plus a fixed 24-combination subset of dev_new: the first 24 by SHA-256
   of the combination key. Iteration 3, which feeds the power estimate, uses all 105 dev_new combinations.
+
+## Step 2: training data (11:00–11:30)
+- 400,000 simulations in 1,524 s (cap 1 h). 101,243 valid trajectories kept (depth 1–2, every step executed).
+  56,395 were dropped whole because a measured combination was excluded; about 25% of all combinations are
+  is_eval_combo.
+- Invalid attempts are kept as validity-only rows for F.
+- Replay audit: 1,000 rows, **0 mismatches**.
+
+## Step 3: shared surrogate F (frozen)
+- 76,554 parameters; 9 s training on 332,898 executed compositions (20k validation).
+- Validation results:
+  - validity accuracy 0.722;
+  - normalised descriptor MSE 0.428;
+  - per-key category agreement of predicted vs true descriptor: pace 0.73, regularity 0.69, memory 0.75, gain 0.56,
+    step 0.61, drift 0.70;
+  - **all-6 exact 0.17**.
+- **Consequence (prereg §7, "F 오차 큼"):** F is a weak stand-in for execution. T1E and the noexec controls are read
+  as "limited by surrogate quality", and the H-X effect will partly measure F's error.

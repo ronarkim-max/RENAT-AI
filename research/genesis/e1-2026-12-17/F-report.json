@@ -1,0 +1,17 @@
+{
+ "rows": 332898,
+ "val": 20000,
+ "desc_mse_norm": 0.427846759557724,
+ "valid_acc": 0.7215499877929688,
+ "cat6_exact": 0.17416912074042912,
+ "per_key_acc": {
+  "pace": 0.726,
+  "regularity": 0.688,
+  "memory": 0.745,
+  "gain": 0.564,
+  "step": 0.611,
+  "drift": 0.701
+ },
+ "train_s": 9,
+ "params": 76554
+}

@@ -1,0 +1,7 @@
+{
+ "sims": 400000,
+ "trajectories_kept": 101243,
+ "dropped_excluded": 56395,
+ "seconds": 1524,
+ "seed": 22017
+}
