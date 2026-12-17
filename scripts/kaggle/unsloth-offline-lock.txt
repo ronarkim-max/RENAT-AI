@@ -1,0 +1,124 @@
+# unsloth-offline-lock.txt: pinned wheel set for Unsloth LoRA on an internet-OFF Kaggle kernel.
+# Purpose: reproduce the ACCEL-1 Unsloth install (scripts/kaggle/accel_smoke.py) without internet, from a private
+#   Kaggle Dataset holding exactly these 27 wheels (NOT uploaded yet: upload waits for the user's approval).
+# Target image: Kaggle GPU image, CPython 3.13, torch 2.11.0+cu130, torchvision 0.26.0+cu130, triton 3.6.0,
+#   datasets 4.8.5, huggingface_hub 1.33.0. torch / torchvision / triton / CUDA wheels are deliberately NOT here.
+# Total: 27 wheels, 127.4 MB (127398548 bytes). sha256 below is of each .whl file as downloaded from PyPI.
+#
+# Offline install (in the kernel; the Dataset dir is mounted read-only under /kaggle/input/<slug>):
+#   pip install --no-index --find-links /kaggle/input/<slug> --no-deps --require-hashes -r unsloth-offline-lock.txt
+#   (--no-deps: install on top of the image without letting pip touch torch; --require-hashes is implied by the
+#    hashes but stated for clarity. Verified locally with --dry-run, see "Checks" below.)
+#
+# Version decisions (vs the ACCEL-1 fallback):
+#   * datasets is NOT in the lock: the image's datasets 4.8.5 satisfies unsloth (<5, !=4.4.*, !=4.5.0) AND
+#     trl 1.19.0 (>=4.7.0). That removes the datasets 4.3.0 / trl 1.19.0 conflict. ACCEL-1 ran with 4.3.0
+#     (--no-deps); the lock instead keeps 4.8.5, so this is a (small) deviation from the measured run.
+#   * transformers 5.18.0 (unsloth / unsloth_zoo cap <=5.18.0), peft 0.22.0, accelerate 1.16.0: same as ACCEL-1 COMMON.
+#   * Previously unpinned fallback packages are now pinned (cut_cross_entropy, tyro, hf_transfer, msgspec, einops,
+#     sentencepiece, typer 0.28.0 (<0.29), structlog, json5, nest-asyncio, diffusers) plus their deps that the image
+#     may lack: docstring_parser, typeguard (tyro), shellingham, annotated-doc (typer), certifi>=2026.10.19
+#     (unsloth / unsloth_zoo floor), wheel>=0.42 (unsloth), importlib_metadata + zipp (diffusers).
+#   * torchao 0.15.0 kept as measured in ACCEL-1 (its C++ ops target an older torch and may be skipped with a warning
+#     on torch 2.11; the Python path is what Unsloth used). bitsandbytes 0.51.0: py3-none manylinux_2_24_x86_64,
+#     ships libbitsandbytes_cuda130.so and loads via ctypes, so no torch-ABI coupling: compatible.
+#   * xformers EXCLUDED (optional): 0.0.36 is a pure-Python shim needing `mslk` (PyPI has only a 0.0.0 placeholder),
+#     0.0.35's compiled wheel is built against another torch ABI. Unsloth falls back to PyTorch SDPA; ACCEL-1's
+#     2.93x was measured without xformers.
+#
+# Base model: needs NO upload. Use the official Kaggle model qwen-lm/qwen2.5/transformers/0.5b-instruct/1 via
+#   kernel-metadata model_sources (public, read-only).
+#
+# Checks done (sandbox, 2026-12-17): pip resolver dry-run of the full set with torch/torchvision/triton pinned to the
+#   image versions succeeded (no conflicts); `pip install --dry-run --no-index --find-links <wheels> --no-deps
+#   --require-hashes -r this file` succeeded; a Requires-Dist pass (markers for cp313 linux x86_64) found 0 unmet
+#   requirements against lock + image list, with xformers excluded by decision and these assumed present in the image
+#   (deps of the image's transformers / datasets / huggingface_hub / torchvision / peft, or imported by ACCEL-1):
+#   numpy packaging pyyaml regex tokenizers safetensors tqdm filelock requests jinja2 pandas pyarrow click psutil
+#   pillow rich typing_extensions protobuf pydantic. Not checked: an actual offline run on Kaggle.
+
+accelerate==1.16.0 \
+    --hash=sha256:180885b6d7b05a19dc2dd6f722c5ce930f615e81e9e5f79d3ca910ddb9e6859e
+annotated-doc==0.0.7 \
+    --hash=sha256:6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6
+bitsandbytes==0.51.0 \
+    --hash=sha256:9ba3e1fdb5744408447501cdd47f65a348fe32701f4e93dc15e4896bff678fe4
+certifi==2026.11.20 \
+    --hash=sha256:7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f
+cut-cross-entropy==25.1.1 \
+    --hash=sha256:e46f26d348f6a67927d17e65c5a212e795be13dcad5b10a77a200d6b8102d9d1
+diffusers==0.43.0 \
+    --hash=sha256:8afb8ff1b09d693854de0412d8bdc94fc9e6e6e4efefb2386c616f64a4dc9ac6
+docstring_parser==0.18.0 \
+    --hash=sha256:b3fcbed555c47d8479be0796ef7e19c2670d428d72e96da63f3a40122860374b
+einops==0.8.2 \
+    --hash=sha256:54058201ac7087911181bfec4af6091bb59380360f069276601256a76af08193
+hf_transfer==0.1.9 \
+    --hash=sha256:cdca9bfb89e6f8f281890cc61a8aff2d3cecaff7e1a4d275574d96ca70098557
+importlib_metadata==9.0.0 \
+    --hash=sha256:2d21d1cc5a017bd0559e36150c21c830ab1dc304dedd1b7ea85d20f45ef3edd7
+json5==0.17.3 \
+    --hash=sha256:2c8b22a893c35cd6a3c5ccbf1dd1c7d02c25dc1b5897fea658f9bf08c2e05f9a
+msgspec==0.23.0 \
+    --hash=sha256:35bfe3b61fbb966610c4071c02a27ea8c81ace0effce2aa67acc3ea03b93559b
+nest-asyncio==1.6.0 \
+    --hash=sha256:87af6efd6b5e897c81050477ef65c62e2b2f35d51703cae01aff2905b1852e1c
+peft==0.22.0 \
+    --hash=sha256:397f09710e3e1b6ad730211468839aa271732b51a50e99d4f44f2a6e8d9a9f0b
+sentencepiece==0.2.3 \
+    --hash=sha256:4d82f2a0f704f5d0cf027bc8cc5ad49e23c11a9cc0b5bd08ca51985917963bf5
+shellingham==1.5.4 \
+    --hash=sha256:7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686
+structlog==26.1.0 \
+    --hash=sha256:e081a26d6c373e6d201eca24eede26d8ffab07f88f477822e679183428d3d91e
+torchao==0.15.0 \
+    --hash=sha256:1cbe813201314ba6329a650a76944502f3e8ec4b1b44523f3f48676810d8d1f6
+transformers==5.18.0 \
+    --hash=sha256:d79e5a515a572ee3deb33eb0d578be47d91e70c75d54cf21bf6eede6edef14a9
+trl==1.19.0 \
+    --hash=sha256:2c6c8d8c5a046a0026a8db7448f2542130bbaf5fe3d08977d082ba0c7eb318ae
+typeguard==4.7.0 \
+    --hash=sha256:18464521f97ed12123218be0feaa0ede5ec4e55c09ee30ebe3ada7b2266d5674
+typer==0.28.0 \
+    --hash=sha256:afd18929180b706c5e9a239f53c3c8136903553c0c2d460598bbaa924191d4ab
+tyro==1.0.17 \
+    --hash=sha256:89bbe5b4907965cac4077d2a1c3eaa3648afe177e214c57e490906d0ffef84c1
+unsloth==2026.12.9 \
+    --hash=sha256:cc65aa683de82f4d412374af69188bbdf89609cb687168b458a320dbd709cdf8
+unsloth_zoo==2026.12.7 \
+    --hash=sha256:b66ad6118c78bf7186e97861b6a3bd37677368c1cce77c5137b606ddebf74b5b
+wheel==0.48.0 \
+    --hash=sha256:3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab
+zipp==4.1.2 \
+    --hash=sha256:b30cb6cd253122169c47de245ca24a86bac2a5d3802ba15bf7ba6414eb9e144d
+
+# Per-package license (from wheel METADATA License-Expression / License / classifiers, else the bundled LICENSE file):
+#   accelerate==1.16.0  Apache-2.0  [accelerate-1.16.0-py3-none-any.whl, 0.39 MB]
+#   annotated-doc==0.0.7  MIT  [annotated_doc-0.0.7-py3-none-any.whl, 0.01 MB]
+#   bitsandbytes==0.51.0  MIT  [bitsandbytes-0.51.0-py3-none-manylinux_2_24_x86_64.whl, 50.23 MB]
+#   certifi==2026.11.20  MPL-2.0  [certifi-2026.11.20-py3-none-any.whl, 0.13 MB]
+#   cut-cross-entropy==25.1.1  Apple Sample Code License (permissive; keep notice; from dist-info/LICENSE)  [cut_cross_entropy-25.1.1-py3-none-any.whl, 0.02 MB]
+#   diffusers==0.43.0  Apache-2.0  [diffusers-0.43.0-py3-none-any.whl, 6.52 MB]
+#   docstring_parser==0.18.0  MIT  [docstring_parser-0.18.0-py3-none-any.whl, 0.02 MB]
+#   einops==0.8.2  MIT  [einops-0.8.2-py3-none-any.whl, 0.07 MB]
+#   hf_transfer==0.1.9  Apache-2.0 (dist-info/licenses/LICENSE)  [hf_transfer-0.1.9-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl, 3.55 MB]
+#   importlib_metadata==9.0.0  Apache-2.0  [importlib_metadata-9.0.0-py3-none-any.whl, 0.03 MB]
+#   json5==0.17.3  Apache-2.0  [json5-0.17.3-py3-none-any.whl, 0.03 MB]
+#   msgspec==0.23.0  BSD-3-Clause  [msgspec-0.23.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl, 0.24 MB]
+#   nest-asyncio==1.6.0  BSD-2-Clause (metadata: BSD)  [nest_asyncio-1.6.0-py3-none-any.whl, 0.01 MB]
+#   peft==0.22.0  Apache-2.0  [peft-0.22.0-py3-none-any.whl, 0.89 MB]
+#   sentencepiece==0.2.3  Apache-2.0  [sentencepiece-0.2.3-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl, 1.72 MB]
+#   shellingham==1.5.4  ISC  [shellingham-1.5.4-py2.py3-none-any.whl, 0.01 MB]
+#   structlog==26.1.0  MIT OR Apache-2.0  [structlog-26.1.0-py3-none-any.whl, 0.07 MB]
+#   torchao==0.15.0  BSD-3-Clause (dist-info/licenses/LICENSE, Meta)  [torchao-0.15.0-cp310-abi3-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl, 7.16 MB]
+#   transformers==5.18.0  Apache-2.0  [transformers-5.18.0-py3-none-any.whl, 12.58 MB]
+#   trl==1.19.0  Apache-2.0  [trl-1.19.0-py3-none-any.whl, 1.21 MB]
+#   typeguard==4.7.0  MIT  [typeguard-4.7.0-py3-none-any.whl, 0.04 MB]
+#   typer==0.28.0  MIT  [typer-0.28.0-py3-none-any.whl, 0.12 MB]
+#   tyro==1.0.17  MIT  [tyro-1.0.17-py3-none-any.whl, 0.22 MB]
+#   unsloth==2026.12.9  Apache-2.0  [unsloth-2026.12.9-py3-none-any.whl, 37.82 MB]
+#   unsloth_zoo==2026.12.7  LGPL-3.0-or-later  [unsloth_zoo-2026.12.7-py3-none-any.whl, 4.28 MB]
+#   wheel==0.48.0  MIT  [wheel-0.48.0-py3-none-any.whl, 0.03 MB]
+#   zipp==4.1.2  MIT  [zipp-4.1.2-py3-none-any.whl, 0.01 MB]
+# Copyleft note: unsloth_zoo is LGPL-3.0-or-later and certifi is MPL-2.0 (weak copyleft); both are shipped
+#   unmodified as PyPI wheels in a private Dataset, so no extra obligation arises. All others are permissive.
