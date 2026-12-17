@@ -1005,3 +1005,18 @@
   - An auto-mode block stopped a subagent from editing the allowlist on its own; allowlist changes go through the user.
 - **E1 final:** resumes by skipping finished keys. It only progresses while a session is active (the sandbox background is stopped after a reply). Rows 10,889 at 21:24.
 - **Rules:** HARDWARE.md (quota-based T4 budget, at most 3 directions, PC RAM rules, logs of hours/precision/cards).
+
+### 11-zw, 12-18 06:55 KST: Ralph loop active (user 06:40, runs until the user stops it)
+- **Results:**
+  - INT-1 NOT MET (F-055). L0 0.059 vs bar 0.279 and E1 A 0.229. All hits are new laws; 2 combinations reached that no E1 arm reached.
+  - INT-2 NOT MET (F-056). SR 0.080 vs S 0.051 (+2.9 pp < +5 pp; margin-0 p = 0.012, descriptive). 8 new combinations reached.
+  - The INT-2 final prereg text was committed after the result; disclosed in RESULTS-INT2.
+- **User decisions 06:38:**
+  - renat-int1, renat-int2 and renat-pdmx-arr1 are kept. File lists and sha256 reported; no locked material, held items, tokens or personal data.
+  - Runner Check-KernelDir stays unchanged.
+  - INT-3 may upload INT-1's adapter files only, as private dataset renat-int1-lora0, after the file list and sha256 have been reported and the user confirms.
+  - INT-3 results must state how the targets were exposed, and are not a same-condition comparison with E1 A.
+- **Running:**
+  - INT-S smoke (3B few-shot, renat-ints-smoke) since 06:52. Prereg final at commit f8…, see git log.
+  - E1 final resumed 06:38 after the pause; it skips finished keys.
+- **Queue:** INT-3 (waiting for the user's upload confirmation) → INT-S full → INT-XL → ARR-6 (after E1; the arr6 upload needs approval).
