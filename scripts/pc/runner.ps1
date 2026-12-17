@@ -231,6 +231,7 @@ function Job-PyScript($a) {
 # machine_shape; datasets are created private (never --public) from .\kaggle\datasets\<name> with an open licence.
 $KaggleUser = "ronarkim"
 $KaggleShapes = @("NvidiaTeslaT4", "TpuV5E8")
+$KaggleModelOwners = @("qwen-lm")
 $KaggleLicences = @("CC-BY-4.0", "CC0-1.0", "CC-BY-SA-4.0", "Apache 2.0", "MIT")
 function To-WslPath($p) { $f = [IO.Path]::GetFullPath($p); if ($f -notmatch '^([A-Za-z]):\\(.*)$') { throw "not a drive path: $f" }; return "/mnt/$($Matches[1].ToLower())/$($Matches[2] -replace '\\','/')" }
 function Kaggle-Dir($kind, $name) {
@@ -246,7 +247,9 @@ function Check-KernelDir($d) {
   $netOk = "$($m.id)" -eq "$KaggleUser/renat-accel-smoke"
   if (-not $netOk -and "$($m.enable_internet)" -ne "False" -and "$($m.enable_internet)" -ne "false") { throw "kernel must have internet off (enable_internet false)" }
   if ($KaggleShapes -notcontains "$($m.machine_shape)") { throw "machine_shape must be one of $($KaggleShapes -join ', '): '$($m.machine_shape)'" }
-  foreach ($k in @("competition_sources", "kernel_sources", "model_sources")) { if (@($m.$k | Where-Object { $_ }).Count -gt 0) { throw "$k must be empty" } }
+  foreach ($k in @("competition_sources", "kernel_sources")) { if (@($m.$k | Where-Object { $_ }).Count -gt 0) { throw "$k must be empty" } }
+  # model_sources: only official publishers' public models (pinned version in the handle), attached on Kaggle's side
+  foreach ($s in @($m.model_sources | Where-Object { $_ })) { if ("$s" -notmatch "^($($KaggleModelOwners -join '|'))/[A-Za-z0-9\.\-]+/[A-Za-z]+/[A-Za-z0-9\.\-]+/[0-9]+$") { throw "model source not allowed (official owner + pinned version only): $s" } }
   foreach ($s in @($m.dataset_sources | Where-Object { $_ })) { if ("$s" -notmatch "^$KaggleUser/[a-z0-9\-]+$") { throw "only own private datasets allowed: $s" } }
   $code = "$($m.code_file)"; if ($code -notmatch '^[A-Za-z0-9_\-]+\.(py|ipynb)$') { throw "bad code_file: $code" }
   foreach ($f in (Get-ChildItem $d -File)) { if (@("kernel-metadata.json", $code, "README.md") -notcontains $f.Name) { throw "unexpected file in kernel dir: $($f.Name)" } }
@@ -284,6 +287,10 @@ function Job-Kaggle($a) {
     $d = Kaggle-Dir "datasets" $a.name; $meta = Check-DatasetDir $d; if ("$($a.message)" -notmatch '^[A-Za-z0-9 _\-\.,]{1,120}$') { throw "bad message" }
     $kargs = @("datasets", "version", "-p", (To-WslPath $d), "-m", "`"$($a.message)`""); $timeout = 3600
   }
+  # read-only discovery of official public models on Kaggle (to attach as model_sources, no download through us)
+  elseif ($op -eq "models_help") { $sub = "$($a.sub)"; if ($sub -notmatch '^(|variations|instances|variations versions|instances versions)$') { throw "bad sub" }; $kargs = @("models") + @($sub -split ' ' | Where-Object { $_ }) + @("--help") }
+  elseif ($op -eq "models_list") { if ("$($a.search)" -notmatch '^[A-Za-z0-9\.\-]{1,40}$' -or "$($a.owner)" -notmatch '^[a-z0-9\-]{2,40}$') { throw "bad search/owner" }; $kargs = @("models", "list", "-s", "$($a.search)", "--owner", "$($a.owner)") }
+  elseif ($op -eq "models_variations") { if ("$($a.model)" -notmatch '^[a-z0-9\-]+/[A-Za-z0-9\.\-]+$') { throw "bad model" }; $kargs = @("models", "variations", "list", "$($a.model)") }
   elseif ($op -eq "dataset_status") { if ("$($a.slug)" -notmatch $slugRe) { throw "bad slug" }; $kargs = @("datasets", "status", "$($a.slug)") }
   else { throw "kaggle op not allowed: $op" }
   $outF = Join-Path $Res "$($a.id).stdout.txt"; $errF = Join-Path $Res "$($a.id).stderr.txt"
