@@ -110,9 +110,9 @@ DRIVES = {"const": lambda t: np.full_like(t, 0.5), "ramp": lambda t: np.clip(t /
 
 def simulate(law, u):
     s = np.full(law["n"], 0.1) + 0.01 * np.arange(law["n"])
-    y = np.empty(N)
+    y = np.empty(len(u))  # stability uses LONG times the descriptor horizon
     with np.errstate(all="ignore"):
-        for k in range(N):
+        for k in range(len(u)):
             d = np.array([ev(fi, s, u[k]) for fi in law["f"]], float) * law["scale"]
             s = s + DT * d
             if not np.all(np.isfinite(s)) or np.max(np.abs(s)) > 1e6:

@@ -1,0 +1,68 @@
+{
+  "nominal_10": {
+    "shared_seed_effect": false,
+    "latent_shift": 0.1,
+    "mean_A": 0.25101084617635794,
+    "mean_B": 0.3606584494453083,
+    "effective_delta_pp": 10.964760326895034,
+    "observed_delta_pp": 10.976432748538013,
+    "rejection_fraction": 0.998,
+    "replications": 2000,
+    "permutations": 2000
+  },
+  "nominal_zero": {
+    "shared_seed_effect": false,
+    "latent_shift": 0.0,
+    "mean_A": 0.25101084617635794,
+    "mean_B": 0.30107909211266626,
+    "effective_delta_pp": 5.00682459363083,
+    "observed_delta_pp": 5.02421052631579,
+    "rejection_fraction": 0.6475,
+    "replications": 2000,
+    "permutations": 2000
+  },
+  "calibrated_10": {
+    "shared_seed_effect": false,
+    "latent_shift": 0.08391629968029873,
+    "mean_A": 0.25101084617635794,
+    "mean_B": 0.350597304146835,
+    "effective_delta_pp": 9.958645797047707,
+    "observed_delta_pp": 9.982894736842105,
+    "rejection_fraction": 0.9915,
+    "replications": 2000,
+    "permutations": 2000
+  },
+  "calibrated_zero": {
+    "shared_seed_effect": false,
+    "latent_shift": -0.09759200006272144,
+    "mean_A": 0.25101084617635794,
+    "mean_B": 0.25039838061451514,
+    "effective_delta_pp": -0.0612465561842784,
+    "observed_delta_pp": -0.05491228070175438,
+    "rejection_fraction": 0.026,
+    "replications": 2000,
+    "permutations": 2000
+  },
+  "shared_10": {
+    "shared_seed_effect": true,
+    "latent_shift": 0.08154349984398068,
+    "mean_A": 0.2512413824884571,
+    "mean_B": 0.34840904833417985,
+    "effective_delta_pp": 9.716766584572273,
+    "observed_delta_pp": 9.734269005847954,
+    "rejection_fraction": 0.81,
+    "replications": 2000,
+    "permutations": 2000
+  },
+  "shared_zero": {
+    "shared_seed_effect": true,
+    "latent_shift": -0.09997319840264776,
+    "mean_A": 0.2512413824884571,
+    "mean_B": 0.2485728083808137,
+    "effective_delta_pp": -0.2668574107643486,
+    "observed_delta_pp": -0.2899122807017544,
+    "rejection_fraction": 0.2385,
+    "replications": 2000,
+    "permutations": 2000
+  }
+}

@@ -1,0 +1,1522 @@
+{
+ "initial": {
+  "partner": {
+   "finite": true,
+   "alive": true,
+   "steer": 0.19771875693056962,
+   "passthrough": true,
+   "desc_ok": true,
+   "stable_long": true,
+   "stage": "passthrough",
+   "accept": false,
+   "traces": {
+    "const": "289618e56e57c5c099ee9dad34aefec014047589e860261806076760cea80581",
+    "ramp": "e82cbc92b3413129df60f484f91b0d54099a2750fef30fd495aa5d36c677f909",
+    "step": "ecd783cacd21d150e4137d25c74a01084419224cfe824f5638dc5b148a958104",
+    "sine": "fe71098a24bebcdb8d46127aed7a751648674ba6ac2d14b35b9f33fb610eda78"
+   }
+  },
+  "examples": [
+   {
+    "expr": [
+     "u"
+    ],
+    "other": [
+     "neg",
+     [
+      "u"
+     ]
+    ],
+    "quarter_distance": 0.48983732480741826,
+    "parents": [
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.17241297739491213,
+      "passthrough": true,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "passthrough",
+      "accept": false,
+      "traces": {
+       "const": "0d5f4d2e5c8191f4f5b2e71196a9885ccc593a87735fb9184f6d3a0459a82814",
+       "ramp": "3863f2c124d58ec6f06f9d03ea73d21279e84737cca2393ac3922e3c1645cc78",
+       "step": "01ff207edcc5ad01c802472c53024d14e953c0f3976d0fe1f77adb1f27c3579c",
+       "sine": "dd78000adb2e7358a6d0668633b97690d8f1b30ff59ebaf11e3d962bbe16f60e"
+      }
+     },
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.17241297739491213,
+      "passthrough": true,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "passthrough",
+      "accept": false,
+      "traces": {
+       "const": "0d5f4d2e5c8191f4f5b2e71196a9885ccc593a87735fb9184f6d3a0459a82814",
+       "ramp": "3863f2c124d58ec6f06f9d03ea73d21279e84737cca2393ac3922e3c1645cc78",
+       "step": "01ff207edcc5ad01c802472c53024d14e953c0f3976d0fe1f77adb1f27c3579c",
+       "sine": "dd78000adb2e7358a6d0668633b97690d8f1b30ff59ebaf11e3d962bbe16f60e"
+      }
+     }
+    ],
+    "children": [
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.20005244134479375,
+      "passthrough": true,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "passthrough",
+      "accept": false,
+      "traces": {
+       "const": "9acfbc999dea830bc584d565b7a74cdf70bd001fc2083b0dfd9fb109248cc0be",
+       "ramp": "f49a4e31bf653a67621c530d1799cf0479b638fc607a572c6a80b3532d6d2c3e",
+       "step": "a85cdf5474b03701027bfc032a6ff1870e999e6780f43ff4b030ac8aa7836f7c",
+       "sine": "0ee7a629dc5d5eb40895c7836d9bb64a65f2585c577a4f38a293a075fe3ed909"
+      }
+     },
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.19140525025543903,
+      "passthrough": true,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "passthrough",
+      "accept": false,
+      "traces": {
+       "const": "c0f9bd019827c336cd70165e87ae1eb814b3d3f5fe92d6a769c7bbffe782c20b",
+       "ramp": "61f8f5319d866d1ceddada7eae8cfc1bd332e6d17a4f0326dbeffb2ca093c20b",
+       "step": "5316b2e0301047f8c14d54494c888b5feec7e0e621474dc030a546e483a208fd",
+       "sine": "c9fb0d43dcfe77672344014af8f0d6bdb705548364a5d666bf612fa95727a1a4"
+      }
+     }
+    ],
+    "collision": false,
+    "linear_distance": 3.5459924776094764,
+    "probe_distance": 2.768126887952633,
+    "one_probe_distance": 0.9242343145200195
+   },
+   {
+    "expr": [
+     "sin",
+     [
+      "u"
+     ]
+    ],
+    "other": [
+     "neg",
+     [
+      "sin",
+      [
+       "u"
+      ]
+     ]
+    ],
+    "quarter_distance": 0.4849535969147407,
+    "parents": [
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.17241297739491213,
+      "passthrough": true,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "passthrough",
+      "accept": false,
+      "traces": {
+       "const": "0d5f4d2e5c8191f4f5b2e71196a9885ccc593a87735fb9184f6d3a0459a82814",
+       "ramp": "3863f2c124d58ec6f06f9d03ea73d21279e84737cca2393ac3922e3c1645cc78",
+       "step": "01ff207edcc5ad01c802472c53024d14e953c0f3976d0fe1f77adb1f27c3579c",
+       "sine": "dd78000adb2e7358a6d0668633b97690d8f1b30ff59ebaf11e3d962bbe16f60e"
+      }
+     },
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.17241297739491213,
+      "passthrough": true,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "passthrough",
+      "accept": false,
+      "traces": {
+       "const": "0d5f4d2e5c8191f4f5b2e71196a9885ccc593a87735fb9184f6d3a0459a82814",
+       "ramp": "3863f2c124d58ec6f06f9d03ea73d21279e84737cca2393ac3922e3c1645cc78",
+       "step": "01ff207edcc5ad01c802472c53024d14e953c0f3976d0fe1f77adb1f27c3579c",
+       "sine": "dd78000adb2e7358a6d0668633b97690d8f1b30ff59ebaf11e3d962bbe16f60e"
+      }
+     }
+    ],
+    "children": [
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.19766621970227863,
+      "passthrough": true,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "passthrough",
+      "accept": false,
+      "traces": {
+       "const": "aece98728bb565b8b099bb4e847153cfffade5d45c1f47333886c8dcacfe0dc0",
+       "ramp": "cee469404b5814d0358f3b62bb3f4d31c20720ff77256da72d745a6a0bd2e155",
+       "step": "94099ed1cf934e87c2f28eaf2508f0d9c4623f32887427aa89f63304047d4ee6",
+       "sine": "30edc2801cafa63609e5824bac63434bd888eb0005fc861b6451901722f7994d"
+      }
+     },
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.18848873435446814,
+      "passthrough": true,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "passthrough",
+      "accept": false,
+      "traces": {
+       "const": "4e077ac30a58cdd6e946e3adae8976207db0dcb736fd5436ac2f79148d08510c",
+       "ramp": "e660a1653f27e217624223c2001ff39a1a44c708539c70540dc529b679fc4cae",
+       "step": "747c6ed3a41961974a2c297edd67bcfda63f272cddbe4043c1855db78c0e625c",
+       "sine": "5b44ee1085325a09bada97d8c48c1438edc9b1e46809f8beebee950429a09c48"
+      }
+     }
+    ],
+    "collision": false,
+    "linear_distance": 3.4978237694542136,
+    "probe_distance": 2.58776036345021,
+    "one_probe_distance": 0.89156685072618
+   },
+   {
+    "expr": [
+     "sq",
+     [
+      "u"
+     ]
+    ],
+    "other": [
+     "neg",
+     [
+      "sq",
+      [
+       "u"
+      ]
+     ]
+    ],
+    "quarter_distance": 0.12483749349502503,
+    "parents": [
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.17241297739491213,
+      "passthrough": true,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "passthrough",
+      "accept": false,
+      "traces": {
+       "const": "0d5f4d2e5c8191f4f5b2e71196a9885ccc593a87735fb9184f6d3a0459a82814",
+       "ramp": "3863f2c124d58ec6f06f9d03ea73d21279e84737cca2393ac3922e3c1645cc78",
+       "step": "01ff207edcc5ad01c802472c53024d14e953c0f3976d0fe1f77adb1f27c3579c",
+       "sine": "dd78000adb2e7358a6d0668633b97690d8f1b30ff59ebaf11e3d962bbe16f60e"
+      }
+     },
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.17241297739491213,
+      "passthrough": true,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "passthrough",
+      "accept": false,
+      "traces": {
+       "const": "0d5f4d2e5c8191f4f5b2e71196a9885ccc593a87735fb9184f6d3a0459a82814",
+       "ramp": "3863f2c124d58ec6f06f9d03ea73d21279e84737cca2393ac3922e3c1645cc78",
+       "step": "01ff207edcc5ad01c802472c53024d14e953c0f3976d0fe1f77adb1f27c3579c",
+       "sine": "dd78000adb2e7358a6d0668633b97690d8f1b30ff59ebaf11e3d962bbe16f60e"
+      }
+     }
+    ],
+    "children": [
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.19164832266274326,
+      "passthrough": true,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "passthrough",
+      "accept": false,
+      "traces": {
+       "const": "dbf351e72477be93e568f50077ed6298b363e01fd8274b97c4d03432a43ec144",
+       "ramp": "dd9517a80b3198e0b31ed5add45b7098c549318b2b69db83262934ddd46c7b57",
+       "step": "a85cdf5474b03701027bfc032a6ff1870e999e6780f43ff4b030ac8aa7836f7c",
+       "sine": "e20a6653cfeb188934b9dfaff7edbaecbc7e3765f4d2f921379f2de069417546"
+      }
+     },
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.1797334947198758,
+      "passthrough": true,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "passthrough",
+      "accept": false,
+      "traces": {
+       "const": "d24ad2da2b9d071574a5b6116783a572db7865755abc4f4922b3b8fcdbb65809",
+       "ramp": "8f624fab2582a6967f3236d4ae0be5b0c34b6128704091cc4e7fc5c7c2db028f",
+       "step": "5316b2e0301047f8c14d54494c888b5feec7e0e621474dc030a546e483a208fd",
+       "sine": "a7b3329fef93ba6208c07ffd2f5eff06968f813b1024dc0b54f26c693375eb3a"
+      }
+     }
+    ],
+    "collision": false,
+    "linear_distance": 3.293982330760493,
+    "probe_distance": 2.198156377800097,
+    "one_probe_distance": 0.48983732480741826
+   }
+  ]
+ },
+ "follow_up": {
+  "partner": {
+   "finite": true,
+   "alive": true,
+   "steer": 0.4317677340127595,
+   "passthrough": false,
+   "desc_ok": true,
+   "stable_long": true,
+   "stage": "accepted",
+   "accept": true,
+   "desc": [
+    0.08,
+    0.31219216612005485,
+    0.9802093165110709,
+    0.8250291705480827,
+    -0.3576249852072336,
+    -0.2939107287394371,
+    -0.03558153587254258,
+    0.3239311760522663,
+    -0.32168801001723085
+   ],
+   "traces": {
+    "const": "b2ce618172b7d7297c34d54f3e53c63430954e09f1de3a9b8e0a4bdad2da5ea9",
+    "ramp": "d02d9faa378890dc35b2b245e6609a18d116f80c0a7df6f2f88e66227093dea9",
+    "step": "5ebce578d4e92bbde7ab23be3e75d683d50212be28dda9387f01d1e7bb197116",
+    "sine": "61cfeab7c384de1e403cf9a7c2095d9c8b9d4bace0c57ea32def758fba53fe10"
+   },
+   "classes": {
+    "pace": "slow",
+    "regularity": "regular",
+    "memory": "medium",
+    "gain": "loose",
+    "step": "flat",
+    "drift": "down"
+   }
+  },
+  "examples": [
+   {
+    "expr": [
+     "u"
+    ],
+    "other": [
+     "neg",
+     [
+      "u"
+     ]
+    ],
+    "quarter_distance": 0.48983732480741826,
+    "parents": [
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.3681787123463597,
+      "passthrough": false,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "accepted",
+      "accept": true,
+      "desc": [
+       0.04,
+       0.19813283896615624,
+       0.9512919855882623,
+       0.7427828836404023,
+       -0.022379051741354617,
+       -0.383000092298487,
+       0.11279674448939327,
+       0.1456682732043218,
+       -0.4355714855413153
+      ],
+      "traces": {
+       "const": "3fa632a1ee0e2d6bb6d692a9128835347af281b1aa14410a3d70c1bec048a44c",
+       "ramp": "b89b7cba856010a837df8dba93f8b1d4bbd5dbf96991b031677559a64c97ec24",
+       "step": "c630de1622b8701585559fc0fe5b773f4648c83fa1bc494ece085c5040347aae",
+       "sine": "6a41790b780d60901371de97105275fa0d01e00d2bf808e140a2289c8aaa0da5"
+      },
+      "classes": {
+       "pace": "slow",
+       "regularity": "regular",
+       "memory": "medium",
+       "gain": "down",
+       "step": "flat",
+       "drift": "down"
+      }
+     },
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.3681787123463597,
+      "passthrough": false,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "accepted",
+      "accept": true,
+      "desc": [
+       0.04,
+       0.19813283896615624,
+       0.9512919855882623,
+       0.7427828836404023,
+       -0.022379051741354617,
+       -0.383000092298487,
+       0.11279674448939327,
+       0.1456682732043218,
+       -0.4355714855413153
+      ],
+      "traces": {
+       "const": "3fa632a1ee0e2d6bb6d692a9128835347af281b1aa14410a3d70c1bec048a44c",
+       "ramp": "b89b7cba856010a837df8dba93f8b1d4bbd5dbf96991b031677559a64c97ec24",
+       "step": "c630de1622b8701585559fc0fe5b773f4648c83fa1bc494ece085c5040347aae",
+       "sine": "6a41790b780d60901371de97105275fa0d01e00d2bf808e140a2289c8aaa0da5"
+      },
+      "classes": {
+       "pace": "slow",
+       "regularity": "regular",
+       "memory": "medium",
+       "gain": "down",
+       "step": "flat",
+       "drift": "down"
+      }
+     }
+    ],
+    "children": [
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.43121681540406187,
+      "passthrough": false,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "accepted",
+      "accept": true,
+      "desc": [
+       0.08,
+       0.3113281387949501,
+       0.9802699962173613,
+       0.8256470265979621,
+       -0.35647018123880075,
+       -0.30518956437026945,
+       -0.03632785701151014,
+       0.321977866672477,
+       -0.3223808238326907
+      ],
+      "traces": {
+       "const": "8bde7ea7311d39d93affd52e97c856ddc99e8a99f6bff34da0b94f153b7e71f3",
+       "ramp": "2d14ea2638b644dfb20737444a623c77492f4b3fc3f3bf73f01b2f56f1727a0c",
+       "step": "885234900266e43f9f3fa507dc4628f372d18dc8dbfbc80b37694690ec222901",
+       "sine": "9afcc701f74bdf8e5d43579732e12e66d77ef36d6038e24c20374c042e26086c"
+      },
+      "classes": {
+       "pace": "slow",
+       "regularity": "regular",
+       "memory": "medium",
+       "gain": "down",
+       "step": "flat",
+       "drift": "down"
+      }
+     },
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.4623802914148294,
+      "passthrough": false,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "accepted",
+      "accept": true,
+      "desc": [
+       0.04,
+       0.14786586795927523,
+       1.0047799281375043,
+       0.9332701923111237,
+       -0.23547842140457034,
+       -0.3843691286955301,
+       -0.7651263764378277,
+       0.2264083022621425,
+       -0.5347351182224412
+      ],
+      "traces": {
+       "const": "b975d3e9adf5236196fcadb7eddf2c782af2218750ad6fb88ce386da4b3873b1",
+       "ramp": "8b4cb7efaafc8f6849893799520e05f4b6c013eafabd8e05d5121cc5add85213",
+       "step": "ab148d300392fa8d46d763710ec7ebe63eb447d613dad67e259cc62bbc378669",
+       "sine": "62044b5c87a644e9230f6a0b3027f5191afe10db22815e9c88fb7ed2c2dcd7e0"
+      },
+      "classes": {
+       "pace": "slow",
+       "regularity": "regular",
+       "memory": "medium",
+       "gain": "down",
+       "step": "down",
+       "drift": "down"
+      }
+     }
+    ],
+    "collision": true,
+    "linear_distance": 2.7394124267582636,
+    "probe_distance": 2.768126887952633,
+    "one_probe_distance": 0.9242343145200195
+   },
+   {
+    "expr": [
+     "sin",
+     [
+      "u"
+     ]
+    ],
+    "other": [
+     "neg",
+     [
+      "sin",
+      [
+       "u"
+      ]
+     ]
+    ],
+    "quarter_distance": 0.4849535969147407,
+    "parents": [
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.3681787123463597,
+      "passthrough": false,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "accepted",
+      "accept": true,
+      "desc": [
+       0.04,
+       0.19813283896615624,
+       0.9512919855882623,
+       0.7427828836404023,
+       -0.022379051741354617,
+       -0.383000092298487,
+       0.11279674448939327,
+       0.1456682732043218,
+       -0.4355714855413153
+      ],
+      "traces": {
+       "const": "3fa632a1ee0e2d6bb6d692a9128835347af281b1aa14410a3d70c1bec048a44c",
+       "ramp": "b89b7cba856010a837df8dba93f8b1d4bbd5dbf96991b031677559a64c97ec24",
+       "step": "c630de1622b8701585559fc0fe5b773f4648c83fa1bc494ece085c5040347aae",
+       "sine": "6a41790b780d60901371de97105275fa0d01e00d2bf808e140a2289c8aaa0da5"
+      },
+      "classes": {
+       "pace": "slow",
+       "regularity": "regular",
+       "memory": "medium",
+       "gain": "down",
+       "step": "flat",
+       "drift": "down"
+      }
+     },
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.3681787123463597,
+      "passthrough": false,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "accepted",
+      "accept": true,
+      "desc": [
+       0.04,
+       0.19813283896615624,
+       0.9512919855882623,
+       0.7427828836404023,
+       -0.022379051741354617,
+       -0.383000092298487,
+       0.11279674448939327,
+       0.1456682732043218,
+       -0.4355714855413153
+      ],
+      "traces": {
+       "const": "3fa632a1ee0e2d6bb6d692a9128835347af281b1aa14410a3d70c1bec048a44c",
+       "ramp": "b89b7cba856010a837df8dba93f8b1d4bbd5dbf96991b031677559a64c97ec24",
+       "step": "c630de1622b8701585559fc0fe5b773f4648c83fa1bc494ece085c5040347aae",
+       "sine": "6a41790b780d60901371de97105275fa0d01e00d2bf808e140a2289c8aaa0da5"
+      },
+      "classes": {
+       "pace": "slow",
+       "regularity": "regular",
+       "memory": "medium",
+       "gain": "down",
+       "step": "flat",
+       "drift": "down"
+      }
+     }
+    ],
+    "children": [
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.4190071323795838,
+      "passthrough": false,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "accepted",
+      "accept": true,
+      "desc": [
+       0.04,
+       0.3064879382877249,
+       0.98006489580434,
+       0.8268891136356068,
+       -0.3359856884780509,
+       -0.320618958256225,
+       0.04997036673797402,
+       0.4892855636364514,
+       -0.2333262964172006
+      ],
+      "traces": {
+       "const": "62eae24e78b99306130104418be6ca365242b774275901db21812754d36f9e66",
+       "ramp": "2f3a17dc075da98e9da0f21f3de0433b76b7850e0ef884a8dc4e6b36ff1bfe99",
+       "step": "e0300414f2b3dc226ec655329eab2e842d23696f54469689871638558a29a784",
+       "sine": "36e1a8e0241c77b82782d6e75ddd2c1949e7beba8fbe01a577d8e184a9859dd5"
+      },
+      "classes": {
+       "pace": "slow",
+       "regularity": "regular",
+       "memory": "medium",
+       "gain": "down",
+       "step": "flat",
+       "drift": "none"
+      }
+     },
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.45844714899419725,
+      "passthrough": false,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "accepted",
+      "accept": true,
+      "desc": [
+       0.04,
+       0.1318397924234135,
+       1.0056104013687146,
+       0.9428033709712201,
+       -0.1707307564955365,
+       -0.34806460187646665,
+       -0.7380614205448471,
+       0.19871623245713882,
+       -0.5992127740271024
+      ],
+      "traces": {
+       "const": "08f00c4c9d9024ae0586358fc29504bc22b0799461655f720b7e1f10a3fa91c6",
+       "ramp": "e4188dd7beaca4d64abb559b51f83c61d4152a3222945d67d4717ca9f6321b37",
+       "step": "2d3607d7744435e8166410fb8b7eb65f95458fc784fffe316509d6ec524db48e",
+       "sine": "0b585e196f735b7c68cd9d13a6d5a1acdc69398555c61f4b6c9b5234cc65d018"
+      },
+      "classes": {
+       "pace": "slow",
+       "regularity": "regular",
+       "memory": "medium",
+       "gain": "down",
+       "step": "down",
+       "drift": "down"
+      }
+     }
+    ],
+    "collision": true,
+    "linear_distance": 2.7779271872863665,
+    "probe_distance": 2.58776036345021,
+    "one_probe_distance": 0.89156685072618
+   },
+   {
+    "expr": [
+     "sq",
+     [
+      "u"
+     ]
+    ],
+    "other": [
+     "neg",
+     [
+      "sq",
+      [
+       "u"
+      ]
+     ]
+    ],
+    "quarter_distance": 0.12483749349502503,
+    "parents": [
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.3681787123463597,
+      "passthrough": false,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "accepted",
+      "accept": true,
+      "desc": [
+       0.04,
+       0.19813283896615624,
+       0.9512919855882623,
+       0.7427828836404023,
+       -0.022379051741354617,
+       -0.383000092298487,
+       0.11279674448939327,
+       0.1456682732043218,
+       -0.4355714855413153
+      ],
+      "traces": {
+       "const": "3fa632a1ee0e2d6bb6d692a9128835347af281b1aa14410a3d70c1bec048a44c",
+       "ramp": "b89b7cba856010a837df8dba93f8b1d4bbd5dbf96991b031677559a64c97ec24",
+       "step": "c630de1622b8701585559fc0fe5b773f4648c83fa1bc494ece085c5040347aae",
+       "sine": "6a41790b780d60901371de97105275fa0d01e00d2bf808e140a2289c8aaa0da5"
+      },
+      "classes": {
+       "pace": "slow",
+       "regularity": "regular",
+       "memory": "medium",
+       "gain": "down",
+       "step": "flat",
+       "drift": "down"
+      }
+     },
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.3681787123463597,
+      "passthrough": false,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "accepted",
+      "accept": true,
+      "desc": [
+       0.04,
+       0.19813283896615624,
+       0.9512919855882623,
+       0.7427828836404023,
+       -0.022379051741354617,
+       -0.383000092298487,
+       0.11279674448939327,
+       0.1456682732043218,
+       -0.4355714855413153
+      ],
+      "traces": {
+       "const": "3fa632a1ee0e2d6bb6d692a9128835347af281b1aa14410a3d70c1bec048a44c",
+       "ramp": "b89b7cba856010a837df8dba93f8b1d4bbd5dbf96991b031677559a64c97ec24",
+       "step": "c630de1622b8701585559fc0fe5b773f4648c83fa1bc494ece085c5040347aae",
+       "sine": "6a41790b780d60901371de97105275fa0d01e00d2bf808e140a2289c8aaa0da5"
+      },
+      "classes": {
+       "pace": "slow",
+       "regularity": "regular",
+       "memory": "medium",
+       "gain": "down",
+       "step": "flat",
+       "drift": "down"
+      }
+     }
+    ],
+    "children": [
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.3829813577491468,
+      "passthrough": false,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "accepted",
+      "accept": true,
+      "desc": [
+       0.04,
+       0.050355189542475746,
+       0.9822122635938958,
+       0.8769643070276336,
+       0.10165543124143529,
+       -0.7276683131907659,
+       -0.03632785701151014,
+       0.5012658804350566,
+       -0.5881535569725967
+      ],
+      "traces": {
+       "const": "a9cfe82972c91b6929f6a383664ed11c62b542f7667b5aa12e4d6c19db89be5f",
+       "ramp": "a70f3caf8aaba66074032144182cb227b09cdfb84da3f19decd97c7ade8f608f",
+       "step": "885234900266e43f9f3fa507dc4628f372d18dc8dbfbc80b37694690ec222901",
+       "sine": "4c98779c5190c81d1da330cea2264f4ff5d8725716a2e9894e9fa71617053ea3"
+      },
+      "classes": {
+       "pace": "slow",
+       "regularity": "regular",
+       "memory": "medium",
+       "gain": "down",
+       "step": "flat",
+       "drift": "down"
+      }
+     },
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.45262653110490647,
+      "passthrough": false,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "accepted",
+      "accept": true,
+      "desc": [
+       0.04,
+       0.30525426953075985,
+       0.9712761675908567,
+       0.8079381711881808,
+       -0.20027762932250742,
+       -0.3613008396280841,
+       -0.7651263764378277,
+       0.17614306077428651,
+       0.17463320137960864
+      ],
+      "traces": {
+       "const": "4da92ffa1f611d948f39152685c4603d177338cd91916ee06a5f7cf609552c66",
+       "ramp": "1377bdb96c20184f4dcc95b14f180abe2c56fabe65bacc965e4e35bebb4dccbd",
+       "step": "ab148d300392fa8d46d763710ec7ebe63eb447d613dad67e259cc62bbc378669",
+       "sine": "03711913ea42eb5e54b5354717b50a7fdedc85a216775333f5432e02868506f4"
+      },
+      "classes": {
+       "pace": "slow",
+       "regularity": "regular",
+       "memory": "medium",
+       "gain": "down",
+       "step": "down",
+       "drift": "none"
+      }
+     }
+    ],
+    "collision": true,
+    "linear_distance": 2.8882231646445757,
+    "probe_distance": 2.198156377800097,
+    "one_probe_distance": 0.48983732480741826
+   },
+   {
+    "expr": [
+     "add",
+     [
+      "u"
+     ],
+     [
+      "mul",
+      [
+       "c",
+       4.0
+      ],
+      [
+       "mul",
+       [
+        "mul",
+        [
+         "u"
+        ],
+        [
+         "sub",
+         [
+          "u"
+         ],
+         [
+          "c",
+          0.5
+         ]
+        ]
+       ],
+       [
+        "sub",
+        [
+         "u"
+        ],
+        [
+         "c",
+         1.0
+        ]
+       ]
+      ]
+     ]
+    ],
+    "other": [
+     "sub",
+     [
+      "u"
+     ],
+     [
+      "mul",
+      [
+       "c",
+       4.0
+      ],
+      [
+       "mul",
+       [
+        "mul",
+        [
+         "u"
+        ],
+        [
+         "sub",
+         [
+          "u"
+         ],
+         [
+          "c",
+          0.5
+         ]
+        ]
+       ],
+       [
+        "sub",
+        [
+         "u"
+        ],
+        [
+         "c",
+         1.0
+        ]
+       ]
+      ]
+     ]
+    ],
+    "quarter_distance": 0.3491513089265099,
+    "parents": [
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.3681787123463597,
+      "passthrough": false,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "accepted",
+      "accept": true,
+      "desc": [
+       0.04,
+       0.19813283896615624,
+       0.9512919855882623,
+       0.7427828836404023,
+       -0.022379051741354617,
+       -0.383000092298487,
+       0.11279674448939327,
+       0.1456682732043218,
+       -0.4355714855413153
+      ],
+      "traces": {
+       "const": "3fa632a1ee0e2d6bb6d692a9128835347af281b1aa14410a3d70c1bec048a44c",
+       "ramp": "b89b7cba856010a837df8dba93f8b1d4bbd5dbf96991b031677559a64c97ec24",
+       "step": "c630de1622b8701585559fc0fe5b773f4648c83fa1bc494ece085c5040347aae",
+       "sine": "6a41790b780d60901371de97105275fa0d01e00d2bf808e140a2289c8aaa0da5"
+      },
+      "classes": {
+       "pace": "slow",
+       "regularity": "regular",
+       "memory": "medium",
+       "gain": "down",
+       "step": "flat",
+       "drift": "down"
+      }
+     },
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.3681787123463597,
+      "passthrough": false,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "accepted",
+      "accept": true,
+      "desc": [
+       0.04,
+       0.19813283896615624,
+       0.9512919855882623,
+       0.7427828836404023,
+       -0.022379051741354617,
+       -0.383000092298487,
+       0.11279674448939327,
+       0.1456682732043218,
+       -0.4355714855413153
+      ],
+      "traces": {
+       "const": "3fa632a1ee0e2d6bb6d692a9128835347af281b1aa14410a3d70c1bec048a44c",
+       "ramp": "b89b7cba856010a837df8dba93f8b1d4bbd5dbf96991b031677559a64c97ec24",
+       "step": "c630de1622b8701585559fc0fe5b773f4648c83fa1bc494ece085c5040347aae",
+       "sine": "6a41790b780d60901371de97105275fa0d01e00d2bf808e140a2289c8aaa0da5"
+      },
+      "classes": {
+       "pace": "slow",
+       "regularity": "regular",
+       "memory": "medium",
+       "gain": "down",
+       "step": "flat",
+       "drift": "down"
+      }
+     }
+    ],
+    "children": [
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.3261489014180201,
+      "passthrough": false,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "accepted",
+      "accept": true,
+      "desc": [
+       0.08,
+       0.3113281387949501,
+       0.9802699962173613,
+       0.8256470265979621,
+       -0.35647018123880075,
+       -0.10560112990843885,
+       -0.03632785701151014,
+       0.2779766367554498,
+       -0.3223808238326907
+      ],
+      "traces": {
+       "const": "8bde7ea7311d39d93affd52e97c856ddc99e8a99f6bff34da0b94f153b7e71f3",
+       "ramp": "4cb9c7ce4d6924bce9429833086c5765965466fdbbbacd6b7de32f8601ae648d",
+       "step": "885234900266e43f9f3fa507dc4628f372d18dc8dbfbc80b37694690ec222901",
+       "sine": "82520a35c165265461d2999fae64b6d5c1f602af8712b951bae16e2ebbcfb2aa"
+      },
+      "classes": {
+       "pace": "slow",
+       "regularity": "regular",
+       "memory": "medium",
+       "gain": "loose",
+       "step": "flat",
+       "drift": "down"
+      }
+     },
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.4418557046567393,
+      "passthrough": false,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "accepted",
+      "accept": true,
+      "desc": [
+       0.08,
+       0.3113281387949501,
+       0.9802699962173613,
+       0.8256470265979621,
+       -0.35647018123880075,
+       -0.42972391171991414,
+       -0.03632785701151014,
+       0.4233849944418653,
+       -0.3223808238326907
+      ],
+      "traces": {
+       "const": "8bde7ea7311d39d93affd52e97c856ddc99e8a99f6bff34da0b94f153b7e71f3",
+       "ramp": "9673a444e006e2713ffde12acd85595663ed72341a7327952f4fca0a5df0ddcc",
+       "step": "885234900266e43f9f3fa507dc4628f372d18dc8dbfbc80b37694690ec222901",
+       "sine": "c67b810d2d6175234eb854ce80e456f39b28f798c408142c9de9ebd2bf69eee5"
+      },
+      "classes": {
+       "pace": "slow",
+       "regularity": "regular",
+       "memory": "medium",
+       "gain": "down",
+       "step": "flat",
+       "drift": "down"
+      }
+     }
+    ],
+    "collision": true,
+    "linear_distance": 0.0,
+    "probe_distance": 0.5914235389642122,
+    "one_probe_distance": 0.0
+   },
+   {
+    "expr": [
+     "add",
+     [
+      "u"
+     ],
+     [
+      "mul",
+      [
+       "c",
+       12.0
+      ],
+      [
+       "mul",
+       [
+        "mul",
+        [
+         "u"
+        ],
+        [
+         "sub",
+         [
+          "u"
+         ],
+         [
+          "c",
+          0.5
+         ]
+        ]
+       ],
+       [
+        "sub",
+        [
+         "u"
+        ],
+        [
+         "c",
+         1.0
+        ]
+       ]
+      ]
+     ]
+    ],
+    "other": [
+     "sub",
+     [
+      "u"
+     ],
+     [
+      "mul",
+      [
+       "c",
+       12.0
+      ],
+      [
+       "mul",
+       [
+        "mul",
+        [
+         "u"
+        ],
+        [
+         "sub",
+         [
+          "u"
+         ],
+         [
+          "c",
+          0.5
+         ]
+        ]
+       ],
+       [
+        "sub",
+        [
+         "u"
+        ],
+        [
+         "c",
+         1.0
+        ]
+       ]
+      ]
+     ]
+    ],
+    "quarter_distance": 0.9736768035389821,
+    "parents": [
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.3681787123463597,
+      "passthrough": false,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "accepted",
+      "accept": true,
+      "desc": [
+       0.04,
+       0.19813283896615624,
+       0.9512919855882623,
+       0.7427828836404023,
+       -0.022379051741354617,
+       -0.383000092298487,
+       0.11279674448939327,
+       0.1456682732043218,
+       -0.4355714855413153
+      ],
+      "traces": {
+       "const": "3fa632a1ee0e2d6bb6d692a9128835347af281b1aa14410a3d70c1bec048a44c",
+       "ramp": "b89b7cba856010a837df8dba93f8b1d4bbd5dbf96991b031677559a64c97ec24",
+       "step": "c630de1622b8701585559fc0fe5b773f4648c83fa1bc494ece085c5040347aae",
+       "sine": "6a41790b780d60901371de97105275fa0d01e00d2bf808e140a2289c8aaa0da5"
+      },
+      "classes": {
+       "pace": "slow",
+       "regularity": "regular",
+       "memory": "medium",
+       "gain": "down",
+       "step": "flat",
+       "drift": "down"
+      }
+     },
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.3681787123463597,
+      "passthrough": false,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "accepted",
+      "accept": true,
+      "desc": [
+       0.04,
+       0.19813283896615624,
+       0.9512919855882623,
+       0.7427828836404023,
+       -0.022379051741354617,
+       -0.383000092298487,
+       0.11279674448939327,
+       0.1456682732043218,
+       -0.4355714855413153
+      ],
+      "traces": {
+       "const": "3fa632a1ee0e2d6bb6d692a9128835347af281b1aa14410a3d70c1bec048a44c",
+       "ramp": "b89b7cba856010a837df8dba93f8b1d4bbd5dbf96991b031677559a64c97ec24",
+       "step": "c630de1622b8701585559fc0fe5b773f4648c83fa1bc494ece085c5040347aae",
+       "sine": "6a41790b780d60901371de97105275fa0d01e00d2bf808e140a2289c8aaa0da5"
+      },
+      "classes": {
+       "pace": "slow",
+       "regularity": "regular",
+       "memory": "medium",
+       "gain": "down",
+       "step": "flat",
+       "drift": "down"
+      }
+     }
+    ],
+    "children": [
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.19368744759826548,
+      "passthrough": false,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "accepted",
+      "accept": true,
+      "desc": [
+       0.08,
+       0.3113281387949501,
+       0.9802699962173613,
+       0.8256470265979621,
+       -0.35647018123880075,
+       0.0519443335372941,
+       -0.03632785701151014,
+       0.3299329690250826,
+       -0.3223808238326907
+      ],
+      "traces": {
+       "const": "8bde7ea7311d39d93affd52e97c856ddc99e8a99f6bff34da0b94f153b7e71f3",
+       "ramp": "3a58225e29d229124fac20c6277c5b6a7b900a2b869a5260c6a9f440fa76aff7",
+       "step": "885234900266e43f9f3fa507dc4628f372d18dc8dbfbc80b37694690ec222901",
+       "sine": "6b81a8f6be5772a93f9bf680a4a4aa1de5371f51616fa5339b451242080d7b12"
+      },
+      "classes": {
+       "pace": "slow",
+       "regularity": "regular",
+       "memory": "medium",
+       "gain": "loose",
+       "step": "flat",
+       "drift": "down"
+      }
+     },
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.3095557128514334,
+      "passthrough": false,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "accepted",
+      "accept": true,
+      "desc": [
+       0.08,
+       0.3113281387949501,
+       0.9802699962173613,
+       0.8256470265979621,
+       -0.35647018123880075,
+       -0.24050285387718331,
+       -0.03632785701151014,
+       0.4790568956647441,
+       -0.3223808238326907
+      ],
+      "traces": {
+       "const": "8bde7ea7311d39d93affd52e97c856ddc99e8a99f6bff34da0b94f153b7e71f3",
+       "ramp": "d3325262349178224d5cfe7be9705367aebf0f8ebd441b0ff51ea53d4341e266",
+       "step": "885234900266e43f9f3fa507dc4628f372d18dc8dbfbc80b37694690ec222901",
+       "sine": "cfe0fc4ac73f8c27552cd5aa0b69cad63cc60970f11b818f9adc72afa2a50de8"
+      },
+      "classes": {
+       "pace": "slow",
+       "regularity": "regular",
+       "memory": "medium",
+       "gain": "loose",
+       "step": "flat",
+       "drift": "down"
+      }
+     }
+    ],
+    "collision": false,
+    "linear_distance": 0.0,
+    "probe_distance": 1.709876084566123,
+    "one_probe_distance": 0.0
+   },
+   {
+    "expr": [
+     "add",
+     [
+      "u"
+     ],
+     [
+      "mul",
+      [
+       "c",
+       32.0
+      ],
+      [
+       "mul",
+       [
+        "mul",
+        [
+         "u"
+        ],
+        [
+         "sub",
+         [
+          "u"
+         ],
+         [
+          "c",
+          0.5
+         ]
+        ]
+       ],
+       [
+        "sub",
+        [
+         "u"
+        ],
+        [
+         "c",
+         1.0
+        ]
+       ]
+      ]
+     ]
+    ],
+    "other": [
+     "sub",
+     [
+      "u"
+     ],
+     [
+      "mul",
+      [
+       "c",
+       32.0
+      ],
+      [
+       "mul",
+       [
+        "mul",
+        [
+         "u"
+        ],
+        [
+         "sub",
+         [
+          "u"
+         ],
+         [
+          "c",
+          0.5
+         ]
+        ]
+       ],
+       [
+        "sub",
+        [
+         "u"
+        ],
+        [
+         "c",
+         1.0
+        ]
+       ]
+      ]
+     ]
+    ],
+    "quarter_distance": 1.7896591784548002,
+    "parents": [
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.3681787123463597,
+      "passthrough": false,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "accepted",
+      "accept": true,
+      "desc": [
+       0.04,
+       0.19813283896615624,
+       0.9512919855882623,
+       0.7427828836404023,
+       -0.022379051741354617,
+       -0.383000092298487,
+       0.11279674448939327,
+       0.1456682732043218,
+       -0.4355714855413153
+      ],
+      "traces": {
+       "const": "3fa632a1ee0e2d6bb6d692a9128835347af281b1aa14410a3d70c1bec048a44c",
+       "ramp": "b89b7cba856010a837df8dba93f8b1d4bbd5dbf96991b031677559a64c97ec24",
+       "step": "c630de1622b8701585559fc0fe5b773f4648c83fa1bc494ece085c5040347aae",
+       "sine": "6a41790b780d60901371de97105275fa0d01e00d2bf808e140a2289c8aaa0da5"
+      },
+      "classes": {
+       "pace": "slow",
+       "regularity": "regular",
+       "memory": "medium",
+       "gain": "down",
+       "step": "flat",
+       "drift": "down"
+      }
+     },
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.3681787123463597,
+      "passthrough": false,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "accepted",
+      "accept": true,
+      "desc": [
+       0.04,
+       0.19813283896615624,
+       0.9512919855882623,
+       0.7427828836404023,
+       -0.022379051741354617,
+       -0.383000092298487,
+       0.11279674448939327,
+       0.1456682732043218,
+       -0.4355714855413153
+      ],
+      "traces": {
+       "const": "3fa632a1ee0e2d6bb6d692a9128835347af281b1aa14410a3d70c1bec048a44c",
+       "ramp": "b89b7cba856010a837df8dba93f8b1d4bbd5dbf96991b031677559a64c97ec24",
+       "step": "c630de1622b8701585559fc0fe5b773f4648c83fa1bc494ece085c5040347aae",
+       "sine": "6a41790b780d60901371de97105275fa0d01e00d2bf808e140a2289c8aaa0da5"
+      },
+      "classes": {
+       "pace": "slow",
+       "regularity": "regular",
+       "memory": "medium",
+       "gain": "down",
+       "step": "flat",
+       "drift": "down"
+      }
+     }
+    ],
+    "children": [
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.36996038812440024,
+      "passthrough": false,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "accepted",
+      "accept": true,
+      "desc": [
+       0.08,
+       0.3113281387949501,
+       0.9802699962173613,
+       0.8256470265979621,
+       -0.35647018123880075,
+       -0.06411176673265936,
+       -0.03632785701151014,
+       0.5961827365035012,
+       -0.3223808238326907
+      ],
+      "traces": {
+       "const": "8bde7ea7311d39d93affd52e97c856ddc99e8a99f6bff34da0b94f153b7e71f3",
+       "ramp": "4ae2cbd1ca933c092911f7ad868718c0f0c3edc3a666a154522981e82a979e67",
+       "step": "885234900266e43f9f3fa507dc4628f372d18dc8dbfbc80b37694690ec222901",
+       "sine": "30aa706455fdafd6e2f469754de5aee6b45ffb19597f119765bc580d887dcca0"
+      },
+      "classes": {
+       "pace": "slow",
+       "regularity": "regular",
+       "memory": "medium",
+       "gain": "loose",
+       "step": "flat",
+       "drift": "down"
+      }
+     },
+     {
+      "finite": true,
+      "alive": true,
+      "steer": 0.41000319442053007,
+      "passthrough": false,
+      "desc_ok": true,
+      "stable_long": true,
+      "stage": "accepted",
+      "accept": true,
+      "desc": [
+       0.08,
+       0.3113281387949501,
+       0.9802699962173613,
+       0.8256470265979621,
+       -0.35647018123880075,
+       0.08793870414488422,
+       -0.03632785701151014,
+       0.2707404630145053,
+       -0.3223808238326907
+      ],
+      "traces": {
+       "const": "8bde7ea7311d39d93affd52e97c856ddc99e8a99f6bff34da0b94f153b7e71f3",
+       "ramp": "3d77ce82334961783ad5da976b3c70f1d44eda6ff856aaf262a26d691ed0c1f1",
+       "step": "885234900266e43f9f3fa507dc4628f372d18dc8dbfbc80b37694690ec222901",
+       "sine": "e251f18c7172beb9eca4f731f96097b8b3536e705b2ca46fa16e1820e2f7237f"
+      },
+      "classes": {
+       "pace": "slow",
+       "regularity": "regular",
+       "memory": "medium",
+       "gain": "loose",
+       "step": "flat",
+       "drift": "down"
+      }
+     }
+    ],
+    "collision": false,
+    "linear_distance": 0.0,
+    "probe_distance": 3.6989934457202946,
+    "one_probe_distance": 0.0
+   }
+  ]
+ }
+}

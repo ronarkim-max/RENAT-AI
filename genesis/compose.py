@@ -76,6 +76,29 @@ def compose(parts: Parts, i: int, a: int, j: int, b: int, o: int, s: int) -> dic
     return {"n": 2, "f": [f0, f1], "out": out, "scale": sc}
 
 
+def response_features(law: dict, points: np.ndarray) -> np.ndarray:
+    """Optional local response of each state derivative and readout at fixed probes.
+
+    Each row of points is (state_0, ..., state_n-1, u). Use one fixed grid
+    across candidates and splits. This evaluates expressions, not trajectories.
+    No implicit normalisation, clipping, simulation or access to goal labels.
+    """
+    grid = np.asarray(points, dtype=float)
+    n = law["n"]
+    if (grid.ndim != 2 or not len(grid) or grid.shape[1] != n+1
+            or not np.isfinite(grid).all() or len(law["f"]) != n):
+        raise ValueError("invalid probe grid or state count")
+    state, drive = grid[:, :n].T, grid[:, n]
+    result = np.empty((len(grid), n+1))
+    with np.errstate(all="ignore"):
+        for j, f in enumerate(law["f"]):
+            result[:, j] = law["scale"] * invent.ev(f, state, drive)
+        result[:, n] = invent.ev(law["out"], state, drive)
+    if not np.isfinite(result).all():
+        raise ValueError("non-finite response")
+    return result
+
+
 def linear(law: dict) -> np.ndarray:
     """What the law's equations say before running them: for a low, middle and high input, the resting state (Newton
     from the start state), the Jacobian's eigenvalues there (×scale: decay rate and oscillation frequency — how fast,
