@@ -1,6 +1,6 @@
 # PREREG INT-3 (DRAFT): test-time hindsight self-improvement on unseen law targets, Kaggle T4
 
-**DRAFT. Not run, no code yet.** Written 12-17 KST, before any INT-1 full, INT-2 full or INT-S number. It must be finalised
+**DRAFT. Not run. Code prepared 12-17 (not pushed): see "Implementation" at the end.** Written 12-17 KST, before any INT-1 full, INT-2 full or INT-S number. It must be finalised
 after INT-1's result and before any INT-3 run. Items marked [FIX] are decided then. No tuning on dev_new hits.
 
 ## Why, and what is absorbed
@@ -50,12 +50,14 @@ after INT-1's result and before any INT-3 run. Items marked [FIX] are decided th
     in every arm.
   - Round 1 runs once and is reused.
 - **Pool of world s:** every valid law executed in round 1 by any of world s's 105 searches, labelled with the
-  combination it achieved, deduplicated.
+  combination it achieved, deduplicated. Implementation: only labels in dev_new ∪ training combinations are kept (the
+  only combinations present in the kernel), so no pool entry can carry a locked-set label; dropped laws are counted.
 - **Round 2 (≤ 50 more samples per still-unhit search), arms:**
   - **S (no sharing):** 50 more L0 samples. The INT-1 L0 protocol, split into 2 rounds.
   - **P (pool lookup, no learning):**
     - First, re-execute up to 3 pool laws of world s whose achieved combination equals this search's target.
-    - Then use up to 3 pool laws at Hamming distance 1 from the target, ordered by match count.
+    - ~~Then use up to 3 pool laws at Hamming distance 1 from the target, ordered by match count.~~ Proposed 0 (see
+      Implementation): the simulator is deterministic, so re-executing a law measured at Hamming 1 cannot hit.
     - The rest are L0 samples.
     - Every re-execution costs budget.
     - This is the strong transductive baseline: what sharing gives without any training.
@@ -115,3 +117,57 @@ after INT-1's result and before any INT-3 run. Items marked [FIX] are decided th
 - One retry for an infrastructure or code bug, before any TP number.
 - If the primary fails, it is recorded as a failure.
 - No change of epochs, caps or lookup rule after seeing any dev_new hit.
+
+## Implementation (12-17, prepared, not pushed; finalise after INT-1)
+- Files: `scripts/kaggle/int3_kernel.py`, `scripts/kaggle/build_int3.py`, `scripts/laws/int3_score.py`.
+- **L0 adapter source.** The kernel takes whichever is attached and logs the choice and the adapter sha256:
+  - a) `kernel_sources: ronarkim/renat-int1-full` (the smoke kernel uses `ronarkim/renat-int1-smoke`). The kernel reads
+    `.../int1/lora0/` and INT-1's `int1.json`. This needs a runner change (kernel_sources is rejected today).
+  - b) Fallback: private dataset `ronarkim/renat-int1-lora0` holding `renat-int1-lora0.tar.gz` (lora0 + int1.json, our own
+    weights). `build_int3.py --adapter dataset --lora0 <dir>` builds it as a .tar.gz, because the runner does not allow .safetensors.
+  - The load is strict: r 32 / alpha 32 / INT-1's targets, no missing or unexpected LoRA keys, and the weight sum equals the file's.
+  - L0 is kept in memory and restored before every world's fit (checksum asserted).
+- **Go/no-go:** in full mode, if INT-1's `L0.valid_rate` < 0.30, the kernel stops before round 1.
+- **Engine:** Unsloth offline (27 pinned wheels) as INT-2: parent install, then a fresh child. The sampler is INT-2's:
+  - temperature 1.0 and top_p 1.0, passed explicitly;
+  - top_k 20 and repetition_penalty 1.1 from `generation_config.json`, logged with its sha256.
+  - Generation uses Unsloth's `for_inference` if the batched probe passes. The kernel switches to `for_training` for each
+    TTT fit; errors are logged.
+- **Seeds.**
+  - Round 1 uses L0 keys ("S", target, world, sims) and runs once. Every arm starts from a copy of it.
+  - The kernel asserts that each arm's per-search log begins with the identical round-1 log. The sha256 of the round-1 log
+    is recorded.
+  - S and P draw later L0 samples with the same key family. TP uses ("T", …).
+- **Lookup:** LOOKUP_EXACT 3 and **LOOKUP_HAMMING1 0** (draft said 3).
+  - [FIX, proposed before any number] The kernel asserts that the simulator is deterministic (200 laws re-executed twice).
+    A Hamming-1 law therefore re-measures at Hamming 1 and can never hit.
+  - Hamming-1 pool laws still enter TP's fit through relabelling.
+  - Set it back to 3 only by a recorded decision.
+- **TTT:** 1 epoch, a cap of 40 laws per achieved combination (seeded), an equal replay of INT-1 pairs, and INT-1's LoRA
+  hyperparameters. A fresh AdamW and GradScaler are used for each world.
+  - The kernel asserts that every TTT law comes from that world's own pool with its measured label.
+- **Modes:**
+  - smoke: 6 combos, worlds 10–11, chunk 10, round 1 = 20, budget 40. Two worlds, to test the L0 restore and the
+    mode switch twice.
+  - full: 105 combos, worlds 10–14, chunk 25, round 1 = 50, budget 100.
+  - Self-deadline 12 h − 30 min. int3.json is written after round 1, after each arm and after each world. rows.jsonl is
+    written after each arm.
+- **Logged:** used hours, precision, T4 cards visible/used, install, versions, adapter source/sha256, pool sizes and
+  dropped labels, per-world TTT data sha256, tok/s, loss, NaN, peak VRAM, and the round-2 diagnostics of the
+  Secondary section.
+- **Scoring:** `int3_score.py` imports `int1_score.paired`.
+  - Primary: TP vs P, margin 0.03.
+  - Secondary: P vs S, margin 0.03; TP vs S, margin 0 (descriptive).
+  - It warns if round-1 hits differ across arms.
+- **CPU dry run (12-17, tiny random Qwen2, HF path, 1 worker, nice 19):**
+  - Kernel-output layout: OK in 108 s. Parity 1.0; simulator deterministic; fake L0 loaded strictly (28 tensors).
+    Round 1 shared, pools of 12 per world, TTT fits for 2 worlds with no NaN. Arms S, P and TP ran; round 1 was identical.
+  - Dataset-tar layout: OK, source `dataset_tar`, same adapter sha256.
+  - Lookup → hit path: unit-tested (the lookup law hit at once, `hit_by=lookup`).
+  - Missing-wheels error path: exit 2.
+  - Not exercised on CPU: Unsloth itself, and a real L0 (the random model writes no valid law; round-1 samples were
+    replaced by training laws, as in INT-2's dry run).
+- **Compute (estimate, not measured).** At INT-2's smoke sampling rate (~30 samples/s including execution):
+  - ≤ 105k samples ≈ 1.0 T4-h.
+  - TTT: 5 × (≤ ~2.6k own + equal replay) × ~130 tokens ≈ 3.4 M tokens at ~2.9k tok/s ≈ 0.3 T4-h.
+  - Total ≈ 1.4 T4-h, ≤ 2 T4-h with margin. Smoke ≈ 0.1 T4-h.
