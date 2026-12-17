@@ -1,131 +1,173 @@
-# P2 설계 검토 브리프 — 새 동역학 항 발명 (근접 실패 → 상수 적합 → 잔차 증류)
+# P2 설계 검토 브리프 v2 — 새 동역학 항 발명 (근접 실패 → 상수 적합 → 잔차 → 증류)
 
-> **설계팀 검토용 초안 — 실행 승인 아님.** 작성 2026-12-18 (Claude, 조사 전용).
-> 이 문서를 쓰는 동안 학습, 시뮬레이션, 다운로드, Kaggle 작업은 하지 않았다. 아래 수치는 모두 외부 논문 또는 기존 기록에서 가져왔다.
-> 관련 문서: [EXTERNAL-ALTERNATIVES §P2](EXTERNAL-ALTERNATIVES.md), [ANALYSIS-E1-INT (b)·stage-0](ANALYSIS-E1-INT.md), failures F-055–F-058.
+> **v2, 설계팀 검토용 — 실행 승인 아님.** 작성 2026-12-18 (Claude, 조사 전용). v1은 b7c1d0e에 있다.
+> 이 문서를 쓰는 동안 학습, 시뮬레이션, 설치, 다운로드, Kaggle·PC 작업은 하지 않았다. 수치는 외부 논문이나 기존 기록에서 가져왔다.
+> v2에서 반영한 12-18 지시: 잔차 개념 둘을 분리했다. (i)/(ii)/(iii)을 분리했다. 대조군 4개를 유지했다. 비용 지표를 전부 적었다. 새로움은 구조적으로 판정한다. 전이 시험을 넣었다. 탐색 시험과 확증 시험을 나눴다. 대안 순위를 매겼다.
+> 관련 문서: [EXTERNAL-ALTERNATIVES](EXTERNAL-ALTERNATIVES.md), [ANALYSIS-E1-INT](ANALYSIS-E1-INT.md), F-055–F-058. 평가 분류 체계는 `EVAL-RESTRUCTURE.md`(다른 에이전트가 작성 중이며 12-18 이 커밋 시점에는 없음)가 정본이다. §5는 P2 전용 정의만 담는다.
 
-## 0. 문제 재정의 (코드 확인 결과)
-- **법칙 형태.** `s' = s + 0.01·scale·f(s,u)`. 각 항은 `f_i = A·tanh(E_i) − c·s_i` 꼴로 묶여 있고(bounded v2), "새 f-항"은 곧 새 내부식 `E_i`를 뜻한다.
-- **어휘가 닫힌 위치.** 문법이 아니라 훈련 풀이다. INT 적중 111개 가운데 109개가 f-항 골격 457종에서 나왔다.
-- **동역학이 정하는 속성.** 동역학이 같은 그룹 안에서 값이 일정한 비율은 pace 0.81, memory 0.72, regularity 0.65, drift 0.61이고, gain·step은 약 0.40이다. 따라서 새 f-항이 겨냥할 속성은 pace·memory·regularity·drift다.
-- **목표 신호.** `law_task.categories()`는 `invent.describe()`가 내는 **연속 9차원 기술자** `[peak, ent, ac5, ac25, ac100, gain, resp, lin, drift]`에 임계값(0.15/0.5, 0.4/0.75, ±0.3 등)을 적용한다. 즉 범주로 바뀌기 전의 연속값이 존재한다.
-  - 다만 E1 목표는 범주 조합만 저장한다(`combo`). INT 목표에는 연속 `desc`가 있다.
-  - 실패 행에는 `best`(일치 비율)만 있고, 최선 법칙이나 어느 속성이 틀렸는지는 없다.
-- **비매끄러운 기술자.** `peak`(FFT argmax)와 `lin`(max/sum)은 매끄럽지 않다. 미분 기반 최적화를 쓰려면 소프트 대리(softmax 주파수)가 필요하다.
-
-## 1. 외부 방법 조사 (라이선스는 각 저장소 LICENSE를 raw.githubusercontent로 직접 확인, 12-18)
-| 방법 (연도) | 코드 · 라이선스 | 연산 | 핵심 측정 결과 | P2 적합도 |
-|---|---|---|---|---|
-| [SINDy](https://www.pnas.org/doi/10.1073/pnas.1517384113) / [PySINDy](https://github.com/dynamicslab/pysindy) 2.1.0 (2026-01) | **MIT** | CPU, 초 단위 | 후보 사전에서 희소 회귀(STLSQ)로 항을 고른다 | **증류기 1순위.** 사전을 RENAT 연산으로 직접 구성할 수 있다 |
-| [SINDy-PI](https://arxiv.org/abs/2004.02322) (2020) | PySINDy 포함, MIT | CPU | 암시·유리식 동역학에서 기존 확장보다 잡음 강건성이 "수 자릿수" 높다 (구체 수치 없음) | 유리식은 우리 문법에 없다(나눗셈 없음). 참고만 |
-| [Weak SINDy](https://arxiv.org/abs/2007.02848) / [E-SINDy](https://arxiv.org/abs/2111.10992) (2021) | PySINDy 포함, MIT | CPU | E-SINDy: 이전 보고보다 2배 넘는 잡음에서 복원, 스라소니–토끼 20년 자료로 LV 학습 | **배깅 → 항 포함 확률.** 하나의 목표가 여러 해를 허용하는 우리 상황에서 안정성 척도로 쓴다 |
-| [PySR](https://github.com/MilesCranmer/PySR) 2.7.3 (2026-11) / [SymbolicRegression.jl](https://github.com/MilesCranmer/SymbolicRegression.jl) | **Apache-2.0** (둘 다) | CPU 다중 스레드, Julia | LaSR 표의 Feynman 100에서 59. [Brum 2025](https://arxiv.org/abs/2508.20257): 9개 동역학계에서 비교한 5방법 중 최적 | **증류기 2순위.** 단항·이항 연산자와 중첩 제약을 지정할 수 있어 RENAT 연산으로 제한 가능. 설치(Julia)는 다운로드 승인 필요 |
-| [UDE](https://arxiv.org/abs/2001.04385) (2020) / [DiffEqFlux.jl](https://github.com/SciML/DiffEqFlux.jl), [DataDrivenDiffEq.jl](https://github.com/SciML/DataDrivenDiffEq.jl), [예제](https://github.com/ChrisRackauckas/universal_differential_equations) | **MIT** (셋 다) | CPU | 신경 잔차를 적합한 뒤 SINDy로 증류. 희소 자료에서 β≈0.924, γ≈0.815 (참값 0.9, 0.8) | **P2의 골격.** 단, 목표를 궤적이 아닌 기술자로 바꿔야 한다(§2) |
-| [AI Feynman](https://arxiv.org/abs/1905.11481) (2020) | [SJ001/AI-Feynman](https://github.com/SJ001/AI-Feynman) **MIT** | CPU, 시간 단위 | Feynman 100/100 (기존 소프트웨어 71), 어려운 세트 15%→90% | 낮음. 대칭·분리성 탐지는 정적 함수용이다 |
-| [ODEFormer](https://arxiv.org/abs/2310.05573) (ICLR 2024) | [sdascoli/odeformer](https://github.com/sdascoli/odeformer) **MIT**, pip 0.1.7 | 추론 빠름, 사전학습 가중치 필요 | Strogatz·ODEBench에서 기존 방법 상회 | 궤적 → 식. 옵션 (b)에서만 쓸 수 있다. 출력 어휘가 우리 것과 다르다. 가중치 다운로드는 승인 필요 |
-| [LLM-SR](https://arxiv.org/abs/2404.18400) (ICLR 2025) | [LLM-SR](https://github.com/deep-symbolic-mathematics/LLM-SR) **MIT** | LLM API + BFGS | 4개 도메인에서 SR 기준선을 상회, 격차는 OOD에서 가장 크다 | LLM은 골격, 상수는 수치 적합. 학습 금지 하에서는 추론 전용만 가능 |
-| [LaSR](https://arxiv.org/abs/2409.09359) (NeurIPS 2024) | [LibraryAugmentedSymbolicRegression.jl](https://github.com/trishullab/LibraryAugmentedSymbolicRegression.jl) **Apache-2.0** | 방정식당 ~4 h A100 | Feynman: LaSR 72, PySR 59, AI Feynman 38 | 개념 라이브러리를 쓰지만 재사용 감사가 필요하다 |
-| [LLM-SRBench](https://arxiv.org/abs/2504.10415) (ICML 2025) | [llm-srbench](https://github.com/deep-symbolic-mathematics/llm-srbench) **LICENSE 파일 없음** → 코드 재사용 불가 | – | 최고 기호 정확도 31.5% | 평가 설계 참고만 |
-| [TPSR](https://arxiv.org/abs/2303.06833) (2023) | [TPSR](https://github.com/deep-symbolic-mathematics/TPSR) **MIT** | 사전학습 트랜스포머 + MCTS | 미분 불가 보상(적합·복잡도)으로 디코딩. 수치는 초록에 없음 | **미분 불가 보상**이라는 점이 우리 범주 목표와 맞다. 다만 사전학습 모델이 필요하다 |
-| [PTB-Search](https://www.alphaxiv.org/abs/2607.04108.md) (2026-07) | [panli0/ptb-search](https://github.com/panli0/ptb-search) **MIT** (LICENSE 존재, README상 코드 "중재 후 공개" — 아직 비어 있음) | LLM 100호출/문제 | LLM-SRBench 73.2% vs LLM-SR 49.2% | 항 은행 + 집합 수준 희소 선택. 증류 뒤 항 은행을 관리하는 방식으로 참고 |
-| [torchdiffeq](https://github.com/rtqichen/torchdiffeq) / [torchsde](https://github.com/google-research/torchsde) / [diffrax](https://github.com/patrick-kidger/diffrax) | **MIT** / **Apache-2.0** / **Apache-2.0** | CPU 가능 | 미분 가능한 적분기 | 옵션 (a)-미분형에만 필요. 우리 Euler 600단계는 torch만으로 충분하다 |
-
-**행동·기술자 목표에서 식으로 가는 역설계 (궤적 불필요)**
-| 방법 | 코드 · 라이선스 | 요지 | P2 관련성 |
-|---|---|---|---|
-| [ASAL](https://arxiv.org/abs/2412.17799) (Sakana 2024–25) / [ASAL++](https://arxiv.org/abs/2509.22447) (2025-09) | [SakanaAI/asal](https://github.com/SakanaAI/asal) **Apache-2.0** / ASAL++ 라이선스 미확인 | CLIP **지각 임베딩**을 목표로 Sep-CMA-ES가 시뮬레이션 **매개변수**를 탐색한다. ASAL++ ΔOE 0.009±0.004 | 지각 기술자 목표 + CMA-ES로 최적화하는 구도가 우리와 같다. 다만 구조(항)는 바꾸지 않는다 |
-| [Shape-constrained SR](https://arxiv.org/abs/2103.15624) (Kronberger 2022) / [Operon](https://github.com/heal-research/operon) **MIT** | | 단조성·볼록성 같은 **정성 제약**을 SR 적합도에 넣는다 | 범주 = 구간 제약으로 보면 hinge 손실과 같다 |
-| [QDSR](https://arxiv.org/abs/2503.19043) (2025) / [DRSR](https://arxiv.org/abs/2605.15809) (GECCO 2026) | QDSR [repo](https://github.com/jpbruneton/QDSR) LICENSE 확인 불가 / DRSR 코드 없음 | 식에 MAP-Elites를 적용. QDSR Feynman 91.6% (QD 단독 74%, PySR 65.8%). DRSR은 CMA-ES로 계수를 맞춘다 | 우리 `invent.search`가 이미 MAP-Elites다. 셀 기술자를 6속성으로 두면 QD 아카이브가 곧 목표 커버리지가 된다 |
-| [pyribs](https://github.com/icaros-usc/pyribs) 0.12.2 | **MIT** | CMA-ME, CMA-MAE | 상수와 잔차 계수를 QD로 적합할 때의 기성 구현 |
-| [BOSS](https://arxiv.org/abs/2010.00979) (NeurIPS 2020) | [henrymoss/BOSS](https://github.com/henrymoss/BOSS) **Apache-2.0** | 문법 기반 문자열 커널 GP로 BO | 시뮬레이션이 비쌀 때 구조 BO. 우리 시뮬레이션은 싸서 우선순위가 낮다 |
-| [DoLQ](https://proceedings.mlr.press/v306/song26x.html) (ICML 2026) | [Bon99yun/DoLQ](https://github.com/Bon99yun/DoLQ) LICENSE 확인 불가 | LLM이 정성·정량 평가를 함께 하며 ODE 탐색을 안내 | 정성 평가를 목적함수로 쓴다. 참고만 |
-| [APPS](https://arxiv.org/abs/2409.01416) (2024) | [APPS-ODE](https://github.com/jiangnanhugo/APPS-ODE) **MIT** | 위상 초상 스케치로 능동 질의. Strogatz NMSE 0.29 vs ODEFormer 0.93 | 후보 사이의 행동 불일치로 다음 실행을 고른다. 1단계 시뮬레이션 배분에 쓸 수 있는 아이디어 |
-| [LLM-ODE 집계자료](https://arxiv.org/abs/2607.00733) (2026-07) | 코드 없음 | **요약 통계만으로** ODE 구조와 매개변수를 추정 | 궤적 없이 통계 목표로 구조를 찾는 가장 가까운 선례 |
-
-**외부 근거 요약**
-- 기술자나 범주 목표에서 **새 항을 증류한** 검증 사례는 찾지 못했다.
-- 가장 가까운 것은 세 가지다:
-  - 지각 목표 + 매개변수 탐색 (ASAL);
-  - 정성 제약 SR (Kronberger);
-  - 궤적 목표 잔차 증류 (UDE/SINDy).
-- P2는 이 셋을 조합하는 **새 시험**이다. 외부 성공률을 그대로 옮겨 기대할 수 없다.
-
-## 2. "범주 목표의 잔차"란 무엇인가 — 설계 답
-| 옵션 | 정의 | 맞는 도구 | 판단 |
-|---|---|---|---|
-| (c) **구간 hinge** (권고) | 원하는 범주의 임계 구간에서 연속 기술자가 벗어난 거리의 합, `L = Σ_k dist(d_k, I_k(want))`. memory처럼 ac25·ac100 두 값으로 정해지는 속성은 해당 성분을 모두 쓴다. L=0 ⇔ 6/6 | CMA-ES 또는 pyribs (미분 불필요) | 코드 변경이 가장 작다. 임계값이 고정이라 평가 기준을 바꾸지 않는다 |
-| (a) 소프트 대리 | peak argmax를 softmax 주파수로, 임계를 시그모이드로 바꿔 미분 가능하게 만든다 | torch 자동미분 (torchdiffeq 불필요) | (c)가 지역 최소에 막힐 때만 쓴다. 대리와 실제 범주가 어긋날 위험이 있다 |
-| (b) 궤적 템플릿 | 원하는 속성을 가진 기존 법칙의 궤적을 목표로 삼는다 | UDE/SINDy, ODEFormer | 템플릿 선택이 임의적이고, 기존 풀로 끌려가 새로움을 해친다. **비권고** |
-- **"잔차"의 정의.** 상수 적합 뒤 남은 hinge L>0이다. 잔차 항은 `E_i ← E_i + g_θ(x0,x1,u)`로 둔다. g_θ는 매끄러운 기저 16–32개(RBF 또는 저차 다항)의 계수이며, 목표별로 CMA-ES로 맞춘다.
-- **증류.** 적합한 법칙의 4개 구동 궤적이 방문한 상태에서 `(x0,x1,u) → g_θ` 표본을 얻는다. 이 단계는 일반 회귀라 시뮬레이션이 들지 않는다.
-  - 여기에 RENAT 연산만으로 만든 사전을 두고 STLSQ(PySINDy) 또는 PySR(연산자 제한)로 증류한다.
-  - 이것이 UDE 레시피에서 "목표만 바꾼" 형태다.
-- **식별 불가.** 6개 범주 목표는 해를 많이 허용한다. 따라서:
-  - 시드 여러 개 × E-SINDy 배깅으로 **항 포함 확률**을 보고하고,
-  - 증류한 식은 반드시 **실제 시뮬레이션으로 6/6을 다시 확인**한다.
-
-## 3. 문법과 Rust 실행기 제약 (rust/renat-core 소스 확인)
-- **`invent.rs` 연산 목록.** `parse()`는 JSON 연산 문자열을 다음 고정 목록과 대조한다.
+## 0. 문제 (코드 확인 결과, v1과 같음)
+- **법칙 형태.** `s' = s + 0.01·scale·f(s,u)`. 각 항은 `f_i = A·tanh(E_i) − c·s_i`이고, "새 f-항"은 새 내부식 `E_i`를 뜻한다. INT 적중 111개 가운데 109개는 f-항 골격 457종(훈련 풀)에서 나왔다.
+- **목표.** 법칙 출력은 궤적이 아니다. 고정 구동 4종에서 나온 **연속 9차원 기술자** `[peak, ent, ac5, ac25, ac100, gain, resp, lin, drift]`이고, 여기에 임계값을 적용해 6속성 범주로 바꾼다. 적중은 6/6이다.
+  - `peak`(FFT argmax)와 `lin`(max/sum)은 매끄럽지 않다.
+  - E1 목표에는 범주 조합만 있다. INT 목표에는 연속 `desc`가 있다.
+- **Rust 실행기의 연산 집합은 고정이다.**
   - op1: `sin, tanh, neg, sq, abs, frac, sign, gauss, step`.
   - op2: `add, sub, mul, max, min`.
-  - 목록에 없으면 `unknown op`을 낸다. `law_task.check_grammar`와 `lawcheck.rs`가 허용하는 것은 v2(5개 op1), v3(+frac, sign)뿐이다.
-- **결론.**
-  1. **기존 연산의 새 조합은 변경 없이 실행된다.** 증류기를 이 연산으로 제한하면 발명 항이 곧바로 law-sim과 law-check를 통과한다.
-  2. `gauss`와 `step`은 실행기(Rust·Python 모두)에 **이미 구현되어 있다.** 문법 v4로 허용만 하면 되고, 실행기는 바꾸지 않는다(단 문법 버전 변경 = 새 과제 버전).
-  3. 나눗셈·exp·log·거듭제곱 같은 **진짜 새 연산**은 다음을 모두 바꿔야 한다: `invent.rs::ev`, `invent.py`의 `_OP1_FN`/`to_py`, `lawcheck.rs`, `law_task.check_grammar`, `tests/test_rust_parity.py`. 이는 코드·프로토콜 변경이라 P2 1차 범위에서 제외한다.
-- **457항 밖에서 문법으로 표현 가능한 후보 (가설, 측정 전).**
-  - 3차 결합 `mul(x0, sq(x1))` (반데르폴·더핑 꼴);
-  - u 곱 결합 `mul(u, x1)` (매개변수 구동);
-  - `sin(add(x0, mul(c,u)))` (위상 구동);
-  - `frac(mul(c, x0))` (톱니·위상 감기);
-  - `max/min` 조각 선형 (이완 진동);
-  - `sign(x0)·abs(x1)` (마찰형).
-  - 실제로 457항 밖인지는 `scripts/laws/int_novelty.py`의 골격 비교와 아래 기능 동등 검사로 판정한다.
+  - 문법 검사(`law_task.check_grammar`, `lawcheck.rs`)는 v2(5개 op1)와 v3(+frac, sign)만 허용한다.
 
-## 4. 위험과 "진짜 새롭고 유용한 항"의 증거
-- **dev 과적합.** dev_new는 INT·E1에서 여러 번 쓰였고, E1 final도 이미 열렸다.
-  - 증류 항의 유용성은 **새 봉인 세트**에서만 확증한다. 세트 생성 절차와 크기는 설계팀이 결정한다.
-- **"Library Learning Doesn't" 위험.** [arXiv 2410.20274](https://arxiv.org/abs/2410.20274)는 라이브러리가 사실상 1회용이 되는 현상을 보고했다. 이를 막기 위한 필수 증거:
-  1. **재사용.** 발명 항을 A 라이브러리에 추가했을 때, 그 항이 들어간 적중이 **서로 다른 목표 ≥ 2개**에 있고, 새 적중의 ≥ 20%가 발명 항을 쓴다.
-  2. **무작위 대조.** 같은 수, 같은 복잡도(노드 수 ±1)의 무작위 문법 항에 계수를 똑같이 적합해 추가한 라이브러리보다 봉인 세트 적중이 높다.
-  3. **기능적 새로움.** 방문 상태 표본에서 457항 각각에 아핀 적합을 했을 때 상관 < 0.95여야 한다. 골격만 다른 동치는 새로움으로 세지 않는다.
-  4. **실행 재확인.** 증류한 기호식으로 6/6을 다시 얻는다. g_θ(비기호)로만 맞춘 적중은 세지 않는다.
-- **stage-0 관문의 약점.** 기존 0단계는 변별력이 없었다(무작위 100개 중 5/6 도달 ≈ 0.50). 그래서 아래 1단계는 처음부터 **무작위 항 대조 팔**을 포함한다.
+## 0b. 전제를 바꾸는 진단 (EVAL-RESTRUCTURE 작업물, 12-18 미커밋·잠정 — 정본 수치는 그쪽 문서)
+- `eval-restructure.json`(다른 에이전트, `scripts/laws/eval_restructure.py`)에 따르면 **dev_new 105/105와 final 114/114가 기존 probe 보관소에서 도달 가능하다.** 97개는 깊이 1에서 도달하고, 증인(witness) 262개가 모두 재실행으로 재현된다.
+- 적중 여부는 probe 빈도와 상관이 높다(E1-A ρ=0.68). 증인 여백의 45.9%는 임계값까지 0.02 미만이다.
+- **함의.** 놓친 48개 목표는 **기존 조합(i)만으로 풀 수 있다.** 그러므로 이 목표들에서 R이 이겨도 "새 항이 필요했다"는 증거가 되지 않는다. 탐색 효율의 증거일 뿐이다.
+- **발명(iii)의 필요를 보이려면** 보관소가 닿지 않는 목표가 따로 필요하다(§6의 S_inv).
+- INT의 어휘 밖 항 51개 가운데 2개는 기존 항과 기능적으로 같았다(rms<1e-3). §5 동역학 동등성 검사의 근거다.
 
-## 5. P2 검토 초안 (1쪽)
-- **가설.** 근접 실패 목표 일부는 상수만 다시 맞추거나 기존 항을 조합하는 것으로는 닿지 않고, 457항 밖의 f-항이 필요하다. 구간 hinge 잔차를 목표로 적합하고 RENAT 연산으로 증류한 항은 다른 목표에서도 재사용된다.
-- **선행 조건 (비용 0, 실행 아님).** 사전등록 문서에 다음을 고정한다:
-  - 기록 형식: 실패 행에 최선 법칙, 속성별 일치 6비트, 연속 desc 추가;
-  - hinge 정의;
-  - 사전(dictionary) 목록;
-  - 무작위 대조 생성 규칙.
-- **1단계 — 첫 결정적 저비용 시험 (CPU만, 학습 0).**
-  - 대상: dev_new에서 A∪INT가 맞히지 못한 48개 목표 중 hinge가 가장 작은 시작 법칙이 있는 것. 시작 법칙은 기존 accepted 풀의 저장된 desc에서 조회만 하므로 시뮬레이션이 들지 않는다.
-  - 팔 (목표당 시뮬레이션 300으로 같게, 시드 3):
-    - **K** 상수만 CMA-ES;
-    - **R** 상수 + g_θ;
-    - **Rrand** 상수 + 같은 자유도의 무작위 문법 항 계수;
-    - **A+** 기존 A 탐색에 같은 추가 예산.
-  - **Go:** R의 6/6 도달 목표가 max(K, Rrand, A+)보다 ≥ 5개(48개 중) 많다. 동시에 R 도달의 ≥ 50%에서 증류식이 실행 재확인으로 6/6을 유지한다.
-  - **No-go:** R ≤ K+2 또는 R ≈ Rrand. 이 경우 "병목은 항이 아니라 상수·조성"으로 기록하고 P2를 닫는다. 실패를 성공으로 재해석하지 않는다.
-- **2단계 — 증류·감사 (1단계 Go일 때만).** PySINDy STLSQ로 증류한다(PySR은 Julia 설치 승인 후). 이어서:
-  - int_novelty와 기능 동등 검사;
-  - 발명 항 K개를 A 라이브러리에 추가한 팔 vs 같은 수의 무작위 항 팔을 dev_new에서 비교하고, 재사용을 감사한다.
-- **3단계 — 확증.** 새 봉인 세트에서 A+발명 항 vs A+무작위 항을 한 번만 연다.
-  - **성공:** ≥ +3 pp이고 재사용 기준 충족.
-  - **실패:** 차이 없음 → 기록하고 중단.
-- **연산량 (추정).** E1 A는 시뮬레이션당 약 0.06 s(6.22 s/100회)다. 1단계는 48 × 4팔 × 300 × 3시드 ≈ 17만 회 ≈ 3 CPU-h. 2단계 증류는 분 단위. T4·Kaggle은 0.
-- **자료·권리.** 모든 법칙과 궤적은 내부 문법에서 생성한다.
-  - 외부 자료와 모델 가중치는 쓰지 않는다.
-  - 코드 흡수 후보는 MIT·Apache-2.0만 둔다: PySINDy, PySR, pyribs, torchdiffeq.
-  - LICENSE가 없는 저장소(llm-srbench, QDSR, DoLQ, ASAL++, LLM-ACES)와 PTB-Search 미공개 코드는 아이디어 참고만 한다.
-  - 패키지 설치는 별도 다운로드 승인이 필요하다.
-- **Codex 의존·중복 회피 (12-18 fetch: `codex/*` 마지막 커밋은 12-17 20:41 `2ffb3fe`, 이후 없음).**
-  - P2는 순방향 대리 F, 잠재 반응 예측기, 신경 연산자를 **만들지 않는다**. 실제 Rust 시뮬레이터만 쓰고, g_θ는 목표별 블랙박스 적합이지 시스템을 가로지르는 학습 모델이 아니다.
-  - Codex의 다점 관측 함수(`codex/causal-transfer-1217`, 미병합)는 hinge의 보조 목표 후보다. 쓰려면 병합을 Codex와 합의해야 한다.
-  - Codex 잠재 연산자가 사전기록 기준을 통과하더라도 P2 1단계에는 넣지 않는다(교란 방지).
-- **설계팀 결정 필요:**
-  1. 1단계 실행 승인 여부;
-  2. 새 봉인 세트의 생성 규칙과 크기;
-  3. 문법 v4(gauss·step 허용)를 2단계 사전에 넣을지;
-  4. PySR(Julia) 설치 승인.
+## 1. 외부 원전·실제 코드 조사 (라이선스는 각 저장소 LICENSE를 raw.githubusercontent로 직접 확인, 12-18)
+| 기술 (원전·연도) | 코드 · 라이선스 | 측정 결과 (원문 기준) | RENAT 적용성 (기술자 목표, 2상태 ODE, 고정 연산) |
+|---|---|---|---|
+| **UDE** ([Rackauckas 2020](https://arxiv.org/abs/2001.04385)) | [universal_differential_equations](https://github.com/ChrisRackauckas/universal_differential_equations) MIT, [DataDrivenDiffEq.jl](https://github.com/SciML/DataDrivenDiffEq.jl) MIT | 희소 자료에서 β≈0.924, γ≈0.815 (참값 0.9, 0.8). 5% 잡음에서 약 50% 성공 | **궤적 자료가 있고 참 시스템이 있다는 전제다.** 우리에게는 둘 다 없다 → §3 |
+| **SINDy** ([Brunton 2016](https://www.pnas.org/doi/10.1073/pnas.1517384113)) / [PySINDy](https://github.com/dynamicslab/pysindy) | MIT | 후보 사전에서 STLSQ 희소 회귀로 항 선택. SINDYc는 구동 u 입력 지원 | 증류기 1순위. RENAT 연산으로 사전을 만들 수 있다. 입력은 (상태 → g) 표본이다 |
+| SINDy-PI (2020), [E-SINDy](https://arxiv.org/abs/2111.10992) (2022), [weak SINDy](https://arxiv.org/abs/2007.02848) (2021) | PySINDy에 포함, MIT | E-SINDy: 이전 보고의 2배가 넘는 잡음에서 복원. weak: 미분 없이 적분형으로 잡음 강건 | E-SINDy 배깅은 **항 포함 확률**(안정성 지표)로 쓴다. PI의 유리식은 나눗셈이 없어 (iii)에 해당하고, weak는 궤적 잡음용이라 불필요 |
+| **PySR** / SymbolicRegression.jl ([Cranmer 2023](https://arxiv.org/abs/2305.01582)) | Apache-2.0 (둘 다) | [SRBench 2.0 (2025)](https://arxiv.org/abs/2505.03977) 블랙박스 AUC 0.59 (Operon 0.68, 최상 0.72). LaSR 표 Feynman 59/100 | 연산자 집합을 제한할 수 있고 사용자 손실함수를 지원한다. Julia 설치가 필요하다(승인 대상) |
+| **SymTorch** ([Tan·Soubki·Cranmer, arXiv 2602.21307, 2026-02, v2 05-11](https://arxiv.org/abs/2602.21307), ICLR 2026 페이지 존재) | [elizabethsztan/SymTorch](https://github.com/elizabethsztan/SymTorch), PyPI `torch-symbolic` 1.0.1 (2026-02-16). README·PyPI 분류는 **MIT**인데 저장소 루트에 LICENSE 파일이 없다(main/master 404) | PyTorch 모듈을 감싸 입출력을 기록하고 **PySR로 기호 근사**한다. 트랜스포머 MLP 1–7층을 기호로 바꿔 처리량 +2–19%, VRAM 최대 −18.7%. GNN 힘 복원, PINN, Lorenz | **이름은 모호하지 않았다**(동명 프로젝트 없음. 다른 후보가 있을 가능성은 배제하지 못함). 본질은 "신경 부품 → PySR 증류" 래퍼다. g_θ가 torch 모듈일 때만 편의가 생기고 능력은 PySR과 같다. 코드 흡수 전에 LICENSE 파일 부재를 확인해야 한다 |
+| **KAN** + 기호화 ([Liu 2024](https://arxiv.org/abs/2404.19756), ICLR 2025) | [pykan](https://github.com/KindXiaoming/pykan) MIT | 작은 과학 식 복원을 시연. [공정 비교 2407.16674](https://arxiv.org/abs/2407.16674): 같은 파라미터·FLOPs에서 MLP가 대체로 우세하고, 기호식 표현만 예외이며 그 이점도 B-spline 덕분 | g_θ 자리에 넣을 수 있다. `auto_symbolic`은 **고정 함수 라이브러리에 맞추는** 방식이라 (iii)을 만들지 못한다. RBF+SINDy보다 낫다는 근거가 없다 |
+| **Operon** ([Burlacu 2020](https://github.com/heal-research/operon)) | MIT (C++) | SRBench 2.0 블랙박스 AUC 0.68. 상수 국소최적화(LM)를 내장 | **GP + 상수 최적화**는 SRBench 2.0이 지목한 상위권의 공통점이다. (i) 대조군 A+K의 외부 근거 |
+| **gplearn** | [BSD-3](https://github.com/trevorstephens/gplearn) | SRBench 2.0 AUC 0.57 | 적합도 함수를 임의로 줄 수 있다(시뮬레이터 호출 가능). 상수 최적화가 없다. 기존 `invent.search`보다 나을 이유가 없다 |
+| **DSR** ([Petersen ICLR 2021](https://arxiv.org/abs/1912.04871)) / **uDSR** ([Landajuela NeurIPS 2022](https://proceedings.neurips.cc/paper_files/paper/2022/hash/dbca58f35bddc6e4003b2dd80e42f838-Abstract.html)) | [dso-org/deep-symbolic-optimization](https://github.com/dso-org/deep-symbolic-optimization) BSD-3 | uDSR은 SRBench 252문제에서 SOTA를 주장. SRBench 2.0에서는 라이브러리 비호환으로 0.22 | RNN 정책 + risk-seeking PG로, 보상이 **미분 불필요**하다. 기술자 hinge를 보상으로 바로 쓸 수 있다. 다만 목표별 정책 학습이라 지금 "추가 학습 보류" 범위에 걸린다 |
+| **NeSymReS** ([Biggio ICML 2021](https://arxiv.org/abs/2106.06427)) / **E2E** ([Kamienny NeurIPS 2022](https://arxiv.org/abs/2204.10532)) / [TPSR](https://arxiv.org/abs/2303.06833) | MIT / Apache-2.0 / MIT | SRBench 2.0 AUC: E2E 0.41, NeSymReS 0.30, TPSR 0.47. E2E는 GP에 근접하면서 추론이 "수 자릿수" 빠르다 | (x,y) 표 입력이 전제이고 사전학습 가중치가 필요하다. 어휘가 우리 연산과 다르다. 낮음 |
+| **ODEFormer** ([d'Ascoli ICLR 2024](https://arxiv.org/abs/2310.05573)) | MIT | ODEBench에서 기존 방법을 상회. [VG-ODEFormer 2608.02662](https://www.alphaxiv.org/abs/2608.02662.md): 검증기로 후보를 걸러 VdP 오차를 크게 줄임. 다만 저자가 "후보 클래스에 없는 구조는 공급할 수 없다"고 명시 | 궤적 → 식이다. 우리 목표는 기술자라 맞지 않는다. 검증기 필터 설계(유계성·주기·진폭)만 참고 |
+| **LLM-SR** ([Shojaee ICLR 2025](https://arxiv.org/abs/2404.18400)) / **LaSR** ([Grayeli NeurIPS 2024](https://arxiv.org/abs/2409.09359)) | MIT / Apache-2.0 | LaSR Feynman 72 vs PySR 59. 방정식당 약 4 h A100. LLM-SRBench 최고 기호 정확도 31.5% | LLM이 Python 골격을 쓰므로 **고정 연산 밖의 식(iii)을 제안할 수 있는 유일한 계열**이다. 실행하려면 Rust parity 변경이 필요하다 |
+| **DreamCoder** ([Ellis PLDI 2021](https://arxiv.org/abs/2006.08381)) / [Stitch](https://github.com/mlb2251/stitch) / [LILO](https://arxiv.org/abs/2310.19791) | [ellisk42/ec](https://github.com/ellisk42/ec) MIT / Stitch MIT | Stitch는 DreamCoder 압축보다 1000–10000배 빠르다. LILO가 DreamCoder(REGEX 43.9%, LOGO 28.5%)보다 많이 푼다 | 적중 법칙에서 재사용 추상(조성 단위)을 뽑는다. **(i)의 라이브러리 성장 방식**이다. [Library Learning Doesn't](https://arxiv.org/abs/2410.20274) 때문에 재사용 감사가 필수 |
+| 2025–26 열린 표현 | [OpenEvolve](https://github.com/codelion/openevolve) Apache-2.0, [ShinkaEvolve](https://github.com/SakanaAI/ShinkaEvolve) Apache-2.0. [SymLang 2603.06869](https://arxiv.org/abs/2603.06869): 코드 링크 없음 | SymLang: 타입 문법 + 7B 제안 + MDL·블록 부트스트랩. 133계, 10% 잡음에서 구조 복원 83.7% (차순위보다 +22.4). 문법은 **고정**이고 성장시키지 않는다 | 문법을 성장시키면서 그 재사용을 검증한 사례는 **찾지 못했다**. MDL과 부트스트랩 안정성은 §4 지표로 흡수한다. LLM 코드 진화는 (iii)의 후보지만 LLM 비용이 든다 |
+
+v1의 나머지 행(ASAL, shape-constrained SR, QDSR, pyribs, APPS, LLM-ODE 집계, PTB-Search)은 유지한다(b7c1d0e §1).
+
+**결론.** **기술자·범주 목표에서 새 항을 증류하고, 그 항이 다른 목표에서 재사용됨을 보인 검증 사례는 외부에 없다.** 구성 요소별로는 근거가 있다:
+- 궤적 잔차 → 증류 (UDE/SINDy/SymTorch);
+- 미분 불필요 보상 SR (DSR, gplearn);
+- GP + 상수 최적화 (Operon, PySR).
+
+## 2. 분류: 무엇을 보이는가 (i)/(ii)/(iii)
+| 범주 | 정의 | 실행기·문법 변경 | 성공했을 때 보이는 것 | 보이지 못하는 것 |
+|---|---|---|---|---|
+| **(i) 기존 연산의 새 조합** | v3 연산만 쓰는, 457 골격 밖의 E_i | 없음 | 훈련 풀 밖에서 **탐색·증류로 조합 공간을 넓힐 수 있다**. "닫힌 것은 문법이 아니라 풀"(§0)이라는 진단을 직접 시험 | 새 연산·법칙의 발명. 이것은 문법 안의 탐색 개선이다 |
+| **(ii) 구현됐지만 문법에서 닫힌 연산 열기** | `gauss`, `step` 허용 (문법 v4) | 실행기 0, 문법 버전 변경(새 과제 버전) | 이미 있는 표현력의 **도달 가능성**. 문법 설계가 병목이었는지 | 발명. 사람이 미리 넣어 둔 연산이다 |
+| **(iii) 진짜 새 연산·법칙** | 나눗셈, exp, log, 지연, 적분 상태, 새 결합 형식 등 | `invent.rs::ev`, `invent.py`, `lawcheck.rs`, `check_grammar`, `test_rust_parity.py` | **열린 표현 발명**. 단, 같은 동작을 (i)/(ii)로 만들 수 없음을 §5로 보여야 한다 | – |
+- 보고 규칙: 결과는 항상 (i)/(ii)/(iii)로 나눠 따로 센다. (ii)의 성공을 (iii)으로 보고하지 않는다.
+- 1차 범위는 (i)과 (ii)다. (iii)은 (i)·(ii)가 닫지 못한 잔차가 **측정으로 확인된 뒤**에만, 별도 승인으로 진행한다.
+- (iii) 후보는 증류 사전에 "후보 연산"으로 넣어 미리 볼 수 있다(Python에서만). 실행기 반영은 하지 않는다.
+
+## 3. 두 잔차 개념의 분리 (v1의 "UDE와 같다" 서술을 정정)
+| | **R-desc: 목표 기술자 잔차** (P2가 실제로 하는 것) | **R-dyn: 설명되지 않은 동역학 잔차** (검증된 UDE) |
+|---|---|---|
+| 기준 | 목표 범주 구간까지의 hinge 거리 `L = Σ_k dist(d_k, I_k)` | 관측 궤적과 알려진 부분 모델의 차이 |
+| 참값 | **없다.** L=0인 법칙은 많다 | 있다. 하나의 참 시스템이 자료를 만들었다 |
+| g_θ의 의미 | 많은 설계 자유도 가운데 **한 선택** | 빠진 물리항의 추정치 (자료가 충분하면 식별 가능) |
+| 증류 결과 | **어떤** 항이다. 필연적인 항이 아니다 | 빠진 **그** 항의 후보이고, 참값과 대조할 수 있다 |
+| 외부 측정치의 이전 | 불가 | UDE·SINDy 복원율 |
+| 필요한 증거 | 안정성(포함 확률) + 구조적 새로움(§5) + **새 목표에서의 유용성(§7)** | 참값 복원, 외삽 |
+- 따라서 P2는 "UDE를 적용한다"가 아니라 "**UDE·SINDy의 증류 기계장치를 설계 문제(역설계)에 쓴다**"이다. 외부 성공률을 기대치로 옮기지 않는다.
+- R-dyn에 해당하는 상황이 RENAT 안에 생기는 경우는 하나다: 기존 적중 법칙의 궤적을 **다른 법칙으로** 재현하려는 하위 실험. P2에는 넣지 않는다.
+
+## 4. 비용·품질 지표 (모든 팔에 같은 표로 보고)
+| 지표 | 정의 | 비고 |
+|---|---|---|
+| 시뮬레이션 수 | Rust law-sim 호출 수 | 팔 사이에서 같게 맞춘다 (주 통제) |
+| 총 벽시계 | 시작 법칙 조회부터 재확인까지. 1스레드, 다른 python 없음(E1 cost 규칙) | 같은 벽시계 비교도 따로 보고 |
+| 최적화 비용 | CMA-ES 세대 수, CPU-s, 실패한 재시작 | K·R·Rrand |
+| 증류 비용 | STLSQ CPU-s, (승인 시) PySR CPU-h, 사전 크기 | 시뮬레이션 0이어도 0으로 적지 않는다 |
+| 라이브러리 비용 | 항 추가 후 A 탐색 1회 CPU-s 변화, 조회 비용 | 라이브러리가 커지면서 생기는 감속 |
+| 식 복잡도 | 노드 수, 깊이, 상수 수, MDL 비트 | 증류식 vs 무작위 대조를 같은 복잡도로 |
+| 안정성 | 시드 3 × 배깅 20에서 **항 포함 확률**. 상수 ±1% 섭동 뒤 6/6 유지율. 600단계 유계 | 포함 확률 < 0.6인 항은 "발명"으로 세지 않는다 |
+| 일반화 | 새 봉인 세트 적중(§6), 다른 목표·작업으로의 전이(§7) | 주 판정 |
+| 회귀 | 항을 추가한 뒤 기존 적중을 잃은 수 | 0이 아니면 보고 |
+
+## 5. 구조적 새로움 시험 (P2 전용. 문자열 차이는 새로움이 아니다)
+EVAL-RESTRUCTURE.md가 생기면 그 분류의 "열린 표현" 항목이 상위 정본이고, 이 절은 그 하위 구현이다. 아래 네 단계를 **모두** 통과해야 새 항으로 센다:
+1. **정규화.** sympy로 단순화하고 상수를 기호화한 뒤 골격이 457종이나 기존 A 라이브러리와 같으면 탈락한다. (`int_novelty.py`의 골격 비교를 확장)
+2. **동역학 동등성.** 적합된 법칙의 4개 구동에서 방문한 상태 표본 위에서 E_new를 기존 항 하나 또는 둘의 아핀 결합으로 근사한다. R² ≥ 0.95이면 "재표현"으로 탈락한다. 이 검사는 시뮬레이션이 들지 않는다.
+3. **위상 서명.** 고정점 수와 안정성(야코비안 고유값 부호), 극한 주기 유무, 구동 응답 형태(gain·resp)가 **기존 항으로 바꾼 법칙**과 달라야 한다. 대체 법칙은 2번 단계의 최선 근사로 만든다. 서명 차이를 정량 기준 하나로 고정하는 것은 사전등록에서 정한다.
+4. **도달 불가 증거.** 같은 예산의 A+K(§8의 팔 1)가 해당 목표를 맞히지 못했어야 한다. 이것은 "유한 탐색에서 미발견"일 뿐 "문법상 불가능"이 아님을 명시한다(D-PARALLEL 원칙).
+- 결과는 (i)/(ii)/(iii)별로 센다.
+
+## 6. 탐색 시험과 확증 시험의 분리
+| | 탐색 (exploratory) | 확증 (confirmatory) |
+|---|---|---|
+| 대상 | dev_new에서 A∪INT가 놓친 48개 목표 (이미 여러 번 봤음) | **새 봉인 세트 S_new**: E1 probe 생성기 + 새 시드, 생성 직후 SHA를 기록하고 P2 코드 실행 전에 봉인. dev/final/L-approx와 겹치지 않는 목표 |
+| 허용 | 반복, 사전 수정, 기준 조정 (모두 기록) | 사전등록 고정 후 **1회 개봉** |
+| 결과의 지위 | 가설 생성과 Go/No-go만. 승격 근거가 아니다 | 유일한 승격 근거 |
+| 크기 | 48 | 설계팀 결정. 105(dev와 동일) 이상 권고. +3 pp 검출력을 E1 power sim으로 산정 |
+- **발명용 세트 S_inv (탐색 1단계와 분리).** §0b 때문에 따로 둔다.
+  - 구성: 600k probe 보관소에 증인이 **0개**인 범주 조합, 또는 보관소 기술자 점들로부터 hinge 거리가 상위 분위수 이상인 연속 기술자 영역.
+  - 해가 존재한다는 보장은 없다. 그래서 적중률이 아니라 **도달 수**와 A+K, A(v4) 대비 차이로 보고한다. 도달한 법칙은 §5로 판정한다.
+  - S_inv에도 탐색 절반과 봉인 절반을 둔다.
+- 기존 잠금 평가와 E1 final은 바꾸거나 다시 쓰지 않는다. 탐색에서 실패한 목표를 확증 집합에 넣지 않는다.
+
+## 7. 전이·유용성 시험 (증류 항이 다른 목표에서도 쓸모 있는가)
+- **절차.** 탐색 단계에서 증류하고 §5를 통과한 항 K개를 A 라이브러리에 추가한다(A+N). 그다음 S_new에서 비교한다:
+  - A+N;
+  - A+Rand_K: 같은 수, 같은 복잡도(노드 ±1)의 무작위 문법 항에 같은 방식으로 상수를 적합한 것;
+  - A+Kconst: 상수 최적화만 추가;
+  - A+Budget: 같은 추가 시뮬레이션과 벽시계.
+- **유용성 판정 (모두 충족).**
+  1. A+N이 셋 모두보다 ≥ 3 pp 높다.
+  2. 새 적중의 ≥ 20%가 발명 항을 쓴다.
+  3. 발명 항을 쓴 적중이 **유도 목표와 다른 목표 ≥ 2개**에 있다.
+  4. 회귀 0.
+- **다른 작업으로의 전이 (선택, 2차).** 같은 항을 다음에 넣어 본다:
+  - 다른 구동 세트;
+  - 이미 구현된 Lenia 프로그램 언어(INT-XL 초안).
+  - 규칙은 "2개 매체 이상에서 압축되는 추상만 공유"(MAP-2 §C)다. 한 매체 전용이면 그렇게 기록한다.
+
+## 8. 대조군과 대안 순위 (P2를 지배하는 것이 있는가)
+**1단계 팔** (같은 시뮬레이션 수, 시드 3, 탐색 48목표):
+| 팔 | 내용 | 무엇을 반증하는가 |
+|---|---|---|
+| K | 상수만 CMA-ES | "상수만 문제였다" |
+| A+K | 기존 A 탐색 + 내부 상수 최적화 (Operon/PySR식) | "(i) 조합 + 상수로 충분하다" |
+| A(v4) | 문법 v4(gauss·step), 나머지는 A와 같음 | "(ii) 닫힌 연산이 병목이었다" |
+| R | 상수 + g_θ 잔차 (R-desc) | 주 가설 |
+| Rrand | 상수 + 같은 자유도의 무작위 문법 항 | "자유도 증가 효과일 뿐" |
+| A+ | 기존 A에 같은 추가 예산 | "예산 효과일 뿐" |
+- **Go 조건.**
+  - R의 6/6 목표가 max(K, A+K, A(v4), Rrand, A+)보다 ≥ 5개 많다.
+  - 동시에 R 적중의 ≥ 50%에서 증류식이 재확인 6/6을 유지한다.
+  - 동시에 그중 ≥ 3개가 §5를 통과한다.
+- **No-go.** R ≤ max(나머지)+2 → "병목은 항이 아니라 상수·조성·예산"으로 기록하고 닫는다. A+K나 A(v4)가 이기면 그 결과는 (i)·(ii)의 성과로만 기록하고 **발명으로 해석하지 않는다**.
+- **비용 (추정).** 6팔 × 48 × 300 × 3시드 ≈ 26만 회 × 0.06 s ≈ 4.3 CPU-h. 증류는 분 단위. GPU 0.
+
+**대안 순위** (증거 강도 × 적합성 × 비용 기준; 학습 보류 지침 반영):
+1. **A+K (GP + 상수 최적화).** 외부 근거가 가장 강하고(SRBench 2.0 상위권의 공통점) 코드 변경이 가장 작다. (i)에 대해서는 **P2를 지배할 가능성이 높다.** 그래서 P2보다 먼저, 또는 함께 대조군으로 돌린다.
+2. **A(v4) 문법 개방.** 실행기를 바꾸지 않는다. (ii)에 대해서는 P2를 지배한다. 단, 발명은 아니다.
+3. **P2 (R-desc → SINDy 증류).** 위 둘이 닫지 못한 잔차에서만 가치가 있다. **(iii) 후보를 데이터로 드러낼 수 있는 유일한 무학습 경로**다. SymTorch·KAN은 여기의 g_θ와 증류기를 바꾸는 변형일 뿐이고 능력을 추가하지 않는다.
+4. **DSR/uDSR식 미분 불필요 보상 탐색.** hinge를 보상으로 직접 쓸 수 있지만 정책 학습이 필요하다 → 학습 보류가 풀린 뒤.
+5. **LLM 코드 진화 (LLM-SR, OpenEvolve, ShinkaEvolve).** (iii) 연산 제안이 가능하지만 LLM 비용과 parity 변경이 든다. P1(INT를 사전분포로)과 합칠 때만.
+6. **Stitch/DreamCoder 압축.** 독립 경로가 아니라 §7 이후 라이브러리 관리용이다.
+7. **사전학습 SR 트랜스포머 (ODEFormer, E2E, NeSymReS, TPSR).** 궤적·표 입력이 전제이고 가중치 다운로드가 필요하다 → 비권고.
+- **§0b를 반영한 순서.**
+  1. 48개 목표에서 6팔을 돌린다. 이것은 (i)·(ii) 탐색 효율의 시험이다.
+  2. S_inv 탐색 절반에서 K, A+K, A(v4), R, Rrand를 돌린다. 이것이 발명의 시험이다.
+  - 둘 다 Go일 때만 §7을 확증한다.
+- **판정.** (iii) 발명에서 P2를 지배하는 검증된 대안은 없다. (i)·(ii)에서는 1·2가 더 싸고 강할 수 있다. 그래서 **P2를 단독으로 돌리지 말고 1·2를 같은 1단계에 함께 넣는 것**을 권고한다.
+
+## 9. Codex 현황과 중복 회피 (12-18 fetch)
+- 12-17 이후 `codex/*` 커밋:
+  - `codex/causal-transfer-1217` (b785a6b 12-17 20:39): 마지막. E1 교차 검증, **F 입력 식별 불가 반례 3쌍**, 다점 관측 함수(`compose.py`, 미병합).
+  - `codex/neural-operator-1217` (2ffb3fe 12-17 20:41): 마지막. `operator-2026-12-17/README.md`의 사전 기록만 있다. 시스템 단위 문맥 학습으로 반응을 예측하는 잠재 연산자이며 TinyNet, CPU. 결과 커밋은 없다.
+  - 그 이후 Codex 커밋은 없다.
+- **재사용할 것.**
+  - 식별 불가 반례는 §3의 "R-desc는 식별 불가" 주장을 독립적으로 뒷받침한다.
+  - 다점 관측 함수는 hinge의 보조 기술자 후보다. 쓰려면 Codex와 병합을 합의해야 한다.
+  - 잠재 연산자가 사전기록 기준을 통과하면 R 팔의 **사전 선별 대리**로 쓸 수 있다. 단 P2 1단계에는 넣지 않는다(교란 방지).
+- **피할 것.** P2는 다음을 만들지 않는다:
+  - 순방향 대리 F, 궤적 수준 인과·잠재 모델, 신경 연산자;
+  - 목표를 가로지르는 학습형 g_θ.
+  - g_θ는 목표별 블랙박스 계수 적합이다.
+  - 매체 간 전이(§7의 2차)는 Codex의 전이 주도 영역과 겹치므로 착수 전에 조율한다.
+
+## 10. 설계팀 결정 필요 (실행 승인 아님)
+1. 1단계(6팔, ≈4.3 CPU-h) 실행 승인 여부. 특히 A+K와 A(v4)를 P2와 같은 사전등록에 넣을지.
+2. S_new와 S_inv(보관소 미도달 목표)의 생성 규칙·크기·봉인 절차.
+3. 문법 v4를 새 과제 버전으로 허용할지. (iii) parity 변경 경로를 열지.
+4. 설치 승인: PySINDy(MIT, pip), PySR/SymTorch(Julia 필요. SymTorch는 LICENSE 파일 부재 확인 필요).
+5. §5 위상 서명 기준과 §7 전이 대상 매체.
