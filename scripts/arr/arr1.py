@@ -142,7 +142,8 @@ def run(data, out_dir):
             else:
                 mix = gates[..., 0] * lg.log_softmax(-1).gather(-1, tgt[..., None])[..., 0].exp()
             for j, L in enumerate(LAGS):
-                src = torch.cat([torch.zeros_like(x[:, :L - 1]), x[:, :x.shape[1] - L + 1]], 1) if L > 1 else x
+                T_ = x.shape[1]; k = min(L - 1, T_)
+                src = torch.cat([torch.zeros_like(x[:, :k]), x[:, :T_ - k]], 1) if L > 1 else x
                 valid = (torch.arange(x.shape[1])[None, :, None] >= L - 1).float()
                 g = gates[..., j + 1] * valid
                 mix = mix.scatter_add(-1, src[..., None], g[..., None]) if tgt is None else mix + g * (src == tgt).float()
