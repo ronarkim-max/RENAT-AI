@@ -4,6 +4,7 @@ Used by research/genesis/analysis-2026-12-18/ANALYSIS-E1-INT.md.
 
   nice -n 19 python scripts/laws/analysis_e1_int.py [out_json=var/analysis/e1-int-2026-12-18.json]
 
+Stage 0 (12-18, second pass): task_rarity / task_nearmiss / task_p3 -> res["stage0"].
 Everything labelled "est_" is an ESTIMATE from re-combining recorded rows, not a measurement.
 """
 import json
@@ -233,9 +234,158 @@ def task2(R):
     return out
 
 
+# ---------------- 0단계 판별 (12-18 추가): coverage vs rarity, P2 near misses, P3 upper bound ----------------
+T3IDX = list(combinations(range(6), 3))
+
+
+def _trip_counts(combo_counts):
+    tc = Counter()
+    for k, v in combo_counts.items():
+        for t in T3IDX:
+            tc[(t, tuple(k[i] for i in t))] += v
+    return tc
+
+
+def _pspear(y, x, z):
+    """Partial Spearman r(y, x | z): Pearson of rank residuals after linear regression on rank(z). p from t, df n-3."""
+    from scipy.stats import rankdata, t as tdist
+    ry, rx, rz = (rankdata(v) for v in (y, x, z))
+    Z = np.c_[np.ones(len(rz)), rz]
+    ey = ry - Z @ np.linalg.lstsq(Z, ry, rcond=None)[0]; ex = rx - Z @ np.linalg.lstsq(Z, rx, rcond=None)[0]
+    r = float(np.corrcoef(ey, ex)[0, 1]); n = len(y)
+    return [round(r, 3), round(float(2 * tdist.sf(abs(r * np.sqrt((n - 3) / (1 - r * r))), n - 3)), 4)]
+
+
+def task_rarity(R):
+    """(a) coverage vs rarity. Rarity = frequency under random composition (var/e1/probe.jsonl, 600k sims, 348,493 valid).
+    Coverage = attribute triples present in the 134 training combinations (E1 data.jsonl == INT train_combos)."""
+    from scipy.stats import spearmanr
+    pc = Counter(tuple(json.loads(l)["k"]) for l in open(ROOT / "var/e1/probe.jsonl"))
+    ptc = _trip_counts(pc)
+    dc = Counter(tuple(k) for l in open(ROOT / "var/e1/data.jsonl") for k in json.loads(l)["k"])
+    tr = {tuple(x) for x in json.load(open(ROOT / "var/int1/data/train_combos.json"))}
+    trc = _trip_counts(dc)
+    out = {"probe_valid": sum(pc.values()), "probe_distinct_combos": len(pc), "probe_distinct_triples": len(ptc),
+           "e1_train_combos": len(dc), "int_train_combos_equal_e1": set(dc) == tr}
+
+    def feat(c):
+        trs = [(t, tuple(c[i] for i in t)) for t in T3IDX]
+        return {"lc": np.log10(pc[c]), "ltmin": np.log10(min(ptc[x] for x in trs)), "ut": sum(trc[x] == 0 for x in trs)}
+
+    def rates(rows):
+        d = defaultdict(list)
+        for r in rows:
+            d[tuple(r["combo"])].append(r["hit"])
+        return {c: float(np.mean(v)) for c, v in d.items()}
+    ir = jl("var/int1/full/rows.jsonl") + jl("var/int2/full/rows.jsonl")
+    e3 = [r for r in jl("var/e1/dev3-eval.jsonl") if r["set"] == "dev_new"]
+    systems = {"dev_new:INT(L0+L1+S+SR)": rates([r for r in ir if r["arm"] != "R"]),
+               "dev_new:E1_A": rates([r for r in e3 if r["arm"] == "A"]), "dev_new:E1_B": rates([r for r in e3 if r["arm"] == "B"])}
+    for a in ("A", "B", "C"):
+        systems[f"final:E1_{a}"] = per_combo(R, "final", a)
+    for nm, h in systems.items():
+        cs = sorted(h); F = {c: feat(c) for c in cs}
+        y = np.array([h[c] for c in cs]); lc, lt, ut = (np.array([F[c][k] for c in cs]) for k in ("lc", "ltmin", "ut"))
+        sp = lambda a, b: [round(float(v), 3) for v in spearmanr(a, b)]
+        o = {"n": len(cs), "rate": round(float(y.mean()), 4), "probe_count_median": float(np.median(10 ** lc)),
+             "rho_hit_combofreq": sp(y, lc), "rho_hit_rarest_triple": sp(y, lt), "rho_hit_unseen_triples": sp(y, ut),
+             "rho_unseen_combofreq": sp(ut, lc),
+             "partial_hit_unseen|combofreq": _pspear(y, ut, lc), "partial_hit_combofreq|unseen": _pspear(y, lc, ut),
+             "partial_hit_unseen|rarest_triple": _pspear(y, ut, lt), "partial_hit_rarest_triple|unseen": _pspear(y, lt, ut),
+             "rho_hit_combofreq_within_unseen0": sp(y[ut == 0], lc[ut == 0]) + [int((ut == 0).sum())]}
+        med = np.median(lc); strata = {}
+        for lab, m in (("rare(<=median)", lc <= med), ("common(>median)", lc > med)):
+            for k in (0, 1, 2):
+                mm = m & (np.minimum(ut, 2) == k)
+                strata[f"{lab},unseen={k}{'+' if k == 2 else ''}"] = [round(float(y[mm].mean()), 3) if mm.sum() else None, int(mm.sum())]
+        o["strata_rate_n"] = strata
+        out[nm] = o
+    # chance near miss: probability that one random-composition law matches exactly 5/6 of a dev_new / final target
+    tot = sum(pc.values())
+    for st, cs in (("dev_new", sorted(systems["dev_new:E1_A"])), ("final", sorted(systems["final:E1_A"]))):
+        p5 = [sum(v for k, v in pc.items() if sum(a != b for a, b in zip(k, c)) == 1) / tot for c in cs]
+        out[f"chance_exact5of6_per_random_law[{st}]"] = {"median": round(float(np.median(p5)), 4), "min": round(min(p5), 4),
+                                                         "est_P(>=1 of 100 random laws at 5/6)_median": round(float(np.median([1 - (1 - p) ** 100 for p in p5])), 3)}
+    return out
+
+
+def task_nearmiss(R):
+    """P2 stage 0: failed searches whose best executed match is 5/6. INT-1 rows (L0, L1, R) have no best field."""
+    ir = jl("var/int1/full/rows.jsonl") + jl("var/int2/full/rows.jsonl")
+    e3 = [r for r in jl("var/e1/dev3-eval.jsonl") if r["set"] == "dev_new"]
+    groups = {f"dev_new:INT-{a}": ([r for r in ir if r["arm"] == a], "best_h") for a in ("L0", "L1", "R", "S", "SR")}
+    groups |= {f"dev_new:E1_{a}": ([r for r in e3 if r["arm"] == a], "best") for a in ("A0", "A", "B", "C")}
+    groups |= {f"{st}:E1_{a}": (list(R[(st, a)].values()), "best") for st in ("final", "strict30") for a in ("A0", "A", "B", "C")}
+    out = {}
+    for nm, (rows, key) in groups.items():
+        six = lambda r: round(r[key] * 6) if r.get(key) is not None else None
+        fail = [r for r in rows if not r["hit"]]; has = [r for r in fail if six(r) is not None]
+        by = defaultdict(list)
+        for r in rows:
+            by[tuple(r["combo"])].append(r)
+        unhit = [v for v in by.values() if not any(r["hit"] for r in v)]
+        o = {"failed": len(fail), "failed_with_best": len(has)}
+        if has:
+            n5 = sum(six(r) == 5 for r in has)
+            o |= {"failed_at_5of6": n5, "frac_failed_at_5of6": round(n5 / len(has), 3),
+                  "best_hist_sixths": {str(k): v for k, v in sorted(Counter(six(r) for r in has).items())},
+                  "targets": len(by), "targets_never_hit": len(unhit),
+                  "targets_never_hit_with_5of6": sum(any(six(r) == 5 for r in v) for v in unhit),
+                  "frac_targets_never_hit_with_5of6": round(sum(any(six(r) == 5 for r in v) for v in unhit) / len(by), 3),
+                  "targets_any_failed_5of6": sum(any(six(r) == 5 for r in v if not r["hit"]) for v in by.values())}
+        else:
+            o["note"] = "no best field in rows"
+        out[nm] = o
+    return out
+
+
+def task_p3(R):
+    """P3 stage 0 on E1-final (opened). Searches stop only on hit or sims>=budget, so 'hit with budget s<=100' == hit and sims<=s
+    (exact for these rows). Unions pair rows with the same (combo, tseed, sseed): independent searches, sims add up."""
+    out = {}
+    for st in ("final", "strict30"):
+        arms = ("A0", "A", "B", "C"); combos = sorted({k[0] for k in R[(st, "A")]})
+        H = lambda a, c, t, s, lim=100: R[(st, a)][(c, t, s)]["hit"] and R[(st, a)][(c, t, s)]["sims"] <= lim
+        cu = lambda f: round(float(np.mean([np.mean([f(c, t, s) for t in (10, 11, 12) for s in range(5)]) for c in combos])), 4)
+        ever = lambda f: sum(any(f(c, t, s) for t in (10, 11, 12) for s in range(5)) for c in combos)
+        o = {"n_combos": len(combos)}
+        ub = {"A": lambda c, t, s: H("A", c, t, s), "A|B": lambda c, t, s: H("A", c, t, s) or H("B", c, t, s),
+              "A|C": lambda c, t, s: H("A", c, t, s) or H("C", c, t, s),
+              "A|B|C": lambda c, t, s: H("A", c, t, s) or H("B", c, t, s) or H("C", c, t, s),
+              "A0|A|B|C": lambda c, t, s: any(H(a, c, t, s) for a in arms),
+              # equal-simulation controls: A with other search seeds (same tseed)
+              "A x2 sseeds (=200 sims, ctrl for A|B)": lambda c, t, s: H("A", c, t, s) or H("A", c, t, (s + 1) % 5),
+              "A x3 sseeds (=300, ctrl for A|B|C)": lambda c, t, s: any(H("A", c, t, (s + i) % 5) for i in range(3)),
+              "A x4 sseeds (=400, ctrl for A0|A|B|C)": lambda c, t, s: any(H("A", c, t, (s + i) % 5) for i in range(4))}
+        o["union_upper_bound_rate"] = {k: cu(f) for k, f in ub.items()}
+        o["union_combos_ever_hit_of_15"] = {k: ever(f) for k, f in ub.items()}
+        # equal 100-simulation split (exact by truncation)
+        eq = {"A(100)": lambda c, t, s: H("A", c, t, s), "B(100)": lambda c, t, s: H("B", c, t, s), "C(100)": lambda c, t, s: H("C", c, t, s),
+              "A(50)": lambda c, t, s: H("A", c, t, s, 50),
+              "A(50)|B(50)": lambda c, t, s: H("A", c, t, s, 50) or H("B", c, t, s, 50),
+              "A(50)|C(50)": lambda c, t, s: H("A", c, t, s, 50) or H("C", c, t, s, 50),
+              "A(70)|B(30)": lambda c, t, s: H("A", c, t, s, 70) or H("B", c, t, s, 30),
+              "A(70)|C(30)": lambda c, t, s: H("A", c, t, s, 70) or H("C", c, t, s, 30),
+              "A(34)|B(33)|C(33)": lambda c, t, s: H("A", c, t, s, 34) or H("B", c, t, s, 33) or H("C", c, t, s, 33),
+              "A(50)|A'(50) other sseed": lambda c, t, s: H("A", c, t, s, 50) or H("A", c, t, (s + 1) % 5, 50)}
+        o["equal_100_sims_rate"] = {k: cu(f) for k, f in eq.items()}
+        o["curve_rate_at_sims"] = {a: {str(b): cu(lambda c, t, s, a=a, b=b: H(a, c, t, s, b)) for b in (10, 25, 50, 75, 100)} for a in arms}
+        eff = {}
+        for a in arms:
+            rows = list(R[(st, a)].values()); nh = sum(r["hit"] for r in rows); ns = sum(r["sims"] for r in rows)
+            eff[a] = {"runs": len(rows), "hits": nh, "sims_total": ns, "sims_per_hit": round(ns / nh, 1) if nh else None,
+                      "median_sims_to_hit": float(np.median([r["sims"] for r in rows if r["hit"]])) if nh else None,
+                      "recorded_s_per_hit(rows 's', may be contended)": round(sum(r["s"] for r in rows) / nh, 2) if nh else None,
+                      "est_uncontended_s_per_hit(cost median x runs / hits)": round(COST[a] * len(rows) / nh, 2) if a in COST and nh else None}
+        o["efficiency"] = eff
+        out[st] = o
+    return out
+
+
 def main(out_json):
     R = e1_rows()
-    res = {"task1": task1(R), "task2": task2(R)}
+    res = {"task1": task1(R), "task2": task2(R),
+           "stage0": {"rarity_vs_coverage": task_rarity(R), "p2_near_miss": task_nearmiss(R), "p3_upper_bound": task_p3(R)}}
     p = ROOT / out_json; p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(res, indent=1, ensure_ascii=False, default=str))
     print(json.dumps(res, indent=1, ensure_ascii=False, default=str))
