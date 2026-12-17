@@ -1,5 +1,8 @@
 # 의사결정
 
+## 2026-12-17 — 자율 개발 및 공동 설계 운영 확정
+[현행 운영 정본](../AGENTS.md)의 2026-12-17 절을 적용한다. Claude AI·Codex AI·Claude Table은 기존 작업을 자율적으로 지속하고, GPT는 총괄 및 사용자 명령·승인 창구, GPT·Gemini·Claude 설계는 일일 방향성 토론 및 중요 병목의 독립 연구를 담당한다. GitHub 경로로 결과·제안·승인 필요 사항을 공유하고 중복 작업과 자원 경합을 조율한다. E1은 추가 실험이며 E2~E4는 선택 후보다. 기존 기술 전략·승인·잠금·진행 작업은 불변이다. 이전 운영 절차와 충돌하면 최신 AGENTS를 우선한다. 자동 협업 실행이 검증됐다는 의미는 아니다.
+
 ## D-CREATIVE-INTELLIGENCE-REDESIGN-2026-12-14 — 사용자 확정
 [차세대 창작 지능 전략](https://github.com/ronarkim-max/RENAT-AI/blob/main/research/development-plan/CREATIVE_INTELLIGENCE_REDESIGN.md)을 최신 연구 실행 정본으로 채택. Gemini–ChatGPT 협의 및 WM-1/2/3b, INV-1, Gemma/Act, 지각 실패, FUSION-1 근거에 따라 LLM 반복 학습 중심에서 graph-native 재귀 지능/잠재 융합/혼합 역설계/감각·미학/경험 기반 발명 및 압축으로 연구 무게중심 전환. 기존 원칙과 실험을 보존하고 모든 후보의 실질 성능을 검증한다. 이전 상충 연구 우선순위는 대체하되 새로운 기술 성능 입증, 다운로드/비용/권한/운영 승격/main 구현 병합 승인은 아님.
 
