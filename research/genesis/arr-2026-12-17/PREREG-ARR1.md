@@ -42,3 +42,11 @@ rule-based (music4.compose_events). ARR-1 replaces the rules with a learned, ext
   - **Primary:** GRU verbatim-copy rate ≤ 5%, AND its |structure − test| is smaller than Markov's on both lags.
 - **Not claimed even if T1–T3 pass:** better music. Quality needs listening (CREATE-7, a separate prereg, rendering ARR
   plans through RENAT vs the rule arrangement).
+
+## Deviation (12-17 09:12, before any test number was seen)
+- The first run built a 3.51 M-parameter net: the untied output head was 5 × 3360 × 192. That breaks the ≤ 1.5 M
+  rule, so the run was killed after epoch 0. Only its validation bits (5.105) were seen, no test or OOD value.
+- The head is now tied to the input embedding (per-role H → E projection, E = 48, shared E × V), with an assert on
+  ≤ 1.5 M.
+- The vocabulary turned out to be 3,360 tokens. The data filter (4/4 only, as preregistered) kept 8,138 songs: train
+  7,088, val 405, test 359, OOD (folk) 286.
