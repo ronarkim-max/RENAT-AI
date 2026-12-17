@@ -59,3 +59,18 @@ Raw data: `var/int2/full/` (not committed); PC `results\kaggle\renat-int2-full`.
 | **union A ∪ INT** | **57** |
 
 - The LLM line adds 13 targets that A did not reach. The union covers 57/105, against A alone at 44.
+
+## Hit-law novelty analysis (zero cost, 12-18 07:15; descriptive only, exploratory status unchanged, verdict unchanged)
+- Script: `scripts/laws/int_novelty.py`. Inputs: 128 INT-1+INT-2 hits (111 unique laws, 39 targets) and 25,186 INT-1 training laws.
+- Distance: token edit distance on prefix notation; nearest law by prefilter, so an upper bound. `skel` ignores constants. The x0↔x1 mirror counts as the same law.
+- **Most hits are near-copies.** Nearest-law median: full 4 tokens, skel 2. Training laws to each other: also 4 and 2, so hits sit inside the training distribution.
+- Skel 0 (structure of a training law, only constants or scale changed): 17% (19/111). Skel ≤ 4: 84%.
+- One INT-2 SR hit is an x0↔x1 mirror of a training law: a functional copy with different text. This qualifies the earlier "every hit is new".
+- Classes, all hits / 17 laws on the 13 INT-only targets: copy 1/0, constant-tweak 18/4, recombination of seen components 31/3, small mutation (skel ≤ 4) 49/6, new structure 12/4.
+- **Where the novelty is:** in 109/111 laws, both f0 and f1 come from the 457-term training pool. The readout `out` is unseen in 60/111 (INT-only: 10/17).
+- The 12 "new-structure" laws each copy at least one f-term exactly. Only 2/111 (INT-1 L1 and INT-2 S, both on INT-only targets) contain any f-term not in training.
+- Constants: 99.2% occur in training; scale values 100%.
+- Size and depth: 31.1 nodes and 5.45, against training 31.5 and 5.42. Operator shares are within ±2 pp of training (sign +1.9, sub −1.9).
+- Reading: the LLM reaches new targets by re-pairing known dynamics and editing the readout slightly. It does not invent new dynamics.
+- The INT-only hits (skel median 3) are not more novel than the other hits.
+- Listening set (not committed): `/mnt/user-data/outputs/int-hits-audio/`. 12 hits, one per INT-only target except one, plus 4 nearest-training pairs.
