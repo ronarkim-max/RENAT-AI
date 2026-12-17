@@ -1,0 +1,143 @@
+{
+ "set": "unseen8",
+ "T3": {
+  "rates": {
+   "A0": 0.175,
+   "A": 0.425,
+   "B": 0.075,
+   "C": 0.125,
+   "B-noexec": 0.075,
+   "C-noexec": 0.05,
+   "C-shuf": 0.0,
+   "C-oracle": 0.1
+  },
+  "median_s": {
+   "A0": 1.397,
+   "A": 5.497,
+   "B": 0.707,
+   "C": 0.785,
+   "B-noexec": 0.833,
+   "C-noexec": 0.964,
+   "C-shuf": 0.748,
+   "C-oracle": 0.732
+  },
+  "primary": {
+   "B-A": {
+    "n_combos": 8,
+    "delta_pp": -35.0,
+    "p_perm": 0.984375,
+    "ci": [
+     -62.5,
+     -7.5
+    ],
+    "ci_level": 0.975,
+    "seed_deltas_pp": {
+     "0": -35.0
+    },
+    "p_holm": 0.984375,
+    "GO_1to4": false
+   },
+   "C-B": {
+    "n_combos": 8,
+    "delta_pp": 5.0,
+    "p_perm": 0.375,
+    "ci": [
+     -10.0,
+     20.0
+    ],
+    "ci_level": 0.975,
+    "seed_deltas_pp": {
+     "0": 5.0
+    },
+    "p_holm": 0.75,
+    "GO_1to4": false
+   }
+  },
+  "auxiliary": {
+   "C-A": {
+    "n_combos": 8,
+    "delta_pp": -30.0,
+    "p_perm": 0.984375,
+    "ci": [
+     -52.5,
+     -7.5
+    ],
+    "ci_level": 0.95,
+    "seed_deltas_pp": {
+     "0": -30.0
+    },
+    "p_holm_reported_only": 1.0
+   },
+   "B-B-noexec": {
+    "n_combos": 8,
+    "delta_pp": 0.0,
+    "p_perm": 0.625,
+    "ci": [
+     -12.5,
+     10.0
+    ],
+    "ci_level": 0.95,
+    "seed_deltas_pp": {
+     "0": 0.0
+    },
+    "p_holm_reported_only": 1.0
+   },
+   "C-C-noexec": {
+    "n_combos": 8,
+    "delta_pp": 7.5,
+    "p_perm": 0.25,
+    "ci": [
+     -5.0,
+     20.0
+    ],
+    "ci_level": 0.95,
+    "seed_deltas_pp": {
+     "0": 7.5
+    },
+    "p_holm_reported_only": 1.0
+   },
+   "A-A0": {
+    "n_combos": 8,
+    "delta_pp": 25.0,
+    "p_perm": 0.0625,
+    "ci": [
+     5.0,
+     45.0
+    ],
+    "ci_level": 0.95,
+    "seed_deltas_pp": {
+     "0": 25.0
+    },
+    "p_holm_reported_only": 0.375
+   },
+   "C-C-shuf": {
+    "n_combos": 8,
+    "delta_pp": 12.5,
+    "p_perm": 0.0625,
+    "ci": [
+     2.5,
+     22.5
+    ],
+    "ci_level": 0.95,
+    "seed_deltas_pp": {
+     "0": 12.5
+    },
+    "p_holm_reported_only": 0.375
+   },
+   "C-oracle-C": {
+    "n_combos": 8,
+    "delta_pp": -2.5,
+    "p_perm": 0.875,
+    "ci": [
+     -10.0,
+     5.0
+    ],
+    "ci_level": 0.95,
+    "seed_deltas_pp": {
+     "0": -2.5
+    },
+    "p_holm_reported_only": 1.0
+   }
+  }
+ }
+}

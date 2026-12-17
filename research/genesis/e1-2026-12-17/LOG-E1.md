@@ -85,3 +85,26 @@
 
 **T1E** (0 sims to build, K = 10 scored): A0 0.05/0.03, A 0.03/0.04, B 0/0, C 0/0.03. The near-zero values are
 limited by F (all-6 exact 0.17).
+
+## Dev iteration 2 (13:10–14:00): only change B/C/G epochs 6 → 60 (≈ 6 min each); A0/A models and rows reused from dev 1
+| arm | unseen-8 | dev_sub |
+|---|---|---|
+| B | 0.075 | 0.075 |
+| C | 0.125 | 0.083 |
+| B-noexec | 0.075 | 0.017 |
+| C-noexec | 0.050 | 0.042 |
+| C-shuf | 0.000 | 0.067 |
+| C-oracle | 0.100 | 0.092 |
+
+T1E: B 0 / 0.008, C 0 / 0.
+
+**Reading:** 10× more training did not move B or C materially. Their gap to A (0.425 / 0.167) is not
+undertraining. It comes from the step-synthesis family itself: no learned verification before execution, while A has
+the reranker.
+
+## Dev iteration 3 configuration (fixed now, before running it)
+- B/C/G at 60 epochs (dev 2). Search CFG unchanged: beam 4, per_state 6, k_sub 4, eps 0.25, 300 samples per step.
+  A/A0 as in dev 1.
+- A is trained with seeds 1 and 2 for the training-seed variance.
+- Evaluation: unseen-8 plus the **full** dev_new (105) for A0, A, B and C (seed 0); A seeds 1–2 on dev_sub. These
+  feed the power estimate (§6.2).

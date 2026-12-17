@@ -1,0 +1,31 @@
+{
+ "set": "dev_sub",
+ "T1E": {
+  "rates": {
+   "B": 0.0083,
+   "C": 0.0
+  },
+  "median_s": {
+   "B": 0.214,
+   "C": 0.251
+  },
+  "primary": {
+   "C-B": {
+    "n_combos": 24,
+    "delta_pp": -0.83,
+    "p_perm": 1.0,
+    "ci": [
+     -3.33,
+     0.0
+    ],
+    "ci_level": 0.975,
+    "seed_deltas_pp": {
+     "0": -0.83
+    },
+    "p_holm": 1.0,
+    "GO_1to4": false
+   }
+  },
+  "auxiliary": {}
+ }
+}
