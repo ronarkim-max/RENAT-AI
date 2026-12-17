@@ -41,3 +41,9 @@
 - Hybrid (LLM proposals reranked by E1's forward model) is a candidate after those.
 
 Raw data: `var/int1/full/{int1.json,rows.jsonl}` (not committed); PC `results\kaggle\renat-int1-full`.
+
+**Caveat added 12-18 07:25 (zero-cost novelty analysis, `scripts/laws/int_novelty.py`, RESULTS-INT2 section):**
+- "New law" here means the exact string is not in training. That is not the same as a new structure.
+- Across INT-1 and INT-2 hits, the median token edit distance to the nearest training law is 4 (structure only: 2). That is the same as the distance between training laws themselves.
+- In 109 of the 111 unique hit laws, the dynamics terms f0 and f1 both come straight from training. The novelty is mostly in the output expression: 60 of 111 output expressions are not in training.
+- So the LLM recombines known dynamics and edits the readout. It does not invent new dynamics.
