@@ -213,3 +213,11 @@ No tuning on dev_new hits.
   - ≤ 105k samples ≈ 1.0 T4-h.
   - TTT: 5 × (≤ ~2.6k own + equal replay) × ~130 tokens ≈ 3.4 M tokens at ~2.9k tok/s ≈ 0.3 T4-h.
   - Total ≈ 1.4 T4-h, ≤ 2 T4-h with margin. Smoke ≈ 0.1 T4-h.
+
+## Smoke result (12-18 07:05, infrastructure only, before the full run)
+- Kernel renat-int3-smoke passed:
+  - adapter from dataset_extracted, sha256 0348446… matches;
+  - Unsloth offline install rc 0; parity 1.0;
+  - TTT runs per world with no NaN; S, P and TP all ran.
+- Note to check in the full run: the TTT data logged `other_worlds_laws_in_data: 1` per world. One law also occurs in another world's pool. The likely cause is an identical law string sampled by both worlds or present in the replay set. The full result reports this count. A law produced independently by two worlds is not a leak of answers, because each world's pool comes only from its own executions.
+- Full run pushed 07:10 (renat-int3-full).

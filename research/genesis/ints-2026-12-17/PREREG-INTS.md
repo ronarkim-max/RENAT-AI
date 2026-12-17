@@ -124,3 +124,11 @@ free compute.
 - The primary, the smoke rule and the arms are unchanged from the draft (commit 23b0caf).
 - INT-1 L0 rows for the comparison: `var/int1/full/rows.jsonl` (L0, sseeds 0-4).
 - Quota before smoke: about 24 T4-h remaining (kaggle quota, 12-18 06:50).
+
+## Smoke result and the pre-specified format rule (12-18 07:10, before the full run)
+- Kernel renat-ints-smoke: 4 combos × 1 seed. Hit rates are not used.
+- Parse rates: FS-k 0.605, FS-k-nopen 0.770, FS-0 0.005.
+- The rule needs FS-k parse < 0.5 AND nopen ≥ FS-k + 0.2. FS-k is 0.605, so the rule does not trigger and the full run keeps the matched penalty (1.1).
+- Measured: 0.65 samples/s on the 3B model, peak 12.0 GB of the T4.
+- One FS-k pass is about 4.5 h, so within 11.5 h only about 2 FS-k seeds complete. The primary uses the complete passes, as pre-specified.
+- Full run pushed 07:10 (renat-ints-full).
