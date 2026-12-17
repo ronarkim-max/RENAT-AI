@@ -29,3 +29,4 @@ Criteria (PREREG-ARR5):
 - Kaggle pipeline: smoke v1 and full v1 failed on my builder bugs (PC entry point ran first; JSON `null` in the
   config). Both were fixed before any result.
 - PC run: exit code 0xC0000409 at Windows teardown after all outputs were written (local smoke only).
+- Self-deadline and resume checked on the PC with the small ARR-4 arch, all songs, 6 epochs. Job 9-2001 (deadline_s=22) printed "self-deadline reached before epoch 1", the json had `deadline_stop_before_epoch` 1, and ckpt.pt was written. Job 9-2002 failed on resume because the CPU RNG state was loaded onto CUDA; this is fixed with `.cpu()`. Job 9-2003 printed "resumed at epoch 1" and trained epochs 1–5; val_curve has 6 entries (3.464 to 2.901). On Kaggle a stopped seed cannot resume, because /kaggle/working is fresh each session and the wrapper deletes ckpt.pt.

@@ -209,7 +209,7 @@ def run(data, out_dir, max_songs=None, epochs=6, n_plans=200, variant=3, train_s
     ck = out / "ckpt.pt"; ep0 = 0; best = (float("inf"), -1, None); val_curve = []; stopped = None
     if A["resume"] and ck.exists():  # --resume: continue from the last finished epoch (same out_dir)
         st = torch.load(ck, map_location=dev, weights_only=False); net.load_state_dict(st["net"]); opt.load_state_dict(st["opt"])
-        ep0 = st["ep"] + 1; best = st["best"]; val_curve = st["val_curve"]; rng = st["rng"]; torch.set_rng_state(st["trng"]); print("resumed at epoch", ep0, flush=True)
+        ep0 = st["ep"] + 1; best = st["best"]; val_curve = st["val_curve"]; rng = st["rng"]; torch.set_rng_state(st["trng"].cpu()); print("resumed at epoch", ep0, flush=True)
     for ep in range(ep0, epochs):
         if A["deadline_s"] and time.time() - t00 > A["deadline_s"]:
             stopped = ep; print("self-deadline reached before epoch", ep, flush=True); break
