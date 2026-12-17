@@ -4,3 +4,7 @@
 - **[measured] torch.compile, fixed-shape 4-layer transformer** (d 512, batch 16×256, fp16). First step: compile 15.9 s vs eager 1.7 s. Steady step: 28.1 vs 34.3 ms (1.22×). Break-even ≈ 2,300 steps.
 - **[estimate, not measured] Expected value.** For LoRA runs longer than about 100 steps, Unsloth should save about 2.5–2.9× GPU time, and its VRAM saving allows a larger batch or model on a T4. torch.compile pays off only for fixed-shape runs of several thousand steps or more. Not measured: Unsloth on T4 x2, and the effect of missing xformers.
 - **Adopted:** default to Unsloth for the next LLM LoRA experiment, pinning the fallback's package set. Use torch.compile only for long fixed-shape runs. Raw data: PC `results\kaggle\renat-accel-smoke\accel\accel1.json`. Script: `scripts/kaggle/accel_smoke.py`.
+- **[measured, 12-17 21:20] Offline reproduction (kernel ronarkim/renat-unsloth-offline-smoke, internet OFF, confirmed unreachable).**
+  - Private dataset `ronarkim/renat-unsloth-wheels` holds exactly the 27 wheels of `scripts/kaggle/unsloth-offline-lock.txt` plus that lock file. Tar sha256 3acdd2b6…; all 27 hashes match.
+  - Install: `pip install --no-index --no-deps --require-hashes` ran in 41 s with rc 0, giving unsloth 2026.12.9, transformers 5.18.0 and peft 0.22.0.
+  - Run: 30 LoRA steps on 1 of 2 visible T4s, FP16 autocast with LoRA in FP32. Steady speed 7,223 tok/s, peak VRAM 2,988 MiB, no NaN. Total 167 s (0.046 h).
