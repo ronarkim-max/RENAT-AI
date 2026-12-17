@@ -49,3 +49,10 @@ F-001(같은 프로세스 복구 한정)은 Genesis 편집 왕복 경로에 한�
 - **What failed:** SR 0.080 vs S 0.051 on dev_new (margin-5 p = 0.97). Descriptively, refinement is better at margin 0 (p = 0.012). Both arms stay far below E1 A (0.229).
 - **What worked:** 8 combinations reached that neither E1 nor INT-1 ever reached. All hits are new laws.
 - **Record problem:** the final prereg text was committed after the result (rename commit missed the edit). The decided values were already in the pushed kernel; disclosed in RESULTS-INT2.md.
+
+## F-057 E1 final: neither learned component replaces A's search (12-18)
+- **What failed:** on E1-final (114 combinations × 3 training seeds × 5 searches), B − A = −7.5 pp and C − B = −0.8 pp. GO rules 1–4 fail.
+- **Strict30 regression:** A − B is 19.1 pp and A − C is 22.2 pp, both far beyond the 5 pp limit.
+- **Cost:** passes, measured uncontended. Medians: A 6.22 s, B 0.83 s, C 0.88 s.
+- **Verdict (5.4):** no promotion; section 7 cause analysis applies.
+- **Record:** research/genesis/e1-2026-12-17/RESULTS-E1.md.

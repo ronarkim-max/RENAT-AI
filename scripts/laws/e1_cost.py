@@ -63,11 +63,29 @@ def _procs():
     return out
 
 
+def _descendants(root):
+    par = {}
+    for p in os.listdir("/proc"):
+        if p.isdigit():
+            try:
+                st = open(f"/proc/{p}/stat").read(); par[int(p)] = int(st[st.rindex(")") + 2:].split()[1])
+            except (OSError, ValueError, IndexError):
+                pass
+    out, todo = set(), [root]
+    while todo:
+        x = todo.pop()
+        for c, pp in par.items():
+            if pp == x and c not in out:
+                out.add(c); todo.append(c)
+    return out
+
+
 def other_cpu(a, b, me=None):
     """CPU ticks used by processes other than `me` between snapshots a and b -> (total, [(pid, ticks, cmd)])."""
     me = me or os.getpid(); tot = 0; busy = []
+    own = _descendants(me)  # the search's own law-sim child (Rust) is part of the measured work, not contention
     for pid, (t, cmd) in b.items():
-        if pid == me or pid not in a:
+        if pid == me or pid in own or pid not in a:
             continue
         d = t - a[pid][0]
         if d > 0:
