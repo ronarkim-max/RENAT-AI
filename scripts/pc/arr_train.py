@@ -3,7 +3,8 @@ ARR-4 (PREREG-ARR4.md), selected with the extra argument variant=4: same model, 
 post-hoc temperature on the joint pi fitted on the VALIDATION split (sampled vs real val self-similarity, lags 1-16).
 variant=3 (default) reproduces ARR-3 unchanged.
 Self-contained copy of the needed parts of scripts/arr/arr1.py (data, tokens, baselines, T1-T3), so it runs on the PC.
-  python arr_train.py <data.npz> <out_dir> [max_songs_per_split epochs n_plans] [variant=3|4]   (ints only for smoke tests)
+  python arr_train.py <data.npz> <out_dir> [max_songs_per_split epochs n_plans] [variant=3|4] [seeds=101,102] [samp=1001,1002]
+  (ints only for smoke tests; seeds/samp = ARR-4R training seeds (out_dir/seed<N>) and extra test sampling seeds)
 Writes out_dir/arr3.json (arr4.json for variant 4) (arr1.json fields + ARR-3 fields), arr3_gru.pt, rhythm_centers.npy."""
 import json
 import sys
@@ -32,7 +33,7 @@ def pos_feats(l):
     b = np.arange(l); return np.stack([b % 4 / 3, b % 8 / 7, b % 16 / 15, b / max(1, l - 1)], 1).astype(np.float32)
 
 
-def run(data, out_dir, max_songs=None, epochs=6, n_plans=200, variant=3):
+def run(data, out_dir, max_songs=None, epochs=6, n_plans=200, variant=3, train_seed=None, samp_seeds=None):
     import torch
     aux_w = AUX_W if variant == 3 else 0.0; tag = f"arr{variant}"; print("variant", variant, "aux_w", aux_w, flush=True)
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -150,6 +151,8 @@ def run(data, out_dir, max_songs=None, epochs=6, n_plans=200, variant=3):
             comps = torch.cat([(lpi[..., :1] + lp_gen[..., None]), lpi[..., 1:] + eq.clamp_min(1e-12).log()], -1)
             return torch.logsumexp(comps, -1), lpi, eq
 
+    if train_seed is not None:  # ARR-4R: reseed AFTER k-means/tokens (vocab unchanged); None = old behaviour
+        torch.manual_seed(train_seed); rng = np.random.default_rng(train_seed); print("train_seed", train_seed, flush=True)
     net = Net(V).to(dev); npar = sum(p.numel() for p in net.parameters()); print("params", npar, flush=True); assert npar <= 1_500_000, npar
     opt = torch.optim.Adam(net.parameters(), 2e-3)
 
@@ -175,12 +178,12 @@ def run(data, out_dir, max_songs=None, epochs=6, n_plans=200, variant=3):
                 pis += (lpi.exp() * mm[..., None]).sum((0, 1)); nb += mm.sum().item()
         net.train(); return (tb / n, (pis / nb).tolist()) if want_pi else tb / n
 
-    def sample_batch(n, gen, L=32):
+    def sample_batch(n, gen, L=32, frng=None):
         """ARR-4 batched sampler (same generative story as sample_gru): z ~ pi_tau; repeat -> copy bar t-L for all
         roles; generate -> the 5 roles from the ARR-2 per-role mixture at temperature 1. Returns (plans, joint counts)."""
         out_ = np.zeros((n, L, R), np.int64); cnt = np.zeros(1 + len(LAGS), np.int64)
         for k in range(n):
-            out_[k, 0] = seqs["train"][rng.integers(len(seqs["train"]))][0]
+            out_[k, 0] = seqs["train"][(frng or rng).integers(len(seqs["train"]))][0]
         xs = torch.tensor(out_, device=dev); pp = torch.tensor(pos_feats(L)[None], device=dev).expand(n, -1, -1); net.eval()
         with torch.no_grad():
             for t in range(1, L):
@@ -302,12 +305,26 @@ def run(data, out_dir, max_songs=None, epochs=6, n_plans=200, variant=3):
         "c2_met": bool(all(gap[l] <= 0.5 * arr2_gap[l] for l in (4, 8))),
         "c3_copy_rate": round(cg, 4), "c3_met": bool(cg <= 0.05)}
     res[pk]["all_met"] = bool(res[pk]["c1_met"] and res[pk]["c2_met"] and res[pk]["c3_met"])
+    if samp_seeds:  # ARR-4R: repeated test sampling with independent seeds (after everything else; uses own rngs)
+        lags16 = list(range(1, 17)); _, sst16 = stats(test32, lags16); runs = []
+        for ss_ in samp_seeds:
+            gs = torch.Generator(device=dev); gs.manual_seed(ss_); pls, cc = sample_batch(n_plans, gs, frng=np.random.default_rng(ss_))
+            cpr, ssr = stats(pls, lags16)
+            runs.append({"samp_seed": ss_, "copy_rate": round(cpr, 5), "selfsim": ssr, "gap": {str(l): ssr[l] - sst16[l] for l in lags16},
+                         "joint_choices": {"gen": int(cc[0]), **{str(L): int(cc[j + 1]) for j, L in enumerate(LAGS)}}})
+            print("samp", ss_, "copy", round(cpr, 4), "lag4", round(ssr[4], 4), "lag8", round(ssr[8], 4), flush=True)
+        res["ARR4R"] = {"train_seed": train_seed, "tau": net.tau, "selfsim_test_real": sst16, "runs": runs}
     res["seconds"] = round(time.time() - t00)
     torch.save(net.state_dict(), out / f"{tag}_gru.pt"); np.save(out / "rhythm_centers.npy", C)
     json.dump(res, open(out / f"{tag}.json", "w"), indent=1, default=float); print(json.dumps(res, indent=1, default=float), flush=True)
 
 
 if __name__ == "__main__":
-    a = [v for v in sys.argv[1:] if not v.startswith("variant=")]
-    var = int(next((v.split("=")[1] for v in sys.argv[1:] if v.startswith("variant=")), 3)); assert var in (3, 4), var
-    run(a[0], a[1], *(int(v) for v in a[2:5]), variant=var)
+    kw = {v.split("=")[0]: v.split("=")[1] for v in sys.argv[1:] if "=" in v}; a = [v for v in sys.argv[1:] if "=" not in v]
+    var = int(kw.get("variant", 3)); assert var in (3, 4), var
+    samp = [int(v) for v in kw["samp"].split(",")] if "samp" in kw else None
+    if "seeds" in kw:  # ARR-4R: several training seeds in one job, each into <out>/seed<N>
+        for sd in [int(v) for v in kw["seeds"].split(",")]:
+            run(a[0], str(Path(a[1]) / f"seed{sd}"), *(int(v) for v in a[2:5]), variant=var, train_seed=sd, samp_seeds=samp)
+    else:
+        run(a[0], a[1], *(int(v) for v in a[2:5]), variant=var, samp_seeds=samp)
