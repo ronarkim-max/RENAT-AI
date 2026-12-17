@@ -1042,3 +1042,17 @@
   - INT's closed f-vocabulary explains why it does not invent dynamics.
   - Candidate paths P1 (INT as dictionary/prior for A, HySynth/PTB), P2 (near-miss → constant fit → residual-term distillation, UDE/PySR) and P3 (portfolio) all need a new sealed set and design-team review.
 - **Codex:** neural-operator README only; causal-transfer has the e1_stats fix and F-surrogate counter-examples (not merged).
+
+### 11-zz, 12-18 08:50 KST: strategy D (main 488e23b)
+- **ARR-6C data-effect control:** done (local, approved). Data effect −6.0% / −6.6% (3/3 seeds); recipe effect −1.3% / −1.5% (RESULTS-ARR6C.md).
+- **Evaluation restructure** (EVAL-RESTRUCTURE.md, 7be2d69):
+  - Every dev_new and final target is reachable in the 600k archive by construction, because seal() picked combos seen at least twice in probe.
+  - An archive lookup baseline scores 1.0, and earlier promotion criteria did not include it.
+  - Confirmed invention (class 3): 0 cases.
+- **P2 brief v2** (4361b1e):
+  - Taxonomy (i) new combinations of existing ops / (ii) open gauss and step / (iii) new ops.
+  - R-desc kept separate from R-dyn.
+  - 6 arms (K, A+K, A(v4), R, Rrand, A+).
+  - New sealed sets S_new and S_inv (archive-unreached targets).
+  - Design-team decisions are pending.
+- **Running:** ARR-6L and INT-S v2 on Kaggle.
