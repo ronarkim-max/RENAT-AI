@@ -1031,3 +1031,14 @@
   - INT-3 full and INT-S full on Kaggle T4, since 07:10.
   - ARR-6S on the PC GPU (job 9-4002), run by a subagent. arr6 was extracted in the sandbox.
 - **Stop rule (user 06:46):** stop after 2 consecutive misses. INT-1, INT-2 and E1 are all misses. The user said at 06:48 to push on. No new runs start until the user answers; the runs already in flight finish.
+
+### 11-zy, 12-18 08:20 KST (user 07:38: finish running runs; no new training or costly experiments; cost-free analysis only)
+- **ARR-6S MET** (RESULTS-ARR6S.md, 04ad1a3): test 2.862 / OOD 2.444, −7.3% / −8.0% vs ARR-4, 3 of 3 seeds. Same size, 3.9× licence-clean data. ARR-6L waits for approval of the arr6 upload.
+- **INT-3 NOT MET** (F-058, 34f06e1): TP − P = +0.2 pp. P/TP 0.35 comes from lookup in a shared test-time pool, which is not a same-condition comparison; the exposure method is stated.
+- **INT-S:** full v1 ran out of GPU memory before any FS-k number. v2 (gen_group 1, the pre-specified retry) has been running since 08:05 and needs up to about 11.5 h.
+- **Analyses:** research/genesis/analysis-2026-12-18/ANALYSIS-E1-INT.md (ec4caf8, 6ba1962) and EXTERNAL-ALTERNATIVES.md (312064a).
+  - The collapse on unseen attribute triples is mostly target rarity.
+  - At equal simulation counts, A beats every mix with B/C; B/C help only at equal wall-clock.
+  - INT's closed f-vocabulary explains why it does not invent dynamics.
+  - Candidate paths P1 (INT as dictionary/prior for A, HySynth/PTB), P2 (near-miss → constant fit → residual-term distillation, UDE/PySR) and P3 (portfolio) all need a new sealed set and design-team review.
+- **Codex:** neural-operator README only; causal-transfer has the e1_stats fix and F-surrogate counter-examples (not merged).
