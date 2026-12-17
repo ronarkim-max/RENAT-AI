@@ -149,3 +149,17 @@
 - On ACE the binding limit is RENAT's own sound-making capacity, not analysis.
 - **Rule:** stop a reconstruction line once the true-channel ceiling shows that the remaining gap sits in the renderer;
   invest in the generator instead.
+
+## F-050 (12-17) AMT ran with silently wrong attention (SDPA) and produced near-random music
+- **Symptoms:**
+  - 20–30 events per 30 s;
+  - random instruments, durations near the maximum;
+  - fp16 tokens invalid (an assert in convert).
+- **Cause:**
+  - With transformers 4.46 the GPT-2 SDPA path ignores `scale_attn_by_inverse_layer_idx=True`.
+  - The diag NLL on PDMX MIDI was 5–11 nats/token with SDPA vs 0.35–1.55 with eager attention.
+  - The weights themselves loaded correctly. The untied `token_out_embeddings` key is None, so the head is tied.
+- **Rule:** after loading any external model under a newer framework than the upstream pin, run a likelihood
+  sanity check on real data before generating. Do not judge an absorbed model on outputs alone.
+- **Also:** the runner's cascade guard paused the queue after 3 fast failures. It was resumed by moving
+  PAUSED-CASCADE to _to_delete/ (no delete).

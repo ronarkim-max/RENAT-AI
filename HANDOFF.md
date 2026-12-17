@@ -882,3 +882,24 @@
   - the fusion loop and the three separate tests.
 - **Next:** the approval requests in map §E. Listening pages 4 and 5 are still unanswered (checked 07:35); pages 6
   and 7 are held.
+
+## 11-zp. 12-17 08:45–10:20 KST
+- **User 08:45:** approved the Anticipatory Music Transformer (apache-2.0) and PDMX. Directive: overwhelm the
+  frontier, extreme absorption, ultra-light and fast, all arts.
+- **Fetched and verified** (§10):
+  - AMT weights: pinned revision, sha256 match.
+  - AMT code: pinned zip.
+  - PDMX csv, mid and subsets: Zenodo MD5 match.
+  - amt-venv built.
+- **AMT** works after the eager-attention fix (F-050); NLL 0.35–1.55 nats/token. Generation runs at 0.3–18×
+  real time on the 1660 (no KV cache).
+- **CREATE-6:**
+  - AMT accompaniment over RENAT melody+bass rendered for s41–s46; page 8 is HELD with pages 6 and 7.
+  - In 4 of 6 pieces AMT only continued the control instruments.
+- **ARR-1, RENAT's own arrangement GRU** (0.48 M params, PDMX 8,138 songs):
+  - unseen songs 3.67 bits vs Markov 4.40 (−16.7%);
+  - unseen genre folk −18.8%;
+  - no copying.
+  - Repetition structure is still about 4× below real.
+- **ARR-2** (pointer/copy at lags 1, 2, 4, 8, 16) is running. Validation was 3.08 bits at epoch 5 (ARR-1 3.48). The
+  first run crashed in sampling (fixed) and is being re-run for test/OOD/T3.
