@@ -261,3 +261,34 @@ Nothing beyond these four items was downloaded or installed.
     itself uses.
 - **Runner:** allowlist line added for the pinned HF revision prefix only.
 - **Not approved:** product integration and distillation stay separate.
+
+## §10 Anticipatory Music Transformer + PDMX, approved 12-17 08:45 KST
+**AMT**
+- **Weights:** HF stanford-crfm/music-medium-800k, apache-2.0, revision 93b6eb7e09bad33be6cb2ebd50ce5279cbfde7f6.
+  - pytorch_model.bin is 1,438,866,529 B, sha256 7af65dbabb2f6b7df9df03c2ea5b1909b74043591ba578fb663d80fcf82241ad,
+    verified by the runner (job 9-0027). config.json and README.md were also fetched.
+  - The pickle holds only tensors (weights_only=True load).
+- **Code:** github.com/jthickstun/anticipation @ af37397922665a0fb8d474d7988b0f3755a38d45, Apache-2.0. The codeload
+  zip is used in place (zipimport); nothing is installed.
+- **Training data of AMT:** Lakh MIDI (CC-BY 4.0, known to contain copyrighted works). AMT outputs are therefore used
+  for evaluation only. They are not training data for RENAT; distillation stays a separate decision.
+- **Environment:** a separate PC venv `tools\amt-venv` (job 9-0034): torch 2.7.1+cu128, transformers 4.46.3,
+  safetensors, mido 1.3.3, numpy<2.3, tqdm. The runner enforces that amt_eval.py runs only in it. Other venvs are
+  unchanged.
+- **Loading findings, recorded:**
+  1. With transformers 4.46 the default SDPA attention ignores `scale_attn_by_inverse_layer_idx` (true in the
+     config). NLL on PDMX test MIDI was 5–11 nats/token with SDPA and 0.35–1.55 with `attn_implementation="eager"`.
+  2. fp16 is not used on Turing (fp32).
+  3. `token_out_embeddings` is None in the checkpoint, so the tied head is correct.
+
+**PDMX (Zenodo record 15571083, v9)**
+- **Rights:** the package is CC BY 4.0; the scores are public domain or CC-0 per MuseScore metadata. Only rows with
+  `license_conflict == False` are used.
+- **Files fetched** (MD5 matched against Zenodo):
+  - PDMX.csv: md5 30392ccf…, sha256 fc2187e7e09185f4b28be57b6478a96a1243a037f8fd13624f17de2d8bfd44bd
+  - mid.tar.gz: md5 d920a21b…, sha256 e444f9b466f02c9a054d31478c9886847f39c575a65ec45a0aaa1a5ee088c1d1
+  - subset_paths.tar.gz: md5 092eee41…, sha256 17529103f66af71bd313369029c0901a143049bf6fcaecdfd11f5ca588df4377
+- **Not fetched:** pdf (9.6 GB), mxl, data.
+- **Use:** training RENAT's own arrangement network (ARR-1/2). Attribution: Long, Novack, Berg-Kirkpatrick, McAuley,
+  "PDMX", ICASSP 2025. The data stays local (PC D:\renat-models\pdmx, sandbox /home/claude/data); none of it is
+  committed to the repo.
