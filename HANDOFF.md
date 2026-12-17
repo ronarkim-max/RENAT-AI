@@ -1020,3 +1020,14 @@
   - INT-S smoke (3B few-shot, renat-ints-smoke) since 06:52. Prereg final at commit f8…, see git log.
   - E1 final resumed 06:38 after the pause; it skips finished keys.
 - **Queue:** INT-3 (waiting for the user's upload confirmation) → INT-S full → INT-XL → ARR-6 (after E1; the arr6 upload needs approval).
+
+### 11-zx, 12-18 07:30 KST
+- **E1 final:** NO promotion (F-057, RESULTS-E1.md, db8bdd7). The cost harness had a bug (it counted its own Rust child as contention); fixed and rerun uncontended, and disclosed.
+- **INT-2** labelled exploratory (user 06:46).
+- **Coverage:** E1 A 44, INT-1∪INT-2 39, union 57/105.
+- **Novelty analysis:** INT hit laws recombine the training dynamics (f0/f1 come from training in 109 of 111); the novelty is in the readout.
+- **Adapter dataset:** renat-int1-lora0 uploaded with user approval; tar sha256 c501652e….
+- **Running:**
+  - INT-3 full and INT-S full on Kaggle T4, since 07:10.
+  - ARR-6S on the PC GPU (job 9-4002), run by a subagent. arr6 was extracted in the sandbox.
+- **Stop rule (user 06:46):** stop after 2 consecutive misses. INT-1, INT-2 and E1 are all misses. The user said at 06:48 to push on. No new runs start until the user answers; the runs already in flight finish.
