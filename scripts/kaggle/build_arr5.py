@@ -41,6 +41,8 @@ if __name__ == "__main__" and Path("/kaggle").exists():
 '''
 
 src = (ROOT / "scripts/pc/arr_train.py").read_text()
+assert src.count('\nif __name__ == "__main__":\n') == 1
+src = src.replace('\nif __name__ == "__main__":\n', '\nif __name__ == "__main__" and not Path("/kaggle").exists():  # PC CLI entry; Kaggle uses the main below\n')
 out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
 (out / "arr5_kernel.py").write_text(src + MAIN)
 slug = "renat-arr5-smoke" if MODE == "smoke" else "renat-arr5"
