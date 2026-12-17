@@ -25,7 +25,9 @@ centres as ARR-4 (run4) and the same primary eval songs as ARR-1 (val/test/OOD 4
 
 **Secondary (all-meter test/OOD from the ARR-6 split, no criterion):** about 2.708 / 2.080.
 
-**Reading:** this confirms F-054's diagnosis. On the same eval songs, the same model size gets better with 3.9× more licence-clean data, while 15× more capacity on the old data got worse.
+**Mixed effects (strategy D, 12-18 08:24):** ARR-6S changed three things at once: data 3.9×, epoch cap 6 → 30, and validation-selected epoch. The −7.3% / −8.0% cannot be attributed to data alone. The ARR-6C control (PREREG-ARR6C.md, ARR-6S recipe on ARR-1 data, running on the PC) separates the data effect from the recipe effect.
+
+**Reading (provisional until ARR-6C):** this is consistent with F-054's diagnosis. On the same eval songs, the same model size gets better with 3.9× more licence-clean data, while 15× more capacity on the old data got worse.
 
 **Not done (needs the user's approval):** ARR-6L (ARR-5 size) needs a T4. Uploading arr6.npz to the private Kaggle dataset ronarkim/renat-pdmx-arr6 is waiting for approval.
 
