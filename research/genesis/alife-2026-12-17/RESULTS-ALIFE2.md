@@ -86,3 +86,12 @@
 5. **`seed`** is int16; **`arm`** is int8 into `arm_names` (R, ME, L, G, GP, GN); **`study`** is int8 into
    `study_names`; **`order`** is int16, the simulation index within its run. Discovery order is therefore
    recoverable.
+
+The repo `.gitignore` excludes `*.npz`, so the file (1.8 MB) is not committed. Regenerate it bit-for-bit from the
+committed JSON with:
+
+```
+python3 scripts/alife/export_traces.py research/genesis/alife-2026-12-17/alife_traces_v1.npz \
+  research/genesis/alife-2026-12-17/alife1.json research/genesis/alife-2026-12-17/alife2.json \
+  research/genesis/alife-2026-12-17/alife2_ablation.json
+```
