@@ -56,3 +56,9 @@ F-001(같은 프로세스 복구 한정)은 Genesis 편집 왕복 경로에 한�
 - **Cost:** passes, measured uncontended. Medians: A 6.22 s, B 0.83 s, C 0.88 s.
 - **Verdict (5.4):** no promotion; section 7 cause analysis applies.
 - **Record:** research/genesis/e1-2026-12-17/RESULTS-E1.md.
+
+## F-058 INT-3: test-time training on own relabelled pool adds nothing over lookup (12-18)
+- **Primary:** TP − P = +0.2 pp (bar +3 pp), p = 1.
+- **Arm results:** P 0.352 and TP 0.354, mostly from lookup in the world's shared pool (163 of 186 hits); S 0.061.
+- **Exposure:** dev_new targets are exposed through a shared pool of about 5,000 executions per world. This is not a same-condition comparison with E1 A, INT-1 or INT-2.
+- **Record:** research/genesis/int3-2026-12-17/RESULTS-INT3.md.
