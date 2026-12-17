@@ -903,3 +903,20 @@
   - Repetition structure is still about 4× below real.
 - **ARR-2** (pointer/copy at lags 1, 2, 4, 8, 16) is running. Validation was 3.08 bits at epoch 5 (ARR-1 3.48). The
   first run crashed in sampling (fixed) and is being re-run for test/OOD/T3.
+
+## 11-zq. 12-17 10:13–10:55 KST
+- **User 10:13:** implement and run E1 exactly as in PREREG-E1.md (branch research/e1-prereg-2026-12-17). The doc is
+  copied verbatim to genesis/integration-01 at research/genesis/e1-2026-12-17/.
+  - Scripts are scripts/laws/e1_{core,probe,data,models,search,run,stats}.py; smoke-tested end to end in /tmp.
+  - Implementation choices, recorded:
+    - inference uses 1 torch thread (oversubscription measured at 10–30×);
+    - B/C draw 300 proposal samples per step (prereg cap ≤ 2000);
+    - A's rerank pool is 500, as in INV-6;
+    - parameters: A 0.524 M, B 0.326 M, C 0.384 M (cap 0.7 M); S_B and S_C are identical.
+  - Pipeline (sequential, sole CPU job) at var/e1/pipeline1.sh:
+    probes → seal → data → audit → F → dev-1 training → dev-1 eval and T1E.
+- **User 10:30:** operating reorganisation recorded as decisions.md D-OPS-2026-12-17. Work continues autonomously;
+  GitHub is the single source of truth.
+- **ARR-2 NOT MET (F-051):** −10.7% bits on unseen songs and −13% on the unseen genre, but sampled return structure
+  is unchanged.
+- **Approval needed:** none at present.
