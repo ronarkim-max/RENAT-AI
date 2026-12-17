@@ -109,7 +109,7 @@ def frontier(archive, rng, n):
 
 
 def run(arm, seed, budget, prior=None):
-    rng = np.random.default_rng(seed * 1000 + {"G": 4, "GP": 5}[arm])
+    rng = np.random.default_rng(seed * 1000 + {"G": 4, "GP": 5, "GN": 6}[arm])
     Gs, V, C, D, Zs = [], [], [], [], []
     archive = {}
     goals, hit_goal, hit_new = [], 0, 0
@@ -121,7 +121,7 @@ def run(arm, seed, budget, prior=None):
             X = np.array(Gs); Vv = np.array(V, float); Z = np.array(Zs)
             if prior is not None:
                 X = np.concatenate([prior[0], X]); Vv = np.concatenate([prior[1], Vv]); Z = np.concatenate([prior[2], Z])
-            model = Ensemble(rng).fit(X, Vv, Z)
+            model = Ensemble(rng).fit(X, Vv, Z) if arm != "GN" else None
             keys = list(archive); kc = np.array(keys)
             gl = frontier(archive, rng, n)
             cands = []
@@ -131,6 +131,9 @@ def run(arm, seed, budget, prior=None):
                 cs = [np.clip(par[:, None, :] + rng.normal(0, s, (len(par), NPER, 6)), 0, 1).reshape(-1, 6) for s in SIGS]
                 cands.append(np.concatenate(cs))
             Cn = np.stack(cands)  # (n,NC,6)
+            if arm == "GN":  # post-hoc ablation (not preregistered): same goals/parents/scales, no model
+                G = Cn[np.arange(n), rng.integers(Cn.shape[1], size=n)]
+        if len(Gs) >= WARM and archive and arm != "GN":
             pv, Zp = model.predict(Cn.reshape(-1, 6))
             nc = Cn.shape[1]
             pv = pv.reshape(n, nc); Zp = Zp.reshape(E, n, nc, 4)
