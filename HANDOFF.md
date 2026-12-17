@@ -945,3 +945,18 @@
 - **E1:** final training 11/12 at 16:49; evaluation follows.
 - **Memory:** one OOM kill (a subagent's smoke run, 5.3 GB). E1 was unaffected. Subagents are now capped at about
   1.5 GB RAM.
+
+## 11-zt. 12-17 16:50–17:45 KST (subagents)
+- **ARR-4 MET** (PC, 63 s):
+  - BCE removed, plus a single τ = 0.9 fitted on validation;
+  - test bits 3.0872, OOD 2.6566;
+  - lag-4 gap 0.0023, lag-8 gap 0.0193 (limit 0.0229, marginal); copy rate 0.54%.
+  - Single seed, so ARR-4R (3 training × 5 sampling seeds) is running.
+- **ALIFE-2 MET:**
+  - the IMGEP goal-directed arm with an online ensemble beat MAP-Elites 5/5, ratio 1.21 (143 vs 118 cells);
+  - prior ALIFE-1 data hurt (GP 1.15);
+  - post-hoc ablation: about 60% of the gain comes from the model;
+  - traces v1 (60k rows) stay local and can be regenerated.
+- **XMED-1 running:** does the ALIFE-2 search abstraction transfer to law composition? If yes, it becomes the first
+  shared-library candidate.
+- **E1:** final evaluation running in two streams (1,237 rows at 17:16).
