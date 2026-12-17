@@ -1,0 +1,47 @@
+{
+ "params": 482478,
+ "vocab": 3360,
+ "n_songs": {
+  "train": 7088,
+  "val": 405,
+  "test": 359,
+  "ood": 286
+ },
+ "test": {
+  "baselines_bits": {
+   "uni": 5.9611,
+   "repeat": 4.9591,
+   "markov": 4.4017
+  },
+  "gru_bits": 3.2747,
+  "gain_vs_best": 0.256
+ },
+ "ood": {
+  "baselines_bits": {
+   "uni": 5.6996,
+   "repeat": 4.8727,
+   "markov": 4.1584
+  },
+  "gru_bits": 2.9245,
+  "gain_vs_best": 0.2967
+ },
+ "T1_met": 1.0,
+ "T2_met": 1.0,
+ "T3": {
+  "copy_rate_gru": 0.002,
+  "copy_rate_markov": 0.0006,
+  "selfsim_test": {
+   "4": 0.11531007751937984,
+   "8": 0.07073643410852713
+  },
+  "selfsim_gru": {
+   "4": 0.03196428571428571,
+   "8": 0.024791666666666667
+  },
+  "selfsim_markov": {
+   "4": 0.0125,
+   "8": 0.0022916666666666667
+  },
+  "met": true
+ }
+}
