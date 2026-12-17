@@ -11,11 +11,20 @@ sample counts, hit = all 6 attributes match):
       each of the chunk's samples picks a parent among this search's executed VALID laws by REX (Thompson sampling on the
       parent's fraction of matching attributes, C=20, as SOAR), the prompt shows the parent and its per-attribute ok/x.
       No valid parent yet -> that chunk is sampled.
-Modes: smoke (Kaggle, tiny), full (Kaggle), dry (local CPU: tiny random Qwen2, no downloads; `INT2_LOCAL=1`)."""
+Modes: smoke (Kaggle, tiny), full (Kaggle), dry (local CPU: tiny random Qwen2, no downloads; `INT2_LOCAL=1`).
+USE_UNSLOTH (engineering speed change only; loss, data, LoRA settings, loop and protocol unchanged): the parent process
+installs the 27 pinned wheels of private dataset ronarkim/renat-unsloth-wheels offline exactly as
+scripts/kaggle/unsloth_offline_smoke.py (--no-index --no-deps --require-hashes), then reruns this file as `child` in a fresh
+process (unsloth must be imported before transformers). The child loads with FastLanguageModel (fp16, no 4-bit,
+local_files_only) and generates through FastLanguageModel.for_inference if a batched-sampling probe passes.
+Sampler parity with INT-1: INT-1 passed only temperature=1.0, top_p=1.0, so top_k / repetition_penalty / eos came from the
+model's generation_config.json. INT-2 reads that file, logs it (sha256) and passes those values explicitly on both paths."""
 import glob
+import hashlib
 import json
 import os
 import random
+import subprocess
 import sys
 import tarfile
 import time
@@ -30,7 +39,11 @@ CFG = {"dry": dict(n_dev=2, searches=1, epochs=1, max_pairs=16, max_refine=16, c
 SEED = 3407; LR = 2e-4; R = 32; BS = 16; SAMPLE_CHUNKS = 2; PARENT = "rex"; REX_C = 20
 KEYS = ["pace", "regularity", "memory", "gain", "step", "drift"]
 LOCAL = os.environ.get("INT2_LOCAL") == "1"
-WORK = Path(os.environ.get("INT2_WORK", "/kaggle/working/int2")); T0 = time.time()
+USE_UNSLOTH = True  # INT-2 default; env INT2_UNSLOTH=0 selects the plain HF + PEFT path; dry mode (CPU) is always HF
+USE_UNSLOTH = USE_UNSLOTH and os.environ.get("INT2_UNSLOTH", "1") == "1" and MODE != "dry"
+CHILD = len(sys.argv) > 1 and sys.argv[1] == "child"
+TRANSFORMERS_PINNED = "5.18.0"  # transformers version in scripts/kaggle/unsloth-offline-lock.txt
+WORK = Path(os.environ.get("INT2_WORK", "/kaggle/working/int2")); T0 = float(os.environ.get("INT2_T0", time.time()))  # child keeps the kernel's start
 DEADLINE = 12 * 3600 - 1800  # self-deadline: 30 min before Kaggle's 12 h limit; every loop checks it, results are written per arm
 
 
@@ -172,7 +185,33 @@ def paired_test(rows_a, rows_b, n_perm=20000, seed=0):
     return {"combos": len(ks), "mean_diff": round(float(obs), 4), "p_one_sided": round(float(((sg * diff).mean(1) >= obs - 1e-12).mean()), 5)}
 
 
+TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+
+
+def model_dir():
+    return Path(sorted(glob.glob("/kaggle/input/**/config.json", recursive=True), key=len)[0]).parent
+
+
+def load_model_unsloth():
+    """Same r / alpha / targets / seed as INT-1 and the HF path; Unsloth gradient checkpointing (as the proven offline smoke)."""
+    assert "transformers" not in sys.modules, "transformers imported before unsloth"
+    import torch
+    import unsloth  # noqa: F401  (must precede transformers)
+    from unsloth import FastLanguageModel
+    mdir = model_dir()
+    model, tok = FastLanguageModel.from_pretrained(str(mdir), max_seq_length=1024, dtype=torch.float16, load_in_4bit=False, local_files_only=True)
+    torch.manual_seed(SEED)
+    model = FastLanguageModel.get_peft_model(model, r=R, lora_alpha=R, lora_dropout=0.0, bias="none", use_gradient_checkpointing="unsloth",
+                                             random_state=SEED, target_modules=TARGETS)
+    tok.padding_side = "left"
+    if tok.pad_token_id is None:
+        tok.pad_token = tok.eos_token
+    return tok, model, str(mdir)
+
+
 def load_model(tok_dir=None):
+    if USE_UNSLOTH:
+        return load_model_unsloth()
     import torch
     from peft import LoraConfig, get_peft_model
     if MODE == "dry":  # tiny random Qwen2 on CPU; a local Qwen-family tokenizer (no download)
@@ -186,24 +225,105 @@ def load_model(tok_dir=None):
         import peft.tuners.lora.torchao as _pta
         _piu.is_torchao_available = _pta.is_torchao_available = lambda: False  # image torchao 0.10 < peft's 0.16 floor; no torchao layers are used
         from transformers import AutoModelForCausalLM, AutoTokenizer
-        mdir = Path(sorted(glob.glob("/kaggle/input/**/config.json", recursive=True), key=len)[0]).parent
+        mdir = model_dir()
         tok = AutoTokenizer.from_pretrained(mdir); model = AutoModelForCausalLM.from_pretrained(mdir, dtype=torch.float16).cuda()
         model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False}); model.enable_input_require_grads()
     tok.padding_side = "left"
     if tok.pad_token_id is None:
         tok.pad_token = tok.eos_token
     torch.manual_seed(SEED)
-    model = get_peft_model(model, LoraConfig(r=R, lora_alpha=R, lora_dropout=0.0, target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"], task_type="CAUSAL_LM"))
+    model = get_peft_model(model, LoraConfig(r=R, lora_alpha=R, lora_dropout=0.0, target_modules=TARGETS, task_type="CAUSAL_LM"))
     return tok, model, str(mdir)
 
 
+GC_KEYS = ["do_sample", "temperature", "top_p", "top_k", "min_p", "typical_p", "repetition_penalty", "no_repeat_ngram_size", "eos_token_id", "pad_token_id", "bos_token_id"]
+
+
+def sampler(model, mdir):
+    """-> (generate kwargs, log). INT-1 = generate(do_sample=True, temperature=1.0, top_p=1.0, max_new_tokens, pad_token_id) on
+    a model whose generation_config came from <mdir>/generation_config.json. INT-2 passes temperature/top_p as INT-1 and the
+    file's top_k / repetition_penalty / eos_token_id explicitly, so the effective sampler equals INT-1's whatever the loader
+    (HF or Unsloth) or transformers version does to model.generation_config. The file's sha256 is logged for comparison."""
+    f = Path(mdir) / "generation_config.json"; raw = json.loads(f.read_text()) if f.exists() else {}
+    kw = {"do_sample": True, "temperature": 1.0, "top_p": 1.0}
+    for k in ("top_k", "repetition_penalty", "eos_token_id"):
+        if k in raw:
+            kw[k] = raw[k]
+    gc = getattr(model, "generation_config", None)
+    loaded = {k: getattr(gc, k, None) for k in GC_KEYS} if gc is not None else None
+    match = None if not raw or loaded is None else {k: loaded.get(k) == raw[k] for k in GC_KEYS if k in raw}
+    lg = {"path": str(f) if f.exists() else None, "file_sha256": hashlib.sha256(f.read_bytes()).hexdigest() if f.exists() else None, "file": raw,
+          "loaded_model_generation_config": loaded, "loaded_matches_file": match, "explicit_kwargs": kw,
+          "effective": {**(loaded or {}), **kw}}
+    return kw, lg
+
+
+def image_versions():
+    from importlib import metadata
+    out = {}
+    for p in ("torch", "transformers", "peft", "accelerate", "torchao", "unsloth"):
+        try:
+            out[p] = metadata.version(p)
+        except Exception:
+            out[p] = None
+    return out
+
+
+def parent():
+    """USE_UNSLOTH: offline pinned install (as unsloth_offline_smoke.py, proven on Kaggle internet-off), then a fresh child."""
+    WORK.mkdir(parents=True, exist_ok=True); iv = image_versions()
+    try:
+        gpus = sum(1 for l in subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout.splitlines() if l.startswith("GPU"))
+    except Exception:
+        gpus = None
+    info = {"use_unsloth": True, "image_versions": iv, "transformers_image": iv["transformers"], "transformers_pinned": TRANSFORMERS_PINNED,
+            "transformers_image_equals_pinned": iv["transformers"] == TRANSFORMERS_PINNED, "t4_cards_visible": gpus}
+    log("ENV-PARENT", json.dumps(info))
+
+    def fail(msg):
+        info["error"] = msg; json.dump(info, open(WORK / "int2.json", "w"), indent=1); log("ERROR", msg); sys.exit(2)
+    tg = sorted(glob.glob("/kaggle/input/**/unsloth-wheels.tar.gz", recursive=True)); wd = WORK / "wheels"
+    if tg:
+        with tarfile.open(tg[0]) as t:
+            t.extractall(wd, filter="data")
+    else:  # Kaggle may have auto-extracted the archive
+        locks = sorted(glob.glob("/kaggle/input/**/unsloth-offline-lock.txt", recursive=True))
+        if not locks:
+            fail("Unsloth wheels not found: attach private dataset ronarkim/renat-unsloth-wheels (build_int2.py does)")
+        wd = Path(locks[0]).parent
+    locks = sorted(wd.rglob("unsloth-offline-lock.txt")); whl = sorted(wd.rglob("*.whl")); info["wheels_found"] = len(whl)
+    if not locks or not whl:
+        fail(f"wheels dataset incomplete: lock files {len(locks)}, wheels {len(whl)}")
+    t = time.time()
+    r = subprocess.run([sys.executable, "-m", "pip", "install", "--no-index", "--find-links", str(whl[0].parent), "--no-deps", "--require-hashes", "-r", str(locks[0])],
+                       capture_output=True, text=True)
+    info["install"] = {"rc": r.returncode, "seconds": round(time.time() - t, 1), "stderr_tail": r.stderr[-1500:], "stdout_tail": r.stdout[-800:]}
+    log("install rc", r.returncode, "in", info["install"]["seconds"], "s; wheels", len(whl))
+    if r.returncode != 0:
+        print(r.stdout[-3000:], r.stderr[-3000:], flush=True)
+        fail(f"Unsloth offline install failed (pip rc {r.returncode}); no training was run. Set INT2_UNSLOTH=0 only with a recorded decision.")
+    env = {**os.environ, "INT2_T0": repr(T0), "INT2_INSTALL": json.dumps(info), "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1", "CUDA_VISIBLE_DEVICES": "0"}
+    r2 = subprocess.run([sys.executable, os.path.abspath(__file__), "child"], env=env)  # output streams to the kernel log
+    log("child rc", r2.returncode, "; USED", round((time.time() - T0) / 3600, 3), "h")
+    if r2.returncode != 0:
+        sys.exit(r2.returncode)
+
+
 def main():
+    if USE_UNSLOTH and not CHILD:
+        return parent()
     import torch
     code, data = setup(); _init(code)
     cuda = torch.cuda.is_available() and MODE != "dry"; dev = "cuda" if cuda else "cpu"
+    inst = json.loads(os.environ.get("INT2_INSTALL", "{}")) if CHILD else {}
     rep = {"mode": MODE, "cfg": CFG, "sample_chunks": SAMPLE_CHUNKS, "parent": PARENT, "rex_c": REX_C, "torch": torch.__version__,
-           "gpu": torch.cuda.get_device_name(0) if cuda else None, "t4_cards_visible": torch.cuda.device_count(), "t4_cards_used": 1 if cuda else 0,
-           "precision": "FP16 autocast forward/backward, LoRA weights FP32, base FP16; eval FP16" if cuda else "FP32 CPU (dry run)"}
+           "gpu": torch.cuda.get_device_name(0) if cuda else None, "t4_cards_visible": inst.get("t4_cards_visible") or torch.cuda.device_count(),
+           "t4_cards_used": 1 if cuda else 0, "use_unsloth": USE_UNSLOTH,
+           "precision": "FP16 autocast forward/backward + GradScaler, LoRA weights FP32, base FP16; eval FP16" if cuda else "FP32 CPU (dry run)"}
+    rep.update({k: v for k, v in inst.items() if k not in rep})
+    if not CHILD:
+        iv = image_versions(); rep.update({"image_versions": iv, "transformers_image": iv["transformers"], "transformers_pinned": TRANSFORMERS_PINNED,
+                                           "transformers_image_equals_pinned": iv["transformers"] == TRANSFORMERS_PINNED})
     log("ENV", json.dumps(rep))
     pairs = [json.loads(l) for l in open(data / "pairs.jsonl")]; refs = [json.loads(l) for l in open(data / "refine_pairs.jsonl")]
     if CFG["max_pairs"]:
@@ -221,6 +341,11 @@ def main():
 
     tok_dir = sorted(glob.glob("/mnt/user-data/uploads/renat-models/*/tokenizer.json"))[0].rsplit("/", 1)[0] if MODE == "dry" else None
     tok, model, rep["model_dir"] = load_model(tok_dir)
+    rep["transformers_run"] = sys.modules["transformers"].__version__; rep["peft_run"] = sys.modules["peft"].__version__
+    if USE_UNSLOTH:
+        rep["unsloth_run"] = sys.modules["unsloth"].__version__
+    gkw, rep["sampler"] = sampler(model, rep["model_dir"]); log("SAMPLER", json.dumps(rep["sampler"]))
+    log("ENV versions: transformers image", rep.get("transformers_image"), "run", rep["transformers_run"], "pinned", TRANSFORMERS_PINNED)
     params = [p for p in model.parameters() if p.requires_grad]
     for p in params:
         p.data = p.data.float()
@@ -230,6 +355,8 @@ def main():
 
     def train(data, epochs, tag):
         rng = random.Random(SEED); t = time.time(); losses = []; ntok = 0; bs = 2 if MODE == "dry" else BS
+        if cuda:
+            torch.cuda.reset_peak_memory_stats()
         for ep in range(epochs):
             data = data[:]; rng.shuffle(data); model.train()
             for i in range(0, len(data), bs):
@@ -248,10 +375,31 @@ def main():
                 if time.time() - T0 > DEADLINE or (MODE == "dry" and len(losses) >= 2):
                     break
         return {"tag": tag, "examples": len(data), "steps": len(losses), "loss_first": losses[:5], "loss_last": losses[-5:], "seconds": round(time.time() - t),
-                "tokens_per_s": round(ntok / max(1e-9, time.time() - t)), "nan_steps": sum(1 for x in losses if x != x)}
+                "tokens_per_s": round(ntok / max(1e-9, time.time() - t)), "nan_steps": sum(1 for x in losses if x != x),
+                "peak_vram_mib": round(torch.cuda.max_memory_allocated() / 2**20) if cuda else None, "grad_scale_end": scaler.get_scale() if cuda else None}
 
     rep["train_data"] = {"sampling": len(pairs), "refinement": len(refs)}
     rep["train"] = train(data_all, CFG["epochs"], "train"); log(rep["train"]); model.save_pretrained(WORK / "lora")
+
+    rep["gen_path"] = "hf_generate"
+    if USE_UNSLOTH:  # Unsloth's fast inference, only if a batched-sampling probe (left padding, different prompt lengths) works
+        from unsloth import FastLanguageModel
+        try:
+            FastLanguageModel.for_inference(model); model.eval()
+            x = refs[0] if refs else {"target": dev_c[0], "prev": pairs[0]["law"], "prev_combo": dev_c[0]}
+            enc = tok([sample_prompt(dev_c[0]), refine_prompt(x["target"], x["prev"], x["prev_combo"])], return_tensors="pt", padding=True, add_special_tokens=False).to(dev)
+            torch.manual_seed(0)
+            with torch.no_grad(), torch.autocast("cuda", dtype=torch.float16, enabled=cuda):
+                o = model.generate(**enc, **gkw, max_new_tokens=16, pad_token_id=tok.pad_token_id)
+            assert o.shape[0] == 2 and o.shape[1] > enc["input_ids"].shape[1], tuple(o.shape)
+            rep["gen_path"] = "unsloth_for_inference"
+        except Exception as e:
+            rep["gen_path"] = f"hf_generate_on_unsloth_model (for_inference probe failed: {type(e).__name__}: {str(e)[:300]})"
+            try:
+                FastLanguageModel.for_training(model)
+            except Exception:
+                pass
+    log("GEN PATH", rep["gen_path"], "kwargs", gkw)
 
     def gen(tag):
         def f(reqs):
@@ -261,7 +409,7 @@ def main():
                 enc = tok(prompts, return_tensors="pt", padding=True, add_special_tokens=False).to(dev)
                 torch.manual_seed(zlib.crc32(repr([key for key, _ in grp]).encode()))
                 with torch.no_grad(), torch.autocast("cuda", dtype=torch.float16, enabled=cuda):
-                    o = model.generate(**enc, do_sample=True, temperature=1.0, top_p=1.0, max_new_tokens=CFG["maxnew"], pad_token_id=tok.pad_token_id)
+                    o = model.generate(**enc, **gkw, max_new_tokens=CFG["maxnew"], pad_token_id=tok.pad_token_id)
                 txt = [t.split("\n")[0].strip() for t in tok.batch_decode(o[:, enc["input_ids"].shape[1]:], skip_special_tokens=True)]
                 n = CFG["chunk"]; out += [txt[j * n:(j + 1) * n] for j in range(len(grp))]
             return out

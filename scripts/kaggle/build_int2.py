@@ -1,6 +1,7 @@
 """Build INT-2 Kaggle inputs (nothing is uploaded or pushed by this script).  python scripts/kaggle/build_int2.py <out_dir>
 <out_dir>/ds/renat-int2.tar.gz + dataset-metadata.json  (private dataset ronarkim/renat-int2: own code and own data only)
-<out_dir>/k-smoke, <out_dir>/k-full                       (kernels, private, internet off, T4, model qwen-lm/qwen2.5 0.5b-instruct)
+<out_dir>/k-smoke, <out_dir>/k-full                       (kernels, private, internet off, T4, model qwen-lm/qwen2.5 0.5b-instruct,
+                                                           + existing private dataset ronarkim/renat-unsloth-wheels)
 Tarball: genesis/{__init__,invent,law_task,sandbox}.py, scripts/laws/{int1_data,int2_data}.py, the Rust law-sim binary,
 var/int1/data/{pairs.jsonl,train_combos.json,dev_new.json,stats.json}, var/int2/data/{refine_pairs.jsonl,stats.json} -> data/.
 No E1 final/strict/locked material (refinement pairs use training combinations only, asserted in int2_data.export)."""
@@ -11,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MODEL = "qwen-lm/qwen2.5/transformers/0.5b-instruct/1"
+WHEELS = "ronarkim/renat-unsloth-wheels"  # private, existing (27 pinned wheels + lock); used when int2_kernel.USE_UNSLOTH
 FILES = ["genesis/__init__.py", "genesis/invent.py", "genesis/law_task.py", "genesis/sandbox.py", "scripts/laws/int1_data.py",
          "scripts/laws/int2_data.py", "rust/renat-core/target/release/renat"]
 DATA = [("int1", "pairs.jsonl"), ("int1", "train_combos.json"), ("int1", "dev_new.json"), ("int1", "stats.json"),
@@ -33,5 +35,5 @@ for mode in ("smoke", "full"):
     slug = f"renat-int2-{mode}"
     (d / "kernel-metadata.json").write_text(json.dumps({"id": f"ronarkim/{slug}", "title": slug, "code_file": "int2_kernel.py", "language": "python",
         "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_tpu": False, "enable_internet": False, "machine_shape": "NvidiaTeslaT4",
-        "dataset_sources": ["ronarkim/renat-int2"], "competition_sources": [], "kernel_sources": [], "model_sources": [MODEL]}, indent=1))
+        "dataset_sources": ["ronarkim/renat-int2", WHEELS], "competition_sources": [], "kernel_sources": [], "model_sources": [MODEL]}, indent=1))
 print("built", out)

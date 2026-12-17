@@ -36,6 +36,21 @@ number. Finalise after INT-1's result and before running; items marked [FIX] mus
 - Model and LoRA settings are as in INT-1: Qwen2.5-0.5B-Instruct (official Kaggle model), LoRA r32 on all linear
   layers, fp16 autocast with LoRA in FP32, lr 2e-4, batch 16, 2 epochs, seed 3407, loss on law tokens only.
 - **One LoRA on both tasks:** the 25,186 INT-1 sampling pairs plus the 16,751 refinement pairs, shuffled together.
+- **Training uses Unsloth (decided 12-17 ~21:30, before any INT-2 number).** This is an engineering speed change only.
+  Loss, data, LoRA settings (r32, alpha 32, all linear layers, seed 3407), the manual FP16-autocast + GradScaler loop with
+  LoRA in FP32, and the whole search protocol are unchanged. `USE_UNSLOTH=True` in `int2_kernel.py`: offline install of the
+  27 pinned wheels from private dataset `ronarkim/renat-unsloth-wheels` (`--no-index --no-deps --require-hashes`, as the
+  proven `unsloth_offline_smoke.py`; a failed install stops the run before training), then a fresh child process,
+  `FastLanguageModel` (fp16, no 4-bit, local files only), Unsloth gradient checkpointing. Expected ≈3× INT-1's 2,450 tok/s
+  (ACCEL-1 measured 2.93×; estimate for this data). The installed transformers is 5.18.0; the image version is logged
+  next to it. Generation uses `FastLanguageModel.for_inference` only if a batched-sampling probe passes; the path is logged.
+  `INT2_UNSLOTH=0` keeps the plain HF + PEFT path (used by the CPU dry run).
+- **Sampler parity with INT-1.** INT-1 passed only temperature=1.0, top_p=1.0; top_k, repetition_penalty and eos came
+  from the model's `generation_config.json`. INT-2 reads that file, logs it with its sha256, the loaded
+  `model.generation_config` and the match, and passes the file's top_k / repetition_penalty / eos explicitly, so INT-1 L0
+  stays a valid reference on either path.
+- **The first INT-2 Kaggle run must be the smoke kernel `renat-int2-smoke`** (checks the offline install, Unsloth training
+  on padded batches, the generation path and the sampler log). The full run starts only after the smoke passes.
 - [FIX] Expect about 2.6x INT-1's training tokens. Set the epochs or the refinement cap from INT-1's measured tokens/s
   so the whole run fits in 11.5 h.
 
@@ -74,3 +89,6 @@ number. Finalise after INT-1's result and before running; items marked [FIX] mus
 - Parity 1.0. Two training steps, with no NaN.
 - S and SR both ran. SR made 16 refine samples, which exercises the REX parent pick, the refine prompt, generate and execution.
   - In the dry run only, the sampled chunks were replaced by training laws so that valid parents exist.
+- Rerun after the Unsloth change (12-17 ~21:35, HF path, run as `child`): OK in 29 s, parity 1.0, 2 steps no NaN, S and SR
+  ran (8 refine samples), sampler log written. The Unsloth path itself cannot run on CPU. It was checked statically against
+  `unsloth_offline_smoke.py`. The parent's missing-wheels error path was tested (exit 2, error in int2.json).
