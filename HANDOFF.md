@@ -985,3 +985,23 @@
   - Local smoke OK; exit code 0xC0000409 at Windows teardown after all outputs were written (Windows only, watch it).
   - Kaggle smoke v1 failed with my bug (PC entry point ran first); v2 COMPLETE on T4.
   - Full run `ronarkim/renat-arr5` pushed at 18:03. Retrieve it with an `output` job into results\kaggle\renat-arr5.
+
+### 11-zv, 12-17 21:25 KST: AI focus (D-FOCUS-2026-12-17), Kaggle in full use
+- **Directive 20:37:** Table's general development paused; RENAT AI focus; Codex works on core intelligence (decisions.md).
+- **Main line, INT-1** (SOAR/CodeIt absorption): an LLM learns RENAT's law-search experience and writes whole laws.
+  - Kernel `ronarkim/renat-int1-full`, T4, RUNNING since 21:00.
+  - Score with `scripts/laws/int1_score.py`.
+  - Next in line: INT-2 (refine operator; switching to Unsloth) and INT-S (3B few-shot vs learned experience; draft).
+- **ARR:**
+  - ARR-5 NOT MET (F-054). The ARR deadline/resume check passed after one fix to the RNG state.
+  - ARR-6 (more licence-clean data) prereg is final and its options are verified on the PC.
+  - ARR-6 extraction waits until E1 finishes (or for user approval of the PC allowlist).
+- **ACCEL-1:**
+  - Unsloth 2.93×, VRAM 0.63×, compile break-even about 2.3k steps.
+  - Offline wheels dataset `ronarkim/renat-unsloth-wheels` (user approval 21:10); the internet-off smoke passed.
+- **Runner:**
+  - `kaggle` ops (incl. read-only model discovery and qwen-lm model_sources) added.
+  - Internet is allowed only for renat-accel-smoke.
+  - An auto-mode block stopped a subagent from editing the allowlist on its own; allowlist changes go through the user.
+- **E1 final:** resumes by skipping finished keys. It only progresses while a session is active (the sandbox background is stopped after a reply). Rows 10,889 at 21:24.
+- **Rules:** HARDWARE.md (quota-based T4 budget, at most 3 directions, PC RAM rules, logs of hours/precision/cards).
