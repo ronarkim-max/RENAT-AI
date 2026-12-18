@@ -1,0 +1,12 @@
+A
+B
+C
+D
+X
+X
+C
+D
+B
+X
+D
+B [end of text]
