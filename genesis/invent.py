@@ -28,6 +28,18 @@ _OP1_FN = {"sin": np.sin, "tanh": np.tanh, "neg": np.negative, "sq": np.square, 
            "frac": lambda x: x - np.floor(x), "sign": np.sign, "gauss": lambda x: np.exp(-np.square(x)),
            "step": lambda x: (np.asarray(x) > 0).astype(float) if np.ndim(x) else float(x > 0)}
 OPS2 = ["add", "sub", "mul", "max", "min"]
+GEN_OPS2 = list(OPS2)  # binary ops used by rand_expr; same length/order as OPS2 => legacy RNG streams unchanged
+
+# Operator set v5 (12-18, research branch rust-newops-2026-12-18; P2 class iii candidates, NOT adopted):
+#   plog(x)   = log(1 + |x|)    protected log: compressive, unbounded, argument >= 1 by construction
+#   pdiv(a,b) = a / (1 + |b|)   protected division: divisive normalisation / saturation, denominator >= 1
+# Neither is exactly expressible in grammar v4 (RUST-NEWOPS.md §3). They are live only when OPSET >= 5; below that
+# they are unknown ops exactly as before (ev raises KeyError, `renat law-sim` without --opset 5 aborts).
+OPSET = 4  # 4 = legacy table (v2/v3/v4 differ only in the grammar check); 5 = legacy + plog/pdiv
+OPS1_V5_NEW = ["plog"]
+OPS2_V5_NEW = ["pdiv"]
+_OP1_V5 = {"plog": lambda x: np.log1p(np.abs(x))}
+_OP2_V5 = {"pdiv": lambda a, b: np.divide(a, 1.0 + np.abs(b))}
 
 
 def rand_expr(rng: random.Random, nvars: int, depth: int = 3):
@@ -40,7 +52,7 @@ def rand_expr(rng: random.Random, nvars: int, depth: int = 3):
         return ("c", round(rng.uniform(-2, 2), 2))
     if rng.random() < 0.35:
         return (rng.choice(GEN_OPS1), rand_expr(rng, nvars, depth - 1))
-    return (rng.choice(OPS2), rand_expr(rng, nvars, depth - 1), rand_expr(rng, nvars, depth - 1))
+    return (rng.choice(GEN_OPS2), rand_expr(rng, nvars, depth - 1), rand_expr(rng, nvars, depth - 1))
 
 
 def ev(e, s, u):
@@ -53,7 +65,11 @@ def ev(e, s, u):
         return e[1]
     if t in _OP1_FN:
         return _OP1_FN[t](ev(e[1], s, u))
+    if OPSET >= 5 and t in _OP1_V5:
+        return _OP1_V5[t](ev(e[1], s, u))
     a, b = ev(e[1], s, u), ev(e[2], s, u)
+    if OPSET >= 5 and t in _OP2_V5:
+        return _OP2_V5[t](a, b)
     return {"add": np.add, "sub": np.subtract, "mul": np.multiply, "max": np.maximum, "min": np.minimum}[t](a, b)
 
 
@@ -65,6 +81,10 @@ def to_py(e) -> str:
         return "u"
     if t == "c":
         return repr(e[1])
+    if t == "plog" and OPSET >= 5:
+        return f"math.log1p(abs({to_py(e[1])}))"
+    if t == "pdiv" and OPSET >= 5:
+        return f"({to_py(e[1])} / (1.0 + abs({to_py(e[2])})))"
     if t in _OP1_FN:
         return {"sin": "math.sin({})", "tanh": "math.tanh({})", "neg": "(-{})", "sq": "({})**2", "abs": "abs({})",
                 "frac": "_frac({})", "sign": "_sign({})", "gauss": "math.exp(-({})**2)", "step": "(1.0 if ({}) > 0 else 0.0)"}[t].format(to_py(e[1]))
@@ -183,10 +203,20 @@ def _rust_proc():
     """One persistent `renat law-sim` process (streams JSONL); restarted if it died."""
     global _PROC
     import subprocess
+    global _PROC_OPSET
+    if _PROC is not None and _PROC.poll() is None and _PROC_OPSET != OPSET:  # opset changed: restart with the new table
+        _PROC.stdin.close()
+        _PROC.wait()
+        _PROC = None
     if _PROC is None or _PROC.poll() is not None:
         _SENT.clear()
-        _PROC = subprocess.Popen([str(_RUST), "law-sim"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
+        argv = [str(_RUST), "law-sim"] + (["--opset", "5"] if OPSET >= 5 else [])  # legacy argv unchanged
+        _PROC = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
+        _PROC_OPSET = OPSET
     return _PROC
+
+
+_PROC_OPSET = None
 
 
 LONG = 4  # stability horizon: a law must stay bounded for 4x the descriptor window under every drive

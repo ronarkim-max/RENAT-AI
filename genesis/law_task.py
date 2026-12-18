@@ -30,12 +30,33 @@ OPS1_V3 = ["sin", "tanh", "neg", "sq", "abs", "frac", "sign"]
 SYSTEM_V3 = SYSTEM.replace("op1 in sin,tanh,neg,sq,abs;", "op1 in sin,tanh,neg,sq,abs,frac,sign (frac(x) = x - floor(x), sign(x) in -1,0,1);")
 
 
+# Grammar v4 (12-18, P2 stage 1): opens the two operators the Rust executor already implements
+# (rust/renat-core/src/invent.rs `ev`): gauss(x) = exp(-x^2) and step(x) = 1 if x > 0 else 0 (NaN -> 0).
+# No executor change. Class (ii) in P2-REVIEW-BRIEF §2: NOT invention. (Same definition as branch
+# research/p2-stage1-2026-12-18, repeated here so that this branch is self-contained.)
+OPS1_V4 = OPS1_V3 + ["gauss", "step"]
+SYSTEM_V4 = SYSTEM.replace("op1 in sin,tanh,neg,sq,abs;", "op1 in sin,tanh,neg,sq,abs,frac,sign,gauss,step (frac(x) = x - floor(x), "
+                           "sign(x) in -1,0,1, gauss(x) = exp(-x^2), step(x) = 1 if x > 0 else 0);")
+# Grammar v5 (12-18, research branch rust-newops-2026-12-18, class iii candidates, NOT adopted): v4 + plog, pdiv.
+# Executing a v5 law needs invent.OPSET = 5 (Rust: `renat law-sim --opset 5`). Mirrored by `renat law-check --v5`.
+OPS1_V5 = OPS1_V4 + ["plog"]
+OPS2_V5 = list(invent.OPS2) + ["pdiv"]
+SYSTEM_V5 = SYSTEM.replace("op1 in sin,tanh,neg,sq,abs; op2 in add,sub,mul,max,min.",
+                           "op1 in sin,tanh,neg,sq,abs,frac,sign,gauss,step,plog (frac(x) = x - floor(x), sign(x) in -1,0,1, "
+                           "gauss(x) = exp(-x^2), step(x) = 1 if x > 0 else 0, plog(x) = log(1+|x|)); "
+                           "op2 in add,sub,mul,max,min,pdiv (pdiv(a,b) = a/(1+|b|)).")
+
+
 def ops_for(version: int) -> list:
-    return OPS1_V3 if version == 3 else list(invent.OPS1)
+    return {3: OPS1_V3, 4: OPS1_V4, 5: OPS1_V5}.get(version, list(invent.OPS1))
+
+
+def ops2_for(version: int) -> list:
+    return OPS2_V5 if version == 5 else list(invent.OPS2)
 
 
 def system_for(version: int) -> str:
-    return SYSTEM_V3 if version == 3 else SYSTEM
+    return {3: SYSTEM_V3, 4: SYSTEM_V4, 5: SYSTEM_V5}.get(version, SYSTEM)
 
 
 def gbnf(ops1: list | None = None) -> str:
@@ -101,7 +122,7 @@ def _is_bounded(fi, i: int) -> bool:
             and _int(fi[2][2][1]) and fi[2][2][1] == i)
 
 
-def check_grammar(law, ops1: list | None = None) -> str | None:
+def check_grammar(law, ops1: list | None = None, ops2: list | None = None) -> str | None:
     """Total (never raises) on any JSON value; booleans are not numbers. Mirrored by `renat law-check` (Rust)."""
     if not isinstance(law, dict) or set(law) != {"n", "f", "out", "scale"}:
         return "keys must be n, f, out, scale"
@@ -123,7 +144,7 @@ def check_grammar(law, ops1: list | None = None) -> str | None:
             return len(e) == 2 and _num(e[1]) and abs(e[1]) <= 100
         if t in (ops1 or invent.OPS1):
             return len(e) == 2 and ok(e[1], depth + 1)
-        if t in invent.OPS2:
+        if t in (ops2 or invent.OPS2):
             return len(e) == 3 and ok(e[1], depth + 1) and ok(e[2], depth + 1)
         return False
     for i, fi in enumerate(law["f"]):

@@ -5,7 +5,12 @@ use serde_json::Value;
 const OPS1: [&str; 5] = ["sin", "tanh", "neg", "sq", "abs"];
 /// grammar v3 (genesis/law_task.py OPS1_V3): adds the two operators adopted by experience
 const OPS1_V3: [&str; 7] = ["sin", "tanh", "neg", "sq", "abs", "frac", "sign"];
+/// grammar v4 (genesis/law_task.py OPS1_V4, class ii): opens gauss/step, which the interpreter already implements
+const OPS1_V4: [&str; 9] = ["sin", "tanh", "neg", "sq", "abs", "frac", "sign", "gauss", "step"];
+/// grammar v5 (research branch, class iii candidates): v4 + plog (unary) and pdiv (binary); needs `law-sim --opset 5`
+const OPS1_V5: [&str; 10] = ["sin", "tanh", "neg", "sq", "abs", "frac", "sign", "gauss", "step", "plog"];
 const OPS2: [&str; 5] = ["add", "sub", "mul", "max", "min"];
+const OPS2_V5: [&str; 6] = ["add", "sub", "mul", "max", "min", "pdiv"];
 
 fn num(v: &Value) -> Option<f64> {
     v.as_f64().filter(|_| v.is_number())
@@ -34,7 +39,7 @@ fn bounded(fi: &Value, i: usize) -> bool {
     .is_some()
 }
 
-fn ok(e: &Value, n: i64, depth: usize, ops1: &[&str]) -> bool {
+fn ok(e: &Value, n: i64, depth: usize, ops1: &[&str], ops2: &[&str]) -> bool {
     let Some(a) = e.as_array() else { return false };
     if depth > 8 || a.is_empty() {
         return false;
@@ -43,21 +48,29 @@ fn ok(e: &Value, n: i64, depth: usize, ops1: &[&str]) -> bool {
         Some("var") => a.len() == 2 && int(&a[1]).is_some_and(|x| (0..n).contains(&x)),
         Some("u") => a.len() == 1,
         Some("c") => a.len() == 2 && num(&a[1]).is_some_and(|x| x.abs() <= 100.0),
-        Some(t) if ops1.contains(&t) => a.len() == 2 && ok(&a[1], n, depth + 1, ops1),
-        Some(t) if OPS2.contains(&t) => a.len() == 3 && ok(&a[1], n, depth + 1, ops1) && ok(&a[2], n, depth + 1, ops1),
+        Some(t) if ops1.contains(&t) => a.len() == 2 && ok(&a[1], n, depth + 1, ops1, ops2),
+        Some(t) if ops2.contains(&t) => a.len() == 3 && ok(&a[1], n, depth + 1, ops1, ops2) && ok(&a[2], n, depth + 1, ops1, ops2),
         _ => false,
     }
 }
 
 pub fn check_grammar(law: &Value) -> Option<String> {
-    check_grammar_ops(law, &OPS1)
+    check_grammar_ops(law, &OPS1, &OPS2)
 }
 
 pub fn check_grammar_v3(law: &Value) -> Option<String> {
-    check_grammar_ops(law, &OPS1_V3)
+    check_grammar_ops(law, &OPS1_V3, &OPS2)
 }
 
-fn check_grammar_ops(law: &Value, ops1: &[&str]) -> Option<String> {
+pub fn check_grammar_v4(law: &Value) -> Option<String> {
+    check_grammar_ops(law, &OPS1_V4, &OPS2)
+}
+
+pub fn check_grammar_v5(law: &Value) -> Option<String> {
+    check_grammar_ops(law, &OPS1_V5, &OPS2_V5)
+}
+
+fn check_grammar_ops(law: &Value, ops1: &[&str], ops2: &[&str]) -> Option<String> {
     let Some(o) = law.as_object() else { return Some("keys must be n, f, out, scale".into()) };
     let mut keys: Vec<&str> = o.keys().map(|k| k.as_str()).collect();
     keys.sort();
@@ -75,9 +88,9 @@ fn check_grammar_ops(law: &Value, ops1: &[&str]) -> Option<String> {
     }
     let n = n as i64;
     for (i, fi) in f.iter().enumerate() {
-        if !bounded(fi, i) || !ok(fi, n, 0, ops1) {
+        if !bounded(fi, i) || !ok(fi, n, 0, ops1, ops2) {
             return Some(format!("f[{i}] not in the bounded form"));
         }
     }
-    if ok(&o["out"], n, 0, ops1) { None } else { Some("out is not a valid expression".into()) }
+    if ok(&o["out"], n, 0, ops1, ops2) { None } else { Some("out is not a valid expression".into()) }
 }
