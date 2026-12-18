@@ -128,3 +128,18 @@
 - **Stability:** determinism re-run is identical; malformed input returns `{"error"}` and the process keeps going.
 - **Not covered:** a Table-side render of exported v3/v4/v5 laws, which needs a Table run.
 - **Provenance:** plog and pdiv are HUMAN-ADDED ops. Any result obtained with them must be reported as using human-added operators, never as AI-invented operators.
+
+## Merge-candidate compatibility checks (12-18 13:50 KST, user directive 13:23 item 3)
+Script: `scripts/laws/v5_merge_compat.py`. Results: `v5-merge-compat.json`. Three law sets, 40 laws each, seed 20261218.
+
+| Set | JSON round trip | Python↔Rust max diff | Exporter vs interpreter | LCE conformance (vendored) | LCE conformance (Table checkout f38993c tools) |
+|---|---|---|---|---|---|
+| v4 legacy (any ops) | 40/40 | 1.8e-15 | 1.8e-15 | 40/40 | 40/40 |
+| v5 (contains plog/pdiv) | 40/40 | 2.7e-15 | 1.8e-15 | 40/40 | 40/40 |
+| v4 (contains frac/sign) | 40/40 | 5.8e-6 | 5.2e-8 | 39/40 | 39/40 |
+
+- **frac/sign row:** the large differences and the one conformance failure (law 6) come from discontinuity branch flips: 1-ulp differences change the frac/sign branch and the error then grows.
+  - The same 40 laws were exported with the **baseline** `origin/genesis/integration-01` code. Law 6 fails there in exactly the same way (final 0.014386 vs 0.014380, atol 1e-6). This is a **pre-existing** fixture-tolerance limitation of discontinuous laws, not a regression from v5 or the export fix. `genesis/lce_export.py` is unchanged on this branch.
+- **The fix is confirmed:** on baseline, `invent.lce_module_source` raised NameError on 40/40 frac/sign laws. With the fix, 0/40.
+- **Table execution compatibility:** the Table checkout's own `lce_conformance.py` and `modhost.py` (sha f025de64 / abfab78e, identical to the vendored contract tools) pass exactly where the vendored tools pass, with the reference executor and no isolation. **Not yet done:** a run inside the Table application itself, i.e. the 12-second render test.
+- **Merge status:** NOT merged. The user's condition (12-18 13:23) is to merge after an **independent Codex audit** plus the checks above. The audit request is in `analysis-2026-12-18/FOR-CODEX-AUDIT.md` §v5.

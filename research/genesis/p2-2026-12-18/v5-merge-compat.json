@@ -1,0 +1,44 @@
+{
+ "table_tools": "/home/claude/table-main/contracts/lce-01/tools",
+ "v4_frac_sign": {
+  "n": 40,
+  "roundtrip_ok": 40,
+  "parity_max": 5.781452799169529e-06,
+  "parity_n": 40,
+  "export_ok": 39,
+  "ext_ok": 39,
+  "src_vs_ev_max": 5.172499895067517e-08,
+  "fail": [
+   [
+    6,
+    "vendored conformance",
+    "{\"lce\": \"01-draft.2\", \"fixture\": \"invented.compat.v46\", \"cases\": [{\"id\": \"reference_ramp\", \"ok\": false, \"fails\": [\"y: final 0.014386076694465011 !~ 0.014380295241665841 (atol 1e-06)\"], \"isolation\": \"namespaces+ro-root+rlimits\", \"wall_ms\": 186.2, \"op_ms\": [0.018, 0.868], \"digest\": {\"y\": \"c478ede19b7a"
+   ],
+   [
+    6,
+    "external conformance",
+    "{\"lce\": \"01-draft.2\", \"fixture\": \"invented.compat.v46\", \"cases\": [{\"id\": \"reference_ramp\", \"ok\": false, \"fails\": [\"y: final 0.014386076694465011 !~ 0.014380295241665841 (atol 1e-06)\"], \"isolation\": \"none\", \"wall_ms\": 100.1, \"op_ms\": [0.014, 0.892], \"digest\": {\"y\": \"c478ede19b7a3d552a619a8935fe9b649d"
+   ]
+  ]
+ },
+ "v4_any": {
+  "n": 40,
+  "roundtrip_ok": 40,
+  "parity_max": 1.7763568394002505e-15,
+  "parity_n": 40,
+  "export_ok": 40,
+  "ext_ok": 40,
+  "src_vs_ev_max": 1.7763568394002505e-15,
+  "fail": []
+ },
+ "v5_plog_pdiv": {
+  "n": 40,
+  "roundtrip_ok": 40,
+  "parity_max": 2.6645352591003757e-15,
+  "parity_n": 40,
+  "export_ok": 40,
+  "ext_ok": 40,
+  "src_vs_ev_max": 1.7763568394002505e-15,
+  "fail": []
+ }
+}
