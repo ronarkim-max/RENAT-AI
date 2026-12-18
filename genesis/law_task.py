@@ -30,12 +30,21 @@ OPS1_V3 = ["sin", "tanh", "neg", "sq", "abs", "frac", "sign"]
 SYSTEM_V3 = SYSTEM.replace("op1 in sin,tanh,neg,sq,abs;", "op1 in sin,tanh,neg,sq,abs,frac,sign (frac(x) = x - floor(x), sign(x) in -1,0,1);")
 
 
+# Grammar v4 (12-18, P2 stage 1, research branch): opens the two operators the Rust executor already implements
+# (rust/renat-core/src/invent.rs `ev`): gauss(x) = exp(-x^2) (a bump) and step(x) = 1 if x > 0 else 0 (NaN -> 0).
+# No executor change; v2/v3 are unchanged. Class (ii) in P2-REVIEW-BRIEF §2: opening a closed, already-implemented
+# operator is NOT invention. Python-only grammar check for now (`renat law-check` knows v2/v3 only).
+OPS1_V4 = OPS1_V3 + ["gauss", "step"]
+SYSTEM_V4 = SYSTEM.replace("op1 in sin,tanh,neg,sq,abs;", "op1 in sin,tanh,neg,sq,abs,frac,sign,gauss,step (frac(x) = x - floor(x), "
+                           "sign(x) in -1,0,1, gauss(x) = exp(-x^2), step(x) = 1 if x > 0 else 0);")
+
+
 def ops_for(version: int) -> list:
-    return OPS1_V3 if version == 3 else list(invent.OPS1)
+    return {3: OPS1_V3, 4: OPS1_V4}.get(version, list(invent.OPS1))
 
 
 def system_for(version: int) -> str:
-    return SYSTEM_V3 if version == 3 else SYSTEM
+    return {3: SYSTEM_V3, 4: SYSTEM_V4}.get(version, SYSTEM)
 
 
 def gbnf(ops1: list | None = None) -> str:
