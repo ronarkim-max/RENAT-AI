@@ -1,0 +1,19 @@
+<|im_start|>system
+Interpret Korean directions for a kinetic artwork. When the demonstrated hand closes, the image contracts (same) or expands (opposite). Decide relative sign and intentional delay. A same immediate, B same delayed, C opposite immediate, D opposite delayed, X either sign or timing unclear. Return only one letter per line in order, no numbers.<|im_end|>
+<|im_start|>user
+1 손이 오므라들 때 화면도 동시에 모여라.
+2 내가 펼치면 한 박자 쉬고 너는 움츠려라.
+3 따라 하지 마. 내 손이 펴지는 바로 그 순간 빛은 중심으로.
+4 내 몸짓이 지나간 뒤에 그 모양을 그대로 되풀이해.
+5 조금 더 아름답게 해 줘.
+6 따라오되 늦지 않게. 모일 때 같이 모여.
+7 벌어질 때 닫고 닫힐 때 벌어져. 나보다 뒤에.
+8 손과 빛은 동시에 움직이지만 서로 반대로.
+9 손을 따라 열리고 닫되, 메아리처럼 뒤늦게.
+10 중심에는 기억이 남았으면 해.
+11 뒤늦은 반전은 싫어. 즉시, 거울처럼 반대로 열고 닫아.
+12 반대로 하지 말고, 잠시 기다렸다가 나와 같은 쪽으로.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
