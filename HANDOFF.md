@@ -1084,3 +1084,11 @@
 - ROBUST-OPT-SURVEY (4359ff3): KR의 출력 여백 ≠ 상수 강건성. 후보 R1 KW(2단 강건 CMA, pycma), R2 KDC(Lp-Adaptation, MIT 이식본 clone 필요). 결합 실행 약 1.8 CPU-h(추정).
 - **S_ext 1회 개봉을 두 후보가 경합:** INV-P/I1과 R1/R2. 사용자 결정 필요.
 - INT-S는 RUNNING.
+
+## 12-18 15:00 KST — 사용자 교정 지시(14:39) 적용
+- PORTFOLIO-REVIEW.md: 법칙·상수·강건 계열은 I1을 마지막으로 확장을 중지한다. 우선순위는 음악 폐루프(독자 ARR + 외부 비평/AMT + 청취), 예술 판단 보정, 내재화.
+- R12(탐색): KW·KDC가 K보다 낫지만 KR보다 낫지는 않다. 이득은 평균 보고에서 나온다. Lp 이식본은 수치 검증 불합격(F-061·F-062).
+- ART-1 페이지(slug 7d196989…): 사용자 청취 대기.
+- v5: 호환 검사 통과. Codex 감사 대기(87b5db2).
+- 진행 중: I1(서브에이전트), ARR 0음 진단 + AMT 기준(서브에이전트), INT-S(Kaggle).
+- 주의: list_repos에서 RENAT-AI가 public으로 표시된다. 사용자 확인이 필요하다.
