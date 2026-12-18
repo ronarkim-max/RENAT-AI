@@ -1,0 +1,20 @@
+{
+ "targets": 48,
+ "probe_archive_hits": 48,
+ "data_archive_hits": 0,
+ "probe_build_sims": 600000,
+ "probe_build_s_recorded": 2085,
+ "probe_bytes": 41465934,
+ "data_build_sims_approx": 400000,
+ "data_bytes": 38606537,
+ "probe_reuse_target_evaluations": {
+  "E1 seal (sets)": 225,
+  "E1 dev_new": 105,
+  "E1 final": 114,
+  "EVAL-RESTRUCTURE": 263,
+  "INT-3 pool (indirect)": null,
+  "P2 stage-1 lookup": 48
+ },
+ "note": "dev_new combos were selected from the probe (>=2 observations), so probe lookup is 100% by construction",
+ "probe_amortised_sims_per_target_evaluation": 794.7
+}

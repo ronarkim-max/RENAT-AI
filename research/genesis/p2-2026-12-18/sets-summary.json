@@ -1,0 +1,32 @@
+{
+ "combos_total": 729,
+ "audit": {
+  "eligible S_inv (unreached in probe+data+train)": 159,
+  "training combos (E1 data / INT pairs)": 20,
+  "excluded(E1 exclusions or is_eval_combo)": 193,
+  "eligible S_new (probe-reachable, untrained)": 18,
+  "E1 sets (dev_new/final/lapx)": 225,
+  "memory": 114
+ },
+ "S_new": 18,
+ "S_new_dropped_witness_fail": 0,
+ "S_inv_sealed": 91,
+ "S_inv_explore": 68,
+ "controls_with_neighbour": {
+  "S_inv_sealed": 77,
+  "S_inv_explore": 54
+ },
+ "controls_distinct": {
+  "S_inv_sealed": 65,
+  "S_inv_explore": 47
+ },
+ "witness_sims": 18,
+ "file": "var/p2/sealed/p2-sets.json",
+ "file_sha256": "53b4327180796f0f1130d9d020516bc426c874f0300f045178e7705c3852ced1",
+ "part_sha256": {
+  "S_new": "331814031da95c574b4a300a96589b70eaa989acc68f43e7b47cfdfd634b65e1",
+  "S_inv_sealed": "5bdb57686fbc3436c2e93d39b057ef4b5de33c17bbcc14e360d501a403d56460",
+  "S_inv_explore": "0cb38b41fbfd15c5a3b3effd14ac704d4730be9101d96242ff9407926efdaab4",
+  "controls": "5d268169c169e41e362366a2b4dc36f585c735f3d2057cbea82d088434298812"
+ }
+}
