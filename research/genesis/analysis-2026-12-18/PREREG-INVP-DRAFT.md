@@ -176,3 +176,7 @@
 4. **C3(v5 H 대조군)용 바이너리:** rust-newops ef3cbe8의 `--opset 5` 바이너리를 sha256 고정 사본으로 쓰는 것(병합 아님). 불허하면 C3을 빼고 그 사실을 판정 문구에 적는다.
 5. 통과 기준 제안값(+3 pp 하한, 사용률 20%, 폭 2, 회귀 0, ε_L = 0.2)과 시드 수 10.
 6. TRANSFORM-INTERNALIZE §5d·§6의 "Stitch 설치 승인 필요" 문구가 낡았다는 점(이미 흡수됨). 원문은 고치지 않고 이 초안 §0에만 적었다.
+
+## 부록 (12-18 12:50, 오케스트레이터): 미확인 누출 항목 확인 완료
+- `var/int2/data/refine_pairs.jsonl`: 16,751행, 목표 조합 133개.
+- `var/e1/sets.json`의 dev_new(105), final(114), lapx_dev(2), lapx_final(4)과의 교집합은 target·prev_combo 모두 0이다.
