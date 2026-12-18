@@ -1092,3 +1092,26 @@
 - v5: 호환 검사 통과. Codex 감사 대기(87b5db2).
 - 진행 중: I1(서브에이전트), ARR 0음 진단 + AMT 기준(서브에이전트), INT-S(Kaggle).
 - 주의: list_repos에서 RENAT-AI가 public으로 표시된다. 사용자 확인이 필요하다.
+
+## 12-18 16:05 KST — 세션 이전용 인계 (사용자 요청)
+**중단 시점에 진행 중이던 것.** 이 세션이 끝나면 샌드박스 프로세스는 죽는다.
+- **I1** (PREREG-INVP FINAL 9a89747, S_ext 1회 개봉 배정)
+  - 진행: 발명 단계 fit이 PL8와 POLY3 seed 1·2까지 진행 중이었다.
+  - S_ext는 아직 열지 않았다.
+  - 산출물: var/i1 (비커밋), research/genesis/inv-2026-12-18/{power-stepA,ttrain}.json
+  - 재개: scripts/laws/i1.py에는 끝난 키를 건너뛰는 로직이 있다. CPU 상한은 10 h다.
+- **ARR 빈 반주 진단**
+  - 비커밋 스크립트: scripts/arr/arr_empty.py, arr_empty_amt.py
+  - 진행: ARR-6S·ARR-4R 표본 추출이 진행 중이었다. PC AMT job 9-4005(amt-arrempty2)를 실행했다.
+  - 결과 문서 RESULTS-ARR-EMPTY.md는 아직 없다.
+- **INT-S full v2:** 마지막 확인(13:43)에서 Kaggle RUNNING. 끝나면 PREREG-INTS로 채점한다.
+- **ART-1 페이지** (slug 7d196989-60de-4159-b167-e7bbee4c750c)
+  - 응답 0건이다.
+  - 응답이 들어오면 scripts/art1/art1_score.py로 채점하고, key는 var/art1/key.json에 있다.
+
+**이번 세션 결론**
+- 법칙·상수·강건 계열은 I1을 끝으로 확장 중지(PORTFOLIO-REVIEW ad19137).
+- GPT 독립팀(codex/neural-operator-1217@a9ceb62) 검토와 공동 병목 진단은 a72fa07에 있다. 제안 A–D는 토론용이며 결정되지 않았다.
+- v5 병합은 Codex 감사를 기다린다(87b5db2).
+
+**사용자 확인 대기:** RENAT-AI 저장소 public 표시가 의도된 것인지.
