@@ -62,3 +62,10 @@ F-001(같은 프로세스 복구 한정)은 Genesis 편집 왕복 경로에 한�
 - **Arm results:** P 0.352 and TP 0.354, mostly from lookup in the world's shared pool (163 of 186 hits); S 0.061.
 - **Exposure:** dev_new targets are exposed through a shared pool of about 5,000 executions per world. This is not a same-condition comparison with E1 A, INT-1 or INT-2.
 - **Record:** research/genesis/int3-2026-12-17/RESULTS-INT3.md.
+
+## F-059 P2 stage 1 (exploratory): residual term + distillation (R) loses to constants-only CMA-ES (12-18)
+- **What failed:** on the 48 dev_new targets missed by E1-A/INT-1/INT-2 (300 search sims, 3 seeds), R hit 25 targets vs K (near-miss constants only) 43, A+K 34, Rrand 23, A+ 16, A(v4) 13. R − max = −18; PREREG-P2S1 §6 No-go (R ≤ max + 2). Distillation re-confirmed 6/6 in 17/43 R hits (39.5% < 50%); 16 of 17 distillates are deeper than the v3 grammar, 0/17 keep 6/6 under ±1% perturbation.
+- **Novelty:** 9 targets have distillates that pass the 3 gates formally, but they are non-sparse (median 25 terms, ~1.1 kbit MDL) and all 9 targets were also hit by K. R is not distinguishable from random-term Rrand (+2 targets, p = 0.41). Taxonomy: (i) 43, (ii) 0, (iii) 0. A(v4): 0 hits use gauss/step.
+- **Reading:** the bottleneck on these targets is constants on near-miss laws, not new terms. But K hits are boundary hits (76% margin < 0.02; perturbation 4/4 in 15%).
+- **Next:** P2 closed; no S_inv-explore. Any confirmatory prereg should test K vs E1 A on S_new with robust hits as a primary metric.
+- **Record:** research/genesis/p2-2026-12-18/RESULTS-P2S1.md (research/p2-stage1-2026-12-18 e37ec5a; copy here).
