@@ -136,6 +136,12 @@ def main(rows):
                           "robust_laws_with_single_fail": sum(1 for v, _ in V.values() if v["robust_1pct"] and not v["all_single_pass"])}
     # judge robust vs all-single-pass / q16 crosstab
     ct = Counter((v["robust_1pct"], v["all_single_pass"]) for v, _ in V.values())
+    nar = [v for v, _ in V.values() if any(w["width"] < J - WIDE_TOL for w in v["section"].values())]
+    wid = [v for v, _ in V.values() if not any(w["width"] < J - WIDE_TOL for w in v["section"].values())]
+    out["sensitivity"]["judge_robust_rate_narrow_axis_laws"] = [len(nar), round(float(np.mean([v["robust_1pct"] for v in nar])), 4) if nar else None]
+    out["sensitivity"]["judge_robust_rate_wide_laws"] = [len(wid), round(float(np.mean([v["robust_1pct"] for v in wid])), 4) if wid else None]
+    out["sensitivity"]["q16_all16_rate_narrow_axis_laws"] = round(float(np.mean([v["vertex16_pass"] == 16 for v in nar])), 4) if nar else None
+    out["sensitivity"]["q16_all16_rate_wide_laws"] = round(float(np.mean([v["vertex16_pass"] == 16 for v in wid])), 4) if wid else None
     out["sensitivity"]["crosstab_robust_x_allsingle"] = {f"robust={a},allsingle={b}": c for (a, b), c in ct.items()}
     # volume (KDC)
     kd = [R[(k, "KDC", s)] for k in T for s in S if (k, "KDC", s) in R and R[(k, "KDC", s)]["hit"] and R[(k, "KDC", s)].get("info", {}).get("vol_ratio_to_robust_box") is not None]

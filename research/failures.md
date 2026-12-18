@@ -77,3 +77,29 @@ F-001(같은 프로세스 복구 한정)은 Genesis 편집 왕복 경로에 한�
 - **Reading:** K hits stay boundary hits (54/84 margin < 0.02). An attribute margin of 0.02 does not imply robustness to ±1% constants (KR: 17/56). All hits are constant optimisation of existing structures or combinations; invention 0 by construction.
 - **Next:** S_new is spent. Any further confirmation goes to S_ext (sealed 48, sha a99cd226…). Robust optimisation (perturbation inside the objective) only after an external survey.
 - **Record:** research/genesis/kc1-2026-12-18/RESULTS-KC1.md (research/k-confirm-2026-12-18 d8c6c98; copy here).
+
+## F-061 Lp-Adaptation Python port (lucaswo/Lp-adaption e31b306, MIT) fails isolated validation (12-18)
+- **What failed:** it does not reproduce the published Storn 2-D result: 0/10 seeds leave the thin arm (centre ≈ (2.7, 0)). Published centre is (7.45, −0.62), volume 100.8.
+  - The multi-stage hit-probability schedule crashes (IndexError). p > 100 (cube) crashes (TypeError).
+  - The first stage ignores pVec[0]: it always targets 1/e.
+  - The reported `lastMu` is a scalar (`np.mean` without an axis). `xAcc` returns `cntAcc`.
+  - Import sets `warnings.filterwarnings('error')` process-wide. `import sklearn` is undeclared. Options are passed to `eval`.
+  - No network, file writes, pickle or exec.
+- **What worked:** a reference re-implementation of the same update rules (`scripts/laws/r12_lp.py::lp_ref`, experiment-only) reproduces Storn: 10/10 seeds reach the large rectangle, centre (7.47, 0.01), volume +5% at P = 0.35.
+  - In our regime (245 evaluations from a boundary start), both the port and the reference move the centre only a little (validation T5).
+- **Not done:** no line-level parity with the MATLAB original (no LICENSE; not downloaded). No upstream report (external send not approved).
+- **Record:** research/genesis/robust-2026-12-18/VALIDATION-LP.md. The port is not integrated anywhere. Only its URL and sha are recorded.
+
+## F-062 R12 (EXPLORATORY, dev P2-S1 48 × 10 seeds): robust second stages beat K but not KR (12-18)
+- **What failed:** neither intersection-union test passed. Robust hits per 480: K 58, KR 74, KM 72, KW 85, KDC 81, KDC-rand 63.
+  - KW > K: +0.056, exploratory p = 0.0008. KW > KR: +0.023, p = 0.12.
+  - KDC > K: +0.048, p = 0.009. KDC > KR: +0.015, p = 0.21.
+  - The sampled-perturbation objective (KW) and design centring (KDC) show no advantage over output-margin padding (KR).
+- **What worked (exploratory):** KDC > KDC-rand (Holm secondary, p = 0.012). The KDC volume estimate V̂/Jⁿ predicts robustness (Spearman 0.60; robust 2% when < 1 vs 25% when ≥ 1).
+  - Most of the gain comes from reporting the distribution mean or centre. KW mean-reported rows are 37.6% robust; KW "all sampled perturbations passed" rows are 6.1% (overfit to the sample). KM (mean only) gives 72.
+- **Reading:** stiffness sits in A and decay constants (single ±1% fail 52% / 47% vs free 14%). 15% of non-robust laws fail only through interactions.
+  - Targets: FOUND 35, NEAR (not found, cannot be excluded) 5, STIFF-LOCAL (local non-existence evidence: every measured hit has an axis section narrower than the ±1% box; 95% upper bound 3/N = 0.07–0.10 for three targets) 5, NOHIT 3.
+  - The dev set is reused and easier than S_new (KC1: 14/18 targets without robust hits). Every gain is exploratory.
+- **Cost:** pilot 0.309 + main 0.603 CPU-h (Rust included). Robust hit per CPU is cheapest for K (4.3 s vs 5.6–8.9 s).
+- **Next:** confirmation needs a new sealed set (S_ext v1 is allocated to INV-P/I1; generation rule needs approval). The first candidate hypothesis is "mean/centre reporting > K", not "KW/KDC > KR". The ±1% criterion is unchanged.
+- **Record:** research/genesis/robust-2026-12-18/RESULTS-R12.md (+ PLAN-R12.md, run tree research/robust-r12-2026-12-18).
