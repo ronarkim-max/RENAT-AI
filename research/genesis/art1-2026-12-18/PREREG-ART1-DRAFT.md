@@ -181,3 +181,13 @@ $P scripts/art1/art1_prep.py verify var/arr/arr1.npz <pt> <json> var/arr/run1/rh
 - 리듬 중심은 `var/arr/run1/rhythm_centers.npy`다. sha256 e0f86fa8…bc9b로, ARR-4 run4와 ARR-6 Kaggle 데이터셋의 파일과 같다.
 - 토큰 일치 확인: 선택한 8곡의 MIDI에서 다시 만든 계획 토큰이 arr1.npz 토큰과 8/8 같았다.
 - CPU 시간(2코어 샌드박스): 이번 준비 전체에서 약 1분(user 기준 약 70 s)이다. 렌더 24클립에는 11 s가 걸렸다.
+
+## 부록 (12-18 13:00, 오케스트레이터): S·B 렌더 완료
+- 체크포인트는 사용자 PC의 연결 폴더(D:\renat-models\arr)에서 샌드박스로만 복사했다. 외부 업로드는 없다.
+  - ARR-6S seed101: `arr6s_gru.pt` sha256 e808429107c9…b728
+  - ARR-4R seed101: `arr4_gru.pt` sha256 47cdff1f2629…0e25
+  - 두 모델의 rhythm_centers는 모두 e0f86fa8…로 run1과 같다.
+- `verify` 결과 json의 test bits가 그대로 재현됐다: ARR-6S 2.8601, ARR-4R 3.0931. 둘 다 match=true.
+- S·B를 각 8곡씩 렌더해 16클립을 추가했다(총 40클립, −23.0 LUFS, 10.7 s). 매니페스트 `manifest-clips-SB.json`(0400)의 sha256은 61366eab…357a다.
+- **관찰 (판정 아님):** 일부 클립에서 생성 성부의 음 수가 0이거나 매우 적다(예: S 1곡, B 1곡이 0음). 이런 시행은 사실상 "멜로디·베이스만 있는 쪽 vs 생성 성부가 있는 쪽"이 된다. 0음 시행의 처리 규칙(포함, 제외, 별도 집계)을 FINAL 전에 정해야 한다. 결과를 듣기 전이므로 사후 변경이 아니다.
+- 오케스트레이터는 클립 대응을 알기 때문에 청취자에서 제외한다.
