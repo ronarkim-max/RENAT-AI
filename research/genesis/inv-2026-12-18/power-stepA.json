@@ -1,0 +1,794 @@
+{
+ "models": {
+  "devbox": {
+   "n_targets": 48,
+   "mean": 0.0479,
+   "frac_zero": 0.8125,
+   "quantiles_50_75_90": [
+    0.0,
+    0.0,
+    0.2
+   ]
+  },
+  "kc1": {
+   "n_targets": 18,
+   "mean": 0.0833,
+   "frac_zero": 0.7778,
+   "quantiles_50_75_90": [
+    0.0,
+    0.0,
+    0.19
+   ]
+  }
+ },
+ "grid": [
+  {
+   "base": "devbox",
+   "n": 48,
+   "seeds": 5,
+   "delta": 0.05,
+   "model": "add",
+   "c1_share": 0.0,
+   "power_IUT": 0.426,
+   "single": {
+    "B0": 0.712,
+    "C1": 0.707,
+    "C2": 0.718,
+    "C3": 0.701,
+    "C4": 0.697
+   }
+  },
+  {
+   "base": "devbox",
+   "n": 48,
+   "seeds": 5,
+   "delta": 0.05,
+   "model": "add",
+   "c1_share": 0.5,
+   "power_IUT": 0.195,
+   "single": {
+    "B0": 0.712,
+    "C1": 0.24,
+    "C2": 0.7,
+    "C3": 0.698,
+    "C4": 0.709
+   }
+  },
+  {
+   "base": "devbox",
+   "n": 48,
+   "seeds": 5,
+   "delta": 0.05,
+   "model": "conc",
+   "c1_share": 0.0,
+   "power_IUT": 0.339,
+   "single": {
+    "B0": 0.632,
+    "C1": 0.635,
+    "C2": 0.625,
+    "C3": 0.624,
+    "C4": 0.617
+   }
+  },
+  {
+   "base": "devbox",
+   "n": 48,
+   "seeds": 5,
+   "delta": 0.05,
+   "model": "conc",
+   "c1_share": 0.5,
+   "power_IUT": 0.152,
+   "single": {
+    "B0": 0.632,
+    "C1": 0.216,
+    "C2": 0.627,
+    "C3": 0.621,
+    "C4": 0.624
+   }
+  },
+  {
+   "base": "devbox",
+   "n": 48,
+   "seeds": 5,
+   "delta": 0.1,
+   "model": "add",
+   "c1_share": 0.0,
+   "power_IUT": 0.961,
+   "single": {
+    "B0": 0.99,
+    "C1": 0.99,
+    "C2": 0.993,
+    "C3": 0.989,
+    "C4": 0.988
+   }
+  },
+  {
+   "base": "devbox",
+   "n": 48,
+   "seeds": 5,
+   "delta": 0.1,
+   "model": "add",
+   "c1_share": 0.5,
+   "power_IUT": 0.483,
+   "single": {
+    "B0": 0.99,
+    "C1": 0.487,
+    "C2": 0.989,
+    "C3": 0.99,
+    "C4": 0.985
+   }
+  },
+  {
+   "base": "devbox",
+   "n": 48,
+   "seeds": 5,
+   "delta": 0.1,
+   "model": "conc",
+   "c1_share": 0.0,
+   "power_IUT": 0.838,
+   "single": {
+    "B0": 0.934,
+    "C1": 0.933,
+    "C2": 0.928,
+    "C3": 0.929,
+    "C4": 0.934
+   }
+  },
+  {
+   "base": "devbox",
+   "n": 48,
+   "seeds": 5,
+   "delta": 0.1,
+   "model": "conc",
+   "c1_share": 0.5,
+   "power_IUT": 0.479,
+   "single": {
+    "B0": 0.934,
+    "C1": 0.502,
+    "C2": 0.919,
+    "C3": 0.932,
+    "C4": 0.925
+   }
+  },
+  {
+   "base": "devbox",
+   "n": 48,
+   "seeds": 5,
+   "delta": 0.15,
+   "model": "add",
+   "c1_share": 0.0,
+   "power_IUT": 0.999,
+   "single": {
+    "B0": 1.0,
+    "C1": 1.0,
+    "C2": 1.0,
+    "C3": 1.0,
+    "C4": 1.0
+   }
+  },
+  {
+   "base": "devbox",
+   "n": 48,
+   "seeds": 5,
+   "delta": 0.15,
+   "model": "add",
+   "c1_share": 0.5,
+   "power_IUT": 0.711,
+   "single": {
+    "B0": 1.0,
+    "C1": 0.711,
+    "C2": 1.0,
+    "C3": 1.0,
+    "C4": 1.0
+   }
+  },
+  {
+   "base": "devbox",
+   "n": 48,
+   "seeds": 5,
+   "delta": 0.15,
+   "model": "conc",
+   "c1_share": 0.0,
+   "power_IUT": 0.952,
+   "single": {
+    "B0": 0.981,
+    "C1": 0.982,
+    "C2": 0.979,
+    "C3": 0.979,
+    "C4": 0.984
+   }
+  },
+  {
+   "base": "devbox",
+   "n": 48,
+   "seeds": 5,
+   "delta": 0.15,
+   "model": "conc",
+   "c1_share": 0.5,
+   "power_IUT": 0.757,
+   "single": {
+    "B0": 0.981,
+    "C1": 0.764,
+    "C2": 0.979,
+    "C3": 0.983,
+    "C4": 0.981
+   }
+  },
+  {
+   "base": "devbox",
+   "n": 48,
+   "seeds": 10,
+   "delta": 0.05,
+   "model": "add",
+   "c1_share": 0.0,
+   "power_IUT": 0.745,
+   "single": {
+    "B0": 0.903,
+    "C1": 0.899,
+    "C2": 0.91,
+    "C3": 0.892,
+    "C4": 0.895
+   }
+  },
+  {
+   "base": "devbox",
+   "n": 48,
+   "seeds": 10,
+   "delta": 0.05,
+   "model": "add",
+   "c1_share": 0.5,
+   "power_IUT": 0.328,
+   "single": {
+    "B0": 0.903,
+    "C1": 0.339,
+    "C2": 0.913,
+    "C3": 0.906,
+    "C4": 0.911
+   }
+  },
+  {
+   "base": "devbox",
+   "n": 48,
+   "seeds": 10,
+   "delta": 0.05,
+   "model": "conc",
+   "c1_share": 0.0,
+   "power_IUT": 0.635,
+   "single": {
+    "B0": 0.822,
+    "C1": 0.827,
+    "C2": 0.814,
+    "C3": 0.817,
+    "C4": 0.82
+   }
+  },
+  {
+   "base": "devbox",
+   "n": 48,
+   "seeds": 10,
+   "delta": 0.05,
+   "model": "conc",
+   "c1_share": 0.5,
+   "power_IUT": 0.294,
+   "single": {
+    "B0": 0.822,
+    "C1": 0.325,
+    "C2": 0.812,
+    "C3": 0.821,
+    "C4": 0.829
+   }
+  },
+  {
+   "base": "devbox",
+   "n": 48,
+   "seeds": 10,
+   "delta": 0.1,
+   "model": "add",
+   "c1_share": 0.0,
+   "power_IUT": 1.0,
+   "single": {
+    "B0": 1.0,
+    "C1": 1.0,
+    "C2": 1.0,
+    "C3": 1.0,
+    "C4": 1.0
+   }
+  },
+  {
+   "base": "devbox",
+   "n": 48,
+   "seeds": 10,
+   "delta": 0.1,
+   "model": "add",
+   "c1_share": 0.5,
+   "power_IUT": 0.774,
+   "single": {
+    "B0": 1.0,
+    "C1": 0.774,
+    "C2": 1.0,
+    "C3": 1.0,
+    "C4": 1.0
+   }
+  },
+  {
+   "base": "devbox",
+   "n": 48,
+   "seeds": 10,
+   "delta": 0.1,
+   "model": "conc",
+   "c1_share": 0.0,
+   "power_IUT": 0.949,
+   "single": {
+    "B0": 0.986,
+    "C1": 0.985,
+    "C2": 0.977,
+    "C3": 0.978,
+    "C4": 0.98
+   }
+  },
+  {
+   "base": "devbox",
+   "n": 48,
+   "seeds": 10,
+   "delta": 0.1,
+   "model": "conc",
+   "c1_share": 0.5,
+   "power_IUT": 0.732,
+   "single": {
+    "B0": 0.986,
+    "C1": 0.74,
+    "C2": 0.984,
+    "C3": 0.983,
+    "C4": 0.979
+   }
+  },
+  {
+   "base": "devbox",
+   "n": 48,
+   "seeds": 10,
+   "delta": 0.15,
+   "model": "add",
+   "c1_share": 0.0,
+   "power_IUT": 1.0,
+   "single": {
+    "B0": 1.0,
+    "C1": 1.0,
+    "C2": 1.0,
+    "C3": 1.0,
+    "C4": 1.0
+   }
+  },
+  {
+   "base": "devbox",
+   "n": 48,
+   "seeds": 10,
+   "delta": 0.15,
+   "model": "add",
+   "c1_share": 0.5,
+   "power_IUT": 0.941,
+   "single": {
+    "B0": 1.0,
+    "C1": 0.941,
+    "C2": 1.0,
+    "C3": 1.0,
+    "C4": 1.0
+   }
+  },
+  {
+   "base": "devbox",
+   "n": 48,
+   "seeds": 10,
+   "delta": 0.15,
+   "model": "conc",
+   "c1_share": 0.0,
+   "power_IUT": 0.986,
+   "single": {
+    "B0": 0.994,
+    "C1": 0.995,
+    "C2": 0.994,
+    "C3": 0.995,
+    "C4": 0.994
+   }
+  },
+  {
+   "base": "devbox",
+   "n": 48,
+   "seeds": 10,
+   "delta": 0.15,
+   "model": "conc",
+   "c1_share": 0.5,
+   "power_IUT": 0.919,
+   "single": {
+    "B0": 0.994,
+    "C1": 0.921,
+    "C2": 0.993,
+    "C3": 0.993,
+    "C4": 0.993
+   }
+  },
+  {
+   "base": "kc1",
+   "n": 48,
+   "seeds": 5,
+   "delta": 0.05,
+   "model": "add",
+   "c1_share": 0.0,
+   "power_IUT": 0.458,
+   "single": {
+    "B0": 0.746,
+    "C1": 0.727,
+    "C2": 0.729,
+    "C3": 0.732,
+    "C4": 0.733
+   }
+  },
+  {
+   "base": "kc1",
+   "n": 48,
+   "seeds": 5,
+   "delta": 0.05,
+   "model": "add",
+   "c1_share": 0.5,
+   "power_IUT": 0.197,
+   "single": {
+    "B0": 0.746,
+    "C1": 0.234,
+    "C2": 0.714,
+    "C3": 0.733,
+    "C4": 0.731
+   }
+  },
+  {
+   "base": "kc1",
+   "n": 48,
+   "seeds": 5,
+   "delta": 0.05,
+   "model": "conc",
+   "c1_share": 0.0,
+   "power_IUT": 0.352,
+   "single": {
+    "B0": 0.638,
+    "C1": 0.626,
+    "C2": 0.634,
+    "C3": 0.623,
+    "C4": 0.622
+   }
+  },
+  {
+   "base": "kc1",
+   "n": 48,
+   "seeds": 5,
+   "delta": 0.05,
+   "model": "conc",
+   "c1_share": 0.5,
+   "power_IUT": 0.159,
+   "single": {
+    "B0": 0.638,
+    "C1": 0.221,
+    "C2": 0.627,
+    "C3": 0.609,
+    "C4": 0.635
+   }
+  },
+  {
+   "base": "kc1",
+   "n": 48,
+   "seeds": 5,
+   "delta": 0.1,
+   "model": "add",
+   "c1_share": 0.0,
+   "power_IUT": 0.968,
+   "single": {
+    "B0": 0.992,
+    "C1": 0.991,
+    "C2": 0.992,
+    "C3": 0.995,
+    "C4": 0.99
+   }
+  },
+  {
+   "base": "kc1",
+   "n": 48,
+   "seeds": 5,
+   "delta": 0.1,
+   "model": "add",
+   "c1_share": 0.5,
+   "power_IUT": 0.512,
+   "single": {
+    "B0": 0.992,
+    "C1": 0.513,
+    "C2": 0.993,
+    "C3": 0.992,
+    "C4": 0.993
+   }
+  },
+  {
+   "base": "kc1",
+   "n": 48,
+   "seeds": 5,
+   "delta": 0.1,
+   "model": "conc",
+   "c1_share": 0.0,
+   "power_IUT": 0.808,
+   "single": {
+    "B0": 0.922,
+    "C1": 0.919,
+    "C2": 0.919,
+    "C3": 0.909,
+    "C4": 0.916
+   }
+  },
+  {
+   "base": "kc1",
+   "n": 48,
+   "seeds": 5,
+   "delta": 0.1,
+   "model": "conc",
+   "c1_share": 0.5,
+   "power_IUT": 0.47,
+   "single": {
+    "B0": 0.922,
+    "C1": 0.495,
+    "C2": 0.918,
+    "C3": 0.922,
+    "C4": 0.925
+   }
+  },
+  {
+   "base": "kc1",
+   "n": 48,
+   "seeds": 5,
+   "delta": 0.15,
+   "model": "add",
+   "c1_share": 0.0,
+   "power_IUT": 0.999,
+   "single": {
+    "B0": 1.0,
+    "C1": 1.0,
+    "C2": 1.0,
+    "C3": 1.0,
+    "C4": 1.0
+   }
+  },
+  {
+   "base": "kc1",
+   "n": 48,
+   "seeds": 5,
+   "delta": 0.15,
+   "model": "add",
+   "c1_share": 0.5,
+   "power_IUT": 0.72,
+   "single": {
+    "B0": 1.0,
+    "C1": 0.72,
+    "C2": 1.0,
+    "C3": 1.0,
+    "C4": 1.0
+   }
+  },
+  {
+   "base": "kc1",
+   "n": 48,
+   "seeds": 5,
+   "delta": 0.15,
+   "model": "conc",
+   "c1_share": 0.0,
+   "power_IUT": 0.946,
+   "single": {
+    "B0": 0.979,
+    "C1": 0.977,
+    "C2": 0.976,
+    "C3": 0.977,
+    "C4": 0.975
+   }
+  },
+  {
+   "base": "kc1",
+   "n": 48,
+   "seeds": 5,
+   "delta": 0.15,
+   "model": "conc",
+   "c1_share": 0.5,
+   "power_IUT": 0.74,
+   "single": {
+    "B0": 0.979,
+    "C1": 0.748,
+    "C2": 0.977,
+    "C3": 0.975,
+    "C4": 0.979
+   }
+  },
+  {
+   "base": "kc1",
+   "n": 48,
+   "seeds": 10,
+   "delta": 0.05,
+   "model": "add",
+   "c1_share": 0.0,
+   "power_IUT": 0.763,
+   "single": {
+    "B0": 0.92,
+    "C1": 0.905,
+    "C2": 0.907,
+    "C3": 0.907,
+    "C4": 0.897
+   }
+  },
+  {
+   "base": "kc1",
+   "n": 48,
+   "seeds": 10,
+   "delta": 0.05,
+   "model": "add",
+   "c1_share": 0.5,
+   "power_IUT": 0.33,
+   "single": {
+    "B0": 0.92,
+    "C1": 0.342,
+    "C2": 0.907,
+    "C3": 0.912,
+    "C4": 0.908
+   }
+  },
+  {
+   "base": "kc1",
+   "n": 48,
+   "seeds": 10,
+   "delta": 0.05,
+   "model": "conc",
+   "c1_share": 0.0,
+   "power_IUT": 0.633,
+   "single": {
+    "B0": 0.81,
+    "C1": 0.813,
+    "C2": 0.808,
+    "C3": 0.806,
+    "C4": 0.796
+   }
+  },
+  {
+   "base": "kc1",
+   "n": 48,
+   "seeds": 10,
+   "delta": 0.05,
+   "model": "conc",
+   "c1_share": 0.5,
+   "power_IUT": 0.297,
+   "single": {
+    "B0": 0.81,
+    "C1": 0.323,
+    "C2": 0.806,
+    "C3": 0.805,
+    "C4": 0.815
+   }
+  },
+  {
+   "base": "kc1",
+   "n": 48,
+   "seeds": 10,
+   "delta": 0.1,
+   "model": "add",
+   "c1_share": 0.0,
+   "power_IUT": 1.0,
+   "single": {
+    "B0": 1.0,
+    "C1": 1.0,
+    "C2": 1.0,
+    "C3": 1.0,
+    "C4": 1.0
+   }
+  },
+  {
+   "base": "kc1",
+   "n": 48,
+   "seeds": 10,
+   "delta": 0.1,
+   "model": "add",
+   "c1_share": 0.5,
+   "power_IUT": 0.791,
+   "single": {
+    "B0": 1.0,
+    "C1": 0.791,
+    "C2": 1.0,
+    "C3": 1.0,
+    "C4": 1.0
+   }
+  },
+  {
+   "base": "kc1",
+   "n": 48,
+   "seeds": 10,
+   "delta": 0.1,
+   "model": "conc",
+   "c1_share": 0.0,
+   "power_IUT": 0.942,
+   "single": {
+    "B0": 0.979,
+    "C1": 0.977,
+    "C2": 0.973,
+    "C3": 0.977,
+    "C4": 0.972
+   }
+  },
+  {
+   "base": "kc1",
+   "n": 48,
+   "seeds": 10,
+   "delta": 0.1,
+   "model": "conc",
+   "c1_share": 0.5,
+   "power_IUT": 0.719,
+   "single": {
+    "B0": 0.979,
+    "C1": 0.727,
+    "C2": 0.974,
+    "C3": 0.972,
+    "C4": 0.974
+   }
+  },
+  {
+   "base": "kc1",
+   "n": 48,
+   "seeds": 10,
+   "delta": 0.15,
+   "model": "add",
+   "c1_share": 0.0,
+   "power_IUT": 1.0,
+   "single": {
+    "B0": 1.0,
+    "C1": 1.0,
+    "C2": 1.0,
+    "C3": 1.0,
+    "C4": 1.0
+   }
+  },
+  {
+   "base": "kc1",
+   "n": 48,
+   "seeds": 10,
+   "delta": 0.15,
+   "model": "add",
+   "c1_share": 0.5,
+   "power_IUT": 0.945,
+   "single": {
+    "B0": 1.0,
+    "C1": 0.945,
+    "C2": 1.0,
+    "C3": 1.0,
+    "C4": 1.0
+   }
+  },
+  {
+   "base": "kc1",
+   "n": 48,
+   "seeds": 10,
+   "delta": 0.15,
+   "model": "conc",
+   "c1_share": 0.0,
+   "power_IUT": 0.979,
+   "single": {
+    "B0": 0.99,
+    "C1": 0.993,
+    "C2": 0.99,
+    "C3": 0.991,
+    "C4": 0.991
+   }
+  },
+  {
+   "base": "kc1",
+   "n": 48,
+   "seeds": 10,
+   "delta": 0.15,
+   "model": "conc",
+   "c1_share": 0.5,
+   "power_IUT": 0.905,
+   "single": {
+    "B0": 0.99,
+    "C1": 0.909,
+    "C2": 0.993,
+    "C3": 0.989,
+    "C4": 0.989
+   }
+  }
+ ]
+}
