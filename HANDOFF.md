@@ -1056,3 +1056,17 @@
   - New sealed sets S_new and S_inv (archive-unreached targets).
   - Design-team decisions are pending.
 - **Running:** ARR-6L and INT-S v2 on Kaggle.
+
+### 12-18 11:45 KST
+- **ARR-6L MET** (2c16924): 2.900 / 2.478, but worse than ARR-6S. Data effect −6 to −7% at both sizes; the capacity penalty shrinks from 2.5% to 1.3% with 3.9× data. ARR-6S remains the best configuration.
+- **P2 stage 1 No-go** (F-059; branch research/p2-stage1-2026-12-18 e37ec5a; integration e0a08e7).
+  - R (residual + PySINDy) hit fewer targets than K (25 vs 43 of 48); R vs Rrand p = 0.41.
+  - Distilled terms are not sparse, and all R and A(v4) hits are class (i).
+  - **Surprise:** K, a constant-only CMA-ES on archive near-misses, hit 43 of 48 targets that E1 and INT all missed. But 76% of K's hits have margin < 0.02, and only 15% hold under perturbation (boundary solutions).
+- **Done this session (on research branches, nothing merged):**
+  - Rust v5 new ops (plog, pdiv) on research/rust-newops-2026-12-18 615e924.
+  - v4 grammar.
+  - Sealed sets S_new 18 / S_inv 91 + 68.
+  - PySINDy venv.
+  - ART-EVAL.md and CODEX-COMPLEMENT.md.
+- **Running:** INT-S v2 on Kaggle.
