@@ -114,3 +114,17 @@
 - Rust: `rust/renat-core/src/invent.rs`(`parse_with`, `law_from_json_with`, `plog`, `pdiv`), `src/lawcheck.rs`(`check_grammar_v4`, `check_grammar_v5`), `src/bin/renat.rs`(`law-sim --opset`, `law-check --v4/--v5`).
 - Python: `genesis/invent.py`(`OPSET`, `GEN_OPS2`, v5 표, `to_py`, opset별 프로세스), `genesis/law_task.py`(v4/v5 문법).
 - 시험: `tests/test_rust_newops.py`, `scripts/laws/rust_newops_check.py`. 결과: `research/genesis/p2-2026-12-18/rust-newops-results.json`.
+
+## Merge candidate (12-18 12:00 KST, user directive 11:40: submit after regression, compatibility and stability checks)
+- **Export fix:** the pre-existing `lce_module_source` NameError for laws using frac/sign is fixed by defining `_frac` and `_sign` with numpy semantics. Regression test: tests/test_lce_export_ext.py (export vs reference ev, max diff < 1e-9).
+- **Regression:**
+  - pytest: 116 passed, 1 skipped.
+  - cargo test --release: OK.
+  - Legacy law-sim and law-check output stays byte-identical to the 1a3395e binary (v2/v3/v4 × 500, see above).
+- **Compatibility:**
+  - v5 is opt-in only (`--opset 5` / `law-check --v5`). The legacy path rejects plog/pdiv exactly as before.
+  - The LCE export of v5 laws is pure Python (log1p, abs, /).
+  - No Table contract change.
+- **Stability:** determinism re-run is identical; malformed input returns `{"error"}` and the process keeps going.
+- **Not covered:** a Table-side render of exported v3/v4/v5 laws, which needs a Table run.
+- **Provenance:** plog and pdiv are HUMAN-ADDED ops. Any result obtained with them must be reported as using human-added operators, never as AI-invented operators.

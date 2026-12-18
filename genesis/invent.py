@@ -382,6 +382,14 @@ def lce_module_source(law: dict, name: str) -> str:
 import math
 
 
+def _frac(x):  # same as numpy x - floor(x) in genesis.invent
+    return x - math.floor(x)
+
+
+def _sign(x):  # same as numpy.sign: -1.0, 0.0 or 1.0
+    return float((x > 0) - (x < 0))
+
+
 class Law:
     def __init__(self):
         self.s = [0.1 + 0.01 * i for i in range({law["n"]})]
