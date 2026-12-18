@@ -1070,3 +1070,11 @@
   - PySINDy venv.
   - ART-EVAL.md and CODEX-COMPLEMENT.md.
 - **Running:** INT-S v2 on Kaggle.
+
+## 12-18 12:50 KST (Ralph 루프)
+- KC1 확증(S_new 18×10시드×6팔): **1차 K>A 강건 적중은 확증 안 됨** (+0.072, p=0.063). 원시 적중 K>A는 확증(p=8e-5). 강건 적중/180: A 2, K 15, A+K 14, LK 17, X(scipy TRF) 0, KR 18. 모든 적중은 상수 최적화 또는 조합이고, 발명은 구성상 0. 1.56 CPU-h. F-060. integration bb281e4, 브랜치 research/k-confirm-2026-12-18 d8c6c98. **S_new는 소진.**
+- S_ext v1(48개) 봉인 sha a99cd226…. 아직 열지 않음. 분포 독립은 아님(dev_new 영역).
+- TRANSFORM-INTERNALIZE.md (0939c6e). PREREG-INVP-DRAFT + I1-DESIGN-DRAFT (52ff771): DRAFT이며 승인 대기. refine_pairs 누출 0 확인(cdf6f57).
+- 병합 후보: v5 + export 수정, research/rust-newops-2026-12-18 ef3cbe8. 승인 대기.
+- INT-S full v2는 Kaggle에서 RUNNING.
+- 사용자 결정 대기: ef3cbe8 병합, INV-P FINAL(S_ext 배정, S_inv 철회, v5 고정 사본), I1 전체판/최소판, ARR-6b.
