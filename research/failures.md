@@ -69,3 +69,11 @@ F-001(같은 프로세스 복구 한정)은 Genesis 편집 왕복 경로에 한�
 - **Reading:** the bottleneck on these targets is constants on near-miss laws, not new terms. But K hits are boundary hits (76% margin < 0.02; perturbation 4/4 in 15%).
 - **Next:** P2 closed; no S_inv-explore. Any confirmatory prereg should test K vs E1 A on S_new with robust hits as a primary metric.
 - **Record:** research/genesis/p2-2026-12-18/RESULTS-P2S1.md (research/p2-stage1-2026-12-18 e37ec5a; copy here).
+
+## F-060 KC1 (confirmatory): K's advantage over E1 A on robust hits is not confirmed on S_new (12-18)
+- **What failed:** on S_new 18 × 10 seeds (300 search sims, opened once), robust hits (±1% constant perturbation 4/4) were K 15/180 vs A 2/180. Per-target difference +0.072, one-sided p = 0.063 ≥ 0.05; the preregistered primary is not confirmed. 14 of 18 targets had no robust hit in either arm.
+- **What worked:** raw hits K 84 vs A 7 (Holm secondary, p = 8e-5) at about 1/25 of A's CPU. LK (single nearest start) raw 109, KR (margin-padded objective) robust 18 / 7 targets (vs K p = 0.33).
+- **Reuse tried:** scipy least_squares (TRF, finite differences; the LM family used by Operon/memetic GP) as an external optimiser arm: raw 56, robust 0; 73% stopped on xtol. No basis for adopting Operon/PySR-style optimisers on this black-box hinge.
+- **Reading:** K hits stay boundary hits (54/84 margin < 0.02). An attribute margin of 0.02 does not imply robustness to ±1% constants (KR: 17/56). All hits are constant optimisation of existing structures or combinations; invention 0 by construction.
+- **Next:** S_new is spent. Any further confirmation goes to S_ext (sealed 48, sha a99cd226…). Robust optimisation (perturbation inside the objective) only after an external survey.
+- **Record:** research/genesis/kc1-2026-12-18/RESULTS-KC1.md (research/k-confirm-2026-12-18 d8c6c98; copy here).
