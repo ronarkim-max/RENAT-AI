@@ -1078,3 +1078,9 @@
 - 병합 후보: v5 + export 수정, research/rust-newops-2026-12-18 ef3cbe8. 승인 대기.
 - INT-S full v2는 Kaggle에서 RUNNING.
 - 사용자 결정 대기: ef3cbe8 병합, INV-P FINAL(S_ext 배정, S_inv 철회, v5 고정 사본), I1 전체판/최소판, ARR-6b.
+
+## 12-18 13:30 KST
+- ART-1: S·B 렌더 완료(ba682c5, 40클립). PC 체크포인트 verify 일치. 0음 시행 처리 규칙을 FINAL 전에 정해야 함. 게시 없음.
+- ROBUST-OPT-SURVEY (4359ff3): KR의 출력 여백 ≠ 상수 강건성. 후보 R1 KW(2단 강건 CMA, pycma), R2 KDC(Lp-Adaptation, MIT 이식본 clone 필요). 결합 실행 약 1.8 CPU-h(추정).
+- **S_ext 1회 개봉을 두 후보가 경합:** INV-P/I1과 R1/R2. 사용자 결정 필요.
+- INT-S는 RUNNING.
